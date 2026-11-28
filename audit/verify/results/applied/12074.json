@@ -1,0 +1,52 @@
+{
+ "id": 12074,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232760 (read 2026-11-28): 'Each of the 7 sites has a tent pad, picnic table, raised fire ring, bear boxes, and paved parking spur ... Flush toilets and drinking water are provided.'; 'Bailey Cove Campground is nestled in a forested area on the McCloud Arm of Shasta Lake'; notices 'The extra vehicle fee is $12 per vehicle per day.', 'Accepting Walk-Ins year-round at this facility'; minWeekendStay 2, minHolidayWeekendStay 3, reservationCutOff 4",
+  "https://www.recreation.gov/api/camps/campgrounds/232760/rates (read 2026-11-28): Peak Season 2026-05-08..2026-09-09 'Single Site=32; Double Site=64'; First-come, First-served Season 2026-09-10..2026-12-31 and 2027-01-01..2027-05-06 at the same $32/$64; Peak Season 2027-05-07..2027-09-08",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232760 (read 2026-11-28): sites 001-007 all STANDARD NONELECTRIC; RV/Trailer max length 45 ft at 001 and 007, 35 ft at 002-006; 001 not reservable",
+  "https://www.recreation.gov/api/camps/availability/campground/232760/month May 2027 (read 2026-11-28): 001 'Not Reservable' all month; 003 and 007 max 12 people (doubles), the rest max 8",
+  "recreation.gov site photos 001-007 (viewed 2026-11-28): every pad is a paved spur under oak/pine canopy; no water visible from any site",
+  "https://www.fs.usda.gov/r05/shasta-trinity/recreation/bailey-cove-campground (last updated August 5, 2025; read 2026-11-28): 'Site Open'; 'Bailey Cove is a beautiful forested campground. Due to the nearby boatramp, this facility is very popular when the ramp is in the water (full to 50' down).'; 'Reservation season is May 13 - September 15 through ... recreation.gov'; 'Single Site: $28 per night Double Site: $56 per night single site (1 vehicle and 8 people) double site (2 vehicles and 12 people) Additional vehicles, if space allows, will be charged $12 per night.'; 'Phone: (530) 275-1587'; 'Latitude: 40.80030183 Longitude: -122.3191469'; 'Flush toilet(s)'; 'Potable water is available at this site.'",
+  "OpenStreetMap API map call (read 2026-11-28): node 2304439361 'Bailey Cove' campground at 40.80018,-122.32066; slipway 40.79873,-122.31631; Bailey Cove Day Use 40.79961,-122.31642",
+  "Esri World_Imagery with the rec.gov site points (170 m and 420 m half-widths, viewed 2026-11-28): the seven pads sit inside a closed oak/pine loop; the open bare drawdown apron (below the high-water treeline) begins ~60-100 m from the nearest pads (006/007 to the SE, 002 to the NE) through trees; the boat-ramp lot lies between the loop and the McCloud Arm"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 32, "nightly_high": 64, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 12, "per": "night"}, "checked": "2026-11", "note": "Double sites (003 and 007) cost twice the single rate."},
+   "source": "recreation.gov rate table (2026 seasons, $32 single / $64 double) + notice 'The extra vehicle fee is $12 per vehicle per day.', read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 7, "max_rig_ft": 45, "note": "Spurs are 35 ft except 001 and 007 (45 ft)."},
+   "source": "recreation.gov campsite catalog, read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": true},
+   "source": "recreation.gov ('Flush toilets and drinking water are provided') + FS page ('Potable water is available at this site'), read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/232760", "fcfs": "some_sites", "note": "Reservable roughly May through early September; first-come the rest of the year, and site 001 is always first-come. Two-night minimum on reserved weekends, three on holiday weekends."},
+   "source": "recreation.gov facility + rate seasons + availability (001 'Not Reservable'), read 2026-11-28",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "recreation.gov notice 'Accepting Walk-Ins year-round at this facility' + FS 'Site Open', read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "Shasta-Trinity NF campground in oak and pine woods on the McCloud Arm of Shasta Lake, beside a public boat ramp (usable from full pool to about 50 ft down) and the 3-mile Bailey Cove shoreline trail. Paved spurs with tent pads and bear boxes. --Claude",
+ "summary": "rec.gov facility/rates/catalog/availability + site photos + FS page (Aug 2025) + OSM + imagery read. 7 sites (2 doubles), $32/$64 on rec.gov (FS still posts $28/$56), $12 extra vehicle, flush toilets + water, no hookups, spurs 35-45 ft, reservable in summer and walk-in year-round (001 always FCFS). Lakefront NOT supported: pads are under canopy 60-100 m from the high-water treeline, and no site photo shows water - downgrade recommended.",
+ "flags": [
+  "WATERFRONT DOWNGRADE recommended: lakefront -> not waterfront (lakeview at most). The rec.gov site points (001 40.79976,-122.31995; 002 40.80023,-122.31965; 003 40.80033,-122.32075; 004 40.80011,-122.32101; 005 40.79994,-122.32056; 006 40.79969,-122.31964; 007 40.79975,-122.31931) all sit inside a closed oak/pine loop; the nearest open drawdown ground below the high-water treeline is ~60-100 m away through trees (006/007 SE, 002 NE), and the rec.gov site photos of all seven pads show woods and no water. rec.gov itself calls it 'nestled in a forested area'. The stored evidence ('pads sit at the high-water treeline with an open ... apron directly facing the McCloud arm') does not match the pad positions.",
+  "FEE CONFLICT: rec.gov 2026 rate table $32 single / $64 double vs FS page (last updated Aug 2025) $28 / $56. Written from rec.gov; stored was $30/$30.",
+  "RESERVATION SEASON: rec.gov peak (reservable) 2026-05-08..09-09 and 2027-05-07..09-08; FS page says 'May 13 - September 15'. Not a camping season - the campground is open year-round to walk-ins.",
+  "reservationCutOff value 4 on rec.gov (units not shown, likely days) - reserve_until not written.",
+  "WEBSITE: the second line https://www.fs.usda.gov/r05/shasta-trinity/recreation is the forest index -> https://www.fs.usda.gov/r05/shasta-trinity/recreation/bailey-cove-campground.",
+  "PHONE: 530-275-1587 confirmed (FS page '(530) 275-1587').",
+  "PIN: stored 40.80020,-122.31780 is ~115 m E of the FS point (40.80030,-122.31915) and ~200 m E of the site loop centre (~40.80000,-122.32020), on the access road toward the ramp. Under 250 m; optional re-pin to ~40.80000,-122.32020."
+ ]
+}

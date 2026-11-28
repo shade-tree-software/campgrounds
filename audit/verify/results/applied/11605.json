@@ -1,0 +1,44 @@
+{
+ "id": 11605,
+ "checked": "2026-11-28",
+ "sources": [
+  "ReserveCalifornia API (california-rdr.prod.cali.rd12.recreation-management.tylerapp.com/rdr/, read 2026-11-28): search/place 657 Humboldt Redwoods SP -> FAC 507 'Albee Creek Camp' 40.35309,-124.00957, FutureBookingEnds 2027-05-28; search/grid 507 2027-05-14..05-28: 31 units online - 14 'Campsite' (UnitTypeId 4303, SleepingUnitIds incl. RV types, VehicleLength 24: #1,2,3,8,12,13,18,22,24,27,29,32,33,36) and 17 'Tent Campsite' (4328, tent-only sleeping units); first in-season night 2027-05-27; search/details 41640 (#1) 2027-05-27: Rate 35.00, MaxStay 7, Pad Length 24, Driveway Surface Gravel, Electricity None, Water/Sewer Hookup No, Toilet Type Flushing, Shower Type Pay; details 41644 (#6): 'Standard Campsite': 'Tent Only Site', Rate 35.00",
+  "https://www.parks.ca.gov/?page_id=425 (read 2026-11-28): '(707) 946-2409'; 'Park open year-round.'; 'Maximum allowable stay in individual campsites is 15 nights.'; 'Vehicle Day Use: $8.00'",
+  "https://www.parks.ca.gov/pages/425/files/HumboldtRedwoodsSP_InfoSheet_8.5x14_051326_FINAL.pdf (May 2026, read 2026-11-28): 'Car campgrounds: Year-round Burlington and seasonal Albee Creek and Hidden Springs.'",
+  "https://www.parks.ca.gov/pages/425/files/HumboldtRedwoodsSP_CampMap122914.pdf (read 2026-11-28): 'Drinking water, flush toilets and hot pay showers are nearby. There are no sanitation stations in the park and no sites offer RV hookups.'; Albee Creek map numbers sites 1-40",
+  "Esri World_Imagery (300 m half-width at the pin, viewed 2026-11-28) + OSM campground way 1271234562 (centroid 40.35321,-124.00895): loop in redwoods at the north edge of the Albee Creek meadow; Bull Creek ~150 m S under forest"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "surcharges": {"weekend": 0}, "checked": "2026-11", "note": "ReserveCalifornia, first 2027 season night: $35 a site, RV and tent sites alike."},
+   "source": "ReserveCalifornia search/details 41640 and 41644 for 2027-05-27 (Rate 35.00), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 31, "max_rig_ft": 24, "note": "14 of the 31 bookable sites take RVs and trailers (sites 1, 2, 3, 8, 12, 13, 18, 22, 24, 27, 29, 32, 33 and 36), all 24-ft pads on gravel; the other 17 are tent-only."},
+   "source": "ReserveCalifornia search/grid FAC 507 (14 Campsite + 17 Tent Campsite, VehicleLength 24) + details (Pad Length 24; 'Tent Only Site'), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "potable_water": true, "dump": false},
+   "source": "ReserveCalifornia details (Toilet Type Flushing, Shower Type Pay) + park campground map ('Drinking water, flush toilets and hot pay showers are nearby. There are no sanitation stations in the park'), read 2026-11-28",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "ReserveCalifornia details (Electricity Hookup None; Water/Sewer Hookup No) + campground map ('no sites offer RV hookups'), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "Seasonal Humboldt Redwoods campground on Mattole Road, in redwoods at the edge of the Albee Creek meadow (an old homestead orchard) near Bull Creek. Only 14 of the sites take RVs, on 24-ft pads; the rest are tent-only. There is no dump station anywhere in the park. --Claude",
+ "summary": "ReserveCalifornia API + park page + 2026 infosheet + campground map read. $35 confirmed (RV and tent). 31 bookable sites, only 14 take RVs (24-ft pads), 17 tent-only; no hookups; flush toilets, pay showers, water, no dump in park. Seasonal (infosheet); first 2027 night on the engine is May 27. Not waterfront stands.",
+ "flags": [
+  "SITES: stored 40 -> 31 bookable (ReserveCalifornia lists 31 units; the 2014 campground map numbers 1-40 but sites 4, 5, 11, 17, 26, 28, 35, 37, 38 are not on the engine). Only 14 are RV sites (the stored note said 'about 23'); all 24-ft pads, so a 23-ft rig fits each of the 14.",
+  "SEASON: the 2026 infosheet says only 'seasonal Albee Creek'; the engine's first in-season 2027 night is 2027-05-27 and its window ends 05-28, so the close date is not visible. Stored season (05-01..10-31, derived 'approximate') left alone - reviewer may want to clear it or keep; opens looks late May, not May 1.",
+  "MAX STAY: unit MaxStay 7 on ReserveCalifornia for a May 2027 night vs the park page 'Maximum allowable stay in individual campsites is 15 nights' - not written.",
+  "WEBSITE: the bare https://www.reservecalifornia.com line is redundant (policy row) - keep only https://www.parks.ca.gov/?page_id=425.",
+  "PHONE: 707-946-2409 confirmed on the park page.",
+  "PIN: stored 40.35240,-124.01080 is at the west end of the loop; OSM campground centroid 40.35321,-124.00895 ~180 m E - under 250 m, OK.",
+  "WATERFRONT: not waterfront stands (Bull Creek ~150 m S under forest)."
+ ]
+}

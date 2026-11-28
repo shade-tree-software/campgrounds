@@ -1,0 +1,52 @@
+{
+ "id": 13315,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10158400 (read 2026-11-28): 'For facility specific information, please call (909) 866-8550.'; 'dozens of single-family campsites, available mostly for tent camping. Some sites can accommodate RV/camper camping without water or electric hookups. The parking aprons are paved, but can be quite narrow.'; 'Accessible flush toilets and water spigots are provided.'; 'There is a $5 charge for an additional vehicle which must be paid on site.'; rules maxConsecutiveStay 5 consecutive nights, maxStay 14 nights each year, minWeekendStay 0 soft; notice 'Dump stations and electric/water hookups are not provided.'; notice 'Operation of green or red sticker vehicles within the campground are not permitted ... Closest OHV areas are about 20 minutes away in the Cajon Pass.'; concessionaire Mountain Top Recreation",
+  "https://www.recreation.gov/api/camps/campgrounds/10158400/rates (read 2026-11-28): Peak Season 2026-01-01..12-31 and 2027-01-01..12-31: Standard Nonelectric $15, Double Sites $20, no weekend/holiday surcharge",
+  "recreation.gov campsite search API (asset 10158400, read 2026-11-28): 42 units, all STANDARD NONELECTRIC site-specific; 28 permit RV/Trailer (sites 13, 16-42; Driveway Length 20-60, mostly 25-30; site 40 'Max Vehicle Length 15'); 14 permit Tent only (1-12, 15, 43); month availability April 2027 shows Available/Reserved nights",
+  "https://www.fs.usda.gov/r05/sanbernardino/recreation/applewhite-campground (last updated April 1, 2026; read 2026-11-28): 'Site Open'; 'Current Conditions No Water'; 'Reservations can be made as early as 12 months in advance.'; 'Single Site: $15 per night Double Site: $20 per night Additional Vehicle Fee: $5 per vehicle per night'; 'limited to 8 people and 1 vehicle. Two vehicles total allowed ... There is no overflow parking available.'; 'Potable water is not available at this site.'; Front Country Ranger District (909) 382-2851"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "surcharges": {"weekend": 0}, "extra_vehicle": {"included": 1, "amount": 5, "per": "night", "max_vehicles": 2}, "checked": "2026-11", "note": "Single sites $15, double sites $20 (recreation.gov 2026 and 2027, same on the Forest Service page)."},
+   "source": "recreation.gov rates (Standard Nonelectric 15, Double Sites 20) + FS page ('Additional Vehicle Fee: $5 per vehicle per night'; 'Two vehicles total allowed'), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 42, "max_rig_ft": 60, "note": "28 of the 42 sites take RVs and trailers (13 and 16-42), on narrow paved spurs listed at 20-60 ft, most 25-30; site 40 is capped at 15 ft. Sites 1-12 and 15 are tent-only."},
+   "source": "recreation.gov campsite catalog (permitted_equipment + Driveway Length / Max Vehicle Length per site), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": false, "dump": false},
+   "source": "recreation.gov ('Accessible flush toilets'; 'Dump stations ... are not provided') + FS page ('Current Conditions No Water'; 'Potable water is not available at this site.'), read 2026-11-28",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov notice ('Dump stations and electric/water hookups are not provided') + catalog (Electricity Hookup N/A, Water Hookup No), read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "window_opens_days": 365, "max_stay_nights": 5, "note": "No more than 14 nights a year in all."},
+   "source": "recreation.gov rules (maxConsecutiveStay 5; maxStay 14 nights each year) + FS page ('Reservations can be made as early as 12 months in advance.'), read 2026-11-28",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "recreation.gov Peak Season 01-01..12-31 for 2026 and 2027 + FS page 'Site Open' (late November), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "San Bernardino NF campground in Lytle Creek Canyon, three miles north of the Lytle Creek Ranger Station (off I-15), under oaks and pines; Lytle Creek runs across the road at the Applewhite picnic area, which campers may use. The paved parking aprons can be narrow, and there is no overflow parking. Self-pay station, cash or check. OHVs may not be ridden in the campground. --Claude",
+ "summary": "rec.gov facility/rates/catalog + FS page read. $15 single / $20 double confirmed, $5 2nd vehicle (2 max). 42 sites, 28 take RVs (spurs 20-60, mostly 25-30). Flush toilets; no water (FS 'Current Conditions No Water' vs rec.gov 'water spigots'). 5 consecutive nights max, 14/yr, 12-month window, year-round. Not waterfront stands.",
+ "flags": [
+  "WATER CONFLICT: recreation.gov 'Accessible flush toilets and water spigots are provided' (and amenity 'Water Spigot') vs FS page (updated April 1, 2026) 'Current Conditions No Water' and 'Potable water is not available at this site.' Kept potable_water false (current condition).",
+  "MAX STAY: recreation.gov maxConsecutiveStay 5 nights (14 per year) - written as max_stay_nights 5; the policy row may carry a generic 14.",
+  "PHONE: empty -> (909) 866-8550 (rec.gov 'For facility specific information, please call (909) 866-8550', Mountain Top Recreation) ; FS district line is (909) 382-2851.",
+  "WEBSITE: both stored lines (rec.gov 10158400 + FS applewhite-campground) live - keep.",
+  "OHV: nearby Cajon Pass OHV areas ~20 min away; green/red-sticker vehicles barred in camp - not an OHV camp.",
+  "PIN: stored 34.259966,-117.493087 vs RV-site centroid ~34.2595,-117.4920 (~110 m) - OK. Not waterfront stands (Lytle Creek across the road beyond the picnic area)."
+ ]
+}
