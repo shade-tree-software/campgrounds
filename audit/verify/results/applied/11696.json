@@ -1,0 +1,40 @@
+{
+  "id": 11696,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.parks.ca.gov/?page_id=432 (read 2026-11-28): Current Restrictions 'Russian Gulch Lower Day use is closed due to flooding and high swells' and 'Russian Gulch campground is closed for the season and will reopen 4/2/2027 to first come first serve camping.'; 'Max trailer: 24 feet / Max camper/motorhome: 24 feet'; 'Russian Gulch has 26 standard campsites, four equestrian campsites with corrals, and one group site ... Reservations can be made from May through Labor Day ... up to six months in advance'; 'Russian Gulch's horse camp is on the northeast edge of the park, off Casper-Little Lake Road'; 'Pay Showers for registered campers available'; contact '(707) 937-0497'; 'Call the sector office for updates at (707) 937-5804'",
+    "https://www.parks.ca.gov/pages/432/files/russian_gulch_campground.pdf (campground map, 2002, schematic): sites 1-30 on one road up the canyon from the Recreation Hall; Russian Gulch Creek drawn alongside the road, site 12 between the road and the creek, sites 23-30 on the far side of the road from it",
+    "ReserveCalifornia API (read 2026-11-28): fd/citypark/namecontains/russian gulch -> PlaceId 701; search/place -> facility 646 'Campground (sites 1-30)' (39.33114513,-123.798557), 645 Group Camping Area; search/grid 646 -> 25 web-bookable units (1-17, 22, 23, 25-30), every one VehicleLength 24, Restrictions MaximumStay 7, SeasonDates false through 2027-04-29 and true from 2027-04-30; search/details 44441 (#1) 2027-05-12 Rate 45.00 Fee 8.25 'No trailers or RV's over 24 feet allowed in campground'; 44462 (#25) 2027-05-15 (Sat) Rate 45.00; amenities Electricity Hookup None, Water/Sewer Hookup No, Food Locker Yes",
+    "USGS 3DEP point elevations (epqs.nationalmap.gov, read 2026-11-28), N-S transects across the canyon at -123.8001, -123.7985 and -123.7970: the canyon floor is 40-60 m wide at 4-6 m elevation, creek low points 3.7-4.2 m with the flats beside them 1.5-2 m higher, slopes rising 15-30 m within 50 m either side",
+    "Esri World Imagery around 39.3310,-123.7995 (viewed 2026-11-28): unbroken redwood canopy over the canyon; only short stretches of the campground road visible"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 45, "nightly_high": 45, "currency": "USD", "reservation_fee": 8.25, "checked": "2026-11",
+                        "surcharges": {"weekend": 0},
+                        "note": "May 2027 nights on ReserveCalifornia: $45, the same on a Saturday, plus the $8.25 reservation fee."},
+             "source": "ReserveCalifornia API search/details units 44441 (2027-05-12) and 44462 (2027-05-15): Rate 45.00, Fee 8.25, read 2026-11-28", "method": "manual"},
+    "hookups": {"values": {"electric": 0, "water": false, "sewer": false},
+                "source": "ReserveCalifornia unit amenities (Electricity Hookup None, Water Hookup No, Sewer Hookup No), read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 26, "max_rig_ft": 24},
+              "source": "https://www.parks.ca.gov/?page_id=432 ('26 standard campsites'; 'Max trailer: 24 feet / Max camper/motorhome: 24 feet') + ReserveCalifornia ('No trailers or RV's over 24 feet allowed in campground'; 25 web units all VehicleLength 24), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"showers": true},
+                   "source": "https://www.parks.ca.gov/?page_id=432 ('Pay Showers for registered campers available'), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": false, "opens": "04-02",
+                          "note": "Closed for the 2026-27 winter; reopens April 2, 2027, first-come until the reservation season starts. The closing date is not published."},
+               "source": "https://www.parks.ca.gov/?page_id=432 ('Russian Gulch campground is closed for the season and will reopen 4/2/2027 to first come first serve camping'), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "max_stay_nights": 7,
+                           "season": {"opens": "04-30", "closes": "09-06"},
+                           "note": "Reservations May through Labor Day (ReserveCalifornia loads nights from April 30 in 2027; the close is Labor Day, September 6 in 2027); first-come outside that window while the campground is open."},
+                "source": "https://www.parks.ca.gov/?page_id=432 ('Reservations can be made from May through Labor Day'; 'reopen 4/2/2027 to first come first serve camping') + ReserveCalifornia grid 646 (SeasonDates true from 2027-04-30; MaximumStay 7), read 2026-11-28", "method": "manual"}
+  },
+  "note": "California State Parks campground 2 miles north of Mendocino, strung along Russian Gulch Creek in the redwood canyon east of Highway 1 and reached by a one-lane road under the Highway 1 bridge. The beach cove, headland trail and Devil's Punch Bowl are west of the highway; the Fern Canyon trail to a 36-ft waterfall starts at the campground's east end. The four equestrian sites are a separate horse camp on the park's northeast edge. --Claude",
+  "summary": "Parks.ca.gov page, campground map, ReserveCalifornia API and 3DEP read. 26 standard sites (25 online), 24-ft limit for trailers and motorhomes - a 23-ft rig fits; $45 any night + $8.25; no hookups, pay showers; closed for the season, reopens 2027-04-02 first-come, reservable ~May 1 - Labor Day, 7-night limit. Creekside kept with a caveat (narrow canyon floor, map + lidar; canopy-blind imagery). Horse camp is separate. Pin ~150 m from the RC facility point, no move.",
+  "flags": [
+    "FIT (tight): 'Max trailer: 24 feet / Max camper/motorhome: 24 feet' and RC 'No trailers or RV's over 24 feet allowed in campground' - a 23-ft rig fits with a foot to spare.",
+    "WATERFRONT (creekside kept, judgement call): the 2002 State Parks map draws Russian Gulch Creek right beside the campground road with site 12 between the road and the creek; sites 23-30 sit across the road from it on the map. Imagery is canopy-blind. 3DEP transects show the whole campground on a canyon floor only 40-60 m wide, the flats 1.5-2 m above the creek bed with the creek 10-40 m from any point on the floor, so an easy walk down to the creek (the creekside test) holds for every site, and site 12 has nothing between it and the creek. The creek is far under 30 m wide. If AWH wants on-water named sites seen on imagery, there are none to see under the redwoods, and the value would go down to not waterfront.",
+    "STATUS: campground 'closed for the season and will reopen 4/2/2027' (ordinary seasonal close, written as season opens 04-02; no closing date published). The lower day-use area is 'closed due to flooding and high swells' and part of the Fern Canyon trail is closed - not the campground.",
+    "HORSE: 'four equestrian campsites with corrals' are a separate horse camp 'on the northeast edge of the park, off Casper-Little Lake Road', not in the main loop - no horse-rule issue.",
+    "PHONE: stored 707-937-5804 is the sector office ('Call the sector office for updates at (707) 937-5804'); the park page's contact line is (707) 937-0497. Either is official; no change needed. Websites current.",
+    "UNSOURCED: flush_toilets true (from the old note) - the park page lists 'Restrooms' only; left as it is."
+  ]
+}

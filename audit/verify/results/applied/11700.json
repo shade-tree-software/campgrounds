@@ -1,0 +1,36 @@
+{
+  "id": 11700,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.parks.ca.gov/?page_id=639 (read 2026-11-28): Current Restrictions 'Mecca Beach Campground is currently closed for maintenance repairs. It is unknown when the campground will reopen. The main campground remains open and available for camping and day use activities.'; 'Bombay Beach Campground is closed.'; 'Max trailer: 35 feet / Max camper/motorhome: 35 feet'; Camping Fees 'Full/Partial Hookup Campsite: $30.00 per night / Developed Tent Campsite: $20.00 per night / Primitive Campsite: $10 per night ... Senior Citizen (age 62 and over) Campsite Discount: $2 off per night / Extra Vehicle Fee: $7.00 per night / RV Dump Fee: $7'; 'Varner Harbor is closed to vessel access ... you may access the Sea by wheeling or carrying your non-motorized vessel ... across the beach directly to the water ... At no time are visitors permitted to drive vehicles on the beach'; contact '(760) 393-3052'; facilities 'RV/Trailer Campsites w/Hookups', 'RV Dump Station', 'Restrooms / Showers'",
+    "ReserveCalifornia API (read 2026-11-28): PlaceId 704 'Salton Sea SRA'; facility 918 'Mecca Beach Campground (sites 106-159)' (33.492868,-115.903423), Available False; search/grid 918 2027-02-10..12 -> 52 units (106-141, 144-159), every night blocked; 44 type 4303 at VehicleLength 35 and 8 type 4324 (119-122, 138-141) at 30-35; search/details 44481 (#106) 2027-02-10 and 2027-02-13 (Sat) Rate 20.00 Fee 8.25, amenities Electricity none listed, 'Water Hookup: No', 'Sewer Hookup: No', 'Shower Type: Free', 'Toilet Type: Flushing', Pad Length 30; 52733 (#119) 2027-02-13 Rate 30.00, 'Electricity Hookup: Amps 50', 'Water Hookup: Yes', 'Sewer Hookup: Yes', Pad Length 35; Restrictions MaximumStay 30",
+    "Esri World Imagery around 33.4915,-115.9020 (900 m frame, viewed 2026-11-28): two paved RV rows SW of CA-111; west of the western row a ~60 m strip of desert scrub then a broad white salt/playa beach; the Salton Sea's open water ~200-250 m from the nearest pads"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 20, "nightly_high": 30, "currency": "USD", "reservation_fee": 8.25, "checked": "2026-11",
+                        "surcharges": {"full_hookup": 10, "weekend": 0},
+                        "extra_vehicle": {"included": 1, "amount": 7, "per": "night"},
+                        "note": "February 2027 nights on ReserveCalifornia: no-hookup sites $20, the eight full-hookup sites $30, the same on a Saturday, plus the $8.25 reservation fee (every night is blocked while the campground is closed). Campers 62 and over get $2 off a night; the RV dump costs $7."},
+             "source": "ReserveCalifornia API search/details 44481 (2027-02-10, 2027-02-13: Rate 20.00) and 52733 (2027-02-13: Rate 30.00), Fee 8.25 + https://www.parks.ca.gov/?page_id=639 Camping Fees, read 2026-11-28", "method": "manual"},
+    "hookups": {"values": {"electric": 50, "water": true, "sewer": true},
+                "source": "ReserveCalifornia unit 52733 (#119, one of the eight type-4324 sites 119-122/138-141): 'Electricity Hookup: Amps 50', 'Water Hookup: Yes', 'Sewer Hookup: Yes', read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 52, "max_rig_ft": 35},
+              "source": "ReserveCalifornia grid facility 918 (52 units, 106-159 less 142-143; VehicleLength 30-35) + https://www.parks.ca.gov/?page_id=639 ('Max trailer: 35 feet / Max camper/motorhome: 35 feet'), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"showers": true, "flush_toilets": true},
+                   "source": "ReserveCalifornia unit amenities ('Shower Type: Free', 'Toilet Type: Flushing') + https://www.parks.ca.gov/?page_id=639 ('Restrooms / Showers'), read 2026-11-28", "method": "manual"},
+    "status": {"values": {"operating": "temporarily_closed", "reopens": "unknown",
+                          "note": "Closed for maintenance repairs; State Parks says it is unknown when it will reopen. The Headquarters campground stays open."},
+               "source": "https://www.parks.ca.gov/?page_id=639 ('Mecca Beach Campground is currently closed for maintenance repairs. It is unknown when the campground will reopen.') + ReserveCalifornia facility 918 Available False, every night blocked, read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "max_stay_nights": 30},
+                "source": "ReserveCalifornia facility 918 Restrictions (MinimumStay 1, MaximumStay 30), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Salton Sea SRA's southern campground, about a mile south of Headquarters off CA-111 on the sea's northeast shore, below sea level. Two paved rows behind a broad salt and playa beach that the receding sea has left; boats are carried across the beach (no driving on it). --Claude",
+  "summary": "Parks.ca.gov page and ReserveCalifornia API read. Mecca Beach is CLOSED for maintenance repairs, reopening unknown (status written). 52 sites (stored 109 was the whole SRA), 44 no-hookup at $20 and 8 full-hookup 50 A at $30, 35-ft limit; flush toilets, free showers; 30-night limit. Hookups 0 -> 50/water/sewer. Waterfront: recommend lakefront -> lakeview (open water ~200-250 m across the playa). Phone empty -> (760) 393-3052. Pin inside the east row, no move.",
+  "flags": [
+    "STATUS: 'Mecca Beach Campground is currently closed for maintenance repairs. It is unknown when the campground will reopen.' Written as temporarily_closed, reopens unknown; ReserveCalifornia shows every 2027 night blocked. The SRA's Headquarters campground (11699) is open; 'Bombay Beach Campground is closed' (not in the DB).",
+    "WATERFRONT (recommend lakefront -> lakeview): on Esri imagery the nearest pads (western row) sit ~200-250 m from the Salton Sea's open water across scrub and a broad white salt/playa beach. The stored evidence measured to a 'beach berm' and ignored the playa as drawdown, but the curation precedent for a receding inland sea (p3-648, Salton) is that there is no high-water line to measure to, so the playa is distance - far past the ~50 m bound. The view across the open playa is unobstructed, so lakeview. Replacement evidence: 'Esri imagery 2026-11-28: Mecca Beach western row ~200-250 m from the Salton Sea's open water across scrub and salt/playa (receding sea, no high-water line) -> lakeview, not lakefront.'",
+    "SITES/HOOKUPS: stored count 109 (note prose) was the SRA total; Mecca Beach is 52 units (106-159 less 142-143) on ReserveCalifornia. Stored electric 0 / water false / sewer false was wrong: sites 119-122 and 138-141 have 50 A, water and sewer.",
+    "PHONE: stored empty -> (760) 393-3052 (park contact on parks.ca.gov). Websites current.",
+    "UNSOURCED: dump true (old note) - the park lists an 'RV Dump Station' and a $7 dump fee for the SRA but does not say it is at Mecca Beach; left as it is."
+  ]
+}

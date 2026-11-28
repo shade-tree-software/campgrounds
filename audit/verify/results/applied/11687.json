@@ -1,0 +1,33 @@
+{
+  "id": 11687,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.parks.ca.gov/?page_id=630 (read 2026-11-28): Current Restrictions only 'Thornhill Broome Campground in Point Mugu State Park will be closed beginning 10/8/26 due to high tide' (not Sycamore Canyon); 'Sycamore Canyon Campground - Trailer: Up to 31 Feet / Camper/Motorhome: Up to 31 Feet'; 'Trailer Height Alert: The maximum Trailer Height at this park is 13'6\"'; 'Showers: The park has only token-operated showers. The token machines accept ONLY one dollar bills.'; facilities 'RV Dump Station', 'Restrooms / Showers'; contact '(310) 457-8144'; red-flag protocol (March 2026 order 915-25-11 closes trails, fire roads and areas 'beyond vehicle accessible designated campgrounds' during Red Flag Warnings - not the campground)",
+    "https://www.parks.ca.gov/pages/630/files/PtMaguCampgroundHIPDF051111.pdf (Sycamore Canyon campground sheet, read 2026-11-28): '9000 W. Pacific Coast Highway, Malibu, CA 90265, (310) 457-8143'; 'CAMPING FEE covers one vehicle and one legally towed in vehicle'; 'CAMPSITE OCCUPANCY is a maximum of eight people ... Limit 30 days per calendar year'",
+    "ReserveCalifornia API (read 2026-11-28): PlaceId 694; facility 624 'Sycamore Campground' (34.0730870,-119.014733); search/grid 624 2027-05-12..16 -> 49 web units SC1-SC57 (gaps), every one VehicleLength 31; Restrictions MaximumStay 15; search/details 52208 (#SC1) 2027-01-13, 2027-05-12 and 2027-05-15 (Sat) Rate 45.00, Fee 8.25, 'Hot water in restrooms only. Dump station available. Of 3 vehicles, 1 is included in fee.'; amenities Water/Sewer Hookup No, 'Shower Type: Pay & Token', 'Toilet Type: Flushing', Pad Length 31"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 45, "nightly_high": 45, "currency": "USD", "reservation_fee": 8.25, "checked": "2026-11",
+                        "surcharges": {"weekend": 0},
+                        "extra_person": {"max_people": 8},
+                        "note": "January and May 2027 nights on ReserveCalifornia: $45, the same on a Saturday, plus the $8.25 reservation fee."},
+             "source": "ReserveCalifornia API search/details 52208 (2027-01-13, 2027-05-12, 2027-05-15: Rate 45.00, Fee 8.25), read 2026-11-28", "method": "manual"},
+    "hookups": {"values": {"electric": 0, "water": false, "sewer": false},
+                "source": "ReserveCalifornia unit 52208 amenities (no electricity listed, Water Hookup No, Sewer Hookup No), read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"max_rig_ft": 31},
+              "source": "https://www.parks.ca.gov/?page_id=630 ('Trailer: Up to 31 Feet / Camper/Motorhome: Up to 31 Feet') + ReserveCalifornia (all 49 units VehicleLength 31), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"flush_toilets": true, "showers": true, "dump": true},
+                   "source": "ReserveCalifornia unit details ('Toilet Type: Flushing', 'Shower Type: Pay & Token', 'Dump station available.') + https://www.parks.ca.gov/?page_id=630 (token showers), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "max_stay_nights": 15},
+                "source": "ReserveCalifornia facility 624 Restrictions (MinimumStay 1, MaximumStay 15), read 2026-11-28", "method": "manual"}
+  },
+  "note": "California State Parks campground in Point Mugu State Park, in the mouth of Big Sycamore Canyon on the inland side of Pacific Coast Highway, about a quarter mile from Sycamore Cove beach. Sites sit among oaks and sycamores; a 13 ft 6 in height limit applies in the park. Showers take $1 tokens (bills only). Trails and fire roads close during Red Flag Warnings. --Claude",
+  "summary": "Parks.ca.gov page, campground sheet and ReserveCalifornia API read. Open, no restriction on Sycamore Canyon (Thornhill Broome is the closed one). $45 any night + $8.25, no hookups, 31-ft limit, 13 ft 6 in height limit; flush toilets, token showers, dump; 15-night limit (30 days per calendar year). 49 web units SC1-SC57 vs stored 58 (left). Not waterfront kept (PCH between camp and shore). Pin ~120 m from RC point, no move. Phone variant noted.",
+  "flags": [
+    "WATERFRONT: not waterfront kept - Pacific Coast Highway lies between the campground and Sycamore Cove beach, which rules out the coastal values.",
+    "SITES: stored count 58 is from note prose; ReserveCalifornia sells 49 web units numbered SC1-SC57 with gaps. Left unwritten - no source states a total.",
+    "PHONE: stored 310-457-8143 matches the campground sheet; the park page's contact line is (310) 457-8144. Either is official. Websites current.",
+    "STATUS: open. Thornhill Broome Campground (same park) is 'closed beginning 10/8/26 due to high tide'. Red Flag Warnings close trails and fire roads, not the campground (order 915-25-11).",
+    "BOOKING: RC MaximumStay 15 per stay; the campground sheet adds a 'Limit 30 days per calendar year'."
+  ]
+}

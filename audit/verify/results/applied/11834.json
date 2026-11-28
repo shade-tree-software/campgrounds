@@ -1,0 +1,34 @@
+{
+  "id": 11834,
+  "checked": "2026-11-28",
+  "sources": [
+    "http://www.trinitycountyfair.com/ (https fails the TLS handshake; plain http answers 200, read 2026-11-28): 'Campground Assistance please see the camp host in site 103 or call 530-364-7664'; '2027 Trinity County Fair Dates July 22-25, 2027'; '6000 Hwy 3, Hayfork, CA 96041'; 'office hours 10:00 am - 3:00 pm Tuesday - Thursday / Phone: (530) 628-5223'; links '2026 Camping Fees' and '2027 Camping Application'",
+    "2026 Camping Fees PDF (nebula.wsimg.com/d4c57086be457ccebf456cbfaeb18fec, read 2026-11-28): '2026 Campground Pricing' DAY / WEEK / MONTH: Full Hook-Up $40.00 / $200.00 / $500.00; Electric Hook-Up 30.00 / $150.00 / $400.00; No Hook-Up $20.00 / $100.00 / $300.00 (each shown as base + tax); '*4 Campers included in RV / Additional Campers: $10.00 each'; '2 vehicles per site'; 'Shower - $10.00'; 'Sewer Dump - $20.00'; 'Day Use Fee - $20.00'",
+    "2027 Camping Application (.docx, nebula.wsimg.com/93513c4dd1885be4743586c8840380ff, read 2026-11-28): 'RV & TENT REGISTRATION FORM' with 'TYPE OF STAY: RV FULL HOOK UP / RV ELECTRIC ONLY / TENT' and a deposit (Cash ($100)); rules: 'The Trinity County Fairground RV and Tent Campgrounds are intended as a Campground for vacationers and monthly camping, not a RV/Trailer storage area. Monthly residence is allowed, due to the lack of housing in the Hayfork area'; 'All Visitors and/or current occupants, tenants and/or residents will be required to either vacate the fairgrounds or vacate to an alternate location during Fair time ... (Any remaining campgrounds available after the above mentioned have been assigned will be rented on a first come, first served basis)'; 'The RV site fee entitles camper to a single RV space, household trash disposal and use of restrooms and coin-operated laundry facilities'; 'Rent is due on the 1st or by the 5th of every month'; 'Open fires are not allowed'; 'Quiet time is from 10pm to 8am'; 'Campers in the South Campground must use the South Entrance, Campers in the North Campground must use the North Entrance'",
+    "Esri World Imagery 40.5430,-123.1898 (600 m frame, viewed 2026-11-28): angled gravel RV rows on the south side of the fairgrounds beside the stored pin, more RV parking toward the north; no water"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 20, "nightly_high": 40, "currency": "USD", "checked": "2026-11",
+                        "surcharges": {"full_hookup": 20},
+                        "extra_person": {"included": 4, "amount": 10, "per": "night"},
+                        "note": "2026 day rates: no hookups $20, electric $30, full hookups $40, tax included; also sold by the week ($100-200) and month ($300-500). Four campers are included per RV, $10 each beyond. Showers cost $10 for non-campers; dumping $20."},
+             "source": "Trinity County Fair '2026 Campground Pricing' PDF (DAY column $20.00 / 30.00 / $40.00; 'Additional Campers: $10.00 each') + 2027 rules ('$10.00 per person per shower fee for non-campers'), read 2026-11-28", "method": "manual"},
+    "hookups": {"values": {"electric": null, "water": true, "sewer": true},
+                "source": "2026 Campground Pricing (Full Hook-Up, Electric Hook-Up, No Hook-Up rates) + 2027 rules ('All wastewaters must run into the sewer line'), read 2026-11-28; amperage unpublished", "method": "manual"},
+    "facilities": {"values": {"showers": true, "laundry": true, "dump": true},
+                   "source": "2027 Camping Application rules ('use of restrooms and coin-operated laundry facilities'; 'Showers are for the use of registered campers only') + 2026 pricing ('Sewer Dump - $20.00'), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "platform": "phone",
+                           "note": "Register with the fair office (Tue-Thu 10-3) using the camping application, with a deposit; the camp host in site 103 handles arrivals. During the late-July fair, campers and residents must move or leave so fair participants can camp; sites left over are first-come."},
+                "source": "http://www.trinitycountyfair.com/ (office hours, camp host) + 2027 Camping Application rules, read 2026-11-28", "method": "manual"}
+  },
+  "note": "RV and tent campground at the Trinity County Fairgrounds in Hayfork, a mountain valley town on CA-3, in North and South gravel lots with their own entrances. Sold by the day, week or month; monthly residents live here, given the local housing shortage. During the late-July fair everyone must move or leave so fair participants can camp. No open fires. --Claude",
+  "summary": "Fair site (http only), 2026 fee sheet, 2027 camping application/rules and imagery read. Day rates are posted ($20 dry / $30 electric / $40 full hookups), so ordinary nights are sold, but the park is openly also monthly housing ('Monthly residence is allowed'; rent due the 1st) - LONG-STAY drop candidate for AWH, nightly share unmeasurable. Booking by phone/application. Phone empty -> (530) 628-5223. Website: https fails, http works. Not waterfront kept; pin on the South rows, no move.",
+  "flags": [
+    "DROP CANDIDATE (long-stay / residential, AWH call): 'intended as a Campground for vacationers and monthly camping ... Monthly residence is allowed, due to the lack of housing in the Hayfork area'; the rules speak of 'occupants, tenants and/or residents' and 'Rent is due on the 1st or by the 5th of every month', and registration takes an application with a deposit. Against that, a day rate is posted for every site type ($20/$30/$40), and the site sells to 'vacationers'. The nightly share cannot be measured - no booking engine or site list. Ownership is local (fair association), so no price gate; Google rating not taken.",
+    "FAIRGROUNDS NIGHTS: day rates shown outside events. During the fair (July 22-25, 2027) residents and campers must 'vacate the fairgrounds or vacate to an alternate location'; leftover sites are first-come.",
+    "PHONE: empty -> (530) 628-5223 (fair office, Tue-Thu 10-3); the camp host's 530-364-7664 is for arrivals.",
+    "WEBSITE: stored https://www.trinitycountyfair.com fails the TLS handshake (curl exit 60, certificate); http://www.trinitycountyfair.com/ works - suggest the http URL.",
+    "BOOKING: stored platform operator -> phone (no online booking; an application to the office).",
+    "HOOKUPS: amperage unpublished (electric left null); full-hookup and electric-only sites exist."
+  ]
+}

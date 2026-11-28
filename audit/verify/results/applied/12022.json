@@ -1,0 +1,36 @@
+{
+  "id": 12022,
+  "checked": "2026-11-28",
+  "sources": [
+    "NPS API developer.nps.gov/api/v1/campgrounds?parkCode=deva (read 2026-11-28), 'Stovepipe Wells Campground' (36.60664,-117.14776): 'Open seasonally, typically late fall through mid-to-late April. First-come, first-served campground located at sea level. Fee is paid at the pay station at the front of the campground. Campground is next to the Stovepipe Wells general store, ranger station, and a privately operated RV park'; reservationInfo 'All sites are first come, first served'; numberOfSitesReservable 0, FCFS 190; campsites totalSites 190, tentOnly 28, electricalHookups 0; fees '$18.00 Standard Campsite Rate per night' and '$9.00 Reduced rate for Senior and Access pass holders', paid by card at the fee machine; amenities 'Flush Toilets - seasonal', showers 'None', 'dumpStation: Yes - seasonal', 'potableWater: Yes - seasonal', 'campStore: Yes - year round'; rvInfo 'The sites are very narrow and somewhat short.', rvMaxLength 0; accessRoads 'Unpaved Roads - All vehicles OK in good weather'; operatingHours exception 'Closed for Summer' 2027-04-20..2027-10-14; regulations '1 recreational vehicle with tow, 2 cars, or 4 motorcycles. 8 people per site. Stay limited to 30 days. No holding or reserving sites.'; phone 760-786-3200",
+    "NPS API alerts?parkCode=deva (read 2026-11-28): no alert for the campground",
+    "https://www.nps.gov/deva/planyourvisit/stovepipe-wells-campground.htm (200, page shell rendering the API record, read 2026-11-28); stored https://www.nps.gov/deva/planyourvisit/campgrounds.htm answers 404",
+    "Esri World Imagery 36.6056,-117.1462 (800 m frame) and 36.6080,-117.1475 (440 m frame), viewed 2026-11-28: the campground is the large gravel lot north of CA-190 behind the general store, vehicles clustered around ~36.6072,-117.1479 and along the lot's north edge; the stored pin sits on village staff housing south of the hotel; desert, no water"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 18, "nightly_high": 18, "currency": "USD", "checked": "2026-11",
+                        "note": "$18 a night, $9 with a Senior or Access pass, paid by card at the fee machine at the campground entrance."},
+             "source": "NPS API campgrounds?parkCode=deva, Stovepipe Wells fees, read 2026-11-28", "method": "manual"},
+    "hookups": {"values": {"electric": 0, "water": false, "sewer": false},
+                "source": "NPS API campsites.electricalHookups 0, read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 190},
+              "source": "NPS API campsites.totalSites 190 (28 tent-only), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"flush_toilets": true, "showers": false, "potable_water": true, "dump": true, "camp_store": true},
+                   "source": "NPS API amenities ('Flush Toilets - seasonal', showers 'None', 'Yes - seasonal' potable water and dump station, camp store 'Yes - year round'), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": false, "opens": "10-15", "closes": "04-19",
+                          "note": "Closed for the summer heat; the 2027 closure runs April 20 - October 14, and the dates shift year to year ('typically late fall through mid-to-late April')."},
+               "source": "NPS API operatingHours (exception 'Closed for Summer' 2027-04-20..2027-10-14; 'Open from late fall through mid-to-late April. Closed seasonally during extreme heat.'), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": false, "fcfs": "always", "max_stay_nights": 30},
+                "source": "NPS API ('All sites are first come, first served'; numberOfSitesReservable 0; 'Stay limited to 30 days. No holding or reserving sites.'), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Death Valley National Park campground at sea level in Stovepipe Wells Village: a flat, open gravel lot behind the general store, across CA-190 from the hotel, where pool and shower passes are sold. The sites are narrow and somewhat short. The village's separate private RV park has hookups. --Claude",
+  "summary": "NPS API (campground record, alerts) and imagery read. 190 first-come sites (28 tent-only), $18 ($9 Senior/Access), no hookups; seasonal flush toilets, water and dump (stored water/dump false were wrong); 30-day limit; closed summers (2027: Apr 20 - Oct 14). PIN MOVE ~410 m to the lot. Website 404 -> the NPS campground page. Phone current.",
+  "flags": [
+    "PIN MOVE (~410 m): stored 36.60450,-117.14470 is on village staff housing south of the hotel; the campground is the gravel lot north of CA-190 behind the general store, ~36.6072,-117.1479 (NPS API point 36.60664,-117.14776 is its entrance, ~55 m south).",
+    "FIT (unclear, keep): NPS says 'The sites are very narrow and somewhat short' and posts no RV length (rvMaxLength 0); trailers and RVs are allowed and it is an open gravel lot - a 23-ft rig should fit, length unpublished.",
+    "FACILITIES: stored potable_water false and dump false contradicted - NPS lists both 'Yes - seasonal' plus seasonal flush toilets; no showers (pay showers at the private resort).",
+    "WEBSITE: https://www.nps.gov/deva/planyourvisit/campgrounds.htm (404) -> https://www.nps.gov/deva/planyourvisit/stovepipe-wells-campground.htm. Phone 760-786-3200 current.",
+    "STATUS: open now (late fall season); no alert.",
+    "LEAD: the privately run Stovepipe Wells RV park (hookups, part of the Stovepipe Wells Village resort) is not in campgrounds.json - name only, not vetted."
+  ]
+}

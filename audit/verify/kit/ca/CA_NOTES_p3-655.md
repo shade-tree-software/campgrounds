@@ -1,0 +1,12 @@
+# p3-655 notes
+- 11694 done: bayfront->coastal walk rec; count 67; phone (805) 968-1033
+- 11998 done: rec.gov $32 vs FS $38 flag; phone/website flags; not wf kept
+- 11696 done: creekside kept w/ caveat (map+3DEP); 24 ft; reopens 4/2/2027
+- 11700 done: CLOSED maintenance (status); lakefront->lakeview rec; 52 sites; 50A FHU x8; phone
+- 11704 done: lakefront kept w/ caveat (~40-60 m, premium SL3..22 inferred); 51 sites; 30A E/W
+- 11818 done: pin move 460m; $55 walk-up yr-round; 32 sites; phone
+- 12022 done: pin move 410m; season 10-15..04-19; website 404; lead SPW RV park
+- 11687 done: open; no changes of note; 49 web units; max 15
+- 11830 done: $48-86 nightly, 21-day cap, CampLife unread (WAF)
+- 11834 done: residential/monthly drop candidate; day rates $20-40; phone
+- 12361 done: lakeview kept ~180 m; 2027 fees 30/40; S loop winter closed; phone

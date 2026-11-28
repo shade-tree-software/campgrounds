@@ -1,0 +1,39 @@
+{
+  "id": 12361,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/233655 (read 2026-11-28): 'TULE', facility point 36.0802778,-118.9022222; facility_phone '559-784-0215'; Contact Info 'For local information, please call (559) 783-9200 or call (559) 784-0215 for general information.'; Facilities 'The campground is open year round and offers 103 sites, several of which have electric hookups. Flush toilets, showers, drinking water and a dump station are provided. Playgrounds and boat ramps are located on-site ... Campground gates are closed from 10p.m. to 6 a.m.'; Natural Features 'The campground sits on the northeastern shore of the lake, in an area dotted with sparse stands of trees. Shade is limited'; rules maxStay 14 nights 'Rolling 30 Days', militaryDiscount 1; notices 'Maximum of 4 [vehicles] no exceptions', 'Only one camping unit (motorhome, trailer, etc.) per campsite.'",
+    "https://www.recreation.gov/api/camps/campgrounds/233655/rates (read 2026-11-28): 2026 STANDARD ELECTRIC $30 / STANDARD NONELECTRIC $20 per night, weekend 0; future_fees effective 2027-01-01: ELECTRIC $40, NONELECTRIC $30",
+    "recreation.gov search/campsites catalog asset_id 233655 (read 2026-11-28): 101 sites (NTUL 49, STUL 52), 23+ with 'Electric Hookup'/'Electricity Hookup' 50, 'Water Hookup: Yes' on all 101, driveway lengths 34-104 ft, max length 30-80 ft (2 sites at 30, the rest 40+), 9 sites not reservable online; per-site coordinates 36.07516-36.08412, -118.90320 to -118.89769",
+    "recreation.gov availability month API (read 2026-11-28): December 2026 and January 2027 every STUL (South Tule) site 'Closed', NTUL (North Tule) open; April 2027 STUL open from 2027-04-01 (50 Available, 2 Not Reservable); July 2027 not yet released",
+    "Esri World Imagery 36.0795,-118.9030 (1.3 km frame) and 36.0775,-118.9040 (440 m frame) with the rec.gov site points, viewed 2026-11-28: North Tule on the bench east of the boat-ramp arm, South Tule's pull-outs on the east side of the south loop with the day-use/picnic area, its road and the boat-ramp lot between them and the shore; the westmost sites (080, 082, 084 at ~36.0770,-118.9031) ~180 m from the vegetated high-water line across that day-use area, North Tule's 001-009 ~200 m; the lake was drawn down well below that line when imaged",
+    "https://www.spk.usace.army.mil/Locations/Sacramento-District-Parks/Success-Lake/ answered 403 (bot wall); the Wayback capture of 2026-09-19 carries no campground detail"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 30, "nightly_high": 40, "currency": "USD", "checked": "2026-11",
+                        "surcharges": {"electric": 10, "weekend": 0},
+                        "note": "From January 1, 2027 on recreation.gov: $30 a night without electric, $40 with (2026: $20 and $30). No weekend premium."},
+             "source": "https://www.recreation.gov/api/camps/campgrounds/233655/rates (future_fees effective 2027-01-01: STANDARD NONELECTRIC 30, STANDARD ELECTRIC 40), read 2026-11-28", "method": "manual"},
+    "hookups": {"values": {"electric": 50, "water": true, "sewer": false},
+                "source": "recreation.gov campsite catalog (Electric Hookup 50 on 23+ sites; Water Hookup Yes on all 101; no sewer attribute), read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 101, "max_rig_ft": 80},
+              "source": "recreation.gov campsite catalog (101 sites; max length up to 80 ft) + facility description ('103 sites'), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"flush_toilets": true, "showers": true, "potable_water": true, "dump": true},
+                   "source": "recreation.gov facility description ('Flush toilets, showers, drinking water and a dump station are provided'), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": true,
+                          "note": "North Tule is open all year; the South Tule loop closes for the winter (closed through December-March, open from April 1 in 2027)."},
+               "source": "recreation.gov facility description ('open year round') + availability month API (STUL Closed Dec 2026 - Jan 2027, open from 2027-04-01), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/233655", "fcfs": "some_sites", "max_stay_nights": 14,
+                           "note": "14 nights in any rolling 30 days. A handful of sites are not reservable online and go first-come. Gates close 10 p.m. to 6 a.m."},
+                "source": "recreation.gov facility rules (maxStay 14 'Rolling 30 Days') + catalog (9 sites not reservable) + availability ('Not Reservable' sites), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Corps of Engineers campground on the northeastern shore of Success Lake, 8 miles east of Porterville, in two loops (North and South Tule) on a bench above the lake, with sparse trees and little shade. Paved spurs, many long pull-throughs; boat ramps and a day-use area on site. --Claude",
+  "summary": "rec.gov facility, rates, catalog and availability APIs plus imagery read (USACE page 403). 101 sites (description says 103), 50 A electric on ~23, water at every site, no sewer; $20/$30 now, $30/$40 from 2027-01-01; 14 nights per rolling 30 days; South Tule loop closed in winter. Lakeview kept (nearest sites ~180-200 m from the high-water line across day-use ground). Phone empty -> 559-784-0215. Pin is rec.gov's facility point, ~160 m from the site centroid, no move.",
+  "flags": [
+    "WATERFRONT (lakeview kept): with rec.gov's per-site points on Esri imagery, the westmost South Tule sites (080, 082, 084, ~36.0770,-118.9031) sit ~180 m from the vegetated high-water line, with the day-use/picnic area, its road and the boat-ramp lot between; North Tule's front row (001-009) is ~200 m back on the bench. No site comes near 50 m even at full pool. The bench overlooks the lake across open ground, so lakeview holds.",
+    "FEES: rec.gov raises rates on 2027-01-01 ($20/$30 -> $30/$40); the new figures are written.",
+    "SEASON: South Tule (52 sites) shows 'Closed' through December 2026 - January 2027 and opens 2027-04-01; North Tule open year-round.",
+    "SITES: catalog 101, description '103 sites'; written 101.",
+    "PHONE: empty -> 559-784-0215 (rec.gov general information; (559) 783-9200 for local information). USACE Success Lake page 403 to plain requests; websites otherwise current."
+  ]
+}
