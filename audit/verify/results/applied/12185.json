@@ -1,0 +1,85 @@
+{
+ "id": 12185,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10220612 (read 2026-11-28): description '23 RV sites with full hookups ... on the northern side of Meeks Creek. Several are pull through and can accommodate up to 60 feet of tow vehicle and RV', 'Hot private shower facilities are available with purchase of tokens', 'public restrooms with flush toilets'; notices ('Nightly price for all sites and buildings is the total of the down payment and the remaining nightly fee', 'Campsites at our South Meeks Bay Campground are TENT-ONLY sites. No RVs or trailers are allowed', 'Generators are NOT to be used during your stay', 'NO PETS ARE ALLOWED ANYWHERE AT THE RESORT', 'operated on National Forest Service Land by the Washoe Tribe of Nevada & California under a special use permit'); rules maxConsecutiveStay 14, minConsecutiveStay 2 (soft), reservationWindow 11 Months; facility_phone 530-525-6946",
+  "https://www.recreation.gov/api/camps/campgrounds/10220612/rates (read 2026-11-28): 2027 Peak Season 2027-05-09..2027-10-24 'RV, Full Hookup' $47.50, 'Additional Vehicle' $10, 'North Tent Site' $35, 'Tent, Non-electric' $30; 2026 off-peak RV $47.50",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10220612 (catalog, read 2026-11-28): 94 sites, 23 RV ELECTRIC (RV 1-23): electric '15/30/50' on 20, 30 on RV 3/16, 50 on RV 1; water + sewer on 22 (RV 3 water only); driveway 60 ft on most, RV 1 30 ft, RV 2 35 ft; pull-through RV 8, 14, 15 (RV 16 'DriveThru' fee template)",
+  "https://www.recreation.gov/api/camps/availability/campground/10220612/month (Sep-Nov 2026, read 2026-11-28): RV sites listed through 2026-10-10, none in November",
+  "https://meeksbayresort.com/ and /rv-tents/ (operator, read 2026-11-28): phone 530-525-6946 / 877-326-3357; RV page still shows 2019 rates and dates (stale, not used)",
+  "Esri World_Imagery around the stored pin (read 2026-11-28)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 47.5,
+    "nightly_high": 47.5,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 10,
+     "per": "night"
+    },
+    "note": "recreation.gov rate table for the RV full-hookup sites, peak and off-peak alike; a down payment is taken at booking and the balance makes up the nightly price, plus taxes."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10220612/rates ('RV, Full Hookup' $47.50 in the 2027 Peak Season and 2026 off-peak; 'Additional Vehicle' $10) + notice ('Nightly price ... is the total of the down payment and the remaining nightly fee'; rules hasTaxes), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 23,
+    "max_rig_ft": 60,
+    "pull_through": true
+   },
+   "source": "recreation.gov description ('23 RV sites with full hookups ... Several are pull through and can accommodate up to 60 feet') + campsite catalog (RV 1-23; driveways to 60 ft; pull-through RV 8/14/15), read 2026-11-28",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "recreation.gov campsite catalog (electric '15/30/50' on 20 RV sites and 50 on RV 1; water and sewer on 22 of 23), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "showers": true,
+    "potable_water": true
+   },
+   "source": "recreation.gov description ('Hot private shower facilities ... tokens', 'public restrooms with flush toilets') + amenities ('Drinking Water'), read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "window_opens_days": 330,
+    "min_stay": [
+     {
+      "nights": 2,
+      "applies": "always"
+     }
+    ],
+    "max_stay_nights": 14,
+    "note": "recreation.gov opens bookings 11 months ahead. The two-night minimum is marked soft, so it may be relaxed for a same-day booking. A non-refundable down payment is charged at booking."
+   },
+   "source": "recreation.gov facility rules (reservationWindow 11 Months, minConsecutiveStay 2 'soft', maxConsecutiveStay 14) + notice ('The down payment is non-refundable'), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "Washoe Tribe-run resort on Lake Tahoe's west shore (Forest Service land), with lodges, cabins, a general store and a sandy beach. The RV sites are under pines north of Meeks Creek; the 40 tent sites south of the creek take no RVs or trailers. No pets anywhere at the resort, and generators are not allowed except in a power outage. --Claude",
+ "summary": "recreation.gov facility/rates/catalog/calendar + operator site + imagery read. RV full hookup $47.50 (was 32.5/37.5), extra vehicle $10; 23 RV sites to 60 ft, some pull-through; 50 A (was 30), W/S; flush toilets, token showers, water; rec.gov 11-month window, 2-night soft minimum, 14 max. Season not stated (2026 calendar ran to Oct 10; 2027 peak rate season May 9-Oct 24). Lakeview kept; pin in the RV area. Phone added.",
+ "flags": [
+  "ELECTRIC: stored 30 (RIDB-derived 2026-09-18) -> 50. The current catalog lists '15/30/50' on 20 of the 23 RV sites and 50 on RV 1; these are bookable RV sites, not host pads.",
+  "FEES: stored 32.5/37.5 -> 47.50; the rate table's 'RV, Full Hookup' is $47.50 in every current season. The notice says the nightly price is 'the total of the down payment and the remaining nightly fee'. $47.50 is read as the full nightly rate, but if it is only part, the total could be higher; under the $50 gate either way only if it is the whole price. Federal concession, not private.",
+  "SEASON: not written. No page states the campground's season; the 2026 rec.gov calendar listed RV sites through 2026-10-10, and the 2027 rate table has one Peak Season 2027-05-09..2027-10-24. The operator's RV page still shows 2019 dates.",
+  "PHONE: empty -> 530-525-6946 (recreation.gov facility_phone and the operator site); rec.gov's description also gives (530) 214-9422 for facility questions.",
+  "WEBSITE: keep the rec.gov page; the operator site https://meeksbayresort.com/ is live but its RV page is stale (2019 rates), so it is not proposed.",
+  "WATERFRONT: 'lakeview' kept. The stored pin is under pine canopy ~70 m behind the open day-use beach and ~120 m from the waterline; the RV loop's lake-side edge is screened by trees with the used beach strip between. View at most, no on-water value.",
+  "OTHER: 'NO PETS ARE ALLOWED ANYWHERE AT THE RESORT' and no generators - not curation criteria, put in the note."
+ ]
+}

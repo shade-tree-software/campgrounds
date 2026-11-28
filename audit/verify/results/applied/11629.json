@@ -1,0 +1,88 @@
+{
+ "id": 11629,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.parks.ca.gov/?page_id=667 (Cuyamaca Rancho SP, read 2026-11-28): 'The two family camps, Paso Picacho and Green Valley, are open and on the reservation system spring through fall. Green Valley sits at an elevation of 4,000 feet and has a creek which runs through the middle of the campground. The day use area offers sets of cascades and shallow pools'; 'Green Valley has 81 campsites'; 'Restrooms with flush toilets and pay showers are in the campground. Water faucets a located every few campsites. There are no hookups. Each campground has a dump station.'; 'Campsites are $40 per night. Reservations are necessary for weekends April through October. The camping fee includes one motorized vehicle. Extra vehicles are $10 per night.'; 'Campsites are limited to 2 vehicles'; fee table 'Green Valley Campground: Horse Camp Sites: 1-15 = $45 per night / Standard Camp Sites: 23-81 = $40 per night / Extra Vehicle: $10'; phone 760-765-3020 for both campgrounds; no max trailer/motorhome posting and no closure banner",
+  "https://www.parks.ca.gov/pages/667/files/CuyamacaRanchoCampgound081816.pdf (campground map, Rev. 2016, 'Maps not to scale', read 2026-11-28): family loops (sites 23-81) west of the Sweetwater River with the main campground road along the river side; sites 76-80 and 45-47/63-64 on the river side; Green Valley horse camp (1-15) across the river",
+  "ReserveCalifornia API https://california-rdr.prod.cali.rd12.recreation-management.tylerapp.com/rdr/ (read 2026-11-28): namecontains/cuyamaca -> PlaceId 7; search/place -> facility 365 'Green Valley Campground (sites 22-85)' (32.90480,-116.58461; Campsite MaxVehicleLength 30) and 368 'Green Valley Horse Camp (sites 1-15)'; search/grid 365: 49 units G023-G081, VehicleLength 30 x25, 27 x3, 24 x7, 22 x1, 20 x1, 18 x12; in season through 2026-11-30, out of season 2026-12-01..2027-03-31, in season from 2027-04-01; restrictions MaximumStay 14; search/details G028 (30 ft) Thu 2027-05-13 and Sat 2027-05-15 and G023 (18 ft): Rate 40.00, Fee 8.25; amenities 'Electricity Hookup: None', 'Sewer Hookup: No', 'Driveway Surface: Gravel'",
+  "USGS NHD flowlines (hydro.nationalmap.gov layer 6) + Esri World_Imagery, read 2026-11-28: Sweetwater River coded fcode 46003 (intermittent) through the campground; channel not visible under a ~25-40 m riparian belt east of the main road; south-loop river-side pads ~35-50 m from the NHD line"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 40,
+    "nightly_high": 40,
+    "currency": "USD",
+    "checked": "2026-11",
+    "surcharges": {
+     "weekend": 0
+    },
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 10,
+     "per": "night",
+     "max_vehicles": 2
+    },
+    "note": "Same $40 on a Thursday and a Saturday in May 2027 on ReserveCalifornia; the separate horse camp (sites 1-15) is $45."
+   },
+   "source": "https://www.parks.ca.gov/?page_id=667 ('Standard Camp Sites: 23-81 = $40 per night'; 'Extra vehicles are $10 per night'; 'Campsites are limited to 2 vehicles') + ReserveCalifornia search/details G028 2027-05-13/15 Rate 40.00, read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 81,
+    "max_rig_ft": 30
+   },
+   "source": "https://www.parks.ca.gov/?page_id=667 ('Green Valley has 81 campsites') + ReserveCalifornia search/place 7 (Campsite MaxVehicleLength 30) and grid 365 (25 of 49 units at 30 ft), read 2026-11-28",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://www.parks.ca.gov/?page_id=667 ('There are no hookups.') + ReserveCalifornia unit amenities ('Electricity Hookup: None', 'Sewer Hookup: No'), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "showers": true,
+    "potable_water": true,
+    "dump": true
+   },
+   "source": "https://www.parks.ca.gov/?page_id=667 ('Restrooms with flush toilets and pay showers are in the campground. Water faucets a located every few campsites. ... Each campground has a dump station.'), read 2026-11-28",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "04-01",
+    "closes": "11-30"
+   },
+   "source": "ReserveCalifornia search/grid facility 365 (IsInSeason true through 2026-11-30, false 2026-12-01..2027-03-31, true from 2027-04-01) + parks.ca.gov ('open and on the reservation system spring through fall'), read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "note": "Reservations are needed for weekends April through October.",
+    "max_stay_nights": 14
+   },
+   "source": "https://www.parks.ca.gov/?page_id=667 ('Reservations are necessary for weekends April through October.'), read 2026-11-28; ReserveCalifornia restrictions (MaximumStay 14), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "Family campground of Cuyamaca Rancho State Park at about 4,000 ft in oak woodland off Hwy 79. The Sweetwater River (an intermittent stream here) runs in a wooded strip along the main campground road, between the family loops and the separate Green Valley Horse Camp (sites 1-15); the Green Valley Falls day-use area has cascades and shallow pools. Pad lengths vary from 18 to 30 ft, and 35 of the 49 reservable sites take 24 ft or more. --Claude",
+ "summary": "parks.ca.gov + campground map + ReserveCalifornia API read. $40 every night (horse camp $45), 1 vehicle included, $10 extra, 2 max; 81 sites (49 reservable family units G023-G081, 30-ft max, 35 at 24 ft+); no hookups; flush toilets, pay showers, water, dump; season 04-01..11-30 (RC in-season flags); weekend reservations needed Apr-Oct. No closure banner. Creekside -> recommend not waterfront (intermittent stream under a riparian belt, road between). Pin ~145 m from RC facility point - fine.",
+ "flags": [
+  "WATERFRONT: stored 'creekside' (not --AWH) -> recommend 'not waterfront' (unsure after every source = down). The Sweetwater River is coded intermittent (NHD fcode 46003) at the campground and its channel is not visible anywhere on Esri under a ~25-40 m riparian belt. The 2016 map ('not to scale') puts the main campground road between the river and most river-side sites (45-47, 63-64); only the south-loop sites 76-80 face the river without a road between, and on imagery those pads are ~35-50 m from the NHD line through the riparian woods (row about 32.9035,-116.5822). The stored evidence ('nearest pads ~30-50m from the channel ... equestrian camp across the river') does not name sites and the channel cannot be seen. If the reviewer reads the park's 'creek which runs through the middle of the campground' as enough for the easy-walk creekside rule, the value would rest on 76-80 (all sold by the night; lengths not checked per site).",
+  "SITES: 81 is the park's count ('Green Valley has 81 campsites'), likely including the horse camp; ReserveCalifornia books 49 family units (G023-G081) and 12 horse-camp units (HC01-HC15). Of the 49, 35 take 24 ft+ (25 at 30 ft, 3 at 27, 7 at 24), 1 at 22, 1 at 20, 12 at 18.",
+  "HORSE CAMP: Green Valley Horse Camp (sites 1-15) is its own loop across the river on its own RC facility (368, 32.9012,-116.5830) - separate, so no horse-mix issue.",
+  "RIG LENGTH: parks.ca.gov posts no max trailer/motorhome length for Cuyamaca; 30 ft is ReserveCalifornia's per-unit maximum.",
+  "SEASON: the 2026 season ran to 2026-11-30 (last in-season night); 2027 opens 2027-04-01 per the RC grid. Paso Picacho (5 mi north) is the year-round camp.",
+  "STATUS: no closure banner on parks.ca.gov; fire-restriction line '(760)767-4037'.",
+  "PHONE: 760-765-3020 confirmed (parks.ca.gov). WEBSITE: https://www.parks.ca.gov/?page_id=667 current; keep."
+ ]
+}

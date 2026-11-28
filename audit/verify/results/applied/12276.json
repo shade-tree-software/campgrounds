@@ -1,0 +1,90 @@
+{
+ "id": 12276,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232890 + /rates (read 2026-11-28): '54 paved sites configured around three loops. Some sites have views of or direct access to the river. Picnic areas, vault toilets and drinking water are provided'; notices 'Electric hookups and showers are not available', '$8.00 per night on the second vehicle', 'Camping is not allowed within 25 feet from the waters edge'; rules reservationCutOff 3; Peak Season 2026-03-27..2026-11-21 and 2027-04-02..2027-11-20, RV/STANDARD/TENT NONELECTRIC 36",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232890 (catalog, read 2026-11-28): 54 reservable sites + host 55; 35 RV + 4 standard RV sites; Max Vehicle Length up to 40 (21 sites at 40); Proximity to Water 'Riverfront' on 007, 009, 010, 014-020, 022",
+  "https://www.recreation.gov/api/camps/availability/campground/232890/month (2027-03 none, 2027-04 Available), read 2026-11-28",
+  "https://www.fs.usda.gov/r05/sequoia/recreation/fairview-campground (last updated August 31, 2026; read 2026-11-28): 'Site Open'; '55 camp units. Maximum RV length is 45 feet. Vault toilets'; 'Seasons of Use April - November'; 'Single Site: $36 per night'; '$8/night for extra vehicle'; 'Potable water is not available at this site'; Phone 760-376-3781",
+  "https://www.fs.usda.gov/r05/sequoia/alerts (read 2026-11-28): nothing naming Fairview or Mountain 99",
+  "Esri World_Imagery with catalog site points + USGS 3DEP spot heights (read 2026-11-28)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 36,
+    "nightly_high": 36,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 8,
+     "per": "night"
+    }
+   },
+   "source": "recreation.gov rates (2026 and 2027 Peak Season, all site types 36) + notice ('additional vehicle fee of $8.00 per night on the second vehicle'), FS page ('$36 per night', '$8/night for extra vehicle'), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 54,
+    "max_rig_ft": 40
+   },
+   "source": "recreation.gov catalog (54 reservable sites plus host; Max Vehicle Length up to 40), read 2026-11-28",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "recreation.gov catalog (all NONELECTRIC, Water Hookup No) + notice 'Electric hookups and showers are not available', read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": true,
+    "showers": false
+   },
+   "source": "recreation.gov facility ('vault toilets and drinking water are provided'; 'showers are not available'), read 2026-11-28",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "opens": "04-02",
+    "closes": "11-20"
+   },
+   "source": "recreation.gov 2027 Peak Season 2027-04-02..2027-11-20 (2026: 03-27..11-21) + FS 'Seasons of Use April - November', read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/232890",
+    "reserve_until": {
+     "relative_to": "arrival",
+     "offset_hours": -72
+    }
+   },
+   "source": "recreation.gov rules (reservationCutOff 3), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "Sequoia NF campground on the Wild and Scenic Upper Kern about 16 mi north of Kernville, among oak and gray pine, run by the ExplorUS concession. RV sites 9, 12 and 13 sit on the open sandy bench above the river; the southern loop's riverside sites are behind willows. --Claude",
+ "summary": "rec.gov facility/rates/catalog/availability + FS page + Sequoia alerts + imagery read. $36, extra vehicle $8; 54 sites, rigs to 40 ft (rec.gov; FS says 45); vault toilets, drinking water per rec.gov (FS says none); season April 2 - November 20 (2027 rec.gov); reservable, 3-day cutoff. Open, no alert. Riverfront confirmed on the open bench (RV sites 009, 012, 013). Pin ~100 m from the site centroid, fine.",
+ "flags": [
+  "WATERFRONT: stored 'riverfront' confirmed. RV sites 012 (35.92992,-118.49145, 40 ft) and 013 (35.92984,-118.49173, 40 ft) and 009 (35.93014,-118.49060, 30 ft) sit on an open sandy bench ~25-35 m from the Kern (water ~35.9302,-118.4916; 3DEP 1081 m at the site, ~1076 m at the edge, gentle slope, no trees between); tent sites 014-016 the same. The Kern here is ~40 m wide (river, not creek). Southern-loop sites 017-022, which rec.gov also tags Riverfront, are behind a willow/cottonwood belt (view at most).",
+  "WATER CONFLICT: FS page 'Potable water is not available at this site. Be prepared to bring your own drinking water' vs rec.gov 'vault toilets and drinking water are provided' (amenity 'Water'). Wrote rec.gov's potable_water true per the federal rule; worth a recheck.",
+  "RIG LENGTH CONFLICT: FS 'Maximum RV length is 45 feet' vs rec.gov catalog max 40 - wrote 40.",
+  "SITES: FS '55 camp units' (includes host site 55); rec.gov 54 reservable.",
+  "SEASON: rec.gov season moves yearly (2026: 03-27..11-21; 2027: 04-02..11-20); FS 'April - November'. Wrote 2027's dates.",
+  "BOOKING: reservationCutOff 3 -> reserve_until -72 h; every site reservable (no first-come sites listed).",
+  "STATUS: FS 'Site Open' (in season); Sequoia alerts name nothing at Fairview.",
+  "PIN: stored 35.92864,-118.49077 (rec.gov facility point, at the entrance) is ~100 m from the site centroid 35.92904,-118.49175 - no move.",
+  "PHONE: 760-376-3781 (Kern River RD, on the FS page) confirmed; rec.gov gives (760) 376-1269 (ExplorUS Lake Isabella office) for facility information - optional swap.",
+  "WEBSITE: replace the forest root https://www.fs.usda.gov/r05/sequoia -> https://www.fs.usda.gov/r05/sequoia/recreation/fairview-campground (keep the rec.gov link)."
+ ]
+}

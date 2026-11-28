@@ -1,0 +1,68 @@
+{
+ "id": 11667,
+ "checked": "2026-11-28",
+ "sources": [
+  "ReserveCalifornia API (california-rdr.prod.cali.rd12.recreation-management.tylerapp.com/rdr/), San Luis Reservoir SRA PlaceId 711, facility 2047 'Medeiros Campground', read 2026-11-28: 125 units - 46 'Premium Campsite' (ME1-ME46) + 79 'Campsite', all 'Site Length 30'; January 2027 in season; MaximumStay 14; ME1 $20 (Wed Jan 13 and Sat Jun 19 2027), 'Sites 1-46 are same. Can accommodate tents and trailers/RVs.', 'Proximity to Water: Lakefront', 'Site Reserve Type: Non Site-Specific', 'Electricity Hookup: None', 'Water Hookup: No', 'Sewer Hookup: No', 'Toilet Type: Portable', 'Pad Length: 20'; ME47 $20 both dates",
+  "https://www.parks.ca.gov/?page_id=558 (read 2026-11-28): 'Max trailer: 30 feet / Max camper/motorhome: 30 feet'; 'Four Rivers Sector Office (209) 826-1197', 'Mederios Entrance Kiosk (209) 826-6240'; notices 'Dam Safety Project to Temporarily Close Basalt Campground and Day Use Area', Los Banos Creek closure, golden mussel at O'Neill Forebay",
+  "Esri World_Imagery around the stored pin (read 2026-11-28)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 20,
+    "nightly_high": 20,
+    "currency": "USD",
+    "checked": "2026-11",
+    "surcharges": {
+     "weekend": 0
+    }
+   },
+   "source": "ReserveCalifornia unit details (ME1 premium and ME47 standard both $20 on Wed Jan 13 and Sat Jun 19 2027), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 125,
+    "max_rig_ft": 30
+   },
+   "source": "ReserveCalifornia facility 2047 (125 units, 'Site Length 30') + parks.ca.gov 'Max camper/motorhome: 30 feet', read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": false,
+    "vault_toilets": null
+   },
+   "source": "ReserveCalifornia unit ME1 'Toilet Type: Portable', read 2026-11-28 (portable toilets, not vault or flush)",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "ReserveCalifornia facility 2047 SeasonDates (January 2027 in season), read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "fcfs": null,
+    "max_stay_nights": 14,
+    "note": "Sites are reserved by type, not by number: the premium lakefront sites 1-46 and the standard sites 47 up."
+   },
+   "source": "ReserveCalifornia facility 2047 (all 125 units bookable, 'Site Reserve Type: Non Site-Specific', MaximumStay 14), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "Open primitive camping along the south shore of O'Neill Forebay in San Luis Reservoir SRA, ~15 mi W of Gustine, with shade ramadas and portable toilets. Premium sites 1-46 are on the shoreline. The forebay is often very windy. --Claude",
+ "summary": "ReserveCalifornia grid/unit details + parks.ca.gov + imagery read. $20 all sites; 125 units, 30-ft limit; no hookups, portable toilets; year-round; reservable on ReserveCalifornia (was stored first-come only), non-site-specific, max 14 nights. Open. Lakefront kept (premium sites 1-46, which RC itself labels 'Lakefront'). Pin on the shoreline row.",
+ "flags": [
+  "BOOKING: stored reservable false / fcfs always (derived from note prose) -> reservable true; ReserveCalifornia sells all 125 units ('Site Reserve Type: Non Site-Specific'). fcfs cleared so the state row's some_sites applies; RC shows 125 walk-in counts per night, but no page states the rule.",
+  "FACILITIES: vault_toilets true (derived) -> null and flush_toilets false; ReserveCalifornia 'Toilet Type: Portable'. RC also lists 'Shower Type: Pay', which looks like template text; parks.ca.gov lists showers only park-wide. Not written.",
+  "SITES/RIG: 'Site Length 30' and the park's 30-ft limit fit a 23-ft rig, but premium unit ME1 reads 'Pad Length: 20'. In an open undesignated shoreline area that is likely the tent pad, so it is flagged and not treated as a rig limit.",
+  "WATERFRONT: 'lakefront' kept and re-checked on imagery: ramadas and parked rigs on the open apron ~20-40 m from O'Neill Forebay's waterline (37.0662,-121.0295), only a sparse line of shrubs; RC labels sites 1-46 'Proximity to Water: Lakefront'. Sites 47 up are inland of the shoreline row.",
+  "STATUS: open. parks.ca.gov notices concern Basalt Campground (temporarily closed for a dam safety project), Los Banos Creek (closure, entry 11660) and golden mussel at O'Neill Forebay (a boat inspection matter).",
+  "LEAD: Basalt Campground (San Luis Reservoir SRA, on San Luis Reservoir ~37.04,-121.07) is not in campgrounds.json; parks.ca.gov: 'Dam Safety Project to Temporarily Close Basalt Campground and Day Use Area', and it is absent from ReserveCalifornia's facility list. A candidate to add with a closure caveat.",
+  "PHONE: 209-826-1197 confirmed (Four Rivers Sector Office); the Medeiros entrance kiosk is 209-826-6240."
+ ]
+}

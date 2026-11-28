@@ -1,0 +1,75 @@
+{
+ "id": 11655,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.parks.ca.gov/?page_id=651 (read 2026-11-28): Camping Fees 'Standard (no hook-ups): $35 per night / RV (full hook-ups): $45 per night / Horse Camp Sites : $25 night'; no maximum trailer length posted; only notice is the 'Lake Perris East end closure on waterfowl hunting days' (6:00 AM-12:30 PM); (951) 940-5600",
+  "ReserveCalifornia API (california-rdr.prod.cali.rd12.recreation-management.tylerapp.com/rdr/), PlaceId 663, read 2026-11-28: hookup loops Coyote 137-190 (50), Coyote 89-136 (48), Deer 192-202/271-351 (22), Deer 203-220/283-317 (48), Deer 221-270 (50), Deer 318-353 (36) = 254 'Hook Up (E/W/G) Campsite' units; Quail 1-44 (40), Quail 45-88 (42), Bobcat 354-390 (34), Roadrunner 391-432 (36) = 152 'Tent Campsite' units ('will also accommodate RVs/trailers'); Horse Camp 7; every unit 31 ft; January 2027 dates in season; unit details: hookup $45 (Jan 12 and Sat Jun 19 2027), 'Electricity Hookup: Amps 30' on six sampled units across the hookup loops, 'Sewer Hookup: Grey Water', tent unit $35, showers free",
+  "Esri World_Imagery with facility points + USGS 3DEP (read 2026-11-28)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 35,
+    "nightly_high": 45,
+    "currency": "USD",
+    "checked": "2026-11",
+    "surcharges": {
+     "weekend": 0
+    },
+    "note": null
+   },
+   "source": "parks.ca.gov ('Standard (no hook-ups): $35 per night / RV (full hook-ups): $45 per night') + ReserveCalifornia unit details (tent site 'will also accommodate RVs/trailers' $35; hookup $45 on Tue Jan 12 and Sat Jun 19 2027), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 406,
+    "max_rig_ft": 31
+   },
+   "source": "ReserveCalifornia facility grids (254 hookup + 152 standard units, every unit 31 ft), read 2026-11-28",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": true
+   },
+   "source": "ReserveCalifornia unit details ('Hook Up Type: E,W,G', 'Electricity Hookup: Amps 30' on six sampled units across Coyote and Deer loops), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "showers": true,
+    "dump": true
+   },
+   "source": "ReserveCalifornia unit details ('Shower Type: Free', 'Dump station on site') + parks.ca.gov facility list ('RV Dump Station'), read 2026-11-28",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "ReserveCalifornia grids (January 2027 dates in season on every family loop), read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "max_stay_nights": 14
+   },
+   "source": "ReserveCalifornia facility restrictions (MaximumStay 14 on the family loops), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "Luiseño Campground on the open bench above the north shore of Lake Perris near Moreno Valley. The hookup loops (Coyote, Deer) also take tents, and the no-hookup loops (Quail, Bobcat, Roadrunner) take RVs too; hookup sites have a grey-water drain but no sewer. --Claude",
+ "summary": "parks.ca.gov + ReserveCalifornia grids/unit details + imagery read. $35 standard / $45 hookup, no weekend premium; 406 family units (254 E/W at 30 A + 152 standard), all 31 ft; dump, free showers; year-round. Open; only the east-end waterfowl closure notice. Lakeview kept at the outer edge (~300 m over day-use lots). Pin inside the loops.",
+ "flags": [
+  "ELECTRIC: stored 50 (derived from note 'some 50-amp') -> 30; six sampled hookup units across the Coyote and Deer loops all read 'Amps 30', and none showed 50.",
+  "SEWER: parks.ca.gov calls the $45 sites 'RV (full hook-ups)', but ReserveCalifornia types them 'E,W,G' with 'Sewer Hookup: Grey Water'. Left sewer false; a grey-water drain is not a sewer connection.",
+  "SITES: stored 430 -> 406 family units (254 hookup + 152 standard), plus 7 horse sites, 1 hike/bike site and group camps not counted.",
+  "WATERFRONT: 'lakeview' kept, at the outer edge. The nearest family sites (Coyote 89-190 south edge ~33.8711,-117.1778 at 3DEP 499 m) are ~300 m from the shore (33.8684,-117.1765, 487 m) down open, gently falling ground. A park road and day-use parking lie between, so no on-water value; Deer 221-270 is ~400 m from the swim beach.",
+  "STATUS: open; parks.ca.gov notice 'Lake Perris East end closure on waterfowl hunting days for the 2026-27 season' (6:00 AM-12:30 PM) concerns the lake's east end, not the campground.",
+  "PIN: stored 33.8762,-117.1757 sits among the Roadrunner/Deer loops - no move.",
+  "PHONE: 951-940-5600 confirmed (parks.ca.gov)."
+ ]
+}

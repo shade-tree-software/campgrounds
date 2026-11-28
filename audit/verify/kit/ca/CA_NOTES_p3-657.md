@@ -1,0 +1,12 @@
+# p3-657 notes
+- 11629 done: creekside->not waterfront rec (intermittent, canopy, road); $40; season 04-01..11-30; 49 RC units 30ft
+- 12289 done: $25; 25ft; horse loop separate; phone 760-788-0250; website FS page
+- 12276 done: riverfront confirmed (009/012/013 open bench); $36; FS/rec.gov water conflict; season 04-02..11-20
+- 12282 done: FCFS $17; 24-ft RV limit (12 of 40); no water; season May-Oct; pin kept
+- 11764 done: creekside -> not waterfront (seasonal; group benches); dump false; phone 951-659-2050; reserve site captcha (Wayback)
+- 12314 done: riverfront -> not waterfront (east of Hwy 299 under pines); $15 rec.gov vs $20 BLM; season 05-04..10-31
+- 11655 done: 35-45; 406 units, 31ft; 30A (not 50); lakeview kept ~300m
+- 11657 done: PIN move 1.05 km to 39.68141,-121.55797; 35/60; 37 units; season 04-01..10-31; not wf kept
+- 11663 done: $45; 52 units (not 63), 30ft; phone empty->818-451-9642; max stay 15; draw; not wf; pin ok
+- 11667 done: $20; 125 units; reservable true (was fcfs only); portable toilets; lakefront kept; LEAD Basalt (closed, dam project)
+- 12185 done: $47.50 RV; 23 RV to 60ft; 50A (was 30); rec.gov 11mo window, 2-night soft min; phone added; lakeview kept

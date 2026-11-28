@@ -1,0 +1,83 @@
+{
+ "id": 12314,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10382266 + /rates (read 2026-11-28): 'It has 21 non-electric campsites. There are no water hookups'; 'The Trinity Wild and Scenic River is located across Highway 299'; '2 vault toilet restrooms'; notice 'There is no running water or electric hookups at this campground'; rules maxStay 14; Peak Season 2026-05-04..2026-10-31 PeakStandardFee 15",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10382266 (catalog, read 2026-11-28): 20 sites listed (no 12), 14 reservable (1-9, 14-18), 6 not reservable (10, 11, 13, 19, 20, 21); no lengths posted",
+  "https://www.recreation.gov/api/camps/availability/campground/10382266/month (2026-10 Reserved; 2026-12, 2027-02, 2027-05 no data), read 2026-11-28",
+  "https://www.blm.gov/visit/junction-city-campground (read 2026-11-28): 'The campground is open to reservations on rec.gov and first come, first serve camping at $20.00 per night.'; 'The campground will close on Wednesday 11/1/2026 and reopen in April, 2027.'; 'this is a dry campground with no water'; '21 tent/trailer campsites'; 'Vault toilets - Yes / Potable water - No'; 'This campground is next to Highway 299'; 'campsite 20, with pull-through parking'; Fees '$10 per vehicle per night; $5 extra for each additional vehicle'; Redding Field Office 530-224-2100",
+  "Esri World_Imagery with catalog site points (read 2026-11-28)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 15,
+    "nightly_high": 15,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 5,
+     "per": "night"
+    }
+   },
+   "source": "recreation.gov rates (2026 PeakStandardFee 15) + BLM page Fees ('$5 extra for each additional vehicle'), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 21
+   },
+   "source": "BLM page ('21 tent/trailer campsites') + recreation.gov ('21 non-electric campsites'), read 2026-11-28",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "BLM page ('Electric hookups - No / Water hookups - No / Sewage hookups - No'), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "BLM page ('Vault toilets - Yes / Potable water - No'; 'a dry campground with no water'), read 2026-11-28",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "opens": "05-04",
+    "closes": "10-31"
+   },
+   "source": "recreation.gov 2026 Peak Season 2026-05-04..2026-10-31 + BLM page ('will close on Wednesday 11/1/2026 and reopen in April, 2027'), read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/10382266",
+    "fcfs": "some_sites",
+    "max_stay_nights": 14
+   },
+   "source": "recreation.gov catalog (sites 10, 11, 13, 19, 20, 21 not reservable) + rules (maxStay 14 nights) + BLM page ('open to reservations on rec.gov and first come, first serve camping'), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "BLM campground in Junction City beside Hwy 299, on a gravel loop under pines across the highway from the Wild and Scenic Trinity River, which is popular for fly fishing; there is river access and a boat ramp across the road. Site 20 is a pull-through. --Claude",
+ "summary": "rec.gov facility/rates/catalog/availability + BLM page + imagery read. $15 per rec.gov (BLM banner says $20 FCFS; Fees section says $10); extra vehicle $5; 21 sites, 6 first-come; no hookups, vault toilets, no water; season May 4 - October 31 (BLM: closed from 11/1/2026, reopens April 2027). Recommend riverfront -> not waterfront: every site is under pines east of Hwy 299, with the river across the highway.",
+ "flags": [
+  "WATERFRONT: stored 'riverfront' -> recommend 'not waterfront'. Every catalog site point is east of Hwy 299 under continuous pine canopy, e.g. S1 40.74592,-123.06387, S16 40.74761,-123.06224, S15 40.74780,-123.06204. rec.gov says 'The Trinity Wild and Scenic River is located across Highway 299'. The nearest sites (15/16) are ~70-90 m from the water across the highway and a tree line. The 'open gravel bar' in the old evidence is the log yard/gravel flat on the river side of the highway, not the campground. BLM's 'Camp on the edge of the Trinity River' is marketing.",
+  "FEE CONFLICT: rec.gov $15 (2026) vs BLM banner 'first come, first serve camping at $20.00 per night' vs BLM Fees '$10 per vehicle per night'. Wrote rec.gov's $15 per the federal rule.",
+  "SEASON: BLM 'will close on Wednesday 11/1/2026 and reopen in April, 2027'; rec.gov's 2026 season was 05-04..10-31, and no 2027 rates or availability are posted yet. Wrote 05-04..10-31; the April reopening date is unstated.",
+  "STATUS: closed for the season since 2026-11-01 (seasonal, not a temporary closure).",
+  "SITES: rec.gov catalog lists 20 sites (no site 12); BLM and the rec.gov overview say 21. No rig lengths are posted anywhere; BLM calls them 'tent/trailer campsites' on 'a gravel loop road', with site 20 a pull-through.",
+  "PIN: stored 40.74625,-123.06389 (rec.gov facility point) is at the entrance beside sites 1-2 - no move.",
+  "PHONE: 530-224-2100 (Redding Field Office) confirmed.",
+  "WEBSITE: keep the rec.gov link; add https://www.blm.gov/visit/junction-city-campground (carries the season/closure banner)."
+ ]
+}
