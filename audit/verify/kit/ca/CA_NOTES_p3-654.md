@@ -1,0 +1,13 @@
+# p3-654 notes
+- 11787 done: riverview downgrade, website/phone/name flags
+- 11793 done: re-pin 490 m N; fairground test pass
+- 11796 done: re-pin 430 m; Lions Lake pond, not wf; lead Grass Valley RV Resort
+- 11798 done: re-pin ~700 m (was OCC campus); live page 500, Wayback 2026-07
+- 12268 done: lakeview kept w/ full-pool caveat; phone/website flags
+- 11800 done: lakeview kept; rates unread (firefly recaptcha); sewer true; website 404->1525
+- 11884 done: $47 (rec.gov) vs FS $45; not waterfront kept; DND template text flag
+- 11802 done: riverfront->creekside rec; RA 1100014; $14
+- 11803 done: lakefront->lakeview rec; $30; G 4.4/77; phone 530-280-0145
+- 12321 done: pin ~247 m SE (40.70725,-120.25275); free; no 4WD
+- 11805 done: creekside kept; $14; RA id not found; website -> own page
+- dry run 2026-11-28: 11 results ready, 11 note rewrites, no '!!'

@@ -1,0 +1,44 @@
+{
+  "id": 12268,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232792 (rec.gov facility record, read 2026-11-28): 'The campground has 46 sites that are divided into two sections. The upper section has back-in camp sites, and the lower section has side-by-side parking. All camp sites have a view of the lake.'; 'This year-round campground is near Lake Isabella'; 'For facility specific information, please call (760) 376-1269.'; amenities 'Drinking Water', 'Dump Station', 'Flush Toilets'; rules maxConsecutiveStay 14 days, reservationCutOff 3 day(s) prior to arrival; notices: 'FS1-40(N) is not a camp site number, you will be assigned a site upon arrival.', 'Six people per site including children', 'Hookups are not available', 'ExplorUS will be assessing an additional vehicle fee of $8.00 per night on the second vehicle in each single family campsite ... provided these vehicles are not joined to the first vehicle by a hitch and towed onto the site', 'RV Dump Station is available here. The use fee is $25.00.'; facility point 35.649569,-118.42702",
+    "https://www.recreation.gov/api/camps/campgrounds/232792/rates (read 2026-11-28): STANDARD NONELECTRIC $36 for 2026-01-01..2026-12-31 and 2027-01-01..2027-12-31",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232792 + availability month 2027-01 (read 2026-11-28): one bookable inventory record 'FS1-40(N)', loop 'AREA PARADISE COVE', campsite_reserve_type 'Non Site-Specific', STANDARD NONELECTRIC, RV/Tent/Trailer, 'Available' nightly in January 2027",
+    "https://www.fs.usda.gov/r05/sequoia/recreation/paradise-cove-campground (USFS page, last updated March 16, 2026, read 2026-11-28): 'Site Open'; 'Paradise Cove offers beach type camping near the shore of Lake Isabella with 58 family units and 80 RV sites. Fish cleaning stations, showers, flush and vault toilets available.'; 'All developed campground areas on the Forest operate under a concessionaire permit with ExplorUS ... their Lake Isabella office at 760-376-1269'; 'Seasons of Use Open all year around.'; 'No shoreline camping allowed.'; 'Single Site: $36 per night Dump Station: $25 per use ... $34.00 per night for single unit, $8.00 per night for extra vehicle.'; 'Potable water is available at this site.'; Latitude 35.65050154 Longitude -118.4247295",
+    "https://www.goexplorus.com/ (concessionaire) answers HTTP 403 to a plain fetch - unread",
+    "Esri World Imagery around 35.6500,-118.4260 and 35.6510,-118.4285 (viewed 2026-11-28): two camp sections on a bare, lightly treed slope at Lake Isabella's south end; the lower loops sit behind a large paved boat/day-use parking lot that runs to the water; the upper (west) loop's lakeward sites are ~46 m from the imaged waterline across an open bare slope crossed by an unpaved shore road",
+    "USGS 3DEP point elevations (epqs.nationalmap.gov, read 2026-11-28) along 35.65113 N: -118.428149 (upper-loop sites) 793.8 m; -118.428021 792.8 m; -118.427861 791.9 m; -118.427702 790.8 m; -118.427574 789.8 m; -118.427478 (imaged waterline) 788.7 m; open water 787.8 m"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 36, "nightly_high": 36, "currency": "USD", "checked": "2026-11",
+                        "extra_vehicle": {"included": 1, "amount": 8, "per": "night"},
+                        "extra_person": {"max_people": 6},
+                        "note": "$36 a night in 2026 and 2027. A second vehicle is $8 a night unless it is towed onto the site behind the first; the dump station is $25 a use."},
+             "source": "recreation.gov rates API 232792 (STANDARD NONELECTRIC $36, 2026 and 2027) + facility notices ('additional vehicle fee of $8.00 per night on the second vehicle'; 'Six people per site including children'; 'The use fee is $25.00'), read 2026-11-28", "method": "manual"},
+    "hookups": {"values": {"electric": 0, "water": false, "sewer": false},
+                "source": "recreation.gov facility 232792 notice 'Hookups are not available', read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 46},
+              "source": "recreation.gov facility 232792 ('The campground has 46 sites that are divided into two sections'), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"flush_toilets": true, "potable_water": true, "dump": true},
+                   "source": "recreation.gov facility 232792 amenities ('Drinking Water', 'Dump Station', 'Flush Toilets') + https://www.fs.usda.gov/r05/sequoia/recreation/paradise-cove-campground ('Potable water is available at this site'), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": true},
+               "source": "https://www.fs.usda.gov/r05/sequoia/recreation/paradise-cove-campground ('Open all year around') + recreation.gov 232792 ('This year-round campground'; 2026 and 2027 rate seasons Jan 1-Dec 31), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/232792", "max_stay_nights": 14,
+                           "note": "Reservations are for a site type, not a numbered site: the site is assigned on arrival. Online booking closes 3 days before arrival."},
+                "source": "recreation.gov facility 232792 (notice 'FS1-40(N) is not a camp site number, you will be assigned a site upon arrival'; campsite_reserve_type 'Non Site-Specific'; maxConsecutiveStay 14; reservationCutOff 3 days prior to arrival), read 2026-11-28", "method": "manual"},
+    "status": {"values": {"operating": "open"},
+               "source": "https://www.fs.usda.gov/r05/sequoia/recreation/paradise-cove-campground ('Site Open') + recreation.gov availability (January 2027 'Available'), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Sequoia National Forest campground on an open, lightly shaded slope at the south end of Lake Isabella, in two sections: an upper loop of back-in sites and a lower area of side-by-side parking behind the boat-launch lot. No camping on the shoreline itself. Summer temperatures can pass 100°F. --Claude",
+  "summary": "Read rec.gov's record, rates and inventory and the current Forest Service page: year-round, $36 (2026/2027), 46 no-hookup sites booked as a site type and assigned on arrival, 14-night max, $8 second vehicle, 6 people, water, flush toilets, $25 dump. Lakeview kept (upper loop ~46 m from the imaged waterline across an unpaved shore road; lower area behind the launch lot), with a full-pool caveat for AWH. Phone and FS link updated.",
+  "flags": [
+    "WATERFRONT: stored 'lakeview' kept. The nearest pads are the upper (west) loop's lakeward sites, ~46 m from the imaged waterline across open bare slope - but an unpaved shore road runs through that strip (a road between = view at best), the lower section sits behind the paved boat/day-use lot, and the Forest Service bars shoreline camping. rec.gov: 'All camp sites have a view of the lake.' CAVEAT for AWH: 3DEP puts those upper-loop pads at 792.8-793.8 m (35.65113,-118.42815/-118.42802) and the imaged water at ~788.7 m. Lake Isabella's gross pool is ~2,605 ft (~794 m), so at a full lake the high-water edge would sit at or near the pads. The imaged shoreline (and the lidar) look like the long-restricted ~2,589 ft pool. I found no published current high-water line or campground flooding notice, so I did not upgrade (default down). Replacement evidence text: 'rec.gov + Esri + 3DEP 2026-11-28: upper loop pads ~46 m from imaged water (788.7 m) across bare slope with an unpaved shore road; lower area behind paved launch lot; no shoreline camping - lakeview (pads 793 m, near the ~794 m gross pool).'",
+    "SITES: rec.gov says 46 sites in two sections; the Forest Service page (updated 2026-03-16) says '58 family units and 80 RV sites' and also names showers and a $34 rate next to the $36 one. rec.gov is the current source: 46 kept, showers not written (rec.gov's amenity list does not include them), $36 written.",
+    "PHONE: stored 760-379-5646 (not on any current page) -> 760-376-1269 (ExplorUS Lake Isabella office: rec.gov 'For facility specific information, please call (760) 376-1269', and the FS page). rec.gov's facility_phone field is 760-376-1815; the Kern River RD office is 760-376-3781. apply.py does not write it.",
+    "WEBSITE: line 2 is the forest's generic camping page -> https://www.fs.usda.gov/r05/sequoia/recreation/paradise-cove-campground; line 1 (rec.gov 232792) kept. apply.py does not write it.",
+    "FCFS: not written - nothing says whether unreserved sites are sold on arrival inside the 3-day cutoff.",
+    "PIN: stored 35.64960,-118.42700 matches rec.gov's point (35.649569,-118.42702) between the two sections; kept.",
+    "UNREAD: concessionaire ExplorUS site (goexplorus.com) answers 403."
+  ]
+}

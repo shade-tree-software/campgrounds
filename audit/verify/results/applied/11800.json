@@ -1,0 +1,34 @@
+{
+  "id": 11800,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.cityofwatsonville.org/580/Pinto-Lake-Park (stored website) redirects to https://www.watsonville.gov/580/Pinto-Lake-Park, HTTP 404 (read 2026-11-28)",
+    "https://www.watsonville.gov/1525/Pinto-Lake ('Pinto Lake City Park & RV Park', found via the city sitemap, read 2026-11-28): 'This lakeside park offers boating, fishing, picnic areas, a baseball diamond, a volleyball court, and an RV Park.'; 'The park consists of 78 acres, 70 of which are water and 8 are land.'; '451 Green Valley Road Watsonville, CA 95076 831-728-6194'; 'Main Street Enterprises, Inc. currently operates Pinto Lake Park and the RV Park.'; 'Currently, Pinto Lake is open from 7 AM to sunset every day. It is, however, subject to closures due to weather conditions (such as flooding). Boating and RV hours are limited.'; 'To book an RV Reservation, click here' (-> https://app.fireflyreservations.com/Reserve/Property/PintoLakeandRVPark); 'Pinto Lake RV Camp offers 28 campsites for your enjoyment! We provide clean, level sites with plenty of amenities throughout the park. Whether you prefer to settle in and take it easy with a pull-through or take advantage of our full hook-up sites'; also links a 'FEMA Pinto Lake Public Notice' (https://www.watsonville.gov/DocumentCenter/View/23351: FEMA funding to repair 'Pinto Lake Park components back to pre-disaster with mitigation', DR-4683 flood damage, park in Flood Zone A)",
+    "https://www.watsonville.gov/2304/RV-PARK-RESERVATIONS (read 2026-11-28): same 28-site text; 'To make a reservation, click here!' -> Firefly",
+    "https://app.fireflyreservations.com/Reserve/Property/PintoLakeandRVPark (Firefly booking engine, read 2026-11-28 by curl and headless browser): unit type 'RV Site', nightly; amenity filters '30 amp', 'Sewer', 'Water'; equipment types incl. Motorhome Class A/B/C; hidden max-search-date 05-27-2027. A one-night search for Jan 12-13, 2027 ran behind an invisible reCAPTCHA Enterprise check and returned '0 Units', so no rate or per-site record was read",
+    "Esri World Imagery around 36.9503,-121.7672 (150 m half-width, viewed 2026-11-28): RV pads in rows along the northeast edge of the park's paved lot and a short second row east of the access road; Pinto Lake's shore ~45-50 m north across open grass with picnic tables and the paved road to the boat ramp and docks; view toward the launch and the lake open"
+  ],
+  "groups": {
+    "hookups": {"values": {"electric": 30, "water": true, "sewer": true},
+                "source": "https://www.watsonville.gov/1525/Pinto-Lake ('take advantage of our full hook-up sites') + Firefly engine amenity filters ('30 amp', 'Sewer', 'Water'), read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 28, "pull_through": true},
+              "source": "https://www.watsonville.gov/1525/Pinto-Lake ('Pinto Lake RV Camp offers 28 campsites ... a pull-through or ... our full hook-up sites'), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "platform": "operator", "url": "https://app.fireflyreservations.com/Reserve/Property/PintoLakeandRVPark", "window_opens_days": 180,
+                           "note": "Book on the park's Firefly page or by phone (831-728-6194). Bookings open about six months ahead."},
+                "source": "https://www.watsonville.gov/1525/Pinto-Lake ('To book an RV Reservation, click here') + Firefly engine (max-search-date 05-27-2027 on 2026-11-28 = 180 days), read 2026-11-28", "method": "manual"},
+    "status": {"values": {"operating": "open"},
+               "source": "https://www.watsonville.gov/1525/Pinto-Lake ('Currently, Pinto Lake is open from 7 AM to sunset every day'; live Firefly booking page), read 2026-11-28", "method": "manual"}
+  },
+  "note": "City of Watsonville park on 70-acre Pinto Lake, run by a concessionaire, with the RV sites along the edge of the park's paved lot near the boat launch; boating, fishing and boat rentals, and a ball field and picnic areas. The park sits in a flood zone and can close in wet weather. --Claude",
+  "summary": "Stored city link is dead (404); the city's current page (watsonville.gov/1525) gives 28 RV sites with pull-throughs and full hookups, Firefly online booking (~180 days out), phone 831-728-6194. Sewer false corrected to true; 30A from the engine's filters. Rates unread (engine search behind invisible reCAPTCHA returned 0 units). Lakeview kept (picnic grass and ramp road between pads and shore).",
+  "flags": [
+    "WATERFRONT: stored 'lakeview' kept. The nearest RV pads (paved lot's NE edge, ~36.9505,-121.7676) are ~45-50 m from the shore, but the strip between is the park's day-use picnic grass and the paved road to the boat ramp - a used strip, so a view, not on-water. The stored evidence holds.",
+    "WEBSITE: stored https://www.cityofwatsonville.org/580/Pinto-Lake-Park -> 404 -> https://www.watsonville.gov/1525/Pinto-Lake (booking https://app.fireflyreservations.com/Reserve/Property/PintoLakeandRVPark). apply.py does not write it.",
+    "PHONE: '' -> 831-728-6194 (Pinto Lake, on the city page). apply.py does not write it.",
+    "Stored hookups sewer false (note prose) contradicted by the city's 'full hook-up sites' and the engine's 'Sewer' filter - written true.",
+    "UNREAD: no nightly rate anywhere on the city's pages; the Firefly search runs behind an invisible reCAPTCHA Enterprise check and answered '0 Units' for a January 2027 night (not pushed further, nothing clicked). Fees left unset; season left unset (nothing says year-round or seasonal).",
+    "FEMA: the city posts a FEMA notice funding repairs of flood-damaged park components (DR-4683, 2023 storms); the park is open now. Weather closures possible.",
+    "PIN: stored 36.9503,-121.7672 is on the RV rows; kept.",
+    "OWNERSHIP: City of Watsonville park run by concessionaire Main Street Enterprises = local (kept)."
+  ]
+}
