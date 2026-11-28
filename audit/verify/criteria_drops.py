@@ -710,6 +710,8 @@ DROPS = {
     12049: ("2026-11-28", "posted trailer limit 16 ft", "p3-673, read 2026-11-28: FS Forest Glen (Shasta-Trinity NF) 'some can accommodate up to a 16-foot trailer' - the only length posted"),
     11730: ("2026-11-28", "workforce park: hosting PG&E workers since 2021, limited space for visitors", "p3-673, read 2026-11-28: frogtown.org 'Currently the Frogtown RV Park is hosting Essential workers for PG & E. The park has limited space for visitors. Smaller RVs okay. We can not accommodate large RVs at this time.' - same wording in 2021, 2023 and 2025 Wayback captures"),
     12061: ("2026-11-28", "no longer a campground: day use only", "p3-674, read 2026-11-28: FS Grays Falls Trail page 'turn left at the 'Gray Falls, Six Rivers National Forest (Day Use Only)' sign ... park in the Day Use Picnic Area'; 'This trail takes off from the Gray Falls Day Use Site'; absent from the Six Rivers camping list, campground slugs 404, no rec.gov/RIDB facility"),
+    12219: ("2026-11-28", "closed for good (since 2009)", "p3-675, read 2026-11-28: FS Hardluck page 404, absent from the Los Padres camping list (66 entries), no rec.gov listing; imagery shows the old loop reverting to brush; Campflare (corroboration) 'Permanently closed since 2009 ... The access road is gated and locked'"),
+    12050: ("2026-11-28", "posted trailer limit 16 ft", "p3-675, read 2026-11-28: FS Hell Gate (Shasta-Trinity NF) 'Campground offers 17 camping sites, some can accommodate up to a 16-foot trailer.'"),
 }
 
 if __name__ == "__main__":
