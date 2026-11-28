@@ -704,6 +704,8 @@ DROPS = {
     12201: ("2026-11-28", "RV sites capped at 20 ft; agency says large RVs cannot make the turnaround", "p3-668, read 2026-11-28: rec.gov 232869 'This is a small campground recommended for tent camping and small campers. Large RVs will not be able to make the turnaround exit at this facility.' RIDB catalog allows RVs only at sites 002-005 (20 ft) and 001 (25 ft, first come, not reservable)"),
     12304: ("2026-11-28", "agency: RVs not recommended, high clearance recommended; 15-ft sites; OHV-oriented camp", "p3-668/669, read 2026-11-28: rec.gov 'Rv's are not recommended due to the road conditions. High clearance vehicles recommended.'; FS Crab Flats page '23 sites are reservable sites with a space length of 15 feet', 'No large RVs', 'This campground is for off-highway vehicle oriented camping'"),
     12130: ("2026-11-28", "agency: motor homes not recommended (rough steep road)", "p3-669, read 2026-11-28: FS Crater Lake (Lassen NF) page updated 2026-10-14 'Motor homes and large trailers not recommended due to rough steep road.' The stored 'a compact 23-ft rig can manage' was an earlier agent's own judgment"),
+    11994: ("2026-11-28", "agency: not suitable for RV camping, tent or car only", "p3-670, read 2026-11-28: FS Deadman (Inyo NF) page Restrictions 'Campground is not suitable for RV camping. Tent or car camping only.'"),
+    12111: ("2026-11-28", "no site allows an RV or trailer", "p3-670, read 2026-11-28: rec.gov 10192042 sites 01-07 allow only 'Tent, Small Tent, Pickup Camper, Pop up, Caravan/Camper Van, Car, Vehicle' - no RV, motorhome or trailer; FS 'tents and small trailers'; rec.gov trusted over FS"),
 }
 
 if __name__ == "__main__":

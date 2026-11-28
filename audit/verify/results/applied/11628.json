@@ -1,0 +1,73 @@
+{
+ "id": 11628,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.parks.ca.gov/?page_id=667 (read 2026-11-28; no closure banner): 'The two family camps, Paso Picacho and Green Valley, are open and on the reservation system spring through fall.'; 'Paso Picacho, 5 miles north, sits at an elevation of 5,000 feet.'; 'Paso Picacho campground has 85 campsites.'; 'Restrooms with flush toilets and pay showers are in the campground. Water faucets a located every few campsites. There are no hookups. Each campground has a dump station. Firewood and ice may be purchased at the camps.'; 'Campsites are $40 per night.'; 'Extra vehicles are $10 per night. There is a limit of 8 persons per campsite.'; 'Campsites are limited to 2 vehicles.'; fee schedule 'Paso Picacho Campground: Standard Campsite Fee: CS 1-85 = $40 per night ... Extra Vehicle: $10 ... Reservation can be made on Reserve California from April 1 to November 30. First come, first serve from December 1 to March 31.'; cabins $80-100; group camp GPP#1 $250; park phone 760-765-3020",
+  "https://california-rdr.prod.cali.rd12.recreation-management.tylerapp.com/rdr/ (ReserveCalifornia API, read 2026-11-28): PlaceId 7 'Cuyamaca Rancho SP', FacilityId 370 'Paso Picacho Campground & Cabins' at 32.95873,-116.58241; search/grid 2027-05-12..14: 80 units online = 76 'Campsite' + 4 cabins; campsite VehicleLength 18 ft (4: P001, P029, P030, P032), 20 ft (10), 21-22 ft (4), 23-28 ft (24), 30 ft (27), 32-38 ft (7: P034 32, P043/P076 35, P058/P078 36, P085 38), 45 ft (P057); search/grid 2027-01-12..14: every campsite slice IsWalkin true (winter first-come, campground in operation); search/details unit 4920 (P006): Rate 40.00, Fee 8.25, 'max vehicle capacity of 2 vehicles'",
+  "Esri World_Imagery 450 m half-width (viewed 2026-11-28): the campground loops sit in a dense pine/oak grove west of Hwy 79 below Cuyamaca Peak; no water body anywhere near (Lake Cuyamaca ~3 km N). Stored pin 32.9575,-116.5830 is inside the grove, ~145 m from the ReserveCalifornia point."
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 40,
+    "nightly_high": 40,
+    "currency": "USD",
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 10,
+     "per": "night",
+     "max_vehicles": 2
+    },
+    "checked": "2026-11",
+    "note": "Seniors (62+) $38."
+   },
+   "source": "parks.ca.gov page_id=667 fee schedule ('CS 1-85 = $40 per night'; senior $38; 'Extra Vehicle: $10'; 'Campsites are limited to 2 vehicles') + ReserveCalifornia search/details P006 (Rate 40.00), read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "note": "Reservable April 1 to November 30; first-come December 1 to March 31."
+   },
+   "source": "parks.ca.gov page_id=667 fee schedule ('Reservation can be made on Reserve California from April 1 to November 30. First come, first serve from December 1 to March 31.') + ReserveCalifornia grid (January 2027 slices all walk-in), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 85,
+    "max_rig_ft": 45,
+    "note": "76 campsites book online. Posted lengths: most 23-30 ft, 18 sites 18-22 ft, a few 32-38 ft, one (P057) 45 ft."
+   },
+   "source": "parks.ca.gov ('Paso Picacho campground has 85 campsites') + ReserveCalifornia grid FacilityId 370 (76 campsites, VehicleLength 18-45 ft), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "showers": true,
+    "potable_water": true,
+    "dump": true
+   },
+   "source": "parks.ca.gov page_id=667 ('flush toilets and pay showers'; 'Water faucets a located every few campsites'; 'Each campground has a dump station'), read 2026-11-28",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true,
+    "note": "First-come in winter, December through March."
+   },
+   "source": "parks.ca.gov fee schedule (first come Dec 1-Mar 31) + ReserveCalifornia grid (January 2027 campsites walk-in), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "California State Parks campground at about 5,000 ft in pine and oak woodland below Cuyamaca Peak, off Hwy 79 about 15 miles south of Julian. Trailheads for Stonewall Peak and Cuyamaca Peak start in camp; Lake Cuyamaca (boating, fishing) is about 2 miles north. Pay showers; firewood and ice sold at camp. Cabins and a group camp share the grounds. --Claude",
+ "summary": "parks.ca.gov page + ReserveCalifornia API read. Open, no closure. 85 sites (76 online), $40 ($38 senior), extra vehicle $10, 2-vehicle max; reservable Apr 1-Nov 30, first-come Dec-Mar (year-round). Site lengths 18-45 ft, most 23-30 ft. Not waterfront confirmed; pin fine (~145 m).",
+ "flags": [
+  "NOTE: removed 'some references cite 24 ft - rough access grade' (no agency/operator access statement; the booking engine posts 18-45 ft sites) and the Green Valley sentence (Green Valley is its own entry, 11629).",
+  "SEASON: written year_round true - parks.ca.gov runs first-come camping Dec 1-Mar 31 and the January 2027 grid shows every campsite as walk-in.",
+  "MAX STAY: ReserveCalifornia reports MaximumStay 7 on the place search and 14 on the grid for the same facility - not written.",
+  "PHONE: '' -> 760-765-3020 (park phone, parks.ca.gov).",
+  "WEBSITE: keep parks.ca.gov page_id=667 + reservecalifornia.com.",
+  "WATERFRONT: not waterfront kept (no water near the loops; Lake Cuyamaca ~3 km N)."
+ ]
+}
