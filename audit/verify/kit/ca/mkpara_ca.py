@@ -25,7 +25,7 @@ for i in ids:
     if 'koa' in e['name'].lower(): tail.append('KOA: price with koa.py as for any private park')
     if 'pge.com' in (e.get('website') or '') or 'PG&E' in e['name'] or 'SCE' in e['name']: tail.append('utility (PG&E/SCE) recreation campground: recreation.pge.com + its rec.gov listing; keep private')
     if own=='state' and 'parks.ca.gov' in (e.get('website') or ''): tail.append('ReserveCalifornia API + parks.ca.gov max trailer/motorhome length + closure banner')
-    if wf in ('coastal dunes','coastal walk','bayfront','bayview'): tail.append('coastal value: apply the curation doc coastal rules (Highway 1/town/day-use complex in between rules it out)')
+    if wf in ('coastal shore','coastal inland','bayfront','bayview'): tail.append('coastal value: apply the curation doc coastal rules (coastal shore = dunes or ocean in sight within ~1 mile, a highway between is OK; coastal inland = walk, no view, a highway/town between rules it out)')
     if 'casino' in e['name'].lower(): tail.append('casino RV park: real nightly RV sites with hookups and a rate, not an overnight lot')
     if 'svra' in e['name'].lower() or 'ohv' in e['name'].lower(): tail.append('OHV/SVRA: staging camp = out')
     parts.append(f"{i} {e['name']} ({', '.join(bits)})"+(': '+'; '.join(tail) if tail else '')+'.')
