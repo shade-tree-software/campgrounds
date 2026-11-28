@@ -694,6 +694,9 @@ DROPS = {
     12420: ("2026-11-27", "private park under 4.0 on Google with 25+ reviews", "p3-651, read 2026-11-27: Google 3.6 (195 reviews); $52 ($46 Good Sam/AAA/military); workforce/long-stay character"),
     11839: ("2026-11-27", "posted vehicle limit 21 ft, under a 23-ft rig", "p3-651, read 2026-11-27: City of Monterey Veterans Memorial Park campground page 'Vehicles or trailers cannot be longer than 21 feet.'; $50 + $10 RV surcharge"),
     14938: ("2026-11-28", "membership resort of member-assigned lots (long-stay test 5)", "p3-651, read 2026-11-27, AWH drop 2026-11-28: rules 'a membership camping resort', 'Each site ... exclusively assigned to one Member', 'members 50 years of age and older'; 'sold 135 of the Phase 1 lots'; only rate a 2018 image"),
+    12048: ("2026-11-28", "posted trailer limit 20 ft, under a 23-ft rig", "p3-663, read 2026-11-28: FS Basin Gulch page 'perfect for tents and small trailers 20 feet or shorter'; nothing contradicts it"),
+    12218: ("2026-11-28", "agency 4WD recommendation", "p3-663, read 2026-11-28: FS Bear Campground current conditions 'Campground is extremely primitive, 4x4 highly recommended'; 'No toilets'"),
+    12038: ("2026-11-28", "agency high-clearance 4WD requirement, no trailers", "p3-663, read 2026-11-28: FS Bear Creek page 'Roads are very narrow, driveable only with high-clearance 4WD, no trailers'; 'crossing at Rice Fork is passable in a high clearance 4WD vehicle'; Elk Mountain Rd / M10 approach not accessible (storm damage)"),
 }
 
 if __name__ == "__main__":

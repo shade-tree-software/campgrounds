@@ -1,0 +1,12 @@
+# CA_NOTES p3-663
+- 11846 Balch Park: done (fees confirmed, closed for 2026 season per county page, max_rig cleared)
+- 14924 Bashford's: done (season 10-15..05-15 written, fees confirmed, gateway JT 38 km, Google 4.5/138)
+- 12048 Basin Gulch: done; DROP CANDIDATE 20-ft small trailers; fees 0->12
+- 12146 Bates Canyon: done; phone fix; year-round
+- 13314 Battle Creek: done; still temp closed hazard trees; FCFS
+- 13645 Bay RV Stay: done; military->false; firefly; 30/50A
+- 12218 Bear (Angeles): done; DROP CANDIDATE 4x4 highly recommended
+- 12038 Bear Creek Mendocino: DROP CANDIDATE high-clearance 4WD no trailers
+- 12202 Bear Valley Tahoe: done; Site Closed seasonal flag; OHV flag
+- 12160 Beardsley Dam: done; lakefront kept; FCFS (rec.gov info-only)
+- 12103 Berger: done
