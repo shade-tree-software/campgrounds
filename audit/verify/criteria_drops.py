@@ -707,6 +707,8 @@ DROPS = {
     11994: ("2026-11-28", "agency: not suitable for RV camping, tent or car only", "p3-670, read 2026-11-28: FS Deadman (Inyo NF) page Restrictions 'Campground is not suitable for RV camping. Tent or car camping only.'"),
     12111: ("2026-11-28", "no site allows an RV or trailer", "p3-670, read 2026-11-28: rec.gov 10192042 sites 01-07 allow only 'Tent, Small Tent, Pickup Camper, Pop up, Caravan/Camper Van, Car, Vehicle' - no RV, motorhome or trailer; FS 'tents and small trailers'; rec.gov trusted over FS"),
     12033: ("2026-11-28", "posted trailer limit 20 ft; rec.gov books sites 2-24 as tent only", "p3-672, read 2026-11-28: FS Fish Lake (Six Rivers NF) 'Maximum trailer length of 20''; rec.gov catalog sites 2-24 equipment 'Tent' only, the one 'Trailer' site (1) not reservable"),
+    12049: ("2026-11-28", "posted trailer limit 16 ft", "p3-673, read 2026-11-28: FS Forest Glen (Shasta-Trinity NF) 'some can accommodate up to a 16-foot trailer' - the only length posted"),
+    11730: ("2026-11-28", "workforce park: hosting PG&E workers since 2021, limited space for visitors", "p3-673, read 2026-11-28: frogtown.org 'Currently the Frogtown RV Park is hosting Essential workers for PG & E. The park has limited space for visitors. Smaller RVs okay. We can not accommodate large RVs at this time.' - same wording in 2021, 2023 and 2025 Wayback captures"),
 }
 
 if __name__ == "__main__":

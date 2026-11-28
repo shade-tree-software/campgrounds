@@ -1,0 +1,12 @@
+# p3-673 notes
+- 11638 Folsom Peninsula: DONE. RC 487, $28/$33, 86 sites, lakeview kept (~83 m, 23 m above full pool). Advisory motorhome 24/trailer 18.
+- 12049 Forest Glen: DONE. 16-ft trailer DROP CANDIDATE. FCFS.
+- 11984 Forks: DONE. creekside -> not waterfront.
+- 13267 Four Jeffrey: DONE. count 106, fit caveat 5 sites.
+- 12158 Fraser Flat: DONE. riverfront -> not waterfront (15 m stream, pads 40-55 m).
+- 12143 Fremont: DONE. $42, max 34.
+- 12153 Fresno Dome: DONE. max_rig 22 unsourced -> flag.
+- 11730 Frogtown: DONE. PG&E workers text since 2021 flag.
+- 11855 Fuller Grove: DONE. propose lakeview; pin move 260 m.
+- 12113 Gansner Bar: DONE. riverfront -> not waterfront.
+- 12231 Gigantea: DONE. closed by FO 05-15-00-26-11 to 12-31-2026.

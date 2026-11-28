@@ -1,0 +1,53 @@
+{
+  "id": 12158,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.fs.usda.gov/r05/stanislaus/recreation/fraser-flat-campground (read 2026-11-28): 'Site Closed' (seasonal); 'August 31, 2026: Currently, water is NOT available at Fraser Flat CG. Please bring your own water.'; 'Forested site on the South Fork Stanislaus River. Two sites, a vault toilet, and two fishing piers are accessible.'; 'Seasons of Use April - October'; 'The number of people allowed in a single campsite is six. The maximum length of stay in any campground is 14 days.'; 'The Interagency Senior and Access Passes Provide a 50 percent discount on camping fees'; 'Single Site: $28 per night / Double Site: $56 per night / Additional Vehicle Fee: $10 per vehicle per night'; 'Dodge Ridge Mountain Resort operates Fraser Flat Campground. Cash only.'; Contact Phone 209.965.3474; Sugar Pine RD (209) 965-3434; 'Latitude: 38.1697 Longitude: -120.0699'; '3 miles north of Highway 108 at Spring Gap turnoff (Fraser Flat Road).'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; 'There is an RV dump station located on highway 108, just 1/4 mile west of Pinecrest Lake Road. $10.' No site count and no rig length on the page.",
+    "https://www.recreation.gov/api/search?q=fraser flat (read 2026-11-28): only 245538 'Fraser Flat Campground', reservable False (an information listing; the camps API 404s it)",
+    "https://www.fs.usda.gov/r05/stanislaus/alerts (read 2026-11-28): no Fraser Flat alert",
+    "Esri World_Imagery 200 m and 120 m half-width at 38.1697,-120.0705 / 38.1685,-120.0718 (viewed 2026-11-28): the South Fork here is ~15 m of open water (55 px at 0.27 m/px); the campground's grassy openings with parked vehicles sit ~40-55 m back from it under conifer cover with a tree band between most of them and the bank"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 28, "nightly_high": 28, "currency": "USD", "checked": "2026-11", "extra_vehicle": {"amount": 10, "per": "night"}, "extra_person": {"max_people": 6}},
+      "source": "FS page ('Single Site: $28 per night ... Additional Vehicle Fee: $10 per vehicle per night'; 'The number of people allowed in a single campsite is six'), read 2026-11-28",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": false, "platform": "none", "fcfs": "always", "max_stay_nights": 14},
+      "source": "FS page (no reservation link; 'Cash only'; 'maximum length of stay ... 14 days') + recreation.gov search (245538 not reservable), read 2026-11-28",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": false, "dump": false},
+      "source": "FS page ('Vault toilet(s)'; 'Potable water is not available at this site.'; dump station is on Hwy 108, off site), read 2026-11-28",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "FS page (no hookups listed; no potable water) - kept from stored values, read 2026-11-28",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"opens": "04-01", "closes": "10-31", "note": "Approximate: the Forest Service gives April to October."},
+      "source": "FS page ('Seasons of Use April - October'), read 2026-11-28",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {"interagency_senior_access": true},
+      "source": "FS page ('The Interagency Senior and Access Passes Provide a 50 percent discount on camping fees at Fraser Flat Campground'), read 2026-11-28",
+      "method": "manual"
+    }
+  },
+  "note": "Stanislaus NF campground in forest on the South Fork Stanislaus River, run by the Dodge Ridge concession; two accessible fishing piers. Cash only. Reached by narrow Fraser Flat Rd, 3 mi N of Hwy 108 at Spring Gap; no site lengths are published. RV dump ($10) on Hwy 108 a quarter mile west of Pinecrest Lake Rd. --Claude",
+  "summary": "FS page, rec.gov search and Stanislaus alerts read. $28 cash, $10 extra vehicle, 6 people, 14-night max, FCFS only, April-October; vault toilets, no potable water (FS 2026-08-31 notice plus the amenity line). Riverfront -> not waterfront: the South Fork is ~15 m wide here (creekside class at most) and the pads sit 40-55 m back under conifers.",
+  "flags": [
+    "WATERFRONT DOWNGRADE: riverfront -> not waterfront. Measured ~15 m of open water at the campground, so 'riverfront' fails on size (creekside class); the nearest grassy pads with vehicles are ~40-55 m back with a conifer band between most of them and the bank, and no site map or named site exists to place a pad on an open walk to the water. Stored evidence ('within ~30m') did not hold at 0.27 m/px. Replacement evidence: 'Esri imagery 120 m hw at 38.1685,-120.0718 (2026-11-28): South Fork ~15 m wide (creek class); pads 40-55 m back under conifers with a tree band to the bank; no named sites -> not waterfront'. creekside is possible if a site map shows named pads on an open walk to the bank.",
+    "WATER: FS notice 2026-08-31 'Currently, water is NOT available' and amenity line 'Potable water is not available at this site' -> potable_water false.",
+    "FIT: no rig length published; FS page never mentions RVs or trailers. Inclusion stands on RVs visible in imagery and the nearby RV dump; no restriction found.",
+    "SITE COUNT: stored 38 is not on the FS page; left unwritten.",
+    "PHONE: 209-965-3434 (district) -> 209-965-3474 (Dodge Ridge, the page's 'Contact Phone' for the campground).",
+    "WEBSITE: FS page kept; no rec.gov booking listing.",
+    "PIN: stored 38.17010,-120.07120 vs FS 38.1697,-120.0699 ~120 m; fine."
+  ]
+}
