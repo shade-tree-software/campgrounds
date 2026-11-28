@@ -1,0 +1,45 @@
+{
+  "id": 12059,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232363 (read 2026-11-28): 'Bushytail offers single, double, triple and quad sites ... electric and water hookups in most sites and paved parking spurs. Flush toilets and drinking water are available. There are 2 coin-operated showers.'; 'just a short distance from Trinity Lake'; 'The Clark Springs Public Boat Ramp is less than a mile from Bushytail Campground'; notices 'There is no septic tank or dump station', 'Extra Vehicle fee of $15 per night', 'Check-in time 3 P.M. and Check-out time 2 P.M.'; rules minWeekendStay 2, minHolidayWeekendStay 3, hasTaxes 1; facility phone 530-275-8113",
+    "https://www.recreation.gov/api/camps/campgrounds/232363/rates (read 2026-11-28): Peak Season 2026-05-15..2026-09-09 and 2027-05-14..2027-09-08 - STANDARD NONELECTRIC $32, STANDARD ELECTRIC $40, larger electric (double/triple) $55 and $77, GROUP STANDARD ELECTRIC (quad) $115; First-come, First-served Season 2026-09-10..2026-10-31 and 2027-09-09..2027-10-31 at the same prices",
+    "recreation.gov campsite catalog 232363 (public search API, read 2026-11-28): 12 sites - 001-005 and 008-011 STANDARD ELECTRIC (water Y), 006 and 007 STANDARD NONELECTRIC, 012 HOST (not reservable); Max Vehicle Length 33-66 ft (one 99, a placeholder) on every site, RV/Trailer/Tent permitted; Electricity Hookup '15' on the search API (the RIDB per-site cache of 2026-10-20 in trip_data/ridb_campsites.json says '30'); site-point centroid 40.85431,-122.81800",
+    "https://www.fs.usda.gov/r05/shasta-trinity/recreation/bushytail-campground (read 2026-11-28): 'This campground will close September 18th.'; 'There are four single campsites with water and electric hookups which will accommodate up to 6 people, two wheelchair accessible campsites with water and electric hookups, two single campsites with no hookups. The double campsites ... up to 2 RVs, and 12 people. The triple site ... 3 RVs and 18 people. There is a two-stall shower.'; 'Both the double and triple campsites have a single pull-through parking apron'; 'Site is managed by the Shasta Recreation Company which was recently purchased by Vista'; 'Seasons of Use May 18 - Oct.31'; fees 'Single Site: $30 ... with electric hook-up: $38 ... Double $53 ... Triple $75 ... Quad $110 ... Additional Vehicle Fee: $12'; 'Restrooms Vault toilet(s)'; 'Located half mile from Trinity Lake'",
+    "https://www.fs.usda.gov/r05/shasta-trinity/alerts (read 2026-11-28): no alert names Bushytail (Madrone CG closed after the 2024 Shoe Fire)",
+    "Esri World Imagery around 40.85431,-122.81800 (viewed 2026-11-28): single loop under continuous conifer canopy; no water in an 800 m frame"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 32, "nightly_high": 40, "currency": "USD", "checked": "2026-11",
+                        "extra_vehicle": {"amount": 15, "per": "night"},
+                        "note": "$32 for a no-hookup site, $40 for a single site with water and electric; double, triple and quad sites run $55-115. The Forest Service page still lists $30-38 and a $12 extra vehicle."},
+             "source": "https://www.recreation.gov/api/camps/campgrounds/232363/rates (2026 and 2027 seasons) + rec.gov notice 'Extra Vehicle fee of $15 per night', read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 12, "max_rig_ft": 66, "pull_through": true},
+              "source": "recreation.gov campsite catalog 232363 (12 sites incl. host; Max Vehicle Length 33-66 ft, one placeholder 99) + FS page ('Both the double and triple campsites have a single pull-through parking apron'), read 2026-11-28", "method": "manual"},
+    "hookups": {"values": {"water": true, "sewer": false},
+                "source": "https://www.fs.usda.gov/r05/shasta-trinity/recreation/bushytail-campground (water and electric hookups at the single, accessible, double and triple sites) + rec.gov notice 'There is no septic tank or dump station', read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"showers": true, "potable_water": true, "dump": false},
+                   "source": "https://www.recreation.gov/api/camps/campgrounds/232363 ('There are 2 coin-operated showers'; 'drinking water'; 'There is no septic tank or dump station') + FS page ('There is a two-stall shower'; 'Potable water is available'), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/232363",
+                           "season": {"opens": "05-15", "closes": "09-09"},
+                           "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+                           "note": "Every site but the host's is reservable from mid-May to the week after Labor Day; after that the campground is first-come to the end of October. The 2027 reservation season runs May 14 - September 8."},
+                "source": "https://www.recreation.gov/api/camps/campgrounds/232363 (rules minWeekendStay 2, minHolidayWeekendStay 3) + /rates (Peak Season 2026-05-15..09-09, 2027-05-14..09-08; First-come, First-served Season to 10-31), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": false, "opens": "05-18", "closes": "10-31",
+                          "note": "The Forest Service posted an early close on September 18 in 2026; recreation.gov sells first-come nights to October 31."},
+               "source": "https://www.fs.usda.gov/r05/shasta-trinity/recreation/bushytail-campground ('Seasons of Use May 18 - Oct.31'; 'This campground will close September 18th.') + rec.gov rate seasons (to 2026-10-31), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Forest Service campground on Trinity Lake run by a concessionaire, one loop of single, double, triple and quad sites under tall pines and firs half a mile from the lake; little privacy between sites. The Clark Springs boat ramp and the Trinity Lakeshore Trail are under a mile away. --Claude",
+  "summary": "rec.gov + FS page read. 12 sites (11 public: 9 water/electric, 2 no-hookup), spurs 33-66 ft, $32-40 (multi-family to $115), $15 extra vehicle, showers, no dump, rec.gov reservable mid-May to Sep 9 then first-come to Oct 31, 2/3-night weekend/holiday minimums. FS page fees ($30-38) older than rec.gov. Pin moved 269 m to the site centroid. Not waterfront confirmed.",
+  "flags": [
+    "PIN: stored 40.85560,-122.82070 is 269 m NW of the rec.gov site-point centroid 40.85431,-122.81800 (12 sites, all within 162 m). Move to 40.85431,-122.81800.",
+    "PHONE: stored empty. rec.gov facility phone 530-275-8113 (the concessionaire's line). Suggest empty -> 530-275-8113.",
+    "WEBSITE: replace the generic forest root https://www.fs.usda.gov/r05/shasta-trinity with https://www.fs.usda.gov/r05/shasta-trinity/recreation/bushytail-campground; keep the rec.gov link.",
+    "FEES CONFLICT: FS page $30 / $38 / $53 / $75 / $110 and $12 extra vehicle; rec.gov 2026-27 $32 / $40 / $55 / $77 / $115 and $15. Wrote rec.gov.",
+    "AMPERAGE CONFLICT: the rec.gov search API lists Electricity Hookup '15' on all 10 electric sites; the RIDB per-site cache (2026-10-20) says '30'. Stored electric 30 left as it is; no FS page gives an amperage.",
+    "TOILETS CONFLICT: rec.gov 'Flush toilets'; FS page 'Vault toilet(s)'. Neither written.",
+    "SEASON: FS 'May 18 - Oct.31' with a 2026 banner 'This campground will close September 18th'; rec.gov sold first-come nights to Oct 31. Wrote May 18 - Oct 31 with the early close in season.note.",
+    "WATERFRONT: not waterfront confirmed - 'half mile from Trinity Lake', loop under continuous canopy.",
+    "FIT: every public site posts 33 ft or more; a 23-ft rig fits all."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": 11863,
+  "checked": "2026-11-28",
+  "sources": [
+    "NPS campgrounds API record 'Brandy Creek RV' (developer.nps.gov/api/v1/campgrounds?parkCode=whis, read 2026-11-28): 'A secluded hilltop RV site close to Brandy Creek Marina and within walking distance of Brandy Creek Beach ... Campground is an asphalt parking lot with 15 parking sites. Only for self-contained units that have their own toilets ... There is no bathroom and no hookups at this campground. One main water and dump station shared by all campers.'; reservationInfo 'Reservations can be made the day you arrive or up to six months in advance. Once you arrive you may select any open site.' and 'No reservations or payments can be made at the campground or Visitors Center'; fee '20.00 ... Water, dump station may be shut off periodically during the winter to prevent freezing'; operatingHours 'Open year-round.'; rvInfo '35' RV or vehicle/trailer maximum. No electric or water hook-ups'; amenities toilets 'No Toilets', showers None, dumpStation 'Yes - year round', potableWater 'Yes - year round'; totalSites 15; point 40.61705,-122.57476; contact 530-242-3412",
+    "https://www.recreation.gov/api/camps/campgrounds/10047085 (read 2026-11-28): 'This RV-only campground is located at the popular Brandy Creek Marina ... The beach and the launch ramp are located .25 mile away'; 'There are no restrooms, tables, hookups or fire grates'; 'From Memorial Day through Labor Day, there are showers, a store with food and supplies and rentals of paddle boards and kayaks' (at the beach); notices 'A vehicle entrance fee is required in addition to the camping fee', 'Tents are not allowed', 'Camping is limited to an aggregate of 14 days between April 1 and October 31 (inclusive) and no more than 30 days per person per calendar year'; facility phone 530-242-3412, 'For facility specific information, please call (530) 246-1225'",
+    "https://www.recreation.gov/api/camps/campgrounds/10047085/rates (read 2026-11-28): Peak Season 2026 and 2027 'PeakRVNonelectric' $20",
+    "recreation.gov campsite catalog 10047085 (public search API, read 2026-11-28): 15 sites, all 'RV NONELECTRIC', reservable, permitted equipment RV / Fifth Wheel; no length attribute",
+    "Esri World Imagery around 40.6150,-122.5720 (viewed 2026-11-28): the lot sits on the wooded rise west of the Brandy Creek beach and marina lots, under partial canopy; the lake is ~150 m+ away beyond the trees and the beach parking"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026-11",
+                        "note": "A Whiskeytown vehicle entrance pass is required on top of the camping fee. Pay online or by phone only; nothing is sold at the campground or visitor center."},
+             "source": "https://www.recreation.gov/api/camps/campgrounds/10047085/rates (2026-2027 PeakRVNonelectric $20) + NPS campgrounds API 'Brandy Creek RV' (fee 20.00) + rec.gov notice 'A vehicle entrance fee is required in addition to the camping fee', read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 15, "max_rig_ft": 35},
+              "source": "NPS campgrounds API 'Brandy Creek RV' ('asphalt parking lot with 15 parking sites'; '35' RV or vehicle/trailer maximum') + rec.gov catalog 10047085 (15 sites), read 2026-11-28", "method": "manual"},
+    "hookups": {"values": {"electric": 0, "water": false, "sewer": false},
+                "source": "NPS campgrounds API 'Brandy Creek RV' ('There is no bathroom and no hookups at this campground'; 'No electric or water hook-ups'), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"showers": false, "flush_toilets": false, "vault_toilets": false, "potable_water": true, "dump": true},
+                   "source": "NPS campgrounds API 'Brandy Creek RV' (toilets 'No Toilets', showers None, potableWater 'Yes - year round', dumpStation 'Yes - year round'; 'One main water and dump station shared by all campers') + rec.gov 10047085 ('no restrooms'), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/10047085", "window_opens_days": 180, "max_stay_nights": 14,
+                           "note": "Book online or by phone, up to six months ahead or on the day; on arrival take any open site. Stays are capped at 14 nights in total from April 1 to October 31 and 30 days a calendar year."},
+                "source": "NPS campgrounds API 'Brandy Creek RV' ('Reservations can be made the day you arrive or up to six months in advance. Once you arrive you may select any open site.') + rec.gov 10047085 notice ('aggregate of 14 days between April 1 and October 31 ... no more than 30 days per person per calendar year'), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": true, "note": "Water and the dump station may be shut off at times in winter to prevent freezing."},
+               "source": "NPS campgrounds API 'Brandy Creek RV' (operatingHours 'Open year-round.'; 'Water, dump station may be shut off periodically during the winter to prevent freezing'), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Paved, self-contained-only RV lot on a wooded hilltop by Brandy Creek Marina on Whiskeytown Lake, about 13.5 mi west of Redding. No tents, restrooms, tables or fire grates; rigs need their own toilet and wastewater tanks, and fires are not allowed. The beach and launch ramp are about a quarter mile away, with showers, a store and kayak and paddleboard rentals from Memorial Day to Labor Day. --Claude",
+  "summary": "NPS API + rec.gov read. 15 paved no-hookup self-contained-only sites to 35 ft, $20 (2026-27), shared water/dump, no toilets or showers, open year-round, rec.gov 6 months ahead with 14-night Apr-Oct cap. Not waterfront confirmed. Note cleaned.",
+  "flags": [
+    "PHONE (optional): stored 530-246-1225 is the number rec.gov's text names for facility information (Whiskeytown visitor center); the NPS API contact and rec.gov facility phone for the campground are 530-242-3412. Either is official; suggest keeping 530-246-1225 or changing to 530-242-3412.",
+    "PIN: stored 40.61614,-122.57449 vs NPS API point 40.61705,-122.57476 (~100 m); the lot is not resolvable under the canopy on Esri imagery, so no move proposed.",
+    "WATERFRONT: not waterfront confirmed - rec.gov puts the beach and launch ramp a quarter mile from the lot; the lot sits on a wooded rise behind the beach parking.",
+    "FIT: 35-ft maximum (NPS); a 23-ft rig fits. Self-contained rigs only (no restrooms).",
+    "WEBSITES: both stored links current (the NPS page body loads from the API)."
+  ]
+}

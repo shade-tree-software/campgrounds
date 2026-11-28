@@ -1,0 +1,40 @@
+{
+  "id": 11640,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.parks.ca.gov/?page_id=31746 (Gaviota State Park Camping, read 2026-11-28): 'Gaviota State Park offers 39 standard campsites and Hike and Bike camping. From April 1st to September 30th, reservations can be made through ReserveCalifornia.com ... Reservations for Gaviota State Park can be made day-of or in advance up to six months to the day of the arrival date. From October 1st to March 31st, camping at Gaviota State Park is unavailable.'; 'camping at Gaviota State Park is unavailable per annual closure order. The park remains open to day use'; 'no hookups are available. The maximum length for motorhomes, campers, and trailers is 24 feet.'; 'Eight people are allowed per standard campsite.'; 'The campsite fee includes one primary vehicle ... Each additional vehicle is $10/night.'; 'park visitors may camp for a maximum of 7 consecutive days ... a total of 30 days in any calendar year'; 'The pier is closed.'",
+    "https://www.parks.ca.gov/?page_id=606 (read 2026-11-28): '(805) 968-1033'; 'Reservation Availability: No upcoming camping/lodging reservations at this time.' (off-season); 'features seasonal camping near a secluded sandy beach. With its iconic train trestle and pier'; facilities list 'Camp Store', 'Restrooms / Showers: Restrooms, Outdoor Showers', 'Drinking Water Available', 'RV Access'; campground map PDF is an archived 'available by request' placeholder (unread)",
+    "ReserveCalifornia API (california-rdr...tylerapp.com/rdr, read 2026-11-28): fd/citypark/namecontains/gaviota -> PlaceId 646; search/place 2027-05-14 -> facility 491 'Gaviota Campground' (FutureBookingEnds 2027-05-28, MinimumStay 1); search/grid 491 2027-05-14..16 -> 38 web-bookable units, every one VehicleLength 24; search/details unit 41220 (Campsite #1): 2027-05-12 (Wed) Rate 45.00 Fee 8.25, 2027-05-15 (Sat) Rate 45.00 Fee 8.25",
+    "Esri World Imagery around 34.4715,-120.2285 (viewed 2026-11-28): campground loops on the flat at the canyon mouth ~150-300 m inland of the surf; the day-use parking lot and the elevated Union Pacific trestle lie between camp and beach, with the ocean visible beneath the trestle; Gaviota Creek's lagoon along the east side of the loops"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 45, "nightly_high": 45, "currency": "USD", "reservation_fee": 8.25, "checked": "2026-11",
+                        "surcharges": {"weekend": 0},
+                        "extra_vehicle": {"included": 1, "amount": 10, "per": "night"},
+                        "extra_person": {"max_people": 8},
+                        "note": "May 2027 nights on ReserveCalifornia: $45, the same on a Saturday, plus the $8.25 reservation fee. Extra-vehicle fees are paid at the park, not in advance."},
+             "source": "ReserveCalifornia API search/details unit 41220, 2027-05-12 and 2027-05-15 (Rate 45.00, Fee 8.25) + https://www.parks.ca.gov/?page_id=31746 ('Each additional vehicle is $10/night'; 'Eight people are allowed per standard campsite'), read 2026-11-28", "method": "manual"},
+    "hookups": {"values": {"electric": 0, "water": false, "sewer": false},
+                "source": "https://www.parks.ca.gov/?page_id=31746 ('no hookups are available'), read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 39, "max_rig_ft": 24},
+              "source": "https://www.parks.ca.gov/?page_id=31746 ('39 standard campsites'; 'The maximum length for motorhomes, campers, and trailers is 24 feet') + ReserveCalifornia grid (38 web units, all VehicleLength 24), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"potable_water": true, "camp_store": true},
+                   "source": "https://www.parks.ca.gov/?page_id=606 ('Drinking Water Available'; 'Camp Store ... Channel Coast Camp Stores'), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": false, "opens": "04-01", "closes": "09-30",
+                          "note": "Camping closes October 1 - March 31 under an annual closure order; the park stays open for day use."},
+               "source": "https://www.parks.ca.gov/?page_id=31746 ('From October 1st to March 31st, camping at Gaviota State Park is unavailable per annual closure order'), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "max_stay_nights": 7,
+                           "note": "Reservations open six months ahead and can be made the same day. Seven consecutive nights, then 48 hours away; 30 nights a calendar year."},
+                "source": "https://www.parks.ca.gov/?page_id=31746 ('Reservations ... can be made day-of or in advance up to six months to the day of the arrival date'; 'maximum of 7 consecutive days ... vacate the campground for a period of 48 hours ... a total of 30 days in any calendar year'), read 2026-11-28", "method": "manual"}
+  },
+  "note": "California State Parks campground at the mouth of Gaviota Canyon off US-101, 33 miles west of Santa Barbara, on the flat behind the day-use beach and the railroad trestle, with the ocean in view beneath it. The beach has surfing and fishing; trails climb into the backcountry to sulfur hot springs. The pier is closed. --Claude",
+  "summary": "Parks.ca.gov camping + park pages and the ReserveCalifornia API read. 39 sites (38 online), all capped at 24 ft - a 23-ft rig fits; $45 any night + $8.25, no hookups, $10 extra vehicle, 7-night limit; camping only April 1 - September 30 (annual closure order), open to day use otherwise. Max length 27 -> 24, season added. Bayview kept (rail trestle and day-use lot between rule out coastal walk). Pin ~120 m south of the loops, no move.",
+  "flags": [
+    "FIT (keep, tight): 'The maximum length for motorhomes, campers, and trailers is 24 feet' and every ReserveCalifornia unit is VehicleLength 24 - a 23-ft rig fits with a foot to spare. Stored max_rig_ft 27 corrected to 24.",
+    "SEASON: camping is open only April 1 - September 30 ('unavailable per annual closure order' October 1 - March 31); written as opens 04-01 / closes 09-30. Today (2026-11-28) the campground is in its seasonal closure, not a temporary one; status left alone.",
+    "WATERFRONT: bayview kept. The day-use lot and the Union Pacific trestle lie between the loops and the beach (~150-300 m), and the curation rule says a rail line rules out coastal walk; bayfront fails on distance. Ocean visible beneath the elevated trestle. Gaviota Creek's lagoon runs beside the east loop but is not a waterfront value.",
+    "UNSOURCED: dump true (from old note prose) - no State Parks page read mentions a dump station; left as it is, and the old note's 'dump station and water fill nearby' was dropped. The facilities list's 'Outdoor Showers' may be beach rinse showers, so showers was not written.",
+    "UNREAD: the campground map PDF is an archived 'available by request' placeholder.",
+    "PHONE: 805-968-1033 current (park contact line). Websites current."
+  ]
+}
