@@ -706,6 +706,7 @@ DROPS = {
     12130: ("2026-11-28", "agency: motor homes not recommended (rough steep road)", "p3-669, read 2026-11-28: FS Crater Lake (Lassen NF) page updated 2026-10-14 'Motor homes and large trailers not recommended due to rough steep road.' The stored 'a compact 23-ft rig can manage' was an earlier agent's own judgment"),
     11994: ("2026-11-28", "agency: not suitable for RV camping, tent or car only", "p3-670, read 2026-11-28: FS Deadman (Inyo NF) page Restrictions 'Campground is not suitable for RV camping. Tent or car camping only.'"),
     12111: ("2026-11-28", "no site allows an RV or trailer", "p3-670, read 2026-11-28: rec.gov 10192042 sites 01-07 allow only 'Tent, Small Tent, Pickup Camper, Pop up, Caravan/Camper Van, Car, Vehicle' - no RV, motorhome or trailer; FS 'tents and small trailers'; rec.gov trusted over FS"),
+    12033: ("2026-11-28", "posted trailer limit 20 ft; rec.gov books sites 2-24 as tent only", "p3-672, read 2026-11-28: FS Fish Lake (Six Rivers NF) 'Maximum trailer length of 20''; rec.gov catalog sites 2-24 equipment 'Tent' only, the one 'Trailer' site (1) not reservable"),
 }
 
 if __name__ == "__main__":

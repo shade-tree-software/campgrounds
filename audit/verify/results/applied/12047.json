@@ -1,0 +1,74 @@
+{
+  "id": 12047,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.fs.usda.gov/r05/sixrivers/recreation/fir-cove-campground (last updated October 19, 2026; read 2026-11-28): 'Site Closed / Seasonal Closure'; 'Current Conditions - No reservations. First-come, first-served. Drinking water may be available. Call Mad River District Office for updates.'; 'partly shaded under a canopy of oaks, maples, ponderosa pine and Douglas-fir trees. Short walk from campsites to Ruth Lake waters edge. There is a 14-day limit ... Picnic tables, fire rings, water spigots, trash service provided. Maximum Trailer length of 22''; 'Seasons of Use 5/19/25-9/8/25. Closed during winter months.'; 'Single Site: $12 per night / Additional Vehicle Fee: $5 per vehicle per night'; 'Cash (exact change) or check'; 'Restrooms Vault toilets.'; 'Potable water is not available at this site.'; Latitude 40.34417 Longitude -123.40306",
+    "https://www.recreation.gov/api/camps/campgrounds/233218 (FIR COVE CAMPGROUND; read 2026-11-28): 'several tent-only and multiple combined sites, many of them overlooking the lake. All sites are within a short walk from Ruth Lake.'; 'The campground straddles a seasonal creek that empties into Ruth Lake.'; notice '2021 Season will be first come, first serve.'; 'Extra vehicles are $5 per day'; facility_phone 707-574-6233; no current rate rows",
+    "https://www.recreation.gov/api/search/campsites (fq asset 233218; read 2026-11-28): 14 sites 05-18, none reservable; 8 Tent-only (15-25 ft), 6 Trailer sites 08, 09, 12, 14, 16, 17 (30-45 ft); every site tagged 'Proximity to Water: Lakefront'; gravel back-ins; site points centroid ~40.3427,-123.4043",
+    "Esri World_Imagery 220 m half-width with the rec.gov site points (viewed 2026-11-28): every site sits under continuous Douglas-fir/oak canopy inside a loop of Mad River Road; open drawdown beach and the seasonal creek's gravel wash lie SW, the water edge ~170 m from site 12 at the imaged level",
+    "USGS 3DEP 1 m identify (2026-11-28): site 12 814.4 m, site 14 822.7 m, site 09 818.3 m; gravel wash below site 12 811.7-814.6 m; lidar water surface 807.8 m. Ruth Lake's full pool (spillway ~809 m / 2,654 ft) therefore lies ~80-100 m from the nearest trailer site (12), ~5 m below it"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 12,
+        "nightly_high": 12,
+        "currency": "USD",
+        "checked": "2026-11",
+        "extra_vehicle": {
+          "amount": 5,
+          "per": "night"
+        },
+        "note": "Cash (exact change) or check."
+      },
+      "source": "FS page ('Single Site: $12 per night / Additional Vehicle Fee: $5 per vehicle per night'; 'Cash (exact change) or check'), read 2026-11-28",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": false,
+        "fcfs": "always",
+        "max_stay_nights": 14
+      },
+      "source": "FS page ('No reservations. First-come, first-served.'; '14-day limit') + recreation.gov 233218 catalog (no site reservable), read 2026-11-28",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "max_rig_ft": 22,
+        "pull_through": false,
+        "note": "Most sites are tent-only; six take trailers."
+      },
+      "source": "FS page ('Maximum Trailer length of 22''') + recreation.gov catalog (6 Trailer and 8 Tent-only sites, all Back-In), read 2026-11-28",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "vault_toilets": true
+      },
+      "source": "FS page ('Restrooms Vault toilets.'), read 2026-11-28",
+      "method": "manual"
+    },
+    "season": {
+      "values": {
+        "opens": "05-19",
+        "closes": "09-08",
+        "note": "2025 dates, the latest the Forest Service has posted; closed in winter."
+      },
+      "source": "FS page ('Seasons of Use 5/19/25-9/8/25. Closed during winter months.'), read 2026-11-28",
+      "method": "manual"
+    }
+  },
+  "note": "Six Rivers NF (Mad River RD) campground on the eastern shore of Ruth Lake, under oak, maple, pine and Douglas-fir, straddling a seasonal creek; a short trail along the shore links it to Bailey Canyon Campground. --Claude",
+  "summary": "FS page + rec.gov 233218 read. FCFS (no reservations), $12, $5 extra vehicle, 14-night max, max trailer 22 ft (FS), vault toilets, 2025 season May 19 - Sep 8. Lakeview kept on 3DEP + imagery (full pool ~80-100 m from site 12 under canopy). Website root -> FS page.",
+  "flags": [
+    "FIT (22-ft limit passes but is tight): FS 'Maximum Trailer length of 22''. rec.gov's (stale, 2021-era) catalog lists trailer sites at 30-45 ft. 22 written from the current FS page; passes per AWH 2026-10-20, but it is the tightest posting in the batch and most sites are tent-only (8 of 14 in the rec.gov catalog).",
+    "WATERFRONT: lakeview kept. rec.gov tags every site 'Lakefront' and says 'many of them overlooking the lake', but every site is under continuous canopy and 3DEP puts Ruth Lake's full pool (~809 m) ~80-100 m from the nearest trailer site (012, 814.4 m at 40.34197,-123.40507), beyond 50 m and behind trees - not on-water. Replacement evidence: 'rec.gov 233218 site points + Esri imagery + 3DEP (2026-11-28): sites under continuous fir/oak canopy inside a loop of Mad River Rd; nearest trailer site 012 (814.4 m) is ~80-100 m from Ruth Lake full pool (~809 m) across the seasonal creek's gravel wash; rec.gov \"many of them overlooking the lake\" -> view, not on-water'.",
+    "WATER: FS amenity block 'Potable water is not available' vs Current Conditions 'Drinking water may be available' and 'water spigots' in the description; potable_water not written.",
+    "SITE COUNT: stored 18 has no current source; rec.gov's catalog has 14 (05-18), the FS page gives no count. count left alone; reviewer may prefer 14.",
+    "SEASON: only the 2025 season (5/19/25-9/8/25) is posted; FS 'Site Closed / Seasonal Closure' is not a status.",
+    "WEBSITE: stored https://www.fs.usda.gov/r05/six-rivers (forest root, misspelt path) -> https://www.fs.usda.gov/r05/sixrivers/recreation/fir-cove-campground; the rec.gov 233218 page now books nothing (keep or drop at reviewer's choice). PHONE (707) 574-6233 matches rec.gov's facility phone (Mad River RD); kept.",
+    "PIN: stored 40.34420,-123.40300 (= FS point) is at the NE entrance on Mad River Road, ~115 m from the nearest site (18) and ~200 m from the site centroid 40.3427,-123.4043; under 250 m, optional re-pin to the centroid.",
+    "LEADS: Bailey Canyon (the FCFS companion east of Fir Cove) is already in the DB as 12046; no lead."
+  ]
+}

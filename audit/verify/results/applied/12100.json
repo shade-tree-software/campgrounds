@@ -1,0 +1,52 @@
+{
+  "id": 12100,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232756 (FIR TOP CAMPGROUND; read 2026-11-28): 'single-family campsites ... Flush toilets and drinking water are provided.'; 'The campground lies on the western shore in a forest of pine and fir trees.'; 'Fir Top Campground is operated and maintained by the Tahoe National Forest'; notices 'One vehicle included with reservation. Additional vehicle fee cost is $5/each per night'; 'Utility hookups, showers, telephones and cell phone service are not available'; '6 people and 2 dogs maximum per single site'; 'do not rely on your GPS'; rules reservationCutOff 2; amenities Flush Toilets, Drinking Water, Dump Station, Paved Sites; rate Peak Season 2026-06-26 to 2026-10-12 $24, 2027-08-01 to 2027-10-12 $24",
+    "https://www.recreation.gov/api/search/campsites (fq asset 232756; read 2026-11-28): 12 sites - 001 and 002 Tent only; 003, 005-007, 009-012 RV/Tent/Trailer bookable (33-43 ft, all Back-In, paved); 004 and 008 (45 ft) not reservable; site points centroid ~39.4856,-120.5521",
+    "https://www.fs.usda.gov/r05/tahoe/recreation/fir-top-campground (last updated October 13, 2026; read 2026-11-28): 'Site Closed'; 'Reservations open August 1'; 'Single Site: $24 per night / Additional Vehicle Fee: $5 per vehicle per night'; 'Flush toilet(s)'; 'Potable water is available at this site.'; Sierraville RD 530-994-3401; Latitude 39.486335 Longitude -120.55166",
+    "Esri World_Imagery 450 m and 200 m half-width (viewed 2026-11-28): RVs visible on the pads west of the Woodcamp road; the nearest site (001/002, tent-only) is ~120 m from the reservoir's south cove behind forest"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 24, "nightly_high": 24, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"included": 1, "amount": 5, "per": "night"},
+                 "extra_person": {"max_people": 6}},
+      "source": "recreation.gov 232756 rate table (2026/2027 $24) and notices + FS page ($24; $5 extra vehicle), read 2026-11-28",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/232756",
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -48}},
+      "source": "recreation.gov 232756 rules (reservationCutOff 2) and catalog (10 of 12 sites bookable), read 2026-11-28",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 12, "max_rig_ft": 43, "pull_through": false, "note": "Two of the sites are tent-only; the RV sites are paved back-ins."},
+      "source": "recreation.gov campsite catalog for 232756 (001/002 Tent only; bookable RV sites 33-43 ft, all Back-In; 004/008 45 ft not reservable), read 2026-11-28",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "vault_toilets": false, "potable_water": true, "showers": false},
+      "source": "recreation.gov 232756 ('Flush toilets and drinking water are provided.'; 'showers ... not available') + FS page ('Flush toilet(s)'; 'Potable water is available at this site.'), read 2026-11-28",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"opens": "08-01", "closes": "10-12", "note": "recreation.gov's posted 2027 season; the opening follows snowmelt (2026 opened June 26)."},
+      "source": "recreation.gov 232756 rate seasons (2027-08-01 to 2027-10-12; 2026-06-26 to 2026-10-12) + FS page ('Reservations open August 1'), read 2026-11-28",
+      "method": "manual"
+    }
+  },
+  "note": "Tahoe NF (Sierraville RD) campground in pine and fir on the west side of Jackson Meadow Reservoir, part of the Woodcamp Recreation Area (boat ramp and swim beach nearby). Reached across the dam on FR 07; the agency says to follow its directions rather than GPS. No cell service. --Claude",
+  "summary": "rec.gov 232756 + FS page read. $24, $5 extra vehicle past 1, 6 people, cutoff 2 days; 12 sites (2 tent-only), max rig 45 -> 43 (bookable); toilets vault -> flush, potable water added; season 2027 Aug 1 - Oct 12. Not waterfront kept.",
+  "flags": [
+    "FACILITIES: stored vault_toilets (derived) is wrong - rec.gov and the FS page agree on flush toilets and potable water.",
+    "MAX RIG: stored 45 came from sites 004/008, which are not reservable online (likely host/staff); the longest bookable RV site is 43 ft (005/006). 43 written.",
+    "SEASON: rec.gov's 2027 rate season starts August 1 (FS: 'Reservations open August 1'); 2026 ran June 26 - October 12. Snow-dependent opening.",
+    "FCFS: 004 and 008 not reservable online, purpose unstated; fcfs not written.",
+    "STATUS: FS 'Site Closed' is seasonal; status not written.",
+    "WEBSITE: add https://www.fs.usda.gov/r05/tahoe/recreation/fir-top-campground beside the rec.gov link. PHONE 530-994-3401 confirmed.",
+    "PIN: stored 39.48560,-120.55030 (= rec.gov point) is ~155 m east of the site-point centroid ~39.4856,-120.5521, in forest east of the road; under 250 m (optional re-pin to the centroid).",
+    "WATERFRONT: not waterfront kept (nearest RV site ~140 m from the cove behind trees)."
+  ]
+}

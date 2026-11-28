@@ -1,0 +1,56 @@
+{
+  "id": 12144,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/273879 (MT. FIGUEROA CAMPGROUND; read 2026-11-28): 'Figueroa Campground has 33 campsites'; 'Figueroa Campground can accommodate RVs up to 25 ft. long; hook-ups are not available.'; 'three, double vault, wheelchair accessible bathrooms'; 'There is no drinking water at this site'; notices 'Camp Los Padres manages this campground. For questions, email ... or call 820-500-1099.'; 'Each campsite allows up to 8 people and 2 vehicles. Additional vehicles are $10 per vehicle per night, if space is available, and are paid at the campground.'; rules minWeekendStay 2, minHolidayWeekendStay 3, reservationCutOff 4 (2018-2050); rates Peak Season 2026 and 2027 'STANDARD NONELECTRIC': 32",
+    "https://www.recreation.gov/api/search/campsites (fq asset 273879; read 2026-11-28): 34 sites - 21 bookable in Loop 1, 12 bookable in Loop 2, site 01 (Loop 1) not reservable; all STANDARD NONELECTRIC for RV/Tent/Trailer, no lengths posted",
+    "https://www.recreation.gov/api/camps/availability/campground/273879/month (December 2026; read 2026-11-28): Loop 1 and Loop 2 sites both show 'Available' nights",
+    "https://www.fs.usda.gov/r05/lospadres/recreation/figueroa-campground (read 2026-11-28): 'Site Open'; 'Current Conditions - Loop 2 is temporarily closed due to hazardous conditions.'; 'Reservations: 25 sites on reservation system ... 9 sites on first-come, first- served basis'; '35 campsites'; 'Can accommodate up to 25 foot trailers and RVs, although hook-ups not available.'; 'Potable water is not available. Bring your own water.'; 'Camp Los Padres manages this campground for the Forest Service.'; 'Seasons of Use January - December'; '14-day stay limit.'; 'Single Site: $30 per night / Additional Weekend or Holiday Fee: $2 per night / $30/night, $10/extra vehicle fee'; Latitude 34.734747 Longitude -119.986016",
+    "https://www.fs.usda.gov/r05/lospadres/alerts/santa-lucia-ranger-district-storm-damage-recovery-0 (Forest Order 05-07-53-26-06, effective July 15, 2026 - July 14, 2027; read 2026-11-28): closes Cerro Alto sites 5-7, Wagon Flat and Brookshire only - Figueroa not named",
+    "Esri World_Imagery 200 m half-width (viewed 2026-11-28): the pin sits at the campground entrance off Figueroa Mountain Road with the loops in the oak/pine patch immediately S/SW; hilltop, no water"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 32, "nightly_high": 32, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"included": 2, "amount": 10, "per": "night"},
+                 "extra_person": {"max_people": 8}},
+      "source": "recreation.gov 273879 rate table (2026 and 2027 Peak Season, STANDARD NONELECTRIC $32) + notice ('up to 8 people and 2 vehicles. Additional vehicles are $10 per vehicle per night'), read 2026-11-28",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/273879",
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+                 "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+                 "max_stay_nights": 14},
+      "source": "recreation.gov 273879 rules (reservationCutOff 4, minWeekendStay 2, minHolidayWeekendStay 3) and campsite catalog (33 of 34 sites bookable) + FS page ('14-day stay limit.'), read 2026-11-28",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 33, "max_rig_ft": 25},
+      "source": "recreation.gov 273879 ('33 campsites'; 'RVs up to 25 ft. long') + catalog (33 bookable sites) + FS page ('up to 25 foot trailers and RVs'), read 2026-11-28",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": false},
+      "source": "recreation.gov 273879 ('double vault, wheelchair accessible bathrooms'; 'no drinking water') + FS page ('Vault toilet(s)'; 'Potable water is not available'), read 2026-11-28",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "FS page ('Seasons of Use January - December'), read 2026-11-28",
+      "method": "manual"
+    }
+  },
+  "note": "Los Padres NF (Santa Lucia RD) campground near the top of Figueroa Mountain, 12.5 mi up Figueroa Mountain Road from Los Olivos, in red manzanita, oak and pine. Run by a concessionaire. Nights are often cold, even in summer. --Claude",
+  "summary": "rec.gov 273879 + FS page read. Fee $30 -> $32 (rec.gov; FS $30 + $2 weekend), extra vehicle $10 past 2, 8 people; added cutoff 4 days, min 2 weekend / 3 holiday, 14-night max, vault toilets, year-round. 33 sites, 25 ft confirmed. Loop 2 FS closure vs rec.gov booking it (flag). Phone empty -> concessionaire.",
+  "flags": [
+    "FEES: recreation.gov's 2026/2027 rate is $32; the FS page says '$30 per night' plus '$2 per night' weekend/holiday. rec.gov figure written.",
+    "FCFS CONFLICT: the FS page says '25 sites on reservation system ... 9 sites on first-come, first- served basis', but rec.gov's catalog has 33 of 34 sites bookable (only site 01 in Loop 1 is not reservable, probably the host's). fcfs not written; rec.gov's reservability trusted.",
+    "STATUS / PARTIAL CLOSURE: FS 'Current Conditions - Loop 2 is temporarily closed due to hazardous conditions.' The campground itself is 'Site Open' and rec.gov still sells Loop 2 sites (December 2026 nights 'Available'); the district storm-damage closure order (05-07-53-26-06, to July 14, 2027) does not name Figueroa. status not written; reviewer may want a note caveat about Loop 2.",
+    "PHONE: stored empty -> 820-500-1099 (Camp Los Padres, concessionaire, per the rec.gov notice). rec.gov's facility_phone field still shows 805-434-1996; the Santa Lucia RD office is 805-925-9538.",
+    "WEBSITE: forest root https://www.fs.usda.gov/r05/lospadres -> https://www.fs.usda.gov/r05/lospadres/recreation/figueroa-campground (keep the rec.gov link).",
+    "SITE COUNT: rec.gov description 33, catalog 34 (incl. unbookable 01), FS page 35. 33 written.",
+    "PIN: stored 34.73478,-119.98593 is ~10 m from the FS point at the entrance; the loops start within ~50-150 m; fine.",
+    "FIT: 25-ft RV limit on both pages passes for a 23-ft rig."
+  ]
+}
