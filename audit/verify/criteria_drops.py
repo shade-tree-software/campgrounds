@@ -702,6 +702,8 @@ DROPS = {
     12152: ("2026-11-28", "posted vehicle limit 20 ft, under a 23-ft rig", "p3-664, read 2026-11-28: FS Big Sandy page 'Max vehicle length: 20 feet'; nothing contradicts it"),
     12097: ("2026-11-28", "OHV campground (off-road scope rule)", "p3-666, read 2026-11-28: FS Cal-Ida page 'redesigned in 2023 ... designed as an OHV campground with a loading dock on site'; second vehicles park in the OHV overflow area; only sites 003 and 012 take a 23-ft rig"),
     12201: ("2026-11-28", "RV sites capped at 20 ft; agency says large RVs cannot make the turnaround", "p3-668, read 2026-11-28: rec.gov 232869 'This is a small campground recommended for tent camping and small campers. Large RVs will not be able to make the turnaround exit at this facility.' RIDB catalog allows RVs only at sites 002-005 (20 ft) and 001 (25 ft, first come, not reservable)"),
+    12304: ("2026-11-28", "agency: RVs not recommended, high clearance recommended; 15-ft sites; OHV-oriented camp", "p3-668/669, read 2026-11-28: rec.gov 'Rv's are not recommended due to the road conditions. High clearance vehicles recommended.'; FS Crab Flats page '23 sites are reservable sites with a space length of 15 feet', 'No large RVs', 'This campground is for off-highway vehicle oriented camping'"),
+    12130: ("2026-11-28", "agency: motor homes not recommended (rough steep road)", "p3-669, read 2026-11-28: FS Crater Lake (Lassen NF) page updated 2026-10-14 'Motor homes and large trailers not recommended due to rough steep road.' The stored 'a compact 23-ft rig can manage' was an earlier agent's own judgment"),
 }
 
 if __name__ == "__main__":
