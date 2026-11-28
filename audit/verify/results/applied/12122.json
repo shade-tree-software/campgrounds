@@ -1,0 +1,48 @@
+{
+  "id": 12122,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.fs.usda.gov/r05/plumas/recreation/greenville-campground (last updated 2026-09-28; read 2026-11-28): 'Closed for the season September 27, 2026.'; '1 mile north of the town of Greenville ... approximately 9 miles from Lake Almanor on Hwy 89. The site boasts campfire rings, a vault toilet, 17 campsites, potable water'; 'Make reservations at recreation.gov'; '14 day camping limit / 6 people per campsite, 12 people for double sites / 2 vehicles per campsite / OHV riding is not allowed'; 'Single Site: $25 per night / Senior and Access passes honored'; 'Extra vehicle fee'; Latitude 40.1573 Longitude -120.9551; amenity block 'Potable water is not available at this site.' (contradicts the description)",
+    "https://www.recreation.gov/api/camps/campgrounds/10008944 (Greenville Campground, read 2026-11-28): 'Water spigots are available throughout the campground. There are vault toilets'; 'a small, typically shallow, creek meanders behind the campground'; amenities 'Drinking Water (peak season)', 'Water Spigot', 'Vault Toilets'; notices 'campsites will accommodate 2 vehicles. The first vehicle is included in the site fee, the second vehicle fee will be collected onsite'; 'not directly impacted by the Dixie Fire'; rules reservationCutOff 4; facility_phone '530-283-0555--Mt. Hough Ranger District'",
+    "https://www.recreation.gov/api/camps/campgrounds/10008944/rates (read 2026-11-28): 2026-05-15..09-26 and 2027-05-15..09-06: StandardNonelectric $25",
+    "https://www.recreation.gov/api/search/campsites (fq asset 10008944; read 2026-11-28): 19 drive-in back-in sites, 13 reservable / 6 not; driveway lengths 20 ft (sites 2, 12), 25, 30, 35, 40, 45 and 50 ft (site 19); site 14 RV/trailer 30 ft; all NONELECTRIC"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 25, "nightly_high": 25, "currency": "USD", "checked": "2026-11", "extra_vehicle": {"included": 1, "max_vehicles": 2}, "extra_person": {"included": 6, "max_people": 6}},
+      "source": "FS page ('Single Site: $25 per night'; '6 people per campsite'; '2 vehicles per campsite'; 'Extra vehicle fee') + recreation.gov 10008944 rates ($25 2026/2027) and notice (second vehicle fee collected onsite; amount not posted), read 2026-11-28",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/10008944", "fcfs": "some_sites", "reserve_until": {"relative_to": "arrival", "offset_hours": -96}, "max_stay_nights": 14, "season": {"opens": "05-15", "closes": "09-06"}},
+      "source": "recreation.gov 10008944 (catalog 13 of 19 sites reservable; reservationCutOff 4; 2027 rate season 05-15..09-06) + FS page ('14 day camping limit'; 'Make reservations at recreation.gov'), read 2026-11-28",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 19, "max_rig_ft": 50, "note": "Back-in driveways of 20-50 ft; sites 2 and 12 are 20 ft."},
+      "source": "recreation.gov campsite catalog for 10008944 (19 sites, Driveway Length 20-50), read 2026-11-28; FS page says 17 campsites",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": true},
+      "source": "recreation.gov 10008944 ('Water spigots are available throughout the campground'; amenity 'Drinking Water (peak season)') + FS description ('potable water'), read 2026-11-28; the FS amenity block's 'Potable water is not available' is overridden",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"opens": "05-15", "closes": "09-26", "note": "2026 dates; the Forest Service closed it for the season on September 27, 2026."},
+      "source": "recreation.gov 10008944 rate season 2026-05-15..09-26 + FS page ('Closed for the season September 27, 2026'), read 2026-11-28",
+      "method": "manual"
+    }
+  },
+  "note": "Plumas NF campground a mile north of Greenville on Hwy 89, at the edge of Indian Valley, shaded by evergreens; a small, usually shallow creek runs behind it. It adjoins the Greenville horseshoe pits, used for summer tournaments. --Claude",
+  "summary": "FS page and rec.gov 10008944 (description, notices, rules, rates, catalog) read. $25, 6 people / 2 vehicles per site, 19 back-in sites (FS says 17) with 20-50 ft driveways, 13 reservable / 6 first-come, 4-day cutoff, 14-night max; season 05-15..09-26 (2026), closed for the season 2026-09-27; vault toilets and drinking water (stored potable_water false corrected).",
+  "flags": [
+    "FACILITIES CORRECTED: potable_water false -> true. rec.gov 'Water spigots are available throughout the campground' / 'Drinking Water (peak season)' and the FS description ('potable water') outweigh the FS amenity block's 'Potable water is not available at this site.'",
+    "FS PAGE vs rec.gov: 17 campsites (FS) vs 19 (rec.gov catalog). Wrote rec.gov's.",
+    "FIT: 17 of 19 driveways are 25 ft or more; sites 2 and 12 are 20 ft. Passes.",
+    "STATUS: 'Closed for the season September 27, 2026' - seasonal, reopens mid-May (2027 reservations from 05-15).",
+    "WATERFRONT: not waterfront kept. rec.gov: 'a small, typically shallow, creek meanders behind the campground'; no site can be tied to it (no site map), so creekside is only a lead.",
+    "PHONE: stored 530-283-0555 (Mt. Hough RD) confirmed by rec.gov.",
+    "PIN: stored 40.15680,-120.95480 is ~60 m from the FS point 40.1573,-120.9551; fine."
+  ]
+}

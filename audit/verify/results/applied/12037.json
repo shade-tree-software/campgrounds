@@ -1,0 +1,57 @@
+{
+  "id": 12037,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.fs.usda.gov/r05/sixrivers/recreation/grassy-flat-campground (read 2026-11-28; the stored fees source's 'six-rivers' slug now 404s): 'Site Closed / Seasonal Closure'; 'multiple single-family sites for tent or RV camping. Some sites are available on a first-come, first-served basis. ... Accessible vault toilets are provided. Water is not available at this facility. Maximum trailer length is 30ft.'; 'Make Reservations Here' -> https://www.recreation.gov/camping/campgrounds/232245; 'River Access: The river is located about 50 feet below the campground. There are no views of it from the campground but a short trail leads to a high view of it from an old bridge.'; 'Campground offers 19 campsites.'; 'Seasons of Use 5/17/25-9/19/25. Closed for winter months.'; 'Holders of the above passes receive a 50% discount on camping fees'; '$10 per campsite; this includes one vehicle. There is a $5 charge for a second vehicle (maximum of two vehicles per site).'; Latitude 41.85666667 Longitude -123.8869444; 'Potable water is not available at this site.'",
+    "https://www.recreation.gov/api/camps/campgrounds/232245 (GRASSY FLAT CAMPGROUND, Six Rivers NF; read 2026-11-28): 'Some sites are available on a first-come, first-served basis'; notices 'a limit of one extra vehicle is allowed'; 'There are no electricity, water or sewer hookups'; rules reservationCutOff 3; facility_phone 707-457-3131; facility point 41.85639,-123.88889",
+    "https://www.recreation.gov/api/camps/campgrounds/232245/rates (read 2026-11-28): Peak Season 2026-05-18..09-14, 2027-05-24..09-13: STANDARD NONELECTRIC $10, WALK TO $10",
+    "https://www.recreation.gov/api/search/campsites (fq asset 232245; read 2026-11-28): 19 sites - 15 STANDARD NONELECTRIC (RV/Tent/Trailer; Max Vehicle Length 24, 26, 37, 38 or 40 ft), 10 reservable and 5 not; 4 WALK TO tent sites, not reservable"
+  ],
+  "groups": {
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/232245", "fcfs": "some_sites", "reserve_until": {"relative_to": "arrival", "offset_hours": -72}, "season": {"opens": "05-24", "closes": "09-13"}},
+      "source": "recreation.gov 232245 (listing found; catalog 10 of 19 sites reservable; 'Some sites are available on a first-come, first-served basis'; reservationCutOff 3; 2027 rate season 05-24..09-13) + FS page 'Make Reservations Here', read 2026-11-28",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2026-11", "extra_vehicle": {"included": 1, "amount": 5, "per": "night", "max_vehicles": 2}},
+      "source": "FS page ('$10 per campsite; this includes one vehicle. There is a $5 charge for a second vehicle (maximum of two vehicles per site).') + recreation.gov rates (2026/2027 $10), read 2026-11-28",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 19, "max_rig_ft": 40, "note": "15 drive-in sites (24-40 ft on recreation.gov) and 4 walk-to tent sites; the Forest Service posts a 30-ft maximum trailer length."},
+      "source": "recreation.gov campsite catalog for 232245 (19 sites; Max Vehicle Length 24-40 on the 15 standard sites) + FS page ('19 campsites'; 'Maximum trailer length is 30ft'), read 2026-11-28",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov 232245 notice ('There are no electricity, water or sewer hookups'), read 2026-11-28",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": false},
+      "source": "FS page ('Accessible vault toilets are provided. Water is not available at this facility.'), read 2026-11-28",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"opens": "05-17", "closes": "09-19", "note": "2025 dates (the Forest Service has not posted later ones); recreation.gov takes reservations May 24 - September 13, 2027."},
+      "source": "FS page ('Seasons of Use 5/17/25-9/19/25. Closed for winter months.') + recreation.gov rate seasons, read 2026-11-28",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {"interagency_senior_access": true},
+      "source": "FS page ('Holders of the above passes receive a 50% discount on camping fees on the Smith River NRA and Six Rivers National Forest'), read 2026-11-28",
+      "method": "manual"
+    }
+  },
+  "note": "Six Rivers NF (Smith River NRA) campground on Hwy 199 above the Middle Fork Smith River, shaded by fir and hardwoods with shrubs between sites. The river is about 50 ft below with no view from the sites; a short, partly steep trail leads to a swimming hole, and Madrona River Access half a mile east has an easier sandy beach. --Claude",
+  "summary": "FS page (new slug) and rec.gov 232245 (description, notices, rules, rates, catalog) read. A rec.gov listing exists: 10 of 19 sites reservable, the rest first-come, 3-day cutoff. $10, $5 second vehicle (2 max), 15 drive-in sites 24-40 ft (FS says 30-ft trailer max) + 4 walk-to, vault toilets, no water, no hookups; season 2025 May 17-Sep 19 (rec.gov 2027 May 24-Sep 13). Not waterfront confirmed (FS: 'no views of it from the campground').",
+  "flags": [
+    "BOOKING CORRECTED: stored reservable false / fcfs always (note-derived) is wrong - recreation.gov lists Grassy Flat (232245) with 10 reservable sites; the FS page links to it. Now reservable, platform recreation.gov, fcfs some_sites.",
+    "WEBSITE: https://www.fs.usda.gov/r05/sixrivers/recreation/camping-cabins (forest list) -> https://www.fs.usda.gov/r05/sixrivers/recreation/grassy-flat-campground, plus https://www.recreation.gov/camping/campgrounds/232245.",
+    "PHONE: '' -> 707-457-3131 (recreation.gov facility phone, Smith River NRA).",
+    "FIT: FS 'Maximum trailer length is 30ft'; rec.gov per-site 24-40 ft. Wrote rec.gov's 40 with the FS figure in sites.note; a 23-ft rig fits either way.",
+    "WATERFRONT: not waterfront confirmed by the FS page ('The river is located about 50 feet below the campground. There are no views of it from the campground').",
+    "PIN: stored 41.85640,-123.88870 is ~20 m from rec.gov's point and ~150 m from the FS point; fine."
+  ]
+}

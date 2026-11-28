@@ -709,6 +709,7 @@ DROPS = {
     12033: ("2026-11-28", "posted trailer limit 20 ft; rec.gov books sites 2-24 as tent only", "p3-672, read 2026-11-28: FS Fish Lake (Six Rivers NF) 'Maximum trailer length of 20''; rec.gov catalog sites 2-24 equipment 'Tent' only, the one 'Trailer' site (1) not reservable"),
     12049: ("2026-11-28", "posted trailer limit 16 ft", "p3-673, read 2026-11-28: FS Forest Glen (Shasta-Trinity NF) 'some can accommodate up to a 16-foot trailer' - the only length posted"),
     11730: ("2026-11-28", "workforce park: hosting PG&E workers since 2021, limited space for visitors", "p3-673, read 2026-11-28: frogtown.org 'Currently the Frogtown RV Park is hosting Essential workers for PG & E. The park has limited space for visitors. Smaller RVs okay. We can not accommodate large RVs at this time.' - same wording in 2021, 2023 and 2025 Wayback captures"),
+    12061: ("2026-11-28", "no longer a campground: day use only", "p3-674, read 2026-11-28: FS Grays Falls Trail page 'turn left at the 'Gray Falls, Six Rivers National Forest (Day Use Only)' sign ... park in the Day Use Picnic Area'; 'This trail takes off from the Gray Falls Day Use Site'; absent from the Six Rivers camping list, campground slugs 404, no rec.gov/RIDB facility"),
 }
 
 if __name__ == "__main__":
