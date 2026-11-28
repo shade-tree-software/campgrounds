@@ -712,6 +712,9 @@ DROPS = {
     12061: ("2026-11-28", "no longer a campground: day use only", "p3-674, read 2026-11-28: FS Grays Falls Trail page 'turn left at the 'Gray Falls, Six Rivers National Forest (Day Use Only)' sign ... park in the Day Use Picnic Area'; 'This trail takes off from the Gray Falls Day Use Site'; absent from the Six Rivers camping list, campground slugs 404, no rec.gov/RIDB facility"),
     12219: ("2026-11-28", "closed for good (since 2009)", "p3-675, read 2026-11-28: FS Hardluck page 404, absent from the Los Padres camping list (66 entries), no rec.gov listing; imagery shows the old loop reverting to brush; Campflare (corroboration) 'Permanently closed since 2009 ... The access road is gated and locked'"),
     12050: ("2026-11-28", "posted trailer limit 16 ft", "p3-675, read 2026-11-28: FS Hell Gate (Shasta-Trinity NF) 'Campground offers 17 camping sites, some can accommodate up to a 16-foot trailer.'"),
+    11616: ("2026-11-28", "campground closed since 2020 (AWH 2026-11-28: drop the closed ones)", "p3-666, read 2026-11-28: Ben Ries Campground closed indefinitely since the 2020 CZU Lightning Complex Fire damaged the water system; only the backpackers' trail camp open"),
+    11738: ("2026-11-28", "RV camping closed since 2024 (AWH 2026-11-28: drop the closed ones)", "p3-669, read 2026-11-28: fairgrounds post 'Daily RV and Tent Camping are currently closed', standing since at least May 2024, no reopening date"),
+    13624: ("2026-11-28", "campground closed since April 2025 (AWH 2026-11-28: drop the closed ones)", "p3-674, read 2026-11-28: closed until further notice, no reservations since 2025-04-09, gone from the San Bernardino County camping list"),
 }
 
 if __name__ == "__main__":
