@@ -1,0 +1,83 @@
+{
+ "id": 11674,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.parks.ca.gov/?page_id=636 (read 2026-11-28): Camping Fees 'Tent Site : $25.00/night', 'Site with Electric : $35.00/night', 'Site with Full Hook-Ups : $45.00/night', 'Additional Vehicle : $10.00', '*Reservable through ReserveCalifornia.com'; 'Park Headquarters / Camping Information (951) 659-2607'; Current Restrictions (last checked 11/28/2026) 'Notice 6/17/2026: Mount San Jacinto State Park is currently under fire restrictions'; the page's trailer-length block is empty for this park",
+  "ReserveCalifornia API (california-rdr.prod.cali.rd12.recreation-management.tylerapp.com/rdr/), Mt. San Jacinto SP PlaceId 684, facility 595 'Stone Creek Campground' (read 2026-11-28): 43 units - 31 'Tent Primitive Campsite', 7 'Primitive Campsite', 5 'Hook Up (E ) Campsite'; grid out of season 2026-11-28..2027-04-30, first in-season date 2027-05-01; Restrictions MaximumStay 15, FutureBookingEnds 2027-05-27",
+  "ReserveCalifornia unit details (read 2026-11-28): SC03 Primitive Campsite $20.00 on Wed 2027-05-12 and Sat 2027-05-15, 'Pad Length: 24', 'Toilet Type: Pit', 'Electricity Hookup: None', 'Water Hookup: No', 'Sewer Hookup: No', 'Driveway Surface: Gravel', Back In; SC21 Hook Up (E) $35.00 both dates, 'Electricity Hookup: Yes', 'Hook Up Type: E', 'Pad Length: 24'; SC02 'Tent Only Primitive Site' pad 18 ft; unit description 'the Stone Creek campground does not have showers on site. Campers may drive 5 miles South on Hwy. 243 to the Idyllwild campground and buy a token to use the showers'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 20,
+    "nightly_high": 35,
+    "currency": "USD",
+    "checked": "2026-11",
+    "surcharges": {
+     "electric": 15,
+     "weekend": 0
+    },
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 10,
+     "per": "night"
+    },
+    "note": "ReserveCalifornia: primitive RV sites $20 and electric sites $35, the same midweek and Saturday in May 2027. The park page lists $25 for a tent site."
+   },
+   "source": "ReserveCalifornia unit details SC03 ($20) and SC21 ($35) on Wed 2027-05-12 and Sat 2027-05-15 + parks.ca.gov page_id=636 ('Additional Vehicle : $10.00'), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 43,
+    "max_rig_ft": 24,
+    "note": "12 units take an RV (7 primitive, 5 electric) and 9 of those post a 24-ft pad; the other 31 are tent-only."
+   },
+   "source": "ReserveCalifornia facility 595 grid (43 units by type) + unit details ('Pad Length: 24' on SC03 and SC21), read 2026-11-28",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "water": false,
+    "sewer": false
+   },
+   "source": "ReserveCalifornia unit details SC21 (electric site: 'Water Hookup: No', 'Sewer Hookup: No'; amperage not given), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "showers": false
+   },
+   "source": "ReserveCalifornia unit details ('Toilet Type: Pit'; 'the Stone Creek campground does not have showers on site'), read 2026-11-28",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01"
+   },
+   "source": "ReserveCalifornia facility 595 grids (every date 2026-11-28..2027-04-30 out of season; 2027-05-01 the first in-season date), read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "max_stay_nights": 15
+   },
+   "source": "ReserveCalifornia facility 595 restrictions (MaximumStay 15) + parks.ca.gov ('Reservable through ReserveCalifornia.com'), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "Mount San Jacinto State Park campground in pines off Hwy 243, 6 mi north of Idyllwild. Gravel back-in pads; only a dozen sites take an RV, the rest are tent sites. Showers are at the park's Idyllwild Campground, 5 mi south (tokens). --Claude",
+ "summary": "parks.ca.gov + ReserveCalifornia grids/unit details read. $20 primitive / $35 electric (stored $20/$35 confirmed), no weekend premium, extra vehicle $10; 43 units (stored 50), 12 RV-type, 9 with 24-ft pads; no water/sewer at sites, pit toilets, no showers; opens May 1 (close date not loaded); max stay 15. Open (fire restrictions only). Not waterfront kept; pin ~125 m from RC point.",
+ "flags": [
+  "SITES: stored 50 (note prose) -> 43 ReserveCalifornia units: 31 tent-only, 7 primitive RV, 5 electric. Only 9 post a 24-ft pad (primitive SC03, SC07, SC10, SC36, SC39; electric SC21, SC33, SC45, SC50); SC04 and SC47 post no length, SC23 18 ft. A 23-ft rig fits the 24-ft pads with a foot to spare - few sites, but not under the limit.",
+  "FEES: parks.ca.gov lists 'Tent Site : $25.00/night', but ReserveCalifornia sells the RV primitive sites at $20 (May 2027, midweek and Saturday); the engine figure is written. The park page's '$45 full hook-ups' belongs to Idyllwild Campground; Stone Creek has no FHU sites.",
+  "HOOKUPS: electric amperage is not stated on ReserveCalifornia or the park page, so 'electric' stays unset; water and sewer are 'No' at the electric sites.",
+  "SEASON: ReserveCalifornia has the campground out of season through 2027-04-30 and in season from 2027-05-01; the autumn closing date is not loaded (past dates unreadable). Only 'opens' written.",
+  "STATUS: open; the only notice is 'Notice 6/17/2026: Mount San Jacinto State Park is currently under fire restrictions'.",
+  "PIN: stored 33.78480,-116.74880 is ~125 m from the ReserveCalifornia facility point 33.78532,-116.74759 - no move.",
+  "RIG LENGTH: parks.ca.gov's trailer-length block is empty for this park; the 24 ft comes from ReserveCalifornia's 'Pad Length: 24' on the RV units."
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": 11978,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10044761 + /rates (read 2026-11-28): 'Moraine Campground (CA)'; 'The roads through Moraine Campground are paved, making it easier for both RVs and smaller cars'; 'five comfort stations ... all with flush toilets, a large sink for dish-washing, and drinking water'; 'Cedar Grove Village is nearby and offers ... showers and laundry'; 'For facility specific information, please call (559) 565-3792'; notices '6 Person Limit - There is a maximum of 6 people per campsite', 'Vehicles longer than 22 feet (including trailers) are not advised between Potwisha Campground and the Giant Forest Museum'; directions 'Vehicles over 22 feet should use the Kings Canyon National Park Entrance'; rules reservationWindow 1 Months, maxConsecutiveStay 14, maxStay 14 nights each year; rates Peak Season 2026-05-20..2026-09-08 and 2027-05-26..2027-09-07 PeakStandardNonelectric $32",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10044761 (catalog, read 2026-11-28): 117 sites, all STANDARD NONELECTRIC and site-specific reservable; 116 permit RV/Tent/Trailer, 1 tent-only; Max Vehicle Length 16-66 ft, 102 sites at 23 ft or more",
+  "https://www.recreation.gov/api/camps/availability/campground/10044761/month (2026-09: reserved through 2026-09-08; 2026-10..12 no data), read 2026-11-28",
+  "https://www.nps.gov/seki/planyourvisit/campgrounds.htm (read 2026-11-28): 'Standard Campsite (up to 6 people) $32'; Cedar Grove 'is open from early spring to late fall. Campgrounds are next to the South Fork of the Kings River'; per-campground blocks load from developer.nps.gov, which answered OVER_RATE_LIMIT (unread)",
+  "https://www.nps.gov/seki/planyourvisit/moraine.htm (last updated September 23, 2025, read 2026-11-28): bear caution banner; details load from the NPS API (unread)",
+  "Esri World_Imagery with the catalog's per-site points (900 m frame around 36.7858,-118.6600, read 2026-11-28)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 32,
+    "nightly_high": 32,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_person": {
+     "max_people": 6
+    }
+   },
+   "source": "recreation.gov rates (2026 and 2027 Peak Season PeakStandardNonelectric $32) + notice ('maximum of 6 people per campsite') + nps.gov campgrounds page ('Standard Campsite (up to 6 people) $32'), read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/10044761",
+    "window_opens_days": 30,
+    "max_stay_nights": 14
+   },
+   "source": "recreation.gov facility rules (reservationWindow 1 Months; maxConsecutiveStay 14) + catalog (all 117 sites site-specific reservable), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 117,
+    "note": "102 of the 117 sites take a vehicle of 23 ft or more; one is tent-only."
+   },
+   "source": "recreation.gov campsite catalog 10044761 (117 sites, 116 RV/Tent/Trailer, Max Vehicle Length 16-66 ft), read 2026-11-28",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "recreation.gov campsite catalog (every site typed STANDARD NONELECTRIC, no water or sewer hookup attribute), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "potable_water": true
+   },
+   "source": "recreation.gov facility description ('five comfort stations ... all with flush toilets ... and drinking water'), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "Cedar Grove, Kings Canyon NP: loops on an open moraine flat under scattered pines, about 100 m from the South Fork Kings River, with paved loop roads. Showers and laundry are at Cedar Grove Village nearby. Vehicles over 22 ft are advised to come in on Hwy 180 through the Kings Canyon entrance, not the Generals Highway from Sequoia. Active bear area: every site has a food locker. --Claude",
+ "summary": "rec.gov facility/rates/catalog/calendar + nps.gov pages + imagery read (NPS API rate-limited). $32 (2026 and 2027), 6 people a site; 117 catalog sites (stored 120 from note prose), 102 take 23 ft+; nonelectric, flush toilets, water; rec.gov 1-month window, 14-night max. Season unstated (Cedar Grove 'early spring to late fall'; rate season May 20-Sep 8 2026). Not waterfront kept; pin in the loops.",
+ "flags": [
+  "SITES: stored 120 (note prose) -> 117 per the rec.gov catalog (116 RV/Tent/Trailer, 1 tent-only); 102 take 23 ft+ (lengths 16-66 ft).",
+  "BOOKING: rec.gov reservationWindow is 1 month, not the inherited 180 days; written as 30.",
+  "SEASON: not written. nps.gov says the Cedar Grove area 'is open from early spring to late fall'; rec.gov's 2026 rate season was 05-20..09-08 (2027: 05-26..09-07) and the 2026 calendar shows reservations through 2026-09-08. The NPS campground API (operatingHours) answered OVER_RATE_LIMIT and stayed unread.",
+  "WATERFRONT: 'not waterfront' kept. Catalog points plotted on Esri imagery: the nearest sites (33/34, 42/43) are ~100-135 m from the South Fork Kings River across open pine flat; the river is ~20 m wide here, so creekside would be the most it could earn, and nothing is within 50 m.",
+  "PIN: stored 36.78570,-118.66092 is inside the loops (site centroid 36.78567,-118.66034, ~50 m) - no move.",
+  "PHONE: stored 559-565-3341 (park main line) is the rec.gov facility_phone; rec.gov also gives (559) 565-3792 'for facility specific information'. Either is official; no change needed.",
+  "ACCESS: 'Vehicles longer than 22 feet (including trailers) are not advised between Potwisha Campground and the Giant Forest Museum' covers only the Generals Highway route from Sequoia; Hwy 180 via the Kings Canyon entrance has no posted limit. Route caveat put in the note, not a drop.",
+  "WEBSITE: the stored nps.gov campgrounds.htm is fine; https://www.nps.gov/seki/planyourvisit/moraine.htm is the campground's own page and could replace it."
+ ]
+}

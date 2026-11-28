@@ -1,0 +1,12 @@
+# p3-658 notes
+- 11978 done: $32, 117 sites (not 120), 1-month window, season unstated (NPS API rate-limited), not wf kept, pin ok
+- 11674 done: 20/35; 43 units (not 50), 9 at 24ft; opens 05-01; no showers; pin ok
+- 12357 done: $20, 49 sites RV40 (MaxVehLen 20 placeholder), season 05-01..09-07, PIN 950m, LEAD lakefront 047/049/050
+- 12269 done: $12 FCFS yr-round, PIN 325m to FS pt, LEAD lakefront->lakeview, LEAD Auxiliary Dam not in DB
+- 11811 done: $50 FHU (Wayback 2025-12-17; live 403 headless too), ActiveNet 16 of 35 online, 365d, 21n; phone 805-875-8100
+- 11706 done: CLOSED Scales Fire, $45, 149 units, 25ft mostly, LEAD bayview->coastal walk, PIN 2.9km mid
+- 11946 done: $36, 48 sites, season 06-12..09-27, NW confirmed ~240m, phone/website
+- 11956 done: $38, 35 sites, WF LEAD sites ~40m from shore under canopy
+- 12349 done: $15, FCFS, flush+showers, WF LEAD lakefront->lakeview
+- 11833 done: ordinary nights OK, $40/$45, 221 sites, Google 4.4/42 indirect
+- 11837 done: $36 (2026 flyer), 52 sites, season LD-MD, 365d, 14n
