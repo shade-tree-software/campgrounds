@@ -1,0 +1,40 @@
+{
+  "id": 11876,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232753 + /rates (read 2026-11-28): 'situated on a bluff above the Sacramento arm of Shasta Lake. The campground has beautiful views of the lake. There is no access to the water from this campground.'; notice 'Campground does not have lake access, it is situated on a bluff with great views of the lake.'; 'no electric/water hookups or dump stations. There are both flush and vault toilets ... no showers ... Drinking water is provided.'; 'Extra Vehicle Fee $15 per night'; boat ramp '$20 per day for parking and launching'; 'Campground is located right off I-5 and trains are frequent in the area.'; phone in text 530-275-8113; rules minWeekendStay 2, minHolidayWeekendStay 3, hasTaxes; rates single $32 / double $64 in every 2026-2027 season; seasons 2026-04-01..10-31, 2027-03-01..10-31 (Peak 2027-05-07..09-08, first-come before and after)",
+    "recreation.gov campsite catalog 232753 (read 2026-11-28): 58 sites, all STANDARD NONELECTRIC; 45 reservable, 13 not; Max Vehicle Length 22-55 ft (21 at 40, 8 at 50, 1 at 55; 5 under 28); centroid 40.88790,-122.37783",
+    "https://www.fs.usda.gov/r05/shasta-trinity/recreation/antlers-campground (read 2026-11-28; 'Last updated June 25, 2026'): 'sits on a bluff above the lake and although some sites are near the lakeshore, direct access to the water is very difficult'; 'Each campsite contains a paved parking spur'; Seasons of Use 'May 1 - October 31'; 'Loop 1 is open March 1- October 31; Loop 2 & 3 is open May 10 - September 12'; fees 'Single Site: $28 per night / Double Site: $58 per night', extra vehicles $12; 'Flush toilet(s)'; 'Potable water is not available at this site.'",
+    "Esri World Imagery at 40.8879,-122.3778 with catalog site points (viewed 2026-11-28): forested bluff; lake-side sites 019, 022, 024, 026 ~53-70 m from the vegetated high-water line through a tree and shrub band, with the bare drawdown bank below"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 32, "nightly_high": 32, "currency": "USD", "checked": "2026-11",
+                        "extra_vehicle": {"included": 1, "amount": 15, "per": "night"},
+                        "note": "Double sites are $64. The adjoining boat ramp charges $20 a day to park and launch."},
+             "source": "https://www.recreation.gov/api/camps/campgrounds/232753/rates (single $32, double $64, 2026-2027) + notice 'Extra Vehicle Fee $15 per night', read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 58, "max_rig_ft": 55,
+                         "note": "Spurs run 22-55 ft; most take 35-40 ft, and only five are under 28 ft."},
+              "source": "recreation.gov campsite catalog 232753 (58 sites; Max Vehicle Length 22-55), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"flush_toilets": true, "vault_toilets": true, "potable_water": true, "showers": false, "dump": false},
+                   "source": "https://www.recreation.gov/api/camps/campgrounds/232753 ('There are both flush and vault toilets at this campground but no showers are available. Drinking water is provided.'; 'no ... dump stations'), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/232753",
+                           "fcfs": "some_sites",
+                           "note": "Weekend reservations need 2 nights and holiday weekends 3. Sites are first-come outside the May-September peak season, and 13 are never reservable."},
+                "source": "recreation.gov campground 232753 (rules minWeekendStay 2, minHolidayWeekendStay 3; First-come Seasons) + catalog (13 of 58 not reservable), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": false, "opens": "03-01", "closes": "10-31",
+                          "note": "Only Loop 1 opens in March; Loops 2 and 3 open mid-May to mid-September. The 2027 season is March 1 - October 31."},
+               "source": "recreation.gov rates 232753 (2027 season 03-01..10-31) + FS page ('Loop 1 is open March 1- October 31; Loop 2 & 3 is open May 10 - September 12'), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Shasta-Trinity NF campground in oak and pine forest on a bluff above the Sacramento arm of Shasta Lake, in Lakehead just off I-5, next to the Antlers public boat ramp. Spurs are paved. Interstate and rail noise carry, and there is no path down to the water. --Claude",
+  "summary": "rec.gov + catalog + FS page read. Lakeview confirmed (bluff, 'no access to the water'). Fees $30 -> $32 (rec.gov; FS shows $28). 58 sites to 55 ft (was 59 / 30 ft). Season 03-01..10-31 (Loop 1; Loops 2-3 mid-May to mid-Sept). Potable water: rec.gov yes vs FS no.",
+  "flags": [
+    "WATERFRONT: lakeview confirmed. Nearest lake-side sites 019 (40.88733,-122.37780), 022, 024, 026 are ~53-70 m from the vegetated high-water line through trees, on a bluff; rec.gov 'There is no access to the water from this campground', FS 'direct access to the water is very difficult'.",
+    "FEES: stored $30 -> $32 (rec.gov 2026-27; FS page shows $28 single / $58 double and $12 extra vehicle - FS vs rec.gov disagreement, wrote rec.gov).",
+    "WATER: rec.gov 'Drinking water is provided' vs FS page 'Potable water is not available at this site' (FS page updated June 2026). Wrote rec.gov (potable_water true) per the disagreement rule - reviewer may prefer to clear it.",
+    "SEASON: new opens 03-01 / closes 10-31 (rec.gov 2027; Loop 1 only in March-early May and after mid-September). FS 'Seasons of Use May 1 - October 31' disagrees on the opening.",
+    "SITES: count 59 -> 58 (catalog), max_rig_ft 30 -> 55 (catalog spurs 22-55; FS says paved spurs).",
+    "NOISE: rec.gov 'located right off I-5 and trains are frequent in the area' - kept in the note.",
+    "PHONE: 530-275-8113 current (concessionaire, in the rec.gov text). Websites current.",
+    "PIN: stored 40.88700,-122.37900 is ~140 m from the site centroid 40.88790,-122.37783; no move."
+  ]
+}

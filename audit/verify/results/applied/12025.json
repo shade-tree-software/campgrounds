@@ -1,0 +1,35 @@
+{
+  "id": 12025,
+  "checked": "2026-11-28",
+  "sources": [
+    "NPS campgrounds API record 'Belle Campground' (developer.nps.gov, parkCode jotr, read 2026-11-28): 'This small campground has 18 sites. There are pit toilets, picnic tables, and fire pits. There is no water so bring plenty of your own.'; reservationInfo 'Sites are first-come, first-served, year-round.'; fee $25 ('Campsites must be paid for at an entrance station. A maximum of six people, three tents, and two cars'); rvMaxLength 35, trailerMaxLength 35; accessRoads 'Unpaved Roads - All vehicles OK in good weather'; operatingHours exception 'Summer Closure' 2027-06-01..2027-08-28 (Closed every day); regulations 'There is a 30-day camping limit each year. Only 14 of these nights may take place from October-May.'; 'A vehicle towing a trailer ... or a motorhome towing a vehicle, is considered two vehicles'; generators 7-9 am, noon-2 pm, 5-7 pm; lat/long 34.00194,-116.01976",
+    "https://www.nps.gov/jotr/planyourvisit/campgrounds.htm (read 2026-11-28; 'Last updated: August 16, 2026'): 'Hidden Valley, White Tank, and Belle Campgrounds are first-come, first-served ... Proceed immediately to an entrance station to complete registration and pay ... The fee is $25 per night.'; 'Summer Status: White Tank Campground and Belle Campground temporarily close during the summer.'; 'Belle campground can accommodate up to 35 feet but most only accommodate 25-30 feet RV's.'; 'full nearly every weekend from Sept-May'; 'Contact Us - All Campgrounds: 760-367-5554'",
+    "recreation.gov search (read 2026-11-28): Belle Campground appears only as an information facility 258941, reservable false; no campground booking page (api/camps/campgrounds/258941 'not found')"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 25, "nightly_high": 25, "currency": "USD", "checked": "2026-11"},
+             "source": "NPS campgrounds API (fee $25) + https://www.nps.gov/jotr/planyourvisit/campgrounds.htm ('The fee is $25 per night'), read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 18, "max_rig_ft": 35,
+                         "note": "A few sites take 35 ft; most fit only 25-30 ft."},
+              "source": "https://www.nps.gov/jotr/planyourvisit/campgrounds.htm ('can accommodate up to 35 feet but most only accommodate 25-30 feet RV's') + NPS API (totalSites 18), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"vault_toilets": true, "potable_water": false, "showers": false, "dump": false},
+                   "source": "NPS campgrounds API (toilets 'Vault Toilets - year round', potableWater 'No water', showers None, dumpStation No), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": false, "fcfs": "always",
+                           "note": "Claim an empty site, then register and pay at a park entrance station within an hour (card only). Full nearly every weekend from September to May. 30 nights a year in the park, only 14 of them October-May."},
+                "source": "NPS campgrounds API (reservationInfo 'first-come, first-served'; regulations 30-day / 14 October-May limit) + campgrounds.htm + recreation.gov 258941 (information only, reservable false), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": false, "opens": "08-29", "closes": "05-31",
+                          "note": "Closes for the summer; the 2027 closure is June 1 - August 28."},
+               "source": "NPS campgrounds API operatingHours exception 'Summer Closure' 2027-06-01..2027-08-28 + campgrounds.htm ('Belle Campground temporarily close during the summer'), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Joshua Tree NP campground among granite boulders off Pinto Basin Road, on an unpaved campground road. Generators may run only 7-9 am, noon-2 pm and 5-7 pm. --Claude",
+  "summary": "NPS API + campgrounds page + rec.gov search read. First-come only (rec.gov info listing, not bookable), $25 paid at an entrance station, 18 sites, 35 ft max but most 25-30, no water, vault toilets. Closed in summer (2027: June 1 - Aug 28) - stored no season; now opens 08-29 / closes 05-31.",
+  "flags": [
+    "SEASON: new - closed June 1 - August 28 in 2027 (NPS API 'Summer Closure'; campgrounds page 'temporarily close during the summer'). Wrote opens 08-29 / closes 05-31.",
+    "BOOKING: no rec.gov booking listing (facility 258941 is information-only, reservable false) -> first-come confirmed; pay at an entrance station.",
+    "FIT: 'up to 35 feet but most only accommodate 25-30 feet' - a 23-ft rig fits most sites.",
+    "ACCESS: NPS 'Unpaved Roads - All vehicles OK in good weather' - no 4WD/high-clearance wording; passes.",
+    "PHONE: stored 760-367-5500 is park headquarters; the campgrounds page lists 'All Campgrounds: 760-367-5554'. Suggest 760-367-5500 -> 760-367-5554 (optional).",
+    "WEBSITE: https://www.nps.gov/jotr/planyourvisit/campgrounds.htm current (no Belle-specific NPS page linked).",
+    "PIN: stored 34.00150,-116.02120 is ~140 m from the NPS point 34.00194,-116.01976; no move. Not waterfront confirmed (desert)."
+  ]
+}

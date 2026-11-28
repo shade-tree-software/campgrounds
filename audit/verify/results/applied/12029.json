@@ -1,0 +1,37 @@
+{
+  "id": 12029,
+  "checked": "2026-11-28",
+  "sources": [
+    "NPS campgrounds API record 'Black Rock Campground' (developer.nps.gov, parkCode jotr, read 2026-11-28): 'This large (99 site) campground is located in the northwest corner of the park ... A day-use picnic area and a dump station are also available. For horse owners, a separate area is provided'; reservationInfo 'Reservations are required year-round and can be made up to six months in advance.'; fee $35; toilets 'Flush Toilets - year round', potableWater 'Yes - year round', showers None, dumpStation 'Yes - year round'; rvMaxLength 35; 'Black Rock and Cottonwood Campgrounds have RV-accessible potable water and dump stations. Generator use is permitted only from 7-9 am, noon-2 pm, and 5-7 pm.'; operatingHours 'Some campsites at Black Rock close for the summer', exception 'Partial Summer Closure' 2027-06-01..2027-08-28; regulations 30 nights a year, only 14 October-May; contact 760-367-3001; lat/long 34.07298,-116.39150",
+    "https://www.nps.gov/jotr/planyourvisit/campgrounds.htm (read 2026-11-28): 'Black Rock - 99 sites. $35 per night ... Water, flush toilets, tables, fire grates, and a dump station.'; dump stations 'at Black Rock Campground (near campsite 6) ... They cost $5 to use'; water fill station near campsite 6; 'Black Rock Campground: 760-367-3001'",
+    "https://www.recreation.gov/api/camps/campgrounds/232473 + /rates (read 2026-11-28): 'Reservations are required year round and can be made the same day or up to 6 months in advance.'; 'Please call 760-367-3001 for Black Rock Canyon Campground information'; 'There is no entrance fee at Black Rock, but a separate $30 entrance fee is required in the main part of the park'; 'six people, two vehicles and three tents per site ... There is no overflow parking. Trailers count as a vehicle.'; rules maxConsecutiveStay 14, maxStay 30 nights each year; rates 2026-2028 $35 all year",
+    "recreation.gov campsite catalog 232473 (read 2026-11-28): 94 sites; only 34 permit an RV or trailer, and 29 of those take 23 ft or more (RV max length 24-35 ft; 15 at 35 ft); the rest are tent-only; centroid 34.07320,-116.39020"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "checked": "2026-11",
+                        "note": "No park entrance fee at Black Rock itself; the main part of the park charges one. The dump station is $5."},
+             "source": "recreation.gov rates 232473 ($35 all year 2026-2028) + notice ('There is no entrance fee at Black Rock, but a separate $30 entrance fee is required in the main part of the park') + campgrounds.htm (dump '$5'), read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 94, "max_rig_ft": 35,
+                         "note": "Only 29 sites take a rig of 23 ft or more (15 of them 35 ft); most of the campground is tent sites. Book by site length."},
+              "source": "recreation.gov campsite catalog 232473 (94 sites; 34 RV-permitted, 29 at 24-35 ft) + NPS API (rvMaxLength 35), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"flush_toilets": true, "potable_water": true, "dump": true, "showers": false},
+                   "source": "NPS campgrounds API (flush toilets, potable water, dump station year round, showers None) + campgrounds.htm (dump and water fill near campsite 6), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/232473",
+                           "fcfs": "never", "window_opens_days": 180, "max_stay_nights": 14,
+                           "note": "Reservations required all year, bookable up to the same day. 30 nights a year in the park, only 14 of them October-May."},
+                "source": "recreation.gov campground 232473 ('Reservations are required year round and can be made the same day or up to 6 months in advance'; maxConsecutiveStay 14; maxStay 30 each year) + NPS API regulations, read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": true, "note": "Some sites close for the summer (June 1 - August 28 in 2027)."},
+               "source": "NPS campgrounds API operatingHours ('Some campsites at Black Rock close for the summer'; 'Partial Summer Closure' 2027-06-01..08-28) + recreation.gov rates (year-round season), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Joshua Tree NP campground in Black Rock Canyon at the park's northwest corner, among dense Joshua trees, 5 miles from Yucca Valley. Generators may run only 7-9 am, noon-2 pm and 5-7 pm. A separate horse camp adjoins. --Claude",
+  "summary": "NPS API + campgrounds page + rec.gov + catalog read. $35 year-round, reservations required year-round (fcfs after_cutoff -> never), 94 catalog sites but only 29 take 23 ft+ (max 35), water/flush/dump. Year-round with a partial summer closure. 'Big-rig friendly' removed from the note. Phone -> 760-367-3001.",
+  "flags": [
+    "BOOKING: stored fcfs after_cutoff -> never ('Reservations are required year round'); the stored note's 'FCFS in summer' is out of date.",
+    "FIT: only 29 of 94 catalog sites take 23 ft or more (006, 007, 009, 013, 015, 020, 022, 024, 029, 041, 043, 045-048, 059, 061-068, 090, 093, 095, 097, 098); 'Big-rig friendly' dropped from the note.",
+    "SITES: count 99 (NPS/rec.gov text) -> 94 (catalog; the 20-site horse camp is separate).",
+    "SEASON: year_round confirmed; partial summer closure 2027-06-01..08-28 in the note.",
+    "PHONE: 760-367-5500 (park HQ) -> 760-367-3001 (Black Rock staffed line, on NPS and rec.gov).",
+    "WEBSITES: current (NPS campgrounds page + rec.gov 232473).",
+    "PIN: stored 34.07350,-116.39000 is ~38 m from the site centroid; no move. Not waterfront confirmed (desert)."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": 11928,
+  "checked": "2026-11-28",
+  "sources": [
+    "NPS campgrounds API record 'White Wolf Campground' (developer.nps.gov, read 2026-11-28): fee '28.00 ... Standard Sites (RV or Tent) and Tent Only Sites. Fee is normally $36, but temporarily lowered to $28 in 2025'; 'White Wolf is open seasonally from mid-July to mid-September for tents, RVs (up to 27 ft.), and trailers (up to 24 ft.). Exact dates vary ... Reservations are required. In 2026, the campground will be open from July 2 until September 14.'; 'Campground reservations are released two weeks in advance on a rolling daily window (i.e., 14 days in advance of arrival date) at 7 am Pacific time'; rvInfo '68 sites with space for tents, RVs up to 27 feet, and trailers up to 24 feet. Not every site can accommodate equipment of these lengths'; totalSites 68; amenities: toilets 'Vault Toilets - seasonal', potableWater 'No water', showers None, dumpStation No; phone 209/379-2123",
+    "https://www.nps.gov/yose/planyourvisit/wwcamp.htm (read 2026-11-28): '... call the Big Oak Flat campground office at 209/379-2123'",
+    "https://www.recreation.gov/api/camps/campgrounds/10083567 (read 2026-11-28): 'There is no drinking water provided here. Restrooms are portable toilets. Staying at White Wolf Campground requires reservations. White Wolf typically opens mid-July and closes mid to late September'; 'tucked into the forest about a mile from Tioga Road near White Wolf Lodge'; 'no dump station and no showers'; notice 'There is NO DRINKING WATER at White Wolf this year'; rules reservationWindow 14 Days, maxStay 14 nights; facility phone 209-379-2123",
+    "https://www.recreation.gov/api/camps/campgrounds/10083567/rates (read 2026-11-28): Peak Season 2026-07-02 to 2026-09-13, RV Only / Tent or RV / Tent only $28",
+    "recreation.gov campsite catalog 10083567 (public search API, read 2026-11-28): 49 sites listed, all nonelectric; Max Vehicle Length 27 ft at 7 sites (02, 03, 05, 20, 24, 47, 55; trailers 24 ft), 25 ft at 10 (01, 04, 07, 19, 21, 33, 44, 45, 48, 53; trailers 15 ft), the rest 15-20 ft or tent-only; site-point centroid 37.87064,-119.64697",
+    "Esri World Imagery around 37.8695,-119.6480 with the catalog site points (viewed 2026-11-28): loops under continuous conifer canopy north of the White Wolf meadow and its stream; no water at the sites"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 28, "nightly_high": 28, "currency": "USD", "checked": "2026-11",
+                        "note": "The NPS says the fee is normally $36 and was temporarily lowered to $28 from 2025."},
+             "source": "NPS campgrounds API record White Wolf ('Fee is normally $36, but temporarily lowered to $28 in 2025') + https://www.recreation.gov/api/camps/campgrounds/10083567/rates (2026 Peak Season $28), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"vault_toilets": true, "potable_water": false, "showers": false, "dump": false},
+                   "source": "NPS campgrounds API record White Wolf (toilets 'Vault Toilets - seasonal', potableWater 'No water', showers None, dumpStation No) + https://www.recreation.gov/api/camps/campgrounds/10083567 ('There is NO DRINKING WATER at White Wolf this year'; 'no dump station and no showers'), read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 68, "max_rig_ft": 27,
+                         "note": "Only 17 sites take a rig over 20 ft: seven 27-ft sites (trailers to 24 ft) and ten 25-ft sites (trailers to 15 ft). Book by site."},
+              "source": "NPS campgrounds API record White Wolf (totalSites 68; 'RVs up to 27 feet, and trailers up to 24 feet. Not every site can accommodate equipment of these lengths') + recreation.gov campsite catalog 10083567 (Max Vehicle Length 27 ft at 7 sites, 25 ft at 10), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/10083567", "fcfs": "never", "window_opens_days": 14, "max_stay_nights": 14,
+                           "note": "Reservations required. Sites open 14 days ahead on a rolling daily window at 7 a.m. Pacific and usually fill within minutes. Sign in at the campground entrance on arrival or the reservation is cancelled."},
+                "source": "NPS campgrounds API record White Wolf ('Reservations are required'; 'released two weeks in advance on a rolling daily window (i.e., 14 days in advance of arrival date) at 7 am Pacific time') + https://www.recreation.gov/api/camps/campgrounds/10083567 (reservationWindow 14 Days; maxStay 14), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": false, "opens": "07-02", "closes": "09-14",
+                          "note": "Opens mid-July to mid-September in a usual year, depending on the Tioga Road; 2026 ran July 2 - September 14."},
+               "source": "NPS campgrounds API record White Wolf ('open seasonally from mid-July to mid-September ... In 2026, the campground will be open from July 2 until September 14'), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Yosemite campground in the forest about a mile north of the Tioga Road beside White Wolf Lodge, with trailheads to Lukens and Harden lakes. No cell service, internet or store. In 2025 and 2026 there was no drinking water and only portable toilets: bring water. --Claude",
+  "summary": "NPS API + rec.gov read. $28 (normally $36), reservations only on a 14-day rolling window, season Jul 2 - Sep 14 2026, 68 sites but only 17 take 25-27 ft; no water or flush toilets 2025-26. Pin moved 555 m to the loops; phone to the campground office.",
+  "flags": [
+    "PIN: stored 37.86640,-119.65030 is 555 m SW of the camping loops, in forest south of the White Wolf meadow; rec.gov catalog site-point centroid 37.87064,-119.64697 (49 sites, all within 145 m of it). Move to 37.87064,-119.64697.",
+    "PHONE: stored 209-372-0200 is Yosemite's general information line; the campground office (Big Oak Flat campground office per nps.gov wwcamp.htm, and rec.gov facility phone) is 209-379-2123. Suggest 209-372-0200 -> 209-379-2123.",
+    "FIT: only 17 sites take a rig over 20 ft (27 ft: 02, 03, 05, 20, 24, 47, 55; 25 ft: 01, 04, 07, 19, 21, 33, 44, 45, 48, 53). A 23-ft rig fits those; noted in sites.note.",
+    "SITES: NPS gives 68 sites (stored 74 was from note prose); the rec.gov catalog lists only 49. Wrote 68.",
+    "FACILITIES: potable_water true -> false (NPS 'No water'; rec.gov 'NO DRINKING WATER at White Wolf this year'); normally provided, so the note says 2025-2026. Flush toilets normally exist but were unavailable; left unset.",
+    "BOOKING: Yosemite's 14-day rolling window overrides the federal 180-day row; fcfs never (reservations required).",
+    "WATERFRONT: not waterfront confirmed - loops under canopy, the meadow stream is ~100 m+ south of the nearest site.",
+    "WEBSITE: both stored links are current."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": 12058,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.fs.usda.gov/r05/shasta-trinity/recreation/ackerman-campground (read 2026-11-28; page 'Last updated September 16, 2026'): 'Site Open'; Current Conditions 'Only North Loop open year round, other loops closed until April 1st.'; 'This campground is on the waters edge'; managed by Shasta Recreation Company; Seasons of Use 'North loop open year-round. Entire campground April 1 through Oct. 31st.'; fees shown both as 'Single Site: $19 per night / Double Site: $24 per night / Additional Vehicle Fee: $8' and '$30 per site per day, $12 per extra vehicle per day', 'Dump Station $16'; 'Potable water is available at this site'; Contact Phone '530-275-8113'; lat/long 40.78621842,-122.770651; Lewiston Lake 10 mph speed limit",
+    "https://www.recreation.gov/api/camps/campgrounds/233346 + /rates (read 2026-11-28): 'can accommodate trailers and RVs up to 40 feet'; 'open year-round for walk-ins. Reservations are accepted May 21st through September 10th'; 'Extra vehicle fee is $15 per night'; 'Boat ramps and day use areas have a separate fee of $15 /day/vehicle'; rules maxConsecutiveStay 14, minHolidayWeekendStay 3, hasTaxes; phone 530-275-8113; rate table Peak Season 2026-05-15..09-09 $32 (2027: 05-14..09-08 $32), First-come Season the rest of the year $24",
+    "recreation.gov campsite catalog 233346 (read 2026-11-28): 51 sites, all STANDARD NONELECTRIC with Max Vehicle Length 40; 19 reservable, 32 not; site 36 is HOST; site-point centroid 40.78607,-122.77176",
+    "https://shastatrinitycamping.com/campgrounds/lewiston/ (concessionaire, read 2026-11-28): 'a total of 51 single sites with an average back in length of 40ft. This campground has flush and portable restrooms with water spigots dependent on season ... The campground is located on a hill above the lake making it perfect for people who love overlooking the lake.'",
+    "Esri World Imagery at 40.7860,-122.7720 (600 m) and 40.7887,-122.7685 (300 m) with the catalog site points (viewed 2026-11-28): every shoreline site (33-35, 37-43) is separated from the water by a continuous band of riparian trees and willows; nearest pads 40/41 ~47-56 m from the water through that band"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 24, "nightly_high": 32, "currency": "USD", "checked": "2026-11",
+                        "extra_vehicle": {"included": 1, "amount": 15, "per": "night"},
+                        "note": "$32 in the reservable summer season, $24 for walk-in nights the rest of the year."},
+             "source": "https://www.recreation.gov/api/camps/campgrounds/233346/rates (Peak Season $32; First-come Season $24) + notice 'Extra vehicle fee is $15 per night', read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 51, "max_rig_ft": 40},
+              "source": "recreation.gov campsite catalog 233346 (51 sites, Max Vehicle Length 40) + concessionaire page ('51 single sites with an average back in length of 40ft'), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"flush_toilets": true, "potable_water": true, "dump": true},
+                   "source": "https://shastatrinitycamping.com/campgrounds/lewiston/ ('flush and portable restrooms with water spigots dependent on season') + FS page ('Potable water is available'; 'Dump Station $16'), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/233346",
+                           "fcfs": "some_sites", "max_stay_nights": 14,
+                           "note": "About a third of the sites can be reserved, mid-May to early September; the rest, and every site the rest of the year, are first-come. Holiday weekends need 3 nights."},
+                "source": "recreation.gov campground 233346 (reservations May-September, walk-ins year-round; maxConsecutiveStay 14; minHolidayWeekendStay 3) + catalog (19 of 51 reservable), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": true, "note": "Only the North Loop stays open November-March; the whole campground is open April 1 - October 31."},
+               "source": "https://www.fs.usda.gov/r05/shasta-trinity/recreation/ackerman-campground ('North loop open year-round. Entire campground April 1 through Oct. 31st.'), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Shasta-Trinity NF campground on the west shore of Lewiston Lake, the constant-level afterbay below Trinity Dam, on a slope overlooking the water; spurs are grass or gravel. The lake has a 10 mph boat limit, and boat-ramp use carries its own day fee. Verizon is the only cell service. --Claude",
+  "summary": "FS + rec.gov + catalog + concessionaire read. Lakefront -> lakeview: continuous riparian tree band between every shore site and the water, concessionaire says 'on a hill above the lake'. Fees corrected $30 -> $24-32 (rec.gov). 51 sites to 40 ft, 19 reservable; year-round North Loop. Phone empty -> 530-275-8113.",
+  "flags": [
+    "WATERFRONT DOWNGRADE lakefront -> lakeview: on Esri imagery (40.7887,-122.7685 and 40.7860,-122.7720) every lake-side site - 33 (40.78676,-122.77091), 34 (40.78704,-122.77032), 35, 37-43 (e.g. 41 at 40.78915,-122.76820) - has a continuous band of riparian trees and willow between the pad and the water; nearest pads 40/41 are ~47-56 m from the water through it. The concessionaire calls it 'located on a hill above the lake making it perfect for people who love overlooking the lake'. The FS page's 'on the waters edge' is marketing-grade. Stored evidence ('~60m across open beach') is past the 50 m bound in any case. Lewiston Lake is constant-level, so no drawdown question.",
+    "FEES: stored $30 -> rec.gov $32 summer / $24 walk-in season. The FS page shows two stale fee blocks ($19/$24 single/double and $30/$12) - FS vs rec.gov disagreement, wrote rec.gov. Extra vehicle $15 (rec.gov) vs FS $8/$12.",
+    "BOOKING: stored fcfs after_cutoff -> some_sites (32 of 51 sites never reservable; reservations only mid-May to early September).",
+    "SEASON: year_round true confirmed from the FS page (North Loop only November-March); the stored derived value stands but is now manual.",
+    "PHONE: empty -> 530-275-8113 (Shasta Recreation Company, on both FS and rec.gov).",
+    "WEBSITES: FS forest home https://www.fs.usda.gov/r05/shasta-trinity -> https://www.fs.usda.gov/r05/shasta-trinity/recreation/ackerman-campground; rec.gov link current. Concessionaire page https://shastatrinitycamping.com/campgrounds/lewiston/ could be added.",
+    "PIN: stored 40.78640,-122.77250 is ~72 m from the site centroid; no move.",
+    "NEARBY: Cooper Gulch (5 sites, 16-ft backs - too short) and Mary Smith (tent/glamping only) on the same lake - not leads."
+  ]
+}

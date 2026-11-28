@@ -1,0 +1,79 @@
+{
+  "id": 11612,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.parks.ca.gov/?page_id=642 (read 2026-11-28): Current Restrictions panel 'Last Checked: 11/28/2026' lists only park hours (no closure); 'Contact Information (714) 377-5691'; 'Max trailer: 40 feet', 'Max camper/motorhome: 40 feet'; 'RV Camping Fees - Front Row (Beach Side): $70.00 per night - Back Row (Highway Side): $60.00 per night - Reservable through Reserve California - $2.00 off per night for Seniors (62+) - RV sites are 20 ft wide and 30-40 feet long. Factory-built, self-contained RV's only ... No conversions, tent camping or cassette toilets allowed'; 'This State Beach has 50 campsites with electric and water hookups for self-contained RVs'; 'Picnic tables, outdoor showers and restrooms are accessible'; RV Dump Station amenity; reservation-availability strip shows December 2026 nights available",
+    "https://www.parks.ca.gov/pages/642/files/Camping%20Regulations%20Flyer%20(Updated%202023)v.2.pdf (read 2026-11-28): 'Self-contained (running water and flushable toilets) RVs/Trailers only'; 'All RVs/trailers must back into registered campsite'; 'Walk up/Drive-up camping is not allowed'; 'Maximum 7 consecutive days during peak season (Friday before Memorial Day - Labor Day). Maximum 14 consecutive days during non-peak season'; 'Generators are NOT permitted'; 'Restrooms 15 & 16 access for campers'; 'Park Office 9am-4pm: (714) 377-5691'",
+    "ReserveCalifornia (Tyler RDR API), place 619 'Bolsa Chica SB', search/grid for 2027-06-15, read 2026-11-28: facility 417 'Campground (sites 1-31)' 29 units and facility 418 'Campground (sites 32-57)' 23 units = 52 units, all 'Hook Up (E/W)' (odd numbers 'Premium'), every unit image 'Trailer.E30.Water', VehicleLength 30 or 40 (26 units at 40)",
+    "Esri World Imagery around 33.6913,-118.0437 (viewed 2026-11-28): two rows of back-in sites in a paved strip on the ocean side of PCH; a paved multi-use trail runs along the front row, then ~120-140 m of flat open beach (fire rings, no dune field) to the surf line; no road or development between the sites and the beach; Bolsa Chica wetlands across PCH behind"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {
+        "electric": 30,
+        "water": true,
+        "sewer": false
+      },
+      "source": "parks.ca.gov page_id=642 ('electric and water hookups') + ReserveCalifornia units (image 'Trailer.E30.Water' on all 52), read 2026-11-28",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 52,
+        "max_rig_ft": 40,
+        "pull_through": false
+      },
+      "source": "ReserveCalifornia facilities 417 + 418 (29 + 23 hookup units, lengths 30/40) + parks.ca.gov ('Max camper/motorhome: 40 feet') + regulations flyer ('must back into registered campsite'), read 2026-11-28",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "showers": true,
+        "flush_toilets": true,
+        "dump": true
+      },
+      "source": "parks.ca.gov page_id=642 ('outdoor showers and restrooms', RV Dump Station) + regulations flyer ('Restrooms 15 & 16 access for campers'), read 2026-11-28",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {
+        "nightly_low": 60,
+        "nightly_high": 70,
+        "currency": "USD",
+        "checked": "2026-11",
+        "note": "$70 for the front (beach-side) row, $60 for the back (highway-side) row; $2 a night off for seniors 62+."
+      },
+      "source": "https://www.parks.ca.gov/?page_id=642 (RV Camping Fees), read 2026-11-28",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "fcfs": "never",
+        "max_stay_nights": 14,
+        "note": "7 consecutive nights from the Friday before Memorial Day to Labor Day, 14 otherwise, 30 a year; no walk-up or drive-up camping."
+      },
+      "source": "Camping Regulations Flyer (Updated 2023) v.2 ('Walk up/Drive-up camping is not allowed'; items 9a-9b), read 2026-11-28",
+      "method": "manual"
+    },
+    "season": {
+      "values": {
+        "year_round": true
+      },
+      "source": "parks.ca.gov page_id=642 (no seasonal closure; December 2026 nights shown available; stay limits defined for both peak and non-peak seasons), read 2026-11-28",
+      "method": "manual"
+    }
+  },
+  "note": "Paved back-in RV strip between Pacific Coast Highway and the beach in Huntington Beach, two rows deep, with a paved multi-use trail along the front row. Factory-built, self-contained RVs only (no conversions or cassette toilets); generators not allowed. Outdoor showers. --Claude",
+  "summary": "Park page, camping-regulations flyer and ReserveCalifornia units read. 52 E/W units (30 A per the engine), 30-40 ft back-ins, max 40, $60 back row / $70 front row, reservations only (no walk-up), 7-night peak / 14-night off-peak limit, year-round, no closure posted. Waterfront coastal dunes -> coastal walk (flat beach, no dune field). Phone updated to the park office.",
+  "flags": [
+    "WATERFRONT DOWNGRADE coastal dunes -> coastal walk: imagery at 33.6913,-118.0437 shows a flat open beach with fire rings and no wind-formed dune field (the stored evidence itself named only 'a low foredune berm'), and a paved multi-use trail runs along the front row. Front-row (beach-side, odd-numbered 'Premium') sites e.g. around 33.6913,-118.0437 are ~120-140 m from the surf over open sand, so no on-water value; the park's own day-use beach and trail between still fit coastal walk. PCH is behind the sites, not between.",
+    "PHONE: 714-846-3460 -> 714-377-5691 (park page 'Contact Information' and flyer 'Park Office').",
+    "SITES: ReserveCalifornia sells 52 hookup units (29 in 'sites 1-31', 23 in 'sites 32-57'); the park page says 50. Wrote 52.",
+    "HOOKUPS: amperage from the engine's unit icon ('Trailer.E30.Water' on all 52); not stated in text.",
+    "PRICE: state park, not price-gated ($60-70).",
+    "RIG RULES: factory-built self-contained RVs only, no conversions or cassette toilets; generators prohibited; back-in only.",
+    "PIN: stored 33.6905,-118.0432 sits on the campground strip (engine facility 418 point 33.690612,-118.042981); no move.",
+    "WEBSITES: https://www.parks.ca.gov/?page_id=642 current; https://www.reservecalifornia.com current. Status open, season year-round."
+  ]
+}
