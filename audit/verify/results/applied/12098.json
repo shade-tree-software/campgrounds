@@ -1,0 +1,85 @@
+{
+  "id": 12098,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232767 + /rates + campsite catalog (read 2026-11-28): 'single- and double-family campsites ... Flushing and Vault toilets and drinking water are also provided.'; 'The campground lies on the northeastern shore of the lake, in a forest of pine and fir trees. Some sites have a view of the lake'; 'The lake is an irrigation source, meaning its level will drop as the season progresses.'; notices 'One vehicle included with single site reservation and two vehicles included in double site reservation. Additional vehicle fee cost is $5/each per night', 'Utility hookups, showers, telephones and cell phone service are not available', '6 people and 2 dogs maximum per single site'; rules reservationCutOff 2; rates 2026-06-04..10-12 $24 single / $48 double; catalog 44 bookable units (sites 001-046 with doubles 28/29 and 32/33): 36 reservable RV/trailer, 7 non-reservable RV/trailer (001, 002, 004, 005, 010, 014, 045), 1 tent-only (018); max vehicle length 20-48 ft (48 at 025 and 039); contact '(530) 994-3401'",
+    "https://www.fs.usda.gov/r05/tahoe/recreation/east-meadow-campground (last updated October 13, 2026; read 2026-11-28): 'Site Closed'; 'Depending on access upon snowmelt, hazard tree removal needs, and the water system we will do everything we can to open as soon as possible but we are approaching this coming season with caution.'; 'Seasons of Use August 1 - October 13'; 'Single Site: $24 per night / Double Site: $48 per night / Additional Vehicle Fee: $5 per vehicle per night'; 'Flush toilet(s)'; 'Potable water is not available at this site.'; 'Off-road vehicle use is prohibited within the campground.'; point 39.50102,-120.53256",
+    "Esri World_Imagery at 300 m and 110 m half-width with the catalog site points (viewed 2026-11-28): the loops sit in closed pine-fir canopy on the slope above the NE shore; the nearest sites (030, 32/33, 034 at ~39.4999,-120.5337; 013/015 at ~39.5023,-120.5340) are ~40-80 m from the pale high-water band, with continuous canopy between"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 24,
+        "nightly_high": 24,
+        "currency": "USD",
+        "checked": "2026-11",
+        "extra_vehicle": {
+          "included": 1,
+          "amount": 5,
+          "per": "night"
+        },
+        "extra_person": {
+          "max_people": 6
+        },
+        "note": "Double sites (two vehicles included) are $48."
+      },
+      "source": "recreation.gov 232767 rates (2026-06-04..10-12 $24 single, $48 double) + notices + FS page (same fees), read 2026-11-28",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "fcfs": "some_sites",
+        "platform": "recreation.gov",
+        "url": "https://www.recreation.gov/camping/campgrounds/232767",
+        "reserve_until": {
+          "relative_to": "arrival",
+          "offset_hours": -48
+        },
+        "note": "Seven sites are first-come, first-served; extra-vehicle fees go in the self-serve fee tube at the entrance."
+      },
+      "source": "recreation.gov 232767 catalog (7 RV/trailer sites typed non-reservable) + rules (reservationCutOff 2) + notices, read 2026-11-28",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 44,
+        "max_rig_ft": 48,
+        "note": "Includes two double sites (28/29 and 32/33); one site is tent-only."
+      },
+      "source": "recreation.gov 232767 campsite catalog (44 units, max vehicle length 48 ft at 025 and 039), read 2026-11-28",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 0,
+        "water": false,
+        "sewer": false
+      },
+      "source": "recreation.gov 232767 notice ('Utility hookups, showers ... are not available at the campground') + catalog (all STANDARD NONELECTRIC), read 2026-11-28",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "flush_toilets": true,
+        "vault_toilets": true,
+        "showers": false
+      },
+      "source": "recreation.gov 232767 ('Flushing and Vault toilets'; 'showers ... are not available') + FS page ('Flush toilet(s)'), read 2026-11-28",
+      "method": "manual"
+    }
+  },
+  "note": "Tahoe NF campground in pine and fir on the northeast shore of Jackson Meadow Reservoir, 18 miles up FR 07 from Hwy 89; paved loops, some sites with a lake view. The boat ramp is at neighbouring Pass Creek, and the reservoir drops through the summer as irrigation water is drawn. The agency asks campers to follow its posted directions rather than GPS. --Claude",
+  "summary": "rec.gov 232767 (rates, catalog, notices) + Tahoe NF page read. $24 single / $48 double confirmed; extra vehicle $5; 44 units (stored 46 counted site numbers), max 45 -> 48 ft; 7 FCFS sites; flush + vault toilets; potable water conflicts (not written); season 08-01..10-13 (FS). Not waterfront kept; lakeview offered for review.",
+  "flags": [
+    "FACILITIES: drinking water conflict - recreation.gov says 'drinking water [is] also provided' and lists Drinking Water and Dump Station amenities; the FS page (updated 2026-10-13) says 'Potable water is not available at this site.' and mentions 'the water system' among the opening uncertainties. potable_water and dump_station not written.",
+    "SEASON: FS gives 'August 1 - October 13' with a caution note about snowmelt, hazard trees and the water system, while recreation.gov's 2026 reservation rates began 06-04. The FS dates are written (the only campground statement; a rate season is not a season), but the August opening may be a one-year cautious date - reviewer may prefer to leave season absent.",
+    "STATUS: FS page shows 'Site Closed' - seasonal (past its October 13 close), not a temporary closure; status not written.",
+    "SITES: stored count 46 (site numbers 001-046) -> 44 bookable units in the catalog (28/29 and 32/33 are doubles); stored max 45 -> 48 ft (sites 025 and 039).",
+    "BOOKING: reservationCutOff value 2 has no units in the rec.gov rules; read as 2 days (-48 h).",
+    "WATERFRONT: stored 'not waterfront' kept here (flag only). The stored evidence's '300-400 m east of the shore' is wrong: the catalog points put sites 030 (39.50010,-120.53373), 32/33 (39.49984,-120.53366) and 034 (39.49966,-120.53369) ~40-45 m from the high-water band (~39.5000,-120.5343), and 013/015/017 ~60-80 m - but through closed pine-fir canopy, so no on-water call. Agency text says 'Some sites have a view of the lake'; reviewer may raise to lakeview on that statement plus the 40-45 m distance (no site photos to confirm the view).",
+    "PIN: stored 39.50080,-120.53250 is ~25 m south of the FS point and ~40 m east of the nearest sites (044/046); fine.",
+    "PHONE: stored 530-994-3401 (Sierraville RD) matches rec.gov's contact line; kept. rec.gov's facility_phone field gives 530-265-8861 (Tahoe NF supervisor's office).",
+    "WEBSITE: add https://www.fs.usda.gov/r05/tahoe/recreation/east-meadow-campground beside rec.gov 232767."
+  ]
+}
