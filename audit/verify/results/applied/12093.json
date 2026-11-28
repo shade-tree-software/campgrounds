@@ -1,0 +1,50 @@
+{
+ "id": 12093,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.fs.usda.gov/r05/tahoe/recreation/big-reservoir-campground (last updated October 16, 2026; read 2026-11-28): 'Site Closed'; 'Call (530) 346-3028 for more information.'; 'Sites 1-19 open Memorial Day weekend, reservations available at Recreation.gov, Sites 20+ are only reservable through Morningstar Campground at (530) 346-3028.'; 'Big Reservoir Campground is adjacent to a privately operated lake and associated Morning Star Campground consisting of an additional 100 campsites. Use of the lake and associated facilities at Morning Star are subject to fees not associated with your reserved campsites'; 'Location: 13 miles Northeast of Foresthill off Foresthill Divide Road'; 'Seasons of Use May 24 - September 3'; 'No boats with gasoline engines ... no chainsaws; reservations must be made at least 3 weeks in advance'; 'Single Site: $24 per night'; 'Latitude: 39.143597 Longitude: -120.756325'; 'Vault toilet(s)'; 'Potable water is not available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10300375 (read 2026-11-28): 'Big Reservoir offers vault toilets and drinking water. Each Campsite has one table and a fire ring with cooking grille. Camp supplies like firewood are available at the adjacent Morning Star Campground Office.'; 'Use of the lake and associated facilities at Morning Star are subject to a $25.00 fee not associated with your reserved campsites'; 'Sugar pine OHV Staging area nearby'; 'For facility specific information, please call (530) 346-3028.'; facility_phone '530-367- 2129'; facility_latitude 31.143749 (typo for 39.14); rules minConsecutiveStay 2 'soft'",
+  "https://www.recreation.gov/api/camps/campgrounds/10300375/rates (read 2026-11-28): Peak Season 2026-05-23 to 2026-09-30 (and 2027) 'StandardNonelectricTentorRV' $24, 'Tentsiteonly' $24",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10300375 (read 2026-11-28): 18 sites (1-3, 5-19): 9 STANDARD NONELECTRIC (1-3, 5-10, all reservable), 9 TENT ONLY (11-19; 12-15 not reservable); no permitted-equipment or length data; site 14 (tent only) carries a stray 'Electricity Hookup 50'",
+  "Esri World_Imagery 230 m half-width with the catalog site points plotted (viewed 2026-11-28): sites sit in continuous conifer north-west of the lake; the nearest standard sites (3, 10) are ~60-80 m from the water with the Morning Star office/dock area and the dam road between; dam on the lake's west side (OSM way 192574439), sites not below it"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 24, "nightly_high": 24, "currency": "USD", "note": "Lake use at the adjacent Morning Star Campground is a separate $25 fee.", "checked": "2026-11"},
+   "source": "FS page ('Single Site: $24 per night') + recreation.gov rates (2026/2027 $24) + rec.gov overview ('Use of the lake and associated facilities at Morning Star are subject to a $25.00 fee'), read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/10300375", "fcfs": "some_sites", "min_stay": [{"nights": 2, "applies": "always"}], "note": "Sites 1-19 are booked on recreation.gov (a few tent sites are first-come); sites 20 and up are booked only through the Morning Star Campground office."},
+   "source": "FS page ('Sites 1-19 ... reservations available at Recreation.gov, Sites 20+ are only reservable through Morningstar Campground at (530) 346-3028') + recreation.gov rules (minConsecutiveStay 2, soft) + catalog (tent sites 12-15 not reservable), read 2026-11-28",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-24", "closes": "09-03", "note": "Approximate: Memorial Day weekend to early September."},
+   "source": "FS page ('Seasons of Use May 24 - September 3'; 'Sites 1-19 open Memorial Day weekend'), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"note": "Recreation.gov lists nine standard tent-or-RV sites and nine tent sites; no pad lengths are published, so fit for a 23-ft rig is unconfirmed. Two vehicles a site."},
+   "source": "recreation.gov campsite catalog (9 STANDARD NONELECTRIC, 9 TENT ONLY, 'Max Num of Vehicles' 2, no lengths), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true},
+   "source": "FS page ('Vault toilet(s)') + recreation.gov ('Big Reservoir offers vault toilets'), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "Tahoe NF (American River RD) campground 13 miles northeast of Foresthill off Foresthill Divide Road, beside the privately operated Big Reservoir (Morning Star Lake) and Morning Star Campground, which sells firewood and charges its own fee for lake use. No gas-engine boats, firearms, fireworks or chainsaws. The Sugar Pine OHV staging area is nearby. --Claude",
+ "summary": "FS page (Oct 2026) + rec.gov facility/rates/catalog read. 9 standard + 9 tent sites on rec.gov (sites 20+ via Morning Star), $24, 2-night soft minimum, vault toilets; ~May 24 - Sep 3. Potable water conflict (rec.gov yes, FS no) left as stored. No pad lengths anywhere. Not waterfront kept.",
+ "flags": [
+  "WATERFRONT: not waterfront kept. Nearest standard sites 3 (39.14296,-120.75650) and 10 (39.14342,-120.75615) are ~60-80 m from Big Reservoir through continuous conifer, with the Morning Star office/dock and the dam road between; the lake is privately operated and lake use is a separate $25 fee.",
+  "FACILITIES CONFLICT: rec.gov 'vault toilets and drinking water' vs FS amenity list 'Potable water is not available at this site.' Stored potable_water true (note-derived) left unwritten; reviewer to decide.",
+  "SITES/FIT: no pad lengths or permitted equipment on rec.gov or the FS page; the rate type is 'Standard Nonelectric Tent or RV'. Unclear pad size = keep with the caveat in sites.note. sites.count not written: rec.gov holds 18 (1-19, no 4) but the FS page says sites 20+ are booked through Morning Star, so the campground total is unknown.",
+  "BOOKING: FS restrictions say 'reservations must be made at least 3 weeks in advance' - not reflected in rec.gov rules; not written. rec.gov 2-night soft minimum written as min_stay 2.",
+  "REC.GOV DATA: facility_latitude 31.143749 is a typo for 39.143749; facility_phone '530-367- 2129' differs from the contact number (530) 346-3028. Catalog site 14 (tent only) lists 'Electricity Hookup 50' - a stray value; hookups not changed.",
+  "PHONE: empty -> 530-346-3028 (FS and rec.gov contact). WEBSITE: replace https://www.fs.usda.gov/tahoe with https://www.fs.usda.gov/r05/tahoe/recreation/big-reservoir-campground (keep the rec.gov line).",
+  "OHV: Sugar Pine OHV staging area 'nearby' (rec.gov) - the campground itself is not an OHV staging camp; no flag beyond the note.",
+  "PIN: stored 39.14375,-120.75557 sits among sites 11-13, site centroid ~39.1436,-120.7556 - fine."
+ ]
+}

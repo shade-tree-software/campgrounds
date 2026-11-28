@@ -1700,3 +1700,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - (p3-624, CA 2026-11-26) 12133 Cave creekside (weak): no site numbers; westernmost sites (~40.6846,-121.4252) 35-50 m from Hat Creek over flat open pine. Down to not waterfront if named sites are required.
 - (p3-626, CA 2026-11-26) 12245 French Camp not waterfront -> creekside? rec.gov 'some along the banks of the creek'; Rock Creek under dense canopy ~40-80 m from sites 065-070; needs a site map.
 - (p3-626, CA 2026-11-26) 11634 El Capitan bayview -> coastal walk? (agent lead; check the walk to the beach from the upper loops).
+- (p3-664, CA 2026-11-28) 12140 Big Sage lakeview -> lakefront? loop (~41.5797,-120.6292) 20-70 m from the high-water edge over open bare ground among scattered juniper; FS caption 'shade trees right on the shore'; no site numbers published.
+- (p3-664, CA 2026-11-28) 13276 Big Meadows (Sequoia) not waterfront -> creekside? Big Meadows Creek 25-35 m from 006/008A/008B/011 under continuous canopy.
+- (p3-664, CA 2026-11-28) 12242 Big Meadow (Inyo) not waterfront -> creekside? Rock Creek under conifers 25-40 m from the loop road; no site catalog.

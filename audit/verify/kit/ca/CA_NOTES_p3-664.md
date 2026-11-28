@@ -1,0 +1,13 @@
+# CA_NOTES p3-664
+- 12051 Big Bar: done; DROP CANDIDATE - now a picnic area (FS brochure)
+- 12052 Big Flat: done; 22-ft trailer limit, open all year, $12
+- 12206 Big Cove: done; lakeview kept (60 m through pines); flush/showers
+- 12169 Big Meadow Stanislaus: done; booking conflict (FS all FCFS 2026), no potable water
+- 12242 Big Meadow Inyo: done; flush+water; not waterfront kept (creek under canopy)
+- 12189 Big Meadows Eldorado: done; DROP CANDIDATE trailers not recommended (2019 ROG)
+- 13276 Big Meadow Sequoia: done; creek 25-35 m under canopy, not waterfront kept
+- 12093 Big Reservoir: done; no lengths; potable conflict; not waterfront
+- 12140 Big Sage: done; lakeview kept, lakefront lead; count cleared
+- 12152 Big Sandy: done; DROP CANDIDATE max vehicle 20 ft
+- 12053 Big Slide: done; DROP CANDIDATE tent only
+- apply.py dry run: 11 results ready, 10 note rewrites, no !! (12093 min_stay fixed to list)

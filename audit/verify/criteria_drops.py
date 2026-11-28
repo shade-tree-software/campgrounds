@@ -697,6 +697,9 @@ DROPS = {
     12048: ("2026-11-28", "posted trailer limit 20 ft, under a 23-ft rig", "p3-663, read 2026-11-28: FS Basin Gulch page 'perfect for tents and small trailers 20 feet or shorter'; nothing contradicts it"),
     12218: ("2026-11-28", "agency 4WD recommendation", "p3-663, read 2026-11-28: FS Bear Campground current conditions 'Campground is extremely primitive, 4x4 highly recommended'; 'No toilets'"),
     12038: ("2026-11-28", "agency high-clearance 4WD requirement, no trailers", "p3-663, read 2026-11-28: FS Bear Creek page 'Roads are very narrow, driveable only with high-clearance 4WD, no trailers'; 'crossing at Rice Fork is passable in a high clearance 4WD vehicle'; Elk Mountain Rd / M10 approach not accessible (storm damage)"),
+    12051: ("2026-11-28", "no longer a campground (now a picnic area)", "p3-664, read 2026-11-28: FS Shasta-Trinity brochure (Wayback 20230524023307, stelprdb5110792.pdf) 'Big Bar Picnic Area: Formerly a campground, but now a picnic area. No restrooms available.'; FS campground page 404, absent from the FS camping list and recreation layer; OSM picnic site"),
+    12053: ("2026-11-28", "tent-only sites", "p3-664, read 2026-11-28: FS Big Slide page 'This facility has 8 (tent only) camping sites'"),
+    12152: ("2026-11-28", "posted vehicle limit 20 ft, under a 23-ft rig", "p3-664, read 2026-11-28: FS Big Sandy page 'Max vehicle length: 20 feet'; nothing contradicts it"),
 }
 
 if __name__ == "__main__":
