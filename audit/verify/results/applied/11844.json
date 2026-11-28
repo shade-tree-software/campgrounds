@@ -1,0 +1,66 @@
+{
+ "id": 11844,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.yolocountyfair.net/p/rv-park (read 2026-11-28): 'RV Park Closed August 1 - September 7th'; 'Located at 1250 Gum Avenue, Woodland'; 'Call: 530-661-8696'; 'Rates: Night - $50.00 / Week - $300.00 / Dump - $20.00 / Additional Vehicles $10.00 per day. / EV Charging - $10.00 per day.'; 'We are a short-term facility offering full hookups including water, sewer, and electric'; 'The maximum continuous stay is 14 days, or a maximum of 28 days annually'; 'We do not have bathroom or shower facilities.'; 'All RVs must be self-contained / Vehicles must be 2015 or newer with current registration'; booking button -> portal.setyoursites.com/explore/campground/yolo-county-fair",
+  "Yolo County Fair RV Park Occupancy Rules & Regulations (updated September 1, 2025; cdn.saffire.com 2025_RV_Park_Rules_and_Regulations__082625(1).pdf, read 2026-11-28): 'Daily Rate: $50.00 per night. Includes electrical, water & sewer hookups.'; 'Weekly Rate: $300.00 per week'; 'Each RV space includes one (1) registered, self-contained unit, plus one other tow vehicle for trailers per site. Additional vehicles will be charged a daily fee.'; 'limited to 14 consecutive days. After 14 consecutive days, occupants will be required to relocate to a different RV space'; 'The total maximum stay on the fairgrounds is twenty-eight (28) nights in a calendar year.'; 'The park may not be available at various times of the year depending on the events scheduled'; 'call or text us at 530.665.3452'",
+  "Set Your Sites API (api.setyoursites.com/api/campgrounds/yolo-county-fair, /availability for 2026-12-08 and 2027-03-16, /calendar 365 days from 2026-11-29; read 2026-11-28): 45 'Individual' sites, price 50 on every site, has30Amp + has50Amp on all, water on all, sewer on 40 of 45, siteLength 60 on 44 (a default) and 30 on one, maxNights 14, walkupEnabled + reservationEnabled; calendar: 2026-12-01 (Tue, no event) 36 of 45 available, 30 reservable; reservable count drops to 0 from 2026-12-31 (about a month ahead) while availableSiteCount stays 45"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 50,
+    "nightly_high": 50,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {"amount": 10, "per": "night"},
+    "note": "Full-hookup sites $50 a night or $300 a week. Dump $20; EV charging at the site $10 a day."
+   },
+   "source": "yolocountyfair.net/p/rv-park rates + Rules & Regulations (Sep 1, 2025) + Set Your Sites (price 50 on all 45 sites, Dec 2026 and Mar 2027), read 2026-11-28",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "Set Your Sites availability (has30Amp + has50Amp on all 45, water all, sewer 40 of 45) + yolocountyfair.net ('full hookups including water, sewer, and electric'), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 45},
+   "source": "Set Your Sites availability (45 Individual sites; totalSiteCount 45), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": false, "showers": false, "dump": true},
+   "source": "yolocountyfair.net/p/rv-park ('We do not have bathroom or shower facilities.', 'Dump - $20.00'), read 2026-11-28",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "Closed August 1 - September 7 for the fair, and at times for other fairground events."},
+   "source": "yolocountyfair.net/p/rv-park ('RV Park Closed August 1 - September 7th') + Rules ('The park may not be available at various times of the year depending on the events scheduled'); Set Your Sites calendar open through the winter, read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://portal.setyoursites.com/explore/campground/yolo-county-fair",
+    "window_opens_days": 31,
+    "fcfs": "some_sites",
+    "max_stay_nights": 14,
+    "note": "Set Your Sites takes bookings about a month ahead; a few sites are held for walk-ups. After 14 nights a stay moves to another space, up to 28 nights a calendar year."
+   },
+   "source": "Set Your Sites calendar (reservableSiteCount > 0 through 2026-12-30, 0 from 12-31; available exceeds reservable by 6 sites; maxNights 14) + Rules & Regulations (14 consecutive days, 28 nights a year), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "RV park at the Yolo County Fairgrounds in Woodland, run by the 40th District Agricultural Association. No restrooms or showers: RVs must be self-contained and 2015 or newer. --Claude",
+ "summary": "Fair RV page + rules PDF + Set Your Sites API read. Ordinary nights sell: Tue 2026-12-01 has 30 of 45 sites reservable online. $50 (weekly $300), 45 full-hookup 30/50A sites (5 without sewer), no restrooms/showers, dump $20, closed Aug 1 - Sep 7, booking ~1 month ahead, 14-night max. Ownership local OK.",
+ "flags": [
+  "FAIRGROUND TEST passed: Set Your Sites calendar shows ordinary nights sold - Tue 2026-12-01 36 of 45 available, 30 reservable, no event; the RV page is pitched at transient guests ('short-term facility', 14-night cap, 28 nights a year).",
+  "RIG RULE: 'Vehicles must be 2015 or newer' and 'All RVs must be self-contained' - a 2023 rig passes; kept in the note.",
+  "FACILITIES: no restrooms or showers ('We do not have bathroom or shower facilities') - written flush_toilets false / showers false.",
+  "SITES: Set Your Sites siteLength 60 on 44 sites is a default, not a measurement - max_rig_ft not written.",
+  "PHONE 530-661-8696 confirmed (RV page); the rules sheet gives 530-665-3452 (call or text) for the RV park and 530-402-2222 for the fair office. WEBSITE https://www.yolocountyfair.net/p/rv-park confirmed.",
+  "PIN not re-measured: stored waterfront evidence describes the fairground RV rows at the pin; no water near. Not waterfront confirmed."
+ ]
+}

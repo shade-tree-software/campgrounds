@@ -1,0 +1,63 @@
+{
+ "id": 11714,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.parks.ca.gov/?page_id=440 (read 2026-11-28): Current Restrictions 'Abalone Point Campground is closed for the season with an anticipated reopening date of April 15, 2027.'; 'Westport Union Landing State Beach is currently open for camping on a first come first served basis. Only cash or checks are accepted as payment for camping fees'; '86 campsites available in three campgrounds on the bluffs overlooking the Pacific Ocean'; 'Several small sandy beaches and one large beach located at the mouth of Howard Creek'; 'First-come, first-served camping. Contact the park directly for information.'; 'Primitive sites -No Showers'; amenities 'Drinking Water Available', 'Restrooms', 'RV Access'; 'Westport Union Landing SP Office: 707 964-4406'. No maximum trailer/motorhome length posted.",
+  "ReserveCalifornia API (PlaceId 1235, read 2026-11-28): facilities 1103 'Westport-Union Landing SB' (W57-W69, 13 units), 2068 'Howard Creek North' (W95-W100, 6), 2069 'Howard Creek South' (W70-W86 + HB1, 18), 2070 'Abalone Point' (W14-W56 + HB2, 43); every unit AllowWebBooking false, every 2026-12 .. 2027-09 date out of season with all units counted as walk-in; search/details 2027-05-20: 'Primitive Campsite' Rate 35.00 on all 78, Hike/Bike 10.00; Pad Length 24 on 72 units, 35 on W95-W100; Water Hookup No, Sewer Hookup No, no electricity attribute; Driveway Surface Paved; MaxVehicles 3",
+  "Esri World_Imagery 1500 m, 500 m, 350 m and 220 m frames along the campground strip (read 2026-11-28)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 35,
+    "nightly_high": 35,
+    "currency": "USD",
+    "checked": "2026-11",
+    "surcharges": {"weekend": 0},
+    "note": "First-come primitive sites $35 a night (hike/bike $10), paid at the park by cash or check."
+   },
+   "source": "ReserveCalifornia search/details (Primitive Campsite Rate 35.00 on every unit, 2027-05-20) + parks.ca.gov page_id=440 ('Only cash or checks are accepted'), read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always",
+    "platform": "none",
+    "note": "First-come only. ReserveCalifornia lists the units but none can be booked online."
+   },
+   "source": "parks.ca.gov page_id=440 ('currently open for camping on a first come first served basis', 'First-come, first-served camping') + ReserveCalifornia (AllowWebBooking false on every unit, all dates walk-in), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 86,
+    "max_rig_ft": 35,
+    "note": "ReserveCalifornia lists 78 primitive units (W14-W100) plus two hike/bike sites; the pads are 24 ft except W95-W100 in Howard Creek North at 35 ft."
+   },
+   "source": "parks.ca.gov page_id=440 ('86 campsites available in three campgrounds') + ReserveCalifornia unit details (Pad Length 24 x72, 35 on W95-W100), read 2026-11-28",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "ReserveCalifornia unit details (Primitive Campsite; Water Hookup No, Sewer Hookup No, no electricity) + parks.ca.gov ('Primitive sites'), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"potable_water": true, "showers": false},
+   "source": "parks.ca.gov page_id=440 ('Drinking Water Available', 'Primitive sites -No Showers'), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "California State Beach 2 mi north of Westport. Primitive sites strung along the open bluff west of Highway 1 in three campgrounds; a beach at the mouth of Howard Creek lies below the northern loops. Abalone Point, the largest campground, closes in winter (reopening announced for April 15, 2027). Camping fees are cash or check only. --Claude",
+ "summary": "parks.ca.gov + ReserveCalifornia units read. Confirmed $35 FCFS (cash/check), no hookups, water, no showers. Sites 86 (park; RC lists 78 primitive + 2 hike/bike), max_rig 25 -> 35 (pads 24 ft, W95-W100 35 ft). Abalone Point closed for the season to 2027-04-15. Waterfront lead bayview -> coastal walk. Pin OK.",
+ "flags": [
+  "WATERFRONT LEAD: stored 'bayview' -> recommend 'coastal walk' (resting on the Howard Creek loops). Imagery 2026-11-28: all three campgrounds sit on the open marine terrace WEST of Highway 1 (the highway is inland of every loop); the Howard Creek North loop (~39.6795,-123.7912) runs along the bluff edge and its south tip meets the Howard Creek lagoon and the beach at the creek mouth (~39.6775,-123.7905), park ground only between; the park page names 'one large beach located at the mouth of Howard Creek' and 'several small sandy beaches'. The rest of the strip, including Abalone Point (~39.666,-123.790, with a sandy beach at its south end), is within about a mile on park roads. Not on-water: the pads sit on a rocky sea bluff (fails the kayak test). If the reviewer doubts the walk from Abalone Point, bayview stands for that loop (open ocean views from every bluff site). Same pattern as the p3-634/p3-658 San Onofre ruling.",
+  "SEASON/PARTIAL CLOSURE: parks.ca.gov 'Abalone Point Campground is closed for the season with an anticipated reopening date of April 15, 2027' - the other two campgrounds stay open first-come. Written into the note, not status (seasonal, and only one of three campgrounds). No season written.",
+  "SITES: stored max_rig_ft 25 (note prose) -> 35: ReserveCalifornia pad lengths are 24 ft on 72 of 78 units and 35 ft on W95-W100. A 23-ft rig fits the 24-ft pads but tightly; parks.ca.gov posts no trailer/motorhome limit. Count kept at the park's 86 (RC lists 78 primitive + 2 hike/bike).",
+  "BOOKING: the state:CA row's ReserveCalifornia note does not apply; written reservable false / fcfs always / platform none with this park's own note (RC lists the units with AllowWebBooking false and every date walk-in).",
+  "FEES: stored fees.note mentioned the $8.25 reservation fee - not charged here (nothing books online); rewritten.",
+  "PIN: stored 39.67620,-123.79030 sits on the small middle loop just west of Highway 1 south of the Howard Creek lagoon (rigs visible ~60 m W). The campground is a ~2.5 km strip; the pin is on it. No move.",
+  "PHONE 707-964-4406 confirmed (park office; the page's 'Contact Information' gives the Mendocino District 707-937-5804). WEBSITE https://www.parks.ca.gov/?page_id=440 fine."
+ ]
+}

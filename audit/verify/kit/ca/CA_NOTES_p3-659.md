@@ -1,0 +1,12 @@
+# p3-659 notes
+- 11714 done: $35 FCFS cash, 86 (RC 78), pads 24/35, Abalone Pt closed to 4/15/27, LEAD bayview->coastal walk
+- 11715 done: $31, 37 sites, 31ft (Wayback), 15n, booking unclear (RC no units), CLOSED box in season captures
+- 11844 done: $50, 45 sites 30/50A SYS, no restrooms, closed 8/1-9/7, ordinary nights OK
+- 11723 done: $62.15 local, 160, form booking, pull_through cleared
+- 12352 done: $35, 43 nonelec to 71ft, lakeview ok (5m bluff), pin move 470m, season 3/12-9/30
+- 11728 done: $35, 44 sites, no hookups, season 4/1-11/16 no Mon/Tue; WF creekside->not waterfront (bench 14-22 m)
+- 11621 done: $35, no hookups (CH admin), 76/27ft, yr-round FCFS + RC from 5/15, 15n; Riverside 21ft no split
+- 11737 done: $61-70+$12, 3rd veh $15, 230/40ft PT, 30A FHU, 180d, Fri+Sat Apr-Sep; phone ->805-781-4900; not wf
+- 11739 done: 16 FHU 30A, $40, FCFS, 30n; NO restrooms/showers (self-contained only); web deep link
+- 11757 done: concessionaire Brown's, FCFS 14d, water+elec, showers/flush/laundry, no dump; no rate/season posted; web/phone supplied; count cleared
+- 12193 done: $24+$5 veh, 30 sites/45ft, FCFS some; season 5/23-10/15, RG 6/15-10/15; riverfront->creekside lead (9-18 m wide); water conflict
