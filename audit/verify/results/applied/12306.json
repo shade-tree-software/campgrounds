@@ -1,0 +1,49 @@
+{
+ "id": 12306,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.fs.usda.gov/r05/cleveland/recreation/boulder-oaks-campground (last updated October 10, 2025; read 2026-11-28): 'Site Open'; 'Boulder Oaks is the only equestrian site on the Descanso district, offering 17 horse stables, 24 camp sites, and local access to the Pacific Crest Trail'; 'Check in: 2:00 p.m.; Check-out: 12:00 p.m.'; 'Vehicles 27 ft. max.'; 'Single Site: $20 per night Double Site: $40 per night Equestrian sites: Single Site: $25 per night Double Site: $50 per night Additional Vehicle Fee: $5 per vehicle per night Walk-in Site: $5 per night'; 'Latitude: 32.7297 Longitude: -116.4828'; 'Vault Toilet'; 'Potable water is available at this site.'; no season and no reservation information",
+  "https://www.recreation.gov/api/camps/campgrounds/231948 'BOULDER OAKS EQST' (read 2026-11-28): 'The campground consists of two loops. One has equestrian sites and corrals, and the other offers family campsites. The facility is equipped with one vault toilet per loop.'; 'elevation of 3,300 ft. with oak and manzanita trees'; 'Boulder Oaks has direct access to a segment of the ... Pacific Crest Trail'; facility_phone 619-445-6235; amenities incl. Drinking Water, Horse Corrals, Vault Toilets; rates Peak Season Jan 1 - Dec 31 (2026, 2027) equestrian $25 / $50",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:231948 + availability 2026-12 and 2027-03 (read 2026-11-28): 13 EQUESTRIAN NONELECTRIC sites (021-034, 2425, 3132, 3536), equipment Horse only to 40 ft, every one 'Not Reservable' / 'Not Reservable' on every night",
+  "https://ridb.recreation.gov/api/v1/facilities/231948/campsites (read 2026-11-28): the 13 equestrian sites in the south loop (~32.7280-32.7286, -116.4823 to -116.4841) and 19 unnumbered 'XXX' MANAGEMENT points in the north loop (~32.7291-32.7305, -116.4832 to -116.4844)",
+  "Esri World_Imagery 220 m half-width at 32.7292,-116.4834 with the RIDB points plotted (viewed 2026-11-28): two separate paved loops west of Old Highway 80 in oak and chaparral, the family loop north and the equestrian loop with pens south, joined at a shared entrance; no water near either"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always", "note": "Recreation.gov lists the equestrian loop for information only; every site is first come. Check-in 2 p.m., check-out noon."},
+   "source": "recreation.gov 231948 catalog and availability (all 13 sites 'Not Reservable') + FS page (no reservation information), read 2026-11-28",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 40, "currency": "USD", "extra_vehicle": {"amount": 5, "per": "night"}, "note": "Family site $20, double $40; equestrian site $25, double $50; walk-in site $5.", "checked": "2026-11"},
+   "source": "FS page fee list + recreation.gov rates (equestrian $25 / $50, 2026-2027), read 2026-11-28",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "recreation.gov rates (season January 1 - December 31, 2026 and 2027) + FS page ('Site Open' in November, no closed season listed), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 24, "max_rig_ft": 27, "note": "A family loop and a separate equestrian loop with corrals (13 equestrian sites); horse stalls are for campers with horses."},
+   "source": "FS page ('17 horse stables, 24 camp sites'; 'Vehicles 27 ft. max.') + recreation.gov description (two loops) and catalog (13 equestrian sites), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "FS page ('Vault Toilet'; 'Potable water is available at this site.') + recreation.gov ('one vault toilet per loop'; Drinking Water), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "Cleveland NF (Descanso RD) campground in oak and manzanita at about 3,300 ft on Old Highway 80, two miles east of the Buckman Springs Road exit off I-8, with direct access to the Pacific Crest Trail. A family loop and a separate equestrian loop with corrals. Habitat for the endangered arroyo toad. --Claude",
+ "summary": "FS page + rec.gov 231948 (equestrian loop, info-only) + RIDB points read. 24 sites in two separate loops (family north, 13-site equestrian south), all first come, $20/$40 family, $25/$50 equestrian, $5 vehicle, 27-ft vehicle limit, year-round, vault toilets + water. Not waterfront kept.",
+ "flags": [
+  "HORSE LAYOUT: keep - the equestrian sites are a separate loop. Rec.gov: 'two loops. One has equestrian sites and corrals, and the other offers family campsites.' Imagery and RIDB points: family loop north (~32.7298,-116.4837), equestrian loop south (~32.7282,-116.4832), joined only at the entrance.",
+  "BOOKING: the stored entry inherits a reservable federal:usfs row; rec.gov lists only the equestrian loop, every site 'Not Reservable' - written reservable false / first come.",
+  "LENGTH: stored max_rig_ft 40 (note-derived from rec.gov's horse-trailer sites) -> 27 from the FS page ('Vehicles 27 ft. max.'). Still passes for a 23-ft rig.",
+  "SITES: FS gives 24 camp sites; rec.gov catalogs 13 equestrian sites and RIDB maps 19 unnumbered points in the family loop, so the total may be higher than 24. Count written from the FS page.",
+  "PIN: stored 32.73028,-116.48250 is on the east side of Old Highway 80, across the road from the campground, ~120 m from the family loop. Under 250 m; a better point is 32.7298,-116.4837 (family loop).",
+  "PHONE confirmed (619-445-6235, rec.gov facility phone = Descanso RD). WEBSITE second line https://www.fs.usda.gov/r05/cleveland -> https://www.fs.usda.gov/r05/cleveland/recreation/boulder-oaks-campground; the rec.gov link is the equestrian loop's info-only listing (keep).",
+  "WATERFRONT: not waterfront kept (dry oak/chaparral; no water near either loop on imagery)."
+ ]
+}

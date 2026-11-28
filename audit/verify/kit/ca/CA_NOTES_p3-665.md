@@ -1,0 +1,11 @@
+- 12238 done: FS page, 16 FCFS $34, 7-day max, flush+water; NWF kept; phone ->2501
+- 12084 done: pond ~2.5 ac -> lakeview->NWF downgrade rec; count cleared; phone 530-233-5811
+- 12295 done: TEMP CLOSED Airport Fire to 2027-05-26; 22ft max; 50 FCFS $20
+- 11611 done: TEMP CLOSED (Wayback 2025-10..2026-05 'All campgrounds are CLOSED'); live 403 both routes
+- 12121 done: 68 (42 rec.gov) $36/$67, cutoff 4d, dump closed, NWF kept + lakeview lead
+- 12170 done: 20 sites $25/$50, FCFS, Jun-Oct, NWF kept, phone ->3474 (Dodge Ridge)
+- 12274 done: temp closed sewage; east of hwy on lake arm -> lakefront upgrade candidate; phone ->1269
+- 12306 done: FCFS all, 2 loops separate, 27 ft, $20/$40
+- 11614 done: FCFS 16 sites, no water (was true), fees unchanged
+- 12229 done: free FCFS all year 24 ft; OHV base flag; phone ->855-5355
+- 12134 done: $10 FCFS Apr-Oct, count cleared

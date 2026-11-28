@@ -1703,3 +1703,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - (p3-664, CA 2026-11-28) 12140 Big Sage lakeview -> lakefront? loop (~41.5797,-120.6292) 20-70 m from the high-water edge over open bare ground among scattered juniper; FS caption 'shade trees right on the shore'; no site numbers published.
 - (p3-664, CA 2026-11-28) 13276 Big Meadows (Sequoia) not waterfront -> creekside? Big Meadows Creek 25-35 m from 006/008A/008B/011 under continuous canopy.
 - (p3-664, CA 2026-11-28) 12242 Big Meadow (Inyo) not waterfront -> creekside? Rock Creek under conifers 25-40 m from the loop road; no site catalog.
+- (p3-665, CA 2026-11-28) 12121 Boulder Creek (Antelope Lake) not waterfront -> lakeview? rec.gov 'a few sites have a limited view of the water' (none named); nearest 039-045 (042 40.19459,-120.61895) 80-100 m from the Boulder Creek arm.
