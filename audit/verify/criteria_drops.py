@@ -700,6 +700,7 @@ DROPS = {
     12051: ("2026-11-28", "no longer a campground (now a picnic area)", "p3-664, read 2026-11-28: FS Shasta-Trinity brochure (Wayback 20230524023307, stelprdb5110792.pdf) 'Big Bar Picnic Area: Formerly a campground, but now a picnic area. No restrooms available.'; FS campground page 404, absent from the FS camping list and recreation layer; OSM picnic site"),
     12053: ("2026-11-28", "tent-only sites", "p3-664, read 2026-11-28: FS Big Slide page 'This facility has 8 (tent only) camping sites'"),
     12152: ("2026-11-28", "posted vehicle limit 20 ft, under a 23-ft rig", "p3-664, read 2026-11-28: FS Big Sandy page 'Max vehicle length: 20 feet'; nothing contradicts it"),
+    12097: ("2026-11-28", "OHV campground (off-road scope rule)", "p3-666, read 2026-11-28: FS Cal-Ida page 'redesigned in 2023 ... designed as an OHV campground with a loading dock on site'; second vehicles park in the OHV overflow area; only sites 003 and 012 take a 23-ft rig"),
 }
 
 if __name__ == "__main__":

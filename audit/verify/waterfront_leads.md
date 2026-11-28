@@ -1704,3 +1704,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - (p3-664, CA 2026-11-28) 13276 Big Meadows (Sequoia) not waterfront -> creekside? Big Meadows Creek 25-35 m from 006/008A/008B/011 under continuous canopy.
 - (p3-664, CA 2026-11-28) 12242 Big Meadow (Inyo) not waterfront -> creekside? Rock Creek under conifers 25-40 m from the loop road; no site catalog.
 - (p3-665, CA 2026-11-28) 12121 Boulder Creek (Antelope Lake) not waterfront -> lakeview? rec.gov 'a few sites have a limited view of the water' (none named); nearest 039-045 (042 40.19459,-120.61895) 80-100 m from the Boulder Creek arm.
+- (p3-666, CA 2026-11-28) 12275 Camp 3 riverfront -> not waterfront (downgrade): nearest sites 036-040 30-40 m from the Kern behind a dense riparian band at rec.gov site points; stored evidence's 'open sandy/rocky apron' not found. Worth an AWH re-look if a site photo shows the river.
