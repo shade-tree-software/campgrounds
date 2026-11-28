@@ -1,0 +1,54 @@
+{
+ "id": 11666,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.parks.ca.gov/McConnell (-> ?page_id=554, read 2026-11-28; 'Current Restrictions Last Checked: 11/28/2026' with no restriction listed): 'Max trailer: 24 feet Max camper/motorhome: 30 feet'; '(209) 394-7755'; 'Park Hours 8:00 am to Sunset'; 'Year-round haven for outdoor enthusiasts on the banks of the Merced River'; 'Campsites limited to eight persons/two vehicles. One vehicle per campsite included with reservation fee. Additional vehicles will be charged an overnight vehicle fee.'; facilities 'Tent Camping, Group Campsites, RV Access ... Restrooms / Showers ... Drinking Water Available' (no dump station listed); availability strip shows sites available every December 2026 date",
+  "https://www.parks.ca.gov/pages/554/files/McConnellSRA_Infosheet_8.5x11_071425_FINAL.pdf (07/2025 infosheet, read 2026-11-28): '8800 McConnell Road Ballico, CA 95303'; 'Park Office: 209-394-7755'; 'restroom facilities with coin-operated showers'; 'Generators—Permitted 10 a.m.–8 p.m.'; 'Reserve your site by visiting ReserveCalifornia.com or calling 800-444-7275'",
+  "ReserveCalifornia API (read 2026-11-28): citypark 676 'Mcconnell SRA'; search/place 676 -> facility 570 'Mcconnell Campground' (37.416965,-120.711095: 'Campsite' 13, 'Tent Campsite' 4) and facility 540 'Group Camping Area'; search/grid 570 2027-04-13..18: 17 units (Campsite #1-4, #11-19; Tent Campsite #7-10) all free, Restrictions MaximumStay 10, FutureBookingEnds 2027-05-28; search/details unit 42995 (Campsite #1) 2027-04-13: rate 30.00, 'Pull Through', 'Driveway Surface: Paved', 'Pad Length: 18', 'Site Length(Camp S: 30', 'Electricity Hookup: None', 'Water Hookup: No', 'Sewer Hookup: No', 'Shower Type: Pay', 'Toilet Type: Flushing', description 'Same as Site 2,3,6,17,19. Sites can accommodate Trailer/RV and tents.'",
+  "audit/state_park_fees/ca_units_2026-10-12.jsonl: Mcconnell Campground Campsite $30 on 2027-06-15 and Saturday 2027-06-19, maxLength 18",
+  "Esri World_Imagery (250 m half-width at 37.4162,-120.7115, viewed 2026-11-28): campground loop under continuous oak/riparian canopy; the Merced River and its sand beach are ~150-250 m southeast beyond the woods"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 30,
+    "nightly_high": 30,
+    "currency": "USD",
+    "checked": "2026-11"
+   },
+   "source": "ReserveCalifornia search/details unit 42995 for 2027-04-13 (rate 30.00) + 2026-10-12 capture (June 2027 weekday and Saturday $30), read 2026-11-28",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "parks.ca.gov ('Year-round haven'; sites available every December 2026 date) + ReserveCalifornia selling April 2027, read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 17, "max_rig_ft": 30, "pull_through": true},
+   "source": "ReserveCalifornia facility 570 (13 Campsite + 4 Tent Campsite units; Campsite #1 'Pull Through', 'Site Length 30') + parks.ca.gov ('Max camper/motorhome: 30 feet'), read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "potable_water": true},
+   "source": "ReserveCalifornia unit details ('Toilet Type: Flushing', 'Shower Type: Pay') + parks.ca.gov ('Restrooms / Showers', 'Drinking Water Available') + infosheet ('coin-operated showers'), read 2026-11-28",
+   "method": "manual"
+  },
+  "status": {
+   "values": {"operating": "open"},
+   "source": "parks.ca.gov Current Restrictions (none, checked 11/28/2026) + ReserveCalifornia availability, read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "California State Parks recreation area on the Merced River near Ballico, east of Delhi: a small paved campground under oaks a short walk from the river beach, with coin showers. Generators 10 am-8 pm only. Motorhomes up to 30 ft; trailers are limited to 24 ft. --Claude",
+ "summary": "parks.ca.gov page + 2025 infosheet + ReserveCalifornia (place, grid, unit details) read. $30, year-round, 17 sites (13 RV + 4 tent), paved pull-through RV sites with 30-ft site length, motorhome max 30 ft, flush toilets, coin showers, water, no hookups. Not waterfront kept; pin OK.",
+ "flags": [
+  "SITES: stored 21 -> 17 on ReserveCalifornia (Campsite #1-4 and #11-19, Tent Campsite #7-10); sites 5-6 and 20-21 are not in the inventory. Group area separate (facility 540).",
+  "RIG LENGTH: RC posts 'Pad Length: 18' / maxLength 18 on every RV campsite but 'Site Length: 30' and 'Pull Through'; parks.ca.gov says motorhome max 30 ft (trailer 24 ft). A 23-ft motorhome fits a 30-ft pull-through site - kept; reviewer may weigh the 18-ft pad figure.",
+  "DUMP: stored dump true (derived from note prose) - neither parks.ca.gov's facility list nor the 2025 infosheet mentions a dump station; unsourced, left as stored for the reviewer.",
+  "MAX STAY: RC facility restriction MaximumStay 10 - not written (state policy row territory).",
+  "NOTE: stored 'shady primitive sites' / 'drinking water, dump station' replaced; 'Reservable via ReserveCalifornia' dropped (policy row).",
+  "WEBSITE: https://www.parks.ca.gov/McConnell (redirects to ?page_id=554, live) and the ReserveCalifornia root unchanged. Phone 209-394-7755 confirmed.",
+  "PIN: stored 37.4156,-120.7112 ~150 m from the RC campground point 37.416965,-120.711095 - OK. Not waterfront confirmed (loop under canopy, river 150-250 m)."
+ ]
+}
