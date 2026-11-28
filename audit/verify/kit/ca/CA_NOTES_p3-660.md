@@ -1,0 +1,12 @@
+- 11779 done: Wayback county page + live Rec1; 5-55, reservable loops RV-A/Lynch/Harris Creek on Rec1, FCFS rest; open; split cand Harris Creek 3.4 km (lakeview lead, 14-16 m up); phone 831-755-4895
+- 12217 done: $26/$45, 90 sites 35ft (FS 26), yr-round, no senior pass, pin 255 m, phone 661-295-7155
+- 12236 done: reopened (FO 26-12), $43, only 034/036 >20ft (criteria flag), no water, season 05-14..09-12, phone 559-642-3212
+- 11829 done: $18 ($16 sr), 61 FCFS, 27-ft trailer advisory, kerncounty via Wayback, phone 661-822-4632
+- 11752 done: standing RV park across street, pin move ~1 km to 34.08927,-117.76318, 183 FHU, no RV rate (phone), gateway Anaheim 31km, Google 4.0 (622)
+- 12027 done: no rec.gov listing (info facility 10005778), FCFS $25, summer closure, phone 760-367-5554
+- 11620 done: still closed (Hughes Fire), $45 RV, ActiveNet link, lakeview kept (100-130 m, 14 m above lagoon, road+strip between)
+- 12307 done: FS page, open, FCFS, 27-ft max, $20/$40, potable water yes, no rec.gov listing
+- 12225 done: rec.gov 233363 $36/$71, season 05-22..09-26, 12 RV-bookable, road wording flagged, not waterfront kept
+- 12092 done: rec.gov 232888 $24/$48, 05-14..10-31, 27 sites (16 rig-bookable), lakeview UPGRADE rec on site photos 021/022
+- 12258 done: rec.gov listing 232058 found (west loop reservable, east FCFS), $30/$50, 28 sites, creekside kept on 003/011 (riparian growth caveat); lead Lower Twin Lakes 232119
+- leads: Forbes Creek rec.gov 232045 (Sugar Pine Res.), Lower Twin Lakes at Bridgeport 232119

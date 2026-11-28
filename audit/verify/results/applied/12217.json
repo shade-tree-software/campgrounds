@@ -1,0 +1,61 @@
+{
+ "id": 12217,
+ "checked": "2026-11-28",
+ "sources": [
+  "https://www.fs.usda.gov/r05/angeles/recreation/los-alamos-campground (Angeles NF, read 2026-11-28): 'Site Open'; 'Concessionaire-operated. There are 90 single family campsites and 3 group campsites with picnic tables, fire rings, flush toilets, piped water available. Camp store. Dump station. Premium campsites have shade ramadas.'; 'RVs: Maximum RV length is 26''. No hook-ups.'; '(No showers or hook-ups available) Flush toilets. Camp store. Potable water and dump station free to overnight guests.'; 'This is the closest campground to Pyramid Lake, although the campground is NOT located on the lake.'; 'Campers have first priority to Pyramid Lake but must be in line to enter the marina area by 6:15 a.m.'; 'Seasons of Use Year-round'; 'Standard Site: $26 per night Premium Site: $45 per night Group Sites: $110 ...'; 'Contact Phone: (661) 295-7155'; Los Angeles Gateway District (818) 899-1900; Lat 34.70277778, Long -118.8088889",
+  "https://www.recreation.gov/api/camps/campgrounds/233283 + /rates (read 2026-11-28): 'PYRAMID LAKE - LOS ALAMOS CAMPGROUND'; 'Campsites are set back away from Pyramid Lake in the hills'; 'A dump station is available and a camp general store is also on-site'; notice 'Standard Nonelectric sites cost $26/night for up to 8 people. There will be an additional fee of $10 per additional person. ... this facility does not accept the Interagency Access Pass or the Interagency Senior Pass.'; notice 'Campsite reservation fee covers 8 people and 2 vehicle. Maximum number of people per site is 8. Maximum number of vehicles per site is 2. Additional Vehicles require an addtional campsite reservation'; rules maxConsecutiveStay 14, minHolidayWeekendStay 3, reservationCutOff 4 ('Not Reservable'); rates 2025-2028 Non-Peak (Jan-Feb, Oct-Dec) and Peak (Mar-Sep) STANDARD NONELECTRIC 26, premium tier 45",
+  "recreation.gov campsite catalog (api/search/campsites asset 233283, read 2026-11-28): 96 sites - 90 reservable single STANDARD NONELECTRIC (Loops 1-4), 3 non-reservable with water+sewer (22, 71, 92 = host sites), 3 group (GSA-GSC); equipment RV/Tent/Trailer; Max Vehicle Length 35 on all 93 single sites (25 on the group sites); 12 pull-through, 77 back-in, 7 parallel; site-point centroid 34.70140,-118.81195"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 26, "nightly_high": 45, "currency": "USD", "checked": "2026-11",
+              "extra_person": {"included": 8, "max_people": 8},
+              "extra_vehicle": {"included": 2, "max_vehicles": 2},
+              "note": "Standard site $26, premium site (shade ramada) $45, same all year. A third vehicle needs a second site. rec.gov also mentions a $10 fee per person past 8, beside an 8-person cap."},
+   "source": "fs.usda.gov r05 Los Alamos page ('Standard Site: $26 per night Premium Site: $45 per night') + recreation.gov rates 2025-2028 (26 / 45) and notices (8 people, 2 vehicles), read 2026-11-28",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": false},
+   "source": "recreation.gov facility notice ('this facility does not accept the Interagency Access Pass or the Interagency Senior Pass'), read 2026-11-28",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 90, "max_rig_ft": 35, "pull_through": true},
+   "source": "recreation.gov catalog (90 reservable single sites plus 3 host sites; Max Vehicle Length 35; 12 pull-through) + FS page ('90 single family campsites'), read 2026-11-28",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "fs.usda.gov r05 page ('No hook-ups') + recreation.gov notice ('No RV hookups available'); catalog hookups only on host sites 22, 71, 92, read 2026-11-28",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "vault_toilets": null, "potable_water": true, "dump": true, "camp_store": true, "showers": false},
+   "source": "fs.usda.gov r05 page ('flush toilets, piped water', 'Camp store. Dump station.', 'No showers'), read 2026-11-28; vault toilets (from note prose) not on either page",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "fs.usda.gov r05 page ('Seasons of Use Year-round'; 'Open year round.') + rec.gov rate seasons covering every month 2025-2028, read 2026-11-28",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/233283",
+              "max_stay_nights": 14, "min_stay": [{"nights": 3, "applies": "holiday"}],
+              "note": "recreation.gov stops taking bookings 4 days before arrival."},
+   "source": "recreation.gov facility rules (maxConsecutiveStay 14, minHolidayWeekendStay 3, reservationCutOff 4) + FS page ('can be reserved ... online at www.recreation.gov'), read 2026-11-28",
+   "method": "manual"
+  }
+ },
+ "note": "Concessionaire-run Angeles NF campground in open hills off I-5 (Smokey Bear Rd), about 2.5 miles from Pyramid Lake and not on it. Premium sites have shade ramadas. Campers get first entry to the lake's marina if in line by 6:15 a.m. The Forest Service page posts a 26-ft RV maximum; recreation.gov lists 35-ft spurs. --Claude",
+ "summary": "FS r05 page + rec.gov facility/rates/catalog read. Open year-round; $26 standard / $45 premium, 90 public sites (+3 hosts, 3 group), no hookups, flush toilets, water, dump, store; 35-ft spurs (FS says 26-ft RV max - both fit 23 ft); 14-night max, 3-night holiday minimum; no Senior/Access pass. Not waterfront confirmed ('NOT located on the lake'). Pin ~255 m from the site centroid.",
+ "flags": [
+  "RIG LENGTH CONFLICT: FS page 'Maximum RV length is 26''' vs rec.gov Max Vehicle Length 35 on every single site. rec.gov written (trust rec.gov); a 23-ft rig fits either way. FS figure kept in the note.",
+  "PIN: stored 34.70250,-118.80950 sits near the FS facility point (34.70278,-118.80889), ~255 m from the rec.gov site-point centroid 34.70140,-118.81195 - suggest moving to the centroid.",
+  "WEBSITE: line 'https://www.fs.usda.gov/r05/angeles' -> https://www.fs.usda.gov/r05/angeles/recreation/los-alamos-campground (keep the rec.gov line). PHONE: '' -> 661-295-7155 (the FS page's 'Contact Phone'; district office 818-899-1900).",
+  "DISCOUNT: rec.gov says the facility does not accept the Interagency Senior/Access pass - written discounts.interagency_senior_access false (overrides the federal row).",
+  "WATERFRONT: not waterfront confirmed - FS 'the campground is NOT located on the lake', rec.gov 'set back away from Pyramid Lake in the hills'.",
+  "NEARBY: Hungry Valley SVRA is 'just minutes away' (rec.gov) - a general campground, not an OHV staging camp; no flag."
+ ]
+}
