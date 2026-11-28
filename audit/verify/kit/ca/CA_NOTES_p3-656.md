@@ -1,0 +1,12 @@
+# p3-656 notes
+- 11840 done: bayfront->coastal walk rec (lane); 46 sites; $41; phone (707) 875-3540; engine WAF unread
+- 12284 done: creekside kept (NHD 15-29m: 007/017/001/003); pin move 770m; 'only small trailers and RVs' caveat; season 04-23..10-23
+- 12135 done: fee 0->15; season 05-15..10-31; FCFS no rec.gov
+- 11843 done: CLOSED indefinitely since 2026-10-16 (SSJID ended county licence); status temporarily_closed; website/phone -> SSJID
+- 11801 done: ordinary nights shown; 10 back-in FHU; 2027 $56.50 wkday/$81.50 wkend; CF 403 bypassed with full UA
+- 12035 done: FCFS no rec.gov; 32ft; season 05-17..10-20; website->own page; phone (707) 442-1721
+- 11954 done: lakefront kept (001/002/006-008/010 west row); extra vehicle $10 rec.gov vs $5 FS; phone/website
+- 12128 done: free FCFS no rec.gov; potable true->false (alert); phone 530-257-2151
+- 11916 done: $22/$15 seasonal; season 05-29..10-13; reservation required; pin move 270m to 40.5650,-121.3057; not waterfront kept
+- 12088 done: $37 rec.gov; 22 units, 6 RV sites; pin move 360m 35.4247,-120.7360; sites 5-7 storm closure
+- 11623 done: $30 flat; 18 sites (was 20), 28 ft; no banner; phone (951) 780-6222

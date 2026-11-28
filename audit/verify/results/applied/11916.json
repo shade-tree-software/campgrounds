@@ -1,0 +1,41 @@
+{
+  "id": 11916,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://developer.nps.gov/api/v1/campgrounds?parkCode=lavo (Butte Lake Campground record behind the nps.gov page, read 2026-11-28): 'accessed via the 6-mile-long Butte Lake Road south of Hwy 44. This remote campground offers few amenities'; 'Reservations are required for all sites at Butte Lake Campground for the entire operating season. Reservations may be made a maximum of 6 months up to the time of arrival.'; 'Between 9/3-10/14 only Loop B is open, and water is shut off for the season (no drinking water or flush toilets).'; fees 'Campsite 22.00 Rate per campsite', 'Campsite (water off) 15.00 Single campsite when water is not available (early and late season)'; operating dates 2027-05-29..2027-09-01 and 'Loop B Dry Camping Dates' 2027-09-01..2027-10-13, 'Closed Winter to Late Spring' 2026-10-14..2027-05-29; campsites totalSites 101 (group 6, horse 1); rvMaxLength 35, trailerMaxLength 35; accessRoads 'Unpaved Roads - All vehicles OK in good weather'; potableWater 'Yes - seasonal'; dumpStation No; showers None; 'stays are limited to 14 days per year'; 'Generators may be used only from 8 am to 10 am; 12 pm to 2 pm; and 5 pm to 7 pm'; phone 530-595-6121; point 40.56480,-121.30576",
+    "https://www.nps.gov/lavo/planyourvisit/butte-lake-campground.htm (last updated September 28, 2025; read 2026-11-28): page body loads from the record above; 'Butte Lake contains six groups sites (A-F) in the B-Loop'",
+    "https://www.recreation.gov/api/camps/campgrounds/234156 + /rates (read 2026-11-28): 'Campers must travel on a six-mile gravel road'; 'Flush toilets and running water are turned on during summer; vault toilets are available outside of the peak season.'; 'within walking distance of Butte Lake'; 'continue for six miles on a rough gravel road'; notices 'Campsites are limited to 3 tents, 6 people, and 2 vehicles (including RV) per site.', 'An entrance fee of $30 per vehicle is required.'; rules maxConsecutiveStay 14; rates 2027 Peak 05-28..08-30 $22, Non-Peak 09-01..10-12 $15 (same pattern 2026, 2028)",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:234156 (catalog, read 2026-11-28): 79 individual sites (Loop A 40, Loop B 39 incl. 2 tent-only); A06 and A40 not reservable; 76 permit RV/trailer at 35-45 ft; site centroid 40.56499,-121.30567",
+    "Esri World Imagery (700 m frame with rec.gov site points, viewed 2026-11-28): both loops under continuous ponderosa canopy; nearest site (B01) ~220 m from Butte Lake's NW shore"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 15, "nightly_high": 22, "currency": "USD", "checked": "2026-11",
+                        "extra_vehicle": {"included": 2},
+                        "extra_person": {"max_people": 6},
+                        "seasonal": [{"name": "peak (water on)", "opens": "05-28", "closes": "08-31", "nightly_low": 22, "nightly_high": 22},
+                                     {"name": "water off, Loop B only", "opens": "09-01", "closes": "10-12", "nightly_low": 15, "nightly_high": 15}]},
+             "source": "NPS API record (Campsite $22; Campsite (water off) $15) + recreation.gov rates (2027 Peak 05-28..08-30 $22, Non-Peak 09-01..10-12 $15; '6 people, and 2 vehicles (including RV) per site'), read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"max_rig_ft": 35},
+              "source": "NPS API record (rvMaxLength 35, trailerMaxLength 35), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"vault_toilets": true, "flush_toilets": true, "potable_water": true, "dump": false, "showers": false},
+                   "source": "recreation.gov 234156 ('Flush toilets and running water are turned on during summer; vault toilets are available outside of the peak season.') + NPS API (potableWater 'Yes - seasonal'; dumpStation No; showers None), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": false, "opens": "05-29", "closes": "10-13",
+                          "note": "Earliest opening and latest closing; from early September only Loop B stays open, dry. Dates move with weather and road conditions."},
+               "source": "NPS API operatingHours (2027-05-29..09-01; 'Loop B Dry Camping Dates' 09-01..10-13; 'The dates listed here are the earliest date the campground may open and the latest day the campground may close'), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "platform": "recreation.gov", "fcfs": "never", "window_opens_days": 180, "max_stay_nights": 14,
+                           "note": "Reservations are required all season and staff do not take them on site; there is no cell service at the campground, so book ahead."},
+                "source": "NPS API reservationInfo ('Reservations are required for all sites ... for the entire operating season. Reservations may be made a maximum of 6 months up to the time of arrival.'; 'Park staff or campground hosts do not handle reservations'; numberOfSitesFirstComeFirstServe 0) + recreation.gov rules (maxConsecutiveStay 14), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Remote Lassen Volcanic NP campground in ponderosa pines near the northwest shore of Butte Lake, at the end of the 6-mile dirt Butte Lake Road off Hwy 44 (the park rates it fine for all vehicles in good weather). Trailhead for Cinder Cone; a non-motorized boat launch sits by the lake. Generators only 8-10 am, noon-2 pm and 5-7 pm. No cell service. --Claude",
+  "summary": "NPS API record + rec.gov facility/rates/catalog read. $22 with water (late May - Aug), $15 water off (Sep - mid-Oct, Loop B only); 2 vehicles/6 people per site; RVs/trailers to 35 ft (NPS); flush toilets + water in summer, vault otherwise, no dump/showers; season May 29 - Oct 13 (earliest/latest); reservation required all season, 6 months ahead, 14-night limit. Not waterfront kept (nearest site ~220 m, canopy). Pin ~270 m east of the loops: move to 40.5650,-121.3057.",
+  "flags": [
+    "PIN (move ~270 m): stored 40.56480,-121.30250 is by the boat-launch road east of the loops; rec.gov site-point centroid 40.56499,-121.30567 (the NPS record's point 40.56480,-121.30576 agrees). Suggest 40.5650,-121.3057.",
+    "SITES COUNT: stored 101 = NPS totalSites (which includes 6 group sites and the stock corral); the rec.gov catalog has 79 individual sites. Left count as stored - reviewer may want 79.",
+    "MAX LENGTH: NPS rvMaxLength/trailerMaxLength 35 vs rec.gov catalog 45 ft at 75 sites (B21 35) - wrote NPS's 35; a 23-ft rig fits either way.",
+    "ROAD: rec.gov 'rough gravel road' (6 miles) vs NPS 'Unpaved Roads - All vehicles OK in good weather' - no RV warning; keep.",
+    "BOOKING: rec.gov rule reservationCutOff shows 'Not Reservable' (0) but every site is reservable on the catalog and NPS says reservations required - read as an artefact.",
+    "PHONE: empty -> 530-595-6121 (NPS record and rec.gov facility phone).",
+    "WEBSITE: both stored links current.",
+    "ENTRANCE FEE: rec.gov notice '$30 per vehicle' park entrance - federal:nps policy row territory, not written."
+  ]
+}

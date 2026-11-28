@@ -1,0 +1,34 @@
+{
+  "id": 11623,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.parks.ca.gov/?page_id=648 (Chino Hills SP, read 2026-11-28): 'Max trailer: 28 feet / Max camper/motorhome: 28 feet'; availability strip 12/2/26-12/13/26 all 'Available'; 'Park Closure - The park will close for at least 48 hours following rain of more than one quarter inch. ... The park is also closed during times of extreme fire danger, when the National Weather Service announces a Red Flag Warning.'; 'The gates are locked in the evenings during the following hours: 5:00 pm October 1st - 1st Sunday in April / 7:00 pm 1st Sunday in April - September 30th / Gates open at 8:00 am.'; 'When gates are locked, there is no vehicle access into or out of the campground unless special arrangements are made by calling 909-597-7619 ... or 951-780-6223'; 'Campfires - ARE NOT PERMITTED'; 'Drinking Water - Available at ... the Rolling M Ranch area'; park phone (951) 780-6222; no closure banner",
+    "ReserveCalifornia API https://california-rdr.prod.cali.rd12.recreation-management.tylerapp.com/rdr/ (read 2026-11-28): fd/citypark/namecontains/chino -> Chino Hills SP PlaceId 627; search/place 627 -> facility 439 'Rolling M. Ranch Campground' (33.92360,-117.70835), unit types Campsite (MaxVehicleLength 28, 18 units), Equestrian Primitive Campsite (3), Group Primitive Campsite (2); search/grid 439 for 2027-01-15..17: 17 campsites at 28 ft + 1 at 0 ft, all 18 free; restrictions FutureBookingStarts 2026-11-30, FutureBookingEnds 2027-05-27, MaximumStay 30 (Jan) / 14 (May 28 onward); search/details unit 'SD 2' for 2027-01-14 (Thu) and 2027-01-16 (Sat): Rate 30.00, Fee 8.25; unit description 'Park hours: October - March 8am-5pm, April - September 8am-7pm. If you will be arriving after hours you must contact the Sector office ... 951-780-6222'; 'Maximum of 8 vehicles allowed per reservation. Only 2 vehicles may park at the campsite. All additional vehicles (up to 6) must park in designated overflow parking.'"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026-11",
+                        "surcharges": {"weekend": 0},
+                        "extra_vehicle": {"included": 2},
+                        "note": "Same $30 on a Thursday and a Saturday in January 2027."},
+             "source": "ReserveCalifornia search/details, Rolling M. Ranch campsite SD 2, 2027-01-14 and 2027-01-16: Rate 30.00 + Fee 8.25; 'Only 2 vehicles may park at the campsite', read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 18, "max_rig_ft": 28},
+              "source": "ReserveCalifornia search/place 627 + search/grid 439 (18 Campsite units, 17 at MaxVehicleLength 28) + parks.ca.gov ('Max trailer: 28 feet / Max camper/motorhome: 28 feet'), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"potable_water": true},
+                   "source": "https://www.parks.ca.gov/?page_id=648 ('Drinking Water - Available at ... the Rolling M Ranch area'), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": true},
+               "source": "ReserveCalifornia grid (January 2027 nights bookable) + parks.ca.gov availability strip (December 2026 nights 'Available'), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true,
+                           "note": "Gates lock at 5 pm October-March and 7 pm April-September and open at 8 am; arriving after hours needs arrangements with the sector office. The whole park closes for at least 48 hours after more than a quarter inch of rain, and on Red Flag days."},
+                "source": "https://www.parks.ca.gov/?page_id=648 (gate hours; 'The park will close for at least 48 hours following rain of more than one quarter inch'; Red Flag closure) + ReserveCalifornia unit description, read 2026-11-28", "method": "manual"}
+  },
+  "note": "Rolling M. Ranch Campground in the valley at the back of Chino Hills State Park, reached from the Sapphire Road/Bane Canyon entrance in Chino Hills on a narrow, winding paved road (single-lane in spots - navigable but tight for larger rigs). Campfires are not allowed. Up to six extra vehicles park in overflow parking. --Claude",
+  "summary": "parks.ca.gov + ReserveCalifornia API (place/grid/details) read. $30 weekday and Saturday (+$8.25 RC fee, policy row); 18 campsites, 28-ft limit (17 at 28 ft); drinking water; year-round; gates locked 5 pm/7 pm to 8 am; park closes 48 h after rain and on Red Flag days. No closure banner. Not waterfront (dry grassland). Pin ~140 m from RC facility point - fine.",
+  "flags": [
+    "SITES: stored 20 -> 18 campsites (ReserveCalifornia Campsite units; plus 3 equestrian and 2 group primitive sites).",
+    "STATUS: no closure banner on parks.ca.gov; December 2026 nights show available. Rain/Red Flag closures are recurring, put in booking.note rather than status.",
+    "MAX STAY: ReserveCalifornia restrictions show 30 nights for January dates and 14 from late May - left to the state:CA policy row, not written.",
+    "FACILITIES: stored flush_toilets true not re-confirmed (parks.ca.gov lists only 'Restrooms'); left as stored.",
+    "PHONE: empty -> (951) 780-6222 (park / Lake Perris sector office, on parks.ca.gov and in the RC unit description).",
+    "WEBSITE: https://www.parks.ca.gov/ChinoHills (redirects to https://www.parks.ca.gov/?page_id=648) - current; keep."
+  ]
+}

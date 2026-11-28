@@ -1,0 +1,42 @@
+{
+  "id": 12088,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/233117 (read 2026-11-28): 'single-family sites for tent or RV camping ... Accessible vault toilets and drinking water are provided, but no hookups'; 'mixed oak, pine and sycamore forest at an elevation of about 1,000 feet. It lies in a verdant canyon pass along a semiannual mountain creek. The roads are paved, but narrow, winding and single lane with turnouts to each site.'; notices 'Camp Los Padres manages this campground ... call 820-500-1099', 'Each campsite allows up to 8 people and 2 vehicles. Additional vehicles are $10 per vehicle per night'; rules maxConsecutiveStay 15, minWeekendStay 2, minHolidayWeekendStay 3; facility phone 805-434-1996",
+    "https://www.recreation.gov/api/camps/campgrounds/233117/rates (read 2026-11-28): Peak Season 01-01..12-31 2026, 2027, 2028: STANDARD NONELECTRIC 37, TENT ONLY 37, WALK TO 37",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:233117 (catalog, read 2026-11-28): 22 sites - 10 standard (008, 009, 014-018, 020, 021 + ...), 8 tent-only, 4 walk-to; 005-007 not reservable; RV-permitted sites 23 ft+: 009 (25, pull-through), 014 (35), 016 (25), 017 (25), 020 (30), 021 (30); 008/015 15 ft; 018 trailer 20; site centroid 35.42473,-120.73604",
+    "https://www.fs.usda.gov/r05/lospadres/recreation/cerro-alto-campground (read 2026-11-28): 'Site Open'; 'The campground has 22 units'; 'Reservations: 15 sites are on the reservation system ... There are 7 campsites available on a first-come, first- serve basis'; 'managed by Camp Los Padres'; 'Individual sites at this campground operate on a 6-month rolling basis.'; '14 day stay limit.'; 'Single Site: $35 per night / Additional Weekend or Holiday Fee: $2 per night / Additional Vehicles: $10 per vehicle'; 'Two cars and 6 people maximum per site.'; Santa Lucia RD 805-925-9538",
+    "https://www.fs.usda.gov/r05/lospadres/alerts/santa-lucia-ranger-district-storm-damage-recovery-0 (read 2026-11-28): order effective July 15, 2026 through July 14, 2027 closes 'Cerro Alto Campground: Sites 5, 6, 7 only.'",
+    "USGS NHD flowlines (East Fork Morro Creek) vs rec.gov site points, 2026-11-28: the creek line runs through the loop (most sites within 2-30 m)"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 37, "nightly_high": 37, "currency": "USD", "checked": "2026-11",
+                        "extra_vehicle": {"included": 2, "amount": 10, "per": "night"},
+                        "extra_person": {"max_people": 8},
+                        "note": "Senior and Access pass holders pay half the camping fee (not extra-vehicle or day-use fees)."},
+             "source": "https://www.recreation.gov/api/camps/campgrounds/233117/rates (STANDARD NONELECTRIC $37, 2026-2028, year-round) + facility notice ('up to 8 people and 2 vehicles. Additional vehicles are $10 per vehicle per night') + FS page (50% pass discount on camping fees only), read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 22, "max_rig_ft": 35, "pull_through": true},
+              "source": "https://www.fs.usda.gov/r05/lospadres/recreation/cerro-alto-campground ('The campground has 22 units') + rec.gov catalog (site 014 RV 35 ft; 009 pull-through), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"vault_toilets": true, "potable_water": true},
+                   "source": "https://www.recreation.gov/api/camps/campgrounds/233117 ('Accessible vault toilets and drinking water are provided'), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": true},
+               "source": "recreation.gov rates (Peak Season 01-01..12-31 for 2026-2028) + FS page 'Site Open' in late November, read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "window_opens_days": 180, "max_stay_nights": 14,
+                           "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}]},
+                "source": "FS page ('15 sites are on the reservation system ... 7 campsites available on a first-come, first- serve basis'; '6-month rolling basis'; '14 day stay limit') + recreation.gov rules (minWeekendStay 2, minHolidayWeekendStay 3), read 2026-11-28", "method": "manual"},
+    "status": {"values": {"operating": "open", "note": "Walk-in sites 5-7 closed for storm damage through July 14, 2027."},
+               "source": "https://www.fs.usda.gov/r05/lospadres/alerts/santa-lucia-ranger-district-storm-damage-recovery-0 ('Cerro Alto Campground: Sites 5, 6, 7 only.', July 15, 2026 - July 14, 2027), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Los Padres NF campground a mile off Hwy 41 between Atascadero and Morro Bay, in an oak, pine and sycamore canyon along a seasonal creek; run by Camp Los Padres. The paved campground road is narrow, winding and single-lane with turnouts to each site, and most sites are tent or walk-in: six take a rig of 25-35 ft (009, 014, 016, 017, 020, 021). The Cerro Alto Trail to the peak starts in camp. --Claude",
+  "summary": "rec.gov facility/rates/catalog + FS page + Santa Lucia storm order read. $35 -> $37 (rec.gov, all year; FS shows $35 + $2 weekend), 2 vehicles/8 people, $10 extra vehicle; 22 units, six RV sites 25-35 ft; vault toilets, water; year-round; 15 reservable/7 first-come, 6-month window, 14-night limit, 2-night weekend/3-night holiday minimums; walk-ins 5-7 closed to July 2027. Not waterfront kept (seasonal creek). Pin ~360 m west of the loop: move to 35.4247,-120.7360.",
+  "flags": [
+    "PIN (move ~360 m): stored 35.42490,-120.74000 lies west of the campground; rec.gov site-point centroid 35.42473,-120.73604 (rec.gov facility point 35.4275,-120.7383 is up by Hwy 41). Suggest 35.4247,-120.7360.",
+    "FEES CONFLICT: rec.gov $37 every night 2026-2028 vs FS '$35 per night / Additional Weekend or Holiday Fee: $2' - wrote rec.gov's $37 flat.",
+    "CAPACITY CONFLICT: rec.gov '8 people and 2 vehicles' vs FS '$35.00 a night (includes one vehicle)' and 'Two cars and 6 people maximum' - wrote rec.gov's.",
+    "FIT CAVEAT: rec.gov 'roads are paved, but narrow, winding and single lane with turnouts to each site' (no RV warning); only six sites take a rig 23 ft+ - kept, caveat in the note.",
+    "MIN STAY: rec.gov 2-night weekend / 3-night holiday weekend minimums - time-of-year minimums, keep (written to booking.min_stay).",
+    "WATERFRONT: not waterfront kept - the creek is 'semiannual' (seasonal) though NHD's East Fork Morro Creek line runs within ~2-30 m of most sites (014 ~2 m, 016 ~11 m, 017 ~10 m, 020 ~9 m). Reviewer may want creekside for the wet season; default down.",
+    "PHONE: stored 805-434-1996 = rec.gov facility phone; the concessionaire now posts 820-500-1099 (Camp Los Padres) and the FS district is 805-925-9538.",
+    "WEBSITE: https://www.fs.usda.gov/r05/lospadres (forest root) -> https://www.fs.usda.gov/r05/lospadres/recreation/cerro-alto-campground (keep rec.gov link)."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": 12128,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.fs.usda.gov/r05/lassen/recreation/bogard-campground (last updated October 8, 2026; read 2026-11-28): 'Site Closed / Closed for 2026/2027 winter season'; 'ALERT: Currently, no potable water is available at site. Plan to bring all needed water for your stay.'; 'Quiet and tucked away from the beaten path. Pine creek adjacent to campground, beautiful aspens in and around campground. Located 1.75 miles off Highway 44. No Fees. 10 sites. Hand pumped water. Vault toilets, Maximum trailer length 25 feet.'; 'Generally, opens in Spring after snow melt & closes in Fall/Winter with the snow.'; 'Not maintained during winter. Often not accessible due to snow.'; 'Camping no longer than 14 days.'; 'No fees are required for this site'; 'Latitude: 40.3574928 Longitude: -121.098122'; 'Elevation 5600 feet'; Supervisor's Office 530-257-2151",
+    "https://www.recreation.gov/api/search (campgrounds within 10 mi of the pin, read 2026-11-28): none -> no recreation.gov listing",
+    "Esri World Imagery (500 m frame at the pin) + USGS NHD flowlines, viewed 2026-11-28: small loop in pines; Pine Creek's flowline ~100 m from the pin across the meadow edge"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 0, "nightly_high": 0, "currency": "USD", "checked": "2026-11"},
+             "source": "https://www.fs.usda.gov/r05/lassen/recreation/bogard-campground ('No fees are required for this site'), read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 10, "max_rig_ft": 25},
+              "source": "https://www.fs.usda.gov/r05/lassen/recreation/bogard-campground ('10 sites'; 'Maximum trailer length 25 feet'), read 2026-11-28", "method": "manual"},
+    "facilities": {"values": {"vault_toilets": true, "potable_water": false},
+                   "source": "https://www.fs.usda.gov/r05/lassen/recreation/bogard-campground ('ALERT: Currently, no potable water is available at site.'; 'Vault toilets'), read 2026-11-28", "method": "manual"},
+    "season": {"values": {"year_round": false, "note": "Opens in spring after the snow melts and closes with the fall/winter snow; often snowed in over winter."},
+               "source": "https://www.fs.usda.gov/r05/lassen/recreation/bogard-campground ('Generally, opens in Spring after snow melt & closes in Fall/Winter with the snow.'), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14},
+                "source": "recreation.gov search (no listing) + FS page ('Camping no longer than 14 days'), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Quiet Lassen NF campground (Eagle Lake Ranger District) 1.75 miles off Hwy 44, beside Pine Creek among aspens. The hand pump was listed as not giving potable water in fall 2026 - bring water. --Claude",
+  "summary": "FS page (updated 2026-10-08) read; no rec.gov listing. Free; 10 sites, trailers to 25 ft; vault toilets; hand pump currently no potable water (potable true -> false); spring snowmelt to fall snow; first-come, 14-day limit. Not waterfront kept (Pine Creek ~100 m). Pin fine.",
+  "flags": [
+    "WATER: stored potable_water true -> false on the FS alert 'Currently, no potable water is available at site' (the page's amenity block still says 'Potable water is available'); likely the hand pump - re-read next season.",
+    "STATUS: 'Closed for 2026/2027 winter season' - ordinary seasonal closure, not written as status.",
+    "PIN: FS page's latitude 40.3574928 is a typo (24 km south); stored 40.57570,-121.09930 sits on the loop - kept.",
+    "PHONE: empty -> 530-257-2151 (Lassen NF Supervisor's Office, on the FS page). Eagle Lake RD office number not posted on the page.",
+    "WEBSITE: current."
+  ]
+}

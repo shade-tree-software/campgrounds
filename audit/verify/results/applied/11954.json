@@ -1,0 +1,33 @@
+{
+  "id": 11954,
+  "checked": "2026-11-28",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/234115 (read 2026-11-28): 'The campground offers single-family sites, with a few located right along the waterfront. Most sites are fairly exposed with little to no shade'; 'situated on the northeastern shores of the Boca Reservoir, near where the reservoir meets the Little Truckee River ... open areas dotted with sagebrush'; 'Vault toilets and drinking water are provided.'; 'operated and maintained by Lake Tahoe Hospitality LLC'; notices 'One vehicle included with reservation. Additional vehicle fee cost is $10/each per night', 'Maximum 1 RV per site.', '6 people and 2 dogs maximum per single site', 'Watercraft may not be launched from the campground shoreline', 'Off-road vehicles can only be used to enter and exit the facility'; rules maxConsecutiveStay 14; facility phone (530)587-3558; staffed 05/21/2027-09/25/2027 (530) 606-3978; amenities Lake Access, Vault Toilets, Water Spigot",
+    "https://www.recreation.gov/api/camps/campgrounds/234115/rates (read 2026-11-28): STANDARD NONELECTRIC $20 - 2026 Peak 05-22..09-26 then First-come, First-served Season 09-27..10-11; 2027 Peak 05-21..09-25",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:234115 (catalog, read 2026-11-28): 39 STANDARD NONELECTRIC sites; 009 and 023 not reservable; 003-005 permit only pickup campers/vans/cars (25 ft); 022/026/030 20 ft, 028 18 ft; RV-permitted sites 23 ft+ = 001, 002, 006-021, 023-025, 027, 029, 031-039 (24-45 ft); pull-throughs include 002, 006-009, 012, 016, 020, 021, 027, 029, 034, 035, 037, 039",
+    "https://www.fs.usda.gov/r05/tahoe/recreation/boca-rest-campground (read 2026-11-28): 'Site Closed' (off-season); '5/3/24: Camp open, but only non-potable water available and trash service.'; 'Seasons of Use May 24 - October 14'; 'You may stay up to 14 nights'; 'Single Site: $20 per night / Additional Vehicle Fee: $5 per vehicle per night'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; point 39.419302,-120.086302",
+    "Esri World Imagery (600 m frame with rec.gov site points, and z19 at 39.4188,-120.0880, viewed 2026-11-28): west row 001-010 on an open sagebrush terrace above a gently sloping sand beach; tables sit ~10-15 m behind the shoreline shrub fringe and ~35-40 m from the water at the imaged level; no tree canopy between"
+  ],
+  "groups": {
+    "fees": {"values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026-11",
+                        "extra_vehicle": {"included": 1, "amount": 10, "per": "night"},
+                        "extra_person": {"max_people": 6}},
+             "source": "https://www.recreation.gov/api/camps/campgrounds/234115 + /rates (STANDARD NONELECTRIC $20 2026-2028; 'Additional vehicle fee cost is $10/each per night'; '6 people ... maximum per single site'), read 2026-11-28", "method": "manual"},
+    "sites": {"values": {"count": 39, "max_rig_ft": 45, "pull_through": true},
+              "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:234115 (39 sites; Max Vehicle Length to 45 ft at 020/023/024/025/033; pull-throughs), read 2026-11-28", "method": "manual"},
+    "booking": {"values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14,
+                           "note": "Sites 009 and 023 are first-come; after late September the whole campground goes first-come until it closes."},
+                "source": "recreation.gov catalog (009, 023 reservable false) + rates (2026 First-come, First-served Season 09-27..10-11) + rules (maxConsecutiveStay 14), read 2026-11-28", "method": "manual"}
+  },
+  "note": "Tahoe NF campground on the northeast shore of Boca Reservoir where the Little Truckee River comes in, 3 miles north of I-80's Hirschdale exit. Open sagebrush with a few pines and little shade; the west row of sites (001-010) looks over a sand beach to the water. No boat launching from the campground shore - the ramp is across the reservoir. --Claude",
+  "summary": "rec.gov facility/rates/catalog + FS page read. $20, +$10 extra vehicle (rec.gov; FS says $5), 6 people; 39 sites to 45 ft, pull-throughs; reservable with 009/023 and late-season first-come; 14-night limit. Lakefront kept: rig sites 001, 002, 006, 007, 008, 010 on the open terrace ~10-15 m behind the shoreline fringe. Stored season (May 24 - Oct 14, FS) left. Pin fine.",
+  "flags": [
+    "WATERFRONT (lakefront kept): rec.gov 'a few located right along the waterfront'. The west row on the open terrace - 001 (39.41797,-120.08760, 40 ft), 002 (28 ft pull-through), 006 (24 ft), 007 (38 ft), 008 (34 ft), 010 (34 ft), plus first-come 009 (34 ft) - sits ~10-15 m behind the thin shoreline shrub fringe and ~35-40 m from the water at the imaged level, over open ground (sagebrush/sand, no canopy). The beach slopes gently, so the kayak test passes. 003-005 are on the same row but take only vans/pickup campers. All are sold nightly. Replacement evidence: 'rec.gov 234115 \"a few located right along the waterfront\"; Esri z19: west row 001/002/006/007/008/010 (+FCFS 009) on open sagebrush terrace ~10-15 m behind the shoreline fringe, ~35-40 m to water at imaged level over a gently sloping sand beach, no canopy -> lakefront.'",
+    "EXTRA VEHICLE CONFLICT: rec.gov notice '$10/each per night' vs FS page '$5 per vehicle per night' - wrote rec.gov's $10.",
+    "WATER CONFLICT: rec.gov 'Vault toilets and drinking water are provided' + 'Water Spigot' vs FS 'Potable water is not available at this site' (and a stale '5/3/24 ... only non-potable water available' notice) - left stored potable_water true per rec.gov; reviewer may prefer unknown.",
+    "SEASON: stored May 24 - Oct 14 (FS page) left; rec.gov 2026 sold 05-22..09-26 then first-come to 10-11, 2027 Peak 05-21..09-25.",
+    "PHONE: empty -> (530) 587-3558 (Truckee Ranger District; rec.gov facility phone). Seasonal staff line (530) 606-3978.",
+    "WEBSITE: https://www.fs.usda.gov/r05/tahoe (forest root) -> https://www.fs.usda.gov/r05/tahoe/recreation/boca-rest-campground (keep the rec.gov link).",
+    "OHV: rec.gov mentions nearby OHV trails and Prosser Pits OHV area and allows OHVs only to enter/exit - a general campground, not an OHV staging camp."
+  ]
+}
