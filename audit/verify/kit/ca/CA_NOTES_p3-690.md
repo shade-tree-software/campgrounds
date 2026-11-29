@@ -1,0 +1,13 @@
+# p3-690 notes
+- 11901 done
+- 13651 done
+- 13316 done
+- 11882 done
+- 11890 done
+- 11914 done
+- 13266 done
+- 13266 done (flag fixed)
+- 12175 done
+- 11943 done
+- 11937 done
+- 12078 done

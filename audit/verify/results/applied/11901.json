@@ -1,0 +1,90 @@
+{
+ "id": 11901,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.fs.usda.gov/r05/tahoe/recreation/sardine-campground (read 2026-11-29, 'Site Closed' off-season banner): 'It has 29 campsites- 15 have space for trailers'; 'Seasons of Use May 21 - October 15'; 'Single Site: $24 per night / Additional Vehicle Fee: $5 per vehicle per night'; 'Yuba River Ranger District ... Phone: 530-265-4531'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; 'No cell service.'; Latitude 39.619358 Longitude -120.617377",
+  "https://www.recreation.gov/api/camps/campgrounds/234539 + /rates (read 2026-11-29): 'SARDINE LAKE'; 'Vault toilets and drinking water are provided'; amenities include 'Water'; notice 'Utility hookups and showers are not available'; $5 additional vehicle notice; rules maxStay 14, reservationCutOff 4; Peak Season 2026-06-01..10-15 and 2027-06-07..10-15 STANDARD NONELECTRIC $24 (double $48); contact 'please call: (530) 265-4531'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:234539 (read 2026-11-29): 26 STANDARD NONELECTRIC drive-in sites 001-027 (no 015); 24 reservable, 004 and 008 not; RV max lengths 15-42 ft, 19 sites allow an RV of 23 ft or more; under 23 ft: 004, 005 (20), 008 (15), 012 (20), 013 (15), 016 (15), 022 (18)",
+  "https://www.fs.usda.gov/r05/tahoe/alerts/salmon-and-packer-creek-aspen-restoration-project-closure + Forest Order 17-26-27 PDF (read 2026-11-29): closure 2026-11-03 to 2027-02-28, rec site affected 'Packsaddle Campground' only; CR 620/621 stay open",
+  "Esri World_Imagery around 39.6199,-120.6165 with the 26 catalog points plotted (read 2026-11-29): two forest loops north of a small dry meadow; no water in frame"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 24,
+    "nightly_high": 24,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {
+     "amount": 5,
+     "per": "night"
+    },
+    "note": "The double site is $48."
+   },
+   "source": "recreation.gov rate table 234539 (2026 and 2027 Peak Season STANDARD NONELECTRIC $24, double $48) + FS page ('Single Site: $24 per night', 'Additional Vehicle Fee: $5 per vehicle per night'), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 26,
+    "max_rig_ft": 42
+   },
+   "source": "recreation.gov campsite catalog 234539 (26 sites; longest RV allowance 42 ft at site 021), read 2026-11-29; the FS page still says 29 sites",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "recreation.gov 234539 (every site STANDARD NONELECTRIC; notice 'Utility hookups and showers are not available'), read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": null
+   },
+   "source": "FS page ('Vault toilet(s)'; 'Potable water is not available at this site') vs recreation.gov ('Vault toilets and drinking water are provided', amenity 'Water'), read 2026-11-29: the official pages disagree on water, so the derived false is cleared",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "some_sites",
+    "reserve_until": {
+     "relative_to": "arrival",
+     "offset_hours": -96
+    },
+    "max_stay_nights": 14,
+    "note": "Sites 004 and 008 are first-come. Reservations close 4 days before arrival; before the June peak season opens the campground is first-come."
+   },
+   "source": "recreation.gov 234539 (rules reservationCutOff 4, maxStay 14; catalog 004/008 non-reservable; rate seasons 'First-come, First-served Season' in May) + FS 'Make Reservations Here / Recreation.gov Reservations', read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-21",
+    "closes": "10-15",
+    "note": "Forest Service: 'Seasons of Use May 21 - October 15'."
+   },
+   "source": "FS page ('Seasons of Use May 21 - October 15'), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Tahoe NF campground in lodgepole pine along a wet meadow below the Sierra Buttes, off Packer Lake Road; the Sardine Lakes are under a mile west. Seven sites cap RVs under 23 ft (004, 005, 008, 012, 013, 016, 022). No cell service. --Claude",
+ "summary": "FS page + rec.gov facility/rates/catalog + Tahoe alerts + imagery read. $24 ($48 double, $5 extra vehicle), 26 sites on rec.gov (FS still 29), no hookups, vault toilets, May 21-Oct 15; reservable with 2 first-come sites, 4-day cutoff, 14-night max. Water: FS says none, rec.gov says drinking water - derived false cleared. Not waterfront kept; pin ~100 m from site centroid. Phone should be 530-265-4531.",
+ "flags": [
+  "PHONE: stored (530) 478-6253 (rec.gov's facility_phone field) -> 530-265-4531 (FS page 'Yuba River Ranger District ... Phone: 530-265-4531' and rec.gov 'please call: (530) 265-4531').",
+  "WATER CONFLICT: FS page 'Potable water is not available at this site' vs recreation.gov 'Vault toilets and drinking water are provided' (amenity 'Water'); potable_water cleared to unknown.",
+  "FIT: 19 of 26 catalog sites take an RV of 23 ft+ (RV max 24-42 ft); seven cap under 23 ft (004, 005, 012 at 20; 022 at 18; 008, 013, 016 at 15). Named in the note.",
+  "SITES: FS page still says '29 campsites- 15 have space for trailers'; rec.gov catalog has 26 (001-027, no 015). Wrote 26.",
+  "STATUS: open (off-season 'Site Closed' banner only). Forest Order 17-26-27 (Salmon and Packer Creek Aspen closure, 2026-11-03 to 2027-02-28) names only Packsaddle Campground; Packer Lake Rd (CR 621) and Gold Lake Rd (CR 620) stay open.",
+  "PIN: stored 39.61936,-120.61738 vs catalog centroid 39.61993,-120.61646 (~100 m); no move.",
+  "WATERFRONT: not waterfront kept (imagery: loops in forest beside a dry meadow; Sardine Lakes under a mile west per rec.gov).",
+  "NAME: rec.gov calls it 'Sardine Lake' (Sardine Lake Campground); FS 'Sardine Campground' - stored name matches FS."
+ ]
+}
