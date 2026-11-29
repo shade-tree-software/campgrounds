@@ -6,7 +6,7 @@ Batches p3-614 onward, 11 entries each, ONE agent at a time. Build/apply exactly
 
 ## RESUME HERE
 
-**State at 2026-11-29 (second pause, AWH: "Pause when the current batches finish"):** CA QUEUE DONE, p3-614..696 all applied (queue.py --state CA reports 0 queued). LEADS STAGE STARTED: lead 1 (jackson-dsf-camp20) added as 15773 Dunlap; **next id 15779**; leads #10-37 of audit/verify/leads/ca_leads.txt still to run; lead 30 forbes-creek was reported group-only by p3-690. Commits after 4a3b90cb are NOT pushed or deployed. Parallel agents were allowed for the CA queue only; AWH 2026-11-29 at the leads stage: "one thread at a time, please" - leads run ONE agent at a time, and so does everything after. Open judgement calls for AWH are in criteria_followups.md under p3-680..696.
+**State at 2026-11-29 (second pause, AWH: "Pause when the current batches finish"):** CA QUEUE DONE, p3-614..696 all applied (queue.py --state CA reports 0 queued). LEADS STAGE STARTED: lead 1 (jackson-dsf-camp20) added as 15773 Dunlap; **next id 15779**; leads #11-37 of audit/verify/leads/ca_leads.txt still to run; lead 30 forbes-creek was reported group-only by p3-690. Commits after 4a3b90cb are NOT pushed or deployed. Parallel agents were allowed for the CA queue only; AWH 2026-11-29 at the leads stage: "one thread at a time, please" - leads run ONE agent at a time, and so does everything after. Open judgement calls for AWH are in criteria_followups.md under p3-680..696.
 
 **NEXT STATES AFTER CA (AWH 2026-11-29):** once CA is complete (queue + leads), phase 7 goes to **UT, AZ, NM, TX, OK, AR**, in that order (west to east along AWH's planned fall Grand Canyon loop; 12 of its overnights sit in these states). Build each state's kit from the latest one (kit/ca/) as CA was built from TN, and start each on AWH's go-ahead as before. Report-backs AWH may revisit: 12334 Lark Canyon dropped as an OHV campground (my call; reversible via criteria_drops), 13648 Camanche South Shore raised to lakeview (borderline).
 
@@ -82,6 +82,7 @@ Batches applied:
 - CA lead 7 (2026-11-29): mountain-palm-springs-abdsp ADDED 15777 (state, 6 primitive sites, $20 FCFS, road report 2WD/Good 'Sandy', no pad size - caveat; not waterfront). Bow Willow 11614 now 4WD/Poor on the same report - asked. Next id 15778.
 - CA lead 8 (2026-11-29): culp-valley-abdsp ADDED 15778 (state, free primitive, road report 2WD/Good with rutted upper road - caveat; not waterfront). Next id 15779.
 - CA lead 9 (2026-11-29): yaqui-well-abdsp SKIPPED (park road report: 4WD/Poor, 'Soft sand to Yaqui Well'). New leads 36 Tamarisk Grove, 37 Yaqui Pass.
+- CA lead 10 (2026-11-29): bodega-bay-private-sr1 = Bodega Bay RV Park SKIPPED (price: $73 cheapest electric, GS Park -10% = $65.70; no gateway within 40 km).
 - p3-695 (2026-11-29): 10 applied, 1 drop (11987 Vermillion tent only + Kaiser Road); pin 11975 (935 m); phones 3, websites 4.
 - p3-696 (2026-11-29): 7 applied, 1 drop (11955 Yuba Pass closed since 2024-08, 18-month rule); 12343 temporarily_closed (Coon Hollow road); 12096 lakeview -> not waterfront, 12106 lakefront -> lakeview; pins 12106 (390 m), 13636 (310 m); phones 4, websites 3.
 - p3-692 (2026-11-29): 11 applied, no drops; 11958 lakeview -> not waterfront; pins 11958/11974/11908 (~210-230 m); phones 6, websites 6.
