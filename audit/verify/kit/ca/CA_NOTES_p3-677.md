@@ -1,0 +1,12 @@
+# p3-677 notes
+- 12068 Idlewild: DONE. FS page $10, 11 sites, 24ft, no rec.gov (only OR Idlewild). riverview kept (narrow channel in riparian strip). phone ->530-468-5351. season cleared.
+- 13261 Indian Creek BLM: DONE. closed since 2021 Tamarack - drop candidate. website -> blm.gov/visit/indian-creek-campground-ca
+- 11652 IGR: DONE. $30/$35 holiday, 22 sites 27ft, Big Time closure, pin kept (RC fac pt 580m N wrong)
+- 12069 Indian Scotty: DONE. family FCFS (booking->false), riverview -> not waterfront lead, water false
+- 12101 Indian Valley: DONE. riverview confirmed by 3DEP. 16 sites. season 4/17-10/15
+- 12243 Iris Meadow: DONE. flush toilets, 26ft, $35/+10 veh, not wf kept; phone/web new
+- 12240 Jackass Meadow: DONE. $40, 35 sites, riverfront->creekside lead (13/15/11), Kaiser 25ft advisory ok
+- 12065 Jackass Springs: DONE. temp closed (fuels, since >Apr 2026), 10 sites, free, not wf
+- 12102 Jackson Creek: DONE. free 14 sites, rough road wording -> possible drop, phone to Yuba RD
+- 13622 Jalama: DONE. bayfront kept 53-64; fees confirmed live; 30A
+- 12141 Janes Reservoir: DONE. lakefront->lakeview lead, count cleared

@@ -718,6 +718,7 @@ DROPS = {
     12267: ("2026-11-29", "posted RV limit 20 ft", "p3-676, read 2026-11-29: FS Horse Flat (Angeles NF) 'RVs: Maximum RV length is 20 feet.'"),
     12247: ("2026-11-29", "closed indefinitely for redesign (long-closure rule, AWH 2026-11-28)", "p3-676, read 2026-11-29: FS Holiday (Inyo NF) 'Closed for redesign. Admin use only.' - page last updated 2025-04-29, in Wayback since 2026-02-01, no reopening date; an overflow-only camp before that"),
     12292: ("2026-11-29", "overflow only: opens just on very busy holiday weekends, no bookable inventory", "p3-676, read 2026-11-29: rec.gov 232794 'open as needed on very busy holiday weekend as an overflow site'; no sites in the catalog, no rates after 2025"),
+    13261: ("2026-11-29", "closed since the July 2021 Tamarack Fire, no reopening date (long-closure rule, AWH 2026-11-28)", "p3-677, read 2026-11-29: BLM + rec.gov 272246 'CLOSED at this time and will remain closed until the area can be made safe for public access and facilities can be rebuilt' (Tamarack Fire 2021, 2022 flood debris)"),
 }
 
 if __name__ == "__main__":

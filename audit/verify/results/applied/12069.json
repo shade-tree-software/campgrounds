@@ -1,0 +1,42 @@
+{
+  "id": 12069,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.fs.usda.gov/r05/klamath/recreation/indian-scotty-campground (read 2026-11-29): 'Site Closed' (seasonal); 'approximately 28 family campsites available on a first-come, first-served basis, as well as one reservable group site'; 'Amenities include vault restrooms and picnic areas; however, potable water is not available, so visitors should plan accordingly and bring their own water supply.' (the amenity block below still says 'Potable water is available at this site.'); 'Campsites are first-come, first-served (except group site)'; 'Maximum RV size is 30 feet. Camping limit 14 days.'; 'Single Site: $10 per night / Group Site: $50 per night (up to 50 people)'; Salmon/Scott River Ranger District (530) 468-5351; lat/long 41.63382007,-123.0785713; 'typically open seasonally, depending on weather conditions'",
+    "https://www.recreation.gov/api/camps/campgrounds/234349 (read 2026-11-29): the listing is the group site ('Indian Scotty Group Site is located next to the Wild and Scenic Scott River'; 'The riverside group site sits in a forest of cedar, Douglas fir and Pondarosa pine'; 'Indian Scotty is set in an open grassy area surrounded by trees ... Some campsites have views of the river'); rates: family sites $10, GROUP $50 (2026-05-18 to 10-18, 2027-05-18 to 10-18); phone 530-468-5351",
+    "recreation.gov campsite catalog 234349 (read 2026-11-29): 28 units - 25 STANDARD NONELECTRIC + 2 WALK TO in loops 1-2, all reservable False; only the group site (001 AREA, 41.632353,-123.084002) is reservable",
+    "Esri World_Imagery + World_Street_Map 400 m half-width at 41.6335,-123.0800 (viewed 2026-11-29): two family loops south of the Scott River off Indian Scotty Campground Rd under continuous conifer canopy; the river (~30-40 m wide here) runs 90-150 m north/west of the nearest loop edge through unbroken forest; the group site is in the open grassy flat on the river bend ~450 m WSW"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2026-11"},
+      "source": "https://www.fs.usda.gov/r05/klamath/recreation/indian-scotty-campground ('Single Site: $10 per night') + recreation.gov 234349 rates (family $10, 2026-2027 seasons), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": false, "platform": "none", "fcfs": "always", "max_stay_nights": 14, "note": "Only the group site books on recreation.gov."},
+      "source": "https://www.fs.usda.gov/r05/klamath/recreation/indian-scotty-campground ('Campsites are first-come, first-served (except group site)'; 'Camping limit 14 days') + recreation.gov catalog 234349 (family sites reservable False), read 2026-11-29",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 28, "max_rig_ft": 30},
+      "source": "https://www.fs.usda.gov/r05/klamath/recreation/indian-scotty-campground ('approximately 28 family campsites'; 'Maximum RV size is 30 feet'), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": false},
+      "source": "https://www.fs.usda.gov/r05/klamath/recreation/indian-scotty-campground ('vault restrooms'; 'potable water is not available, so visitors should plan accordingly and bring their own water supply'), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "Klamath NF campground beside the Wild and Scenic Scott River, about 14 miles down Scott River Road from Fort Jones: two forested loops across the bridge, plus a reservable group site in an open flat on the river. --Claude",
+  "summary": "FS page, rec.gov facility/rates/catalog and imagery read. $10 (group $50), ~28 family sites first-come (booking reservable true -> false; only the group site is on rec.gov), 30-ft max, vault toilets, no water now, 14-day limit. Waterfront: recommend riverview -> not waterfront.",
+  "flags": [
+    "BOOKING: stored reservable true / platform recreation.gov (derived from note prose) -> reservable false, platform none, fcfs always. Family sites are first-come; recreation.gov 234349 books only the group site.",
+    "WATERFRONT LEAD (downgrade): riverview -> not waterfront recommended. The family loops sit under continuous conifer canopy 90-150 m from the Scott River through unbroken forest; rec.gov's 'Some campsites have views of the river' is in the group-site listing, whose site is in the open flat on the river bend ~450 m WSW. No photo shows the river from a family site. Replacement evidence: 'Esri imagery 2026-11-29 at 41.6335,-123.0800: family loops under continuous canopy 90-150 m from the Scott River; the view text on rec.gov 234349 belongs to the group-site listing; default down --Claude'.",
+    "WATER: the FS page contradicts itself - prose 'potable water is not available ... bring their own water supply' vs amenity block 'Potable water is available at this site'; rec.gov amenities list 'Drinking Water'. Wrote potable_water false from the current prose.",
+    "WEBSITE: https://www.recreation.gov/camping/campgrounds/234349 (group site only) -> https://www.fs.usda.gov/r05/klamath/recreation/indian-scotty-campground (keep the rec.gov link as a second line for the group site if wanted).",
+    "PHONE 530-468-5351 confirmed.",
+    "PIN fine: stored 41.63417,-123.07833 vs FS 41.63382,-123.07857 (~45 m), on the east loop."
+  ]
+}
