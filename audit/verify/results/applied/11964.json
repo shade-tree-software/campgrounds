@@ -1,0 +1,90 @@
+{
+ "id": 11964,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/273875 (read 2026-11-29): 'This seasonal campground is open daily, May through November. There are 19 single campsites ... RVs over 22 ft. and trailers are not recommended. There are two vault toilets. ... There is no potable water (drinking water) or electricity onsite. There is also no dump station.'; notice 'Camp Los Padres manages this campground ... call 820-500-1099'; notice 'Each campsite allows up to 8 people and 2 vehicles ... extra vehicles are $10 per vehicle per night ... The road through the campground is narrow in places and not recommended for trailers or vehicles over 22 ft. ... No trash service'; rules minWeekendStay 2, minHolidayWeekendStay 3 (not marked soft)",
+  "https://www.recreation.gov/api/camps/campgrounds/273875/rates (read 2026-11-29): current seasons to 2028 (05-15..10-31) STANDARD NONELECTRIC $32",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:273875 (read 2026-11-29): 19 STANDARD NONELECTRIC sites (RV/Tent), 15 reservable, 4 not (01, 02, 10, 17); lengths 18-40 ft",
+  "https://www.fs.usda.gov/r05/lospadres/recreation/mt-pinos-campground (last updated November 3, 2026; read 2026-11-29): banner 'Site Temporarily Closed'; 'Individual sites at this campground operate on a 6-month rolling basis.'; 'Vault toilets are available. There is no potable water (drinking water) onsite. Recreational Vehicles up to 26 feet.'; 'There are 15 sites campsites are now on the reservation system, 4 sites are first-come, first-serve.'; 'Seasons of Use Seasonal, closed during winter.'; 'Single Site (Weekends): $32 per night / Single sites with one vehicle included is $30.00 per night. Additional vehicle charge is $10.00 per night'; Mt. Pinos Ranger District 661-245-3731; Latitude 34.81088056 Longitude -119.1105639",
+  "https://www.fs.usda.gov/r05/lospadres/alerts (read 2026-11-29): no alert names Mt. Pinos Campground",
+  "Esri World_Imagery around 34.8107,-119.1098 (read 2026-11-29): loop under Jeffrey pines just east of Mt Pinos Highway at the pin"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 32,
+    "nightly_high": 32,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {
+     "amount": 10,
+     "per": "night"
+    },
+    "note": "The Forest Service page posts $30 for a single site and $32 on weekends; recreation.gov's rate table charges $32."
+   },
+   "source": "recreation.gov rate table 273875 ($32) + FS page and rec.gov notice ($10 extra vehicle), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 19,
+    "max_rig_ft": 22
+   },
+   "source": "recreation.gov 273875 ('There are 19 single campsites'; 'RVs over 22 ft. and trailers are not recommended'; road 'not recommended for trailers or vehicles over 22 ft'), read 2026-11-29",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "recreation.gov 273875 ('no potable water (drinking water) or electricity onsite'; catalog all NONELECTRIC), read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false,
+    "dump": false
+   },
+   "source": "recreation.gov 273875 ('two vault toilets ... no potable water ... no dump station') + FS page, read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/273875",
+    "fcfs": "some_sites",
+    "window_opens_days": 180,
+    "min_stay": [
+     {"nights": 2, "applies": "weekend"},
+     {"nights": 3, "applies": "holiday"}
+    ]
+   },
+   "source": "FS page ('15 sites ... on the reservation system, 4 sites are first-come, first-serve'; '6-month rolling basis') + recreation.gov rules minWeekendStay 2 / minHolidayWeekendStay 3, read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "11-30",
+    "note": "recreation.gov: 'open daily, May through November'; the Forest Service page says 'Seasonal, closed during winter' and showed 'Site Temporarily Closed' in late November 2026."
+   },
+   "source": "recreation.gov 273875 ('This seasonal campground is open daily, May through November') + FS page ('Seasonal, closed during winter'), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Los Padres NF campground in Jeffrey pines on Mt Pinos Highway above Frazier Park, a well-known dark-sky stargazing spot. The road through the campground is narrow in places; no trash service. --Claude",
+ "summary": "rec.gov 273875 + rates + catalog, FS page (Nov 2026, 'Site Temporarily Closed' = winter). $32 (+$10 vehicle), 19 sites (15 reservable, 4 FCFS), max 22 ft per rec.gov (FS says 26), no water/electric/dump, vault toilets, May-November, 2-night weekend / 3-night holiday minimum, 6-month window. Pin fine, not waterfront. Phone kept (concessionaire line offered).",
+ "flags": [
+  "FIT (borderline, not a drop per AWH '22 ft is fine' 2026-10-20): recreation.gov 'RVs over 22 ft. and trailers are not recommended' and 'The road through the campground is narrow in places and not recommended for trailers or vehicles over 22 ft.' FS page still says 'Recreational Vehicles up to 26 feet'. max_rig_ft 26 (derived) -> 22 per rec.gov. A human may want to weigh a 23-ft rig against the 22-ft advisory.",
+  "STATUS: FS banner 'Site Temporarily Closed' (page updated 2026-11-03) with no matching alert - read as the winter closure ('Seasonal, closed during winter'); no status written.",
+  "FEES conflict: FS $30 single / $32 weekends vs rec.gov rate table $32; rec.gov written, FS figures in fees.note. Vehicles: rec.gov 'up to ... 2 vehicles' vs FS 'one vehicle included' - extra_vehicle.included left out.",
+  "MIN STAY: rec.gov minWeekendStay 2 and minHolidayWeekendStay 3 are not marked soft; written.",
+  "PHONE: (661) 245-3731 (district) kept; campground-specific line is Camp Los Padres 820-500-1099 (rec.gov notice) - human's choice.",
+  "WEBSITE: unchanged."
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "id": 12005,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233733 (read 2026-11-29): 'The single-loop campground provides lots of shade'; 'amenities include picnic table, grills and flush toilets. Drinking water is also available. A camp host is on-site'; notices 'Limit 2 vehicles per campsite; extra vehicles will be charged a fee', 'This facility has first-come, first-served sites'; rules maxConsecutiveStay 14; amenities 'Flush Toilets', 'Drinking Water', 'Lake Access'",
+  "https://www.recreation.gov/api/camps/campgrounds/233733/rates (read 2026-11-29): Peak Season 2027-05-09..2027-10-29 STANDARD NONELECTRIC $30, double $60",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233733 (read 2026-11-29): 14 STANDARD NONELECTRIC sites (RV/Trailer/Tent), 11 reservable, 3 (004, 010, 013) not; max vehicle length 24 ft x3, 26 ft x2, 30 ft x1 (double 2-3), 38 ft x8",
+  "https://www.fs.usda.gov/r05/angeles/recreation/mountain-oak-campground (read 2026-11-29, 'Site Open'): 'Seventeen sites on Big Pines highway'; 'Piped water available, fire pits, tables and flush toilets. RVs up to 18''; 'Open late April/early May to first week of November. Closed during winter months.'; 'Single Site: $30 per night / Double Site: $60 per night'; 'This site is operated by Mountain High Resort. A Big Pines Pass from Mountain High Resort is required when parking here. The Adventure Pass and any of the Interagency Passes are not honored here.'; Contact Mountain High Resort (760) 316-7828",
+  "Esri World_Imagery around 34.3955,-117.7300 (read 2026-11-29): loop under pines east of Big Pines Highway; Jackson Lake ~350 m southeast across the highway"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 30,
+    "nightly_high": 30,
+    "currency": "USD",
+    "checked": "2026-11",
+    "note": "Double site $60."
+   },
+   "source": "recreation.gov rate table 233733 (2027 peak season) + FS page ('Single Site: $30 per night / Double Site: $60 per night'), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 14,
+    "max_rig_ft": 38
+   },
+   "source": "recreation.gov campsite catalog 233733 (14 sites, per-site max vehicle length 24-38 ft), read 2026-11-29",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "recreation.gov catalog: all 14 sites STANDARD NONELECTRIC, no water/sewer attribute; FS lists piped water only as an amenity, read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "vault_toilets": null,
+    "potable_water": true
+   },
+   "source": "recreation.gov 233733 ('flush toilets. Drinking water is also available') + FS page ('Piped water available ... flush toilets'), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/233733",
+    "fcfs": "some_sites",
+    "max_stay_nights": 14
+   },
+   "source": "recreation.gov 233733 (notice 'This facility has first-come, first-served sites'; 11 of 14 sites reservable; maxConsecutiveStay 14), read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "11-07",
+    "note": "Forest Service: 'Open late April/early May to first week of November. Closed during winter months.'"
+   },
+   "source": "https://www.fs.usda.gov/r05/angeles/recreation/mountain-oak-campground ('Open late April/early May to first week of November'), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Angeles NF campground on Big Pines Highway (N4) near Wrightwood, across the highway from 3-acre Jackson Lake. Run by Mountain High Resort; the Forest Service says a Big Pines Pass from the resort is required to park here and Adventure/Interagency passes are not honored. --Claude",
+ "summary": "rec.gov 233733 + rates + catalog, FS page (open). $30 / double $60, 14 sites (FS says 17) 24-38 ft per rec.gov (FS says RVs up to 18 ft), flush toilets + drinking water, no hookups, 11 reservable + FCFS sites, 14-night max, late Apr/early May - first week Nov. Not waterfront (lake ~350 m). Phone '' -> (760) 316-7828.",
+ "flags": [
+  "FIT conflict: FS page 'RVs up to 18'' vs recreation.gov catalog per-site max vehicle length 24-38 ft with RV/Trailer equipment on every site (24 ft at 008, 009, 015). recreation.gov written per the trust-rec.gov rule; a human may want to weigh the FS 18-ft line (would be a drop if believed).",
+  "FACILITIES: stored vault_toilets true (derived) is wrong - both pages say flush toilets; cleared, flush_toilets true.",
+  "SITES conflict: FS 'Seventeen sites' vs rec.gov 14 records (006 and 007 absent, 2-3 a double).",
+  "PASS: FS page 'A Big Pines Pass from Mountain High Resort is required when parking here. The Adventure Pass and any of the Interagency Passes are not honored here.' - unclear whether it applies to overnight campers; kept in the note as the FS wording.",
+  "WATERFRONT: not waterfront kept - Jackson Lake ~350 m across the highway.",
+  "PHONE: '' -> (760) 316-7828 (Mountain High Resort, FS contact); rec.gov still lists 760-249-3526 / American Land & Leisure.",
+  "WEBSITE: https://www.recreation.gov/camping/campgrounds/233733\\nhttps://www.fs.usda.gov/r05/angeles -> https://www.fs.usda.gov/r05/angeles/recreation/mountain-oak-campground\\nhttps://www.recreation.gov/camping/campgrounds/233733"
+ ]
+}
