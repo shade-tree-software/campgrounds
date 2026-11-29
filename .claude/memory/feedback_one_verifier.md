@@ -1,11 +1,13 @@
 ---
 name: feedback_one_verifier
-description: ONE phase-7 agent at a time by default (AWH 2026-11-11); exception AWH 2026-11-29: as many as needed to FINISH CALIFORNIA only
+description: ONE phase-7 agent at a time (AWH 2026-11-11; re-said 2026-11-29 for the CA leads, ending the CA-only parallel exception)
 metadata:
   type: feedback
 ---
 
-**EXCEPTION (AWH 2026-11-29): "You may use as many threads as necessary to finish California."** Scoped to the rest of CA phase 7 (queue + leads). Ran 8 at once. Build every batch with queue.py first (batch files keep ids out of later ones), apply one at a time in the main thread, shared headless-browser flock. When CA is done, revert to one at a time for UT onward unless AWH says otherwise.
+**CURRENT (AWH 2026-11-29, CA leads): "one thread at a time, please"** — said when I started four lead vetters at once; I stopped three. The CA parallel exception below is OVER: leads and every later state run one agent at a time.
+
+Ended exception (AWH 2026-11-29): "You may use as many threads as necessary to finish California."** Scoped to the rest of CA phase 7 (queue + leads). Ran 8 at once. Build every batch with queue.py first (batch files keep ids out of later ones), apply one at a time in the main thread, shared headless-browser flock. When CA is done, revert to one at a time for UT onward unless AWH says otherwise.
 
 **DEFAULT (AWH 2026-11-11): "As batches complete, drop down to just one at a time"** — let the running batches finish and do not replace them; once none is running, keep exactly one verifier going, launching the next only after the previous one is applied.
 
