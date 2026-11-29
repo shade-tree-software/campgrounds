@@ -1,0 +1,12 @@
+# CA_NOTES p3-694
+## 13275 Trimmer: done (lakefront kept on 02/03; full pool 290 m; facilities added)
+## 14936 Trout Creek: done ($16, 25 ft at 13-17, G 4.5/55, status manual closed-early flag)
+## 12009 Troy Meadow: done (FCFS, $17, 73, phone, OHV flag)
+## 13967 Turlock Lake: done (DROP CANDIDATE closed since 2023; JPA day use only)
+## 13274 Tuttletown: done (closed, no reopening; official since >=Nov 2025; possible drop)
+## 11902 Union Flat: done (riverfront -> creekside proposed; only 02/03/08 fit; max_rig 30)
+## 14937 Upper Blue Lake: done ($25, 32 sites 25-50ft, lakeview kept, G 4.4/23)
+## 11945 Upper Blue Dam: done ($27/$25, 25 sites, website -> recreation.pge.com, no split)
+## 12200 Upper Little Truckee: done (riverview -> creekside proposed 13-15; website; water conflict)
+## 13272 Upper Oso: done ($42, booking corrected, potable water true, equestrian loop closed)
+## 12136 Upper Rush Creek: done (13 sites from brochure; Dyrt trailers-not-recommended flagged; toilet conflict)

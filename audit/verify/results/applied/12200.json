@@ -1,0 +1,44 @@
+{
+ "id": 12200,
+ "checked": "2026-11-29",
+ "sources": [
+  "recreation.gov campground 232908 'UPPER LITTLE TRUCKEE' (API, read 2026-11-29): 'situated on the banks of the Little Truckee River, at an elevation of 6,200 feet'; 'A few sites overlook the river.'; 'Vault toilets and drinking water are provided.'; amenities 'Drinking Water', 'Water Spigot', 'Vault Toilets', 'Waterfront Sites'; 'operated and maintained by Lake Tahoe Hospitality LLC for the Tahoe National Forest'; staffed 05/21/2027-09/25/2027, (530) 606-3978; notices 'One vehicle included with single site reservation ... Additional vehicle fee cost is $10/each per night', '6 people and 2 dogs maximum per single site'; facility phone (530) 994-3401; rates 2025-2028 Peak STANDARD NONELECTRIC $22, group $66, first-come late season (2026-09-27..10-11) $20",
+  "recreation.gov campsite catalog 232908 (read 2026-11-29): 22 sites (21 single + group 018); 10, 17, 21, 22 not reservable; RV lengths 25-60 ft (03 and 17 at 60 ft; 11 and 12 post Max Vehicle Length 20); 13 (RV 40), 14 (RV 30), 15 (RV 30) tagged 'Riverfront'",
+  "recreation.gov availability 232908 (read 2026-11-29): May 2027 Available/Open; Jun 2027 partly not yet released",
+  "https://www.fs.usda.gov/r05/tahoe/recreation/upper-little-truckee-campground (last updated October 13, 2026; read 2026-11-29): 'Site Closed' (seasonal); Seasons of Use 'May 24 - October 13'; 'Single Site: $20 per night / Additional Vehicle Fee: $5 per vehicle per night / Group Site: $66 per night (25 people)'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; Sierraville RD 530-994-3401; Lat 39.491304 Long -120.244783",
+  "Esri World_Imagery 280 m frame with the catalog site points + USGS 3DEP EPQS (2026-11-29): Little Truckee channel ~15-19 m wide (dark band incl. bank shadow) along the SW side of the open gravel loop; site 15 pad 1877.8 m, channel edge ~16 m SW at 1875.7 m; 14 pad 1877.4 m ~18 m; 13 pad 1878.0 m ~25 m; bare open ground with a few trees between"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 22, "currency": "USD", "checked": "2026-11", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "extra_person": {"max_people": 6}},
+   "source": "recreation.gov 232908 rates (Peak $22, late-season first-come $20) + notices ('Additional vehicle fee cost is $10/each per night'; '6 people and 2 dogs maximum per single site'), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 22, "max_rig_ft": 60},
+   "source": "recreation.gov campsite catalog 232908 (22 sites; 03 pull-through RV 60 ft / driveway 60), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/232908", "fcfs": "some_sites"},
+   "source": "recreation.gov catalog 232908 (sites 10, 17, 21, 22 not reservable) + rates (first-come late season), read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-24", "closes": "10-13", "note": "Late May to mid-October (FS); rec.gov sells from about May 21."},
+   "source": "FS page (Seasons of Use 'May 24 - October 13'), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Tahoe NF campground on the banks of the Little Truckee River off Hwy 89, 12 mi north of Truckee; concessionaire-run, in lodgepole pine, aspen and juniper. Sites 13-15 sit on open ground a short walk from the river. --Claude",
+ "summary": "rec.gov listing/catalog/rates/calendar + FS page + imagery/3DEP read. Confirmed $22 peak / $20 late first-come, 22 sites, RV 25-60 ft (max_rig 40 -> 60), 4 first-come sites, $10 extra vehicle, 6-person cap. Season late May-mid October written. Waterfront riverview -> creekside proposed on sites 13-15. Potable-water conflict (rec.gov yes, FS no) flagged, not written. Website FS forest home -> FS campground page. Pin fine.",
+ "flags": [
+  "WATERFRONT riverview -> creekside (proposed; an UPGRADE, so the reviewer decides; apply.py does not write waterfront). The Little Truckee at the campground is ~15-19 m wide (under the ~30 m river line; Lower Little Truckee 12199 was found creekside). rec.gov tags 13, 14, 15 Riverfront, and the imagery puts them on the open gravel loop by the bank: 15 (39.491572,-120.246000; RV 30) pad 1877.8 m, channel edge ~16 m SW at 1875.7 m; 14 (39.491521,-120.245931; RV 30) pad 1877.4 m, ~18 m; 13 (39.491442,-120.245693; RV 40) pad 1878.0 m, ~25 m. A ~2 m rise over open bare ground with scattered trees - passes the creekside easy-walk test. All three reservable by the night and fit a 23-ft rig.",
+  "WEBSITE: 'https://www.fs.usda.gov/r05/tahoe' (forest home) -> 'https://www.fs.usda.gov/r05/tahoe/recreation/upper-little-truckee-campground' (keep the rec.gov line). apply.py does not write websites.",
+  "FACILITIES conflict: rec.gov 'Vault toilets and drinking water are provided' (amenities Drinking Water, Water Spigot) vs FS page (updated Oct 13, 2026) 'Potable water is not available at this site.' potable_water left unwritten; reviewer decides (the rec.gov-over-FS rule would say true).",
+  "FEES: FS page still posts $20 single and a $5 extra vehicle; rec.gov charges $22 peak and $10 per extra vehicle. Wrote rec.gov's.",
+  "FIT: every single site posts 25 ft or more except 11 and 12, whose 'Max Vehicle Length' is 20 though their driveways are 60-70 ft.",
+  "PIN fine (39.49140,-120.24486 = the rec.gov facility point by the entrance, ~20 m from site 01).",
+  "PHONE 530-994-3401 kept (Sierraville RD; concessionaire (530) 606-3978 in season)."
+ ]
+}
