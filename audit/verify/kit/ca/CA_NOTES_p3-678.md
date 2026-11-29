@@ -1,0 +1,12 @@
+# p3-678 notes
+- 12154 Jerseydale: done. fee 0->10, season May-Nov, phone/website flags, horse upper loop flag
+- 12184 Jones Fork: done. lakeview->not waterfront, fee+5 veh, max_rig cleared
+- 11869 Kangaroo: done. status temp closed, sites 13->18, pin move 350m to 41.3351,-122.6395
+- 12151 Kelty: done. 41->43, count 15->8, all TENT ONLY drop candidate, horses
+- 12280 Kennedy Meadows: done. Inyo page, free, 37, 30ft, year-round; riverview->not wf; phone/website
+- 13644 Kings Fair: done, no groups. DROP candidate: RV closed since 2023, page removed, grant project
+- 12045 Kingsley Glade: done. free, potable->false, horse camping flag
+- 12291 Kinnikinnick: done. 47->49, season Jun-Oct, FS lake views claim not confirmed
+- 12228 Kirch Flat: done. riverfront kept; phone -> 855-5355
+- 12181 Kit Carson: done. riverview->not wf (creek 6-12 m), count 11, fcfs some_sites, min weekend 2, policy_ref missing
+- 12353 Kyen: done. not wf -> lakefront proposed (lakeside loop 074-102), fcfs never, max 14, stale USACE closure banner (rec.gov live)
