@@ -6,6 +6,27 @@ Batches p3-614 onward, 11 entries each, ONE agent at a time. Build/apply exactly
 
 ## RESUME HERE
 
+**State at 2026-11-29 pause:** p3-614..679 applied; 184 CA entries still queued (~17 batches of 11), next batch **p3-680**. Everything pushed and deployed (through 4a3b90cb, health 200). No open asks (all CA asks in audit/verify/asks.md ANSWERED). After the queue: the leads stage, audit/verify/leads/ca_leads.txt #1-33. Report-backs AWH may revisit: 12334 Lark Canyon dropped as an OHV campground (my call; reversible via criteria_drops), 13648 Camanche South Shore raised to lakeview (borderline).
+
+To restart in a new session (repo root; S = the session scratchpad dir; ONE agent at a time; AWH says when to stop):
+
+    N=p3-680; python3 -I audit/verify/queue.py --batch $N --state CA --limit 11 >/dev/null && python3 -I audit/verify/kit/ca/mkpara_ca.py $S $N >/dev/null && python3 -I audit/verify/kit/mkbrief_mo.py $S $N $S/${N}_para.txt >/dev/null && mkdir -p $S/$N && cp -r audit/verify/kit/il/tools $S/$N/tools
+    IDS=$(python3 -I -c "import json;print(', '.join(str(x['entry']['id']) for x in json.load(open('audit/verify/batches/$N.json'))))")
+    sed -e "s#SCRATCH#$S#g" -e "s/p3-NNN/$N/g" -e "s/: IDS\./: $IDS./" audit/verify/kit/ca/agent_prompt_template.txt > $S/${N}_agent.txt
+    printf '\n' >> $S/${N}_agent.txt; cat audit/verify/kit/ca/lessons.txt >> $S/${N}_agent.txt; echo "$IDS"
+
+Launch ONE background general-purpose agent: "Read and follow $S/p3-NNN_agent.txt exactly. It is your complete task (phase-7 verification of eleven California campground entries: <ids>) and its hard rules override anything else you read. Working directory: /home/andrew/Dev/campgrounds."
+
+Apply its hand-back:
+1. Drop candidates: `trips.campground_references(id)` must be [] (never drop a stayed-at entry without AWH). Insert `    ID: ("YYYY-MM-DD", "reason", "p3-NNN, read YYYY-MM-DD: evidence"),` lines after the last CA line in DROPS (audit/verify/criteria_drops.py; last is 12334), `python3 -I audit/verify/criteria_drops.py --apply`, `mv audit/verify/results/<id>.json audit/verify/results/applied/`.
+2. `python3 -I audit/verify/apply.py <kept ids> --apply` (writes groups + notes; NOT phones/websites/pins/waterfront; never overwrites manual/reported provenance).
+3. `$S/post_p3-NNN.py` starting `exec(open("audit/verify/kit/post_head.py").read())`: ph/web (assert old value; multi-line websites joined with \n), pin (refetches elevation - sanity-check against NED), wf (refuses --AWH), direct `by[id]['waterfront_evidence']` appends for kept calls, `addnote` (strip ' --Claude', append, re-sign), policy_ref 'federal:usfs' where missing; `save()`. Check stored strings first. Run `python3 -I $S/post_p3-NNN.py p3-NNN`.
+4. `timeout 500 python3 -m unittest tests.test_campground_schema tests.test_closures tests.test_season_filter tests.test_link_labels` -> OK.
+5. Append waterfront_leads.md `- (p3-NNN, CA date) ...`, criteria_followups.md `- **p3-NNN (CA, date):** ...`, questions to asks.md; `cp $S/p3-NNN/CA_NOTES_p3-NNN.md audit/verify/kit/ca/`; add a line under "Batches applied"; new general lessons to lessons.txt.
+6. `git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/ca` (never batches/*.json, gitignored), commit on master with the session trailers, `rm -rf $S/p3-NNN $S/p3-NNN_* $S/post_p3-NNN.py`. Push/deploy (`./deploy-to-pa.sh`) only when AWH asks.
+
+Standing CA rulings (also in lessons.txt / memory): 22-ft limit passes, 21 and under drops; "RVs not recommended" / high-clearance-only / 4WD = drop; road warning without that wording = keep with caveat; OHV staging camp = drop, general campground with OHV access = flag + keep; indefinite closure ~18 months+ with no reopening = drop (AWH 2026-11-28), dated closure order or announced reopening = temporarily_closed; trust rec.gov over FS pages; first-come booking = {reservable False, platform none, fcfs always, max_stay_nights 14}.
+
 Batches applied:
 - p3-614 (2026-11-26, first CA batch): 11 applied, 0 drops; 12183 Camino Cove lakefront->lakeview (under canopy, no site map, apron is drawdown); 12272 Camp 9 lakefront kept (group sites G03-G05 20-60 m from gross pool; family sites unnumbered); 12339 American Girl Mine BLM dispersed KEPT with a call-first caveat (AWH 2026-11-12 small-free-sites rule; verifier offered a drop); 12261 Bootleg booking -> first-come (rec.gov Scan & Pay); 11925 Bridalveil Creek closed early 2026-08-14 (lightning), 16 of 106 sites take 23 ft+; phones 12297/12213/12261/11925/12183, 12272 phone changed; websites 12297/12213/12261/12183/12272/12173/12339.
 - p3-615 (2026-11-26): 11 applied, 0 drops; 12262 Chris Flat riverfront->riverview (site 1 4.2 m above the West Walker on a ~40% bank); 12262/12081 first-come (rec.gov Scan & Pay); 11627 Crystal Cove Moro low $38.50 (25-ft dry sites, winter weekdays), hookups $75, Anaheim gateway; weekend surcharge 0 removed; 11927 Crane Flat / 11973 Crystal Springs booking windows 14 / 2 days, minority of sites fit; pins 12411 Convict Lake (360 m) and 11927 Crane Flat (650 m); phones 12081/12262/12131/11627, 12168 -> Dodge Ridge 209-965-3474; websites 12081/12262/12168.
@@ -74,4 +95,4 @@ Batches applied:
 - p3-677 (2026-11-29): 10 applied, 1 drop (13261 Indian Creek BLM, closed since 2021); 12141 lakefront->not; 12240 riverfront->creekside; 12069 riverview->not; 12065 renamed + temporarily closed; phones 4, websites 9.
 - p3-678 (2026-11-29): 9 applied, 2 drops (12151 Kelty Meadow tent only; 13644 Kings Fair closed since 2022-23); 12353 Kyen not->lakefront; 12184/12280/12181 down to not waterfront; pins 11869/12280; phones 6, websites 6. Agent ran a read-only git status (rule break).
 - p3-679 (2026-11-29): 9 applied, 2 drops (12147 La Panza high-clearance only; 12334 Lark Canyon OHV campground, my call); 13647 not->lakefront, 13648 not->lakeview (borderline), 13627 not->lakeview; pins 13647/13627; site counts removed 12107/12215.
-- **PAUSED 2026-11-29 after p3-679 (AWH). Next batch p3-680.** Local commits since 544a3084 unpushed/undeployed.
+- **PAUSED 2026-11-29 after p3-679 (AWH: "Pause after this batch"). Pushed + deployed through 4a3b90cb.** Next batch p3-680.
