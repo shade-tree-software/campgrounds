@@ -1,0 +1,54 @@
+{
+ "id": 11961,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.fs.usda.gov/r05/lospadres/recreation/reyes-creek-campground (last updated November 3, 2026; read 2026-11-29): 'Site Partially Closed' (no reason given beyond 'Lockwood Valley Road may be closed. Contact Ventura County for road closure information.'); 'This shaded streamside campground ... The creek area is well shaded and runs year-round.'; 'This site is managed by the Camp Los Padres for the Forest Service.'; 'Twenty (20) sites are on the reservation system; 6 campsites are on a first-come, first- serve basis.'; 'Reyes Creek Campground has 24 generously spaced campsites, ideal for tents, pickup truck campers, small RVs or small van conversion campers. RVs over 22 ft. are not recommended. ... no water available. Six vault toilets'; 'The road through the campground is narrow in places so RVs should be aware of obstructions and difficult angles into the campsites.'; '$30/night for camping, $10 per extra vehicle.'; Phone 661-245-3731 ext. 0; Latitude 34.68141191 Longitude -119.3091333",
+  "https://www.recreation.gov/api/camps/campgrounds/273877 (read 2026-11-29): same description incl. 'RVs over 22 ft. are not recommended'; rules minWeekendStay 2, minHolidayWeekendStay 3 (not marked soft), reservationCutOff 3; notice 'Additional vehicles are $10 per vehicle per night'; Camp Los Padres 820-500-1099",
+  "https://www.recreation.gov/api/camps/campgrounds/273877/rates (read 2026-11-29): 2026 and 2027 STANDARD NONELECTRIC $32, Double Site $62, Group $150",
+  "recreation.gov search 'reyes creek' (read 2026-11-29): 273877 REYES CREEK CAMPGROUND, reservable, Site-Specific",
+  "RIDB catalog 273877 (read 2026-11-29): 27 records; RV/Trailer permitted on 02 (25 ft), 03 (20), 04 (24), 06 (25), 13 (20), 16 (25), 18 (20), 19 (30), 21 (22), 23 (20); several sites not reservable; no site coordinates",
+  "Esri World_Imagery at 34.6805,-119.3085 (500 m) and 34.6785,-119.3077 (220 m), read 2026-11-29: loop centroid ~34.6790,-119.3084 on open oak/scrub ground; Reyes Creek's channel not visible - it runs inside a dense riparian canopy band along the loop's NE edge; the FS point 34.68141,-119.30913 falls in the Camp Scheideck settlement ~270 m NNW of the loop"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 32, "nightly_high": 32, "currency": "USD", "checked": "2026-11", "extra_vehicle": {"amount": 10, "per": "night"}},
+   "source": "recreation.gov rates 273877 (STANDARD NONELECTRIC $32 in 2026 and 2027) + notice ('Additional vehicles are $10 per vehicle per night'), read 2026-11-29; FS page still says $30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 24, "max_rig_ft": 22},
+   "source": "FS page + recreation.gov ('24 generously spaced campsites', 'RVs over 22 ft. are not recommended'), read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "FS page ('no water available. Six vault toilets'; 'Potable water is not available at this site.'), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "some_sites",
+    "reserve_until": {"relative_to": "arrival", "offset_hours": -72},
+    "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+    "url": "https://www.recreation.gov/camping/campgrounds/273877"
+   },
+   "source": "FS page ('Twenty (20) sites are on the reservation system; 6 campsites are on a first-come, first- serve basis.') + recreation.gov 273877 rules (minWeekendStay 2, minHolidayWeekendStay 3, reservationCutOff 3), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Los Padres NF (Mt Pinos RD) campground along Reyes Creek beside Camp Scheideck off Lockwood Valley Road, shaded by oak and cottonwood; trailhead for the Sespe Wilderness. The interior road is narrow, with obstructions and tight angles into the sites. --Claude",
+ "summary": "FS page + rec.gov facility/rates/catalog + imagery read. IS on recreation.gov (273877): reservable false -> true, 20 reservable + 6 first-come, weekend 2 / holiday 3-night minimums, 3-day cutoff. $32 (rec.gov; FS says $30) + $10 extra vehicle, 24 sites (stored 30), no water, vault toilets. 'RVs over 22 ft. are not recommended' - DROP CANDIDATE for a 23-ft rig. Creekside not confirmable on imagery (creek under canopy) - downgrade proposed.",
+ "flags": [
+  "DROP CANDIDATE (rig): FS page and recreation.gov both say 'RVs over 22 ft. are not recommended' and 'The road through the campground is narrow in places so RVs should be aware of obstructions and difficult angles into the campsites.' A 23-ft rig is over the stated limit, although RIDB lists RV/Trailer pads of 24-30 ft (04, 02, 06, 16, 19).",
+  "WATERFRONT (proposed downgrade, judgement): creekside -> not waterfront. No RIDB site coordinates; on Esri imagery the loop (centroid ~34.6790,-119.3084) sits on open ground but Reyes Creek's channel is invisible inside a dense riparian canopy band along its NE edge, so no named site can be shown within ~50 m over open ground. The FS 'shaded streamside campground' is marketing prose. If AWH accepts canopy-shaded creek frontage, keep creekside.",
+  "BOOKING: reservable false/fcfs always (derived) -> reservable true, fcfs some_sites on recreation.gov 273877 (the batch said 'no rec.gov link' - there is one).",
+  "FEES conflict: recreation.gov $32 (2026-27 rate table) vs FS page '$30/night'; rec.gov written.",
+  "SITES: count 30 -> 24 (both official pages).",
+  "STATUS: FS page header reads 'Site Partially Closed' with no closure named (only 'Lockwood Valley Road may be closed'); no Los Padres alert mentions Reyes Creek. Not recorded.",
+  "WEBSITE: https://www.fs.usda.gov/r05/lospadres/recreation/reyes-creek-campground -> add https://www.recreation.gov/camping/campgrounds/273877.",
+  "PHONE: (661) 245-3731 kept (FS Mt Pinos RD); concessionaire Camp Los Padres 820-500-1099 on rec.gov.",
+  "PIN: stored 34.67930,-119.30760 is ~80 m E of the loop centroid - fine. The FS/rec.gov point (34.68141,-119.30913) is in Camp Scheideck, ~270 m off; do not move to it."
+ ]
+}

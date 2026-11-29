@@ -1,0 +1,66 @@
+{
+ "id": 13686,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10185298 (read 2026-11-29): 'Three quarters of the campsites at Putah Canyon are waterfront sites, giving campers the option to moor their watercraft below their site'; notices 'After the first 2 people, there is a $5/person per night (Tent Sites: 4 people max; RV Sites 8 people max)', 'Pet fee: $5/night per pet', 'Extra Vehicles: $10/night', 'RV Dump Station fee: $25', 'You must be checked in by 10pm. Gates close'; staffed, (707) 966-9051",
+  "https://www.recreation.gov/api/camps/campgrounds/10185298/rates (read 2026-11-29): Peak Season 2026-05-01..10-01 RV sites $55, RV & Tent sites $55, Tent only $45; Walk In (first-come) 2026-10-02..12-31 and 2027-01-01..04-30 RV sites $55, RV & Tent sites $50",
+  "RIDB per-campsite catalog 10185298 (tools/catx.py, read 2026-11-29): 160 sites - 70 STANDARD NONELECTRIC (61 bookable), 36 RV NONELECTRIC (30 bookable), 53 tent-only, 1 group; no lengths posted",
+  "https://royalelkparkmanagement.com/putah-canyon (read 2026-11-29): 'The campground is open year-round.'; 'Choose from 160 different sites ... Visit Recreation.gov to make reservations or stop in to get a first come first serve site. ... Reservations can be made for our peak season of May 1 through October 1.'; RV Campsite 55, Standard Campsite 50 ('Listed prices are for peak season (May-September)'); 'All reservations have a $8 non-refundable reservation fee'; Power Hook-ups (when available) 15; RV dump station 25; 'June 4 -7, 2026 Sites 1-49 and the group site will be closed to the public'",
+  "Esri World_Imagery with the RIDB site points (900 m and 260 m frames, read 2026-11-29): standard sites 121-124 (38.62490,-122.28750 for 122) on open grass ~10-20 m from the water on the E shore; 093-098 on the open point at 38.6273,-122.2867, ~10-25 m; 151-160 on the S point ~15-30 m; 130-147 ring the inner cove ~20-40 m"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 50,
+    "nightly_high": 55,
+    "currency": "USD",
+    "checked": "2026-11",
+    "reservation_fee": 8,
+    "seasonal": [
+     {"name": "Peak season", "opens": "05-01", "closes": "10-01", "nightly_low": 55, "nightly_high": 55},
+     {"name": "First-come season", "opens": "10-02", "closes": "04-30", "nightly_low": 50, "nightly_high": 55}
+    ],
+    "surcharges": {"pet": 5},
+    "extra_person": {"included": 2, "amount": 5, "per": "night", "max_people": 8},
+    "extra_vehicle": {"amount": 10, "per": "night"}
+   },
+   "source": "recreation.gov rate table + notices for 10185298 (standard RV & Tent sites $50 off-peak / $55 peak, RV-only sites $55) and royalelkparkmanagement.com/putah-canyon ('$8 non-refundable reservation fee'), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 160},
+   "source": "royalelkparkmanagement.com/putah-canyon ('Choose from 160 different sites') + RIDB catalog (160), read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"dump": true},
+   "source": "royalelkparkmanagement.com/putah-canyon ('RV dump station 25') + rec.gov notice 'RV Dump Station fee: $25', read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "some_sites",
+    "season": {"opens": "05-01", "closes": "10-01"},
+    "note": "Outside May 1 - October 1 every site is first-come; some sites stay first-come in peak season too. Check in by 10 pm, when the gate closes."
+   },
+   "source": "royalelkparkmanagement.com/putah-canyon ('Reservations can be made for our peak season of May 1 through October 1', 'stop in to get a first come first serve site') + rec.gov rate seasons ('First-come, First-served Season' Oct 2 - Apr 30) + RIDB catalog (some sites non-reservable), read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "royalelkparkmanagement.com/putah-canyon ('The campground is open year-round.'), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Large concession-run campground on the northwestern shore of Lake Berryessa, on Berryessa Knoxville Road half a mile north of Pope Canyon Road, about 45 minutes from Napa or Winters. Tent-only, RV-or-tent and RV-only sites, most of them on the water, many with room to moor a boat below the site; the lakefront standard sites are on the points and along the east shore. Boat and watercraft rentals. --Claude",
+ "summary": "rec.gov facility/rates/catalog + Royal Elk page + imagery read. Year-round (operator), reservable on rec.gov May 1-Oct 1 and first-come otherwise; standard sites $50 off-peak / $55 peak, RV-only $55; $8 reservation fee, extra person $5 past 2 (max 8), extra vehicle $10, pet $5; dump station. 160 sites. Lakefront confirmed on imagery (sites 093-098, 121-124, 151-160 within ~10-30 m of the water on open ground).",
+ "flags": [
+  "WATERFRONT: lakefront kept. RIDB points on Esri imagery: standard sites 121-124 (e.g. 122 at 38.62490,-122.28750) on open grass ~10-20 m from the E shoreline; 093-098 on the open point at ~38.6273,-122.2867 ~10-25 m; 151-160 on the S point (154 at 38.62312,-122.28576) ~15-30 m. Imagery shows the lake up to the vegetation line (near full pool). rec.gov: 'Three quarters of the campsites ... are waterfront sites'.",
+  "FEES: stored $55-55 -> $50-55 (standard RV & Tent sites $50 in the Oct 2 - Apr 30 first-come season, $55 peak; RV-only sites $55 all year). Federal (BOR concession), so the private price gate does not apply.",
+  "EVENT CLOSURE: operator lists 'June 4 -7, 2026 Sites 1-49 and the group site will be closed to the public' for a retreat - past, not recorded.",
+  "HOOKUPS: manual note (power hook-ups when available, $15) left untouched; RIDB still types every site NONELECTRIC.",
+  "PHONE/WEBSITE: unchanged (707-966-9051; rec.gov + Royal Elk page)."
+ ]
+}

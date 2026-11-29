@@ -1,0 +1,50 @@
+{
+ "id": 11960,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.fs.usda.gov/r05/lospadres/recreation/reyes-peak-campground (last updated November 27, 2026; read 2026-11-29): 'Site Open'; 'sits on the southwest side of a ridge and consists of 6 campsites in a line along the road. There is one pit toilet ... No water is available'; 'Reservations must be made at least 9 days in advance. Less than 9 days in advance, campsites are available on a first-come, first-serve basis only.'; 'Reyes Peak Campground is managed by Camp Los Padres for the Forest Service.'; 'Seasons of Use Campsites reservable from May 15 to December 15'; '14 day maximum stay.'; 'Fee Schedule can be found on Recreation.gov'; Ojai RD 805-646-4348 ext. 0; Latitude 34.638487 Longitude -119.31636",
+  "https://www.recreation.gov/api/camps/campgrounds/273844 (read 2026-11-29): 'Reyes Peak consists of six campsites situated along the southwest side of the ridge'; rules minWeekendStay 2 ('Ignore Holidays'), minHolidayWeekendStay 3, reservationCutOff 8; notice 'Additional vehicles are $10 per vehicle per night'; Camp Los Padres 820-500-1099",
+  "https://www.recreation.gov/api/camps/campgrounds/273844/rates (read 2026-11-29): STANDARD NONELECTRIC $32; 2026 season 05-15..12-15, 2027 05-15..10-31",
+  "RIDB catalog 273844 (read 2026-11-29): all 6 sites (01-06) typed TENT ONLY NONELECTRIC, permitted equipment Tent only (25 ft), all reservable"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 32, "nightly_high": 32, "currency": "USD", "checked": "2026-11", "extra_vehicle": {"amount": 10, "per": "night"}},
+   "source": "recreation.gov rates 273844 ($32, 2026-28) + notice ('Additional vehicles are $10 per vehicle per night'), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 6},
+   "source": "FS page ('consists of 6 campsites') + recreation.gov, read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "FS page ('one pit toilet', 'Vault toilet', 'Potable water is not available at this site.'), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "after_cutoff",
+    "reserve_until": {"relative_to": "arrival", "offset_hours": -192},
+    "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+    "max_stay_nights": 14,
+    "season": {"opens": "05-15", "closes": "12-15"},
+    "note": "The FS page says reservations close 9 days ahead; recreation.gov's cutoff is 8 days."
+   },
+   "source": "FS page ('Reservations must be made at least 9 days in advance. Less than 9 days in advance, campsites are available on a first-come, first-serve basis only.', 'Campsites reservable from May 15 to December 15', '14 day maximum stay') + recreation.gov rules (reservationCutOff 8, minWeekendStay 2, minHolidayWeekendStay 3) + RIDB (all 6 reservable), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Los Padres NF (Ojai RD) campground in Jeffrey and sugar pine at 7,000 ft on the southwest side of Pine Mountain Ridge, along Pine Mountain Recreation Rd (6N06) about 1 mi past Pine Mountain Camp; the sites sit in a line along the road. The narrow ridge road turns to dirt near the campground - compact, agile rigs only. Views to the Channel Islands on clear days. --Claude",
+ "summary": "FS page + rec.gov facility/rates/catalog read. $32 + $10 extra vehicle, 6 sites, pit toilet, no water; reservable May 15 - Dec 15 on rec.gov (8-day cutoff, FS says 9) then first-come; weekend 2 / holiday 3-night minimums, 14-night max. recreation.gov types ALL six sites tent-only (Tent equipment only) - DROP CANDIDATE. Not waterfront kept; pin fine.",
+ "flags": [
+  "DROP CANDIDATE (tent-only): the RIDB catalog for 273844 types every site, 01-06, 'TENT ONLY NONELECTRIC' with permitted equipment 'Tent' only (25 ft) - no RV, trailer or camper type on any site. Neither the FS page nor rec.gov's description mentions RVs. Together with the note's own caveat ('compact, agile rigs only'), nothing shows a 23-ft motorhome is allowed.",
+  "BOOKING: stored fcfs some_sites (4 reservable + 2 FCFS, derived) -> after_cutoff: RIDB shows all 6 reservable, and the FS page says sites go first-come inside 9 days. Cutoff conflict: FS '9 days' vs recreation.gov reservationCutOff 8; rec.gov written (-192 h).",
+  "ELEVATION: FS/rec.gov say 7,000 ft; stored 2152 m (7,060 ft) - consistent, so the note's '7,000 ft' only places it.",
+  "PHONE: (805) 646-4348 kept (FS Ojai RD); concessionaire Camp Los Padres 820-500-1099 on rec.gov.",
+  "WEBSITE: unchanged."
+ ]
+}

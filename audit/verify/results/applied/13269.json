@@ -1,0 +1,68 @@
+{
+ "id": 13269,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10305470 (read 2026-11-29): 'The campground has 20 Full Hookup RV sites and 78 Water/Electric RV sites'; 'Flush toilets and showers are available in peak season, restroom facilities and dump station close during winter'; 'This is not a pet-friendly resort. Only service dogs accepted.'; notices 'Restroom and Shower facilities are closed from mid November to mid May', 'Dump Station is closed from mid November to mid May', 'Our campsites have sewer and water available during the non peak season. We put heat tape around the water spigot on the sites that are currently open', 'Forest Order No. 19-15-01: ... no more than 14 days during a calendar year', 'Maximum 6 people per site'; rules reservationWindow 12 Months, maxStay 14 nights Each Year; contact (530) 494-2228",
+  "https://www.recreation.gov/api/camps/campgrounds/10305470/rates (read 2026-11-29): Non-Peak 2026-11-16..2027-05-13 Water only $50 / Full Hookup $60; Peak 2026-05-15..11-15 and 2027-05-14..11-04 Water only $80 / Full Hookup $90, holiday +$7",
+  "RIDB catalog 10305470 (tools/catx.py, read 2026-11-29): 98 RV ELECTRIC, all reservable; Electric Hookup 30 on all 98; Water Hookup on all; Sewer Hookup on 21; Driveway Length 23-40 ft (one 23, 24 at 25, 39 at 30, 24 at 35, 10 at 40); 10 sites RV/van/pickup camper only (no trailers); site centroid 38.93313,-120.04206",
+  "https://www.fs.usda.gov/r05/laketahoebasin/recreation/camp-richardson-resort (last updated June 1, 2026; read 2026-11-29): 'Cabins/Hotel/RV Campground open year-round; No restrooms/trash service in winter'; 'Seasons of Use Year-Round'; 'strict no pet policy'",
+  "https://camprichardsonresort.com/camping-rvs/ (plain HTTP 403; read via headless browser 2026-11-29): 'RV Village 2026 reservations are now available through recreation.gov.'; 'All sites in the RV Village come with water & electric hook-ups'; 'RVF: water, electric, & sewer (trailers and motorhomes) RVO: water, electric, & sewer (motorhomes only)'; phone (530) 494-2228"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 50,
+    "nightly_high": 90,
+    "currency": "USD",
+    "checked": "2026-11",
+    "seasonal": [
+     {"name": "Peak season", "opens": "05-15", "closes": "11-15", "nightly_low": 80, "nightly_high": 90},
+     {"name": "Non-peak season", "opens": "11-16", "closes": "05-14", "nightly_low": 50, "nightly_high": 60}
+    ],
+    "surcharges": {"holiday": 7}
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10305470/rates (Water only $50 non-peak / $80 peak, Full Hookup $60 / $90, peak holiday +$7; 2026-27 seasons), read 2026-11-29",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30, "water": true, "sewer": true},
+   "source": "RIDB catalog 10305470 (Electric Hookup 30 and Water Hookup on all 98 sites, Sewer Hookup on 21) + rec.gov '20 Full Hookup RV sites and 78 Water/Electric' + camprichardsonresort.com/camping-rvs ('All sites in the RV Village come with water & electric hook-ups'), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 98, "max_rig_ft": 40},
+   "source": "recreation.gov ('20 Full Hookup RV sites and 78 Water/Electric RV sites') + RIDB catalog Driveway Length up to 40 ft, read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true},
+   "source": "recreation.gov ('Flush toilets and showers are available in peak season, restroom facilities and dump station close during winter'), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "window_opens_days": 365,
+    "max_stay_nights": 14,
+    "note": "The 14 nights are a forest-wide total per calendar year, not per stay. Off-season check-in is at the hotel lobby across the highway."
+   },
+   "source": "recreation.gov rules (reservationWindow 12 Months; maxStay 14 nights Each Year) and notices (Forest Order No. 19-15-01; off-season check-in at the hotel lobby), read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "Restrooms, showers and the dump station close mid-November to mid-May; some sites stay open with heat-taped water spigots."},
+   "source": "FS page ('Cabins/Hotel/RV Campground open year-round'; 'Seasons of Use Year-Round') + recreation.gov notices, read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Concessionaire-run RV campground under pines at Camp Richardson Resort on Forest Service land at South Lake Tahoe, off Highway 89; beach, marina, bike path and resort amenities within a 10-minute walk. No pets except service dogs. --Claude",
+ "summary": "rec.gov facility/rates/catalog + FS page + resort camping page (headless browser after a 403) read. Year-round (restrooms/showers/dump closed mid-Nov to mid-May); $50 non-peak / $80 peak water-electric, $60/$90 full hookup, +$7 holidays; 98 sites, 30A + water at all, sewer at 21; 23-40 ft driveways; 12-month window, 14 nights per calendar year forest-wide. Pin matches the site centroid (9 m). Not waterfront kept.",
+ "flags": [
+  "PRICE: base $50 (non-peak) rising to $80 peak for a water/electric site - federal (USFS special-use concession), so the private price gate does not apply; noted for AWH since peak exceeds $50.",
+  "WEBSITE: https://www.recreation.gov/camping/campgrounds/10305470 -> https://camprichardsonresort.com/camping-rvs/\\nhttps://www.recreation.gov/camping/campgrounds/10305470 (operator's own RV page).",
+  "PHONE: 530-541-1801 -> 530-494-2228 (the resort's number on its site, the FS page and rec.gov 'For facility specific information, please call (530) 494-2228'; rec.gov still also lists (800) 544-1801 / (530) 541-1801).",
+  "RIG LENGTH: 10 sites (RVO) are motorhome-only; a 23-ft rig fits the 23-40 ft driveways.",
+  "DISCOUNTS: military true (Good Sam, derived) left; no page read states it."
+ ]
+}

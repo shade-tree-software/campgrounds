@@ -1,0 +1,57 @@
+{
+ "id": 11904,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.fs.usda.gov/r05/plumas/recreation/red-feather-campground (read 2026-11-29): 'Closed for the season September 7, 2026.'; 'This campground has 60 reservable sites near the lake including 12 prime lakeside sites. Campground amenities include seasonal host, water, flush toilets and trash service along with paved roads. Campsite amenities include picnic tables, fire ring, bear box and paved parking pad.'; 'Seasons of Use Generally mid-June to early September.'; '14 day limit', '8 people per site', '2 vehicles per site'; 'Single Site: $36 per night'; 'Senior and Access passes honored for single campsites.'; Feather River Ranger District 530-534-6500; Latitude 39.73359 Longitude -120.967587",
+  "https://www.recreation.gov/api/camps/campgrounds/232267 (read 2026-11-29): 'More than a handful of the sites overlook the beautiful lake, while others are surrounded by characteristic mixed-conifer forest'; 'Flush toilets and drinking water are provided. Utility hookups are not available. All sites have paved parking spurs.'; rules maxConsecutiveStay 14, maxStay 21 days Each Year, reservationCutOff 4; phone 530-534-6500",
+  "https://www.recreation.gov/api/camps/campgrounds/232267/rates (read 2026-11-29): STANDARD NONELECTRIC $36; Peak Season 2026-06-26..09-06",
+  "RIDB catalog 232267 (tools/catx.py, read 2026-11-29): 59 sites, 58 reservable, all STANDARD NONELECTRIC; no lengths (one 20); site centroid 39.73390,-120.96876 (106 m from the pin)",
+  "Esri World_Imagery with RIDB site points (660 m and 220 m frames, read 2026-11-29): reservoir drawn down in the frame; the full-pool edge is the forest line W of the campground; westernmost sites 049-055 (e.g. 054 at 39.73437,-120.97042) ~35-40 m inside dense pine from that edge"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 36, "nightly_high": 36, "currency": "USD", "checked": "2026-11"},
+   "source": "FS page ('Single Site: $36 per night') + recreation.gov rates ($36), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 60, "max_rig_ft": null},
+   "source": "FS page ('60 reservable sites ... including 12 prime lakeside sites'), read 2026-11-29; max_rig_ft 40 cleared - it came from a note line about other Little Grass Valley campgrounds and neither page nor the RIDB catalog gives a length here",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov ('Utility hookups are not available.') + RIDB catalog (all STANDARD NONELECTRIC), read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": true},
+   "source": "FS page ('water, flush toilets and trash service'; 'Potable water is available at this site.') + recreation.gov ('Flush toilets and drinking water are provided'), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+    "max_stay_nights": 14,
+    "note": "Also no more than 21 nights a calendar year."
+   },
+   "source": "FS page ('60 reservable sites', '14 day limit') + recreation.gov rules (reservationCutOff 4 days, maxConsecutiveStay 14, maxStay 21 days Each Year), read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "06-26", "closes": "09-07", "note": "Generally mid-June to early September; the dates are the 2026 season (closed for the season September 7, 2026)."},
+   "source": "FS page ('Generally mid-June to early September.', 'Closed for the season September 7, 2026.') + recreation.gov 2026 Peak Season start 06-26, read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Plumas NF campground in mixed conifer on the east shore of Little Grass Valley Reservoir, with 12 lakeside sites; a few sites overlook the lake. Paved roads and parking pads. Nearby RV dump station. --Claude",
+ "summary": "FS page + rec.gov facility/rates/catalog + imagery read. $36, 60 reservable sites (12 lakeside), no hookups, flush toilets, potable water, paved pads; 4-day reservation cutoff, 14-night limit (21/yr); season mid-June to early September (2026: closed Sept 7). max_rig_ft 40 cleared (unsupported). Lakeview kept; pin fine. Phone added.",
+ "flags": [
+  "WATERFRONT: lakeview kept. RIDB points on Esri imagery (reservoir drawn down; full-pool edge taken as the forest line): the westernmost sites 049-055 (054 at 39.73437,-120.97042; 049 at 39.73508,-120.97041) sit ~35-40 m inside dense pine from that edge - no site on open ground within ~50 m, so no upgrade despite the FS '12 prime lakeside sites'. rec.gov: 'More than a handful of the sites overlook the beautiful lake'.",
+  "PHONE: '' -> 530-534-6500 (Feather River Ranger District, on the FS page and rec.gov).",
+  "SITES: max_rig_ft 40 -> cleared (from a note line about 'some Little Grass Valley units', not this campground; no length posted). Paved parking spurs; unclear pad size = keep.",
+  "FACILITIES: dump false (derived) left - the note's 'nearby RV dump station' is off the campground; no page read names it.",
+  "WEBSITE: unchanged."
+ ]
+}

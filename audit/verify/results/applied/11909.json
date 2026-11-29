@@ -1,0 +1,58 @@
+{
+ "id": 11909,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.fs.usda.gov/r05/plumas/recreation/queen-lily-campground (read 2026-11-29): 'Closed for the season September 27, 2026.'; 'There are 12 single family campsites, each with a table, fire ring, and a bear box for food storage. This is a nice shady campground on the banks of the North Fork Feather River. There is potable water and flush toilets.'; 'Services generally available mid-May to late September.'; '8 people per site', '2 vehicles per site'; 'Single Site: $31 per night'; 'Reservations available on Recreation.gov. Scan and pay for first come, first serve sites available onsite'; Phone 530-283-0555",
+  "https://www.recreation.gov/api/camps/campgrounds/10114427 (read 2026-11-29): 'Vault toilets and drinking water are also provided'; 'hookups are not available'; reservationCutOff 4 days; notice 'The first vehicle is included in the site fee, the second vehicle fee will be collected onsite'; phone 530-927-7878 (concessionaire)",
+  "https://www.recreation.gov/api/camps/campgrounds/10114427/rates (read 2026-11-29): Single Site-Non Electric $31; Peak Season 2026-05-22..09-06, First-come season 2026-09-07..09-27; 2027 05-23..08-31 + 09-01..09-28",
+  "RIDB catalog 10114427 (tools/catx.py, read 2026-11-29): 12 STANDARD NONELECTRIC (RV/Tent/Trailer), 6 reservable (002, 004, 006, 008, 010, 012) and 6 not; no lengths (0)",
+  "Esri World_Imagery with RIDB site points (400 m frame, read 2026-11-29): sites under dense mixed canopy E of the river; nearest (008, 40.04580,-121.21855) ~20 m from the channel through trees"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 31, "nightly_high": 31, "currency": "USD", "checked": "2026-11"},
+   "source": "FS page ('Single Site: $31 per night') + recreation.gov rates (Single Site-Non Electric $31, 2026-2028), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 12},
+   "source": "FS page ('There are 12 single family campsites') + RIDB catalog, read 2026-11-29",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov facility description ('hookups are not available') + RIDB catalog (all STANDARD NONELECTRIC), read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"potable_water": true},
+   "source": "FS page ('There is potable water', 'Potable water is available at this site.') + recreation.gov ('drinking water'), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "fcfs": "some_sites",
+    "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+    "note": "Half the sites are first-come (pay by the Recreation.gov app on site), and every site is first-come after Labor Day until closing."
+   },
+   "source": "FS page ('Scan and pay for first come, first serve sites available onsite') + RIDB catalog (6 of 12 sites reservable) + recreation.gov rules (reservationCutOff 4 days) and rate seasons (First-come, First-served Season 2026-09-07..09-27), read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "05-22", "closes": "09-27", "note": "Mid-May to late September; the dates are the 2026 season (closed for the season September 27, 2026)."},
+   "source": "FS page ('Services generally available mid-May to late September.', 'Closed for the season September 27, 2026.') + recreation.gov 2026 Peak Season start 05-22, read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Shady Plumas NF campground on the banks of the North Fork Feather River off Caribou Rd in the Feather River Canyon. Narrow canyon sites -- not all fit larger RVs. Bear boxes at every site. --Claude",
+ "summary": "FS page + rec.gov facility/rates/catalog + imagery read. $31, 12 sites (6 reservable, 6 first-come; all first-come after Labor Day), no hookups, potable water; season mid-May to late September (closed for 2026 on Sept 27). Riverview kept (sites under dense canopy ~20 m from the river). Toilet type conflicts between FS (flush) and rec.gov (vault) - left.",
+ "flags": [
+  "WATERFRONT: riverview kept. RIDB points on imagery: all 12 sites under dense canopy E of the North Fork Feather; nearest 008 (40.04580,-121.21855) ~20 m from the channel through trees, 006/007 ~25-30 m. Canopy = view at best, so no upgrade despite the FS 'on the banks' wording.",
+  "TOILETS conflict: FS page 'There is potable water and flush toilets' / 'Flush toilet(s)' vs recreation.gov 'Vault toilets'. Stored vault_toilets true (derived) left as is - two official pages disagree.",
+  "SITES: no posted length (RIDB 0 on every site); the note's caveat 'not all fit larger RVs' kept. Unclear pad size = keep.",
+  "PHONE: 530-283-0555 (FS district, on the FS page) kept; recreation.gov lists the concessionaire 530-927-7878 - consider adding.",
+  "WEBSITE: unchanged.",
+  "Recreation.gov overview places it 'on Highway 70 just east of the Highway 89 intersection' (where Spanish and Indian Creeks meet), which does not match the FS point 40.0458,-121.2181 on Caribou Rd; the stored pin matches the FS point and the RIDB sites. Pin fine."
+ ]
+}

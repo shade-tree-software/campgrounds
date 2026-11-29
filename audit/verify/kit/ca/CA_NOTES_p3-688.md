@@ -1,0 +1,11 @@
+- 11692 Providence Mtns: done; RC $20 all units (park page $25), 5 units (2 std 31/25), phone added
+- 11991 Pumice Flat: done; FCFS, 17 sites, closed 2026 for road reconstruction (status proposed), riverview kept, max_rig cleared
+- 11990 Reds Meadow: done; FCFS, 52 sites, $32+$10, opened 2026, pin left (FS pt 510 m N unresolved)
+- 13686 Putah Canyon: done; lakefront confirmed (093-098,121-124,151-160), $50-55, yr-round, rec.gov May1-Oct1
+- 11909 Queen Lily: done; riverview kept (canopy), $31, 6/12 FCFS, season 5/22-9/27, toilets conflict
+- 13269 Camp Richardson RV Village: done; yr-round, $50-90 seasonal, 30A W/E all + sewer 21, phone -> 530-494-2228
+- 11904 Red Feather: done; lakeview kept (sites 35-40 m in pines), $36, 60 sites, season 6/26-9/7, max_rig cleared, phone added
+- 13641 Red Hill Park: done; thin county page, dump false confirmed, no current rate (2017 pdf), hookups conflict
+- 11967 Redwood Meadow: done; DROP CANDIDATE only site 008 fits (FS 'RV 16 ft'); no water 2+ yrs; $36
+- 11961 Reyes Creek: done; on rec.gov 273877 (reservable), 'RVs over 22 ft not recommended' DROP CAND, creekside->not wf proposed, $32
+- 11960 Reyes Peak: done; rec.gov all 6 TENT ONLY -> DROP CAND; $32, after_cutoff 8d, season res 5/15-12/15

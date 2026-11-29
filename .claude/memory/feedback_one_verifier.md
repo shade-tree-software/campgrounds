@@ -1,11 +1,13 @@
 ---
 name: feedback_one_verifier
-description: AWH 2026-11-11 — back to ONE phase-7 agent at a time (four was allowed 11-10 to 11-11)
+description: ONE phase-7 agent at a time by default (AWH 2026-11-11); exception AWH 2026-11-29: as many as needed to FINISH CALIFORNIA only
 metadata:
   type: feedback
 ---
 
-**CURRENT (AWH 2026-11-11): "As batches complete, drop down to just one at a time"** — let the running batches finish and do not replace them; once none is running, keep exactly one verifier going, launching the next only after the previous one is applied.
+**EXCEPTION (AWH 2026-11-29): "You may use as many threads as necessary to finish California."** Scoped to the rest of CA phase 7 (queue + leads). Ran 8 at once. Build every batch with queue.py first (batch files keep ids out of later ones), apply one at a time in the main thread, shared headless-browser flock. When CA is done, revert to one at a time for UT onward unless AWH says otherwise.
+
+**DEFAULT (AWH 2026-11-11): "As batches complete, drop down to just one at a time"** — let the running batches finish and do not replace them; once none is running, keep exactly one verifier going, launching the next only after the previous one is applied.
 
 Previous (AWH 2026-11-10, now superseded): "You may run four threads at a time until further notice" — up to four background agents at once (verifiers and lead vetters count alike). Build each batch with queue.py before launching the next (un-applied batch files keep their ids out of later batches), apply results one at a time in the main thread, and keep the shared headless-browser flock. Reverted to one on 2026-11-11.
 
