@@ -1,0 +1,53 @@
+{
+ "id": 11669,
+ "checked": "2026-11-29",
+ "sources": [
+  "ReserveCalifornia API (california-rdr.prod.cali.rd12.recreation-management.tylerapp.com/rdr), read 2026-11-29: place 616 Auburn SRA, facility 2086 'Mineral Bar'; search/grid lists 15 units MB2-MB16, all UnitType 'Tent Campsite' (IsTentSite True, IsRVSite False), VehicleLength 20-40; Restrictions FutureBookingStarts 2026-12-01 / FutureBookingEnds 2027-05-29; WalkinCounts 6 a night Nov 30 2026 - Mar 2027 with MB2-MB7 available and MB8-MB16 out of season; search/details (06-15-2027, 06-19-2027 Saturday, 01-16-2027): Rate $28.00, Fee $8.25; every unit 'No running water in the campground. No showers.', parking spurs '15' X 20'' (MB14) to '44' X 16'' (MB6), back-in, Toilet Type 'Pit', Proximity to Water 'Riverfront' on all 15; MB11/MB12/MB14 'Across Road from River', MB13 'Walk Down Hill'; no unit photos (404)",
+  "https://www.parks.ca.gov/?page_id=502 (read 2026-11-29, 'Last Checked: 11/29/2026'): 'Mineral Bar Campground - Six sites first come, first served 10/15/25-4/30/26. All fifteen sites open on 4/15/26) - Reservations required when fully open 5/15/27 Make a Reservation'; Overnight Facilities list 'Tent Camping', 'Remote Camping', 'Boat-in/Floating Camps' only; phone (530) 885-4527",
+  "https://www.parks.ca.gov/pages/502/files/690-050-2026 Camping Limits - Auburn.pdf (read 2026-11-29): 'Mineral Bar and Ruck-A-Chucky Campgrounds: 15 day stay limit, with required 48 hour vacancy before return (Maximum 30 day total per calendar year)'",
+  "https://www.parks.ca.gov/pages/502/files/AuburnSRA_CampMap2018.pdf (2018): sites 1-7 between the camp road and the North Fork American River north of the Iowa Hill bridges, sites 8-16 beyond a seasonal-closure gate, 13/15/16 on footpaths; bear boxes; 'Eight people maximum are allowed per campsite'",
+  "Esri World_Imagery 2026-11-29 at 39.0995,-120.9235 (hw 220), 39.1003,-120.9246 and 39.1022,-120.9240 (hw 150): river ~27-35 m wide; lower loop (vehicles at ~39.0996,-120.9241) behind a ~15-20 m strip of trees at the bank, ~30-35 m from the water; an open gravel bar at the north end of the lower section (~39.1010,-120.9250); the northern sites under canopy ~50-75 m from the water"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 28, "currency": "USD", "surcharges": {"weekend": 0}, "checked": "2026-11", "reservation_fee": 8.25, "note": "Same $28 on a Saturday and in winter."},
+   "source": "ReserveCalifornia search/details unit 49068 for 2027-01-16, 2027-06-15 and 2027-06-19 (Rate $28.00, Fee $8.25), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "usedirect", "url": "https://www.reservecalifornia.com", "fcfs": "some_sites", "note": "Six sites (MB2-MB7) are first-come, first-served from mid-October to the end of April; all 15 are reservable from mid-May."},
+   "source": "parks.ca.gov page_id=502 ('Six sites first come, first served ... Reservations required when fully open') + ReserveCalifornia grid (6 walk-in sites a night in winter), read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "parks.ca.gov page_id=502 (six sites first-come in winter, all fifteen in summer) + ReserveCalifornia grid (MB2-MB7 open Dec 2026 - Mar 2027), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 15},
+   "source": "ReserveCalifornia facility 2086 (15 units MB2-MB16) + parks.ca.gov ('All fifteen sites'), read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "ReserveCalifornia unit details ('No running water in the campground. No showers.'; Toilet Type 'Pit'), read 2026-11-29",
+   "method": "manual"
+  },
+  "status": {
+   "values": {"operating": "open"},
+   "source": "parks.ca.gov page_id=502 Seasonal Access line (six sites first-come in winter) + ReserveCalifornia grid (MB2-MB7 bookable), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "State Parks SRA campground on the North Fork American River off Iowa Hill Rd, ~3 paved miles N of Colfax; tables, fire pits and bear boxes; no showers. RVs and trailers must approach via Rock Creek Rd (they cannot cross the single-lane Mosquito Bridge). --Claude",
+ "summary": "ReserveCalifornia API (grid + 15 unit details, 3 dates) + parks.ca.gov page, camping-limits order and 2018 camp map read; imagery checked. $28 every night + $8.25 reservation fee; 15 sites (was 18); no water, pit toilets; reservable, 6 sites FCFS Oct 15-Apr 30; open year-round. FIT QUESTION: every unit typed 'Tent Campsite' (IsRVSite False), parks.ca.gov lists only Tent Camping, no max RV length anywhere -> stored 24 ft unsourced. WATERFRONT: riverfront not confirmed; riverview recommended.",
+ "flags": [
+  "FIT QUESTION / POSSIBLE DROP (reviewer decides): ReserveCalifornia types all 15 units 'Tent Campsite' (IsTentSite True, IsRVSite False), and parks.ca.gov's Overnight Facilities list only 'Tent Camping' / 'Remote Camping' (no 'RV Camping', no max trailer or motorhome length). But every unit gives a back-in parking spur: MB2 34x14, MB3 24x19, MB4 24x26, MB5 25x19, MB6 44x16, MB7 31x16, MB8 40x16, MB9 37x17, MB10 34x15, MB11 24x15, MB12 27x15, MB13 34x20, MB15 29x19, MB16 34x20 ft (MB14 15x20). The stored 'RVs limited to 24 ft' and the Rock Creek Rd / Mosquito Bridge routing have no current agency page behind them (Wayback 2019/2023 of page 502 doesn't say them either); kept in the note and in sites.max_rig_ft unchanged pending the reviewer.",
+  "WATERFRONT LEAD (recommend riverfront -> riverview; not --AWH): ReserveCalifornia tags all 15 units 'Riverfront', including MB11/MB12/MB14 'Across Road from River' and MB13 'Walk Down Hill' - the tags are loose, and no unit has coordinates or photos. The 2018 camp map puts sites 1-7 between the road and the river; on imagery the lower loop (~39.0996,-120.9241, likely sites 2-6) sits ~30-35 m from the water behind a continuous ~15-20 m tree strip at the bank, and only the north end of that section (~39.1010,-120.9250, near site 7 / the overflow lot) opens onto a gravel bar 20-40 m from the water. Sites 8-16 are under canopy 50-75 m back. No site can be named on an open apron, so per default-down it goes to riverview (the gravel bar gives some sites a view). River ~27-35 m wide - at the creek/river line; stays 'river'.",
+  "SITES: count 18 (derived) -> 15 (MB2-MB16; there is no MB1 in the engine).",
+  "STAY LIMIT: Auburn SRA order 690-050-2026 says 15 days (48-hour vacancy, 30 a year); the engine's MaxStay reads 14 (one date) and 30 (others). max_stay_nights not written.",
+  "STATUS: parks.ca.gov line is garbled ('Six sites first come, first served 10/15/25-4/30/26. All fifteen sites open on 4/15/26) - Reservations required when fully open 5/15/27'); read as winter FCFS on six sites, full opening mid-May. No closure. Booking window for summer 2027 opens 2026-12-01.",
+  "PHONE (530) 885-4527 (Auburn SRA) kept. WEBSITE kept. PIN: stored 39.1008,-120.9240 = ReserveCalifornia facility point, on the camp road; fine."
+ ]
+}
