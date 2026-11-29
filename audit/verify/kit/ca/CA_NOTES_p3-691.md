@@ -1,0 +1,12 @@
+# p3-691 notes
+- 11892 Skillman: done (horse sites interleaved, keep w/ caveat)
+- 13638 Skyline: done (rates 35-80)
+- 11896 Sly Creek: done (lakeview kept)
+- 12114 Snake Lake: done (lakefront->lakeview, OHV flag, booking FCFS)
+- 12119 Soldier Meadows: done
+- 12006 Southfork Angeles: DROP candidate (16 ft, high clearance, storm closed)
+- 12299 South Fork SBNF: DROP candidate (Hilary closure since 2023)
+- 11858 South Fork Mendocino: done (creekside kept, OHV + M10 slide flags)
+- 12273 South Fork Rec Isabella: done (lakefront kept)
+- 11939 South Shore Bear River: done (not wf kept; FS pin 920 m off flagged)
+- 12115 Spanish Creek: done (pin move 350 m, creekside lead 014/015)
