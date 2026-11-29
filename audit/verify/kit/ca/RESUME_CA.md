@@ -6,7 +6,7 @@ Batches p3-614 onward, 11 entries each, ONE agent at a time. Build/apply exactly
 
 ## RESUME HERE
 
-**State at 2026-11-29 pause:** p3-614..679 applied; 184 CA entries still queued (~17 batches of 11), next batch **p3-680**. Everything pushed and deployed (through 4a3b90cb, health 200). No open asks (all CA asks in audit/verify/asks.md ANSWERED). After the queue: the leads stage, audit/verify/leads/ca_leads.txt #1-33.
+**State at 2026-11-29 pause:** p3-614..679 applied; 184 CA entries still queued (~17 batches of 11), next batch **p3-681** (after p3-680 on resume). Everything pushed and deployed (through 4a3b90cb, health 200). No open asks (all CA asks in audit/verify/asks.md ANSWERED). After the queue: the leads stage, audit/verify/leads/ca_leads.txt #1-33.
 
 **NEXT STATES AFTER CA (AWH 2026-11-29):** once CA is complete (queue + leads), phase 7 goes to **UT, AZ, NM, TX, OK, AR**, in that order (west to east along AWH's planned fall Grand Canyon loop; 12 of its overnights sit in these states). Build each state's kit from the latest one (kit/ca/) as CA was built from TN, and start each on AWH's go-ahead as before. Report-backs AWH may revisit: 12334 Lark Canyon dropped as an OHV campground (my call; reversible via criteria_drops), 13648 Camanche South Shore raised to lakeview (borderline).
 
@@ -98,3 +98,4 @@ Batches applied:
 - p3-678 (2026-11-29): 9 applied, 2 drops (12151 Kelty Meadow tent only; 13644 Kings Fair closed since 2022-23); 12353 Kyen not->lakefront; 12184/12280/12181 down to not waterfront; pins 11869/12280; phones 6, websites 6. Agent ran a read-only git status (rule break).
 - p3-679 (2026-11-29): 9 applied, 2 drops (12147 La Panza high-clearance only; 12334 Lark Canyon OHV campground, my call); 13647 not->lakefront, 13648 not->lakeview (borderline), 13627 not->lakeview; pins 13647/13627; site counts removed 12107/12215.
 - **PAUSED 2026-11-29 after p3-679 (AWH: "Pause after this batch"). Pushed + deployed through 4a3b90cb.** Next batch p3-680.
+- RESUMED 2026-11-29 (AWH 'Continue with phase 7'). p3-680 (2026-11-29): 9 applied, 2 drops (12278 Limestone tent only per rec.gov; 12293 Live Oak North overflow only); 11852 Letts Lake temporarily closed (M10 slide, 4WD/no trailers); no waterfront changes; phones 5, websites 6. Next batch p3-681.
