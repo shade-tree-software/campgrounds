@@ -1,0 +1,57 @@
+{
+  "id": 11878,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.fs.usda.gov/r05/shasta-trinity/recreation/pine-point-campground-group-family (last updated June 25, 2026; read 2026-11-29): 'Pine Point Campground can be used as either a single site family campground on an \"as needed basis\" by the Shasta Recreation Company (Concessionaire to the Forest Service), OR as a group campground.'; 'All campsites have picnic tables, grills, fire rings, tent pads, bear boxes and paved parking spurs.'; 'Seasons of Use May 10 - Sept. 12'; 'Single Site: $20 per night | Group Site: $160 per night'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; lat/long 40.92747159,-122.2469047",
+    "https://www.recreation.gov/api/camps/campgrounds/232765 'Pine Point (Shasta Lake, CA)' (read 2026-11-29): 'Pine Point Campground is situated along the McCloud Arm of Shasta Lake and offers sites to both tent and RV campers.'; 'Vault toilets and drinking water are provided.'; notices 'Group reservation holders must contact Shasta Recreation Office 530-275-8113 ...', 'Maximum group size is 100', 'Average maximum trailer size is 24 feet'; facility point 40.9272222,-122.2480556",
+    "https://www.recreation.gov/api/camps/campgrounds/232765/rates + campsite catalog (read 2026-11-29): one site only, 'GROUP STANDARD NONELECTRIC', $180/night, Peak Season 2027-05-07 to 2027-09-08",
+    "https://www.fs.usda.gov/r05/shasta-trinity/alerts (read 2026-11-29): nothing names Pine Point; the Mussel Prohibition order covers Shasta Lake boat ramps",
+    "Esri World_Imagery 2026-11-29: stored pin 40.9005,-122.2290 hw 300 (forested hillside with a dirt road, no campground) and 40.9273,-122.2475 hw 300 (loop roads on a forested point on the McCloud Arm)"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026-11", "note": "Single-site rate when the concessionaire opens it to families; the whole campground books as one group site at $180/night on recreation.gov (the Forest Service page says $160)."},
+      "source": "https://www.fs.usda.gov/r05/shasta-trinity/recreation/pine-point-campground-group-family ('Single Site: $20 per night'), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": false, "fcfs": "always", "note": "Recreation.gov books Pine Point only as a single group site (up to 100 people). Family single-site use is offered by the concessionaire on an 'as needed basis' only."},
+      "source": "https://www.fs.usda.gov/r05/shasta-trinity/recreation/pine-point-campground-group-family + recreation.gov catalog 232765 (one GROUP STANDARD NONELECTRIC site), read 2026-11-29",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"opens": "05-10", "closes": "09-12"},
+      "source": "https://www.fs.usda.gov/r05/shasta-trinity/recreation/pine-point-campground-group-family ('Seasons of Use May 10 - Sept. 12'), read 2026-11-29",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": null, "max_rig_ft": 24},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232765 notice ('Average maximum trailer size is 24 feet'); no page gives a family-site count (the stored 14 was derived from note prose), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": true, "note": "Recreation.gov says drinking water is provided; the Forest Service page says potable water is not available."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232765 ('Vault toilets and drinking water are provided.') + FS page ('Vault toilet(s)'), read 2026-11-29",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": null, "sewer": null},
+      "source": "recreation.gov catalog 232765 (the one site is GROUP STANDARD NONELECTRIC); neither page states water or sewer hookups (stored values were derived from note prose), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "Shasta-Trinity NF campground on a forested point on the McCloud Arm of Shasta Lake, about 20 mi in on Gilman Rd; paved parking spurs, bear boxes. Booked mainly as a single group campground; the concessionaire opens it to families site by site only as needed. Nearest public boat ramp is 4 mi away at Hirz Bay. --Claude",
+  "summary": "FS page, rec.gov and alerts read. DROP CANDIDATE: rec.gov lists only one group site ($180) and the FS page says family single-site use is only 'on an \"as needed basis\"'. PIN MOVE ~3.4 km: stored point is an empty forested hillside; the campground is at ~40.9273,-122.2475. Family rate $20, season May 10-Sep 12 (FS), booking now reservable false / first-come, max_rig 24 (rec.gov), count cleared, water conflict noted. Lakeview kept.",
+  "flags": [
+    "DROP CANDIDATE (group-first campground): FS page 'Pine Point Campground can be used as either a single site family campground on an \"as needed basis\" by the Shasta Recreation Company (Concessionaire to the Forest Service), OR as a group campground.' The recreation.gov facility 232765 has a single campsite, 'GROUP STANDARD NONELECTRIC', $180/night, max group 100. There is no way to reserve a family site, and family use depends on the concessionaire opening it. Group-only campgrounds are out (Montana precedent); this one is nominally both, so it is AWH's call.",
+    "PIN MOVE ~3.4 km: stored 40.90050,-122.22900 is a forested hillside with a dirt road and no campground on Esri. Target 40.9273,-122.2475 (the loop roads on the point; FS point 40.92747,-122.24690, rec.gov 40.92722,-122.24806). Elevation should be re-pinned with it (stored 413 m; 3DEP gives 338 m at the target; Shasta Lake full pool is ~325 m).",
+    "WATERFRONT lakeview KEPT at the real location: the loops sit on a forested point with the McCloud Arm on three sides; on Esri the loop roads are under continuous canopy roughly 60-90 m from the vegetation line (the high-water edge; the lake was drawn down at capture). No site points exist (rec.gov has the group site only), so no pad can be shown within ~50 m over open ground.",
+    "BOOKING derived reservable true -> false / fcfs always: recreation.gov reserves only the group site; family single sites are the concessionaire's as-needed offer. Stored rec.gov link stays valid (it books the group).",
+    "SITES: count 14 (derived) cleared, no page gives it; max_rig_ft 24 kept on rec.gov's 'Average maximum trailer size is 24 feet'.",
+    "FACILITIES conflict: rec.gov 'Vault toilets and drinking water are provided.' vs FS 'Potable water is not available at this site.' potable_water true kept (rec.gov trusted), group note added.",
+    "HOOKUPS: electric 0 kept (the only catalog site is NONELECTRIC); derived water/sewer false cleared to unknown.",
+    "FEES: FS group $160 vs rec.gov $180 (group only; the family $20 is from the FS page, rec.gov has no single-site rate).",
+    "SEASON added: May 10 - Sept. 12 (FS). rec.gov's 2027 group season runs 05-07 to 09-08.",
+    "PHONE 530-275-8113 kept (Shasta Recreation office in the rec.gov notice). WEBSITE kept."
+  ]
+}

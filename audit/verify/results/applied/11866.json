@@ -1,0 +1,52 @@
+{
+  "id": 11866,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/10157382 'Preacher Meadow (CA)' (read 2026-11-29): Overview 'Preacher Meadow Campground is located on Swift Creek, it has a total 44 single sites with an average back in around 16ft. The campground has vault restrooms and no water. ... The campground is a horse camp and very primitive. This Campground is on a First Come - First Serve Basis ... Scan & Pay Option. There is also a Iron Ranger on site'; notice 'Only one vehicle is included in the cost of single sites ... Extra vehicle fee is $15 per night.'; amenities Vault Toilets, Non-Potable Water; rules scanAndPay only",
+    "https://www.recreation.gov/api/camps/campgrounds/10157382/rates (read 2026-11-29): Peak Season Standard Nonelectric $25, 2026-05-23 to 2026-09-09, 2027-05-30 to 2027-09-08; catalog holds a single placeholder site",
+    "https://www.fs.usda.gov/r05/shasta-trinity/recreation/preacher-meadow-campground (read 2026-11-29): 'two large loops meandering through mature cedar, ponderosa pine'; 'First loop services up to 44 sites, the second loop provides capacity for 16 additional sites which generally remains closed.'; 'managed by the Shasta Recreation Company which was recently purchased by Vista'; 'Opens the week prior to Memorial Day Weekend and closes October 31st.'; 'Single Site: $20 per night / $10/day per additional vehicle'; 'Roads are paved; sites are not.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; 'Horse/Pack animals are allowed at this site. Horse corral installed in 2022 and can hold up to 16 animals.'",
+    "https://shastatrinitycamping.com/campgrounds/trinity/ (concessionaire, read 2026-11-29): same overview text, 'The campground is a horse camp and very primitive. First come, first serve'; the same 'average back in around 16ft' line appears for Rush Creek",
+    "OSM way 958251504 'Preacher Meadow Campground' outline and Swift Creek ways via api.openstreetmap.org map call",
+    "Esri World_Imagery 2026-11-29 centre 40.9631,-122.7305 hw 350"
+  ],
+  "groups": {
+    "booking": {
+      "values": {"reservable": false, "fcfs": "always", "note": "First-come: pay on site by recreation.gov Scan & Pay or at the iron ranger (cash or check); no advance payments."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/10157382 ('This Campground is on a First Come - First Serve Basis, vistors are required to physically be at the campground to purchase and claim a site ... no advance payments'), read 2026-11-29",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 25, "nightly_high": 25, "currency": "USD", "checked": "2026-11", "extra_vehicle": {"included": 1, "amount": 15, "per": "night"}},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/10157382/rates (Standard Nonelectric $25, 2026 and 2027 peak seasons) + notice 'Extra vehicle fee is $15 per night', read 2026-11-29",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 44, "max_rig_ft": null},
+      "source": "https://www.fs.usda.gov/r05/shasta-trinity/recreation/preacher-meadow-campground ('First loop services up to 44 sites'), read 2026-11-29; no page gives a maximum length (stored 32 ft came from note prose)",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": false},
+      "source": "https://www.fs.usda.gov/r05/shasta-trinity/recreation/preacher-meadow-campground ('Vault toilet(s)'; 'Potable water is not available at this site.') + recreation.gov ('vault restrooms and no water'), read 2026-11-29",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"opens": "05-22", "closes": "10-31", "note": "Opens the week before Memorial Day weekend (about May 22 in 2027)."},
+      "source": "https://www.fs.usda.gov/r05/shasta-trinity/recreation/preacher-meadow-campground ('Opens the week prior to Memorial Day Weekend and closes October 31st.'), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "Shasta-Trinity NF campground about 1 mi south of Trinity Center off Hwy 3, near Swift Creek and the Swift Creek trailhead; a primitive horse-friendly camp (corral for 16 animals) in mature cedar and ponderosa pine, Hwy 3 traffic audible. Paved loop roads, unsurfaced spurs; a second 16-site loop generally stays closed. --Claude",
+  "summary": "rec.gov detail/rates/catalog, FS page, concessionaire page, imagery read. DROP CANDIDATE (horse rule): the operator text on rec.gov and its own site says 'The campground is a horse camp and very primitive'; the FS page treats it as a general hiker campground with a 2022 corral. Booking fixed: first-come Scan & Pay (stored reservable true was wrong). $25 rec.gov (FS $20) + $15 vehicle. 44 sites; 32-ft max cleared. Season ~05-22..10-31. Not waterfront kept. Pin fine. Phone stays empty.",
+  "flags": [
+    "DROP CANDIDATE (horse rule): recreation.gov and the concessionaire (shastatrinitycamping.com) both say 'The campground is a horse camp and very primitive.' The FS page shows one 2022 corral for 16 animals, says 'Horse/Pack animals are allowed at this site', and describes the campground as attracting hikers before and after Swift Creek trailhead hikes. No separate horse loop is named. Under the rule this is either an equestrian camp (out) or horses permitted throughout the general loops (out); the reviewer decides whether the corral is a mere amenity (keep, Wildcat-style caveat).",
+    "BOOKING CORRECTED: stored reservable true (note 'Reservable online') -> reservable false / fcfs always. recreation.gov 10157382 is a Scan & Pay listing: 'This Campground is on a First Come - First Serve Basis ... no advance payments'. Note rewritten.",
+    "FEES: recreation.gov $25 (2026 peak 05-23..09-09; 2027 05-30..09-08) and extra vehicle $15/night vs FS page $20 and $10/day per additional vehicle. recreation.gov written per the lessons. Stored $16 was stale.",
+    "SITES: count 44 kept (FS + rec.gov). max_rig_ft 32 cleared: it came from note prose and no page supports it. The operator's 'average back in around 16ft' is shared word-for-word with Rush Creek, so it reads as boilerplate (silent), but nothing confirms a 23-ft rig fits either. The catalog has one placeholder site.",
+    "SEASON: written 05-22..10-31 from the FS 'Opens the week prior to Memorial Day Weekend and closes October 31st.' (2027 estimate for the open day). The rec.gov fee period ends Sept 9 and is not the season.",
+    "WATERFRONT not waterfront KEPT: OSM outline sits under continuous canopy; named Swift Creek is 110-120 m from the outline, an unnamed side channel ~36 m from its west edge under trees.",
+    "PIN fine: stored 40.96313,-122.73046 matches the OSM campground outline centroid (40.96327,-122.73094).",
+    "PHONE '' unchanged: neither rec.gov nor the operator page lists one; the FS page has only the forest's (530) 226-2500 footer. WEBSITE could add https://shastatrinitycamping.com/campgrounds/trinity/ (operator, Shasta Recreation Company / Vista).",
+    "HOOKUPS: stored electric 0 / water false left as is (rec.gov 'very primitive', rate type Standard Nonelectric)."
+  ]
+}

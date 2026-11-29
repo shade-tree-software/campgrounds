@@ -1,0 +1,82 @@
+{
+  "id": 11942,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/245489 '(Lake Alpine) Pine Marten' (read 2026-11-29): 'No electricity or hook-ups.'; notice 'This high alpine campground is very old, and was not designed or built with modern RVs in mind. It contains narrow roads, tight turns, and many, many inconvenient boulders and trees. RVs are allowed in every site if they fit, but this campground is a far cry from an RV park.'; 'No electric, water or sewer hookups at this facility. Drinking water is provided through spigots.'; 'No extra vehicles are allowed.'; 'Campground may open earlier and close later on a first come first serve basis as weather (snow level) allows.'; rules maxConsecutiveStay 14, reservationCutOff 2; facility phone (209)753-6350",
+    "https://www.recreation.gov/api/camps/campgrounds/245489/rates (read 2026-11-29): Peak Season 2026-06-05 to 2026-10-11 PeakStandard $32; Peak Season 2027-06-26 to 2027-10-04 PeakStandard $32",
+    "recreation.gov campsite catalog asset 245489 (read 2026-11-29): 31 sites, all STANDARD NONELECTRIC Overnight, reservable, water hookup 'No'; Max Vehicle Length 24-47 ft (24 ft on one site, 25 ft on three)",
+    "https://www.fs.usda.gov/r05/stanislaus/recreation/pine-marten-campground (last updated October 13, 2026; read 2026-11-29): 'Mature conifer forest on the shores of Lake Alpine. 32 sites with picnic tables, campfire rings, and grills.'; 'Bear boxes are available'; 'Single Site: $32 per night'; Contact Phone 209-753-6350; 'Vault toilet(s)'; 'Potable water is available at this site.'",
+    "https://www.fs.usda.gov/r05/stanislaus/alerts (read 2026-11-29): nothing names Pine Marten or Lake Alpine",
+    "recreation.gov notices for Silver Valley 274314, Silver Tip 274410 and Lodgepole 232343 (read 2026-11-29): the same 'not designed or built with modern RVs in mind' notice on every Lake Alpine campground",
+    "Esri World_Imagery 2026-11-29 centre 38.4810,-119.9900 hw 200 with the rec.gov site points"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 32,
+        "nightly_high": 32,
+        "currency": "USD",
+        "checked": "2026-11"
+      },
+      "source": "https://www.recreation.gov/api/camps/campgrounds/245489/rates (PeakStandard $32, 2026 and 2027 seasons) + FS page ('Single Site: $32 per night'), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "recreation.gov",
+        "url": "https://www.recreation.gov/camping/campgrounds/245489",
+        "fcfs": "after_cutoff",
+        "reserve_until": {
+          "relative_to": "arrival",
+          "offset_hours": -48
+        },
+        "max_stay_nights": 14,
+        "season": {
+          "opens": "06-26",
+          "closes": "10-04"
+        },
+        "note": "Reservations close 2 days before arrival; the campground may open earlier and close later first-come as snow allows. The 2027 reservation season is Jun 26-Oct 4 (2026 ran Jun 5-Oct 11). On-site payment is cash only."
+      },
+      "source": "https://www.recreation.gov/api/camps/campgrounds/245489 (rules reservationCutOff 2, maxConsecutiveStay 14; overview and notices) + /rates (2027 Peak Season 06-26 to 10-04), read 2026-11-29",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 31,
+        "max_rig_ft": 47
+      },
+      "source": "recreation.gov campsite catalog asset 245489: 31 sites, Max Vehicle Length 24-47 ft, read 2026-11-29",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 0,
+        "water": false,
+        "sewer": false
+      },
+      "source": "https://www.recreation.gov/api/camps/campgrounds/245489 ('No electric, water or sewer hookups at this facility.') + catalog (31 STANDARD NONELECTRIC), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "vault_toilets": true,
+        "potable_water": true
+      },
+      "source": "https://www.fs.usda.gov/r05/stanislaus/recreation/pine-marten-campground ('Vault toilet(s)'; 'Potable water is available at this site.') + rec.gov ('Drinking water is provided through spigots.'), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "Stanislaus NF campground in mature conifer forest at the east end of Lake Alpine, south of Hwy 4. An old high-alpine campground with narrow roads, tight turns, boulders and trees; driveways are paved but may not be level, and the posted lengths are estimates, so scout a site before committing a trailer. Showers and laundry at the nearby Lake Alpine Resort. --Claude",
+  "summary": "rec.gov, catalog, FS page and alerts read. $32 confirmed (2026 and 2027). Reservable on rec.gov to 2 days out, then first-come (reserve_until added); 14-night max. 2027 reservation season Jun 26-Oct 4 put in booking.season (2026 Jun 5-Oct 11; a rate period, so no top-level season). 31 sites (rec.gov catalog; FS says 32), 24-47 ft, max_rig_ft 47 added. No hookups, vault toilets, potable water. Tight-roads notice is Lake Alpine boilerplate. Not waterfront kept. Phone 209-753-6350 suggested. Pin fine.",
+  "flags": [
+    "CRITERIA (access wording, read as boilerplate): rec.gov notice 'This high alpine campground is very old, and was not designed or built with modern RVs in mind. It contains narrow roads, tight turns, and many, many inconvenient boulders and trees. RVs are allowed in every site if they fit'. The identical notice is on Silver Valley 274314, Silver Tip 274410 and Lodgepole 232343, so it is the Lake Alpine concession's boilerplate (silent, keep; AWH 2026-10-22). It is not a 'not recommended' statement, and every catalog site posts 24 ft or more. Keep with the caveat in the note.",
+    "SITES count 32 -> 31: rec.gov's catalog has 31 sites (no site 3); the FS page still says 32. Trusting rec.gov. max_rig_ft 47 added.",
+    "BOOKING: reserve_until 48 h before arrival added (reservationCutOff 2); fcfs after_cutoff kept; max_stay 14 added; booking season 2027 added.",
+    "WATERFRONT not waterfront KEPT. FS says 'on the shores of Lake Alpine', but on Esri every site point is under continuous conifer canopy; the westernmost (17, 19, 21 around 38.4806-38.4812,-119.9912/-119.9914) are ~90 m or more from the open shore apron to the west, through forest. No pad is near the water.",
+    "PHONE '' -> 209-753-6350 (FS page contact and the rec.gov facility phone; the Lake Alpine concession). WEBSITE kept (FS forest home + rec.gov); the FS page https://www.fs.usda.gov/r05/stanislaus/recreation/pine-marten-campground could replace the generic forest link.",
+    "PIN fine: stored 38.48075,-119.98864 is at site 1-2 on the east side of the loop, ~120 m from the site centroid (~38.4810,-119.9900).",
+    "DISCOUNTS: FS page says Senior and Access passes are accepted for reduced nightly fees in single sites (federal policy row covers it).",
+    "SEASON not set at top level: the only dates are rec.gov's Peak Season rate periods (2027 06-26 to 10-04; 2026 06-05 to 10-11), which are the reservation season, and rec.gov says the campground 'may open earlier and close later on a first come first serve basis'. Written as booking.season only."
+  ]
+}
