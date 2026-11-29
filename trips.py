@@ -914,6 +914,68 @@ def remove_relocated_pings(trip_id, tsts=None, items=None):
     return None
 
 
+# ── Added (hand-entered) pings ───────────────────────────────────────────
+# Each trip can carry an optional `added_pings` list of {tst, lat, lon}
+# entries: positions the vehicle WAS at when neither phone logged anything
+# (a dead phone, a tracker that stopped). Suppression and relocation can
+# only act on pings that exist, so a hole with no pings in it needs this.
+#
+# They live on the trip record, NOT in the track cache, because the cache
+# is upstream's: an in-progress poll replaces the last 48 h of it and
+# `?refresh=1` replaces all of it, so anything written there is lost. The
+# app merges these in wherever it reads a trip's track (see
+# `_with_added_pings` in ekko_trips_app.py).
+
+def _clean_added_ping(it):
+    """One entry as {tst:int, lat:float, lon:float}, or None if malformed."""
+    try:
+        tst, lat, lon = int(it["tst"]), float(it["lat"]), float(it["lon"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        return None
+    return {"tst": tst, "lat": lat, "lon": lon}
+
+
+def get_added_pings(trip_id):
+    """Return the trip's added-ping list (malformed entries skipped)."""
+    for t in _load_raw_trips():
+        if t["id"] == trip_id:
+            out = [_clean_added_ping(it) for it in t.get("added_pings") or []]
+            return [p for p in out if p is not None]
+    return []
+
+
+def set_added_pings(trip_id, items, replace=False):
+    """Merge `items` into the trip's added pings by `tst` (an entry with a tst
+    already present replaces it), or replace the whole list when `replace`.
+    An empty result removes the key. Returns the resulting list, or None if
+    the trip doesn't exist. Raises ValueError on a malformed item, so a bad
+    input file changes nothing."""
+    cleaned = []
+    for it in items:
+        c = _clean_added_ping(it)
+        if c is None:
+            raise ValueError(f"malformed added ping: {it!r}")
+        cleaned.append(c)
+    raw = _load_raw_trips()
+    for t in raw:
+        if t["id"] == trip_id:
+            by_tst = {} if replace else {
+                p["tst"]: p for p in
+                (_clean_added_ping(it) for it in t.get("added_pings") or [])
+                if p is not None}
+            by_tst.update((p["tst"], p) for p in cleaned)
+            result = [by_tst[k] for k in sorted(by_tst)]
+            if result:
+                t["added_pings"] = result
+            else:
+                t.pop("added_pings", None)
+            _save_trips(raw)
+            return result
+    return None
+
+
 # ── Per-day tid overrides ────────────────────────────────────────────────
 # Each trip can carry an optional `tid_overrides` dict mapping
 # 'YYYY-MM-DD' → 'primary'|'alt'. Keys present here force the per-day

@@ -33,6 +33,7 @@ from trips import (
                    remove_suppressed_pings,
                    get_relocated_pings, add_relocated_pings,
                    remove_relocated_pings,
+                   get_added_pings, set_added_pings,
                    get_tid_overrides, set_tid_override, raw_trip_records,
                    get_day_notes, set_day_note, get_camp_notes, set_camp_note,
                    get_road_places, set_road_place,
@@ -6997,6 +6998,28 @@ def _fetch_timeline_points(tid, token, from_ts, to_ts):
     return points
 
 
+def _with_added_pings(trip_id, points):
+    """`points` plus the trip's hand-entered `added_pings` (trips.py), as a NEW
+    list sorted by tst — the input is never mutated, so a caller that later
+    writes its points back to the track cache can't persist them there.
+
+    They are tagged `tid: "added"` + `added: True`: the per-day phone selector
+    never sees them (it splits by primary/alt), so a filled hole can't tip
+    which phone a day uses, and `_apply_tid_choice` keeps them whichever phone
+    was chosen — they say where the vehicle was, not which phone saw it."""
+    added = [{"lat": p["lat"], "lon": p["lon"], "tst": p["tst"],
+              "tid": "added", "added": True}
+             for p in get_added_pings(trip_id)]
+    if not added:
+        return points
+    _enrich_with_timezone(added)
+    # `manual` marks hand-made pings once spliced straight into a cache file
+    # (trip 100, before this existed); with the trip's list in place they'd
+    # double up, so the list wins.
+    kept = [p for p in points if not p.get("manual")]
+    return sorted(kept + added, key=lambda p: p.get("tst", 0))
+
+
 def _track_override_context(trip):
     """Return `(suppressed, bad_windows, relocate)` — the three admin-override
     lookups every consumer of a trip's track needs.
@@ -7168,6 +7191,7 @@ def api_trip_track(trip_id):
         local-date range, then the shared `_find_home_boundary_tsts`
         with the trip's anchors. Independent of `?admin=1` so every
         viewer sees the same window."""
+        all_points = _with_added_pings(trip_id, all_points)
         chosen = _select_chosen_track(trip, all_points, suppressed,
                                       bad_windows, _relocate)
         cleaned = _clean_track_points(trip, chosen, suppressed,
@@ -7718,6 +7742,7 @@ def _build_trip_derived(trip):
         return empty
     # In-memory only; persisting the migration is the track endpoint's job.
     _migrate_track_cache_tids(points)
+    points = _with_added_pings(trip["id"], points)
 
     suppressed, bad_windows, relocate = _track_override_context(trip)
     chosen = _select_chosen_track(trip, points, suppressed, bad_windows,
@@ -8433,6 +8458,7 @@ def _load_trip_track_for_detection(trip_id):
         # runs (it groups by tid).
         if _migrate_track_cache_tids(points):
             _write_track_cache(trip_id, points)
+    points = _with_added_pings(trip_id, points)
 
     suppressed = set(get_suppressed_pings(trip_id))
     _relocate = _relocation_lookup(get_relocated_pings(trip_id))
@@ -8471,8 +8497,9 @@ def _load_trip_track_for_detection(trip_id):
     # tid_windows (sub-day tid overrides) — re-derive from the cleaned
     # points so detection sees the same window-corrected track the
     # polyline does. No windows → keep the selector's chosen unchanged.
+    # Added pings take the same path: the selector only returns primary/alt.
     tid_windows = _tid_window_tsts(trip, home)
-    if tid_windows:
+    if tid_windows or any(p.get("added") for p in points):
         chosen = _apply_tid_choice(points, choices, tid_windows,
                                    drop_pad_days=True)
     return chosen
@@ -9300,6 +9327,12 @@ def _apply_tid_choice(all_points, tid_choices, tid_windows, drop_pad_days):
     for p in all_points:
         d = _local_date_of_ping(p)
         if d is None:
+            continue
+        if p.get("added"):
+            # Hand-entered (`_with_added_pings`): kept whichever phone the day
+            # uses; on a pad day only where pad pings pass at all.
+            if not drop_pad_days or d in tid_choices:
+                chosen.append(p)
             continue
         win_tid = _tid_for_window(p.get("tst"), tid_windows)
         if win_tid is not None:
@@ -10574,6 +10607,27 @@ if __name__ == '__main__':
             sys.exit(1)
         _save_user(username, password, is_admin=True)
         print(f"Admin user '{username}' created.")
+    elif len(sys.argv) >= 2 and sys.argv[1] == "add-pings":
+        # Hand-entered positions for a hole in a trip's GPS track (both phones
+        # silent), stored as the trip's `added_pings` in trips.json — never in
+        # the track cache, which upstream re-polls overwrite. Run where the
+        # live trips.json is, so a whole-file upload can't clobber other edits:
+        #   python ekko_trips_app.py add-pings <trip_id> <file.json>   # merge by tst
+        #   python ekko_trips_app.py add-pings <trip_id> --clear
+        # <file.json> is a list of {tst, lat, lon} (extra keys ignored).
+        if len(sys.argv) != 4 or not sys.argv[2].isdigit():
+            print("usage: add-pings <trip_id> <file.json> | add-pings <trip_id> --clear")
+            sys.exit(2)
+        trip_id = int(sys.argv[2])
+        if sys.argv[3] == "--clear":
+            result = set_added_pings(trip_id, [], replace=True)
+        else:
+            with open(sys.argv[3], encoding="utf-8") as f:
+                result = set_added_pings(trip_id, json.load(f))
+        if result is None:
+            print(f"No trip {trip_id}.")
+            sys.exit(1)
+        print(f"Trip {trip_id} now has {len(result)} added ping(s).")
     elif len(sys.argv) >= 2 and sys.argv[1] == "rebuild-routes":
         # The per-trip derived cache (the overview map's lines AND the stats
         # page's driving days) rebuilds itself lazily, so this is only ever a
