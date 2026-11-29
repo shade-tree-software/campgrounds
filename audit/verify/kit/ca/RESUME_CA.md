@@ -6,7 +6,9 @@ Batches p3-614 onward, 11 entries each, ONE agent at a time. Build/apply exactly
 
 ## RESUME HERE
 
-**State at 2026-11-29 pause:** p3-614..679 applied; 184 CA entries still queued (~17 batches of 11), next batch **p3-680**. Everything pushed and deployed (through 4a3b90cb, health 200). No open asks (all CA asks in audit/verify/asks.md ANSWERED). After the queue: the leads stage, audit/verify/leads/ca_leads.txt #1-33. Report-backs AWH may revisit: 12334 Lark Canyon dropped as an OHV campground (my call; reversible via criteria_drops), 13648 Camanche South Shore raised to lakeview (borderline).
+**State at 2026-11-29 pause:** p3-614..679 applied; 184 CA entries still queued (~17 batches of 11), next batch **p3-680**. Everything pushed and deployed (through 4a3b90cb, health 200). No open asks (all CA asks in audit/verify/asks.md ANSWERED). After the queue: the leads stage, audit/verify/leads/ca_leads.txt #1-33.
+
+**NEXT STATES AFTER CA (AWH 2026-11-29):** once CA is complete (queue + leads), phase 7 goes to **UT, AZ, NM, TX, OK, AR**, in that order (west to east along AWH's planned fall Grand Canyon loop; 12 of its overnights sit in these states). Build each state's kit from the latest one (kit/ca/) as CA was built from TN, and start each on AWH's go-ahead as before. Report-backs AWH may revisit: 12334 Lark Canyon dropped as an OHV campground (my call; reversible via criteria_drops), 13648 Camanche South Shore raised to lakeview (borderline).
 
 To restart in a new session (repo root; S = the session scratchpad dir; ONE agent at a time; AWH says when to stop):
 
