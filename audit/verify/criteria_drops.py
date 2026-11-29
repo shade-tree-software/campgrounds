@@ -715,6 +715,9 @@ DROPS = {
     11616: ("2026-11-28", "campground closed since 2020 (AWH 2026-11-28: drop the closed ones)", "p3-666, read 2026-11-28: Ben Ries Campground closed indefinitely since the 2020 CZU Lightning Complex Fire damaged the water system; only the backpackers' trail camp open"),
     11738: ("2026-11-28", "RV camping closed since 2024 (AWH 2026-11-28: drop the closed ones)", "p3-669, read 2026-11-28: fairgrounds post 'Daily RV and Tent Camping are currently closed', standing since at least May 2024, no reopening date"),
     13624: ("2026-11-28", "campground closed since April 2025 (AWH 2026-11-28: drop the closed ones)", "p3-674, read 2026-11-28: closed until further notice, no reservations since 2025-04-09, gone from the San Bernardino County camping list"),
+    12267: ("2026-11-29", "posted RV limit 20 ft", "p3-676, read 2026-11-29: FS Horse Flat (Angeles NF) 'RVs: Maximum RV length is 20 feet.'"),
+    12247: ("2026-11-29", "closed indefinitely for redesign (long-closure rule, AWH 2026-11-28)", "p3-676, read 2026-11-29: FS Holiday (Inyo NF) 'Closed for redesign. Admin use only.' - page last updated 2025-04-29, in Wayback since 2026-02-01, no reopening date; an overflow-only camp before that"),
+    12292: ("2026-11-29", "overflow only: opens just on very busy holiday weekends, no bookable inventory", "p3-676, read 2026-11-29: rec.gov 232794 'open as needed on very busy holiday weekend as an overflow site'; no sites in the catalog, no rates after 2025"),
 }
 
 if __name__ == "__main__":

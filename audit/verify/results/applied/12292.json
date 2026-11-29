@@ -1,0 +1,76 @@
+{
+  "id": 12292,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232794 (HUNGRY GULCH, read 2026-11-29): notice 'This campground is open as needed on very busy holiday weekend as an overflow site. If the gate is locked please call the Kern River managers office at 760-376-1269'; 'Porta Potties available'; 'No hookups available'; 'There is an extra vehicle fee of $8.00/night on the 2nd vehicle in each single campsite'; 'The Camp Host is located at Boulder Gulch Campground across the street.'; 'The campground offers nearly 80 non-specific sites. Picnic tables and campfire rings and drinking water.'; 'situated on a pine-covered hillside ... Many sites have views of Lake Isabella off in the distance.'; 'For facility specific information, please call (760) 376-1269.'; facility point 35.670944,-118.471121",
+    "https://www.recreation.gov/api/camps/campgrounds/232794/rates (read 2026-11-29): only 2025 seasons posted - Peak 2025-05-16 to 05-27 STANDARD NONELECTRIC $36, Transition 2025-05-28 to 09-01 $32; nothing for 2026 or later",
+    "recreation.gov campsite catalog 232794 (read 2026-11-29): 0 sites listed",
+    "https://www.fs.usda.gov/r05/sequoia/recreation/hungry-gulch-campground (read 2026-11-29): 'Site Closed / Seasonal closure.'; 'The Hungry Gulch Campground offers 78 individual family campsites near Lake Isabella. 30' max RV and trailer length. Water, and bathrooms available. Picnic tables, fire rings with grills, playground.'; reservations text pointing to recreation.gov; ExplorUS Lake Isabella office 760-376-1269; Seasons of Use 'May - September'; 'Single Site: $36 per night'; '$34.00 per night for single unit, $8.00 per night for extra vehicle.'; Kern River RD 760-376-3781; lat/long 35.67248462,-118.471542; 'Flush toilet(s)'; 'Potable water is available at this site.'",
+    "Esri World_Imagery 450 m half-width at 35.6715,-118.4700 (viewed 2026-11-29): Hungry Gulch's paved loops sit in scattered pine/oak west of Hwy 155; Boulder Gulch's loops lie across the highway on the shore of a Lake Isabella bay; Hungry Gulch's nearest loops are ~170 m from the water with the highway and Boulder Gulch between; the stored pin is at the shared highway entrance"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 32,
+        "nightly_high": 36,
+        "currency": "USD",
+        "checked": "2026-11",
+        "extra_vehicle": {
+          "included": 1,
+          "amount": 8,
+          "per": "night"
+        },
+        "note": "Last rates posted on recreation.gov were for 2025; the Forest Service page still lists $36."
+      },
+      "source": "recreation.gov rates 232794 (2025 Peak $36, Transition $32; no later season) + FS page ('Single Site: $36 per night'; '$8.00 per night for extra vehicle'), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": false,
+        "platform": "none",
+        "fcfs": "always",
+        "note": "Opened only as overflow on very busy holiday weekends; recreation.gov lists no sites."
+      },
+      "source": "recreation.gov 232794 ('open as needed on very busy holiday weekend as an overflow site'; empty campsite catalog; no 2026 rate season), read 2026-11-29",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 78,
+        "max_rig_ft": 30
+      },
+      "source": "https://www.fs.usda.gov/r05/sequoia/recreation/hungry-gulch-campground ('78 individual family campsites ... 30' max RV and trailer length'), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "potable_water": true
+      },
+      "source": "recreation.gov 232794 ('drinking water'; 'Porta Potties available') + FS page ('Potable water is available'), read 2026-11-29",
+      "method": "manual"
+    },
+    "season": {
+      "values": {
+        "year_round": false,
+        "opens": "05-01",
+        "closes": "09-30",
+        "note": "Posted as May to September, but opened only as holiday-weekend overflow."
+      },
+      "source": "https://www.fs.usda.gov/r05/sequoia/recreation/hungry-gulch-campground (Seasons of Use 'May - September') + recreation.gov 232794 overflow notice, read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "Sequoia NF overflow campground on a pine-and-oak hillside west of Highway 155 near Wofford Heights, across the highway from Boulder Gulch and Lake Isabella; many sites have distant lake views. The camp host is at Boulder Gulch. --Claude",
+  "summary": "rec.gov facility/rates/catalog, FS page and imagery read. CRITERIA FLAG: now an overflow-only site ('open as needed on very busy holiday weekend as an overflow site'), no rec.gov inventory, no rates after 2025. $32-36 (2025), 78 sites, 30-ft max, porta-potties, water, May-September. Lakeview kept. Website/phone updated.",
+  "flags": [
+    "DROP CANDIDATE / CRITERIA (overflow only): rec.gov notice 'This campground is open as needed on very busy holiday weekend as an overflow site. If the gate is locked please call the Kern River managers office at 760-376-1269'. rec.gov lists no campsites and no 2026+ rate season, so it can't be booked and is normally locked. Same situation as Holiday (12247) in this batch. Reviewer: keep with the caveat or drop.",
+    "BOOKING: reservable true (derived) -> false / platform none / fcfs always (no bookable inventory). The FS page's 'Make Reservations Here' text is stale.",
+    "FACILITIES: stored vault_toilets true (derived) is left as stored, but sources disagree - rec.gov now says 'Porta Potties available' while the FS page says 'Flush toilet(s)'. Reviewer may want to clear it.",
+    "WATERFRONT: lakeview kept. rec.gov 'Many sites have views of Lake Isabella off in the distance'; nearest loops ~170 m from the bay with Hwy 155 and Boulder Gulch between. (rec.gov's '3 miles from Lake Isabella's western shores' is wrong; the bay is across the road.)",
+    "PHONE: 760-376-3781 (Kern River RD) -> 760-376-1269 (the number rec.gov says to call for this campground and when the gate is locked).",
+    "WEBSITE: second line https://www.fs.usda.gov/r05/sequoia (forest root) -> https://www.fs.usda.gov/r05/sequoia/recreation/hungry-gulch-campground; keep the rec.gov line.",
+    "PIN: stored 35.67094,-118.47112 (= rec.gov point) sits on the shared entrance at Hwy 155; the FS point 35.67248,-118.47154 is in the loops ~175 m N. Under 250 m - not moved.",
+    "STATUS: FS 'Site Closed / Seasonal closure.' - seasonal."
+  ]
+}
