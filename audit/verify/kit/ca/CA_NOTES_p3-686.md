@@ -1,0 +1,11 @@
+- 11847 Oceano: done; $61-70 county schedule, WebTrac (browser), 24 FHU, 2-night Fri+Sat Apr-Sep, coastal inland lead (7-min walk)
+- 11853 Old Mill: done; free FCFS (rec.gov info-only 10072258), 10 sites/24 ft from Wayback 2025, OHV flag
+- 12010 Onion Valley: done; $31, 29 sites, RV 25 ft x5, DROP CANDIDATE rec.gov 'Trailers are not recommended', phone ''->760-876-6200
+- 13653 Orchard Springs: done; $87 FHU (tent-only cheaper), phone booking, year round, website -> NID page, nidwater.com cert expired (Wayback)
+- 11940 Pacific Valley: done; $25 FCFS 19 sites, DROP CANDIDATE FS 'Not recommended for trailers', phone ''->209-795-1381
+- 11899 Packsaddle: done; $24, 16 sites, corral sites 015/016 caveat, phone -> 530-265-4531, water contradiction
+- 13649 Pardee: done; $35-50 + $11, Campspot 2-night min, Feb13-Nov8, IDENTITY flag (RV park is season-only), lakeview lead
+- 11938 Pardoes Point: done; $36, S&P only -> FCFS, lakefront -> lakeview, RV fit caveat, phone ''->530-644-2324
+- 11894 Pass Creek: done; $24 + $5 veh, 30 sites (25 fit), lakefront -> lakeview (95-115 m, full canopy), phone -> NID 530-265-5302, FS vs rec.gov water contradiction
+- 11677 Paul M. Dimmick: done; FCFS, 26 sites, trailer 24/mh 30, season 05-28..09-07, no fee found, not waterfront kept
+- 11848 Pearch Creek: done; $10 + $5 veh, 10 sites (RV 1, 6-10, 30 ft), season 05-14..10-14, phone 707->530-627-3291
