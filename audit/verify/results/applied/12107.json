@@ -1,0 +1,50 @@
+{
+  "id": 12107,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/231963 (read 2026-11-29; updated 2026-04-11): notices 'About half the sites are available on first come first serve'; 'No RVs on sites 10, 13, 22 and site 1 (group site)'; 'Walk-in sites available year round (weather permitting).'; 'After mid-September there is dry camping only.'; 'the second vehicle fee will be collected onsite'; Facilities: '#2 Site Lenght-42' ... RV, TENT, TRAILER, VAN', '#18 ... 42'', '#20 ... 42'', '#6A,6B Site Lenght-MULTI 45''; 'The campground sits among fir and aspen trees along Gray Eagle Creek'; 'For facility specific information, please call (530) 836-2575.'; rules minWeekendStay 2, minHolidayWeekendStay 3, reservationCutOff 4; amenities 'Drinking Water (peak season)', 'Vault Toilets'",
+    "https://www.recreation.gov/api/camps/campgrounds/231963/rates (read 2026-11-29): 2026 First-come season Jun 1-11, Peak Jun 12-Sep 6, First-come season Sep 7-27; 2027 Peak Jun 13-Aug 31, First-come Sep 1-28; STANDARD NONELECTRIC $36 in every season, double $67, group tent $80",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:231963 (read 2026-11-29): 11 reservable sites (001 group tent, 002, 004, 010, 013, 015, 018, 020, 021, 022, 6A6B); 10/13/22 tent only",
+    "https://www.fs.usda.gov/r05/plumas/recreation/lakes-basin-campground (read 2026-11-29; last updated September 3, 2026): 'Scheduled to close for the season September 27, 2026.'; '14 day limit'; 'Peak Season (June 13 - Aug 31) Single Site: $36 per night ... Non-peak Season (Sept 01 - Sept 28) Single Site: $30 per night'; 'Additional Vehicle Fee: $5 per vehicle per night'; 'Beckwourth Ranger District Office ... Phone: 530-836-2575'; 'Latitude: 39.6997 Longitude: -120.6608'; 'Vault toilet(s)'; 'Potable water is available at this site.'",
+    "Esri World_Imagery 2026-11-29 centres 39.7015,-120.6630 (hw 450), 39.7030,-120.6618 and 39.6997,-120.6608 (hw 220)"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 36, "nightly_high": 36, "currency": "USD", "checked": "2026-11", "extra_vehicle": {"amount": 5, "per": "night"}},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/231963/rates (STANDARD NONELECTRIC $36 in peak and first-come seasons) + FS page ('Additional Vehicle Fee: $5 per vehicle per night'), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/231963", "fcfs": "some_sites", "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}], "max_stay_nights": 14, "note": "About half the sites are first-come. Reservations close 4 days before arrival. Outside the peak season (early June, September), every site is first-come."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/231963 (notices; rules minWeekendStay 2, minHolidayWeekendStay 3, reservationCutOff 4) + rates (first-come seasons) + FS page ('14 day limit'), read 2026-11-29",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"max_rig_ft": 42},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/231963 (Facilities: sites 2, 18 and 20 at 42 ft for RV/trailer), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": true},
+      "source": "https://www.fs.usda.gov/r05/plumas/recreation/lakes-basin-campground ('Vault toilet(s)'; 'Potable water is available at this site.') + rec.gov amenities ('Drinking Water (peak season)'), read 2026-11-29",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"opens": "06-01", "closes": "09-27", "note": "Drinking water only in peak season; dry camping after mid-September. Walk-in camping may be allowed off-season, weather permitting."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/231963/rates (2026 seasons Jun 1-Sep 27) + FS page ('Scheduled to close for the season September 27, 2026.'), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "Plumas NF campground in the Lakes Basin Recreation Area, among fir and aspen along Gray Eagle Creek, on the site of an old lodge; near Gold Lake. No RVs on sites 10, 13 or 22, or on the tent-only group site. Trailheads leave from the campground. --Claude",
+  "summary": "rec.gov 231963 (rates, notices, campsite catalog) and the FS page read. $36 (rec.gov, every season) confirmed; extra vehicle $5. Season Jun 1-Sep 27 2026 (FS: closes Sep 27). About half the sites first-come; weekend 2 / holiday 3 minimum; 14-day limit. RVs to 42 ft on sites 2/18/20. Phone added: 530-836-2575. Not waterfront kept (creek corridor behind trees, no named creekside site). Pin is on the campground road; FS and rec.gov coordinates are both off. Stored site count 10 looks low (numbering runs to 22).",
+  "flags": [
+    "PHONE: '' -> 530-836-2575 (Beckwourth Ranger District, on both the FS page and rec.gov 'For facility specific information'). rec.gov also lists a status line, (530) 832-1076.",
+    "FEE DISAGREEMENT: FS posts 'Non-peak Season (Sept 01 - Sept 28) Single Site: $30 per night'. rec.gov's rate table has $36 in the September first-come season too. Per the rule, rec.gov is trusted -> $36 base. Flag for AWH: if the FS fee sign governs the walk-up season, the true low is $30.",
+    "SITES: stored count 10 is not supported. rec.gov's catalog has 11 reservable sites (incl. the group and the 6A/6B double), 'About half the sites are available on first come first serve', and site numbers run to 22. The true total is probably ~22-24, but no source states it. Count not written; stored 10 should probably be removed or raised.",
+    "WATERFRONT not waterfront kept. rec.gov: 'along Gray Eagle Creek' (a small stream, so creekside at most). Esri: the campground road and spurs (~39.7013-39.7044, -120.6610 to -120.6625) run 40-80 m east of a dense riparian willow strip. No site is named on the creek. No upgrade possible.",
+    "PIN: stored 39.70464,-120.66139 sits at the north end of the campground road on imagery; the loop centre is ~39.7025,-120.6615 (~240 m; under the 250 m threshold, not moved). FS (39.6997,-120.6608) is ~300 m south of the loop. rec.gov's per-site points (~39.6994,-120.6649) fall in the wet meadow ~450 m SW, so they are unreliable. rec.gov facility point 39.6666667,-120.6577778 is a rounded value ~4 km south.",
+    "SEASON: opens 06-01 / closes 09-27 written from 2026 (2027 table so far: Peak Jun 13-Aug 31, first-come Sep 1-28). rec.gov: 'Walk-in sites available year round (weather permitting)'.",
+    "WEBSITE: 'https://www.fs.usda.gov/plumas\\nhttps://www.recreation.gov/camping/campgrounds/231963' -> 'https://www.fs.usda.gov/r05/plumas/recreation/lakes-basin-campground\\nhttps://www.recreation.gov/camping/campgrounds/231963'.",
+    "FIT: 42-ft RV sites 2/18/20; site 4 is 28 ft and site 21 is 30 ft. A 23-ft rig fits several sites. STATUS: seasonally closed now (closed Sep 27)."
+  ]
+}

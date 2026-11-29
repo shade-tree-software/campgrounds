@@ -721,6 +721,8 @@ DROPS = {
     13261: ("2026-11-29", "closed since the July 2021 Tamarack Fire, no reopening date (long-closure rule, AWH 2026-11-28)", "p3-677, read 2026-11-29: BLM + rec.gov 272246 'CLOSED at this time and will remain closed until the area can be made safe for public access and facilities can be rebuilt' (Tamarack Fire 2021, 2022 flood debris)"),
     12151: ("2026-11-29", "no RV sites: every bookable site is tent only", "p3-678, read 2026-11-29: rec.gov catalog types all 8 Kelty Meadow sites 'TENT ONLY NONELECTRIC'; agency pages say the sites fit 'small horse trailers, slide-ins, tent trailers or tents'"),
     13644: ("2026-11-29", "RV camping closed since 2022-23, no reopening (long-closure rule, AWH 2026-11-28)", "p3-678, read 2026-11-29: Kings Fair RV page (Wayback 2023-02-03, 2023-05-30) 'RV & Camping Currently Closed ... closed until spring 2023'; page now 404s, thekingsfair.com has no RV page; board agendas 2024-2026-11-19 still list 'RV Park Grant Projects'/'Projects- RV Park Update'"),
+    12147: ("2026-11-29", "agency: high-clearance vehicles only, no trailers (EKKO is not 4WD/high clearance)", "p3-679, read 2026-11-29: FS La Panza Current Conditions 'CAUTION: Road Erosion! High clearance vehicles only, no cars or trailers. Trucks and larger SUVS recommended.'; rec.gov 273870 'moderate RVs under 16 ft'"),
+    12334: ("2026-11-29", "OHV campground: published only on BLM's OHV routes map, at the junction of OHV routes", "p3-679, read 2026-11-29: no BLM campground page (slugs 404, none in Wayback); BLM 'Lark Canyon Routes of Travel' map PDF ('Campground - $6/day') puts Upper/Lower Lark Canyon where OHV routes 102/104/109/110/118 meet McCain Valley Road; El Centro FO camping page lists only Cottonwood"),
 }
 
 if __name__ == "__main__":

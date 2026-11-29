@@ -1,0 +1,57 @@
+{
+  "id": 12147,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.fs.usda.gov/r05/lospadres/recreation/la-panza-campground (read 2026-11-29): 'Site Open'; Current Conditions 'CAUTION: Road Erosion! High clearance vehicles only, no cars or trailers. Trucks and larger SUVS recommended.'; 'There are seven (7) campsites, and all include a fire ring and picnic table. There is one (1) vault toilet available. ... there is no potable water onsite. There is no dump station.'; 'managed by Camp Los Padres for the Forest Service'; 'There are five (5) sites now on the reservation system: www.recreation.gov ... Two (2) campsites are on a first-come, first- serve basis.'; 'Individual sites at this campground operate on a 6-month rolling basis.'; 'There is a 14-day stay limit.'; 'Single Site: $30 per night / Additional Weekend or Holiday Fee: $2 per night'; 'Off-highway vehicle (OHV) recreation is also plentiful in the area.'; Santa Lucia RD 805-925-9538; Lat 35.3526819 Lon -120.2664881; elevation 2,212",
+    "https://www.recreation.gov/api/camps/campgrounds/273870 (read 2026-11-29): LA PANZA CAMPGROUND, Camp Los Padres concession, 'call (820) 500-1099'; 'This campground is open daily and year-round. There are 15 single and spaciously situated campsites ideal for tenting, and moderate RVs under 16 ft. ... no potable water ... There is no dump station. This is a \"dry\" campground with five vault toilets.'; notice 'Additional vehicles are $10 per vehicle per night'",
+    "https://www.recreation.gov/api/camps/campgrounds/273870/rates (read 2026-11-29): PeakSTANDARD NONELECTRIC $32 for every year 2019-2028",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:273870 (read 2026-11-29): 7 sites (001-005, 009, 010), all Site-Specific, permitting RV/Tent/Trailer, Driveway Length 25-45 ft"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 32, "nightly_high": 32, "currency": "USD", "checked": "2026-11", "extra_vehicle": {"amount": 10, "per": "night"}, "note": "The Forest Service page gives $30 a night plus $2 on weekends and holidays."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/273870/rates ($32 every year to 2028) + rec.gov notice ('Additional vehicles are $10 per vehicle per night'), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/273870", "fcfs": "some_sites", "window_opens_days": 180, "max_stay_nights": 14, "note": "The Forest Service page says five sites are reservable and two are first-come (cash only); recreation.gov lists all seven as reservable."},
+      "source": "https://www.fs.usda.gov/r05/lospadres/recreation/la-panza-campground ('five (5) sites now on the reservation system ... Two (2) campsites are on a first-come, first- serve basis'; '6-month rolling basis'; '14-day stay limit') + recreation.gov 273870, read 2026-11-29",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 7},
+      "source": "https://www.fs.usda.gov/r05/lospadres/recreation/la-panza-campground ('There are seven (7) campsites') + recreation.gov catalog (7 sites), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": false, "dump": false},
+      "source": "https://www.fs.usda.gov/r05/lospadres/recreation/la-panza-campground ('one (1) vault toilet'; 'no potable water onsite. There is no dump station.'), read 2026-11-29",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/273870 ('no potable water (drinking water) or electricity onsite'; 'dry campground'), read 2026-11-29",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/273870 ('This campground is open daily and year-round'), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "Los Padres NF campground in a large oak grove in the La Panza Range east of Pozo, on Forest Road 29S18 off Pozo Road, near the Machesna Mountain Wilderness and the Pozo-La Panza OHV routes. Run by Camp Los Padres. Dry camping; pack out trash. ROAD: in 2026 the Forest Service posts 'Road Erosion! High clearance vehicles only, no cars or trailers.' --Claude",
+  "summary": "FS page, rec.gov record/rates/catalog read. FS posts 'High clearance vehicles only, no cars or trailers' (road erosion) and rec.gov says 'moderate RVs under 16 ft' - DROP CANDIDATE. Otherwise: now reservable on rec.gov 273870 (5 of 7 per FS), $0 -> $32 (FS $30 + $2 weekend), 7 sites (stored 9), year-round, vault toilet, no water/dump.",
+  "flags": [
+    "DROP CANDIDATE (access): FS page Current Conditions, read 2026-11-29: 'CAUTION: Road Erosion! High clearance vehicles only, no cars or trailers. Trucks and larger SUVS recommended.' An agency high-clearance requirement on the road in is a drop (p3-642 Howard Lake; EKKO is not high-clearance/4WD).",
+    "DROP CANDIDATE (fit): recreation.gov description: 'There are 15 single and spaciously situated campsites ideal for tenting, and moderate RVs under 16 ft.' (the catalog's driveways read 25-45 ft, and the site count in that text is stale, so the 16 ft may be old boilerplate - but it is the only stated vehicle figure).",
+    "OHV: a general campground beside the Pozo-La Panza OHV area (rec.gov: 'Bring your bikes, motorcycles, ATVs and four-wheel drive vehicles'); not a staging area (Turkey Flat OHV Staging is a separate rec.gov facility, 273846). Flag only.",
+    "BOOKING: stored first-come-only was note prose; now on recreation.gov 273870 (FS: 5 reservable + 2 FCFS; rec.gov lists all 7 Site-Specific). rec.gov reservationCutOff value 8 (units blank) not written.",
+    "FEES: stored $0 was wrong; rec.gov $32 (every year to 2028) vs FS $30 + $2 weekend/holiday; wrote rec.gov. Senior/Access 50% (inherited).",
+    "SITES: stored 9 (note prose) -> 7 (FS + rec.gov). rec.gov text says 15 sites and 'five vault toilets' (stale); FS says one vault toilet.",
+    "PHONE: 805-968-6640 (forest supervisor's office) -> 820-500-1099 (Camp Los Padres, the concession, on rec.gov and FS) or the Santa Lucia RD 805-925-9538. rec.gov facility_phone field also shows 805 434 1996.",
+    "WEBSITE: replace https://www.fs.usda.gov/r05/lospadres with https://www.fs.usda.gov/r05/lospadres/recreation/la-panza-campground and add https://www.recreation.gov/camping/campgrounds/273870.",
+    "PIN fine: stored 35.35240,-120.26650 vs FS 35.35268,-120.26649 (~30 m). ELEVATION: FS 2,212 ft (674 m) vs stored 643 m.",
+    "WATERFRONT: not waterfront kept (rec.gov: 'accented by a seasonal creek').",
+    "STATUS: 'Site Open' on the FS page."
+  ]
+}

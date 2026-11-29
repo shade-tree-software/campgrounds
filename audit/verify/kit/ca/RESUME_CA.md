@@ -73,3 +73,5 @@ Batches applied:
 - RESUMED 2026-11-29 (AWH 'resume California'). p3-676 (2026-11-29): 8 applied, 3 drops (12267 Horse Flat 20 ft; 12247 Holiday closed for redesign; 12292 Hungry Gulch overflow only); 13625 bayfront->coastal shore; 13268 lakefront confirmed; phones 3, websites 3. Agent ran a forbidden pgrep (read-only).
 - p3-677 (2026-11-29): 10 applied, 1 drop (13261 Indian Creek BLM, closed since 2021); 12141 lakefront->not; 12240 riverfront->creekside; 12069 riverview->not; 12065 renamed + temporarily closed; phones 4, websites 9.
 - p3-678 (2026-11-29): 9 applied, 2 drops (12151 Kelty Meadow tent only; 13644 Kings Fair closed since 2022-23); 12353 Kyen not->lakefront; 12184/12280/12181 down to not waterfront; pins 11869/12280; phones 6, websites 6. Agent ran a read-only git status (rule break).
+- p3-679 (2026-11-29): 9 applied, 2 drops (12147 La Panza high-clearance only; 12334 Lark Canyon OHV campground, my call); 13647 not->lakefront, 13648 not->lakeview (borderline), 13627 not->lakeview; pins 13647/13627; site counts removed 12107/12215.
+- **PAUSED 2026-11-29 after p3-679 (AWH). Next batch p3-680.** Local commits since 544a3084 unpushed/undeployed.
