@@ -1,0 +1,73 @@
+{
+ "id": 11900,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.fs.usda.gov/r05/tahoe/recreation/salmon-creek-campground (last updated October 16, 2026; read 2026-11-29): 'Salmon Creek is located two miles north of Bassetts on the Gold Lake Highway near Salmon Creek, there are 31 campsites - 7 of them have space for trailers. It has vault toilets and piped water.'; 'Bear proof food boxes available / Space for trailers'; 'Seasons of Use May 21 - October 29'; 'Single Site: $24 per night / Additional Vehicle Fee: $5 per vehicle per night'; Yuba River Ranger District 530-265-4531; 'Vault toilet(s)'; amenity line 'Potable water is not available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/234540 (read 2026-11-29): phone (530)478-6253; '31 single-family sites, including some tent-only sites ... Vault toilets and drinking water are provided.'; 'The campground stretches along the banks of Salmon Creek'; notices 'Utility hookups and showers are not available at the campground', '$5 additional vehicle fee'; rules maxStay 14 nights, reservationCutOff 4; amenities 'Drinking Water', 'Water Spigot', 'Vault Toilets', 'Host', 'Self Pay Station'",
+  "https://www.recreation.gov/api/camps/campgrounds/234540/rates (read 2026-11-29): 2026 Peak Season 06-01..10-15 STANDARD NONELECTRIC $24, TENT ONLY $24; 2027 the same",
+  "recreation.gov campsite search for asset 234540 (read 2026-11-29): 29 sites; 18 permit RV/Trailer (one RV/Motorhome), max lengths 18-45 ft (site 027 45 ft, 022 34 ft, 031 34 ft, 024 35 ft); 3 car/tent sites not reservable; no electric/water/sewer attributes",
+  "Esri World_Imagery with the rec.gov site points (read 2026-11-29): sites strung along the campground road east of Salmon Creek; the creek runs ~100 m+ west behind dense riparian brush and forest"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 24,
+    "nightly_high": 24,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {"amount": 5, "per": "night"}
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234540/rates (2026/2027 STANDARD NONELECTRIC $24) + FS page ('Single Site: $24 per night / Additional Vehicle Fee: $5 per vehicle per night'), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 31, "max_rig_ft": 45},
+   "source": "FS page ('31 campsites - 7 of them have space for trailers') + recreation.gov catalog (site 027 max length 45 ft; 18 sites permit RV/Trailer), read 2026-11-29",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov notice 'Utility hookups and showers are not available at the campground', read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": true,
+    "showers": false,
+    "note": "Bear-proof food boxes."
+   },
+   "source": "recreation.gov ('Vault toilets and drinking water are provided'; amenities 'Drinking Water', 'Water Spigot'; 'showers are not available') + FS description ('It has vault toilets and piped water', 'Bear proof food boxes available'), read 2026-11-29; the FS amenity line 'Potable water is not available' disagrees (flagged)",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "some_sites",
+    "max_stay_nights": 14,
+    "note": "Reservations close 4 days before arrival; three car/tent sites are not reservable."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234540 (rules maxStay 14, reservationCutOff 4) + campsite catalog (3 car/tent sites reservable false), read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-21",
+    "closes": "10-29"
+   },
+   "source": "FS page ('Seasons of Use May 21 - October 29'), updated 2026-10-16, read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Tahoe NF campground on the Gold Lake Highway in the Lakes Basin, about 2 miles north of Bassetts; sites strung along a road east of Salmon Creek under lodgepole pine and cedar, with the Sardine Lakes about a mile west. --Claude",
+ "summary": "FS page (2026-10-16) + rec.gov facility/rates/catalog + imagery. Confirmed $24 + $5 vehicle, 31 sites, no hookups/showers, vault toilets, recreation.gov with a 4-day cutoff and 14-night max, season May 21 - Oct 29. Changed: potable water false -> true (rec.gov + FS description; FS amenity line disagrees), max rig 33 -> 45 (catalog). Note cleaned. Not waterfront kept; pin fine.",
+ "flags": [
+  "POTABLE WATER CONFLICT: rec.gov 'Vault toilets and drinking water are provided' (amenities 'Drinking Water', 'Water Spigot') and the FS description 'It has vault toilets and piped water' vs the FS amenity line 'Potable water is not available at this site.' Written true on two of three official statements; the stored false was note-derived.",
+  "FIT: FS says only 7 of 31 sites 'have space for trailers'; the rec.gov catalog lists 18 RV/Trailer sites, 14 of them 23 ft+ (e.g. 001 28 ft, 006 33 ft, 011/012/015 33 ft, 022 34 ft, 024 35 ft, 027 45 ft). A 23-ft rig fits.",
+  "WATERFRONT kept not waterfront: rec.gov says the campground 'stretches along the banks of Salmon Creek', but with the catalog's site points on imagery every site is on the road ~100 m+ east of the creek behind dense riparian brush.",
+  "PHONE (530) 478-6253 (rec.gov) kept; the FS page names the Yuba River RD 530-265-4531. WEBSITE unchanged.",
+  "PIN: stored 39.62344,-120.61192 = the FS point, at the south loop near sites 001-003 - fine."
+ ]
+}
