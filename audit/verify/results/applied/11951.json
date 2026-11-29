@@ -1,0 +1,55 @@
+{
+ "id": 11951,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.fs.usda.gov/r05/eldorado/recreation/wench-creek-campground (last updated September 28, 2026; read 2026-11-29): 'Site Closed' (off-season); 'Seasons of Use June - September'; 'Check in time is 2:00 p.m. Check out time is 1:00 p.m.'; 'Single units are limited to 1 vehicle and 6 people per site. Double units are 2 vehicles and 12 people. An additional fee will be charged for extra vehicles if the parking spur will accommodate it.'; 'Interagency Senior and Access passes are accepted for single family units.'; 'Fee Site and Info $36'; Placerville RD (530) 644-2324; lat/long 38.889243,-120.370567; 'Flush toilet(s)'; 'Potable water is not available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/232121 + /rates + campsite catalog (read 2026-11-29): 'WENCH CREEK', operator phone 831-245-6891 (Royal Elk Park Management); 'Wench Creek Campground is located in a beautiful ponderosa pine forest on the east shore of Union Valley Reservoir'; 'it is possible to moor boats on the shoreline. Amenities include grills, fire rings, drinking water, picnic tables and both vault toilets. Electric hook-ups are not available. Single family sites are available on a first-come, first-served basis.'; notices 'There are no electric/sewer/water site hook-ups at this facility', 'Forest Order No. 19-15-01: ... no more than 14 days during a calendar year', 'One vehicle per single site. Most sites can accommodate 1 extra vehicle ... charged a per night fee'; rules minWeekendStay 2, minHolidayWeekendStay 3, reservationCutOff 3; 2026 rates Peak 05-22..09-06 $36 single / $160 group, First-come season 09-07..09-27 $36; catalog 100 sites (loops Wench I/II/III + 2 group): 31 single sites reservable ('Open': 012-017, 040, 043-050, 061, 068, 070, 073, 079-086, 093, 095, 097, 100) + Group 001/002, 67 singles 'Not Reservable'; driveway lengths unposted except one 35 ft; 2 site coordinates only",
+  "Esri World_Imagery 2026-11-29 at 38.8898,-120.3745 (hw 450 m): closed ponderosa canopy over the whole peninsula; the drawn-down reservoir's bare apron along the west and south edges; no pads resolvable"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 36, "nightly_high": 36, "currency": "USD", "checked": "2026-11"},
+   "source": "FS page ('$36') + recreation.gov 232121 2026 rates ($36 single all seasons; $160 group), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "some_sites",
+    "max_stay_nights": 14,
+    "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+    "season": {"opens": "05-22", "closes": "09-06"},
+    "note": "31 of the single sites and both group sites are reservable in the peak season; the other 67 singles are first-come, and every site is first-come in the September shoulder. The 14 nights are a forest-wide total per calendar year."
+   },
+   "source": "recreation.gov 232121 catalog (31 single + 2 group sites reservable, 67 'Not Reservable'), rules (minWeekendStay 2, minHolidayWeekendStay 3) and 2026 rate seasons (Peak 05-22..09-06; First-come 09-07..09-27); Forest Order 19-15-01 notice (14 days a calendar year), read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-22", "closes": "09-27", "note": "Forest Service: 'June - September'; the dates are recreation.gov's 2026 fee seasons."},
+   "source": "recreation.gov 232121 2026 rate seasons 05-22..09-27 + FS page 'Seasons of Use June - September', read 2026-11-29",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov 232121 notice ('There are no electric/sewer/water site hook-ups at this facility'), read 2026-11-29",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": true},
+   "source": "FS page ('Interagency Senior and Access passes are accepted for single family units.'), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Eldorado NF campground in ponderosa pine on the east shore of Union Valley Reservoir in the Crystal Basin, with three loops of single sites and two group sites, run by a concessionaire. The Union Valley Bike Trail runs through it, and boats can be moored on the shoreline. One vehicle per single site; most spurs take a second for a nightly fee. --Claude",
+ "summary": "FS page (Sept 2026) + rec.gov (rates, rules, 100-site catalog) + imagery read. $36 single (2026), 31 singles + 2 groups reservable on rec.gov in peak (05-22..09-06), 67 singles FCFS, all FCFS in the Sept shoulder; 2-night weekend / 3-night holiday minimum; 14 days/yr forest order; senior discount; no hookups. Stored 'not reservable / FCFS always' was wrong. Toilets/water conflict between FS and rec.gov left unchanged. Not waterfront kept (canopy, no named shore sites).",
+ "flags": [
+  "BOOKING CORRECTED: stored reservable false / fcfs always -> reservable on recreation.gov, fcfs some_sites. The catalog marks 31 single sites 'Open'/reservable (012-017, 040, 043-050, 061, 068, 070, 073, 079-086, 093, 095, 097, 100) plus both group sites, and 67 singles 'Not Reservable'. rec.gov's own overview text still says 'Single family sites are available on a first-come, first-served basis' (out of date against its catalog). The note's 'two group sites reservable online' is dropped.",
+  "CONFLICT (left unchanged): FS page 'Flush toilet(s)' + 'Potable water is not available at this site.' vs rec.gov 'drinking water ... both vault toilets' and amenities 'Drinking Water', 'Water Spigot', 'Vault Toilets'. Stored facilities.vault_toilets true kept; potable_water not set. The FS facility table looks generic/stale; reviewer may prefer rec.gov (trust-rec.gov rule) and set potable_water true.",
+  "WATERFRONT LEAD (no change): rec.gov 'east shore of Union Valley Reservoir', 'possible to moor boats on the shoreline', amenity 'Lake Access'. The peninsula is under closed canopy with the full-pool treeline on its west and south edges; no site is named on the shore and the catalog has no coordinates for the singles, so not waterfront stays. A site map placing loops near the west treeline could earn lakeview/lakefront for named sites.",
+  "PIN: stored 38.88950,-120.37450 sits mid-peninsula between rec.gov's point (38.89028,-120.37722, ~250 m W) and FS's (38.88924,-120.37057, ~340 m E). Pads aren't visible under canopy; not moved.",
+  "PHONE: '' -> (530) 644-2324 (Placerville RD, FS page). rec.gov lists the concessionaire, Royal Elk Park Management, 831-245-6891.",
+  "WEBSITE: https://www.fs.usda.gov/r05/eldorado -> https://www.fs.usda.gov/r05/eldorado/recreation/wench-creek-campground (keep the recreation.gov link).",
+  "FIT: catalog permits RV and Trailer on the singles; posted driveway lengths are 0 except one 35 ft, so no max_rig_ft."
+ ]
+}

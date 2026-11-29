@@ -1,0 +1,51 @@
+{
+ "id": 12019,
+ "checked": "2026-11-29",
+ "sources": [
+  "NPS campgrounds API developer.nps.gov/api/v1/campgrounds?parkCode=deva, 'Wildrose Campground' (the data behind https://www.nps.gov/deva/planyourvisit/wildrose-campground.htm; read 2026-11-29): '***No Potable Water Available in the Wildrose Area. Closest available water ~31 miles north at Stovepipe Wells, CA. First-come, first-served campground with no additional fee, high in the Panamint Mountains. Located at an elevation of 4100 ft / 1250 meters. No water. No hook-ups available. Generators allowed 7am - 7pm. This area is prone to high winds. Sites are dirt and gravel surrounded by mesquite bushes and rolling hills.'; reservationInfo 'All sites are first-come, first-served.'; fees 'Wildrose Campground is a free. Please pay your park entry fee'; totalSites 23; toilets 'Vault Toilets - year round'; potableWater 'No water'; rvInfo 'The road up to the camp has a 25 foot length restriction. This applies to total length of vehicle with trailer. Any vehicle that can make the steep road trip will fit into the campsites.'; rvMaxLength 25, trailerMaxLength 10; accessRoads 'Paved Roads - All vehicles OK'; operatingHours 'Open year round. First-come, first-served.'; fires 'typically prohibited between June 15 and September 15'; phone 760-786-3200",
+  "https://www.nps.gov/deva/planyourvisit/camping-in-death-valley.htm (last updated September 18, 2025; read 2026-11-29): 'Mahogany Flats Campground, Thorndike Campground, and Wildrose Campground have a length restriction of 25 feet in total length.'; 'The rest of Death Valley National Park has a 30-day per calendar year camping limit.'; 'Fires are prohibited in the summer months or other periods of high fire danger at ... Wildrose Campgrounds.'",
+  "https://www.nps.gov/deva/planyourvisit/conditions.htm (last updated November 25, 2026; read 2026-11-29): open campgrounds list 'Wildrose ( no water )'; CAUTION 'Lower Wildrose Road (aka Trona - Wildrose Road, connects Wildrose to Panamint Valley). No vehicles longer than 25ft. Low clearance vehicles and vehicles with street tires are not recommended.'; 'Upper Wildrose: Winter Closure. Final 1.5 miles after the Charcoal Kilns is closed for snow and ice.' (above the campground)",
+  "Esri World_Imagery 2026-11-29 at 36.2662,-117.1891 (hw 220 m): dirt/gravel loop of ~23 sites with tables on a bench north of Wildrose Road in a dry canyon; no water body; stored pin ~65 m north of the site cluster"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 0, "nightly_high": 0, "currency": "USD", "checked": "2026-11", "note": "Free; the park entrance fee applies."},
+   "source": "NPS campgrounds API fees ('Wildrose Campground is a free. Please pay your park entry fee'), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "platform": "none", "max_stay_nights": 30, "note": "The 30 nights are a park-wide total per calendar year."},
+   "source": "NPS campgrounds API ('All sites are first-come, first-served.'; 0 reservable / 23 first-come) + camping page ('30-day per calendar year camping limit'), read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "NPS campgrounds API operatingHours ('Open year round.') + conditions page (listed open, 2026-11-25), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 23, "max_rig_ft": 25},
+   "source": "NPS campgrounds API (totalSites 23; rvMaxLength 25) + camping page ('25 feet in total length'), read 2026-11-29",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "NPS campgrounds API ('No hook-ups available'), read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false, "showers": false, "dump": false},
+   "source": "NPS campgrounds API (toilets 'Vault Toilets - year round'; potableWater 'No water'; showers 'None'; dumpStation 'No'; '***No Potable Water Available in the Wildrose Area. Closest available water ~31 miles north at Stovepipe Wells'), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Free NPS campground at 4,100 ft in Wildrose Canyon in the Panamint Mountains, Death Valley NP, reached by Emigrant Canyon Road from CA-190. The 25-ft limit covers the whole vehicle with any trailer, and the road up is steep. There is no water in the Wildrose area; the nearest is at Stovepipe Wells, about 31 miles away. Dirt and gravel sites among mesquite, prone to high winds; generators 7am-7pm; fires usually banned mid-June to mid-September. Lower Wildrose Road from Panamint Valley carries a 25-ft limit and a low-clearance caution (November 2026). --Claude",
+ "summary": "NPS API + camping page + road-conditions page (Nov 25, 2026) + imagery read. Free (park entry fee), 23 FCFS sites, year-round, open (no water), 25 ft total length, vault toilets, no potable water (stored true was wrong), 30 nights/yr park-wide. Lower Wildrose Road caution quoted (flag); the main approach is paved Emigrant Canyon Road. Not waterfront kept; pin fine. The old note's 'water seasonal' and 'paved/graded road' claims replaced.",
+ "flags": [
+  "ACCESS (reviewer, not a drop): conditions page 2026-11-25 'Lower Wildrose Road (aka Trona - Wildrose Road, connects Wildrose to Panamint Valley). No vehicles longer than 25ft. Low clearance vehicles and vehicles with street tires are not recommended.' This is the southern/western approach only. NPS directions name the main route 'From CA190 take Emigrant Canyon Road', and the API says 'Paved Roads - All vehicles OK' and 'The road up to the camp has a 25 foot length restriction ... Any vehicle that can make the steep road trip will fit into the campsites.' A 23-ft motorhome is within the 25-ft total; keep with the caveat in the note.",
+  "FACILITIES CORRECTED: potable_water true -> false. NPS '***No Potable Water Available in the Wildrose Area. Closest available water ~31 miles north at Stovepipe Wells' and the conditions page 'Wildrose ( no water )'.",
+  "FIT: trailerMaxLength 10 in the NPS API (trailer rigs), rvMaxLength 25 total - a 23-ft motorhome fits.",
+  "WEBSITE: https://www.nps.gov/deva/planyourvisit/camping-in-death-valley.htm -> https://www.nps.gov/deva/planyourvisit/wildrose-campground.htm (the campground's own page). PHONE 760-786-3200 kept.",
+  "PIN: stored 36.26640,-117.18790 sits ~65 m north of the site loop on imagery; the NPS API point (36.26594,-117.19033) is ~225 m W at the entrance road. Not moved."
+ ]
+}
