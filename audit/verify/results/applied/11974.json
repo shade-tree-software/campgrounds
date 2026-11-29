@@ -1,0 +1,48 @@
+{
+ "id": 11974,
+ "checked": "2026-11-29",
+ "sources": [
+  "NPS API developer.nps.gov campgrounds?parkCode=seki, 'Sunset Campground' (url https://www.nps.gov/seki/planyourvisit/sunset.htm, whose body is script-loaded from the same record; read 2026-11-29): 'All sites are reservation only.'; 'Individual site reservations can be made up to one month in advance.'; 'located near Grant Grove Village in an open stand of evergreens'; campsites totalSites 158, group 2, electricalHookups 0; amenities 'Flush Toilets - seasonal', potableWater 'Yes - seasonal', dumpStation 'No', showers 'None'; fees 'Tent or RV Sites' $32.00 'valid for up to six people', Group Sites A & B $60, Senior/Access $16; operatingHours 'generally open from late May through the week following Labor Day', exception 'Fall/Winter Closure -- Dates Subject to Change' 2026-09-08..2027-05-25; rvInfo 'Allowed, length varies by site. The campground has no hookups or dump stations. The nearest dump stations (summer only) are located at Dorst Creek Campground (when open) ... or Princess Campground (Hwy 180 at Hume Lake Junction)'; rvMaxLength 30, trailerMaxLength 30; 'Sites 26 and 116 are accessible'; directions 'directly across from Kings Canyon Visitor Center'; lat 36.73737 lng -118.96518; phone 5595653341",
+  "NPS API alerts?parkCode=seki (read 2026-11-29): no Sunset or Grant Grove campground closure; winter closures of Hwy 180 east of Hume Lake Road, Mineral King Road, side roads; prescribed-burn trail closures near Grant Grove",
+  "recreation.gov campground 234752 'SUNSET CAMPGROUND (CA)' (read 2026-11-29): rules maxStay 14 nights, reservationWindow 1 Months, reservationCutOff 0; rates Peak Season 2027-05-26..2027-09-07 RV/STANDARD NONELECTRIC $32, group $60; notice 'maximum of 6 people per campsite'; notice 'Vehicles longer than 22 feet (including trailers) are not advised between Potwisha Campground and the Giant Forest Museum'; directions via HWY 180 east from Fresno; availability 2027-06 all NYR",
+  "recreation.gov public campsite catalog for 234752 (read 2026-11-29): 149 sites - 85 STANDARD NONELECTRIC, 8 RV NONELECTRIC, 54 TENT ONLY, 2 GROUP TENT ONLY, all reservable; RV max_length up to 47 ft (070), 43 ft (004, 071, 155), 42 ft (069), 39 ft (005, 067); 25 RV-permitted sites at 23 ft or more"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 32, "nightly_high": 32, "currency": "USD", "extra_person": {"max_people": 6}, "checked": "2026-11"},
+   "source": "NPS API fees ('Tent or RV Sites' $32.00, 'valid for up to six people') + rec.gov Peak Season 2027 $32, read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 156, "max_rig_ft": 47},
+   "source": "NPS API (totalSites 158 incl. 2 group) + rec.gov catalog (RV max_length 47 ft at site 070); NPS rvMaxLength 30 (flagged), read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": true, "dump": false},
+   "source": "NPS API amenities ('Flush Toilets - seasonal', potableWater 'Yes - seasonal', dumpStation 'No') and rvInfo ('no hookups or dump stations'), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "never", "max_stay_nights": 14, "note": "Individual sites book up to one month ahead; group sites up to four months."},
+   "source": "NPS API ('All sites are reservation only.', one-month window) + rec.gov rules (maxStay 14, reservationWindow 1 Month); catalog: every site reservable, read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "05-26", "closes": "09-07"},
+   "source": "rec.gov Peak Season 2027-05-26..2027-09-07 + NPS closure 2026-09-08..2027-05-25 ('late May through the week following Labor Day'), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "In Grant Grove Village, Kings Canyon NP, across Hwy 180 from the Kings Canyon Visitor Center, in an open stand of evergreens. Two group tent sites. Dates shift with Memorial Day and Labor Day. No dump station; the nearest (summer only) are at Princess Campground at the Hume Lake junction and Dorst Creek. Vehicles over 22 ft are not advised on the Generals Highway between Potwisha and the Giant Forest Museum; reach Grant Grove on Hwy 180 from Fresno. Accessible sites 26 and 116. --Claude",
+ "summary": "NPS API + rec.gov listing/rules/rates/catalog read. $32, reservation only on recreation.gov (fcfs never, 1-month window, 14 nights), 156 individual sites, flush toilets, seasonal water, NO dump (the old note's 'dump station in the village' was wrong), season late May to the week after Labor Day. Not waterfront unchanged (no water).",
+ "flags": [
+  "FACILITIES: old note said 'dump station in the village'; NPS: 'The campground has no hookups or dump stations' and dumpStation 'No'. Stored dump false was right; note corrected.",
+  "SITES CONFLICT: NPS rvMaxLength/trailerMaxLength 30; the rec.gov catalog posts RV max_length 47 (070), 43 (004, 071, 155), 42 (069), 39 (005, 067). Wrote 47 per rec.gov (AWH: trust rec.gov over agency pages); reviewer may prefer 30. Count: NPS 156 individual + 2 group; the rec.gov catalog lists only 147 individual (54 of them tent-only, where NPS says tentOnly 0). Wrote 156.",
+  "BOOKING: fcfs never - NPS 'All sites are reservation only.'",
+  "ROUTE: rec.gov notice 'Vehicles longer than 22 feet (including trailers) are not advised between Potwisha Campground and the Giant Forest Museum' - that is the Generals Highway south of the campground, not the Hwy 180 approach from Fresno; not a drop, caveat in the note.",
+  "PIN (under 250 m): stored 36.73760,-118.96400 is ~230 m E of the catalog site centroid 36.73684,-118.96644; NPS point 36.73737,-118.96518. Optional move.",
+  "WEBSITE (optional): https://www.nps.gov/seki/planyourvisit/campgrounds.htm -> https://www.nps.gov/seki/planyourvisit/sunset.htm (keep the rec.gov line). Phone 559-565-3341 matches NPS.",
+  "STATUS: open seasonally; no closure alert. Winter closure 2026-09-08..2027-05-25 is seasonal."
+ ]
+}
