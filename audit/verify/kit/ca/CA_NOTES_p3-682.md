@@ -1,0 +1,12 @@
+# CA p3-682 notes
+- 11875 done: lakefront kept (shore flat at full pool), pin in water -> 40.8429,-122.3529, fees 0/15 seasonal, year_round, phone 275-1587
+- 13287 done: confirmed free FCFS; phone 760-932-7070; pin kept (elev match); Upper Virginia Creek lead
+- 13655 done: confirmed; creekside -> not waterfront recommended (not-to-scale map, canopy); phone 760-932-5440
+- 11947 done: FCFS (not reservable), pin move 730m, phone 775-882-2766, not waterfront kept
+- 11883 done: phone 530-398-4391, max_rig cleared, not waterfront
+- 11867 done: riverview kept (17 m above), max_rig cleared, water non-potable
+- 11877 done: lakefront kept re-measured, fee 30->32, FCFS, season 04-01..10-31
+- 13689 done: TEMP CLOSED 2026 fire; max 28; FCFS some_sites
+- 12161 done: 97 sites, flush toilets, all reserved peak 2026
+- 11815 done: TEMP CLOSED storm 2026-11-23; fees 45/50; dump true; 126 sites
+- 11887 done: TEMP CLOSED; creekside->not waterfront rec; phone 831-385-5434

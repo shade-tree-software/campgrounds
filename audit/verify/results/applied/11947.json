@@ -1,0 +1,55 @@
+{
+ "id": 11947,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.fs.usda.gov/r04/humboldt-toiyabe/recreation/markleeville-campground (read 2026-11-29): 'Site Closed' (seasonal); 'situated near Markleeville Creek and the East Fork Carson River. This is a quaint, small campground offering 9 campsites available on a first-come, first-served basis.'; 'camping for tents and small RV (less than 24 ft in length)'; 'Seasons of Use: April - September, as weather and conditions allow'; 'No RV's longer than 24 feet.'; 'Overnight Use: Single Site: $18 per night / Per Day: $26 Single/$6 Extra Vehicle.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; lat/long 38.6977,-119.7764",
+  "https://www.recreation.gov/api/camps/campgrounds/10291477 + /rates (read 2026-11-29): facility 'Markleeville', phone 760-932-7070; notice 'suitable for tent camping and rigs no larger than 24 ft ... vault toilets, garbage collection and bear boxes. At this time there is no potable water. Campground is open mid April to beginning of September.'; rules scanAndPay=1; rate table 'First-come, First-served Season' 2026-04-23..2026-09-27 {'WalkInS&PStandard': 26}",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10291477 (read 2026-11-29): 9 sites, all STANDARD NONELECTRIC, Overnight; site points 38.6971-38.6982, -119.7737..-119.7741; site photos 3, 4, 8",
+  "https://www.fs.usda.gov/r04/humboldt-toiyabe/offices/carson-ranger-district (read 2026-11-29): 775-882-2766",
+  "Esri World_Imagery at 38.6975,-119.7741 (110 m frame) with rec.gov site points + USGS 3DEP spot heights: one small dirt loop off the highway east of Markleeville Creek; the creek runs ~35-45 m west of sites 3, 4 and 8 through a dense willow/aspen strip"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 26,
+    "nightly_high": 26,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {"included": 1, "amount": 6, "per": "night"},
+    "note": "Paid by Scan & Pay on site. The forest page also still shows an older $18 single-site line beside $26."
+   },
+   "source": "recreation.gov rate table 10291477 (FCFS season 2026, WalkInS&PStandard $26) + FS page ('$26 Single/$6 Extra Vehicle'), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 9, "max_rig_ft": 24},
+   "source": "FS page ('9 campsites'; 'No RV's longer than 24 feet') + rec.gov catalog (9 sites), read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "FS page ('Vault toilet(s)'; 'Potable water is not available') + rec.gov notice, read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "note": "Mid-April to September, as weather allows; recreation.gov's notice says open to the beginning of September, its fee season runs to late September."},
+   "source": "FS page ('April - September, as weather and conditions allow') + rec.gov notice ('open mid April to beginning of September') + rec.gov FCFS rate season 04-23..09-27, read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "note": "Not reservable online: recreation.gov lists it for Scan & Pay only."},
+   "source": "FS page ('available on a first-come, first-served basis') + rec.gov (rate table 'First-come, First-served Season', scanAndPay, reservable none), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Humboldt-Toiyabe NF (Carson RD) campground on Hwy 89 just northeast of the town of Markleeville, beside Markleeville Creek near its meeting with the East Fork Carson River. Bear lockers and garbage service. --Claude",
+ "summary": "FS page + rec.gov read. 9 FCFS Scan & Pay sites (stored 'reservable' was wrong), $26 + $6 extra vehicle, 24-ft limit (23-ft rig fits), vault toilets, no potable water, mid-Apr to Sep. Pin moved ~730 m to the site loop. Not waterfront kept (creek behind a willow/aspen screen, unmeasurable). Phone added; website made specific.",
+ "flags": [
+  "BOOKING CORRECTION: stored reservable true -> false / fcfs always (rec.gov lists only an FCFS Scan & Pay rate; FS says first-come, first-served).",
+  "PIN MOVE (~730 m): 38.69300,-119.78050 (south side of Markleeville town) -> 38.6975,-119.7740 (centre of the rec.gov site points, sites 1-9 at 38.6971-38.6982,-119.7737..-119.7741). FS/rec.gov facility point 38.6977,-119.7764 sits ~210 m west in an open meadow across the creek - not the loop.",
+  "PHONE: empty -> 775-882-2766 (Carson Ranger District, FS office page). rec.gov's facility phone 760-932-7070 is the Bridgeport RD.",
+  "WEBSITE: 'https://www.fs.usda.gov/r05/htnf' (generic, retired r05 path) -> 'https://www.fs.usda.gov/r04/humboldt-toiyabe/recreation/markleeville-campground' + keep 'https://www.recreation.gov/camping/campgrounds/10291477'.",
+  "WATERFRONT kept not waterfront: sites 3, 4 and 8 (all sold nightly, FCFS) sit ~35-45 m east of Markleeville Creek and only ~2 m above it on 3DEP, but a continuous willow/aspen/pine strip screens the channel on imagery and in the rec.gov site-4 photo; creekside is plausible but unproven under canopy.",
+  "FEE CONFLICT (minor): FS page shows both 'Single Site: $18 per night' and '$26 Single'; wrote rec.gov's $26."
+ ]
+}
