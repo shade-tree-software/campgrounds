@@ -1,0 +1,43 @@
+{
+ "id": 11891,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.fs.usda.gov/r05/tahoe/recreation/north-fork-campground (last updated October 16, 2026; read 2026-11-29): 'Site Closed'; 'North Fork Campground is located near a beautiful creek ... There is a great swimming hole at the end of the campground.'; 'Number of sites: 17 / Limited space for trailers'; 'Typically operates from Memorial Day to Labor Day'; 'Peak Season (Summer): Single Site: $24 per night / Additional Vehicle Fee: $5 per vehicle per night / Non-Peak Season (October - May): No Fee'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; Latitude 39.271456 Longitude -120.65805",
+  "https://www.recreation.gov/api/camps/campgrounds/234587 + /rates + /api/search/campsites?fq=asset_id:234587 (read 2026-11-29): 'NORTH FORK (CA)'; 'Vault toilets and drinking water are provided'; 'near the beautiful creek-sized river'; 'A great swimming hole is located a short walk from the end of the campground, on the river.'; amenities incl. 'Drinking Water', 'Waterfront Sites'; extra-vehicle notice '$5 vehicle fee per day for the second vehicle'; 2026 Peak 05-21..10-15 and 2027 Peak 05-21..09-30 $24 (STANDARD and TENT ONLY); catalog 16 sites (002-017): 12 reservable STANDARD (RV/Tent/Trailer), 2 reservable TENT ONLY (005, 006), 2 non-reservable STANDARD (016, 017); back-in gravel driveways 32-60 ft; 'Proximity to Water: Riverfront' on 002, 003, 004, 007 (and tent 005, 006)",
+  "Esri World_Imagery at 39.2705,-120.6580 with the rec.gov site points (hw 120 m, read 2026-11-29): continuous conifer canopy; river not visible",
+  "USGS 3DEP (epqs.nationalmap.gov) transects west from sites 003 and 007 (read 2026-11-29): site 003 1444 m, lowest point 1439 m ~40-50 m W; site 007 1440.6 m, 1438.7 m ~40 m W"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 24, "nightly_high": 24, "currency": "USD", "checked": "2026-11",
+              "extra_vehicle": {"included": 1, "amount": 5, "per": "night"}},
+   "source": "recreation.gov 234587 rates (2026/2027 Peak $24) + FS page ('Single Site: $24 per night / Additional Vehicle Fee: $5 per vehicle per night'), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "fcfs": "some_sites", "note": "Sites 016 and 017 are first-come; the rest book on recreation.gov."},
+   "source": "recreation.gov catalog (14 reservable, 016 and 017 non-reservable), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 17, "max_rig_ft": 60, "note": "Back-in gravel driveways of 32-60 ft on the 14 RV sites; two sites are tent-only. The FS page says space for trailers is limited."},
+   "source": "FS page ('Number of sites: 17'; 'Limited space for trailers') + recreation.gov catalog (Driveway Length 32-60 ft), read 2026-11-29",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov catalog (all STANDARD/TENT ONLY NONELECTRIC; no hookup attributes), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Tahoe NF campground under cedar, pine and fir beside the North Fork of the North Fork American River, ~6.5 mi down Texas Hill Rd from I-80's Emigrant Gap exit; a swimming hole lies a short walk from the end of the campground. The FS page says space for trailers is limited. Typically open Memorial Day to Labor Day; fee-free October to May. Remote, no cell service. --Claude",
+ "summary": "FS page (Oct 2026) + rec.gov 234587 + imagery + 3DEP read. $24 confirmed, extra vehicle $5 added; 17 sites (FS), 14 RV sites on rec.gov with 32-60 ft back-in driveways, 016/017 first-come; no hookups. Water conflict (FS no / rec.gov yes) flagged, stored true left. FS 'Site Closed' now (off-season). Not waterfront kept; creekside lead on 002-004/007.",
+ "flags": [
+  "WATERFRONT: not waterfront kept, creekside LEAD. rec.gov tags 002, 003, 004, 007 (RV) and 005, 006 (tent) 'Riverfront', and the amenities list 'Waterfront Sites'; the stream is 'creek-sized' (FS 'near a beautiful creek'), so creekside is the only candidate value. Continuous conifer canopy hides the channel; 3DEP puts the low line ~40-50 m W of sites 003/007, only 2-4.5 m below them. Rec.gov tags under unbroken canopy at 40 m+ do not earn the value (p3-590), and the swimming hole is 'a short walk from the end of the campground' - so not earned. Replacement evidence: 'rec.gov tags 002-007 Riverfront; continuous canopy, 3DEP channel ~40-50 m W of 003/007 (2-4.5 m below) -> not earned under canopy, not waterfront (creekside lead)'.",
+  "FIT: FS 'Limited space for trailers' singles this campground out, but rec.gov posts back-in gravel driveways of 32-60 ft on every RV site (a stated length outranks the wording) -> kept, wording in the note.",
+  "FACILITIES conflict: FS 'Potable water is not available at this site.' vs rec.gov 'Vault toilets and drinking water are provided' (amenities 'Drinking Water', 'Water Spigot'). Stored potable_water true left (AWH: trust rec.gov); reviewer may clear it.",
+  "SEASON: not written. FS 'Typically operates from Memorial Day to Labor Day' and 'Non-Peak Season (October - May): No Fee'; rec.gov fee season 2026-05-21..10-15, 2027-05-21..09-30. FS banner 'Site Closed' now - seasonal, not a status.",
+  "COUNT: 15 -> 17 (FS). rec.gov catalog lists 16 (002-017; no 001).",
+  "PIN fine: stored 39.27147,-120.65812 = rec.gov/FS point, ~60 m N of site 002."
+ ]
+}

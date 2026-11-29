@@ -1,0 +1,11 @@
+- 13690 Nira: DROP cand (small RVs under 20 ft), temp closed 11/19/26, 2, phone->820-500-1099
+- 11871 Norcross: free FCFS; creekside -> not waterfront rec; horse camp layout flag; phone added
+- 11868 Nordheimer: $8 FCFS 12 sites year-round; riverview kept; pin 320 m -> FS; access warning 'larger RVs and trailers not recommended'
+- 11891 North Fork Tahoe: $24, 17 sites, creekside lead, water conflict
+- 13693 North Fork Stony: $5 FCFS confirmed, OHV flag, FS website add
+- 14931 Northshore PG&E: $25, 29 sites, Google 4.4/45, lakeview kept, spurs 30-80
+- 11949 Northwind: $10 FCFS (no rec.gov), extra veh $5, phone/website add, season Memorial-mid Oct unwritten
+- 11870 Oak Bottom: $10 +$5, 25 sites (3 tent), water under repair note, phone add
+- 12216 Oak Flat Angeles: $20 +$5, 20 sites, max RV 22 flag, year-round, phone/web add, pin suggest FS pt
+- 11856 Oak Flat Pillsbury (PG&E): lakefront->lakeview recommend, $10/$5 FCFS, Google 4.3/37, phone 707-743-1513, website add PG&E
+- 13631 Oak Park Ventura: $40/42, 30A W/E, 14 max, 180 days; NEW engine reserveparks.venturacounty.gov shows Min 1 night (old 2-night min gone); old itinio via Wayback 2026-01-04; fee PDF unread; dump closed, construction late 2026

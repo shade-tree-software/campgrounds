@@ -1,0 +1,56 @@
+{
+ "id": 13690,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.fs.usda.gov/r05/lospadres/recreation/nira-campground (read 2026-11-29): 'Site Temporarily Closed / 11/19/26: Temporarily closed due to weather and public safety until further notice.'; 'While tent camping is best enjoyed in this cozy campground, there is room for small RVs under 20 feet.'; 'This campground is managed by Camp Los Padres for the Forest Service. Nine (9) sites are now on the reservation system ... Three (3) are on a first-come, first- serve basis. Cash only for first-come, first-serve campsites.'; 'Nira has 12 campsites ... Sites 1-3 are tent and car camping sites only (no RVs due to size restrictions). Hookups are not available and there is no drinking water available at this site.'; 'one dumpster ... two vault toilets'; 'There is a 14-day stay limit.'; 'Single Site: $30 per night / Additional Weekend or Holiday Fee: $2 per night'; '$10/ extra vehicle fee'; Santa Lucia Ranger District Office 805-925-9538; Latitude 34.7704833 Longitude -119.9377705",
+  "https://www.recreation.gov/api/camps/campgrounds/273871 + /rates + /api/search/campsites?fq=asset_id:273871 (read 2026-11-29): 'NIRA CAMPGROUND'; 'there is room for small RVs under 20 feet'; notice 'Camp Los Padres manages this campground ... call 820-500-1099'; 'Each campsite allows up to 8 people and 2 vehicles. Additional vehicles are $10 per vehicle per night'; rules minWeekendStay 2, minHolidayWeekendStay 3, reservationCutOff 4; rate tables 2026 and 2027 'PeakSTANDARD NONELECTRIC' $32 all year; catalog 12 STANDARD NONELECTRIC sites, 9 reservable permitting RV/Tent/Trailer, 3 non-reservable permitting Tent/Trailer only, 'Max Vehicle Length' 24 on every site",
+  "https://www.fs.usda.gov/r05/lospadres/alerts + /alerts/santa-lucia-ranger-district-storm-damage-recovery-0 (read 2026-11-29): order 05-07-53-26-06 closes Cerro Alto sites 5-7, Wagon Flat, Brookshire and Colson Canyon Rd - not Nira or Sunset Valley Rd",
+  "Esri World_Imagery at 34.77048,-119.93777 (hw 180 m, read 2026-11-29): spur pull-outs under oaks at the pin; a pale dry wash along the north and east edges, no water visible"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 32, "nightly_high": 32, "currency": "USD", "checked": "2026-11",
+              "extra_vehicle": {"included": 2, "amount": 10, "per": "night"}},
+   "source": "recreation.gov 273871 rates (2026 and 2027 'PeakSTANDARD NONELECTRIC' $32 all year; the RV-permitted sites are the 9 reservable ones) + notice ('2 vehicles. Additional vehicles are $10 per vehicle per night'), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "fcfs": "some_sites", "max_stay_nights": 14,
+              "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+              "note": "Nine sites book on recreation.gov; sites 1-3 are first-come (cash only) and are tent/car sites."},
+   "source": "FS page ('Nine (9) sites are now on the reservation system ... Three (3) are on a first-come, first- serve basis'; '14-day stay limit') + recreation.gov 273871 rules (minWeekendStay 2, minHolidayWeekendStay 3), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 12, "max_rig_ft": null, "note": "FS and recreation.gov: room only for small RVs under 20 feet; sites 1-3 are tent and car sites. The recreation.gov catalog's uniform 24 ft is a placeholder against that wording."},
+   "source": "FS page + recreation.gov description ('there is room for small RVs under 20 feet'; 'Nira has 12 campsites'), read 2026-11-29",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "FS page ('Hookups are not available') + recreation.gov catalog (all 12 STANDARD NONELECTRIC), read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "FS page ('two vault toilets'; 'no drinking water available at this site'), read 2026-11-29",
+   "method": "manual"
+  },
+  "status": {
+   "values": {"operating": "temporarily_closed", "reopens": "until further notice", "note": "FS 11/19/26: temporarily closed due to weather and public safety until further notice."},
+   "source": "https://www.fs.usda.gov/r05/lospadres/recreation/nira-campground banner, read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Small Los Padres NF campground run by Camp Los Padres, in an oak grove on Manzana Creek at the end of Sunset Valley Road above Davy Brown; trailhead for the Manzana Creek Trail into the San Rafael Wilderness ($10 trailhead parking). Manzana Creek runs mostly dry here. FS: 'there is room for small RVs under 20 feet', so a 23-ft rig is over that posting. No cell service; stores and gas are 25 minutes away in Los Olivos. --Claude",
+ "summary": "FS page + rec.gov 273871 + forest alerts + imagery read. DROP CANDIDATE: FS and rec.gov both say 'room for small RVs under 20 feet' (catalog's 24 ft is a placeholder). Temporarily closed 11/19/26 (weather, until further notice). Fees $30 -> $32 (rec.gov all year; FS $30 + $2 weekend); 12 sites, 9 reservable, 3 FCFS tent/car; 2/3-night weekend/holiday minimums; 14-night max; extra vehicle $10. Not waterfront kept. Pin fine.",
+ "flags": [
+  "DROP CANDIDATE - FIT: FS page and rec.gov description: 'While tent camping is best enjoyed in this cozy campground, there is room for small RVs under 20 feet.' and 'Sites 1-3 are tent and car camping sites only (no RVs due to size restrictions).' The rec.gov catalog's 'Max Vehicle Length' 24 on all 12 sites (the basis of the stored inclusion_evidence and note '24 ft, so a 23-ft rig only just fits') is a uniform value contradicted by the agency's own wording. Stored max_rig_ft 24 cleared.",
+  "STATUS: FS banner '11/19/26: Temporarily closed due to weather and public safety until further notice.' -> status temporarily_closed (reopens 'until further notice'). Not in the Santa Lucia storm-damage order 05-07-53-26-06.",
+  "FEES: FS page 'Single Site: $30 per night / Additional Weekend or Holiday Fee: $2 per night'; rec.gov rate tables 2026/2027 charge $32 every night -> wrote rec.gov $32/$32 (stored $30/$30).",
+  "PHONE: stored 805-434-1996 (rec.gov's facility phone field) -> 820-500-1099 (rec.gov notice: 'Camp Los Padres manages this campground ... call 820-500-1099'). FS district office: 805-925-9538.",
+  "WEBSITE: https://www.recreation.gov/camping/campgrounds/273871 -> https://www.fs.usda.gov/r05/lospadres/recreation/nira-campground\\nhttps://www.recreation.gov/camping/campgrounds/273871",
+  "WATERFRONT: not waterfront kept. FS/rec.gov say Manzana Creek 'runs alongside the campground' (swimming, fishing), but imagery shows a pale dry wash along the north/east edges with no water, and the sites sit under oaks; no site tied to flowing water -> no creekside.",
+  "PIN fine: stored 34.7705,-119.9375 vs FS 34.77048,-119.93777 (~25 m), on the spur pull-outs."
+ ]
+}
