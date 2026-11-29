@@ -1,0 +1,12 @@
+# p3-681 notes
+- 12104 Loganville: done; DROP cand (rec.gov all 19 sites TENT ONLY); $24; not wf kept
+- 12123 Long Point: done; lakefront kept (033/034/037); pin 270m W; $36
+- 13652 Long Ravine: done; fees confirmed via Wayback (TLS expired); pin at launch lot; not wf kept
+- 12203 Lookout: done; DROP cand? rec.gov 'low clearance vehicles are not recommended'; 2 sites fit (11,14); phone -> 775-882-2766
+- 11660 Los Banos Creek: done; lakefront kept (beach row, no site numbers mapped); potable->false; reopened 2026-09-30, lake extremely low; phone ''->209-826-1197
+- 14929 Lower Blue Lake: done; lakefront kept sites 3-6; $27; Google 4.6/73; phone ''->(530) 314-8278 text only
+- 11907 Lower Bucks: done; DROP cand PG&E 'Small RVs up to 20 feet' + native road warning; ownership federal->private? ; vault->false
+- 12315 Lower Hunting Creek: done; DROP cand 2WD-not-recommended north entrance; OHV flag; website -> rec.gov gateway 10004005; BLM page Access Denied
+- 12073 Lower Jones Valley: done; WATERFRONT DOWN lakeview->not waterfront (~210-230 m from full pool, canopy); FS $26/$56 vs rec.gov 30/51 flagged; +$12 vehicle
+- 12199 Lower Little Truckee: done; WATERFRONT riverfront->creekside (010-012); potable conflict unwritten; +$10 vehicle; phone ''->530-994-3401; website fix
+- 11917 Lower Rush Creek: done; free FCFS 14d; 22-ft trailer limit passes; pin opt move ->41.29333,-120.87806; phone ''->530-299-3215; Google 4.5/24

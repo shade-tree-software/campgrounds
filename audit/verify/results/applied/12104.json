@@ -1,0 +1,49 @@
+{
+ "id": 12104,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.fs.usda.gov/r05/tahoe/recreation/loganville-campground (last updated October 16, 2026; read 2026-11-29): 'Site Closed' (seasonal); 'Loganville Campground is located on the North Yuba River along Hwy 49. There are 19 campsites with vault toilets and piped water.'; 'Seasons of Use May 23 - October 15'; 'Operational Hours Typically stays open from Memorial Day to Labor Day'; 'Single Site: $24 per night / Additional Vehicle Fee: $5 per vehicle per night'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; Latitude 39.565884 Longitude -120.662064",
+  "recreation.gov campground 234541 'LOGANVILLE' (read 2026-11-29): 'The campground offers several single-family sites, all of which are designated for tent camping only. ... Vault toilets and drinking water are provided.'; 'two loops situated in a scenic, dense forest'; directions 'across from the Loganville RV Dump Station'; notices 'Utility hookups and showers are not available', '$5 additional vehicle fee', Yuba River Ranger District (530) 288-3231; rules maxStay 14, reservationCutOff 4; rates 2027 Peak 06-07..10-15 and Non-Peak 10-16..10-31 'TENT ONLY NONELECTRIC' $24",
+  "recreation.gov campsite catalog 234541 via the public search API (read 2026-11-29): 19 sites, every one 'TENT ONLY NONELECTRIC' with permitted equipment 'Tent' only; 17 reservable, 2 first-come (02, 17); back-in driveways 12-50 ft (Max Vehicle Length 10-40)",
+  "https://www.fs.usda.gov/r05/tahoe/alerts (read 2026-11-29): no alert for Loganville or Hwy 49 near Sierra City",
+  "Esri World_Imagery with the catalog site points (read 2026-11-29): two loops under dense conifer; the North Yuba River runs ~90-130 m SW of the nearest sites (09, 14) through forest; Hwy 49 passes to the NE"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 24, "nightly_high": 24, "currency": "USD", "checked": "2026-11",
+     "extra_vehicle": {"included": 1, "amount": 5, "per": "night"}},
+   "source": "FS page ('Single Site: $24 per night / Additional Vehicle Fee: $5 per vehicle per night') + recreation.gov 2027 rate $24, read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 19, "max_rig_ft": null},
+   "source": "FS page ('19 campsites') + recreation.gov catalog 234541 (19 sites, all TENT ONLY, permitted equipment Tent only - no RV length to record), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14},
+   "source": "recreation.gov 234541 catalog (17 reservable, 2 first-come) + rules maxStay 14, read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "dump": true},
+   "source": "FS page ('Vault toilet(s)') + recreation.gov 234541 (amenities 'Vault Toilets', 'Dump Station'; directions 'across from the Loganville RV Dump Station'), read 2026-11-29",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov 234541 notice 'Utility hookups and showers are not available' + catalog (all TENT ONLY NONELECTRIC), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Tahoe NF (Yuba River RD) campground in two loops under dense forest off Hwy 49 about 1.5 miles west of Sierra City, near the North Yuba River; the Loganville RV dump station is across the highway. Recreation.gov designates every site tent-only. --Claude",
+ "summary": "FS page + rec.gov listing/catalog/rates + Tahoe alerts + imagery read. $24 (+$5 extra vehicle), 19 sites (17 reservable, 2 first-come), vault toilets, dump across the highway, no hookups; season May 23-Oct 15 (seasonally closed now). DROP CANDIDATE: rec.gov types all 19 sites TENT ONLY with only 'Tent' permitted. Not waterfront kept. Pin fine.",
+ "flags": [
+  "CRITERIA / DROP CANDIDATE: recreation.gov says 'The campground offers several single-family sites, all of which are designated for tent camping only.' and its catalog types all 19 sites 'TENT ONLY NONELECTRIC' with permitted equipment 'Tent' only (no RV, trailer or motorhome type), although the back-in driveways run 12-50 ft and the FS page says nothing about tents only. The stored inclusion_evidence ('drive-in back-in sites, max vehicle 23-28 ft ... fitting a 23-ft rig') ignores the tent-only designation. Per the p3-211 rule (a site typed TENT ONLY on recreation.gov is a drop candidate) every site here is tent-only - AWH decides. max_rig_ft (derived 28) cleared: no site permits an RV.",
+  "WATER: conflicting - FS description 'vault toilets and piped water' but FS facility line 'Potable water is not available at this site.'; recreation.gov 'Vault toilets and drinking water are provided' with amenities 'Drinking Water', 'Water Spigot'. potable_water not written.",
+  "SEASON: stored season is manual (opens 05-23, no close). FS 'Seasons of Use May 23 - October 15'; rec.gov 2027 rate periods 06-07..10-31. Not overwritten (manual) - closes 10-15 could be added by hand.",
+  "WEBSITE: https://www.recreation.gov/camping/campgrounds/234541 -> https://www.fs.usda.gov/r05/tahoe/recreation/loganville-campground\\nhttps://www.recreation.gov/camping/campgrounds/234541",
+  "PHONE: 530-288-3231 kept (Yuba River RD, rec.gov notice); rec.gov facility_phone (530) 478-6253 is the forest office.",
+  "WATERFRONT: not waterfront kept. Evidence correction: the North Yuba River is ~90-130 m SW of the nearest sites (09, 14) through dense forest, not 'across the highway' (Hwy 49 is on the NE side). Replacement evidence: 'rec.gov catalog 234541 site points on Esri: two loops under dense conifer; North Yuba River ~90-130 m SW of sites 09/14 through forest; no site within 50 m over open ground -> not waterfront'."
+ ]
+}
