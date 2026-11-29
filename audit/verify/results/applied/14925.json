@@ -1,0 +1,82 @@
+{
+ "id": 14925,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.willowpointrvpark.com/rates (operator site, RoverPass-built, read 2026-11-29): 'RV Site 52 Daily $50'; 'RV Site 59-62 Daily $50'; 'RV Site 63-64 Pull Through Daily $50'; 'RV-Sites 1-2 Sewer Daily $60'; 'RV Sites 3-15 No Hook Ups Daily $50'; 'RV Sites 33 - 37 Daily $50'; 'RV Sites 53-58 Full Hook Ups Daily $60'; 'Tent-Sites 16 - 32 Daily $40'; 'Tent Sites 38-51 Water Daily $40'",
+  "https://www.willowpointrvpark.com/ (overview/amenities, read 2026-11-29): '1 1st Street, Lakeport, California, 95453'; 'Located within walking distance to historic Lakeport, California on the banks of Clear Lake'; 'It features pull thru, back in 30/50 amp sewer and water hookup sites.'; 'With camping right on the lake, all one has to do is step out in the morning and enjoy the scenic views the lake has to offer.'; amenity list incl. '30 Amps', '50 Amps', 'Community Restrooms', 'Community Showers', 'Dump Station', 'Extended Stay', 'Military Discount', 'Pull-Thru RV Sites', 'Waterfront'; phone tel:+1(707) 262-5896; 15 operator photos (2025): lake shore with tules, rocks and willows, a picnic table with the lake behind trees, no site map",
+  "RoverPass booking API for slug willow-point-rv-and-campground-lakeport-ca (plain HTTP, read 2026-11-29): isBookable true, isRequest true (request-to-book), systemType RRS, advancedMonths 24, phone '+1 707262-5896'; rules 'Check Out time 12:00pm, Check in time 1:00pm', 'Pets are free-Must be on a leash', '3 Guest per site/ Extra Person fee $10', 'Max 2 Tents per camp site allowed, Max 2 cars per site allowed', 'Limited Parking onsite. If you need extra parking for your Boat, Trailer, RV, or Cars you MUST book more than one site.'; one-night quotes for 2026-12-08, 2026-12-12, 2027-01-26, 2027-01-30, 2027-06-08 and 2027-06-12 all open, every RV rate $50 (52, 59-62 amps_30, 63-64 electricity, 3-15 none, 33-37 water) or $60 (1-2 and 53-58: amps_30, electricity, sewer, water), tents $40, min nights 1 on all; cart for site 52 on 2026-12-08: $50 site + RoverPass platform fee $7.50 + tax $6.25 (no park fee line)",
+  "Google Maps 'Willow Point RV Park & Campground', 1 1st St, Lakeport (headless browser under flock, 2026-11-29): 4.1 from 85 reviews; phone 707-245-8338; website willowpointrvpark.com; point 39.04176,-122.91332",
+  "audit/price_research/gateways.py 39.0418,-122.9133 (2026-11-29): 'none within 40 km; nearest: Sacramento 133 km'",
+  "Esri World_Imagery at 39.0418,-122.9133 (hw 220 m) and 39.04135,-122.9125 (hw 110 m), viewed 2026-11-29: the campground fills a small wooded point south of the Lakeport marina/park; dirt loops around a central pond; RVs parked under trees along the loop road; the Clear Lake shore is fringed by a continuous belt of willows/tules, with the nearest units ~15-50 m back through it; the east spit road is open dirt with a shrub fringe and no units on it"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 50,
+    "nightly_high": 60,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_person": {
+     "included": 3,
+     "amount": 10
+    }
+   },
+   "source": "https://www.willowpointrvpark.com/rates + RoverPass booking API quotes (6 dates 2026-12 to 2027-06; '3 Guest per site/ Extra Person fee $10'), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "roverpass",
+    "url": "https://www.roverpass.com/c/willow-point-rv-and-campground-lakeport-ca/booking/",
+    "note": "Request-to-book: the park confirms each online booking. Register at the office on arrival; check-in 1 pm, check-out noon."
+   },
+   "source": "RoverPass booking API (isBookable true, isRequest true; park rules), read 2026-11-29",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://www.willowpointrvpark.com/ ('30/50 amp sewer and water hookup sites'; amenities '30 Amps', '50 Amps', 'Sewer Hookups') + RoverPass rates 1-2 and 53-58 (electricity, sewer, water), read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 64,
+    "pull_through": true
+   },
+   "source": "https://www.willowpointrvpark.com/rates (sites numbered 1-64: 33 RV sites in 52, 59-64, 1-15, 33-37, 53-58; 31 tent sites in 16-32 and 38-51; '63-64 Pull Through'), read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "dump": true
+   },
+   "source": "https://www.willowpointrvpark.com/ amenities ('Community Showers', 'Dump Station'), read 2026-11-29",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {
+    "military": true
+   },
+   "source": "https://www.willowpointrvpark.com/ amenities ('Military Discount'; no amount stated), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "Campground on a small wooded point of Clear Lake's west shore at the south edge of Lakeport, within walking distance of downtown. The shore is fringed with tules and willows, so the sites nearest the water look out through them. Parking is tight: a boat, trailer or second car may need a site of its own. --Claude",
+ "summary": "Operator site + RoverPass engine (6 dates) + Google + imagery read. $50 every RV night (incl. 30-amp sites 59-62) to $60 sewer/full; tent $40; extra person $10 past 3. 64 sites (33 RV), 30/50-amp, pull-throughs, showers, dump; request-to-book on RoverPass. Price gate passes exactly at $50, Google 4.1/85: borderline for the reviewer. Lakeview kept against the operator's 'Waterfront' claim. Phone differs between operator site and Google.",
+ "flags": [
+  "PRICE GATE (borderline, reviewer decides): cheapest RV night a 23-ft rig can book with electric is exactly US$50 (sites 59-62, 30-amp; also 52, 63-64, 3-15 and 33-37 at $50) on every sampled date Dec 2026-Jun 2027; summer peak the same ($50/$60). Cart adds only RoverPass's platform fee ($7.50) and tax, no park fee. Not a Good Sam Park (stored good_sam false); the operator lists a 'Military Discount' with no amount; gateways.py: none within 40 km (Sacramento 133 km). Google Maps 4.1 from 85 reviews (under ~4.5): passes only at the line with mediocre reviews, so a drop candidate for the reviewer under the narrow-pass rule, not an automatic drop.",
+  "WATERFRONT re-audit lead (operator claim vs stored lakeview): the operator says 'camping right on the lake' and lists 'Waterfront'. Imagery shows the shore fringed by a continuous willow/tule belt with the nearest RV units ~15-50 m back through it and no site map to tie numbers to the shore; no site can be named within ~50 m over open ground. Lakeview kept (operator photos show filtered lake views from the grounds).",
+  "PHONE: stored 707-245-8338 is Google's number; the operator's own website and RoverPass listing give (707) 262-5896. Suggest 707-262-5896 (operator-posted), or keep both.",
+  "LONG-STAY: every rate posted is daily; 'Extended Stay' is only an amenity tag; the engine sells every site type by the night with a 1-night minimum. Not long-stay in character; five tests pass.",
+  "PRESENCE: operator website (RoverPass-built) with phone + claimed, bookable RoverPass listing + Google 85 reviews. Passes.",
+  "HOOKUPS: RoverPass tags the hookup rates only 'amps_30'; the operator's overview says '30/50 amp' and lists '50 Amps'. Wrote 50 from the operator's own text.",
+  "PIN fine: stored 39.0418,-122.9133 = Google's point at the office by the marina; the loops are 50-150 m SE on the point.",
+  "FEES NOTE kept (stored manual note of 2026-11-07 not overwritten); proposed wording: 'RV sites $50 a night (no hookups, water only, 30-amp and pull-through), sewer and full-hookup sites $60; tent sites $40. The same rates on every date sampled, December 2026 to June 2027.'"
+ ]
+}
