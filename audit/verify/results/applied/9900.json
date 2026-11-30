@@ -1,0 +1,61 @@
+{
+  "id": 9900,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.fs.usda.gov/r04/dixie/recreation/pine-lake-campground (curl 2026-11-30): status 'Site Closed' (off-season); 'The campground offers 4 group sites and 28 family sites. Accessible vault toilets and drinking water are provided. A well-maintained gravel road leads to the campground, providing good access for cars and RVs alike.'; 'The Pine Lake OHV Trailhead is located next to the campground. ATVs and OHVs are allowed to ingress and egress to all the group sites, the picnic site and into campsites 6, 7, and 8. Street legal OHVs are allowed throughout the campground.'; 'Drinking water (Memorial Day - Labor Day)'; 'Seasons of Use Late May - Late September'; 'Maximum length of stay: 14 days'; 'Single Site: $26 per night Group Site: $80 per night (1-50 people), $140 per night (51-max people)'; 'Contact Phone: (435) 826-5499' (Escalante Interagency Visitor Center)",
+    "https://www.recreation.gov/api/camps/campgrounds/231915 (2026-11-30): facility_phone '801-226-3564'; notices 'A daily fee will be charged and collected at the campground for extra vehicles.' and 'Additional sites are available on a first-come, first-served basis'; rules maxStay 14 'Rolling 30 Days', reservationCutOff 7; rate table Peak Season 2026-05-02..09-30 and 2027-05-28..09-06 'PeakSTANDARD NONELECTRIC': 24",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:231915 (2026-11-30): 32 sites - singles 006-033 (16 reservable: 014-023, 026-028, 030-032; 12 'Not Reservable': 006-013, 024, 025, 029, 033) + 4 group sites; all NONELECTRIC; RV/Trailer max length 30 ft (015 and 017: 35 ft; Clay Creek and Johns Valley groups 20 ft); GIS points per site",
+    "https://www.fs.usda.gov/r04/dixie/alerts (2026-11-30): no alert for Pine Lake, FR 132 or Johns Valley Road",
+    "Esri World_Imagery export with the rec.gov site points plotted (2026-11-30): the loops sit in pine on a bench north-east of the lake; nearest site 006 is ~190 m from the shore across open meadow and the campground road"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 24, "nightly_high": 24, "currency": "USD", "checked": "2026-11",
+                 "note": "Single sites $24 a night on Recreation.gov (the Forest Service page says $26); group sites $68-130. Extra vehicles pay a daily fee collected on site."},
+      "source": "recreation.gov 231915 rates (2026 and 2027 Peak Season STANDARD NONELECTRIC 24) + notice ('A daily fee will be charged and collected at the campground for extra vehicles'); FS page '$26 per night', read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 28, "max_rig_ft": 35,
+                 "note": "28 single sites posted for RVs and trailers to 30 ft (two to 35 ft), plus four group sites."},
+      "source": "FS page ('4 group sites and 28 family sites') + recreation.gov catalog 231915 (max length 30, sites 015/017 35), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov catalog 231915 (all 32 sites NONELECTRIC; no water/sewer hookup attributes) + FS page (no hookups listed), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": true},
+      "source": "FS page ('Drinking water (Memorial Day - Labor Day)'; 'Vault toilets') + recreation.gov amenities, read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"note": "Late May to late September per the Forest Service; drinking water Memorial Day to Labor Day."},
+      "source": "FS page ('Seasons of Use Late May - Late September'; 'Drinking water (Memorial Day - Labor Day)'), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov",
+                 "url": "https://www.recreation.gov/camping/campgrounds/231915",
+                 "fcfs": "some_sites",
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -168},
+                 "max_stay_nights": 14,
+                 "note": "16 single sites and the group sites book on Recreation.gov until 7 days before arrival; sites 6-13, 24, 25, 29 and 33 are first-come."},
+      "source": "recreation.gov 231915 rules (reservationCutOff 7; maxStay 14) + catalog (12 'Not Reservable' sites) + notice ('Additional sites are available on a first-come, first-served basis'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Dixie NF campground (Escalante Ranger District) at about 8,100 ft in ponderosa pine and spruce beside Pine Lake, 5.5 mi up gravel FR 132 off Johns Valley Road, about 30 min NE of Bryce Canyon. A short trail reaches the lake, which is used for canoeing and trout fishing. The Pine Lake OHV Trailhead adjoins the campground; ATVs may ride to the group sites and sites 6-8, and street-legal OHVs throughout. --Claude",
+  "summary": "Verified: 28 single sites (not 17) to 30-35 ft (not 45), 12 first-come; $24 on rec.gov (FS says $26); season late May-late Sept; not waterfront kept (~190 m from the lake); OHV trailhead adjoining flagged; pin 430 m from the site loops.",
+  "flags": [
+    "OHV (flag only, general campground): 'The Pine Lake OHV Trailhead is located next to the campground. ATVs and OHVs are allowed to ingress and egress to all the group sites, the picnic site and into campsites 6, 7, and 8. Street legal OHVs are allowed throughout the campground.' A general Forest Service campground with an OHV side - kept.",
+    "FEE CONFLICT: FS page 'Single Site: $26 per night'; rec.gov rate table 24 for both 2026 and 2027 Peak Season - rec.gov trusted, conflict noted in fees.note.",
+    "SITES: count 17 -> 28 and max_rig_ft 45 -> 35 (rec.gov catalog posts 30 ft on 26 singles, 35 on two). A 23-ft rig fits.",
+    "WATERFRONT: 'not waterfront' kept - nearest site 006 (37.74393,-111.95160) is ~190 m from the shore; FS says 'A short trail leads from the campground to Pine Lake'.",
+    "PIN MOVE >250 m: stored 37.74556,-111.95250 sits at the entrance junction by the Clay Creek group site, ~430 m from the centroid of the 28 single sites (37.74387,-111.94811). Suggested target 37.74390,-111.94900 (between the two single-site loops, by site 030). FS's own lat/long 37.746139,-111.953545 is the entrance/road.",
+    "PHONE (apply.py writes none): stored '' -> 801-226-3564 (rec.gov facility_phone, concessionaire American Land & Leisure) or the FS contact (435) 826-5499 (Escalante Interagency Visitor Center). Websites confirmed.",
+    "STATUS: FS shows 'Site Closed' today - the normal off-season (Seasons of Use late May - late September), no dated closure; no alert on the Dixie alerts page."
+  ]
+}
