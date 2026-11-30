@@ -1,0 +1,49 @@
+{
+ "id": 9964,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/camping/campgrounds/231924 (RIDB facility + notices + rules + rates, read 2026-11-30): 'primarily devoted to group sites, but eight single-family campsites are also available. The five group sites ... flush toilets and drinking water spigots, but electricity and garbage collection service is not available. Roads and parking spurs within the campground are gravel'; 'Located just across W State Road 31 is Huntington Creek'; 'accessible by paved road by all types of passenger vehicles'; notices 'Off-road vehicle use is prohibited within the campground', 'Horses are not allowed within the campground', 'Garbage service is not available'; rules maxConsecutiveStay 14, reservationCutOff 4, no weekend minimum; amenities Drinking Water, Flush Toilets, Vault Toilets; rates Peak Season 2026-05-15..09-06 and 2027-05-15..09-06: STANDARD NONELECTRIC $10, group $40/$50/$75; facility phone 435-384-2372 (Ferron-Price Ranger District)",
+  "recreation.gov campsite catalog 231924 (2026-11-30): 9 sites, all reservable - singles 002 (pull-through, RV/trailer 30 ft), 004 (20 ft, van/tent only), 006 (20 ft), 008 (20 ft); groups 001, 003, 005, 007, 009 (20-30 ft)",
+  "recreation.gov availability (month API, 2026-11-30): May 2027 all four singles 'Available' from 05-15 (inside a ~180-day window); June 2027 singles 'Open' then 'NYR'; groups bookable",
+  "https://www.fs.usda.gov/r04/manti-lasal/recreation/old-folks-flat-group-campground (read 2026-11-30, updated 2025-06-26): 'Typically open mid May-September'; 'Seasons of Use Mid-May - End September'; 'Sites may be booked at Recreation.Gov through the middle of September'; 'Single Site: $10 per night Group Site: $30 - $75 per night'; '4 Single Sites - $10 Per Night 5 Group Sites'; 'ATVs/OHVs are not permitted in this campground'; 'Discount passes do not apply to group sites'; 'Flush toilet(s)'; amenity line 'Potable water is not available at this site' (contradicts its own text 'drinking water spigots'); 'The campsite is 1 mile past Stuart Guard Station and sits on the right hand side of the road'",
+  "Esri World_Imagery 520 m frame with catalog site points + USGS NHD flowlines (2026-11-30): both loops east of SR-31; Huntington Creek runs west of the highway, ~60-100 m from sites 001-003; the NHD lines through the campground are an unnamed side drainage under canopy"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2026-11", "note": "Group sites are $30-75 a night."},
+   "source": "recreation.gov 231924 rates (Peak 2026/2027 STANDARD NONELECTRIC $10) + FS page ('Single Site: $10 per night'), read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 9, "max_rig_ft": 30, "pull_through": true, "note": "Four single sites and five group sites. Only single site 002 (a pull-through) takes a rig over 20 ft; 004, 006 and 008 are about 20 ft. Call the ranger district to confirm fit."},
+   "source": "recreation.gov campsite catalog 231924 + FS page ('4 Single Sites ... 5 Group Sites'), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": true, "note": "No trash service; pack it out."},
+   "source": "recreation.gov 231924 ('flush toilets and drinking water spigots'; amenity 'Drinking Water'; notice 'Garbage service is not available') + FS page text, read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-15", "closes": "09-30", "note": "Recreation.gov bookings run to early September."},
+   "source": "FS page ('Seasons of Use Mid-May - End September') + recreation.gov Peak Season 05-15..09-06, read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/231924", "reserve_until": {"relative_to": "arrival", "offset_hours": -96}, "max_stay_nights": 14},
+   "source": "recreation.gov catalog (all 9 reservable) + availability (May 2027 'Available') + rules (reservationCutOff 4, maxConsecutiveStay 14), read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Manti-La Sal NF campground in Huntington Canyon on the Huntington Canyon Scenic Byway (SR-31), 1 mile past Stuart Guard Station, under spruce and aspen; mostly group sites. Huntington Creek, a Blue Ribbon trout stream, is across the highway. A trail through the campground runs north to Engineer Canyon and south to Stuart Guard Station. No ATVs in the campground and no horses. Paved access. The Forest Service page lists no potable water in one line but drinking-water spigots in its description; call the ranger district to confirm. --Claude",
+ "summary": "Sites 8 -> 9 (4 single + 5 group; '8 single-family' is stale), max 30, pull-through 002. Fit: only one single site (002) over 20 ft - kept under ruling 1 with caveat. Fees $10 confirmed. Season added 05-15..09-30. Booking rec.gov, cutoff 4 days, max 14. Facilities confirmed (water conflict on FS page). Not waterfront confirmed. Pin fine. Phone empty -> 435-384-2372.",
+ "flags": [
+  "FIT (borderline keep, ruling 1): of the four single sites only 002 (39.53985,-111.16011; pull-through, RV/trailer 30 ft, reservable nightly) fits a 23-ft rig; 004 is van/tent 20 ft, 006 and 008 are 20 ft. Groups 001/003/007/009 take 28-30 ft but are group sites. Caveat in sites.note.",
+  "SITES count 8 -> 9: FS '4 Single Sites ... 5 Group Sites' and the catalog (9) agree; the 'eight single-family campsites' line on both pages is stale.",
+  "FACILITIES conflict: FS amenity line 'Potable water is not available at this site' vs FS/rec.gov text 'drinking water spigots' and rec.gov amenity 'Drinking Water' - potable_water kept true; caveat + call line in the note.",
+  "WATERFRONT not waterfront CONFIRMED: Huntington Creek runs west of SR-31, ~60-100 m from sites 001-003 with the highway between; the NHD lines through the campground are an unnamed side drainage under trees (~6-35 m from 004-009), not a named creek.",
+  "PHONE empty -> 435-384-2372 (recreation.gov facility phone; Ferron-Price Ranger District, Ferron). Forest SO 435-636-3500.",
+  "PIN 39.5390,-111.1598 ~111 m from the site centroid 39.53927,-111.15855 - fine.",
+  "OHV: none in the campground ('ATVs/OHVs are not permitted'); FS lists OHV trail riding nearby - flag only."
+ ]
+}
