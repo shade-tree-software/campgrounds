@@ -1,0 +1,58 @@
+{
+  "id": 10048,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/233819 (2026-11-30): 'The campground contains 17 single-family sites ... Vault toilets are provided. There is no drinking water available.'; notices 'This campground has first come, first served sites.', 'Water is NOT available on site', 'No hookups available.', 'Dump stations are located at Antelope Flat, Deer Run, Firefighters, and Lodgepole. A fee is charged.', 'Extra Vehicle will be charged $10 per vehicle per day.', 'The single site fee covers the cost of 1 vehicle. Each single site's maximum capacity is 2 vehicles'; rules reservationCutOff 4 days prior to arrival, maxConsecutiveStay 16; 'For facility specific information, please call (801) 226-3564.'",
+    "https://www.recreation.gov/api/camps/campgrounds/233819/rates (2026-11-30): Peak 2026-05-15..09-16 and 2027-05-15..09-15 'PeakSTANDARD NONELECTRIC': 20",
+    "recreation.gov campsite search API asset_id 233819 (catx.py, 2026-11-30): 16 STANDARD NONELECTRIC sites 001-006, 008-017 (no 007), 11 reservable + 5 first-come (004, 009, 013, 016, 017), equipment RV/Tent/Trailer, Max Vehicle Length 37 (11), 39 (3), 45, 80; no electric/water/sewer attributes",
+    "recreation.gov availability month 2027-05 (rgmon.py, 2026-11-30): sites open from 2027-05-15 (11 Available, 5 Not Reservable)",
+    "https://www.fs.usda.gov/r04/ashley/recreation/skull-creek-campground (2026-11-30, last updated June 4, 2025): 'Seasons of Use May - Opening date may be adjusted due to weather - September'; 'Paved road and parking.'; 'Vault Restrooms Available.'; 'Potable water is not available at this site.'; 'For current fee see www.recreation.gov'",
+    "https://www.fs.usda.gov/r04/ashley/alerts (2026-11-30): no alert names Skull Creek (closures listed are Reservoir CG/Yellowstone, Anvil Draw ramp, Cedar Springs ramp services)",
+    "Esri World_Imagery with the catalog site points plotted (2026-11-30): loop in open ponderosa forest just north of SR-44; no water within ~1.5 km"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"included": 1, "amount": 10, "per": "night", "max_vehicles": 2}},
+      "source": "recreation.gov 233819 rates (Peak 2026 and 2027 STANDARD NONELECTRIC $20) + notices ('The single site fee covers the cost of 1 vehicle. Each single site's maximum capacity is 2 vehicles'; 'Extra Vehicle will be charged $10 per vehicle per day'), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 16, "max_rig_ft": 80,
+                 "note": "16 single sites on paved spurs posted for 37 to 80 ft (most 37 ft); the agency text still says 17."},
+      "source": "recreation.gov campsite catalog 233819 (16 sites 001-006, 008-017; Max Vehicle Length 37-80) + FS page ('Paved road and parking.'), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov 233819 notice 'No hookups available.' + catalog (every site STANDARD NONELECTRIC), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": false, "dump": false},
+      "source": "recreation.gov 233819 ('Vault toilets are provided. There is no drinking water available.'; 'Dump stations are located at Antelope Flat, Deer Run, Firefighters, and Lodgepole') + FS page ('Potable water is not available at this site.'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-15", "closes": "09-15",
+                 "note": "Mid-May to mid-September; the opening may move with the weather. In 2026 it ran May 15 to September 16."},
+      "source": "FS page ('Seasons of Use May - Opening date may be adjusted due to weather - September') + recreation.gov 233819 season rows (2027-05-15..09-15; 2026-05-15..09-16) and the 2027 calendar opening May 15, read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites",
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -96}, "max_stay_nights": 16,
+                 "note": "11 sites are reservable; 004, 009, 013, 016 and 017 are first-come."},
+      "source": "recreation.gov 233819 rules (reservationCutOff 4 days prior to arrival; maxConsecutiveStay 16) + catalog (11 reservable, 5 not) + notice 'This campground has first come, first served sites.', read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Forest Service campground in the Flaming Gorge NRA, on a partly shaded ponderosa and aspen hillside just north of SR-44 west of the US-191 junction, about 35 mi north of Vernal; the reservoir is a short drive away. No drinking water at the campground: the nearest is at Greendale and Lodgepole, and showers (with a camping receipt) are at Deer Run and Mustang Ridge. --Claude",
+  "summary": "Confirmed $20, rec.gov reservable with 5 first-come sites, no hookups, vault toilets, no water; count 17->16 (catalog has no site 007), max 80 ft; added extra vehicle $10, 4-day cutoff, 16-night max, season May 15-Sep 15; not waterfront confirmed; open (no alert).",
+  "flags": [
+    "SITES: stored 17 (agency text) -> 16; the rec.gov catalog lists 001-006 and 008-017 only.",
+    "Waterfront: not waterfront confirmed - loop in forest north of SR-44, no water within ~1.5 km on Esri imagery.",
+    "Pin 40.86413,-109.52705 is ~30 m from the catalog centroid (40.86438,-109.52685) - no move. Phone (801) 226-3564 is the concessionaire line rec.gov gives for facility information - confirmed; rec.gov facility phone 435-784-3445 (Flaming Gorge RD). Both website links confirmed.",
+    "STATUS: open - the Ashley NF alerts page (2026-11-30) names no Skull Creek closure."
+  ]
+}

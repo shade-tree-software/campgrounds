@@ -1,0 +1,92 @@
+{
+  "id": 10164,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232122 (2026-11-30): 'The sites along the creek have natural shade, while the sites across the loop road are more open and equipped with picnic shelters for shade. Flush and vault toilets are provided, as is drinking water and a dump station.'; 'Panguitch Creek runs alongside the campground.'; notices 'A daily fee will be charged and collected at the campground for extra vehicles', 'OHV/ATV's ... allowed in the campground for ingress and egress only', 'call the Cedar City Ranger District at 435-865-3200', 'Customer Service Please Contact 801-226-3564'; rules maxStay 14 nights, minHolidayWeekendStay 3, reservationCutOff 4; rates 'Peak Season' 2027-05-28..2027-09-06 STANDARD NONELECTRIC $30, double $60",
+    "recreation.gov campsite catalog 232122 (2026-11-30): 28 sites, all STANDARD NONELECTRIC; 17 reservable, 11 not; max vehicle lengths 29-60 ft (six at 60); 001-005 and 019-024 'Shade Yes'; site centroid 37.74646,-112.58679",
+    "recreation.gov availability 232122, 2027-05 and 2027-09 (2026-11-30): reservable sites Available from 2027-05-28, 11 'Not Reservable'; September shows 09-01..09-06 only (NYR)",
+    "https://www.fs.usda.gov/r04/dixie/recreation/white-bridge-campground (2026-11-30): 'Site Closed'; 'No water available. Pending potable water restoration. Please bring your own potable water. 20% Fee Reduction.' (undated); 'Some sites are available on a first come, first served basis.'; Facilities '27 campsites ... 1 double site', 'Drinking water', 'Flush and vault toilets', 'Dump station'; 'Seasons of Use Early May - Mid September'; 'Maximum length of stay: 14 days'; '*ATV's must be trailored at all times'",
+    "Esri World Imagery 37.7462,-112.5868 with catalog site points (satpts.py, 360 m frame) + USGS 3DEP cross-sections bearing 140 deg from sites 020 and 003, 2026-11-30"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 30,
+        "nightly_high": 60,
+        "currency": "USD",
+        "checked": "2026-11",
+        "note": "Single sites $30, the double site $60; a daily extra-vehicle fee is collected on site."
+      },
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232122/rates (2027 Peak Season STANDARD NONELECTRIC $30, double $60) + notice 'A daily fee will be charged and collected at the campground for extra vehicles', read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 0
+      },
+      "source": "recreation.gov campsite catalog 232122: all 28 sites 'STANDARD NONELECTRIC', read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 28,
+        "max_rig_ft": 60
+      },
+      "source": "FS page ('27 campsites ... 1 double site') + recreation.gov catalog 232122 (28 sites, Max Vehicle Length up to 60 ft on six sites), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "flush_toilets": true,
+        "vault_toilets": true,
+        "potable_water": true,
+        "dump": true
+      },
+      "source": "https://www.fs.usda.gov/r04/dixie/recreation/white-bridge-campground ('Drinking water', 'Flush and vault toilets', 'Dump station') + recreation.gov description, read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {
+        "year_round": false,
+        "opens": "05-01",
+        "closes": "09-15",
+        "note": "Approximate: the Forest Service gives 'Early May - Mid September'; recreation.gov books 2027 from May 28 through Labor Day."
+      },
+      "source": "https://www.fs.usda.gov/r04/dixie/recreation/white-bridge-campground ('Seasons of Use Early May - Mid September') + recreation.gov 2027 calendar (Available from 2027-05-28), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "recreation.gov",
+        "url": "https://www.recreation.gov/camping/campgrounds/232122",
+        "fcfs": "some_sites",
+        "reserve_until": {
+          "relative_to": "arrival",
+          "offset_hours": -96
+        },
+        "min_stay": [
+          {
+            "nights": 3,
+            "applies": "holiday"
+          }
+        ],
+        "max_stay_nights": 14,
+        "note": "17 sites reservable, 11 first-come."
+      },
+      "source": "recreation.gov 232122 rules (reservationCutOff 4, minHolidayWeekendStay 3, maxStay 14 nights) + catalog (17 reservable / 11 not) + FS page ('Some sites are available on a first come, first served basis.'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Dixie National Forest campground on SR-143 about 12 mi southwest of Panguitch along Panguitch Creek, about 6 mi below Panguitch Lake. The creekside sites are shaded by cottonwoods; those across the loop road are open, with picnic shelters. OHVs may drive only between site and highway. --Claude",
+  "summary": "Confirmed $30 (double $60), no hookups, flush+vault toilets, water, dump; count 29->28, max 60 ft; season from FS 'Early May - Mid September'; booking rec.gov 17 reservable/11 FCFS, -96h, 3-night holiday min, 14 max; creekside confirmed; FS page posts an undated water outage.",
+  "flags": [
+    "STATUS: the FS page (2026-11-30) shows 'Site Closed' (consistent with the off-season) and an UNDATED notice 'No water available. Pending potable water restoration. Please bring your own potable water. 20% Fee Reduction.' recreation.gov carries no such notice and its 2027 rates are full price. Not written to status; potable_water kept true (both agency pages list drinking water). A human may want to re-check in spring.",
+    "WATERFRONT creekside CONFIRMED (no change). Replacement evidence: 'rec.gov/FS: \"Panguitch Creek runs alongside the campground\", \"The sites along the creek have natural shade\". Imagery: the creek runs NE in a cottonwood corridor (canopy-blind) beside SR-143; 3DEP section at bearing 140 deg finds the channel low point ~8 m from site 020 (37.74668,-112.58605; pad 2394.9 m, channel 2393.7 m) and ~16 m from site 003 (37.74535,-112.58816; 2398.2 -> 2397.2 m). Shaded creek-side sites 001-005 and 019-024; 006-018 and 025-028 across the loop road. Creek well under 30 m wide.'",
+    "SEASON: stored 05-15..09-15 (note-derived) -> 05-01..09-15 from FS 'Early May'; opens is an approximation of 'Early May'.",
+    "MIN STAY: rule minHolidayWeekendStay 3 written; no weekend minimum in the rules or notices.",
+    "PHONE: stored empty -> Cedar City Ranger District 435-865-3200 (rec.gov notice); recreation.gov customer service line 801-226-3564 (concessionaire). Not written (phone is not a group field). Website unchanged.",
+    "OHV: rec.gov allows OHVs in the campground only to and from sites; FS 'ATV's must be trailored at all times'; nearby Panguitch Lake ATV trail system - a general campground, not a staging camp.",
+    "PIN: stored 37.7455,-112.5875 is ~124 m from the catalog centroid - no move."
+  ]
+}

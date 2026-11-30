@@ -1,0 +1,59 @@
+{
+  "id": 9885,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/273759 (2026-11-30): 'The campground offers 17 single sites, and 5 double sites ... Vault toilets, drinking water and garbage receptacles'; 'Nestled on the edge of Navajo Lake ... offers views of the surrounding area and lake access'; 'OHV/ATV's are not allowed on the beach'; 'A daily fee will be charged and collected at the campground for extra vehicles'; amenities incl. 'Drinking Water (peak season)', 'Flush Toilets (Seasonal)', 'Dump Station', 'Lake Access', 'Waterfront Sites'; rules maxStay 14 nights rolling 30 days, reservationCutOff 4; customer service 801-226-3564",
+    "https://www.recreation.gov/api/camps/campgrounds/273759/rates (2026-11-30): Peak 2026-05-22..09-07 and 2027-05-28..09-06: STANDARD NONELECTRIC $30, double (u34 key) $60, TENT ONLY $30",
+    "recreation.gov campsite search API asset_id 273759 (catx.py, 2026-11-30): 22 sites + Host; RV/Trailer permitted on 01, 2D, 3D, 05, 06, 07, 12, 13, 14D, 20, 21D, 22 (Max Vehicle Length 30-75); 08, 09-11, 15-19 tent-only/walk-in; 15 reservable, 7 not; per-site GIS points",
+    "recreation.gov availability 2027-05/06 (rgmon.py): sites open from 2027-05-28 (7 Not Reservable)",
+    "https://www.fs.usda.gov/r04/dixie/recreation/spruces-campground (2026-11-30, last updated September 17, 2026; off-season 'Site Closed' banner): 'Some sites are available on a first come, first served basis.'; '24 campsites ... 1 double site ... 3 walk in tent sites'; 'Drinking water', 'Flush toilets'; 'Seasons of Use Late May - Early September'; 'Maximum length of stay: 14 days'",
+    "https://www.fs.usda.gov/r04/dixie/alerts (2026-11-30): no alert names Spruces or Navajo Lake",
+    "Esri World_Imagery with the catalog points plotted (2026-11-30) + USGS 3DEP EPQS: Lower loop between the road and the lake; site 05 pad 2760.6 m, open sand 23 m north 2757.0 m, water edge ~44 m north 2755.4 m; site 3D pad 2761.3 m, vegetation/sand edge ~22 m north 2759.0 m, mid-beach 2756.8 m, water ~107 m 2755.25 m"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 30, "nightly_high": 60, "currency": "USD", "checked": "2026-11",
+                 "note": "Single sites $30 a night, double sites $60; extra vehicles pay a daily fee on site."},
+      "source": "recreation.gov 273759 rates (Peak 2026 and 2027: STANDARD NONELECTRIC 30, double 60, TENT ONLY 30) + notice ('A daily fee will be charged and collected at the campground for extra vehicles'), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 22, "max_rig_ft": 75,
+                 "note": "22 sites (17 single, 5 double): 12 take an RV or trailer, posted 30 to 75 ft; the rest are walk-in or tent-only."},
+      "source": "recreation.gov 273759 ('17 single sites, and 5 double sites') + campsite catalog (RV/Trailer on 12 sites, Max Vehicle Length 30-75), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov campsite catalog 273759 (every site NONELECTRIC; no water/sewer hookup attributes), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"potable_water": true, "flush_toilets": true},
+      "source": "FS page ('Drinking water', 'Flush toilets'; 'Potable water is available at this site.') + recreation.gov amenities ('Flush Toilets (Seasonal)', 'Drinking Water (peak season)'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-28", "closes": "09-06",
+                 "note": "Late May to early September; in 2026 it ran May 22 to September 7."},
+      "source": "FS page ('Seasons of Use Late May - Early September') + recreation.gov season rows (2027-05-28..09-06; 2026-05-22..09-07) and the 2027 calendar opening May 28, read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites",
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -96}, "max_stay_nights": 14},
+      "source": "recreation.gov 273759 (15 of 22 sites reservable; rules reservationCutOff 4, maxStay 14 nights) + FS page ('Some sites are available on a first come, first served basis.'; 'Maximum length of stay: 14 days'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Forest Service campground on the south shore of Navajo Lake, off SR-14 east of Cedar City. The lower loop sits between the lake road and the shore, its northern sites at the edge of an open sand beach; the upper loop is across the road in the spruce. OHVs may only drive between a site and the road, never on the beach. The Virgin River Rim Trail is half a mile away. --Claude",
+  "summary": "Fees $30 -> $30-60 (doubles); count 26->22 (12 RV-capable, 30-75 ft); flush toilets + water; season late May-early Sep (2027 05-28..09-06); booking rec.gov some_sites, 4-day cutoff, 14 nights; waterfront lead: lakeview -> lakefront for lower-loop sites 05/3D (reviewer's call); note cleaned.",
+  "flags": [
+    "WATERFRONT LEAD UP (lakeview -> lakefront, reviewer's call): the stored evidence ('RV loops set behind Navajo Lake Rd ... road+~80m distance prevent on-water') is wrong on the layout - the Lower loop sits NORTH of the road, between it and the lake; only the Upper loop is behind the road. On Esri imagery with the rec.gov GIS points and 3DEP: site 05 (reservable, RV/trailer to 35 ft; point 37.51922,-112.77323) sits at the edge of an open, unvegetated sand beach - 2760.6 m pad, 2757.0 m on sand 23 m out, water edge ~44 m out at 2755.4 m (a ~5 m drop over 44 m, ~11%), nothing between but sand; site 3D (double, reservable, 45 ft; 37.51905,-112.77412) has open grass then sand to the vegetation/high-water edge ~22 m out (2.3 m lower, ~10%) and the drawn-down water ~107 m out; sites 06 and 07 (45 and 75 ft) sit at the beach edge with a few trees in front. rec.gov lists 'Waterfront Sites' and 'Lake Access'. The beach is not a developed day-use area (no swim beach or lawn; rec.gov bans OHVs on it), but the lake road's day-use parking lot sits at the west end of the beach. The 5 m rise from the water at 05 is over a gentle open slope, not a bank. Navajo Lake's level falls through the summer (sinkhole drainage) and I found no published high-water elevation; the bare-sand band to ~2759 m marks the usual high water. If accepted, the note should name the sites: 'Lower-loop sites 05, 3D, 06 and 07 sit at the edge of the open sand beach; the upper loop is across the road.' Replacement evidence: 'rec.gov GIS + Esri imagery + 3DEP 2026-11-30: Lower loop lies between the road and the lake; site 05 ~44 m from the water over open sand (5 m drop, ~11%), 3D ~22 m from the bare-sand high-water band; upper loop across the road -> lakefront for 05/3D/06/07.' If the reviewer reads the shrinking-lake beach as uncertain, lakeview stays.",
+    "SITES: stored 26 (note-derived) -> 22 (rec.gov '17 single sites, and 5 double sites'; catalog 22 + host). FS page still says 24 + 1 double + 3 walk-in tent. Only 12 sites permit an RV/trailer.",
+    "FACILITIES conflict: rec.gov description says 'Vault toilets'; FS page and rec.gov amenities say flush ('Flush toilets', 'Flush Toilets (Seasonal)'). Wrote flush_toilets true; stored vault_toilets true left alone. rec.gov amenities also list 'Dump Station' with no other mention - not written.",
+    "FEES: stored $30 -> $30-60 (doubles $60).",
+    "STATUS: open in season - FS 'Site Closed' banner is the off-season closure (page updated September 17, 2026; season late May to early September). No Dixie NF alert names Navajo Lake.",
+    "Pin 37.51770,-112.77420 sits in the Upper loop ~100 m from the catalog centroid (37.51860,-112.77387) - no move. Phone 435-865-3200 (Cedar City RD) kept; rec.gov concessionaire line 801-226-3564. Both website links confirmed."
+  ]
+}

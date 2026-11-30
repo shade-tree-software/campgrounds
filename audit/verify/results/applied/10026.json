@@ -1,0 +1,61 @@
+{
+  "id": 10026,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232103 (2026-11-30): 'Flush toilets and drinking water are provided.'; 'All roads, parking areas and parking sites are paved'; notices 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends', 'Dogs are NOT allowed (only service animals)', 'Come with your RV/trailer water tank filled', 'For reservable sites, reservations must be made at least 5 days in advance You must claim a FF site in person on the day you wish to check-in', 'Extra Vehicle - $10 per vehicle, per day (paid on-site cash/check)', 'Maxoccupancy is 8 people per single site', 'Gates open at 7am, close at 10pm'; rules maxConsecutiveStay 7, minWeekendStay 2 (soft), minHolidayWeekendStay 3 (softAny), reservationCutOff 4, reservationWindow 4 Months, hasTaxes 1; 'For facility specific information, please call (385) 273-1100.' (Utah Recreation Company)",
+    "https://www.recreation.gov/api/camps/campgrounds/232103/rates (2026-11-30): Peak 2026-05-22..09-26 and 2027-05-22..09-27: STANDARD NONELECTRIC / RV NONELECTRIC / TENT ONLY $29.07, double (u53 key) $59.02, triple (u80 key) $82.80, group sites $221.11+",
+    "recreation.gov campsite search API asset_id 232103 (catx.py, 2026-11-30): 89 family sites (UPPR 55, LOWR 34; 79 single, 8 double, 2 triple) + 3 group overnight + 4 yurts + 6 group picnic; 87 permit RV/Trailer, Max Vehicle Length 15-80 (69 at 23 ft or more); all Site-Specific reservable; no electric or water hookups; per-site GIS points",
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/spruces-campground (2026-11-30, last updated September 28, 2026; off-season 'Site Closed'): 'Season 5/22-9/27'; 'There are no electric or water hookups.'; 'domestic animals ... are prohibited within these areas even if they are enclosed in a vehicle'; 'camping within 200 feet of any stream or body of water is also prohibited'; 'operated by a Concessionaire'; Restrooms 'Flush'; 'Potable water is available at this site.'; Salt Lake Ranger District (801) 733-2660",
+    "Esri World_Imagery with the catalog points plotted (2026-11-30): linear campground ~1.5 km along the south side of SR-190; stored pin at the entrance road junction"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 29.07, "nightly_high": 82.8, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"included": 1, "amount": 10, "per": "night"},
+                 "extra_person": {"max_people": 8},
+                 "note": "Single sites $29.07 a night, double sites $59.02, triple sites $82.80; extra vehicles $10 a day, paid on site in cash or check."},
+      "source": "recreation.gov 232103 rates (Peak 2026 and 2027) + notices ('Extra Vehicle - $10 per vehicle, per day (paid on-site cash/check)'; 'Maxoccupancy is 8 people per single site'), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 89, "max_rig_ft": 80,
+                 "note": "89 family sites (79 single, 8 double, 2 triple) on paved spurs posted 15 to 80 ft, 69 of them 23 ft or more; plus 3 group sites and 4 yurts."},
+      "source": "recreation.gov campsite catalog 232103 (Capacity/Size Rating, Max Vehicle Length) + description ('All roads, parking areas and parking sites are paved'), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "FS page ('There are no electric or water hookups.') + recreation.gov catalog (every site NONELECTRIC), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "potable_water": true},
+      "source": "recreation.gov 232103 ('Flush toilets and drinking water are provided.') + FS page (Restrooms 'Flush'; 'Potable water is available at this site.'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-22", "closes": "09-27"},
+      "source": "FS page ('Season 5/22-9/27') + recreation.gov season rows (2027-05-22..09-27; 2026-05-22..09-26), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "window_opens_days": 120,
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -96}, "fcfs": "after_cutoff",
+                 "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+                 "max_stay_nights": 7,
+                 "note": "Every site is reservable on a four-month rolling window; sites unbooked inside the cutoff are first-come, claimed in person on arrival day (the notice says to book at least 5 days ahead). The weekend and holiday minimums are marked soft on recreation.gov and may be relaxed for a same-day booking. Gates are open 7 a.m. to 10 p.m."},
+      "source": "recreation.gov 232103 rules (reservationWindow 4 Months, reservationCutOff 4, maxConsecutiveStay 7, minWeekendStay 2 soft, minHolidayWeekendStay 3 softAny) + notices ('There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends'; 'You must claim a FF site in person on the day you wish to check-in'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Forest Service campground 9.7 mi up Big Cottonwood Canyon (SR-190), in spruce and aspen; the largest and most developed on the Salt Lake Ranger District, run by a concessionaire. The canyon is a Salt Lake City watershed: no dogs or other pets at all, even inside a vehicle (only service animals), no swimming or wading, and camping is kept 200 ft back from the creek. Arrive with the RV water tank full; hooking up to restroom spigots or power is prohibited. --Claude",
+  "summary": "Fees $29.07 -> $29.07-82.80 (doubles/triples) + extra vehicle $10, 8-person cap; count 92 -> 89 family sites (69 fit 23 ft+, max 80); flush/water confirmed; season 05-22..09-27 added; booking rec.gov 120-day window, 4-day cutoff, after_cutoff, 2/3-night weekend/holiday minimums, 7-night max; pin ~360 m to the loops' centroid; note cleaned.",
+  "flags": [
+    "PIN (~360 m): stored 40.64287,-111.63697 (the FS page point) is the entrance junction off SR-190 at the west end of a ~1.5 km linear campground. Target 40.64051,-111.63407 (centroid of the 89 family-site GIS points, in the loop at sites 043-070).",
+    "SITES: stored 92 (note-derived) -> 89 family sites; 20 of them are posted under 23 ft (15-20 ft) or tent-only.",
+    "MAX STAY: rec.gov maxConsecutiveStay 7 (shorter than the usual 14-16) - written.",
+    "Waterfront: not waterfront confirmed - the FS bars camping within 200 ft of the creek; no catalog 'Proximity to Water' tags.",
+    "PHONE: stored 801-733-2660 (Salt Lake RD) is confirmed on the FS page; rec.gov gives the concessionaire Utah Recreation Company (385) 273-1100 for facility questions - reviewer's choice. Both website links confirmed.",
+    "STATUS: open in season - 'Site Closed' is the off-season banner (season 5/22-9/27)."
+  ]
+}

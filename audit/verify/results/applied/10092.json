@@ -1,0 +1,101 @@
+{
+  "id": 10092,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232108 (2026-11-30): 'Sunrise is made up of two loops of single-family sites ... Vault toilets and drinking water are provided. Roads and parking spurs are paved.'; notices 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends', 'For reservable sites, reservations must be made at least 5 days in advance You must claim a FF site in person on the day you wish to check-in', 'Extra Vehicle - $10 per vehicle, per day (paid on-site cash/check)', 'Max occupancy is 8 people per single site', 'Come with water tank filled'; rules maxConsecutiveStay 7, minWeekendStay 0 (soft), minHolidayWeekendStay 0, reservationCutOff 4 days, reservationWindow 4 Months; amenities 'Drinking Water (peak season)', 'Vault Toilets'; '(385) 273-1100' (Utah Recreation Company)",
+    "https://www.recreation.gov/api/camps/campgrounds/232108/rates (2026-11-30): STANDARD NONELECTRIC $24.06 in every season (Peak 2027-06-25..09-19; First-come, First-served 2027-06-11..06-24 and 2027-09-20..10-02; 2026 FCFS 05-22..06-25, Peak 06-26..09-20, FCFS 09-21..10-03); yurts $105.15",
+    "recreation.gov campsite catalog 232108 (catx.py, 2026-11-30): 24 STANDARD NONELECTRIC sites 002-025 (RV/Tent/Trailer) + 2 yurts; Max Vehicle Length 17-36 (17 at 23 ft or more, 2 at 22 ft); no electric/water hookups",
+    "recreation.gov availability (rgmon.py, 2026-11-30): 2027 calendar runs 06-11 to 10-02; 'Not Reservable' 06-11..06-24 and 09-20..10-02, NYR in the peak months",
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/sunrise-campground (2026-11-30, last updated June 15, 2026): 'Open Dates: 6/12 -10/4'; Restrooms 'Vault'; 'Potable water is available at this site.'; Logan Ranger District (435) 755-3620; Latitude 41.921591 Longitude -111.460708",
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts (2026-11-30): no alert names Sunrise"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 24.06,
+        "nightly_high": 24.06,
+        "currency": "USD",
+        "checked": "2026-11",
+        "extra_vehicle": {
+          "included": 1,
+          "amount": 10,
+          "per": "night"
+        },
+        "note": "Extra vehicles $10 a day, paid on site in cash or check."
+      },
+      "source": "recreation.gov 232108 rates (STANDARD NONELECTRIC $24.06, 2026-2028 seasons) + notice ('Extra Vehicle - $10 per vehicle, per day (paid on-site cash/check)'), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 24,
+        "max_rig_ft": 36,
+        "note": "24 sites on paved spurs posted 17 to 36 ft, 17 of them 23 ft or more; plus 2 yurts."
+      },
+      "source": "recreation.gov campsite catalog 232108 (24 STANDARD NONELECTRIC, Max Vehicle Length 17-36) + description ('Roads and parking spurs are paved'), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 0,
+        "water": false,
+        "sewer": false
+      },
+      "source": "recreation.gov catalog 232108 (every site NONELECTRIC, no hookups) + notice ('Come with water tank filled. Hooking up to spigots or the power in the restrooms ... is strictly prohibited'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "vault_toilets": true,
+        "potable_water": true
+      },
+      "source": "recreation.gov 232108 ('Vault toilets and drinking water are provided.') + FS page (Restrooms 'Vault'; 'Potable water is available at this site.'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {
+        "year_round": false,
+        "opens": "06-11",
+        "closes": "10-02",
+        "note": "The 2027 recreation.gov calendar runs June 11 to October 2; the Forest Service page gives 6/12-10/4, and the 2026 season opened May 22."
+      },
+      "source": "recreation.gov 2027 availability calendar (06-11..10-02) + FS page ('Open Dates: 6/12 -10/4'), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "recreation.gov",
+        "window_opens_days": 120,
+        "reserve_until": {
+          "relative_to": "arrival",
+          "offset_hours": -96
+        },
+        "fcfs": "after_cutoff",
+        "max_stay_nights": 7,
+        "note": "Reservable from late June to mid-September; the first two weeks and last two weeks of the season are first-come only, and sites unbooked inside the cutoff are claimed in person on arrival day. The weekend and holiday minimums come from the recreation.gov notice (its rule fields say 0) and may be relaxed for a same-day booking. Gates are open 7 a.m. to 10 p.m.",
+        "min_stay": [
+          {
+            "nights": 2,
+            "applies": "weekend"
+          },
+          {
+            "nights": 3,
+            "applies": "holiday"
+          }
+        ]
+      },
+      "source": "recreation.gov 232108 rules (reservationWindow 4 Months, reservationCutOff 4 days, maxConsecutiveStay 7) + rate seasons ('First-come, First-served Season' 2027-06-11..06-24 and 09-20..10-02) + calendar (Not Reservable in those weeks) + notice ('There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends'; 'You must claim a FF site in person on the day you wish to check-in'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Forest Service campground near Bear Lake Summit, 6 mi west of Garden City off US-89, in conifer and aspen forest with partial shade between sites; run by a concessionaire. The Limber Pine Trail starts half a mile away and the Bear Lake Summit overlook is a mile east. --Claude",
+  "summary": "Fees $24.06 confirmed + extra vehicle $10; count 22->24 (+2 yurts), max 36 ft; vault + water confirmed; season 06-01..10-31 (derived) -> 06-11..10-02 (2027 calendar; FS 6/12-10/4); booking rec.gov 120-day window, 4-day cutoff, after_cutoff, 2/3-night weekend/holiday minimums, shoulder weeks first-come, 7-night max; note cleaned.",
+  "flags": [
+    "SEASON: stored 'Approximately June to October' 06-01..10-31 (note-derived) -> 06-11..10-02 (2027 calendar); FS page 'Open Dates: 6/12 -10/4' (updated June 15, 2026); 2026 rate seasons ran 05-22..10-03.",
+    "SITES: stored 22 (note-derived; the old note said '24 standard sites (2 yurts)') -> 24 + 2 yurts; 7 sites are posted 17-20 ft.",
+    "MAX STAY 7 nights (rec.gov maxConsecutiveStay).",
+    "Pin 41.92037,-111.46169 is ~165 m from the catalog centroid (41.91907,-111.46081) - no move. Phone 435-755-3620 (Logan RD) confirmed on the FS page; concessionaire (385) 273-1100. Both website links confirmed. Waterfront: not waterfront confirmed (forest, Bear Lake 6 mi). STATUS: open in season, no alert.",
+    "MIN STAY: written 2-night weekend / 3-night holiday from the rec.gov notice; the rule fields say minWeekendStay 0 (kit lesson p3-698: take the notice)."
+  ]
+}
