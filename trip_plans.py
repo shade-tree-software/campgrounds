@@ -191,7 +191,10 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
             book_opens = None
             if isinstance(opens_days, int) and arrive:
                 book_opens = arrive - timedelta(days=opens_days)
-            if booking.get("fcfs") == "always":
+            # fcfs "always" means walk-ups are taken ALONGSIDE reservations
+            # (Pennsylvania's honour envelope), not instead of them; only an
+            # entry that takes no reservations at all is first-come only.
+            if booking.get("reservable") is False:
                 findings.append({"level": "warn", "text": "First-come, first-served only"})
             elif book_opens and book_opens <= today:
                 findings.append({"level": "warn",

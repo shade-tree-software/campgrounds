@@ -110,6 +110,18 @@ class TestChecks(unittest.TestCase):
         self.assertEqual(_levels(far["stops"][0]), [])
         self.assertEqual(_levels(near["stops"][0])[0][0], "warn")
 
+    def test_walk_ups_alongside_reservations_are_not_fcfs_only(self):
+        both = {"id": 1, "name": "A", "season": {"year_round": True},
+                "booking": {"reservable": True, "fcfs": "always", "window_opens_days": 330}}
+        walk_up = {"id": 2, "name": "B", "season": {"year_round": True},
+                   "booking": {"reservable": False, "fcfs": "always"}}
+        out = self.check(_plan(_stop(1, "2027-07-01", 1), _stop(2, "2027-07-02", 2)),
+                         [both, walk_up])
+        self.assertEqual([lv for lv, _ in _levels(out["stops"][0])], ["warn"])
+        self.assertIn("Reservations open now", _levels(out["stops"][0])[0][1])
+        self.assertEqual(_levels(out["stops"][1]),
+                         [("warn", "First-come, first-served only")])
+
     def test_summary_counts_and_miles(self):
         out = self.check(_plan(_stop(1, "2027-10-01", 99, nights=2)), [])
         self.assertEqual(out["summary"]["nights"], 2)
