@@ -128,7 +128,7 @@ p = json.load(open(sys.argv[1], encoding="utf-8"))
 assert isinstance(p, dict) and isinstance(p.get("stops"), list)' "$l" 2>/dev/null \
         || { echo "  $s: not a plan (JSON object with a stops list)" >&2; rc=1; continue; }
       if out="$(ssh "${SSH_OPTS[@]}" -i "$DEPLOY_KEY" "$PA_HOST" \
-                  "put-plan $s $(recorded "$s")" <"$l" 2>&1)"; then
+                  "put-plan $s $(recorded "$s")" <"$l" 2>&1 | grep -v '^<<<<<<:>~')"; then
         record "$s" "$(sha "$l")"
         echo "  $s: $out"
       else

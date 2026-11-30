@@ -52,3 +52,4 @@ Batches applied:
 - 9976 Blackhawk dropped per AWH 2026-11-30 (group + equestrian only).
 - Default rulings 2026-11-30: restored 10175/10173/10172 (ATV caveat); caveats + call lines on 9991/10058/10071 and CA 15782/15780/15781/11614; 10147 Crazy Horse. Big River lead pending.
 - p3-718 (2026-11-30): 10 applied, 1 drop (9974 Fish Creek, horses on every site); 10088 temporarily closed (reconstruction); pins 9966/10050/9950; phones 9955/9966/9950/9968/9939; 9937 group-site link removed.
+- p3-719 (2026-11-30): 10 applied, 1 drop (9943 Hal Canyon, BLM: not RV accessible); 9918 Kents Lake temporarily closed (SR-153); 13224 -> creekside, 9917 -> lakeview; pin 9965; phones 10006/13224/9918/9917/9965/9884; 10055 website; 9992 renamed (Kyhv Peak Road); UT leads 17-18 (Bridge Hollow, Rock Cliff).
