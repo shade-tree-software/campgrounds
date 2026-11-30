@@ -50,6 +50,27 @@ def _parse_date(text):
         return None
 
 
+def _via_points(raw):
+    """A stop's `via` list as [[lat, lng], ...] for the map's road line.
+
+    `via` is optional: points the leg INTO the stop must pass, so the router
+    draws the road the plan chose rather than its own fastest one (the plan
+    skips Albuquerque; the fastest Socorro-Santa Rosa line runs through it).
+    Each item is {"name", "location": "lat,lng"} or a bare "lat,lng"; one
+    that doesn't parse is dropped rather than drawn somewhere wrong.
+    """
+    out = []
+    for item in raw if isinstance(raw, list) else []:
+        text = item.get("location") if isinstance(item, dict) else item
+        try:
+            lat, lng = (float(x) for x in str(text).split(","))
+        except (TypeError, ValueError):
+            continue
+        if -90 <= lat <= 90 and -180 <= lng <= 180:
+            out.append([lat, lng])
+    return out
+
+
 def day_label(d):
     """'Tue Oct 6' (no zero padding, portable: %-d is glibc-only)."""
     return f"{d:%a %b} {d.day}"
@@ -137,6 +158,7 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
         except (TypeError, ValueError):
             nights = 1
         stop["nights"] = nights
+        stop["via_points"] = _via_points(stop.get("via"))
         night_dates = [arrive + timedelta(days=i) for i in range(nights)] if arrive else []
         stop["night_dates"] = [d.isoformat() for d in night_dates]
         if night_dates:

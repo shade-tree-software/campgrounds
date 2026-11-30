@@ -16,6 +16,5 @@ git add campgrounds.json campgrounds_audit.json audit/verify/leads/results/$1.js
 git commit -q -m "$2
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01Enq74rtCsaKtBVaTPjYxPp"
 git log --oneline -1
 rm -rf $SCRATCH/lead-$1 $SCRATCH/lead-$1_prompt.txt

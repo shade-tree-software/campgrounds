@@ -177,6 +177,7 @@ const STOPS = {{ stops | map(attribute='location') | list | tojson }}.map((loc, 
   return Number.isFinite(lat) && Number.isFinite(lng) ? [lat, lng] : null;
 });
 const DAYS = {{ stops | map(attribute='day') | list | tojson }};
+const VIAS = {{ stops | map(attribute='via_points') | list | tojson }};
 const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs => {
   const ls = fs.map(f => f.level);
   return ls.includes('problem') ? 'problem' : ls.includes('warn') ? 'warn' : '';
@@ -229,13 +230,23 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
   // Home's legs stay straight on purpose: routing them would send the home
   // address to a third-party server, and the out-and-back drive is the one
   // nobody needs drawn.
-  const pts = STOPS.filter(Boolean);
+  const stopPts = STOPS.filter(Boolean);
   const dashed = { pane: 'routePane', color: '#002868', weight: 2.5, opacity: .7, dashArray: '6 6' };
-  if (HOME && pts.length) {
-    L.polyline([HOME, pts[0]], dashed).addTo(map);
-    L.polyline([pts[pts.length - 1], HOME], dashed).addTo(map);
+  if (HOME && stopPts.length) {
+    L.polyline([HOME, stopPts[0]], dashed).addTo(map);
+    L.polyline([stopPts[stopPts.length - 1], HOME], dashed).addTo(map);
   }
-  if (pts.length < 2) return;
+  if (stopPts.length < 2) return;
+  // A stop's via points are the roads the plan chose on the leg INTO it
+  // (otherwise OSRM draws its own fastest line, e.g. through Albuquerque).
+  // The first stop's leg comes from home, which stays straight, so its vias
+  // are not used.
+  const pts = [];
+  STOPS.forEach((pt, i) => {
+    if (!pt) return;
+    if (pts.length) pts.push(...VIAS[i]);
+    pts.push(pt);
+  });
   const straight = L.polyline(pts, dashed).addTo(map);
 
   // The public OSRM demo server, called from the browser like the campground

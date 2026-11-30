@@ -131,6 +131,14 @@ class TestChecks(unittest.TestCase):
 
 class TestLoading(unittest.TestCase):
 
+    def test_via_points_parse_and_bad_ones_drop(self):
+        stop = _stop(1, "2027-10-01", 1)
+        stop["via"] = [{"name": "Mountainair", "location": "34.5203,-106.2434"},
+                       "34.6006,-105.2075", {"name": "no location"}, "95,0", "x,y"]
+        out = trip_plans.check_plan(_plan(stop, _stop(2, "2027-10-02", 1)), {})["stops"]
+        self.assertEqual(out[0]["via_points"], [[34.5203, -106.2434], [34.6006, -105.2075]])
+        self.assertEqual(out[1]["via_points"], [])
+
     def test_slugs_cannot_escape(self):
         d = tempfile.mkdtemp()
         for bad in ("../users", "..", "a/b", "", ".hidden"):
