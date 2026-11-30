@@ -746,6 +746,7 @@ DROPS = {
     12334: ("2026-11-29", "OHV campground: published only on BLM's OHV routes map, at the junction of OHV routes", "p3-679, read 2026-11-29: no BLM campground page (slugs 404, none in Wayback); BLM 'Lark Canyon Routes of Travel' map PDF ('Campground - $6/day') puts Upper/Lower Lark Canyon where OHV routes 102/104/109/110/118 meet McCain Valley Road; El Centro FO camping page lists only Cottonwood"),
     # Utah phase 7
     10187: ("2026-11-29", "no public nightly rate; RV stays only through a Harvest Hosts membership (1 parking space)", "p3-697, read 2026-11-29: Harvest Hosts listing '1 parking space', membership required ($99/yr), 'up to 4 extra nights for $45/night', hookups 'contact the host'; farm page links only platform home pages (RoverPass /c/cloudy-owl-farm 404, no Hipcamp listing); no posted rate anywhere; Google 4.8 (10) shared with events/gift shop"),
+    10175: ("2026-11-29", "private park marketed as an ATV base: trails straight from the park (OHV trail-access rule, AWH 2026-10-02 / 2026-11-10; Daisy Lake 5595 precedent)", "p3-698, read 2026-11-29: operator 'Heart of the Paiute ATV trail system', 'You will be able to hop on an ATV trail directly from the park which will connect to hundreds of miles of trails nearby', 'ATV Rentals' menu link, rates page 'ATTN: ATV owners ... Please do not rev your engines in town'; also markets hot springs + the Mighty Five; $44, Google 5.0 (244); ResNexus behind Incapsula (unread)"),
 }
 
 if __name__ == "__main__":

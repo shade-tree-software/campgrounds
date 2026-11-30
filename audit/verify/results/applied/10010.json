@@ -1,0 +1,47 @@
+{
+  "id": 10010,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/233795 (description, notices, rules) + /rates + per-site catalog (16 sites), read 2026-11-29",
+    "https://www.fs.usda.gov/r04/ashley/recreation/iron-mine-campground (last updated March 27, 2025), read 2026-11-29"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 10, "nightly_high": 16, "currency": "USD", "checked": "2026-11",
+                 "note": "$10 a night for a single site, $16 for the double (site 014); group site $25."},
+      "source": "recreation.gov 233795 /rates (Peak Season 2026-05-22..09-08 and 2027-05-22..09-08: STANDARD NONELECTRIC 10, double 16, GROUP 25); FS page ('$10-$16/night for single/double unit ... $25/night for group unit'), read 2026-11-29",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 15, "max_rig_ft": 60, "pull_through": true,
+                 "note": "14 single sites, one double (014) and group site 026; recreation.gov limits rigs to 60 ft on nine sites, 40 ft on five and 30 ft on site 002. Roads and parking spurs are dirt."},
+      "source": "recreation.gov 233795 per-site catalog (001-015 STANDARD NONELECTRIC, 014 'Double'; permitted_equipment RV/Trailer max_length 60 x9, 40 x5, 30 on 002; Driveway Entry Pull-Through on 001-005, 007, 008, 012) + description ('Roads and parking spurs are dirt'), read 2026-11-29",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0},
+      "source": "recreation.gov 233795 catalog (every site STANDARD NONELECTRIC), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true},
+      "source": "FS page ('Vault Restrooms Available'); recreation.gov 233795 ('Vault toilets, drinking water and trash collection are provided'), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov",
+                 "url": "https://www.recreation.gov/camping/campgrounds/233795"},
+      "source": "recreation.gov 233795 catalog (all 16 sites reservable), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "Ashley NF campground in aspen and conifer near the North Fork Duchesne River off SR-35, about 18 miles from Tabiona. --Claude",
+  "summary": "rec.gov + FS page read: 15 single/double sites + group, all reservable, $10 single/$16 double, rigs to 60 ft on most sites, dirt spurs, vault toilets. Water conflict flagged; season not stated (FS 'Seasons of Use: May' only). No waterfront or pin change.",
+  "flags": [
+    "WATER CONFLICT: recreation.gov and the FS page's own description say 'Vault toilets, drinking water and trash collection are provided', but the FS page's amenity block says 'Potable water is not available at this site.' The derived potable_water true is left as is; worth a check before relying on it.",
+    "SEASON: not stated; the FS page's 'Seasons of Use' reads only 'May', and the rate season (2026-05-22..09-08) is not a campground season. Left unset.",
+    "PHONE: stored empty; the FS page's only phone is the Ashley NF Supervisor's Office, 435-789-1181 ('' -> 435-789-1181 if wanted). apply.py does not write phone.",
+    "PIN: stored 40.55383,-110.88705 matches the FS coordinates (40.553834,-110.887045); the single-site loop centroid (~40.5533,-110.8863) is ~85 m away - fine.",
+    "OHV: area OHV trails are listed among recreation; general campground, not an OHV staging camp."
+  ]
+}

@@ -1,0 +1,11 @@
+- 10189 Echo Red Rock: DONE
+- 10186 Over The Hill: DONE (creekside recommend, phone change)
+- 10105 Goblin Valley: DONE
+- 10062 Hoop Lake: DONE (lakeview kept)
+- 9938 Horsethief: DONE
+- 9883 Hovenweep: DONE
+- 10010 Iron Mine: DONE (water conflict)
+- 9890 Kings Creek: DONE (rec.gov sells 22 sites; OHV flag)
+- 10100 Kodachrome Basin: DONE (Arch split candidate)
+- 10031 Lilly Lake: DONE (not waterfront kept; possible lakeview flagged)
+- 10175 Monroe Canyon RV: DONE (OHV flag; ResNexus bot-walled)

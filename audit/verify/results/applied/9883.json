@@ -1,0 +1,53 @@
+{
+  "id": 9883,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/258883 (description, notices, rules) + /rates + per-site catalog, read 2026-11-29",
+    "https://developer.nps.gov/api/v1/campgrounds?parkCode=hove (the data behind https://www.nps.gov/hove/planyourvisit/camping.htm, whose page body loads it by script), read 2026-11-29"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026-11",
+                 "note": "$20 a site a night all year ($10 with a Senior or Access pass); up to 8 people and two vehicles (a trailer counts as one)."},
+      "source": "NPS campgrounds API ('The nightly camping fee at Hovenweep is $20, all year'; 'Senior/ Access Rate ... $10 per site'); recreation.gov 258883 rates (Peak Season 2026 and 2027 Jan 01-Dec 31: PeakRVonly 20, PeakTent/RV 20) and notice 'Each campsite is limited to 8 persons, 2 tents, and 2 vehicles (a trailer counts as one vehicle)', read 2026-11-29",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 10, "max_rig_ft": 36,
+                 "note": "31 sites; 10 are RV-specific (one accessible, site 30), the rest have tent pads. Paved one-way loop."},
+      "source": "recreation.gov 258883 ('31 campsites ... 10 sites are RV-specific (including 1 handicap-accessible site), while the remaining 21 sites have tent pads'; 'The campground road is a paved, one-way loop'); NPS campgrounds API ('a few sites will accommodate RVs up to 36 feet long', rvMaxLength 36), read 2026-11-29",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov 258883 ('The park does not have dump stations or any hook-ups for RVs'), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "showers": false, "potable_water": true, "dump": false},
+      "source": "recreation.gov 258883 ('Flush toilets are available, but there are no showers. Drinking water is available from May 1 - November 1 (water is available at the visitor center year-round)'; 'The park does not have dump stations'), read 2026-11-29",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true, "note": "Campground drinking water May 1 - November 1; water at the visitor center year-round."},
+      "source": "NPS campgrounds API operatingHours ('Hovenweep Campground is open year-round.'); recreation.gov 258883 (water dates), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov",
+                 "url": "https://www.recreation.gov/camping/campgrounds/258883",
+                 "fcfs": "never", "max_stay_nights": 7,
+                 "note": "All 31 sites are reservation-only on recreation.gov, same-day bookings included when open. Stay limit 7 nights (consecutive or not) in any 30 days and 14 nights a year. Check-in after 11 a.m., check-out by 10 a.m."},
+      "source": "NPS campgrounds API ('All sites are reservable through Recreation.gov, including same-day bookings (if available)'; numberOfSitesFirstComeFirstServe 0); recreation.gov 258883 rules (maxConsecutiveStay 7, maxStay 14 nights Each Year) + notices ('Length of stay is limited to seven (7) nights ... in any 30-day period or a total of 14 nights per year'; 'Check in ... anytime after 11am. Check out is 10am'), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "Square Tower campground at Hovenweep NM, a quarter mile from the visitor center among Utah juniper; most sites have shade structures. Remote: about 45 miles from the nearest town, gas 20 miles away at Aneth; the park says not to use GPS and to follow its posted directions. International Dark Sky Park. --Claude",
+  "summary": "rec.gov + NPS campground data read: 31 reservation-only sites (10 RV, to 36 ft), $20 all year, 7-night stay limit, flush toilets, seasonal water (May 1-Nov 1), no showers/dump/hookups, open year-round. No waterfront or pin change.",
+  "flags": [
+    "SEASON: year_round now from the NPS statement ('Hovenweep Campground is open year-round'), replacing the calendar-derived value.",
+    "BOOKING: fcfs 'never' (all 31 sites reservable, NPS FCFS count 0, same-day bookings online); stay limit 7 nights in 30 written as max_stay_nights 7.",
+    "PIN 37.38360,-109.07130 vs rec.gov facility 37.383203,-109.070815: ~60 m - fine. Phone 970-562-4282 confirmed (rec.gov facility phone).",
+    "ACCESS: NPS 'Do not use GPS ... numerous paved and dirt roads'; the higher-clearance remark on rec.gov is about the outlying ruins, not the campground road."
+  ]
+}

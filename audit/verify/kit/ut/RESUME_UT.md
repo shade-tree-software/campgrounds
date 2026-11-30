@@ -29,3 +29,4 @@ Apply its hand-back:
 
 Batches applied:
 - p3-697 (2026-11-29, first UT batch): 10 applied, 1 drop (10187 Cloudy Owl Farm, Harvest Hosts membership only, no public rate); 9904 Calf Creek creekside->not; 10134 Bear Lake South Eden lakefront kept, low $25; 10103 Wingate low $50, fcfs after_cutoff; 9949 Devils Garden fcfs cleared (seasonal reservable/FCFS in booking.note); pins 9949 (480 m), 10103 (530 m), 9904 (250 m); phones 9923/9904/9929; websites 9949 (camping.htm), 9923 (BLM decision), 9946 (discovermoab removed). Kit corrected: stateparks.utah.gov = Wayback only, RA campsitePaging.do, host units, BLM timeouts, FS off-season banner.
+- p3-698 (2026-11-29): 10 applied, 1 drop (10175 Monroe Canyon RV Park, private ATV base); 10189 lakefront->lakeview, 10186 riverview->creekside + renamed Over The Hill RV Park; phones 10186/10010/9890/10031; 9890 Kings Creek booking -> rec.gov (22 of 36 sold); lead 1 Kodachrome Arch (split from 10100) in leads/ut_leads.txt.
