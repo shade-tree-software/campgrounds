@@ -56,3 +56,4 @@ Batches applied:
 - p3-720 (2026-11-30): 10 applied, 1 drop (10004 Lower Narrows, tent-only); 9919/9920 closed to fall 2028 (SR-153); 9933 Mackinaw closed, no date (ask); 9919 -> riverview, 9920 -> pond, 9910/10077/13291 -> not; pin 10000; phones 10036/9919/9920/9910/9933.
 - p3-721 (2026-11-30): 11 applied, 0 drops; 9921 closed to fall 2028 (SR-153); 10002 -> not waterfront; booking fixes 9957/10002/13225; phones 9930/9957/14689/10002; 14689 website; 13225 policy_ref; UT lead 19 (Lakeview, Fish Lake).
 - p3-722 (2026-11-30): 11 applied, 0 drops; 13227 kept on rec.gov 35-ft spurs vs FS 20-ft line (caveat); 10033 -> lakefront, 10037 -> not, 9960 -> riverview; pins 10033/10037; phones 10033/9960/10037/9964/9941; 13227 policy_ref.
+- p3-723 (2026-11-30): 11 applied, 0 drops; 13707 Red Banks kept (uniform rec.gov 20-ft read as placeholder; ask); 9961 -> pond, 10089/14692 -> creekside, 10083 -> not; pins 9909/9961; 7 phones; websites 14707/14692/13707.

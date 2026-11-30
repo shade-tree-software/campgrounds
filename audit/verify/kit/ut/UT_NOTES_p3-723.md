@@ -1,0 +1,12 @@
+# p3-723 notes
+- 9978 Payson Lakes: done. rec.gov 232228 catalog 86 (81 s/d + 3 grp + 2 yurt). Not waterfront (C01 ~85 m, road+forest). Phone suggest 385-273-1100.
+- 9989 Pelican Lake: lakeview kept on site 11 only (photo); loop One no water. Phone 435-781-4400.
+- 14707 Pine Creek: $45 live ResNexus Dec 2026; G 4.9/98; 2 RV FHU; web -> pinecreekresortandcabins.com; phone 801-699-2372 -> 435-567-7003
+- 10083 Pioneer: riverfront -> not waterfront (creek 11-16 m, canopy); max 30->25 (6 sites >=23); water conflict
+- 10029 Pole Creek Lake: no rec.gov -> FCFS/none; FR-117 steep+winding (agency) warning; count 18 unverified; season unread
+- 9973 Ponderosa: all confirmed; season FS 4/17-10/25 vs rec.gov 4/10-10/17 flagged
+- 9909 Posey Lake: pin move 319 m -> 37.93492,-111.69383; water back true; phone '' -> (435) 826-5499; $15 (FS $16)
+- 9961 Potters Pond: not wf -> pond (site 14); pin move ~330 m -> 39.450026,-111.268567; phone '' -> 435-384-2372; $3 vs $10 conflict
+- 10089 Preston Valley: riverfront -> creekside (sites 2,3); 9->7 sites; water conflict
+- 14692 Provo River Resort: keep; riverview -> creekside (sites 1-3, $120+); $30 site; year-round; 10-yr rig rule
+- 13707 Red Banks: uniform rec.gov 20-ft cap (placeholder, keep w/ caveat; drop candidate); 13 sites; max_rig 74 remove; season/water conflicts
