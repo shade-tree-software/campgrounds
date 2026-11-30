@@ -64,3 +64,4 @@ Batches applied:
 - UT lead 1 (2026-11-30): kodachrome-arch ADDED as 15798 (13 water/electric RA sites A40-A52, $45, split from 10100 under ruling 3; season conflict caveated, call the park); Bryce View loop (20 ft) not added. Next id 15799.
 - UT lead 2 (2026-11-30): upper-big-bend-blm ADDED as 15799 (8 FCFS sites $20, BLM 'suitable for tent camping' vs 2016 RV-accessible map + 26-31 ft camper reports: fit caveat, call BLM Moab; riverview through a 15-25 m tamarisk belt). Next id 15800.
 - UT lead 3 (2026-11-30): starvation-beach ADDED as 15800 (RA loop LOWE, 31 units, 30 W/E + LO18 FHU, $40 / $20 winter; lakefront on the north row ~3-10, west row behind cottonwoods; split from 10116 under ruling 3). Next id 15801.
+- AB side lead (2026-11-30): lake-louise-soft SKIPPED (rig fit: rec system caps soft-sided motorhomes/trailers at 21 ft on 11 of 206 sites; no 24-ft class). Next id 15801.
