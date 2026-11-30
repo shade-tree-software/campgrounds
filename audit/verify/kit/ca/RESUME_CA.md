@@ -6,7 +6,7 @@ Batches p3-614 onward, 11 entries each, ONE agent at a time. Build/apply exactly
 
 ## RESUME HERE
 
-**State at 2026-11-29 (second pause, AWH: "Pause when the current batches finish"):** CA QUEUE DONE, p3-614..696 all applied (queue.py --state CA reports 0 queued). LEADS STAGE STARTED: lead 1 (jackson-dsf-camp20) added as 15773 Dunlap; **next id 15786**; leads #21-38 of audit/verify/leads/ca_leads.txt still to run; lead 30 forbes-creek was reported group-only by p3-690. Commits after 4a3b90cb are NOT pushed or deployed. Parallel agents were allowed for the CA queue only; AWH 2026-11-29 at the leads stage: "one thread at a time, please" - leads run ONE agent at a time, and so does everything after. Open judgement calls for AWH are in criteria_followups.md under p3-680..696.
+**State at 2026-11-29 (second pause, AWH: "Pause when the current batches finish"):** CA QUEUE DONE, p3-614..696 all applied (queue.py --state CA reports 0 queued). LEADS STAGE STARTED: lead 1 (jackson-dsf-camp20) added as 15773 Dunlap; **next id 15786**; leads #22-38 of audit/verify/leads/ca_leads.txt still to run; lead 30 forbes-creek was reported group-only by p3-690. Commits after 4a3b90cb are NOT pushed or deployed. Parallel agents were allowed for the CA queue only; AWH 2026-11-29 at the leads stage: "one thread at a time, please" - leads run ONE agent at a time, and so does everything after. Open judgement calls for AWH are in criteria_followups.md under p3-680..696.
 
 **NEXT STATES AFTER CA (AWH 2026-11-29):** once CA is complete (queue + leads), phase 7 goes to **UT, AZ, NM, TX, OK, AR**, in that order (west to east along AWH's planned fall Grand Canyon loop; 12 of its overnights sit in these states). Build each state's kit from the latest one (kit/ca/) as CA was built from TN, and start each on AWH's go-ahead as before. Report-backs AWH may revisit: 12334 Lark Canyon dropped as an OHV campground (my call; reversible via criteria_drops), 13648 Camanche South Shore raised to lakeview (borderline).
 
@@ -93,6 +93,7 @@ Batches applied:
 - CA lead 18 (2026-11-29): rancheria-rv-hat-creek ADDED 15785 as Burney Falls / Hat Creek KOA Holiday (renamed Rancheria RV Park; private, $74 FHU, passes on Lassen NP gateway 24 km, Google 4.3/214; Lake Adriana a 3-acre pond = not waterfront; Apr 30-Nov 1). New lead 38 hat-creek-hereford-ranch queued. Next id 15786.
 - CA lead 19 (2026-11-29): hobo-campground SKIPPED (all 23 sites tent/walk-to, FS 20-ft max, rec.gov 22-ft road ban; also closed until further notice).
 - CA lead 20 (2026-11-29): santa-margarita-koa SKIPPED (price: $82 cheapest motorhome site, no gateway / not GS).
+- CA lead 21 (2026-11-29): ventura-ranch-koa SKIPPED (reviews: RV Life 3.5*/101, automatic private drop; had passed price only on the Channel Islands gateway; county-leased KOA kept private).
 - p3-695 (2026-11-29): 10 applied, 1 drop (11987 Vermillion tent only + Kaiser Road); pin 11975 (935 m); phones 3, websites 4.
 - p3-696 (2026-11-29): 7 applied, 1 drop (11955 Yuba Pass closed since 2024-08, 18-month rule); 12343 temporarily_closed (Coon Hollow road); 12096 lakeview -> not waterfront, 12106 lakefront -> lakeview; pins 12106 (390 m), 13636 (310 m); phones 4, websites 3.
 - p3-692 (2026-11-29): 11 applied, no drops; 11958 lakeview -> not waterfront; pins 11958/11974/11908 (~210-230 m); phones 6, websites 6.
