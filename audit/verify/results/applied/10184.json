@@ -1,0 +1,58 @@
+{
+  "id": 10184,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/soldier-creek-campground, read 2026-11-29",
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts (nothing for Soldier Creek or Strawberry), read 2026-11-29",
+    "https://www.recreation.gov/api/camps/campgrounds/231931 (description, notices, rules, amenities) + /rates, read 2026-11-29",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:231931 (142-site catalog with points), read 2026-11-29",
+    "Esri World_Imagery around 40.1505,-111.0485 (450 m half-width) with Loop B/D site points plotted, viewed 2026-11-29"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 142, "max_rig_ft": 90,
+                 "note": "recreation.gov sells 141 family sites in Loops A (81), B (38) and D (22) plus the group pavilion; 128 of them list 23 ft or more (to 90 ft). Imagery shows a fourth loop between B and D that the catalog does not list; the description says over 150 sites."},
+      "source": "recreation.gov 231931 catalog (LOOP A 81 reservable, LOOP B 38 first-come, LOOP D 22 reservable, PAVI group shelter; Max Vehicle Length 13-90 ft, 128 single sites at 23 ft+) + description ('Over 150 single and double-family campsites'), read 2026-11-29; Esri imagery viewed 2026-11-29",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov 231931 catalog (every site NONELECTRIC, 'Water Hookup: No') + notice ('Fill water tanks at Dump Station. Hooking up to spigots or the power in the restrooms ... is strictly prohibited'), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "potable_water": true, "dump": true, "showers": false},
+      "source": "FS page ('Restrooms Flush'; 'Potable water is available at this site'; 'dump station and boat ramps provided') + recreation.gov 231931 (amenities 'Drinking Water (peak season)', 'Dump Station', 'Flush Toilets (Seasonal)'; 'There are no shower facilities at this campground'), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/231931", "fcfs": "some_sites",
+                 "window_opens_days": 120,
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+                 "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+                 "max_stay_nights": 14,
+                 "note": "Loops A and D and the pavilion book on recreation.gov up to four months ahead, until four days out (a notice says five); Loop B's 38 sites are first-come, claimed in person. The 3-night holiday minimum is a soft rule that may be relaxed for a same-day booking; the 2-night weekend minimum comes from the campground's notice. Stays are capped at 14 nights in any rolling 30 days. Run by Utah Recreation (concessionaire)."},
+      "source": "recreation.gov 231931 rules (reservationWindow 4 Months, reservationCutOff 4, maxStay 14 nights 'Rolling 30 Days', minHolidayWeekendStay 3 softAny, minWeekendStay 0 soft) + catalog (Loop B not reservable) + notices ('There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends'; 'For reservable sites, reservations must be made at least 5 days in advance'), read 2026-11-29",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 37.23, "nightly_high": 37.23, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"amount": 10, "per": "night"},
+                 "note": "Single sites $37.23 a night (2026-2028 tables); double sites $72.68; the group pavilion $366.07. The fee covers the boat launch, day use and the dump station. Extra vehicle $10 a day and firewood $9, paid on site by cash or check. Up to 8 people a single site. Concessionaire fees are taxed."},
+      "source": "recreation.gov 231931 /rates (Peak Season 2026-05-08..10-10, 2027-05-08..10-11: 'PeakSTANDARD NONELECTRIC'/'PeakRV NONELECTRIC' 37.23, double 72.68, 'PeakGROUP SHELTER NONELECTRIC' 366.07) + rules (hasTaxes 1) + notices ('Camp fees include Boat-Launch, Day-Use, and dump stations'; 'Extra Vehicle - $10 per vehicle, per day'; 'Max occupancy is 8 people per single site'), read 2026-11-29",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-08", "closes": "10-11", "note": null},
+      "source": "FS page ('Season 5/8 - 10/11'; 'open seasonally'), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "Uinta-Wasatch-Cache NF (Heber-Kamas RD) campground on the sagebrush hills above Strawberry Reservoir, 2 miles south of US-40 at Soldier Creek Junction; concessionaire-run, beside the Soldier Creek marina, boat ramps and store. Loop A has pine and aspen shade; Loops B and D sit nearest the reservoir with no shade, but their picnic tables are covered and most have wind screens. Paved roads. Horses and off-road vehicles are not allowed in the campground; the Strawberry OHV trail system is nearby. --Claude",
+  "summary": "Confirmed rec.gov $37.23, nonelectric, flush toilets, seasonal water, dump, no showers. Count 150 -> 142 (catalog: A 81 reservable, B 38 first-come, D 22, + pavilion; 128 at 23 ft+), max_rig_ft 90; season 'about June-October' -> 05-08..10-11 (FS); booking details (4-month window, 4-day cutoff, 2/3-night minimums, 14 in 30). Not waterfront kept: nearest Loop D sites (D14, D15, D4) are ~80-130 m from the water on imagery across open sagebrush - a view lead, not on-water. Pin 40.152,-111.054 is ~150 m from the site centroid (~40.1523,-111.0528) - no move. No alerts.",
+  "flags": [
+    "Waterfront lead (UP, not applied): Loop D sites D14 (40.1520,-111.0466), D15 (40.1522,-111.0471), D11-D13 and D3-D5 overlook Strawberry Reservoir across open sagebrush ~80-130 m from the imaged waterline (full pool may be closer); rec.gov: 'scenic panoramic views of the reservoir', 'Loops B, C and D are nearest the reservoir'. Supports lakeview for Loop D; stored not waterfront. Reviewer's call.",
+    "Loop C: the description names Loops B, C and D and imagery shows a loop of ~20 sites between B and D (around 40.1500,-111.0490), but the rec.gov catalog lists only A, B and D. Possibly closed or not sold online; unread.",
+    "rec.gov rate table carries a 'PeakLT loop-STANDARD NONELECTRIC' $22 tier with no matching sites in the catalog; ignored."
+  ]
+}

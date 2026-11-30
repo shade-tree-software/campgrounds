@@ -1,0 +1,54 @@
+{
+  "id": 10084,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/spring-campground, read 2026-11-29",
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts (nothing for Spring, Left Hand Fork or Blacksmith Fork), read 2026-11-29",
+    "https://www.recreation.gov/api/camps/campgrounds/10048156 (description, notices, rules, fee description) + /rates, read 2026-11-29",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:10048156 (3-site catalog), read 2026-11-29",
+    "Esri World_Imagery around 41.6618,-111.6535 (120 m half-width) with the site points, viewed 2026-11-29"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 3,
+                 "note": "Three single drive-in sites under maples. recreation.gov lists only tents as permitted equipment and gives no vehicle length; one vehicle a site."},
+      "source": "recreation.gov 10048156 description ('This is a small 3 single site campground') + catalog (sites 1-3 STANDARD NONELECTRIC, 'Site Access: Drive In', permitted equipment 'Small Tent', 'Tent' only, no Max Vehicle Length, 'Max Num of Vehicles: 1'), read 2026-11-29",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov 10048156 notice ('There are no electrical, water, or sewer hookups available at this location'), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": false},
+      "source": "FS page ('Restrooms Vault'; 'No water available'; 'Potable water is not available at this site') + recreation.gov notice ('No water available on site'), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": false, "platform": "none", "url": null, "fcfs": "always", "max_stay_nights": 7,
+                 "note": "First-come only: no site is reservable, and the fee is paid on site by cash, check or recreation.gov's Scan & Pay. Run by Utah Recreation (concessionaire)."},
+      "source": "recreation.gov 10048156 catalog (all 3 sites reservable false) + rules (reservationCutOff 'Not Reservable', scanAndPay 1, maxConsecutiveStay 7) + rates (only 'First-come, First-served Season' 2026-05-08..09-12, 2027-05-07..10-02) + fee description ('Cash, Check, or Scan & Pay (with recreation.gov app)'), read 2026-11-29",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 17.97, "nightly_high": 17.97, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"amount": 10, "per": "night"},
+                 "note": "$17.97 a site before tax; the posted fee with tax is $20. Extra vehicle $10 a day; firewood $9 at Pioneer Campground. Up to 8 people and one vehicle a site."},
+      "source": "recreation.gov 10048156 /rates (2026-2028 'WalkInStandardNonelectric' 17.97) + rules (hasTaxes 1) + fee description ('3 single sites - $20.00, Capacity - 8 people + 1 vehicle per single site'; 'Extra Vehicle - $10.00 per vehicle, per day'; 'Firewood- $9.00 (located at Pioneer Campground ...)'), read 2026-11-29",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-08", "closes": "09-13", "note": "2026 season dates."},
+      "source": "FS page ('Open Dates: 5/8 -9/13'; 'open seasonally'), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "Small Uinta-Wasatch-Cache NF (Logan RD) campground under maples on the Left Hand Fork of the Blacksmith Fork River, about 12 miles from Hyrum on the gravel Left Hand Fork road (FR-158); concessionaire-run. recreation.gov lists only tents for its three sites and gives no pad lengths, so a 23-ft rig's fit is unconfirmed. Horses and off-road vehicles are not allowed in the campground; the Shoshone ATV trail system is nearby. --Claude",
+  "summary": "Booking reservable rec.gov -> first-come only (catalog: no site reservable; rules 'Not Reservable', Scan & Pay; FCFS rate seasons only). Confirmed 3 sites, no hookups, vault toilet, no water, $17.97 ($20 with tax), extra vehicle $10, 7-night max; season 05-08..09-13 (FS). Fit question: rec.gov permits only Tent/Small Tent and gives no lengths. Not waterfront kept: sites under continuous maple canopy, the stream ~35 m off through trees. Pin 41.6615,-111.6528 is ~100 m east of the sites (41.6619,-111.6539) - within tolerance.",
+  "flags": [
+    "FIT (criteria): the rec.gov catalog permits only 'Small Tent' and 'Tent' on all three sites and lists no Max Vehicle Length; the only RV wording is the concessionaire's boilerplate notice ('Trailers/Campers/RVs: Please fill up with water before arriving on site'). Imagery shows three small sites under dense maples off a short spur. The stored inclusion_evidence ('trailers/RVs permitted') rests on that boilerplate. Keep-with-caveat or drop is the reviewer's call; no camper report of a 23-ft rig was looked for.",
+    "Booking changed: stored reservable true / recreation.gov -> reservable false, platform none, fcfs always (Scan & Pay first-come); website keeps the rec.gov page as the information link.",
+    "Stored phone (435) 755-3620 is the Logan Ranger District (FS page); rec.gov's facility phone is the concessionaire 385-273-1100."
+  ]
+}

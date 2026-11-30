@@ -1737,3 +1737,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - (p3-697, UT 2026-11-29) 9904 Calf Creek creekside -> not waterfront (canopy, no site numbers); 10134 Bear Lake South Eden lakefront kept (SE01-SE12 ~40 m to the 5923.65 ft full-pool line).
 - (p3-698, UT 2026-11-29) 10189 Echo Red Rock Marina lakefront -> lakeview (grove between pads and full pool); 10186 Over The Hill riverview -> creekside (sites 24-26, 10-20 m open bank); 10031 Lilly Lake not waterfront kept, possible lakeview (sites 2-4 ~45-50 m behind trees, snow imagery).
 - (p3-699, UT 2026-11-29) 10078 Perception Park riverview -> not; 9879 Red Cliffs creekside -> not (thicket); 10183 Strawberry Pinnacles 'riverside' claim kept not waterfront (canopy), stored evidence corrected.
+- (p3-700, UT 2026-11-29) 10028 Washington Lake not -> lakeview; 10184 Soldier Creek not -> lakeview (Loop D); 274 Watchman riverfront -> creekside (7-10 m channel).

@@ -1,0 +1,13 @@
+# p3-700 notes
+- 9982 Simpson Springs: DONE (count 23, phone flag)
+- 10148 Sleeping Bear: DONE (Google 4.8/164, phone flag, fees reported)
+- 10016 Soapstone: DONE (phone flag)
+- 10184 Soldier Creek: DONE (count 142, lakeview lead Loop D, loop C unlisted)
+- 10084 Spring: DONE (FCFS not reservable; FIT flag tents-only catalog)
+- 9873 Stateline: DONE (DROP CANDIDATE BLM recommends HC 4WD/AWD)
+- 9924 Sunglow: DONE (count 8, phone -> 896-1020, winter Site Open flag)
+- 9897 Tom's Best: DONE (website -> dixie camping-cabins, phone Powell RD, seasonal road order)
+- 10028 Washington Lake: DONE (lakeview lead sites 11/13/14/15; fcfs dropped; count 44)
+- 274 Watchman: DONE (riverfront->creekside lead; fees 45/45; fcfs never)
+- 10190 Weber Crossing: DONE (booking phone; riverview kept; Google 4.3/83)
+- apply.py dry run: 11 results ready, 11 note rewrites, no '!!'. No browser left running.
