@@ -744,6 +744,8 @@ DROPS = {
     13644: ("2026-11-29", "RV camping closed since 2022-23, no reopening (long-closure rule, AWH 2026-11-28)", "p3-678, read 2026-11-29: Kings Fair RV page (Wayback 2023-02-03, 2023-05-30) 'RV & Camping Currently Closed ... closed until spring 2023'; page now 404s, thekingsfair.com has no RV page; board agendas 2024-2026-11-19 still list 'RV Park Grant Projects'/'Projects- RV Park Update'"),
     12147: ("2026-11-29", "agency: high-clearance vehicles only, no trailers (EKKO is not 4WD/high clearance)", "p3-679, read 2026-11-29: FS La Panza Current Conditions 'CAUTION: Road Erosion! High clearance vehicles only, no cars or trailers. Trucks and larger SUVS recommended.'; rec.gov 273870 'moderate RVs under 16 ft'"),
     12334: ("2026-11-29", "OHV campground: published only on BLM's OHV routes map, at the junction of OHV routes", "p3-679, read 2026-11-29: no BLM campground page (slugs 404, none in Wayback); BLM 'Lark Canyon Routes of Travel' map PDF ('Campground - $6/day') puts Upper/Lower Lark Canyon where OHV routes 102/104/109/110/118 meet McCain Valley Road; El Centro FO camping page lists only Cottonwood"),
+    # Utah phase 7
+    10187: ("2026-11-29", "no public nightly rate; RV stays only through a Harvest Hosts membership (1 parking space)", "p3-697, read 2026-11-29: Harvest Hosts listing '1 parking space', membership required ($99/yr), 'up to 4 extra nights for $45/night', hookups 'contact the host'; farm page links only platform home pages (RoverPass /c/cloudy-owl-farm 404, no Hipcamp listing); no posted rate anywhere; Google 4.8 (10) shared with events/gift shop"),
 }
 
 if __name__ == "__main__":

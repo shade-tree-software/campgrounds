@@ -1,0 +1,12 @@
+# UT p3-697 notes
+- 9949 Devils Garden: done. nps.gov/arch campgrounds.htm 404 -> camping.htm; NPS API DEMO_KEY works. Pin 480 m.
+- 10134 Bear Lake South Eden: DONE. lakefront kept (SE01-12 ~40m to full pool over open sand); 50A; low 25; Wayback for stateparks.utah.gov.
+- 9923 Beas Lewis Flat: DONE. still dispersed, no BLM visit page; phone '' -> 435-896-1500; blm.gov timeouts -> Wayback.
+- 9907 Buckboard: DONE. 10 singles, fcfs some_sites, Abajo loop large-RV caveat.
+- 9904 Calf Creek: DONE. creekside kept thin; pin trailhead lot ~250m; phone -> 435-341-0530; no rec.gov booking.
+- 10158 Camp Lutherwood: DONE. Google 4.7 (92); $40-60 passes; 26 FHU sites; amps unconfirmed.
+- 10052 Canyon Rim: DONE. 17 sites (8 RV), not waterfront confirmed.
+- 10187 Cloudy Owl Farm: DONE. DROP CANDIDATE: 1-spot Harvest Hosts membership farm, no public rate; Google 4.8 (10).
+- 9946 Courthouse Rock: DONE. horse rule flagged (2 of 10 equestrian), OHV area kept, drop discovermoab link.
+- 10103 Wingate: DONE. low 60->50, pin 530 m, fcfs after_cutoff, 55-ft placeholder.
+- 9929 Doctor Creek: DONE. count 30->28, phone -> 435-896-1020, FS $20 vs rec.gov $25, off-season closed banner.

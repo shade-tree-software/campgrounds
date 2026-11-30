@@ -1,0 +1,57 @@
+{
+ "id": 9949,
+ "checked": "2026-11-29",
+ "sources": [
+  "https://www.nps.gov/arch/planyourvisit/camping.htm (read 2026-11-29): 'Devils Garden Campground is the only campground at Arches National Park. You can reserve campsites for nights between March 1 and October 31. During this busy season, the campground is usually full every night.'; 'Between November and February, campsites are first-come, first-served ... Scan & Pay'; phone 435 719-2299 ('Park phones are not functioning reliably. Please contact us by email.')",
+  "developer.nps.gov/api/v1/campgrounds?parkCode=arch (read 2026-11-29): 'RVs and trailers are welcome in Devils Garden Campground. Sites range in length from 20 to 40 feet.' rvMaxLength 40; 'The earliest you can make reservations for standard sites is 10 am eastern time, six months in advance. The latest you can make reservations is four days in advance.'; 'Standard Individual Site' $25 ('Group size is limited to 10 people and 2 vehicles'); 'both pit-style and flush toilets', drinking water; 'typically open year-round'; totalSites 51, group 2; NPS alerts for arch: none",
+  "recreation.gov /api/camps/campgrounds/234059 + /rates (2026-11-29): '51 campsites that are available for reservation (Including the two group sites and one accessibility site)'; 'Roads and parking spurs are paved'; 'The park does not have dump stations, or electric, water, or sewer hook-ups for RVs. There are also no showers.'; notices 'March 1st - October 31st: All campsites at Devils Garden are by reservation only. Walk-in sites are not available.', 'November 1st - February 28th: All campsites at Devils Garden are first-come, first-served ... Scan & Pay', '*No one camper or their equipment may spend more than 7 days in this campground per month or 14 days in a year.*', 'Generator hours are 8 a.m. - 10 a.m. and 4 p.m. - 8 p.m.', 'The park entrance fee is $30 per vehicle ... valid for seven days'; maxConsecutiveStay 7; rates 2026 and 2027 Peak (03-01..10-31) and Walk In (11-01..02-28) STANDARD/RV NONELECTRIC $25",
+  "recreation.gov campsite catalog asset 234059 (2026-11-29): 51 sites (49 individual + Canyon Wren and Juniper Basin group tent areas); 34 individual sites permit an RV at 23-40 ft (14 at 40 ft), 5 more permit tents/trailers only, 10 are tent-only (15-20 ft); site points centroid 38.77610,-109.58812"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 25, "nightly_high": 25, "currency": "USD",
+              "entrance": {"resident": 30, "nonresident": 30, "per": "vehicle_stay", "name": "park entrance fee (valid 7 days; interagency passes honored)"},
+              "extra_person": {"max_people": 10},
+              "note": "$25 a night for a standard individual site all year (rec.gov 2026 and 2027 rate tables, NPS fee list); a site holds up to 10 people and 2 vehicles. The $30-per-vehicle park entrance fee (7 days) is on top."},
+   "source": "recreation.gov /api/camps/campgrounds/234059/rates + notices + developer.nps.gov campgrounds fees ('Standard Individual Site' $25; 'Group size is limited to 10 people and 2 vehicles'), read 2026-11-29",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/234059", "fcfs": null,
+              "window_opens_days": 180, "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+              "max_stay_nights": 7, "season": {"opens": "03-01", "closes": "10-31"},
+              "note": "Reservation only March 1 - October 31 ('Walk-in sites are not available'; usually full every night). November 1 - February 28 every site is first-come, paid by Scan & Pay or envelope. Standard sites open six months ahead at 10 a.m. Eastern and close four days before arrival (NPS); group sites 12 months ahead. Stay limit 7 nights a month in this campground, 14 a year."},
+   "source": "recreation.gov 234059 notices + rules (maxConsecutiveStay 7) + developer.nps.gov campgrounds reservationInfo, read 2026-11-29",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 51, "max_rig_ft": 40, "note": "51 sites including 2 group tent areas; 34 individual sites take an RV of 23-40 ft, 5 more are typed for tents and trailers, 10 are tent-only. Paved roads and spurs."},
+   "source": "recreation.gov 234059 description + campsite catalog (equipment max lengths) + NPS 'Sites range in length from 20 to 40 feet', read 2026-11-29",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov 234059 ('The park does not have dump stations, or electric, water, or sewer hook-ups for RVs'), read 2026-11-29",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "vault_toilets": true, "potable_water": true, "dump": false, "showers": false},
+   "source": "recreation.gov 234059 ('Flush toilets and drinking water are provided'; no dump stations; 'no showers') + developer.nps.gov ('both pit-style and flush toilets'), read 2026-11-29",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "developer.nps.gov campgrounds ('Devils Garden Campground typically open year-round') + nps.gov/arch camping page (reservable Mar-Oct, first-come Nov-Feb), read 2026-11-29",
+   "method": "manual"
+  }
+ },
+ "note": "The only campground in Arches NP, 18 mi from the entrance at the end of the park road near the Devils Garden trailhead, among sandstone fins with pinyon-juniper. Broken Arch loop trail starts in the campground; ranger programs in the amphitheater spring through fall. Generator hours 8-10 a.m. and 4-8 p.m. Firewood only by coupon from the visitor center. --Claude",
+ "summary": "NPS camping page + NPS API + rec.gov facility/rates/catalog read. Confirmed $25, no hookups, flush+pit toilets, water, no dump/showers, open all year, 40-ft max. Changed: count 49 -> 51 (incl. 2 group areas; 34 RV sites 23-40 ft), booking now reservation-only Mar 1-Oct 31 (booking.season), first-come Nov-Feb, 4-day cutoff, 7-night limit; derived fcfs after_cutoff cleared (no walk-ups in season). Added $30/vehicle entrance fee and 10-person cap. Pin ~480 m off.",
+ "flags": [
+  "PIN: 38.78000,-109.59050 -> 38.77610,-109.58812 (~480 m; centroid of the 51 rec.gov site points). The stored point sits at site 001 at the north end of a campground ~800 m long.",
+  "WEBSITE: https://www.nps.gov/arch/planyourvisit/campgrounds.htm now 404s. Replace with https://www.nps.gov/arch/planyourvisit/camping.htm (keep the rec.gov link https://www.recreation.gov/camping/campgrounds/234059).",
+  "BOOKING fcfs: no value fits a campground that is reservation-only Mar-Oct and all first-come Nov-Feb; cleared the derived 'after_cutoff' (the 4-day cutoff does not release walk-ups: 'Walk-in sites are not available') and described it in booking.note.",
+  "CUTOFF: NPS says reservations close 'four days in advance'; rec.gov's reservationCutOff rule reads value 1 with 'Not Available'. Wrote NPS's 4 days.",
+  "PHONE: 435-719-2299 is the park number on the NPS page, which adds 'Park phones are not functioning reliably. Please contact us by email.' Kept."
+ ]
+}
