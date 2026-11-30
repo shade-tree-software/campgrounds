@@ -1,0 +1,63 @@
+{
+  "id": 9972,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.blm.gov/visit/price-canyon-recreation-area (2026-11-30): 'open seasonally due to snow and winter road conditions. Typical operating season is May through November. For questions please call the Price Field Office 435-636-3600.'; 'The access road is paved; however the road is steep and narrow.'; '12 Large, well-spaced campsites area available as first come first serve. Facilities at the campground include picnic tables, fire rings, vault toilets and parking spaces.'; 'A fee of $15 is charged for overnight camping. Golden Age and Senior Pass 50% off discounts are honored.'; 'there is no electricity, water or sewer site hookups'; 'Road conditions ... narrow and steep, with tight turns and switchbacks. Long vehicle lengths not recommended. Total vehicle length should generally not exceed 40 feet (truck with a short trailer).'; 'Fees $15 per site per night'",
+    "https://www.recreation.gov/api/camps/campgrounds/10282557 (2026-11-30, 'Price Canyon Recreation Area', BLM): 'The north campground loop access two group sites and the south loop has twelve individual sites. Both loops have vault toilets'; 'The 2021 Bear Fire burned most of the bristlecone pines'; notices 'Total vehicle length should generally not exceed 40 feet (truck with a short trailer).', 'the road up to Price Canyon Recreation Area is inaccessible in winter and early spring and gated'; rates 2026-2028 'First-come, First-served Season' WalkInIndividualSite $15, WalkInGroupSite $50",
+    "recreation.gov campsite catalog 10282557 (catx.py, 2026-11-30): 12 STANDARD NONELECTRIC not reservable + 2 GROUP STANDARD NONELECTRIC reservable; site centroid 39.76018,-110.91813; calendar 'Not Reservable' for every site in every month sampled"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "checked": "2026-11"},
+      "source": "https://www.blm.gov/visit/price-canyon-recreation-area ('$15 per site per night') + recreation.gov 10282557 rates (WalkInIndividualSite $15, 2026-2028), read 2026-11-30",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {"interagency_senior_access": true},
+      "source": "https://www.blm.gov/visit/price-canyon-recreation-area ('Golden Age and Senior Pass 50% off discounts are honored'), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": false,
+        "platform": "none",
+        "fcfs": "always",
+        "note": "The 12 individual sites are first-come; recreation.gov lists them only as walk-up sites. The two group sites in the north loop are reservable."
+      },
+      "source": "https://www.blm.gov/visit/price-canyon-recreation-area ('12 Large, well-spaced campsites area available as first come first serve') + recreation.gov 10282557 (individual sites not reservable, 'First-come, First-served Season' rates), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 12, "note": "12 individual sites in the south loop, plus two group sites in the north loop."},
+      "source": "BLM page ('12 Large, well-spaced campsites') + recreation.gov 10282557 ('twelve individual sites', catalog 12 + 2 group), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "https://www.blm.gov/visit/price-canyon-recreation-area ('there is no electricity, water or sewer site hookups at these sites'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true},
+      "source": "BLM page ('vault toilets') + recreation.gov 10282557 ('Both loops have vault toilets'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {
+        "year_round": false,
+        "opens": "05-01",
+        "closes": "11-30",
+        "note": "BLM: 'Typical operating season is May through November'; the road is gated in winter and early spring."
+      },
+      "source": "https://www.blm.gov/visit/price-canyon-recreation-area ('Typical operating season is May through November') + recreation.gov notice ('inaccessible in winter and early spring and gated'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "BLM campground on a ridge high above Price Canyon, 12 mi N of Price off US-6, reached by a 3-mi paved road that is steep and narrow with tight turns and switchbacks; BLM advises keeping total vehicle length under about 40 ft. Sites are shaded by ponderosa pine; the 2021 Bear Fire burned most of the bristlecone pines on the ridge, where the Bristlecone Ridge trail starts. --Claude",
+  "summary": "Fees $15 confirmed; Senior Pass 50% honored; booking first-come (individual sites walk-up only on rec.gov 10282557, group sites reservable); 12 sites confirmed (+2 group); no hookups; vault toilets; season added May-Nov (BLM 'typical'); note corrected (road guidance is now 40 ft total, not 24 ft).",
+  "flags": [
+    "NOTE CORRECTED: the stored note's 'Access road posted no vehicles over 24 ft ... best suited to rigs 23 ft and under' is contradicted by BLM and recreation.gov, which now say 'Long vehicle lengths not recommended. Total vehicle length should generally not exceed 40 feet (truck with a short trailer).' A 23-ft rig is inside that; no drop.",
+    "WEBSITE: add the recreation.gov listing (information/walk-up rates, group sites reservable): 'https://www.blm.gov/visit/price-canyon-recreation-area' -> 'https://www.blm.gov/visit/price-canyon-recreation-area\\nhttps://www.recreation.gov/camping/campgrounds/10282557'. Its facility point (39.787646,-110.929083) is ~3 km off at the highway; ignore it.",
+    "Pin 39.76000,-110.91660 is ~130 m from the catalog site centroid (39.76018,-110.91813) - no move. Phone 435-636-3600 (Price Field Office) confirmed. Waterfront: not waterfront confirmed (ridge-top forest). STATUS: open in season; no closure notice. Potable water left as stored (false, derived): no page states it either way."
+  ]
+}

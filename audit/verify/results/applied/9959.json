@@ -1,0 +1,50 @@
+{
+  "id": 9959,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.fs.usda.gov/r04/manti-lasal/recreation/lake-hill-campground (2026-11-30): 'Typically opens in May'; 'situated next to pretty Lake Hill Reservoir just five miles from Ephraim, Utah, elevation 8,400 feet. A mixed forest of spruce, fir, and aspen covers the area, offering partial shade in most sites.'; 'This campground contains two group sites ... Site #2 has lake views. Additional single-family sites are available as well, with picnic tables, fire rings, and BBQ grills, but no lake views. Vault toilets and potable water are provided. Roads and parking spurs are dirt.'; 'The surrounding area is a haven for ATV enthusiasts ... part of the 350+ miles of the exciting Arapeen OHV Trail System'; 'Sites can be booked on Recreation.gov through the end of September.'; 'Single Site: $10 per night Group Site: $30 - $40 per night'; amenity box 'Potable water is not available at this site.', 'Vault toilet(s)', Recreation Opportunities 'OHV Camping'; FS point 39.327949,-111.497555",
+    "https://www.recreation.gov/api/camps/campgrounds/232411 (2026-11-30): 'GP1 is located on a hillside above the lake, but the lake is not visible; GP3 is next to the lake and offers scenic views ... Additional single-family sites are available as well, most of which are below the lake. Vault toilets and drinking water are provided.'; notices 'There are no electricity or sewer hookups', 'pack it in, pack it out ... no garbage service', 'ATVs allowed on designated routes only', 'Day users are charged $3/vehicle'; rules maxConsecutiveStay 14, reservationCutOff 4; amenities 'Drinking Water', 'Vault Toilets', 'Off-Road Vehicle Trails', 'Lake Access'; facility phone 435-283-4151",
+    "https://www.recreation.gov/api/camps/campgrounds/232411/rates (2026-11-30): Peak Season 2027-05-22..09-06 STANDARD NONELECTRIC $10, group $40/$20; First-come season 2026-10-14..12-31 $10",
+    "recreation.gov campsite catalog 232411 (catx.py, 2026-11-30): 4 STANDARD NONELECTRIC (002, 004, 009, 011) + 2 GROUP (GP1, GP3), all reservable, Max Vehicle Length 25 each; calendar 2027 reservable from 05-22",
+    "Esri World Imagery 39.3272,-111.4990 and 39.3258,-111.5005 (2026-11-30, rendered) + Open-Meteo DEM: the small reservoir (~250 x 60 m) lies SE of FH-8, whose straight embankment edge forms its NW shore; single sites 009 (39.32657,-111.50002, ~2547 m) and 011 (39.32683,-111.49963, ~2551 m) are NW of the road, below it; 002 and 004 are NE under spruce-fir canopy"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2026-11", "note": "Group sites $30-40 a night; day use $3 a vehicle."},
+      "source": "FS page ('Single Site: $10 per night') + recreation.gov 232411 rates (STANDARD NONELECTRIC $10, 2026-2028), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 4, "max_rig_ft": 25, "note": "Four single sites, each posted for 25 ft, plus two group sites."},
+      "source": "recreation.gov campsite catalog 232411 (4 standard + 2 group, Max Vehicle Length 25), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov 232411 notice ('There are no electricity or sewer hookups') + catalog (no water hookups), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "recreation.gov",
+        "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+        "fcfs": "after_cutoff",
+        "max_stay_nights": 14,
+        "note": "Single sites are reservable from late May to early September; the Forest Service says sites can be booked through the end of September. Group sites not reserved are $15 for day or overnight use."
+      },
+      "source": "recreation.gov 232411 rules (reservationCutOff 4, maxConsecutiveStay 14) + 2027 Peak Season 05-22..09-06 + notices + FS page, read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Forest Service campground in spruce, fir and aspen beside small Lake Hill Reservoir at about 8,400 ft, 5 mi E of Ephraim on Ephraim Canyon road (SR-29 / FH-8); roads and spurs are dirt. Canoeing and rainbow trout fishing on the reservoir. The canyon is part of the Arapeen OHV Trail System, and ATVs may use designated routes. No garbage service: pack it out. --Claude",
+  "summary": "WATERFRONT DOWNGRADE lakeview -> not waterfront (FS: single sites have 'no lake views'; rec.gov: 'most of which are below the lake'). Fees $10 confirmed; count 4 confirmed, max 25; no hookups; booking rec.gov, 4-day cutoff, after_cutoff, max 14; OHV flag; note cleaned.",
+  "flags": [
+    "WATERFRONT DOWNGRADE: 'lakeview' -> 'not waterfront'. FS: 'Site #2 has lake views. Additional single-family sites are available ... but no lake views.' rec.gov: 'GP1 ... the lake is not visible; GP3 is next to the lake ... single-family sites ... most of which are below the lake.' Imagery: sites 009 (39.32657,-111.50002) and 011 (39.32683,-111.49963) lie NW of FH-8, below the road embankment that forms the reservoir's NW shore, and 002 (39.32715,-111.49811) and 004 (39.32731,-111.49896) are under spruce-fir canopy. Only the group site GP3 (39.32703,-111.49887) has the view.",
+    "OHV (flag, not a drop; the reviewer decides): FS lists 'OHV Camping' as a recreation opportunity and calls the area 'a haven for ATV enthusiasts ... part of the 350+ miles of the exciting Arapeen OHV Trail System'; rec.gov amenity 'Off-Road Vehicle Trails' and 'ATVs allowed on designated routes only'. It is a general reservoir campground with an OHV element, not described as a staging or trailhead camp.",
+    "WATER: potable_water left true (rec.gov 'Vault toilets and drinking water are provided'; FS prose 'Vault toilets and potable water are provided'), but the FS amenity box says 'Potable water is not available at this site.'",
+    "PHONE: '' -> '435-283-4151' (rec.gov facility phone, Sanpete Ranger District).",
+    "SEASON: not written. FS gives only 'Typically opens in May'; the rec.gov peak season is 05-22..09-06, the FS says booking runs through the end of September, and there is a first-come rate season into the fall, so no close date is stated.",
+    "Pin 39.32710,-111.49900 is ~10 m from GP3 and within the site cluster (FS point 39.327949,-111.497555 is ~150 m NE) - no move. MAX STAY 14. STATUS: open in season, no closure."
+  ]
+}

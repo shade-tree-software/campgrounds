@@ -1,0 +1,68 @@
+{
+  "id": 10017,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/10048096 (2026-11-30): 'This campground has 19 single and 1 double campsites ... Vault restroom facilities'; 'situated among a dense forest of pine, fir and aspen trees ... Thickets of willow line the Lower Provo River, which flows alongside the campground'; 'elevation of 8,200 feet'; 'take Rt. 150 (Mirror Lake Scenic Byway) east 17 miles'; notices 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends', 'Trailers/Campers and RVs: Come with water tank filled', 'For reservable sites, reservations must be made at least 5 days in advance You must claim a FF site in person on the day you wish to check-in', 'Extra Vehicle - $10 per vehicle, per day (paid on-site cash/check)', 'Max occupancy is 8 people per single site', 'Horses/Off-road vehicles are prohibited in the campground', 'call Kamas Ranger District at 435-783-4338 or Utah Recreation at 385-273-1100'; rules maxConsecutiveStay 7, minWeekendStay 0 soft, reservationCutOff 4, reservationWindow 4 Months; amenities 'Drinking Water (peak season)', 'Vault Toilets'",
+    "https://www.recreation.gov/api/camps/campgrounds/10048096/rates (2026-11-30): 2027 First-come 05-15..05-22 and 09-09..10-18 (WalkInStandardnonelectric $26.25, double $51.60), Peak 05-23..09-08 (PeakStandardnonelectric $25.96, double $51.02)",
+    "recreation.gov campsite catalog 10048096 (catx.py, 2026-11-30): 18 STANDARD NONELECTRIC sites numbered 3-20 (RV/Tent/Trailer), Max Vehicle Length 22-88 ft (16 at 23 ft+), sites 12-20 tagged Walk-In; no hookups; centroid 40.59152,-111.01169; calendar 2027 'Not Reservable' 05-15..05-22 and from 09-09, NYR 05-23..09-08",
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/shady-dell-campground (2026-11-30): 'No water available. Season 5/15- 10/18'; 'This timbered campground is popular for its fishing and stream.'; 'operated by a Concessionaire ... This campground typically has water available.'; Heber-Kamas Ranger District, Kamas Office (435) 783-4338",
+    "Esri World Imagery around 40.5911,-111.0128 (2026-11-30, rendered): the river channel runs SW-NE along the south edge of sites 6, 8, 9, 11 and 12 under a continuous band of conifers; no water surface visible"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 25.96,
+        "nightly_high": 26.25,
+        "currency": "USD",
+        "checked": "2026-11",
+        "extra_vehicle": {"included": 1, "amount": 10, "per": "night"},
+        "note": "$25.96 reserved, $26.25 first-come; the double site is about $51. Extra vehicles $10 a day, cash or check on site."
+      },
+      "source": "recreation.gov 10048096 rates (Peak $25.96, WalkIn $26.25, double $51.02/$51.60) + notice ('Extra Vehicle - $10 per vehicle, per day'), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 18,
+        "max_rig_ft": 88,
+        "note": "18 sites in the recreation.gov catalog (the description says 19 single and 1 double); posted lengths 22 to 88 ft, 16 of them 23 ft or more."
+      },
+      "source": "recreation.gov campsite catalog 10048096 (18 sites, Max Vehicle Length 22-88), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov campsite catalog 10048096 (all STANDARD NONELECTRIC, no water/sewer hookups) + notice ('Hooking up to spigots or the power in the restrooms ... is strictly prohibited'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": true},
+      "source": "recreation.gov 10048096 (amenities 'Drinking Water (peak season)', 'Vault Toilets') + FS page ('This campground typically has water available.'), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "recreation.gov",
+        "window_opens_days": 120,
+        "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+        "fcfs": "after_cutoff",
+        "max_stay_nights": 7,
+        "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+        "season": {"opens": "05-23", "closes": "09-08"},
+        "note": "Reservable late May to early September; mid-to-late May and from early September to the October close it is first-come only, and sites unbooked inside the cutoff are claimed in person on arrival day. The weekend and holiday minimums come from the recreation.gov notice (its rule fields say 0) and may be relaxed for a same-day booking. Gates open 7 a.m. to 10 p.m."
+      },
+      "source": "recreation.gov 10048096 rules (reservationWindow 4 Months, reservationCutOff 4, maxConsecutiveStay 7) + 2027 rate seasons + calendar + notices, read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Forest Service campground on the Mirror Lake Scenic Byway (SR-150), 17 mi E of Kamas at about 8,200 ft, in dense pine, fir and aspen in a bend of the Lower Provo River, which can be reached from the campground for trout fishing; run by a concessionaire. Arrive with the water tank filled. Bear country: food and trash must be stored securely. --Claude",
+  "summary": "Fees 25.96-26.25 confirmed + extra vehicle $10; count 20->18 (catalog), max 88 posted (16 of 18 at 23 ft+); hookups none confirmed; vault toilets + potable water (peak season) confirmed; season 05-15..10-18 confirmed (manual, unchanged); booking rec.gov 120-day window, 4-day cutoff, after_cutoff, 2/3-night weekend/holiday minimums, 7-night max, reservable 05-23..09-08; note cleaned.",
+  "flags": [
+    "SITES: stored 20 (= rec.gov description '19 single and 1 double') -> 18 in the catalog (sites 3-20; sites 1 and 2 are not listed). Sites 12-20 are tagged Walk-In in the catalog although lengths up to 88 ft are posted for them.",
+    "PHONE: '' -> '435-783-4338' (Heber-Kamas RD, Kamas office, on the FS page and the rec.gov notice); the concessionaire Utah Recreation is 385-273-1100.",
+    "WATERFRONT: kept 'not waterfront', but the stored evidence ('Provo River is downslope through forest to the south') understates it. The river channel runs along the south edge of drive-in sites 6 (40.59066,-111.01356), 9 (40.59119,-111.01234) and 11 (40.59140,-111.01216) and walk-in 12 (40.59182,-111.01169), about 15-25 m away, under a continuous conifer band with no water visible on Esri. rec.gov says the river 'flows alongside the campground'. A channel this narrow is creekside at best, and under continuous canopy that is a view, which this vocabulary has no creek value for, so it stays down. The reviewer may weigh creekside.",
+    "MAX STAY 7 nights; MIN STAY 2-night weekend / 3-night holiday (rec.gov notice).",
+    "Pin 40.59170,-111.01290 is ~100 m from the catalog centroid (40.59152,-111.01169) - no move. Season manual 05-15..10-18 matches the FS page exactly. STATUS: FS 'No water available' banner reads as the off-season; no alert names Shady Dell. The FS banner and rec.gov's 'Soapstone Basin ... off-road vehicle trails' are nearby attractions only; OHVs are prohibited in the campground, so no OHV flag."
+  ]
+}

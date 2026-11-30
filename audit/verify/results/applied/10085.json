@@ -1,0 +1,51 @@
+{
+  "id": 10085,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.blm.gov/visit/little-creek-campground (2026-11-30): 'located three miles of west of the town of Randolph in Rich County, Utah, at an elevation of 6,380 feet. This is a great staging area for your next family adventure, including nearby fishing, hunting, boating, OHV riding, mountain biking, and tent or RV camping.'; '9 individual campsites, 1 group site. All sites have picnic tables, fire rings, parking areas and access to potable water (seasonally) and pit toilets.'; 'For facility specific information, please call (801) 320-8300.'; Salt Lake Field Office 801-977-4300; 'Fees $12 per individual campsite; $65 for group campsite. Call 801-977-4300 for group site reservations.'",
+    "https://www.recreation.gov/api/camps/campgrounds/256893 (2026-11-30): same description; notice 'Little Creek Campground offers a more primitive camping experience, while providing potable water (except in winter months), restroom facilities, tent pads ... The BLM does not currently have a Campground Host ... sites 1-4 are reservable online, while sites 5-9 remain available first come, first served for payment on-site.'; rules null; rates Peak Season 2026-01-01..2028-12-31 PeakLittleCreek $12, group $65",
+    "recreation.gov campsite catalog 256893 (catx.py, 2026-11-30): sites 001-007 + group (sites 8 and 9 not listed), Max Vehicle Length 30-100; calendar: sites 001-004 + group bookable Dec 2026 through spring 2027 (rate season all year)",
+    "Esri World Imagery around 41.6765,-111.2260 with catalog site points (2026-11-30, rendered) + Open-Meteo DEM: sites 001-007 on a sage hillside (~1955-1959 m) E of the N-S dam embankment of Little Creek Reservoir, above irrigated fields; the reservoir (drawn down, ~1949 m) lies W of the embankment; nearest high-water edge (NE corner) ~190 m W of site 001 (41.67770,-111.22528), across the dam"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 12, "nightly_high": 12, "currency": "USD", "checked": "2026-11", "note": "The group site is $65 a night."},
+      "source": "https://www.blm.gov/visit/little-creek-campground ('$12 per individual campsite; $65 for group campsite') + recreation.gov 256893 rates, read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "recreation.gov",
+        "fcfs": "some_sites",
+        "note": "Sites 1-4 are reservable online and must be used as booked; sites 5-9 are first-come, paid on site. There is no campground host. The group site is booked by phone with the field office."
+      },
+      "source": "recreation.gov 256893 notice ('sites 1-4 are reservable online, while sites 5-9 remain available first come, first served') + BLM page ('Call 801-977-4300 for group site reservations'), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 9, "note": "Nine individual sites and one group site; the recreation.gov catalog lists sites 1-7, posted 30 to 75 ft."},
+      "source": "BLM page + recreation.gov 256893 ('9 individual campsites, 1 group site') + catalog (001-007), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": true},
+      "source": "BLM page ('access to potable water (seasonally) and pit toilets') + rec.gov notice ('potable water (except in winter months)'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true, "note": "Open all year; potable water is off in winter."},
+      "source": "recreation.gov 256893 (rate season Jan 1-Dec 31, reservable dates through winter) + notice ('potable water (except in winter months)'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Primitive BLM campground 3 mi W of Randolph on Little Creek Road (FS 058) at about 6,380 ft, beside the dam of Little Creek Reservoir on an open sage hillside with no shade. --Claude",
+  "summary": "WATERFRONT DOWNGRADE lakeview -> not waterfront (downstream side of the dam, view must cross the embankment, no source states one). Fees $12 confirmed; booking rec.gov sites 1-4 / first-come 5-9 confirmed; count 9 confirmed; pit toilets + seasonal water; year_round confirmed (derived -> manual, water off in winter); phone add; note cleaned.",
+  "flags": [
+    "WATERFRONT DOWNGRADE: 'lakeview' -> 'not waterfront'. The sites sit E of the reservoir's N-S dam embankment, on its downstream side above irrigated fields. The nearest high-water edge (the reservoir's NE corner) is ~190 m W of site 001 (41.67770,-111.22528), on the far side of the dam. The sites are only ~5-10 m above the reservoir bed per the coarse DEM, so whether the water shows over the crest is unconfirmed. Neither BLM nor rec.gov describes a lake view ('Natural Features: Little Creek Reservoir' only). Unsure -> down (below-the-dam rule). Measured to the high-water line, not the drawn-down water.",
+    "PHONE: '' -> '801-977-4300' (BLM Salt Lake Field Office, on the BLM page and the rec.gov facility phone; the BLM page also gives (801) 320-8300 for facility-specific information).",
+    "OHV (flag, not a drop): BLM and rec.gov call it 'a great staging area for ... fishing, hunting, boating, OHV riding, mountain biking, and tent or RV camping'. That is a generic multi-use description, not an OHV trailhead camp. The reviewer decides.",
+    "SITES: catalog lists only 001-007 (+ group); sites 8-9 (first-come) are not in it. Posted 30-75 ft. No max-stay rule is posted (rules null).",
+    "Pin 41.67790,-111.22440 is ~30 m from the site cluster - no move. Website links confirmed. STATUS: open; no host."
+  ]
+}

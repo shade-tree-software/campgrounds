@@ -1,0 +1,13 @@
+# UT p3-714 notes
+- 10137 done: Kolob Campground (private, Hipcamp) - fees 39-49, min 2, rename + Firefly=WCWCD lead, phone 801-706-1115, lakeview kept
+- 10090 done: count 9, season 05-28..09-11, booking rules, no water
+- 9972 done: rec.gov 10282557 walk-up, 40 ft road guidance, season May-Nov
+- 10017 done: count 18, phone add, waterfront flagged (canopied river 15-25 m), booking rules
+- 10045 done: fcfs/no rec.gov, season manual, not waterfront kept (~35-40 m under canopy)
+- 9887 done: 28 FHU 50A + 80 campground, 5-60, year_round, NPS URL 404, not waterfront (full pool ~420 m)
+- 10093 done: max 7, vault_toilets -> null, season manual
+- 9875 done: DROP CANDIDATE aggregator-only; pin on private land
+- 10069 done: lakeview kept (~150-180 m to full pool, open sage), max 16, some_sites
+- 9959 done: lakeview -> not waterfront (FS 'no lake views'), OHV flag, phone add
+- 10085 done: lakeview -> not waterfront (below dam), phone add, OHV flag
+- apply.py dry run: 11 results ready, 11 note rewrites, no '!!'. No browser used.
