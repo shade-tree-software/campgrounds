@@ -1,0 +1,81 @@
+{
+  "id": 9915,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/10214768 (2026-11-30), Overview: 'The campground is located north off the Needles Highway (accessed from Utah State Route 211), approximately 3 miles southeast of Canyonlands National Park and 17 miles northwest of Newspaper Rock. The campground provides 10 campsites that each feature a tent/trailer space, a picnic table, a fire ring, and vault toilets. Each campsite can hold 10 people and 2 vehicles. There is no drinking water at the campground. Reservations are not available for camping at this location. Campsites are available on a first come, first served basis upon arrival at the self-register kiosk at the site.'; fee text: 'first come, first served and payment must be made upon arrival at the self-register kiosk at the campground using cash, check, or the Scan & Pay feature on the Recreation.gov mobile app'; directions: 'Turn onto the Lockhart Basin Rd on the north side of the highway. The campground is located 1.2 miles down the maintained, gravel road'; contact 'please call (435) 587-1500'; notices: 'limited services in the Indian Creek area', 'Wood collection is not allowed', 'There is no cell service at this location'",
+    "https://www.recreation.gov/api/camps/campgrounds/10214768/rates (2026-11-30): 'Peak Season' 2027-01-01 to 2027-12-31, 'Standard Nonelectric' per_night 15",
+    "https://www.recreation.gov/api/camps/campgrounds/10214768/campsites (2026-11-30): sites 1-10, all 'STANDARD NONELECTRIC', site points 38.19205-38.19365, -109.66836 to -109.66941, no length attributes; RIDB catalog cache trip_data/ridb_campsites.json (fetched 2026-10-20): all 10 sites 'reservable': false, 'Water Hookup': 'No'",
+    "https://www.blm.gov/visit/hamburger-rock-campground: 503 on three tries 2026-11-30; Wayback captures only 2021 (stale, not used)",
+    "Aggregators (web search 2026-11-30, not used for values): Campendium 'Max Length 25 ft', 'Small RV's only', camper rigs of 23 ft and 35 ft reported; Outdoor Project 'Open Year-round', 30-ft max trailer"
+  ],
+  "groups": {
+    "sites": {
+      "values": {
+        "count": 10
+      },
+      "source": "recreation.gov facility 10214768 overview ('The campground provides 10 campsites that each feature a tent/trailer space') + campsite list (sites 1-10), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 0,
+        "water": false,
+        "sewer": false
+      },
+      "source": "recreation.gov facility 10214768 campsite list (all 10 sites 'STANDARD NONELECTRIC'; RIDB 'Water Hookup: No') + overview ('There is no drinking water at the campground'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "vault_toilets": true,
+        "potable_water": false
+      },
+      "source": "recreation.gov facility 10214768 overview ('a picnic table, a fire ring, and vault toilets'; 'There is no drinking water at the campground'), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {
+        "nightly_low": 15,
+        "nightly_high": 15,
+        "currency": "USD",
+        "checked": "2026-11",
+        "extra_person": {
+          "max_people": 10
+        },
+        "extra_vehicle": {
+          "max_vehicles": 2
+        },
+        "note": "Self-register kiosk: cash, check or recreation.gov Scan & Pay (install the app before arriving - no cell service)."
+      },
+      "source": "recreation.gov facility 10214768 rates ('Standard Nonelectric' $15, season 2027-01-01 to 2027-12-31) + overview ('Each campsite can hold 10 people and 2 vehicles') + fee text ('cash, check, or the Scan & Pay feature'), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": false,
+        "platform": "none",
+        "fcfs": "always",
+        "max_stay_nights": 14
+      },
+      "source": "recreation.gov facility 10214768 overview ('Reservations are not available for camping at this location. Campsites are available on a first come, first served basis'); BLM 14-night stay limit (first-come federal standard), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {
+        "year_round": true
+      },
+      "source": "recreation.gov facility 10214768 rate table ('Peak Season' 2027-01-01 to 2027-12-31, the only 2027 season), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "BLM campground in the Indian Creek area of Bears Ears National Monument, tucked against the Hamburger Rock sandstone fin 1.2 mi up the gravel Lockhart Basin Road from SR-211, ~3 mi from Canyonlands' Needles District. Little shade; no cell service and no firewood collecting. Sites are sized for tents and small trailers. --Claude",
+  "summary": "Confirmed first-come BLM campground: 10 sites ('tent/trailer space' each), $15, vault toilets, no water; the rec.gov 'reservable' search hit is wrong - the facility text and RIDB catalog both say first-come only; phone 435-587-1500 found.",
+  "flags": [
+    "BOOKING: no contradiction after all - rec.gov's overview says 'Reservations are not available for camping at this location' and every site in the RIDB catalog is reservable:false; the facility exists on rec.gov only for Scan & Pay. FCFS stands; platform none, 14 nights added.",
+    "RIG FIT (keep with caveat): no agency length limit. Rec.gov: each site has 'a tent/trailer space'; access is 1.2 mi of 'maintained, gravel road' (no 4WD/high-clearance wording). Aggregators say 'Small RV's only' / 25-30 ft, with camper reports of 23-ft and 35-ft rigs. The old note's 'sites 4, 5, 10 fit an RV' had no current source and was replaced with a general small-sites caveat.",
+    "PHONE old -> new: '' -> '435-587-1500' (rec.gov contact, BLM Monticello Field Office). apply.py does not write it.",
+    "WEBSITE OK (rec.gov 10214768 answers 200). BLM's own page (blm.gov/visit/hamburger-rock-campground) 503'd on every try; only 2021 Wayback captures exist - unread.",
+    "Pin 38.19184,-109.67049 is ~180 m WSW of the site cluster (centroid ~38.1928,-109.6689; rec.gov facility point 38.191975,-109.669503 is ~90 m away) - under 250 m, no move.",
+    "Not waterfront (desert bench, no water) - unchanged. Near OHV routes (rec.gov mentions 'off-highway vehicle (OHV) touring on designated routes' in the area) but not an OHV staging camp."
+  ]
+}

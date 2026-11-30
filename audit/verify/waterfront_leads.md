@@ -1743,3 +1743,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - (p3-704, UT 2026-11-30) 9997 Dinosaur Green River riverfront -> riverview (willow belt, no site photo shows water); 10070 Lucerne lakeview kept (pads 6-7 m above full pool).
 - (p3-705, UT 2026-11-30) 10110 Palisade not -> lakeview (Arapeen 30-35 m but across the day-use swim beach; lakefront proposed, held down); 10155 Sand Island not -> riverview (bank heights unknown); 10138 Minersville lakefront kept; leads 8/10 Rockport Riverside/Crandall Cove carry rec tags.
 - (p3-706, UT 2026-11-30) 9990 Strawberry Bay lakefront -> lakeview (unsure: edge disagreement, full pool unread); 10139 Spanish Fork River Park riverview -> not (8 m channel through trees).
+- (p3-708, UT 2026-11-30) 9951 Dewey Bridge, 9940 Goose Island, 9948 Hittle Bottom riverfront -> riverview (continuous riparian belts, 4-5 m banks); 9942 Drinks Canyon dropped (was riverfront); 10125 East Canyon lakeview kept.

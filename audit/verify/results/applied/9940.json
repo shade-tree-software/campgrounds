@@ -1,0 +1,76 @@
+{
+  "id": 9940,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.blm.gov/visit/goose-island-campground (curl 200, 2026-11-30): 'Riverside camping for tents, RV's and trailers. Individual sites are available on a first-come, first-serve basis. Two reservable group sites'; 'The campsites offer spectacular views of the Colorado River'; 'Typically fills in the morning, from March-October.'; 'Individual Sites: 20'; 'Limited to 10 people & two vehicles per site'; 'Group Sites: 2 (reservable)'; 'Water: No'; 'Toilets: Yes'; 'Hook-ups: No'; 'Fees $20/night (Pay at campground, cash or check only)'; 'Stay Limit 14 nights in a 30 consecutive day period'; 'Goose Island is located 1.4 miles east from the junction of Hwy. 128 and Hwy. 191. The campground will be on the left.'",
+    "BLM Moab Visitor Guide (https://www.blm.gov/sites/default/files/docs/2025-03/FINAL_508%20Complaint_BLM%20Moab%20Visitor%20Guide%207.16.24.pdf, linked from the Moab Field Office page, read 2026-11-30): 'Goose Island - Credit card (CC) payment available onsite | 1.4 | 19 | 40ft (12m) | 2' (miles, sites, Max RV Length, group sites); 'Individual campsites are first come, first served and not reservable'; 'No water or electricity is available in campgrounds. Vault toilets, fire rings, picnic tables and dumpsters are provided at all developed campgrounds.'",
+    "BLM HWY-128 corridor map (https://www.blm.gov/sites/blm.gov/files/uploads/BLMUtahColoradoRiverwayHWY128.pdf, 2021): 'Goose Island 19 Yes' (sites, RV accessible)",
+    "recreation.gov (2026-11-30): /camping/campgrounds/202151 answers 404 and the camps API returns 'not found' (it was an information-only record); the group sites are /camping/campgrounds/251841 'Goose Island Group Sites' (200, 38.6096694,-109.5578194)",
+    "Esri World_Imagery (sat.py 500 m + satz z19, 2026-11-30) and USGS 3DEP: the sites string along a strip between SR-128 and the river from ~38.6097 to ~38.6135; a continuous dense riparian tree/brush belt 10-25 m wide lies between every visible pad and the water (pads 14-28 m from the edge through the belt); at 38.6113 the pad edge is 1210.6 m against a 1205.3 m river surface ~24 m out (~5 m above)"
+  ],
+  "groups": {
+    "sites": {
+      "values": {
+        "count": 20,
+        "max_rig_ft": 40,
+        "note": "20 first-come individual sites on the BLM page (the BLM visitor guide counts 19), RVs to 40 ft; two reservable group sites are not counted."
+      },
+      "source": "BLM Goose Island page ('Individual Sites: 20') + BLM Moab Visitor Guide 7.16.24 ('Goose Island ... 19 | 40ft (12m) | 2'), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 0,
+        "water": false,
+        "sewer": false
+      },
+      "source": "BLM Goose Island page ('Hook-ups: No'; 'Water: No'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "vault_toilets": true,
+        "potable_water": false
+      },
+      "source": "BLM Goose Island page ('Water: No'; 'Toilets: Yes') + Moab Visitor Guide ('Vault toilets ... at all developed campgrounds'), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {
+        "nightly_low": 20,
+        "nightly_high": 20,
+        "currency": "USD",
+        "checked": "2026-11",
+        "extra_person": {
+          "max_people": 10
+        },
+        "extra_vehicle": {
+          "max_vehicles": 2
+        },
+        "note": "Paid at the campground; the BLM page says cash or check, the visitor guide says card payment is available on site."
+      },
+      "source": "BLM Goose Island page ('Fees $20/night (Pay at campground, cash or check only)'; 'Limited to 10 people & two vehicles per site') + Moab Visitor Guide ('Credit card (CC) payment available onsite'), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": false,
+        "platform": "none",
+        "fcfs": "always",
+        "max_stay_nights": 14,
+        "note": "Individual sites are first-come and typically fill in the morning from March to October; the two group sites book on recreation.gov."
+      },
+      "source": "BLM Goose Island page ('Individual sites are available on a first-come, first-serve basis. Two reservable group sites'; 'Typically fills in the morning, from March-October.'; 'Stay Limit 14 nights in a 30 consecutive day period'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "BLM Moab Field Office campground strung along the Colorado River beside SR-128, 1.4 mi from the US-191 junction, with views of the river. --Claude",
+  "summary": "Confirmed first-come BLM campground, $20, 20 sites (guide 19), RVs to 40 ft (new), 10-person/2-vehicle cap; rec.gov 202151 link is dead (404); riverfront recommended down to riverview (continuous riparian belt).",
+  "flags": [
+    "WATERFRONT LEAD (riverfront -> riverview, recommend down): a continuous dense riparian tree/brush belt 10-25 m wide separates every visible pad from the Colorado, and the pads sit ~5 m above the water (3DEP 1210.6 m vs 1205.3 m river ~24 m out at 38.6113,-109.5584) - 'behind a thin line of trees' and failing the kayak test. BLM itself says 'spectacular views of the Colorado River'. Replacement evidence: 'Esri imagery + 3DEP 2026-11-30: pads 14-28 m from the Colorado behind a continuous 10-25 m riparian belt, ~5 m above the water; no open apron -> riverview'.",
+    "WEBSITE old -> new: 'https://www.blm.gov/visit/goose-island-campground\\nhttps://www.recreation.gov/camping/campgrounds/202151' -> 'https://www.blm.gov/visit/goose-island-campground\\nhttps://www.recreation.gov/camping/campgrounds/251841' (202151 answers 404; 251841 is the Goose Island Group Sites listing at the same spot). apply.py does not write it.",
+    "Site count: BLM page 20, visitor guide and corridor map 19; stored 20 kept.",
+    "Pin 38.60967,-109.55782 is the south entrance (matches BLM's coordinates and rec.gov's group-site point); the site strip's centroid is ~38.6113,-109.5583, ~185 m away - no move needed.",
+    "Phone 435-259-2100 matches the Moab Field Office. No closure notice on the BLM pages read."
+  ]
+}

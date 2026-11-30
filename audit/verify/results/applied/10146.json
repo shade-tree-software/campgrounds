@@ -1,0 +1,58 @@
+{
+  "id": 10146,
+  "checked": "2026-11-30",
+  "sources": [
+    "Campspot API via audit/private_gap_browser/campspot_api.py (driver browser, 2 adults, read 2026-11-30; dl/hnp_cs.jsonl in the p3-708 scratch): park 3148 'Hitch-N-Post RV Park - Kanab, UT', currency USD, phone 4355382080, operator point 37.042283,-112.524251, closed_dates []; 'Standard RV Site' (max_len 35) and 'Premium RV Site' (max_len 50), amenities '20-Amp', '30-Amp', '50-Amp', 'Back-In', 'Pull-Through', 'Sewer Hook-Up', 'Water Hook-Up', 'Wi-Fi'; one night, site charge before fees and tax: Standard $54.00 / Premium $65.00 on 2027-01-26, 2027-01-30, 2027-03-16, 2027-03-20, 2027-06-08 and 2027-06-12 alike, each plus 'Reservation System Fee (3%)' ($1.62 / $1.95); also 'Van/Tent Site' and 'Premium Van/Tent Site' types (not counted)",
+    "https://www.campspot.com/park/hitch-n-post-rv-park-kanab-ut (driver browser, 2026-11-30, 2027-01-12 and 2027-06-12): 'Standard RV Site 12 Available Locations', 'Premium RV Site 9 Available Locations'; banner 'Get $50 OFF your first month when you book a monthly stay (3-month minimum).'",
+    "https://www.hitchnpostrvpark.com/gallery (curl 200, 2026-11-30), PARK GUIDELINES: '50% deposit required to make a reservation'; 'Should be at least 21 years of age to make a reservation.'; 'Each site is allowed 4 people; any additional people will require a $5/day fee (children 4 and under are free)'; 'Each site is allowed 2 pets at no cost; any additional pets will require a $5/day fee'; 'We are a designated clean air park. Smoking of any kind is prohibited.'; 'Cancellations made 8 or more days in advanced will receive a full refund less a $15 cancellation fee.'; amenities 'Bath House', 'Community Fire Pit', 'Laundry Room', 'Dog Area', 'RV Dump $15', 'RV Water Fill $15'",
+    "https://www.hitchnpostrvpark.com/monthlystays (curl 200, 2026-11-30): 'Click the button below to start your application for a Monthly (30+ days) stay.'; https://www.hitchnpostrvpark.com/winter-in-kanab: 'From November to March, this off-season visit offers a unique and unforgettable experience'",
+    "Google Maps panel via gm.py (headless, 2026-11-30): 'Hitch-N-Post RV Park' 4.4 stars, 448 reviews, +1 435-538-2080, pin 37.042901,-112.524313",
+    "audit/price_research/gateways.py 37.04288,-112.52462 (2026-11-30): 'Zion NP (national park, 38 km)'"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 54,
+        "nightly_high": 65,
+        "currency": "USD",
+        "checked": "2026-11",
+        "extra_person": {
+          "included": 4,
+          "amount": 5,
+          "per": "night",
+          "child": 0,
+          "child_max_age": 4
+        },
+        "note": "Campspot, one night for 2 adults, site charge before tax: Standard RV Site $54, Premium RV Site $65, the same on weeknights and Saturdays from January to June 2027. The park adds a 3% 'Reservation System Fee' and takes a 50% deposit."
+      },
+      "source": "Campspot API, park 3148 (one-night quotes for 2027-01-26/30, 2027-03-16/20, 2027-06-08/12) + https://www.hitchnpostrvpark.com/gallery guidelines ('Each site is allowed 4 people; any additional people will require a $5/day fee (children 4 and under are free)'; '50% deposit required'), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "max_rig_ft": 50,
+        "pull_through": true
+      },
+      "source": "Campspot API park 3148 site types ('Premium RV Site' max length 50, 'Standard RV Site' 35; amenities 'Pull-Through', 'Back-In'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {
+        "year_round": true
+      },
+      "source": "Campspot API park 3148 (no closed dates; RV sites bookable in January, March and June 2027) + https://www.hitchnpostrvpark.com/winter-in-kanab (markets November-March stays), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Shady RV park a block from downtown Kanab, below Navajo sandstone cliffs, with a community fire pit and a dog area. Guests must be 21 to book; smoke-free park. --Claude",
+  "summary": "Keep: 2027 rates $54 standard / $65 premium on Campspot (was $49-65 from Oct 2026), over $50 but passes on the gateway rule (Zion NP 38 km); Google 4.4/448; long-stay tests pass; RVs to 50 ft (was 36).",
+  "flags": [
+    "PRICE GATE: cheapest RV night is the Standard RV Site at $54.00 before tax (+3% reservation system fee), every 2027 date quoted; no Good Sam Park. Passes on the gateway exception: gateways.py -> 'Zion NP (national park, 38 km)'. The October 2026 $49 low is gone.",
+    "GOOGLE: 4.4 stars from 448 reviews (passes).",
+    "LONG-STAY FIVE TESTS: pass - (1) price via the Zion gateway; (2) nights sold online on Campspot with no application (only Monthly 30+ day stays need an application form); (3) no nightly minimum (the 3-month minimum applies only to the monthly discount); (4) 12 standard + 9 premium RV sites showing available on a single night; (5) not a home community.",
+    "AGE TO BOOK: 'Should be at least 21 years of age to make a reservation' - a booking-age rule, not a 55+ park; kept in the note.",
+    "SITE COUNT: stored 17 (note-derived) left alone; Campspot showed 12 Standard + 9 Premium RV sites available for one night (21), plus van/tent sites - the count may be low. max_rig_ft 36 -> 50 (Campspot premium type).",
+    "Website, Campspot link and phone 435-538-2080 confirmed (operator site, Campspot record, Google). The on-site camp host is 435-644-2142. Pin 37.04288,-112.52462 is ~75 m from Campspot's operator point and ~50 m from Google's - fine. Not waterfront - unchanged.",
+    "Note cleaned: dropped 'each site takes up to 4 people' (now in fees.extra_person)."
+  ]
+}

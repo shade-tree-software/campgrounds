@@ -1,0 +1,80 @@
+{
+  "id": 10125,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://stateparks.utah.gov/parks/east-canyon/ (403 to curl/browser; Wayback capture 2026-11-15 https://web.archive.org/web/20261115045016/https://stateparks.utah.gov/parks/east-canyon/): 'Phone : 801-829-6866'; 'Hours: 6 a.m. to 10 p.m.'; amenities list includes 'Dump Station', 'Showers', 'Restrooms', 'Electricity', 'Water In Site'; 'Do I need a reservation to camp at the park? Yes, we recommend reservations for all overnight guests'",
+    "https://stateparks.utah.gov/parks/east-canyon/park-fees/ (Wayback 2026-10-27): 'Camping - Dixie Creek / Single Partial Hookup Site / Per night. Includes 1 vehicle. / $50'; 'Single Full Hookup Site ... $55'; 'Double Partial Hookup Site / Per night. Includes 2 vehicles. / $80'; 'Double Full Hookup Site ... $90'; 'Extra Vehicle Fee / Per vehicle per night. / $25'; 'Camping - Big Rock / Single No Hook-up Site / Per night. Includes 1 vehicle. / $40'; 'Double No Hook-up Site ... $70'",
+    "https://stateparks.utah.gov/parks/east-canyon/camping-and-lodging/ (Wayback 2026-11-17): 'Dixie Campground / Modern campground ideal for RVs and tent camping. / Full & partial hookups, fire rings, picnic tables, shared pavilion / Restrooms with hot showers open during main season / Open year-round for walk-ins (winter: water off, vault toilets available; showers 0.2 miles away at boat ramp)'; 'Big Rock Campground / Rustic mountain camping near the Mormon Pioneer Trail ... Vault toilets on-site (no power or water hookups) ... Closed in winter'; 'Lake Cottage ... Scenic lake views from the Dixie Campground hilltop'",
+    "https://stateparks.utah.gov/parks/east-canyon/current-conditions/ (Wayback 2026-10-27, 'Last Updated: September 17, 2026'): 'Dixie Campground is open. All water has been turned on to the campground.'; 'Big Rock Campground is open.'",
+    "https://utahstateparks.reserveamerica.com/camping/east-canyon-state-park/r/campgroundDetails.do?contractCode=UT&parkId=342191 + campsitePaging startIdx 25/50/75 (curl with cookie jar, 2026-11-30): '89 site(s) found ... PRIMITIVE (21) ... STANDARD (31)'; Dixie CG sites DIXI02-DIXI30, DIXI32, DIXI33 (31 STANDARD, Back-In; no DIXI01/DIXI31 listed); odd sites 03-29 'Full Hookup available', the rest 'Water Hookup', all 'Electric Hookup available: 30/50 amp'; Big Rock CG BG01-BG21 PRIMITIVE + BG25 Hammock. Alert on the page: 'East Canyon State Park Alert: The north end closure is being extended through 8/20 at least, due to nearby wildfire activity.'",
+    "RA campsiteDetails.do for all 31 Dixie sites (2026-11-30): e.g. DIXI02 'Site Access: Drive-In', 'Electricity Hookup: 30/50', 'Water Hookup: Y', 'Max Num of Vehicles: 1', 'Driveway Surface: Paved', 'Driveway Entry: Back-In', 'Site Length: 60', 'Site Width: 16'; site lengths 32-60 ft; 'Sewer Hookup: Y' on the 14 odd-numbered sites; site text 'Dixie Campground remains open for walk-in reservations during the winter season. Please note, water is turned off in the winter.'; GIS points DIXI02 40.92406,-111.58788 ... DIXI18 40.92584,-111.58683 (centroid ~40.9250,-111.5875). Big Rock details: BG01 40.87989,-111.58057 'Max Vehicle Length: 30'; BG10 40.88174,-111.58004 'Max Vehicle Length: 40'; BG21 40.87994,-111.58160 'Max Vehicle Length: 20'",
+    "Esri World_Imagery (satpts.py 400 m with the 31 RA site points, 2026-11-30) + USGS 3DEP: the Dixie loop sits on a knoll NE of the marina, pads 1749-1762 m; the reservoir's nearest edge (south, beyond the day-use lawn and parking) is ~130-150 m from DIXI02/33 at 1743.8 m water, and the loop's farthest pads ~250-300 m; open grass slope, no tree screen"
+  ],
+  "groups": {
+    "sites": {
+      "values": {
+        "count": 31,
+        "note": "Dixie Campground: 31 paved back-in sites (14 full hookup, 17 water and electric), site lengths 32-60 ft. The park's primitive Big Rock Campground is a separate place ~5 km south and is not counted."
+      },
+      "source": "utahstateparks.reserveamerica.com parkId 342191 site list ('STANDARD (31)'; DIXI02-30, 32, 33) and each site's campsiteDetails ('Site Length', 'Sewer Hookup: Y', 'Driveway Entry: Back-In'), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 50,
+        "water": true,
+        "sewer": true
+      },
+      "source": "RA site list ('Electric Hookup available: 30/50 amp' on all 31 Dixie sites; 'Full Hookup available' on 14) + campsiteDetails ('Electricity Hookup: 30/50'; 'Sewer Hookup: Y'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "showers": true,
+        "flush_toilets": true,
+        "vault_toilets": true,
+        "dump": true,
+        "potable_water": true
+      },
+      "source": "stateparks.utah.gov East Canyon camping-and-lodging (Wayback 2026-11-17: 'Restrooms with hot showers open during main season'; 'winter: water off, vault toilets available; showers 0.2 miles away at boat ramp') + park page amenities ('Dump Station'; 'Showers'; 'Water In Site'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {
+        "year_round": true,
+        "note": "Open all winter for walk-ins with the water off and vault toilets; showers stay open at the boat ramp 0.2 mi away."
+      },
+      "source": "stateparks.utah.gov East Canyon camping-and-lodging (Wayback 2026-11-17: 'Open year-round for walk-ins (winter: water off, vault toilets available; showers 0.2 miles away at boat ramp)') + RA site text ('Dixie Campground remains open for walk-in reservations during the winter season'), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {
+        "nightly_low": 50,
+        "nightly_high": 55,
+        "currency": "USD",
+        "checked": "2026-10",
+        "surcharges": null,
+        "reservation_fee": null,
+        "extra_vehicle": {
+          "included": 1,
+          "amount": 25,
+          "per": "night"
+        },
+        "note": "Dixie Creek: partial hookup $50, full hookup $55; double sites $80 / $90 with two vehicles included."
+      },
+      "source": "https://stateparks.utah.gov/parks/east-canyon/park-fees/ (Wayback 2026-10-27: 'Single Partial Hookup Site ... $50'; 'Single Full Hookup Site ... $55'; 'Double Partial Hookup Site ... Includes 2 vehicles. $80'; 'Double Full Hookup Site ... $90'; 'Extra Vehicle Fee / Per vehicle per night. / $25'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Utah State Park on East Canyon Reservoir south of Morgan, an International Dark Sky park. This entry is Dixie Campground on the hilltop above the marina; the park also rents yurts, cabins, Conestoga wagons and a lake cottage, and runs the separate primitive Big Rock Campground ~5 km south on SR-65. --Claude",
+  "summary": "Dixie Campground confirmed: 31 reservable back-in sites (stored 32), 30/50 A (new), 14 full hookups, year-round with winter walk-ins; fees now Dixie's $50/$55 + $25 extra vehicle; lakeview stands; phone 801-829-6866 found; Big Rock is a split candidate.",
+  "flags": [
+    "WATERFRONT: lakeview kept. RA GIS points put the Dixie pads 130-300 m from the reservoir over an open grass slope, 6-18 m above the water (3DEP); Utah State Parks: 'Scenic lake views from the Dixie Campground hilltop'. Too far for lakefront at any pool level; evidence unchanged in substance.",
+    "PHONE old -> new: '' -> '801-829-6866' (park page, Wayback 2026-11-15). apply.py does not write it.",
+    "WEBSITE: unchanged (stateparks.utah.gov page 403s curl/browser but is live per Wayback 2026-11-15; RA campgroundDetails link answers 200).",
+    "SPLIT CANDIDATE: Big Rock Campground, East Canyon State Park - 21 reservable primitive drive-in sites (BG01-BG21 + hammock BG25) on RA parkId 342191, 'Max Vehicle Length' 20-50 ft per site (BG01 30, BG10 40, BG21 20), no hookups, vault toilets, $40 single / $70 double, 'Closed in winter'; centroid ~40.8808,-111.5807 (RA points BG01 40.87989,-111.58057; BG10 40.88174,-111.58004; BG21 40.87994,-111.58160), ~5 km south of Dixie at SR-65 mile 15. Not in campgrounds.json. Imagery shows its loop along the reservoir's south arm with several pads near the water - waterfront needs its own check.",
+    "FEES: re-based on the entry's own campground (Dixie). The old range ($40 low) was Big Rock's no-hookup rate with electric/full surcharges stacked on it; surcharges and the per-entry reservation_fee ($8, a state:UT row item) are cleared. The old note said RA quoted less for summer 2027 ($40/$45) than the fee page; the fee page (Oct 2026) is used.",
+    "STATUS: RA still shows a wildfire alert ('The north end closure is being extended through 8/20 at least'); the park's conditions page updated 2026-09-17 says 'Dixie Campground is open.' - the alert is stale; status open.",
+    "Site count 31 (stored 32): RA lists DIXI02-30, 32, 33; DIXI01 and DIXI31 are not offered (likely host/staff pads). Sites are 'Back-In' and paved; no pull-throughs. Site lengths 32-60 ft (total site dimension, not driveway) - a 23-ft rig fits."
+  ]
+}
