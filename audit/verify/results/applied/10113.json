@@ -1,0 +1,60 @@
+{
+  "id": 10113,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://utahstateparks.reserveamerica.com/camping/yuba-lake-state-park/r/campsiteSearch.do?contractCode=UT&parkId=343961 + campsitePaging + campsiteDetails.do for every OASIS unit (curl with cookies, 2026-11-30): OAS01-10 and OAS12-19 electric (20/30/50; OAS01 20/30; OAS19 also 'Water Hookup: Y'), pull-through 40-90 ft and back-in 40 ft driveways, Max Vehicle Length 25-45; OAS22-28 STANDARD non-electric, back-in gravel 40 ft, Max Vehicle Length 25, OAS22-25 'Proximity to Water: Lakefront'; OAS20 TENT ONLY double ('Overlooks the lake with beach access'); no OAS11/OAS21",
+    "Same booking site, campgroundDetails.do (2026-11-30): 'OASIS CAMPGROUND is the most popular area in the park ... centrally located restrooms and showers as well as electric and water RV hookups'; amenities list Dump Station / Sewage Disposal Station, Hot Showers, Drinking Water; Facility Rates 'Walk In Season Sep 16 2026 - Mar 14 2027', 'Peak Season Mar 15 2027 - Sep 15 2027' (same rates in both); 'direct campsite access to extensive networks of off-highway vehicles and hiking trails'",
+    "audit/state_park_fees/ut_booking_rates_2026-10-12.jsonl: 2027-06-15 one-night quotes OAS01-19 $45, OAS22-27 $40, OAS20 $80, each with 'Reservation Fees $8.00'",
+    "Wayback https://web.archive.org/web/20261027190612/https://stateparks.utah.gov/parks/yuba/park-fees/ (2026-10-27): 'Electric Sites #1-19 Per Night (8 person max) $45'; 'Non-Electric Sites #20-28 Per Night (8 person max) $40'; 'Extra Vehicles Per Night (Max 1 per site, 8 people max) $25'",
+    "Wayback https://web.archive.org/web/20260818164601/https://stateparks.utah.gov/parks/yuba/current-conditions/ (2026-08-18): 'The Oasis Campground is Open. Electricity and water is on. The Oasis flush toilets and showers are open'; 'Oasis Boat Ramp: Closed ... due to low water levels'; 'Water Level: 4%'; Wayback 2026-07-13 park page: phone 435-758-2611",
+    "Esri World_Imagery with the booking site's GIS points plotted (2026-11-30) + USGS 3DEP point elevations on a transect east from OAS24 (epqs.nationalmap.gov): pad 1533 m, 1529.6 m at 10 m, 1527.5 m at 20 m, 1526.3 m at 30 m; bare beach starts ~20-30 m out, reservoir far off at low water"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 25, "max_rig_ft": 45, "pull_through": true,
+                 "note": "18 electric sites (#1-10, 12-19), most pull-through, posted for 25-45 ft; 7 non-electric back-in sites (#22-28) take 25 ft."},
+      "source": "utahstateparks.reserveamerica.com parkId 343961 OASIS campsiteDetails, read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "sewer": false},
+      "source": "utahstateparks.reserveamerica.com parkId 343961 OASIS campsiteDetails ('Electricity Hookup: 20/30/50' on 17 of 18 electric sites; no sewer on any), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "potable_water": true, "dump": true},
+      "source": "Yuba current-conditions (Wayback 2026-08-18: 'The Oasis flush toilets and showers are open') + ReserveAmerica park amenities (Drinking Water, Dump Station), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true,
+                 "note": "Open all year; from mid-September to mid-March sites are first-come only, and the showers and flush toilets are a summer service."},
+      "source": "ReserveAmerica 343961 Facility Rates (Walk In Season Sep 16-Mar 14 at the same rates as Peak Season) + campground description ('summertime access to showers and flush toilets'), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"season": {"opens": "03-15", "closes": "09-15"},
+                 "note": "Reservations cover mid-March to mid-September; the rest of the year is walk-in."},
+      "source": "ReserveAmerica 343961 Facility Rates ('Walk In Season Sep 16 2026 - Mar 14 2027', 'Peak Season Mar 15 2027 - Sep 15 2027'), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 40, "nightly_high": 45, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"amount": 25, "per": "night"},
+                 "note": "Non-electric sites (#22-28) $40 a night, electric sites (#1-19) $45."},
+      "source": "Yuba park-fees page (Wayback 2026-10-27) + ReserveAmerica 343961 Facility Rates (STANDARD $35-45, PARTIAL HOOKUP $45-90) + 2027-06-15 quotes, read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "The Oasis loop on the west shore of Yuba Reservoir by the dam, the park's most popular campground: shaded, manicured sites and a camp store with paddleboard and kayak rentals. The reservoir drops far in dry years; the boat ramp was closed for low water in 2026 and the shore sits across a wide sand flat. Sites 22-25 sit at the top of the bank above the beach. --Claude",
+  "summary": "ReserveAmerica site list + every Oasis site detail + Facility Rates, park fee page (Wayback 2026-10-27), current conditions (Wayback 2026-08), imagery + 3DEP transect. 25 RV sites (18 electric 20/30/50, 7 non-electric 25 ft), max 45 ft; showers, flush toilets, dump; reservable Mar 15-Sep 15, walk-in otherwise; $40-45 (high 40 -> 45). Lakeview kept.",
+  "flags": [
+    "WATERFRONT lakeview kept (stored evidence measured to the drawn-down water; re-measured to the high-water edge): ReserveAmerica tags OAS22-25 'Proximity to Water: Lakefront' (back-in, non-electric, 25 ft max). OAS24 (39.37641,-112.02768) pad 1533 m, bare beach begins ~20-30 m east at ~1526-1527 m (3DEP): a 5.5-6.5 m drop at ~25% - higher than the Diabase 2-3.7 m bank AWH ruled a view, so the kayak test fails. Reviewer may want to look; a lakefront call would name sites 22-25 with a drawdown caveat.",
+    "FEES nightly_high 40 -> 45 (electric sites #1-19 $45; non-electric $40); surcharges.electric 5 stays consistent.",
+    "HOOKUPS water left unset: the park says 'electric and water RV hookups' but only OAS19 lists 'Water Hookup: Y' on the booking site.",
+    "OHV: the booking site advertises 'direct campsite access to extensive networks of off-highway vehicles and hiking trails' - a general state-park campground with OHV access, not a staging area (keep).",
+    "STATUS open (2026-08 conditions); boat ramps closed for low water, reservoir at 4% in August 2026.",
+    "PHONE 435-758-2611 matches. Pin fine (sites centroid ~39.3786,-112.0274, <50 m).",
+    "Not a lead: North Beaches (140 primitive units, $30) is 'open beach camping' on sand - out under the no-open-beach-sand rule; Eagle View is 4x4/boat access."
+  ]
+}

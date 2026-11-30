@@ -1,0 +1,11 @@
+# p3-707 UT notes
+- 9947 done: closed rest of 2026 (Widemouth 2 fire); 8 sites; no ATB passes
+- 9985 done: electric 30 (3 sites), min stays, 51 sites
+- 9988 done: confirmed; season 4/20-10/11
+- 9880 done: confirmed, phone, note fix
+- 10113 done (lakeview kept, high 45), 10112 done
+- 10121 done: count 68, split Soldier Hollow, phone
+- 10181 done
+- 14684 done: $43 pre-tax via ResNexus, Google 4.1/87
+- 10165 done: pin move 1.68 km (stored = NPS VC)
+- 10180 done: drop candidate (mostly long-term residents)

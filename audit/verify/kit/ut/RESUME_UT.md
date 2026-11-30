@@ -38,3 +38,4 @@ Batches applied:
 - p3-704 (2026-11-30): 11 applied, 0 drops; 9997 -> riverview; pins 9993 (350 m), 10070 (380 m); phones 9952/10041/10001; 10149 long-stay caveat added by me.
 - p3-705 (2026-11-30): 10 applied, 1 drop (10160 Red Ledge); 10110 + 10155 raised to views; pin 10138 (2.3 km); phones 10138/10034/9894/9895/10124; websites 10155 (rec.gov individual listing), 10138 (Rec1); UT leads 6-11 (Sand Hollow x2, Rockport splits x4).
 - p3-706 (2026-11-30): 10 applied, 1 drop (10173 South Forty, ATV base); 9990 -> lakeview, 10139 -> not; pins 9877/10139/10107; phones 9912/9945/10120/9893/10107; 9945 renamed + websites; UT lead 12 Fossil Flats.
+- p3-707 (2026-11-30): 10 applied, 1 drop (10180 Carter's, full-timers/no price); pins 10165 (1.68 km), 9985 (~300 m); phones 9880/10121/9947; no waterfront changes; UT lead 13 Soldier Hollow; lessons line p3-705..707 added.

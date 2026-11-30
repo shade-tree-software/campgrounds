@@ -1,0 +1,49 @@
+{
+  "id": 10121,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://utahstateparks.reserveamerica.com/camping/wasatch-mountain-state-park/r/campsiteSearch.do?contractCode=UT&parkId=342921 + campsitePaging + campsiteDetails.do for every COTT, Mahogany Loop, Chalet and Soldier Hollow unit (curl with cookies, 2026-11-30): Cottonwood 47 units (6 HOST), 29 full + 18 partial hookup, 'Electricity Hookup: 50', Max Vehicle Length 20-50; Mahogany 32 (5 HOST), all full hookup, 30 or 50 amp, Max Vehicle Length 20-50; Oak Hollow 40 TENT ONLY; Soldier Hollow 17 + Chalet 10 full hookup (20/30/50, 70 ft, one HOST); description 'The Cottonwood loop has sites with full hookups and sites with water and power only. Mahogany loop is all full hook-ups ... All loops have restrooms with showers'; Facility Rates 'General Season Nov 30 2026 - Nov 30 2027'; phone (435)654-3961",
+    "Wayback https://web.archive.org/web/20261027191246/https://stateparks.utah.gov/parks/wasatch-mountain/park-fees/ (2026-10-27): 'Camping - Soldier Hollow Full Hook-ups Per night $60'; 'Cottonwood Loop Full Hook-ups $50'; 'Cottonwood Loop Water/Electricity $45'; 'Double Sites CW 20, 23, 26, 30 $90'; 'Mahogany Loop Full Hook-ups $50'; 'Oak Hollow Loop Water/Electricity $40'; 'Little Deer Creek Individual site (primitive) $25'; 'Extra Vehicle Per car (must fit in site) $20'; 'Phone : 435-654-1791'",
+    "Wayback https://web.archive.org/web/20261027191259/https://stateparks.utah.gov/parks/wasatch-mountain/camping-and-lodging/ (2026-10-27): 'Soldier Hollow Loop: OPEN / Chalet Loop: OPEN / Cottonwood Loop: OPEN / Mahogany Loop: OPEN / Oak Hollow Loop: OPEN'; 'Camping Reservations are available 16 weeks in advance'; 'Oak Hollow Loop 35 tent only sites'; 'The Soldier Hollow Loop and The Chalet Loop at Soldier Hollow ... six miles away from the traditional camping area in the Pine Creek Campground'; Little Deer Creek 'the road requires a high clearance vehicle with 4 wheel drive to access'",
+    "Wayback https://web.archive.org/web/20261106064622/https://stateparks.utah.gov/parks/wasatch-mountain/ (2026-11-06): Dump Station listed; '122 developed campsites ... modern restrooms, showers'",
+    "audit/state_park_fees/ut_booking_rates_2026-10-12.jsonl: 2027-06-15 quotes COTT full $50 (doubles $90), partial $45, Mahogany $50, Chalet/Soldier Hollow $60"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 68, "max_rig_ft": 50, "pull_through": true,
+                 "note": "Pine Creek: 41 Cottonwood sites (full or water/electric) and 27 full-hookup Mahogany sites, posted for 20-50 ft; 56 take 25 ft or more. Oak Hollow is tent-only."},
+      "source": "utahstateparks.reserveamerica.com parkId 342921 campsiteDetails (COTT, Mahogany Loop; host sites excluded), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "utahstateparks.reserveamerica.com parkId 342921 campsiteDetails (Cottonwood 'Electricity Hookup: 50', full hookups in Cottonwood and Mahogany), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "potable_water": true, "dump": true},
+      "source": "ReserveAmerica 342921 description ('All loops have restrooms with showers') + park page (Wayback 2026-11-06, Dump Station), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 45, "nightly_high": 50, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"amount": 20, "per": "night"},
+                 "note": "Pine Creek: Cottonwood water/electric $45 a night, full hookups $50 (Cottonwood, Mahogany), doubles $90. Soldier Hollow and Chalet full hookups $60."},
+      "source": "Wasatch Mountain park-fees page (Wayback 2026-10-27) + ReserveAmerica 342921 quotes, read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Pine Creek Campground near Midway in Heber Valley, past the visitor center by the Wasatch Mountain golf course: two paved hookup loops (Cottonwood, Mahogany) plus tent-only Oak Hollow. Soldier Hollow and Chalet, 27 full-hookup sites at the 2002 Olympic Nordic venue six miles south, book on the same park page. --Claude",
+  "summary": "ReserveAmerica every RV site at Pine Creek + Soldier Hollow, park fee and camping pages (Wayback 2026-10-27), park page (2026-11-06). 68 RV sites at Pine Creek (count 125 derived -> 68; Oak Hollow tent-only), 50 A full/partial hookups, max 50 ft; showers, dump; $45-50 (high 45 -> 50). Phone empty -> 435-654-1791. Soldier Hollow is a split candidate.",
+  "flags": [
+    "SITES count 125 -> 68: the stored 125 counted Oak Hollow, which the booking site lists as 40 TENT ONLY units, and host sites. 12 Pine Creek sites are posted at 20 ft (CW16, CW19, CW32, CW33, MG50, MG51, MG53, MG54, MG56, MG58, MG61; MG62 no figure).",
+    "SPLIT candidate: Soldier Hollow + Chalet loops, 'six miles away from ... Pine Creek' at the Soldier Hollow Nordic Center - 27 bookable full-hookup sites (SH01-21, SH23-28; SH22 host), 20/30/50 A, 70 ft, $60, same ReserveAmerica park 342921 (Soldier Hollow and Chalet loops). No GIS points on the booking site; not in campgrounds.json.",
+    "Not a lead: Little Deer Creek (16 primitive sites, $25) - park says 'the road requires a high clearance vehicle with 4 wheel drive to access'.",
+    "PHONE empty -> 435-654-1791 (park page); the booking site lists (435) 654-3961.",
+    "POLICY ROW: the camping page says 'Camping Reservations are available 16 weeks in advance' (112 days) vs the state:UT row's 120-day window.",
+    "FEES nightly_high 45 -> 50 (full hookups); stored surcharges.full_hookup 5 consistent. The booking site's 'STANDARD-FULL HOOKUP $60.00-$90.00' range is Soldier Hollow and the Cottonwood doubles.",
+    "SEASON left unset: every loop OPEN on 2026-10-27 and the booking site's rate season runs Nov 30 2026-Nov 30 2027, but no page states winter camping at Pine Creek.",
+    "OHV: the park page mentions 'motorized and non-motorized trails' and ATV rentals - general state park, keep.",
+    "Pin fine: stored 40.54300,-111.48720 between Cottonwood (centroid ~40.5420,-111.4872) and Mahogany (~40.5465,-111.4893). Waterfront not waterfront confirmed."
+  ]
+}

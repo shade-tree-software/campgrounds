@@ -1,0 +1,60 @@
+{
+  "id": 9988,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232229 + /rates (2026-11-30): phone 'SPANISH FORK RANGER DISTRICT 801-798-3571 OR UTAH RECREATION COMPANY 385-273-1100'; 'four tent-only group sites'; 'Single and double-family sites ... Vault toilets are provided'; 'Hobble Creek runs through the campground'; notices: 'There is no water available on site; bring all water needed', 'Only group sites are reservable at this location. All single sites are FF', 'Max occupancy is 8 people per single site', 'Group sites are for tents only and cannot accommodate trailers', 'Extra Vehicle - $10 per vehicle, per day', 'Only Senior/Access passes qualify for discounts'; rates Peak 2026-04-17..10-10 and 2027-04-17..10-11: STANDARD NONELECTRIC $27.45, double $54.91",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:232229 (catalog, 2026-11-30): 14 single sites 001-014, all first-come (reservable False), RV/Trailer/Tent, back-in, lengths 25-48 ft (011: 25, 003: 26, 010: 27; 008: 48); group sites A-D tent only",
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/cherry-campground (curl 200, 2026-11-30): 'Site Closed' (off-season); 'No water available. Season 4/20 - 10/11'; 'Roads and spurs are paved'; 'operated by a Concessionaire'; Restrooms 'Vault'; 'Potable water is not available at this site'; Spanish Fork RD (801) 798-3571",
+    "Esri World_Imagery (2026-11-30): the loop and Hobble Creek lie under continuous maple/cottonwood canopy"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 14, "max_rig_ft": 48,
+                 "note": "Fourteen single and double sites on paved back-in spurs, rec.gov lengths 25-48 ft; the four group sites are tent-only and not counted."},
+      "source": "recreation.gov campsite catalog 232229 + FS page ('Roads and spurs are paved'), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov campsite catalog 232229 (all STANDARD NONELECTRIC) + notice 'no water available on site', read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": false},
+      "source": "FS page (Restrooms 'Vault'; 'Potable water is not available at this site') + recreation.gov notice, read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "04-20", "closes": "10-11"},
+      "source": "FS page ('Season 4/20 - 10/11'); recreation.gov rate season 2027-04-17..10-11, read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": false, "fcfs": "always",
+                 "note": "Single sites are first-come, claimed in person on the day; only the tent-only group sites book on recreation.gov."},
+      "source": "recreation.gov 232229 notice ('Only group sites are reservable at this location. All single sites are FF') + catalog, read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 27.45, "nightly_high": 27.45, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"amount": 10, "per": "night"},
+                 "extra_person": {"max_people": 8},
+                 "note": "Single sites $27.45 a night, doubles $54.91 (2026-2028)."},
+      "source": "recreation.gov 232229 rates 2026-2028 + notices ('Extra Vehicle - $10 per vehicle, per day'; 'Max occupancy is 8 people per single site'), read 2026-11-30",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {"interagency_senior_access": true},
+      "source": "recreation.gov 232229 notice ('Only Senior/Access passes qualify for discounts'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Uinta-Wasatch-Cache NF campground on Hobble Creek, about 6 miles up Hobble Creek Canyon from Springville and a mile past the golf course, under maple and cottonwood shade. Run by a concessionaire. No water: arrive with a full tank. The Left Fork Days Canyon and Kirkman Hollow trails start in the campground. --Claude",
+  "summary": "rec.gov 232229 + catalog + FS page. 14 single/double sites, paved back-in spurs 25-48 ft, all first-come (groups tent-only, reservable); no hookups, vault toilets, NO water; Apr 20-Oct 11; $27.45 confirmed (doubles $54.91, +$10 extra vehicle). Not waterfront confirmed.",
+  "flags": [
+    "WATERFRONT not waterfront confirmed: 'Hobble Creek runs through the campground' but the loop is under continuous canopy on imagery and the stored rec.gov site-map reading puts the main road between the creek and the numbered sites.",
+    "STATUS: FS 'Site Closed' banner = off-season (season 4/20-10/11). FS also says 'The water source in the campground isn't passing' - no water, written potable_water false (was derived false).",
+    "PHONE 801-798-3571 (Spanish Fork RD) matches FS and rec.gov; the concessionaire Utah Recreation is 385-273-1100.",
+    "Pin fine: stored 40.16832,-111.47779 sits among sites 010-012; FS point 40.168725,-111.477139 ~60 m."
+  ]
+}
