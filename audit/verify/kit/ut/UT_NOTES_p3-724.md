@@ -1,0 +1,12 @@
+# p3-724 notes
+- 10021 Redman: done. rec.gov 232089 41 sites; 7 family sites >=23ft; $29.07; season 06-05..09-13; water conflict; phone '' -> 385-273-1100
+- 10014 Reservoir: CLOSED dam removal order to 2027-12-30; lakeview -> not wf; water true->false; FCFS/none
+- 9902 Rocky Peak: $12; 12 sites; year-round rec.gov; phone ''->435-865-3000; OHV/shooting nearby flag
+- 10119 Salamander Flat: FCFS/none; vault; season closes 10-31 + Memorial Day note; SR-92 30-ft max (passes)
+- 9953 Swinging Bridge: count 23, FCFS max 14, year_round, riverview kept (borderline), Mexican Mtn Rd 4WD advisory flagged for N/Equestrian loops, phone (435) 636-3600
+- 9987 Sawmill Hollow: FCFS, max 14, closes 11-30, 4 spots dirt trailhead lot, fees unchanged
+- 10059 Sheep Creek Bay: FCFS, $17, vault no water; electric claim removed; lakeview kept borderline; low-water alert
+- 10038 Smith & Morehouse: count 33, max 45, rec.gov after_cutoff, fees 27.75-28.06 +10 veh, water conflict, phone (385) 273-1100
+- 10087 Spring Hollow: count 14, max_rig 30->25, season 05-08..10-04, rec.gov after_cutoff, fees 25.76, not waterfront borderline (002 30-45 m canopy)
+- 14690 Starlight: DROP CANDIDATE 'No Motorhomes at all'; $30-35; RoverPass; Google 5.0/191
+- 9905 Starr Springs: FCFS $10, count 13, season Apr-Oct, water conflict, phone (435) 701-2360

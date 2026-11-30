@@ -1,0 +1,75 @@
+{
+ "id": 10021,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232089 (read 2026-11-30): 'The campground contains two group sites and numerous single, double, and triple-family sites ... Flush toilets and drinking water are provided ... Roads and parking spurs are dirt'; amenities 'Flush Toilets (Seasonal)', 'Vault Toilets', 'Water (Seasonal)'; phone 'SALT LAKE RANGER DISTRICT OFFICE 801-733-2660 OR UTAH RECREATION COMPANY 385-273-1100'; notices: 'No water is available on site; bring all water needed for your stay including drinking water', 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends', 'For reservable sites, reservations must be made at least 5 days in advance', 'Extra Vehicle - $10 per vehicle, per day (paid on-site cash/check) Firewood - $9', 'Max occupancy is 8 people per single site', 'Gates open at 7am, close at 10pm', 'Dogs are NOT allowed (only service animals)'; rules reservationWindow 4 Months, reservationCutOff 4, maxConsecutiveStay 7, minWeekendStay 0 soft",
+  "https://www.recreation.gov/api/camps/campgrounds/232089/rates (read 2026-11-30): Peak Season 2026-06-05..09-12 and 2027-06-05..09-13: STANDARD NONELECTRIC $29.07, double-family $59.02, triple-family $84.57, group $184.11 / $214.94",
+  "recreation.gov campsite catalog 232089 via api/search/campsites (read 2026-11-30): 39 standard + 2 group sites, all reservable, all RV/Trailer/Tent, no hookups; Max Vehicle Length 20 ft on 32 sites, 25 ft on 002, 004, 005, 006, 789, 30 ft on 036 and group 024, 35 ft group 028, 36 ft on 003",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/redman-campground-salt-lake-ranger-district (read 2026-11-30): 'Season 6/5 - 9/13'; 'operated by a Concessionaire ... This campground typically has water available'; 'Restrooms 1 Vault & others are Flush'; 'Potable water is available at this site'; 'Swimming or bathing in any stream or body of water and camping within 200 feet of any stream or body of water is also prohibited'; 'No pets allowed'; Salt Lake RD phone (801) 733-2660; Lat/Long 40.616369,-111.588711",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts (read 2026-11-30): no alert for Big Cottonwood Canyon or Redman"
+ ],
+ "groups": {
+  "sites": {
+   "values": {
+    "count": 41,
+    "max_rig_ft": 36,
+    "note": "39 single, double and triple-family sites plus two group sites, on dirt roads and spurs. Recreation.gov posts 20 ft on most sites; seven family sites take 23 ft or more (002, 003, 004, 005, 006, 036, 789)."
+   },
+   "source": "recreation.gov catalog 232089 (Max Vehicle Length per site) + description ('Roads and parking spurs are dirt'), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov catalog 232089 (every site STANDARD NONELECTRIC) + notice ('Hooking up to spigots or the power in the restrooms ... is strictly prohibited'), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "vault_toilets": true, "potable_water": true},
+   "source": "FS page ('1 Vault & others are Flush'; 'Potable water is available at this site') + recreation.gov description ('Flush toilets and drinking water are provided') and amenities; contradicted by a recreation.gov notice ('No water is available on site'), read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/232089",
+    "fcfs": "after_cutoff",
+    "window_opens_days": 120,
+    "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+    "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+    "max_stay_nights": 7,
+    "note": "Every site books on recreation.gov up to four months ahead, until four days out (a notice says five); unbooked sites are claimed in person on the day. The weekend and holiday minimums come from the campground's notice; recreation.gov's rule fields set none. Reserved sites are held until noon the day after arrival. Gates close 10 p.m. to 7 a.m. Run by Utah Recreation (concessionaire)."
+   },
+   "source": "recreation.gov 232089 rules (reservationWindow 4 Months, reservationCutOff 4, maxConsecutiveStay 7) + catalog (all 41 reservable) + notices, read 2026-11-30",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 29.07,
+    "nightly_high": 29.07,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {"amount": 10, "per": "night"},
+    "note": "Single-family site $29.07; double-family $59.02, triple-family $84.57. Extra vehicle $10 a day and firewood $9, paid on site by cash or check. Up to 8 people a single site. Concessionaire fees are taxed."
+   },
+   "source": "recreation.gov 232089 /rates (2026 and 2027 Peak Season) + notices, read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "06-05", "closes": "09-13"},
+   "source": "FS page ('Season 6/5 - 9/13') + recreation.gov rates (2027 Peak Season 06-05..09-13; 2026 06-05..09-12), read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Uinta-Wasatch-Cache NF (Salt Lake RD) campground about 13-14 miles up Big Cottonwood Canyon on SR-190, between Solitude and Brighton at about 8,300 ft, in spruce and pine; concessionaire-run. The Donut Falls trail starts nearby. The canyon is a Salt Lake City watershed: no pets (even in a vehicle), no swimming or wading, and no camping within 200 ft of the stream. Most pads are short: only seven family sites take a 23-ft rig. Recreation.gov lists drinking water but a notice says to bring your own - call Utah Recreation to confirm. --Claude",
+ "summary": "rec.gov 232089: $29.07 confirmed (double $59.02, triple $84.57); 41 sites (39 family + 2 group), only 7 family sites post 23 ft+ (max 36); reservable all sites, 4-month window, 4-day cutoff, 7-night max, weekend/holiday minimums from notice; season 06-05..09-13 (FS + rec.gov 2027); flush+vault, water conflict kept true; not waterfront confirmed (200-ft stream setback).",
+ "flags": [
+  "FIT: rec.gov posts 20 ft Max Vehicle Length on 32 of 39 family sites; seven take 23 ft or more - 002 (25), 003 (36), 004 (25), 005 (25), 006 (25), 036 (30), 789 (25) - plus groups 024 (30) and 028 (35). Mixed values, not a uniform placeholder. Keeps on ruling 1 (fitting sites exist); fit caveat in note.",
+  "WATER CONFLICT: FS page ('Potable water is available'), rec.gov description and amenity 'Water (Seasonal)' vs a rec.gov notice 'No water is available on site; bring all water needed'. potable_water kept true; call line in note (as Pioneer 10083).",
+  "PHONE '' -> (385) 273-1100 (Utah Recreation, concessionaire; rec.gov 'For facility specific information, please call (385) 273-1100'), or the Salt Lake RD (801) 733-2660 posted on the FS page.",
+  "WATERFRONT not waterfront CONFIRMED: FS 'camping within 200 feet of any stream or body of water is also prohibited' in the canyon watershed, so no pad is within ~61 m of Big Cottonwood Creek; no swimming/wading.",
+  "STATUS open seasonally (FS 'Site Closed' banner is the off-season); UWC alerts list nothing for Big Cottonwood Canyon.",
+  "PIN fine: 40.61370,-111.58880 is 24 m from the 39-site catalog centroid 40.61349,-111.58876 (FS point 40.616369,-111.588711 is ~300 m north, at the entrance off SR-190).",
+  "Minimums from the notice (rec.gov rule fields say 0, soft)."
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "id": 10038,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/smith-morehouse-campground (read 2026-11-30): 'Season 5/16 - 9/20'; 'This is a paved campground with no hook-ups.'; 'operated by a Concessionaire ... This campground typically has water available.' but also 'Potable water is not available at this site.'; 'Restrooms Vault'; 'ATVs are prohibited'; Heber-Kamas RD Kamas office (435) 783-4338; Lat/Long 40.769276,-111.107381",
+  "https://www.recreation.gov/api/camps/campgrounds/231943 (read 2026-11-30): phone 'KAMAS RANGER DISTRICT 435-783-4338 OR UTAH RECREATION COMPANY 385-273-1100'; 'paved campground with no hook-ups'; 'Smith and Morehouse Creek runs through the campground'; notices 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends', 'For reservable sites, reservations must be made at least 5 days in advance', 'Extra Vehicle - $10 per vehicle, per day', 'Come with your RV/trailer water tank filled. Hooking up to spigots ... strictly prohibited'; rules maxConsecutiveStay 7, reservationWindow 4 Months, reservationCutOff 4",
+  "https://www.recreation.gov/api/camps/campgrounds/231943/rates (read 2026-11-30): 2026 'First-come, First-served Season' 05-15..06-04 and 09-09..09-19 $28.06; 'Peak Season' 06-05..09-08 $27.75; 2027-2028 the same pattern",
+  "recreation.gov campsite catalog 231943 (read 2026-11-30): 33 sites (002-034), all STANDARD NONELECTRIC, reservable; max vehicle length 20 ft x7, 30 ft x7, 40 ft x7, 45 ft x12 (26 sites take a 23-ft rig)",
+  "Esri World Imagery 40.7693,-111.1064 (460 m frame, read 2026-11-30) with catalog points: Smith and Morehouse Creek runs east of the loops, ~40-65 m from the nearest pads (020, 026, 029) under continuous conifer canopy; reservoir ~700 m south"
+ ],
+ "groups": {
+  "sites": {
+   "values": {
+    "count": 33,
+    "max_rig_ft": 45
+   },
+   "source": "recreation.gov campsite catalog (33 sites; per-site lengths 20-45 ft), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "FS page + recreation.gov ('paved campground with no hook-ups'), read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/231943",
+    "fcfs": "after_cutoff",
+    "window_opens_days": 120,
+    "reserve_until": {
+     "relative_to": "arrival",
+     "offset_hours": -96
+    },
+    "min_stay": [
+     {
+      "nights": 2,
+      "applies": "weekend"
+     },
+     {
+      "nights": 3,
+      "applies": "holiday"
+     }
+    ],
+    "max_stay_nights": 7,
+    "note": "Reservable early June to Labor Day; the opening and closing weeks are first-come only."
+   },
+   "source": "recreation.gov campground rules + notices + rate seasons, read 2026-11-30",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 27.75,
+    "nightly_high": 28.06,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {
+     "amount": 10,
+     "per": "night"
+    }
+   },
+   "source": "recreation.gov rates (peak $27.75, first-come shoulder $28.06) + notice 'Extra Vehicle - $10 per vehicle, per day', read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true
+   },
+   "source": "FS page ('Restrooms Vault') + recreation.gov amenities, read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Concessionaire-run Forest Service campground (Heber-Kamas RD) in conifer and aspen forest just below Smith and Morehouse Reservoir, 12 miles east of Oakley on SR-213 then 2 miles on from the end of pavement. Paved loops; firewood sold by the host. The reservoir has a boat ramp and a wakeless speed limit. Drinking water is uncertain (the FS page says both that the campground typically has water and that it has none): call Utah Recreation to confirm, and arrive with a full tank. --Claude",
+ "summary": "rec.gov + FS read: count 34 -> 33, max_rig_ft 45 (per-site lengths); reservable rec.gov peak season with FCFS shoulders, 120-day window, 2/3-night weekend/holiday minimums, max 7; $27.75-28.06 + $10 extra vehicle; no hookups; season manual 05-16..09-20 matches the FS page (unchanged); not waterfront confirmed (creek 40-65 m under canopy).",
+ "flags": [
+  "WATER conflict: FS 'This campground typically has water available' vs 'Potable water is not available at this site'; rec.gov mentions spigots. potable_water left unknown; note asks to call.",
+  "SEASON (manual group, not overwritten): FS 'Season 5/16 - 9/20' matches the stored value; rec.gov 2026 rate seasons run 05-15..09-19, 2027 05-22..09-20 - no conflict worth changing.",
+  "WATERFRONT not waterfront kept: creek ~40-65 m east of sites 020/026/029 under continuous canopy; reservoir ~700 m.",
+  "PIN 40.76878,-111.10669 is 78 m from the catalog centroid - fine.",
+  "PHONE '' -> (385) 273-1100 (Utah Recreation, concessionaire; rec.gov 'For facility specific information, please call (385) 273-1100') or (435) 783-4338 (Kamas office).",
+  "ALERTS: the FS page links only a Lake Speed Order; the UWC alerts list's Heber-Kamas items are the Cold Spring roads timber closure (FSR 80461/80463/80468/80469) and the Baja timber sale - neither touches Smith and Morehouse."
+ ]
+}

@@ -764,6 +764,7 @@ DROPS = {
     9974: ("2026-11-30", "horse campground: horses allowed on every site, no separate general loop (Magpie / mixed-horse rule, AWH 2026-11-12)", "p3-718, read 2026-11-30: rec.gov 'a small remote horse friendly campground with six campsites ... parking for horse trailers ... a horse corral'; catalog permits Horse equipment on all six sites; no separate horse area. Reversible: the Wildcat ruling keeps horse SITES sharing a general loop, but here every site is a horse site"),
     9943: ("2026-11-30", "does not fit a 23-ft rig: the BLM lists it as not RV accessible", "p3-719, read 2026-11-30: BLM Colorado Riverway map (2016) lists 'Hal Canyon 11 No' under RV Accessible and draws it tent-only; the live BLM page is silent; the only rig report is 19 ft (Campendium); the stored 'max RV ~24 ft' was Grandstaff's label"),
     10004: ("2026-11-30", "tent-only: every site is a tent site, no length figure", "p3-720, read 2026-11-30: rec.gov catalog lists all 3 sites as Small Tent/Tent (2 and 3 hike-in), no length figure anywhere; the stored '3 single drive-in vehicle sites' is not borne out; access road also 'not recommended for trailer use'"),
+    14690: ("2026-11-30", "operator excludes motorhomes", "p3-724, read 2026-11-30: starlightcampingkanab.com Vehicle Restrictions: 'NO Large RVs or large Camp Trailers. No Motorhomes at all. Large Vans ARE allowed.'"),
 }
 
 if __name__ == "__main__":

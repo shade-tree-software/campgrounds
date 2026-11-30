@@ -1,0 +1,61 @@
+{
+ "id": 10087,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/spring-hollow-campground (read 2026-11-30): 'Operating Dates: 5/8 - 10/4'; 'situated next to the Logan River just 4 miles east of Logan ... a large pond is located at the campground's edge'; reservations on Recreation.gov; 'operated by a Concessionaire ... typically has water available'; 'Restrooms Vault'; 'Potable water is available at this site.'; Logan RD (435) 755-3620; Lat/Long 41.75375,-111.716692",
+  "https://www.recreation.gov/api/camps/campgrounds/232102 (read 2026-11-30): phone 'LOGAN RANGER DISTRICT 435-755-3620 OR UTAH RECREATION COMPANY 385-273-1100'; 'two overnight group sites ... Single and double-family sites ... Vault toilets and drinking water are provided. Roads and parking spurs are paved.'; amenities 'Drinking Water (peak season)'; notices 'pack it in, pack it out', 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends', 'Reservable sites must be booked at least 5 days in advance', 'Extra Vehicle - $10 per vehicle, per day'; rules maxConsecutiveStay 7, reservationWindow 4 Months, reservationCutOff 4",
+  "https://www.recreation.gov/api/camps/campgrounds/232102/rates (read 2026-11-30): 2026 Peak Season 05-08..10-03, single $25.76, double $50.64, groups $85.28/$171.45",
+  "recreation.gov campsite catalog 232102 (read 2026-11-30): 14 sites (001-005, 007-013 family incl. 004 RV; GRP A, GRP B), all reservable, nonelectric; max vehicle length 25 ft at 001-005, 007-009, 011; 20 ft at 010, 012, 013",
+  "Esri World Imagery 41.7520,-111.7168 (400 m frame) with catalog points + rec.gov photos of sites 001 and 012 (read 2026-11-30): pads under continuous deciduous canopy; the Logan River (~20-25 m wide) ~30-45 m north of site 002; no water visible in the site photos"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 14, "max_rig_ft": 25},
+   "source": "recreation.gov campsite catalog (12 family + 2 group sites; per-site lengths 20-25 ft), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov campsite catalog (all NONELECTRIC, no hookup attributes) + description, read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "FS page ('Potable water is available at this site.') + rec.gov amenities ('Drinking Water (peak season)'), read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "05-08", "closes": "10-04"},
+   "source": "FS page ('Operating Dates: 5/8 - 10/4'), matching the rec.gov 2026 peak season 05-08..10-03 (last night), read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/232102",
+    "fcfs": "after_cutoff",
+    "window_opens_days": 120,
+    "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+    "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+    "max_stay_nights": 7
+   },
+   "source": "recreation.gov campground rules + notices, read 2026-11-30",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 25.76, "nightly_high": 25.76, "currency": "USD", "checked": "2026-11", "extra_vehicle": {"amount": 10, "per": "night"}, "note": "Double-family sites $50.64."},
+   "source": "recreation.gov rates (single $25.76, double $50.64) + notice 'Extra Vehicle - $10 per vehicle, per day', read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Concessionaire-run Forest Service campground (Logan RD) beside the Logan River about 4 miles up Logan Canyon on US-89, under oak, maple, box elder and cottonwood shade; paved roads and spurs, and trailheads for the Spring Hollow, Crimson and Riverside Nature trails. Pack out your trash. Spurs run only 20-25 ft: call Utah Recreation to confirm a 23-ft rig fits the site you book. --Claude",
+ "summary": "FS + rec.gov read: count 14, max_rig_ft 30 (note-derived) -> 25 (catalog; 9 sites at 25 ft); season 05-08..10-04; reservable rec.gov, 120-day window, 2/3-night minimums, max 7; $25.76 (+ $10 extra vehicle); vault + peak-season water; not waterfront kept but borderline (site 002 ~30-45 m from the river under canopy).",
+ "flags": [
+  "FIT: catalog max lengths 25 ft at nine sites (001-005, 007, 008, 009, 011), 20 ft at 010/012/013 - a 23-ft rig fits only the 25-ft sites, narrowly; note carries the call line. The old note's 'RVs to ~30 ft' had no current source and was replaced.",
+  "WATERFRONT not waterfront kept, borderline: the stored evidence's '~120 m S of the Logan River' is wrong for the north loop - catalog site 002 (41.75312,-111.71739) sits ~30-45 m from the river (~20-25 m wide, creek-size) under continuous canopy; imagery is canopy-blind and the rec.gov photos of 001/012 show no water. A creekside call would need a site photo or map showing an easy walk down; none found. The 'large pond at the campground's edge' was not located on imagery.",
+  "PIN 41.75250,-111.71650 is 27 m from the catalog centroid - fine (FS point 41.75375,-111.716692 is at the entrance by US-89).",
+  "PHONE (435) 755-3620 kept (Logan RD); the concessionaire line is (385) 273-1100.",
+  "ALERTS (UWC list, read 2026-11-30): Logan RD closures at Guinavah-Malibu (campground reconstruction, entry 10088), Dewitt Picnic Area (hazard trees), Wind Cave trailhead and Red Ryder prescribed fire - none at Spring Hollow."
+ ]
+}
