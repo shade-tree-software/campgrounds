@@ -1,0 +1,11 @@
+# UT p3-703 notes
+- 9898 Devils Canyon: DONE (status -> open; 20/41 reservable; season manual conflict)
+- 10060 Dripping Springs: DONE (fcfs some_sites 6/22, 26 sites, $24-30, 16-night)
+- 10159 Duck Creek: DONE (95 sites, season 05-28..09-27, OHV flag, phone 435-865-3200)
+- 10126 Echo Dry Hollow DONE: lakefront kept (003D/006D), year_round, phone 435-336-9894, fees 0 ev 0
+- 10101 EPF DONE: 51 sites FHU, lakeview kept, yr-round, pin 330m from centroid left
+- 10054 Firefighters DONE: some_sites (001-006), season 05-15..09-15, max 16
+- 10116 Starvation MV DONE: 36 sites, lakeview rec, LEAD Beach CG 40.19153,-110.45880
+- 10104 Castle Rock DONE (showers cleared, season 04-01..10-31, max_stay 10); 10106 Sam Stowe DONE (max_stay 10)
+- 9922 Fruita DONE (count 65, fcfs never, max_stay 14)
+- 10096 Goosenecks DONE

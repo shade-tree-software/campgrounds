@@ -1739,3 +1739,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - (p3-699, UT 2026-11-29) 10078 Perception Park riverview -> not; 9879 Red Cliffs creekside -> not (thicket); 10183 Strawberry Pinnacles 'riverside' claim kept not waterfront (canopy), stored evidence corrected.
 - (p3-700, UT 2026-11-29) 10028 Washington Lake not -> lakeview; 10184 Soldier Creek not -> lakeview (Loop D); 274 Watchman riverfront -> creekside (7-10 m channel).
 - (p3-702, UT 2026-11-30) 9944 Big Bend riverfront -> riverview (pads ~9 m above the river, tamarisk belt).
+- (p3-703, UT 2026-11-30) 10116 Starvation Mountain View not -> lakeview (MO07-MO20 ~65 m, 15 m above); 10126 Echo Dry Hollow lakefront kept (003D/006D 10-16 m); lead 3 Starvation Beach likely lakefront.

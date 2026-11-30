@@ -1,0 +1,50 @@
+{
+  "id": 10060,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.fs.usda.gov/r04/ashley/recreation/dripping-springs-campground (read 2026-11-30): 'This campground is open year around with reduced services in the winter'; 'Camp sites are available on a first-come, first-served basis outside of the reservation season May to September'; 'This campground does not offer a dump station; however, a dump station can be found 8.1 miles away at Deer Run'; 'Showers are located at Deer Run and Mustang Ridge'; Seasons of Use 'Open year-round'; fee 'Single Site: $28 per night (Tuesday-Wednesday); $29 per night (Thursday-Monday) Double Site: $54 ... $56 ... See www.recreation.gov for current rates'; 'Paved parking spurs'; 'Vault Restrooms Available'; 'Potable water is available'",
+    "https://www.recreation.gov/api/camps/campgrounds/231901 + /rates + search/campsites catalog (read 2026-11-30): 'Dripping Springs is open year-round'; 'Four group sites'; 'Flush toilets and drinking water are provided'; notices 'Drinking water is only available mid-late May through mid-September. No hookups available', 'This campground does not offer a dump station', 'This campground has first-come, first-served sites', 'The single site fee covers the cost of 1 vehicle. Each single site's maximum capacity is 2 vehicles', 'Extra Vehicle will be charged $10 per vehicle per day', 'Those desiring to use facilities in Flaming Gorge outside the campground will need to purchase a Recreational Use Pass ... daily pass is $5', check-in 2 PM / out 11 AM, customer service 801-226-3564 (American Land & Leisure); rules maxConsecutiveStay 16, reservationCutOff 4 days prior; catalog 22 family sites 001-022 (16 reservable, 6 first-come: 002, 009, 010, 017, 018, 019) all permitting RV/Trailer, Max Vehicle Length 23-50 ft (022 pull-through 95 ft), plus group sites GP1-GP4, all non-electric; rates 2026-2028: single $30 Peak (05-15..09-15) / $24 Non-Peak, double $60 / $48, groups $156-189",
+    "https://www.recreation.gov/api/camps/availability/campground/231901/month (read 2026-11-30): January and May 2027 show the 16 reservable family sites 'Available' (reservable all year), the 6 others 'Not Reservable'"
+  ],
+  "groups": {
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 16, "note": "16 of the 22 family sites are reservable on recreation.gov, booking closing 4 days before arrival; sites 002, 009, 010, 017, 018 and 019 are first-come only. The Forest Service page says all sites are first-come outside the May-September season, while recreation.gov's calendar takes winter bookings."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/231901 (catalog reservable flags; rules maxConsecutiveStay 16, reservationCutOff 4 'day(s) prior to arrival'; notice 'This campground has first-come, first-served sites') + month availability Jan/May 2027 + FS page, read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://www.fs.usda.gov/r04/ashley/recreation/dripping-springs-campground ('This campground is open year around with reduced services in the winter'; Seasons of Use 'Open year-round') + rec.gov 231901 ('Dripping Springs is open year-round'), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 26, "max_rig_ft": 95, "pull_through": true, "note": "22 family sites (back-in spurs 23-50 ft; site 022 a 95-ft pull-through) plus 4 group sites."},
+      "source": "recreation.gov search/campsites catalog for facility 231901 (Max Vehicle Length, Driveway Entry), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "rec.gov 231901 notice 'No hookups available' + catalog (all STANDARD NONELECTRIC), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": true, "dump": false, "showers": false},
+      "source": "FS page ('Vault Restrooms Available'; 'Potable water is available'; 'does not offer a dump station'; showers at Deer Run and Mustang Ridge) + rec.gov 231901 ('Drinking water is only available mid-late May through mid-September'), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 24, "nightly_high": 30, "currency": "USD", "checked": "2026-11", "extra_vehicle": {"included": 1, "amount": 10, "per": "night", "max_vehicles": 2}, "note": "Single sites $30 from May 15 to September 15 and $24 the rest of the year; double sites $60 / $48. A Recreational Use Pass ($5 a day) is needed only for Flaming Gorge facilities outside the campground."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/231901/rates (2026-2028 Peak 05-15..09-15 / Non-Peak) + notices ('The single site fee covers the cost of 1 vehicle. Each single site's maximum capacity is 2 vehicles'; 'Extra Vehicle will be charged $10 per vehicle per day'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Flaming Gorge NRA (Ashley NF) campground in rolling sagebrush high desert 3 mi E of Dutch John on FR 075, near the Green River below the dam: Little Hole and the Spillway put-ins are close and the Little Hole National Recreation Trail starts nearby. Shade is limited; reduced services in winter. Dump station 8 mi away at Deer Run, showers at Deer Run and Mustang Ridge. --Claude",
+  "summary": "FS page + rec.gov facility/rates/catalog/calendar. Confirmed year-round, no hookups, no dump, seasonal water, vault toilets. Booking fcfs after_cutoff -> some_sites (6 of 22 FCFS), 16-night limit, 4-day cutoff. Sites 23 -> 26 (22 family + 4 group), 23-50 ft + one 95-ft pull-through. Fees $24-30 confirmed (rec.gov), extra vehicle $10. Note rewritten.",
+  "flags": [
+    "FEES conflict: the FS page posts $28/$29 single and $54/$56 double ('See www.recreation.gov for current rates'); rec.gov's 2026-2028 table has $30 peak / $24 non-peak single, $60/$48 double. Wrote rec.gov.",
+    "TOILETS conflict: rec.gov says 'Flush toilets and drinking water are provided' (amenities list both flush and vault); the FS page says 'Vault Restrooms Available'. Left vault_toilets only; flush_toilets not written.",
+    "WATERFRONT: stays not waterfront. rec.gov says 'Nearly every site within the campground offers scenic reservoir and mountain views', but Flaming Gorge Reservoir is ~4-5 km W across Dutch John (the dam is ~5 km W of the 40.9233,-109.3592 site centroid), and the Green River runs in its canyon to the S below the bench; a distant glimpse earns no value. Logged as a weak contrary claim only.",
+    "PIN fine: stored 40.92400,-109.36080 is 8 m from the nearest site; site centroid 40.92332,-109.35922 (153 m).",
+    "PHONE: stored 435-784-3445 (Flaming Gorge RD) is the agency line; rec.gov gives 435-889-3000 and the concessionaire's customer service 801-226-3564 (American Land & Leisure). Left as stored."
+  ]
+}
