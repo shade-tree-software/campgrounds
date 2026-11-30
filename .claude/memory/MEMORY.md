@@ -156,3 +156,4 @@
 - [Trip planner feature (later)](project_trip_planner_feature.md) — AWH wants a trip planner + viewer in the app, NOT now; first plan saved in trip_data/trip_plans/
 - [Trip driving limits](user_trip_driving_limits.md) — ≤300 mi or 6 h driving a day; dump + potable water at least every other night; hookups not needed; US highways West, interstates East
 - [Tent-only catalog vs a trailer length](feedback_tent_only_catalog_vs_trailer_length.md) — AWH 2026-11-30: rec.gov tent-only + FS/rec.gov trailer figure (24 ft) = boilerplate, keep with fit caveat (Bountiful Peak 10071 restored); no length figure still drops
+- [Default borderline rulings](feedback_default_borderline_rulings.md) — AWH 2026-11-30: 9 rules (one fitting site, placeholders, agency-separate splits, agency-named camping, sand, ATV-marketed parks stay, template text, washouts, group/horse-only out); every borderline keep = caveat + 'call to confirm'
