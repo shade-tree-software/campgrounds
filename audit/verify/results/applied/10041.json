@@ -1,0 +1,58 @@
+{
+  "id": 10041,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.fs.usda.gov/r04/ashley/recreation/lodgepole-campground (curl 200, last updated 2025-03-27): 'Seasons of Use May - September'; 'Campground and Parking Spurs are all Paved'; 'Potable water is available at this site'; 'This campground has a dump station available for a small fee'; 'Showers are located at Deer Run and Mustang Ridge'; lat/long 40.811819,-109.465482; read 2026-11-30",
+    "https://www.recreation.gov/api/camps/campgrounds/232139 (description, notices, rules, amenities) + /rates (Peak 2026 05-15..09-18, 2027 05-15..09-15, $30 standard nonelectric), read 2026-11-30: 'Roads and parking spurs are paved. Water and R.V. dump available'; rules maxConsecutiveStay 16, reservationCutOff 4 days; notices 'This campground has first come, first served sites', 'Extra Vehicle will be charged $10 per vehicle per day', 'For facility specific information, please call (801) 226-3564' (American Land & Leisure), facility phone 435-889-3000",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:232139 (22 units: 21 reservable STANDARD NONELECTRIC sites 001-003, 005-022 permitting RV/Trailer at 30-63 ft, five pull-through, plus a non-reservable 'XXX' placeholder; centroid 40.81149,-109.46596, 246 m from the pin), read 2026-11-30",
+    "https://www.recreation.gov/api/camps/availability/campground/232139/month?start_date=2026-09 (all sites 'Reserved'/open through the season end), read 2026-11-30"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 21, "max_rig_ft": 63, "pull_through": true,
+                 "note": "21 single family sites on paved spurs, every one listed for RVs and trailers at 30 ft or more; five pull-throughs (3, 9, 11, 13, 18)."},
+      "source": "recreation.gov 232139 catalog (21 STANDARD NONELECTRIC sites, Max Vehicle Length 30-63 ft; site 'XXX' is a placeholder) + FS page ('Campground and Parking Spurs are all Paved'), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov 232139 catalog (every site NONELECTRIC, no water/sewer hookup attribute), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"potable_water": true, "dump": true, "vault_toilets": true, "showers": false},
+      "source": "FS page ('Potable water is available', 'dump station available for a small fee', showers at Deer Run and Mustang Ridge) + rec.gov amenities ('Dump Station', 'Vault Toilets') and description, read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-15", "closes": "09-15", "note": "2027 season dates (2026 ran May 15 - September 18)."},
+      "source": "FS page ('Seasons of Use May - September') + recreation.gov 2027 Peak rate season 05-15..09-15, read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "url": "https://www.recreation.gov/camping/campgrounds/232139",
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+                 "max_stay_nights": 16},
+      "source": "recreation.gov 232139 rules (reservationCutOff 4 days prior to arrival, maxConsecutiveStay 16), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"amount": 10, "per": "night"}},
+      "source": "recreation.gov 232139 rates ($30 PeakSTANDARD NONELECTRIC 2026-2028) + notice ('Extra Vehicle will be charged $10 per vehicle per day. Cash or personal check.'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Ashley National Forest campground in a shady aspen and pine forest on US-191, about 10 miles from Flaming Gorge Reservoir and Cedar Springs Marina. Showers are at Deer Run and Mustang Ridge campgrounds for registered campers. --Claude",
+  "summary": "FS page + rec.gov (description, rules, rates, 22-unit catalog) . 21 sites (not ~35), all RV-listed 30-63 ft, paved; no hookups; water, dump (fee), vault toilets; $30, $10 extra vehicle; season mid-May to mid-Sept; 16-night max, 4-day cutoff. Not waterfront confirmed (reservoir ~10 mi). Pin 246 m from centroid.",
+  "flags": [
+    "SITE COUNT: stored 35 -> 21 (rec.gov catalog: 21 reservable sites, 001-003 and 005-022; 'XXX' is a placeholder). No site 004 in the catalog.",
+    "FCFS: stored fcfs some_sites left unchanged; a rec.gov notice says 'This campground has first come, first served sites', but every catalog site is reservable (likely unreserved sites go first-come) - not edited.",
+    "DUMP: FS page and rec.gov description/amenities say a fee dump station is here; a rec.gov notice (shared NRA wording) lists dump stations 'at Antelope Flat, Deer Run, and Firefighters'. Kept dump true on the two specific statements.",
+    "PIN: stored 40.81367,-109.46550 is 246 m north of the catalog centroid 40.81149,-109.46596 (FS lat/long 40.811819,-109.465482 is ~30 m from the centroid). Under 250 m; a move to 40.8115,-109.4660 would centre it.",
+    "PHONE: stored 435-789-1181 is the Ashley NF Supervisor's Office (FS footer). rec.gov gives facility phone 435-889-3000 (Flaming Gorge RD) and the concessionaire line 'For facility specific information, please call (801) 226-3564'. Suggest 435-789-1181 -> 435-889-3000 (or 801-226-3564). WEBSITE fine.",
+    "OHV: the FS page lists 'OHV Camping' among recreation opportunities - a general campground; no OHV staging. Flag only.",
+    "NOT WATERFRONT confirmed: the reservoir is ~10 miles away (rec.gov/FS).",
+    "POLICY ROW (federal:usfs): no contradiction."
+  ]
+}

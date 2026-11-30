@@ -1,0 +1,12 @@
+# p3-704 notes
+- 10001 Granite Flat: done (rec.gov 232230, FS page). 52 units, max 69, season 5/29-10/11.
+- 9997 Green River (Dino): done; riverfront->riverview recommended (shrub belt, photos).
+- 10108 Green River SP: done; 46 sites, sewer->null, fee 50 (2027), not wf.
+- 10099 Gunlock SP: done; lakeview kept (steep 9 m bank), 30 sites, sewer false.
+- 10149 Hillside Palms: done; long-stay flag (CV1-10 short-term = 18%), $50 incl tax passes, G 4.2/114.
+- 10162 Indian Peaks: done; 45 FHU, $45 30A passes, G 4.4/202, phone-only 30-day window, long-stay unmeasurable.
+- 9928 Ken's Lake: done; 48 sites/40 RV, OHV side flag, not wf, A seasonal B yr-round.
+- 10041 Lodgepole FG: done; 35->21 sites, season 5/15-9/15, phone suggestion.
+- 9993 Lodgepole Daniels: done; 28 units, pin move 350 m to 40.31382,-111.26031, potable->null.
+- 10070 Lucerne: done; lakeview kept (6-7 m above full pool at ~50 m), pin move ~380 m, 122 sites.
+- 9952 Maple Grove: done; phone '' -> (435) 896-1010, 23 units, 18-20 FCFS.

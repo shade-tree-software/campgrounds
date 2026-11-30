@@ -1,0 +1,59 @@
+{
+  "id": 10070,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.fs.usda.gov/r04/ashley/recreation/lucerne-campground (curl 200, 2026-11-30): 'on the serene shore of Flaming Gorge Reservoir'; 'Seasons of Use May - September'; 'All roads and parking spurs are paved'; 'Potable water is available'; 'Flush restrooms with showers'; 'an on-site dump station'; lat/long 40.983684,-109.591198",
+    "https://www.recreation.gov/api/camps/campgrounds/231907 (description, notices, rules, amenities) + /rates, read 2026-11-30: 'nearly 140 sites ... Sites in Loops A through D each have ... electric hookups (30-50 amp) ... Loops E and F have shade cabanas ... but no electric hookups. Flush toilets, drinking water and showers are available throughout the campground. A dump station is located on-site.'; notices 'Drinking water available from April 1 through November 1 only', 'Fee required for dump station use', 'The single site fee covers the cost of 1 vehicle. Each single site's maximum capacity is 2 vehicles ... There is not room for 2 sleeping units', entry booth 435-784-3038; rules maxConsecutiveStay 16, reservationCutOff 4 days; rates Peak (2027 05-15..09-15) electric $45 / non-electric $33, Off-Peak electric or non-electric $38, group $239/$80, cabins $125",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:231907 (126 units: loops A 20, B 20, C 19, D 24, E 23, F 6, 'Longterm' 8, three group sites and four cabins; 95 sites typed 50/30 A; max vehicle length to 60 ft; site-point centroid 40.98306,-109.59076), read 2026-11-30",
+    "https://www.recreation.gov/api/camps/availability/campground/231907/month (2026-12, 2027-01, 2027-03, 2027-05), read 2026-11-30: Dec-Apr only Loop A (15 bookable) and the cabins open, the other loops 'Closed'; every loop open by 2027-05-20; loop F has no availability entries",
+    "Esri World Imagery with the catalog points (1.2 km and 320/260 m frames, viewed) + USGS 3DEP elevations (EPQS) on transects from sites C10, D010 and B010 to the water, read 2026-11-30: site pads 1847-1848 m; the 1841 m (6,040 ft full pool) contour lies ~49-62 m away across open sage and a sand beach; pool at 1838.5 m on the imagery date"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 122, "max_rig_ft": 60, "pull_through": true,
+                 "note": "Paved loops A-D with 30/50 A electric (A also open in winter), non-electric loop E (35 ft), an eight-site long-term loop, three group sites; loop F shows no bookable sites. Four camping cabins as well."},
+      "source": "recreation.gov 231907 catalog (loops, types, Electricity Hookup, Max Vehicle Length) + description + FS page ('All roads and parking spurs are paved'), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50},
+      "source": "recreation.gov 231907 catalog (94 sites 50/30 A, one 15/30/50) + description ('electric hookups (30-50 amp)'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "showers": true, "potable_water": true, "dump": true},
+      "source": "rec.gov description/amenities ('Flush toilets, drinking water and showers', 'A dump station is located on-site', 'Fee required for dump station use', 'Drinking water available from April 1 through November 1 only') + FS page, read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true, "note": "Only loop A and the cabins stay open from mid-September to mid-May; drinking water runs April 1 to November 1."},
+      "source": "recreation.gov rate seasons (Off-Peak 09-16..05-14 at $38) + month availability (Dec 2026-Mar 2027: loop A and cabins open, other loops 'Closed') + notice (water dates), read 2026-11-30; the FS page's 'May - September' is the full-campground season",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "url": "https://www.recreation.gov/camping/campgrounds/231907",
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+                 "max_stay_nights": 16},
+      "source": "recreation.gov 231907 rules (reservationCutOff 4 days prior to arrival, maxConsecutiveStay 16), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 33, "nightly_high": 45, "currency": "USD", "checked": "2026-11",
+                 "note": "Peak season (mid-May to mid-September) $45 electric, $33 non-electric; off-season $38. One vehicle included, a second (the most a site takes) pays a fee on site."},
+      "source": "recreation.gov 231907 rates (2026-2028 Peak/Non-Peak) + notice (vehicle rule), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Large Ashley National Forest campground on the Lucerne Peninsula of Flaming Gorge Reservoir, east of Manila, next to Lucerne Valley Marina (boat ramp, rentals, fuel, slips, groceries) and a fish-cleaning station. Open high-desert sage with little shade; shade cabanas at many sites. A site holds one camping unit. --Claude",
+  "summary": "FS page + rec.gov (description, notices, rules, rates, 126-unit catalog, winter availability) + imagery + 3DEP transects. 122 sites (+4 cabins), 95 with 30/50 A; showers, flush, water (Apr-Nov), dump; $33-45 peak, $38 off-season; loop A open all winter -> year_round kept. LAKEVIEW KEPT (pads 6-7 m above full pool, ~50-60 m from it). PIN MOVE ~380 m to the site centroid.",
+  "flags": [
+    "LAKEVIEW KEPT (checked hard): nearest shore sites D010 (40.98275,-109.59208), B010 (40.98168,-109.59004) and C10 (40.98221,-109.59095) sit at 1847-1848 m; the 6,040 ft (1841 m) full-pool contour is ~50 m from D010 and B010 and ~62 m from C10, across open sage and a sandy beach with a steeper last 3-4 m drop (3DEP transects). Pads 6-7 m above full pool at ~50 m fail the kayak test, so not lakefront; the open ground gives a clear water view from the south-west rows (loops B, C, D, E sites facing the beach), sold by the night on rec.gov. The east-side A loop sites (A019/A020) are ~100 m+ from the marina inlet.",
+    "PIN MOVE (>250 m): stored 40.98620,-109.59280 is up by the entry road junction; target 40.98306,-109.59076 (catalog site centroid), ~380 m. FS lat/long 40.983684,-109.591198 is ~80 m from the centroid.",
+    "SITE COUNT: stored 140 -> 122 (catalog: 119 single sites + 3 groups; 4 cabins excluded). The description's 'nearly 140' is the older figure.",
+    "LONG-TERM LOOP: eight 50 A sites (B013, B015, B017, B019, C015, C017, C019, C021) sit in a 'Longterm' loop with a separate rate code (u2300 $4,500 peak / $2,530 off-peak, apparently a long-stay package); the rest sell nightly. Flag only.",
+    "LOOP F: six 50 A sites (F020 on) are typed electric but carry no equipment and no availability - inactive or staff; not counted as bookable. Catalog types loop E 'STANDARD ELECTRIC' with no amperage, matching the description's 'no electric'.",
+    "SEASON: year_round true kept (loop A and cabins open all winter at $38); FS page says 'May - September' for the full campground; drinking water April 1 - November 1.",
+    "PHONE 801-226-3564 (American Land & Leisure, rec.gov facility phone) kept; entry booth 435-784-3038 (notice) / 435-784-3198 (rec.gov address). WEBSITE fine.",
+    "POLICY ROW (federal:usfs): no contradiction."
+  ]
+}

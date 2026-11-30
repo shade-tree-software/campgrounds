@@ -1,0 +1,55 @@
+{
+  "id": 9997,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.nps.gov/dino/planyourvisit/greenrivercampground.htm (curl 200 but a JS shell, content not in the HTML) - read through the NPS API instead: https://developer.nps.gov/api/v1/campgrounds?parkCode=dino (Green River Campground record: 80 sites, 54 reservable / 27 first-come; 'Sites in Loop C are first-come, first-served when Green River Campground is open. Reservations are available for the A and B Loop sites during peak season dates, approximately mid-May through September ... no more than 6 months in advance. Same day reservations are allowed.'; fee '$24.00 ... per site, per night. A maximum of 8 people'; Senior/Access $12; Winter Closure 2026-10-21 to 2027-04-03; rvMaxLength 30, trailerMaxLength 20; accessRoads 'Paved Roads - All vehicles OK'; toilets 'Flush Toilets - seasonal', potableWater 'Yes - seasonal', showers None, dumpStation No; 'Stays are limited to 14 consecutive days'), read 2026-11-30",
+    "https://developer.nps.gov/api/v1/alerts?parkCode=dino (only alert: Rainbow Park Road/Campground closed since 2026-09-25 - not this campground), read 2026-11-30",
+    "https://www.recreation.gov/api/camps/campgrounds/234777 (description, notices, rules) + /rates (2026: first-come 04-04..05-14 and 10-02..10-28, Peak 05-15..10-01 $24; 2027: Peak 05-14..10-03), read 2026-11-30",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:234777 (80 units: loop A 21, B 31, C 28; 51 reservable; Max Vehicle Length 20-75 ft; 'Proximity to Water: Riverfront' on A 1/3/5/8/9/10, B 25/27, C 72/74/75/77/80/83; site centroid 40.42128,-109.24411, 137 m from the pin) + per-site photos of 3, 5, 8, 9, 10, 25, 72, 75 (2018/2024), read 2026-11-30",
+    "Esri World Imagery with the 80 site points (two 300 m frames over loops A and C, rendered and viewed) + 3DEP EPQS elevations (river surface 1456.2 m; sites 3/5/8 at 1458.8-1459.0 m), 2026-11-30"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 80, "max_rig_ft": 75,
+                 "note": "Loops A (21 sites) and B (31) are reservable in the peak season; Loop C's 28 sites and A-13 are first-come. recreation.gov's pads run 20-75 ft; the NPS campground record lists RVs to 30 ft and trailers to 20 ft. Up to 2 vehicles a site, one of them an RV."},
+      "source": "recreation.gov 234777 catalog (80 STANDARD NONELECTRIC permitting RV/Trailer, Max Vehicle Length 20-75 ft; 51 reservable) + NPS API campground record (totalSites 80; rvMaxLength 30, trailerMaxLength 20) + recreation.gov notice ('Each site is limited to 8 people and 2 vehicles (only 1 can be an RV...)'), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov 234777 ('There are no showers or water/electrical hook-ups/dump stations for recreational vehicles') + NPS API (electricalHookups 0), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"potable_water": true, "flush_toilets": true, "dump": false, "showers": false},
+      "source": "recreation.gov 234777 ('Drinking water and flush toilets are available. RVs can not fill their potable water tanks ... There are no showers or ... dump stations') + NPS API (potableWater 'Yes - seasonal', toilets 'Flush Toilets - seasonal', showers None, dumpStation No), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/234777",
+                 "window_opens_days": 180, "max_stay_nights": 14,
+                 "season": {"opens": "05-15", "closes": "10-01"}},
+      "source": "NPS API campground record ('Campsites can be reserved no more than 6 months in advance. Same day reservations are allowed.'; 'Stays are limited to 14 consecutive days') + recreation.gov 234777 rules (reservationWindow 6 Months) and rates (2026 Peak 05-15..10-01; 2027 Peak 05-14..10-03; first-come seasons either side), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 24, "nightly_high": 24, "currency": "USD", "checked": "2026-11",
+                 "note": "Up to 8 people and 2 vehicles a site. Senior and Access pass holders pay $12. Dinosaur National Monument's entrance fee is charged on top."},
+      "source": "NPS API campground record (Campsite Fee '$24.00 ... A maximum of 8 people'; Senior or Access '$12.00') + recreation.gov 234777 rates (2026/2027 $24) and notice ('Dinosaur National Monument charges an entrance fee in addition to the fees for camping'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Dinosaur National Monument campground on a cottonwood bench beside the Green River below Split Mountain, about 5 mi from the Quarry Exhibit Hall on the Cub Creek Road; the Split Mountain boat ramp is close by. Some sites are shaded, others sunny; summer highs often pass 100 F. RVs cannot fill water tanks anywhere in the monument. Generators off 9 p.m. to 7 a.m. --Claude",
+  "summary": "NPS API campground record + alerts (nps.gov page is a JS shell) + rec.gov 234777 (description, notices, rules, rates, 80-site catalog, site photos) + imagery and 3DEP. Confirmed 80 sites, max 75 ft (catalog), no hookups/dump/showers, flush toilets + seasonal water, $24, season 04-04..10-20 (stored, manual). Added booking platform/url/180-day window/14-night max and reservation season 05-15..10-01. WATERFRONT: stored riverfront not earned - recommend riverview (see flags). Pin fine (137 m).",
+  "flags": [
+    "WATERFRONT RE-AUDIT - recommend riverfront -> riverview (unsure after every source, so down per AWH 2026-11-02). The Green River here is ~100 m wide (a river). Closest sites are loop A's river side: 8 (40.42380,-109.24545) ~25 m, 5 (40.42324,-109.24475) ~30 m, 3 (40.42305,-109.24462) ~40 m, 1 ~58 m; loop C's 72/74/75 are ~50-60 m and 77/80/83 ~65-75 m. 3DEP: sites 3/5/8 are 2.6-2.8 m above the river surface over ~30 m (a gentle bank, would pass the kayak test on grade). But the ground between is NOT open: imagery shows a continuous riparian belt of cottonwood and dark shrub thicket along the whole bank, and rec.gov's own photos of sites 3, 5, 8, 9, 10, 25, 72 and 75 show each pad backed by dense willow/tamarisk/rabbitbrush and cottonwoods with no water visible in any of them. recreation.gov tags 14 sites 'Riverfront' (A 1/3/5/8/9/10, B 25/27, C 72/74/75/77/80/83), but these tags are loose (p3-586 lesson) and the photos don't bear them out. The stored evidence ('~20-40m ... only a thin/broken cottonwood fringe') understates the belt. A filtered view from the A river-side sites is plausible at 25-40 m, hence riverview rather than not waterfront. Replacement evidence: 'Esri imagery + rec.gov site points/photos 2026-11-30: A-loop sites 8/5/3 ~25-40 m from the Green River, 2.7 m above it (3DEP), but behind a continuous willow/tamarisk/cottonwood belt; no site photo shows the water -> riverview'.",
+    "SITES: count 80 confirmed (catalog: A 21, B 31, C 28). max_rig_ft 75 confirmed from the catalog (site 24) - BUT the NPS campground record posts rvMaxLength 30 and trailerMaxLength 20 ft. A 23-ft motorhome passes both; recorded the conflict in sites.note. Sites 10 and 69 list only 20 ft, 9 and 44 list 23 ft.",
+    "BOOKING: stored reservable true / fcfs some_sites / booking.note are manual (2026-11-08) and still right - left. Added platform, url, window_opens_days 180, max_stay_nights 14 (NPS 'Stays are limited to 14 consecutive days'; rec.gov rule maxStay 30 nights 'Each Year' also applies), and booking.season 05-15..10-01 (2026 Peak; 2027 is 05-14..10-03). Outside it every site is first-come. 'Same day reservations are allowed' (NPS).",
+    "SEASON: stored 04-04..10-20 (manual) kept - NPS winter closure 2026-10-21 to 2027-04-03. Note rec.gov's 2026 rate table ran a first-come season to 10-28; the NPS closure is the published statement.",
+    "FACILITIES added: showers false (rec.gov 'There are no showers'; NPS showers None).",
+    "STATUS: open seasonally; only NPS alert is Rainbow Park (closed 2026-09-25 through ~spring 2027, a different campground).",
+    "PIN fine: 40.42242,-109.24472 is 137 m from the site centroid 40.42128,-109.24411 (NPS GPS 40.42259,-109.24468 is essentially the pin).",
+    "PHONE (435) 781-7700 confirmed (rec.gov + NPS). Website links fine (nps.gov page is a JS shell but resolves).",
+    "LEADS: Split Mountain Group Campground (NPS: 'When Green River Campground is closed in the slow season, Split Mountain campsites are open to individuals and groups on a first-come, first-served basis') - group campground most of the year; not checked against the DB, not vetted."
+  ]
+}

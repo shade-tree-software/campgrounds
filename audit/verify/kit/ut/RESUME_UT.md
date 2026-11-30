@@ -35,3 +35,4 @@ Batches applied:
 - p3-701 (2026-11-30): 11 applied, 0 drops; 10127 horse-site caveat added by me; 9926 renamed; 10133 pin 590 m; phones 10128/10127/9881/9914/10163; Bear Lake/Antelope Island fees corrected; asks.md ATV consistency (Monroe Canyon dropped vs Ballard kept). Agent ran one read-only git status (rule breach, harmless).
 - p3-702 (2026-11-30): 9 applied, 2 drops (9872 Black Rock Road, 14685 Beaver Canyon); 9944 renamed + riverview; phones 10082/10118/10161; UT lead 2 Upper Big Bend.
 - p3-703 (2026-11-30): 11 applied, 0 drops; 9898 reopened; 10116 -> lakeview; 10101 pin 330 m; phones 10126/10159; 10159 FS website + policy_ref; UT leads 3-5 (Starvation Beach/Indian Bay/Rabbit Gulch West).
+- p3-704 (2026-11-30): 11 applied, 0 drops; 9997 -> riverview; pins 9993 (350 m), 10070 (380 m); phones 9952/10041/10001; 10149 long-stay caveat added by me.

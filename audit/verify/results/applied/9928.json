@@ -1,0 +1,58 @@
+{
+  "id": 9928,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.blm.gov/visit/kens-lake-campground (curl 200, 2026-11-30): 'Loop A campsites are available by reservation only through Recreation.gov ... up to 6 months in advance ... cash and check payments are NOT available onsite'; 'Loop B campsites are available first-come, first serve only'; 'Loop A has no vegetation providing shade and is closed during low use season (summer and winter; exact dates vary each year). Loop B stays open year round'; 'Loop A is popular with visitors that have large motorhomes and trailers. Loop B has smaller sites and it is difficult for large motorhomes and trailers to turn-around'; 'The south end of the Steel Bender Jeep Safari Route runs next to the campground, so Off Highway Vehicle (OHV) users are also drawn to this area'; 'There is no drinking water or electricity hook ups'; 'Fees $20 per site per night plus reservation fee'",
+    "https://www.recreation.gov/api/camps/campgrounds/10040993 (description, notices, amenities, rules) + /rates (every season $20, 2021-2028), read 2026-11-30; notices: 'A maximum of 10 people are allowed at each site', 'Two vehicles per site (vehicles include trailers)', generator hours 8 a.m.-8 p.m.",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:10040993 (48-site catalog with points; centroid 38.47794,-109.42316, 120 m from the pin), read 2026-11-30: loop A sites 1-38 reservable, loop B 39-48 not reservable; 40 sites permit RV/Trailer/Fifth Wheel (A 1-4, 7, 13-30, 32-38 at 30-60 ft; B 39-48 at 27-35 ft); A 5, 6, 8-12 (parallel 17-30 ft) and 31 (20 ft) take vans/pickup campers only",
+    "https://www.recreation.gov/api/camps/availability/campground/10040993/month (2027-02, 2027-03, 2027-07), read 2026-11-30: loop A first bookable 2027-02-10; loop B 'Not Reservable'; site 48 'Closed' through March 2027",
+    "Esri World Imagery with the catalog points (900 m frame, viewed): the reservoir's full-pool edge lies ~170 m+ west/north-west of the nearest sites (A 12-15); the diverted creek runs along the north edge inside a dense cottonwood/willow belt next to A 33-38 and B 45-48"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 48, "max_rig_ft": 60, "pull_through": true,
+                 "note": "Loop A (1-38) is open, unshaded gravel with long back-ins and pull-throughs (13, 15, 17, 19) to 60 ft, but its parallel sites 5, 6, 8-12 and 31 take vans and pickup campers only. Loop B (39-48) is shaded by junipers and cottonwoods, with sites listed at 27-35 ft and a tight turnaround for big rigs."},
+      "source": "recreation.gov 10040993 catalog (Max Vehicle Length, Driveway Entry, permitted equipment) + BLM page (loop descriptions), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "BLM page + rec.gov description ('There is no drinking water or electricity hook ups'); catalog every site STANDARD NONELECTRIC, read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": false, "dump": false},
+      "source": "rec.gov amenities ('Vault Toilets', 'Accessible Vault Toilets'; no dump or water) + BLM page ('no drinking water'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "BLM page ('Loop B stays open year round'; Loop A closed in summer and winter) + rec.gov rate seasons (Loop A mid-Feb to early July and late Aug to late Nov) and month availability, read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "fcfs": "some_sites", "url": "https://www.recreation.gov/camping/campgrounds/10040993",
+                 "note": "Loop A by reservation only, bookable up to the day of arrival, with no cash or check on site; it opens about mid-February to early July and late August to late November. Loop B is first-come, first-served all year, paid by cash, check or the Recreation.gov scan-and-pay app."},
+      "source": "BLM page + rec.gov overview and rules (reservationCutOff 0, scanAndPay) + rates/month availability, read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026-11"},
+      "source": "BLM page ('$20 per site per night plus reservation fee') + rec.gov rates (all seasons $20 through 2028), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "BLM campground in the Ken's Lake Recreation Area about 10 miles south of Moab, between red-rock fins and the reservoir, with trails to the lake and Faux Falls; the reservoir allows electric motors only. The southern end of the Steel Bender jeep route runs past, so OHV users stay here too. Loop A has no shade and closes in summer and winter; the year-round loop B is shaded but tight for big rigs to turn. No water on site. --Claude",
+  "summary": "BLM + rec.gov (description, rates, 48-site catalog, availability) + imagery. 48 sites, 40 take RVs (A to 60 ft, B 27-35 ft); no hookups/water, vault toilets; $20; Loop A rec.gov-only, seasonal; Loop B FCFS year-round. Not waterfront confirmed (lake ~170 m+, creek in a dense tree belt). Pin fine (120 m).",
+  "flags": [
+    "OHV SIDE (flag only, not a drop): 'The south end of the Steel Bender Jeep Safari Route runs next to the campground, so Off Highway Vehicle (OHV) users are also drawn to this area' - a general BLM campground with an OHV side; stays.",
+    "ACCESS: BLM says 'Loop B has smaller sites and it is difficult for large motorhomes and trailers to turn-around' - B sites list 27-35 ft, so a 23-ft rig fits; not a motorhomes-not-recommended statement. Loop A takes 'large motorhomes and trailers'.",
+    "NOT WATERFRONT confirmed: the reservoir's full-pool edge is ~170 m+ from the nearest sites (A 12/14/15 around 38.4772,-109.4262) across sage flat; the diverted creek along the north side (next to A 35 at 38.47931,-109.42373, A 38, B 45-48) runs inside a dense cottonwood/willow belt and is a narrow irrigation channel - no creekside/creekview call made (default down).",
+    "SITES: 40 of 48 permit RVs/trailers; eight Loop A parallel sites (5, 6, 8-12, 31) do not. max_rig_ft 60 (catalog). Site 48 shows 'Closed' through March 2027.",
+    "SEASON: Loop A seasonal (closed summer and winter, dates vary); Loop B year-round - written year_round true with the loop A dates in the booking note.",
+    "FACILITIES: dump false added (none listed); vault toilets, no potable water confirmed.",
+    "PIN fine: stored 38.47690,-109.42280 is 120 m from the catalog centroid 38.47794,-109.42316 (rec.gov facility point 38.478029,-109.42353, ~130 m).",
+    "PHONE 435-259-2100 confirmed (BLM + rec.gov). WEBSITE fine (BLM page + rec.gov).",
+    "POLICY ROW (federal:blm): no contradiction - 6-month window matches."
+  ]
+}

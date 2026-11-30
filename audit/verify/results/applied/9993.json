@@ -1,0 +1,61 @@
+{
+  "id": 9993,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/lodgepole-campground (curl 200, 2026-11-30): off-season 'Site Closed'; 'Current Conditions | No water available.'; 'Season 5/8 - 9/13'; 'operated by a Concessionaire ... This campground typically has water available'; 'Restrictions | 7 day stay limit.'; Heber-Kamas RD (435) 654-0470; lat/long 40.31342,-111.257457",
+    "https://www.recreation.gov/api/camps/campgrounds/231930 ('LODGEPOLE AT HEBER': description, notices, rules, amenities) + /rates, read 2026-11-30: 'Please bring your own drinking water. Water is available at the dump station, not in campground'; 'Camping fees include use of the dump station'; 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends'; 'For reservable sites, reservations must be made at least 5 days in advance'; 'Extra Vehicle - $10 per vehicle, per day'; 'Horses/Off-road vehicles are prohibited in the campground'; rules reservationWindow 4 months, reservationCutOff 4, maxConsecutiveStay 16, hasTaxes; rates 2026 Peak 05-08..09-12, 2027 05-08..09-06: standard $30.43, double $59.08, groups $215.72/$450.23; amenities 'Dump Station', 'Flush Toilets'",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:231930 (28 units: Loop A 001, 002, 004-023 and Loop B 032-035 STANDARD NONELECTRIC permitting RV/Trailer, plus group shelters B1, B2; centroid 40.31382,-111.26031, 350 m from the pin), read 2026-11-30",
+    "Esri World Imagery with the catalog points (660 m frame, viewed): Loop A climbs a timbered side draw north-west of the entrance; Loop B and the groups sit by the entrance near the willow-lined creek bottom, sites 032-035 ~50-80 m from it behind dense conifers"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 28, "max_rig_ft": 70,
+                 "note": "Loop A holds 22 single sites (back-ins of 36-70 ft, except site 023 at about 18-29 ft); Loop B has four short sites (032-035, 20-25 ft) and the two group shelters."},
+      "source": "recreation.gov 231930 catalog (Max Vehicle Length and RV/Trailer equipment lengths), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov 231930 catalog (STANDARD NONELECTRIC; Water Hookup 'No') + notice ('Hooking up to spigots or the power in the restrooms ... is strictly prohibited'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "dump": true, "potable_water": null},
+      "source": "rec.gov amenities ('Dump Station', 'Flush Toilets') + notices ('Camping fees include use of the dump station'; 'Please bring your own drinking water. Water is available at the dump station, not in campground') + FS page ('No water available.' / 'typically has water available'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-08", "closes": "09-13", "note": "2026 dates; the 2027 rate table runs May 8 - September 6."},
+      "source": "FS page ('Season 5/8 - 9/13') + rec.gov Peak rate seasons (2026 05-08..09-12, 2027 05-08..09-06), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/231930",
+                 "window_opens_days": 120,
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+                 "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+                 "max_stay_nights": 7,
+                 "note": "Every site books on recreation.gov up to four months ahead and until four days out (a notice says five). The Forest Service posts a 7-day stay limit; recreation.gov allows 16 consecutive nights."},
+      "source": "rec.gov rules (reservationWindow 4 months, reservationCutOff 4, maxConsecutiveStay 16) + notices (weekend/holiday minimums, '5 days in advance') + FS page ('7 day stay limit'), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 30.43, "nightly_high": 30.43, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"amount": 10, "per": "night"},
+                 "note": "Tax included. Group shelters $215.72 and $450.23."},
+      "source": "recreation.gov 231930 rates (PeakSTANDARD NONELECTRIC $30.43, 2026-2028; hasTaxes) + notice ('Extra Vehicle - $10 per vehicle, per day (paid on-site cash/check)'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Uinta-Wasatch-Cache National Forest campground in Daniels Canyon on US-40, about 15 miles south-east of Heber City and 12 miles from Strawberry Reservoir, under pine, fir and aspen along Daniels Creek; the Foreman Hollow trail starts here. Drinking water is uncertain: bring a full tank (a fill is at the dump station). --Claude",
+  "summary": "FS page + rec.gov (description, notices, rules, rates, 28-unit catalog) + imagery. 26 single sites (Loop A 22 to 70 ft; Loop B four 20-25 ft) + 2 group shelters; no hookups; flush toilets, dump; drinking water conflicting -> null; $30.43; season May 8 - Sept 13; 4-month window, weekend minimums, 7-day FS limit. Not waterfront confirmed. PIN MOVE ~350 m to the Loop A centroid.",
+  "flags": [
+    "PIN MOVE (>250 m): stored 40.31100,-111.25850 sits by the entrance/Loop B; target 40.31382,-111.26031 (catalog centroid, Loop A where 22 of the 26 single sites are), ~350 m. FS lat/long 40.31342,-111.257457 is ~240 m east of the centroid.",
+    "SITE COUNT: stored 23 -> 28 (22 Loop A + 4 Loop B single sites + 2 group shelters; the note's 'Loop B has 2 group sites' missed 032-035).",
+    "POTABLE WATER: stored true -> null. rec.gov: 'Please bring your own drinking water. Water is available at the dump station, not in campground'; FS current conditions: 'No water available.' (but 'typically has water available').",
+    "MAX STAY: FS posts '7 day stay limit', rec.gov rule allows 16 - wrote 7 (as for 10001).",
+    "NOT WATERFRONT confirmed: Loop A is up a dry side draw; Loop B sites 032-035 (e.g. 032 at ~40.3109,-111.2584) are ~50-80 m from the willow-lined Daniels Creek behind dense conifers - no water view call (default down).",
+    "PHONE (385) 273-1100 (Utah Recreation, rec.gov 'For facility specific information') kept; district (435) 654-0470. WEBSITE fine.",
+    "POLICY ROW (federal:usfs): no contradiction."
+  ]
+}

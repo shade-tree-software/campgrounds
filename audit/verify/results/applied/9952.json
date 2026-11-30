@@ -1,0 +1,62 @@
+{
+  "id": 9952,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.fs.usda.gov/r04/fishlake/recreation/maple-grove-campground (curl 200, 2026-11-30): 'managed by High Country Recreation and the operating season is from May 1 to the end of October, weather permitting'; 'three reservable, all abilities accessible group sites ... 18 single sites and two double sites are available as well with some reservable and some only available on a first come, first served basis. Three vault toilet bathrooms'; 'Drinking water is available during operating season, from May 1st to September 30th'; 'Camping stay limit is 16 days, 15 nights'; 'Single sites can accommodate 2 vehicles and double sites up to 4. Paved parking in campsites'; 'Road and spurs are paved with asphalt in the campground'; 'Turn west on county road 3300 (Maple Grove Road) and proceed four miles'; Fillmore Ranger District 'Phone: (435) 896-1010'; forest alerts include 'PST 66 Rock Canyon Trail Temporarily Closed'",
+    "FS campground map MapleGroveCGMap.jpg (viewed 2026-11-30): single sites 1-20 (10 a double), group sites A, B, C, water, vault toilets, fee station",
+    "https://www.recreation.gov/api/camps/campgrounds/234302 (description, notices, rules) + /rates, read 2026-11-30: 'There are no electricity, water or sewer site hookups'; 'pack it in-pack it out ... no garbage services'; 'Off-road vehicles are not permitted'; 'Horses are not allowed'; rules maxConsecutiveStay 15, reservationCutOff 7; Peak (05-01..09-30, 2026-2028) single $25, double $65, groups $80/$110/$145; October walk-in group rates $68/$95/$122; facility phone 435-743-5721",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:234302 (22 units: singles 01-15, 17 reservable, 18-20 not reservable, groups A-C; RV/Trailer to 30 ft; no site 16 listed; centroid 39.01786,-112.08985, 96 m from the pin) + month availability 2027-05 (01-15, 17 and A-C 'Available', 18-20 'Not Reservable'), read 2026-11-30",
+    "Esri World Imagery with the catalog points (440 m frame, viewed): sites under dense maple/box-elder/cottonwood canopy below the red cliffs; Ivie Creek not visible through the canopy"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 23, "max_rig_ft": 30,
+                 "note": "Eighteen single sites and two doubles (site 10 is a double) plus three group sites, on paved spurs listed for RVs and trailers to 30 ft."},
+      "source": "FS page ('18 single sites and two double sites', 'three reservable ... group sites', 'Paved parking in campsites') + FS map + recreation.gov 234302 catalog (RV/Trailer 30 ft), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov notice ('There are no electricity, water or sewer site hookups at this campground'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": true},
+      "source": "FS page ('Three vault toilet bathrooms', 'Drinking water is available during operating season, from May 1st to September 30th') + rec.gov amenities ('Vault Toilets', 'Water Spigot'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-01", "closes": "10-31",
+                 "note": "Drinking water May 1 to September 30; October is first-come only."},
+      "source": "FS page ('May 1 to the end of October, weather permitting') + rec.gov rate seasons (Peak 05-01..09-30; First-come, First-served Season 10-01..10-31), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "url": "https://www.recreation.gov/camping/campgrounds/234302",
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -168},
+                 "max_stay_nights": 15,
+                 "note": "Sixteen single sites and the group sites book on recreation.gov until a week before arrival; sites 18-20 are first-come, first-served."},
+      "source": "recreation.gov rules (reservationCutOff 7, maxConsecutiveStay 15) + catalog/availability (18-20 'Not Reservable') + FS page ('16 days, 15 nights'), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 25, "nightly_high": 25, "currency": "USD", "checked": "2026-11",
+                 "note": "Double site $65; group sites $80-145."},
+      "source": "recreation.gov 234302 rates (Peak 2026-2028: single $25, double $65, groups $80/$110/$145), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Fishlake National Forest campground under red cliffs on the east side of the Pahvant Range, four miles west of US-50 between Scipio and Aurora, in thick maple, box-elder, cottonwood and oak shade along Ivie Creek. The steep Rock Canyon Trail starts in the campground. Pack out all trash. --Claude",
+  "summary": "FS page + FS map + rec.gov (description, notices, rules, rates, catalog, availability) + imagery. 20 single/double sites + 3 groups, to 30 ft, paved spurs; no hookups; vault toilets, water May-Sept; season May 1 - Oct 31; 16 singles reservable (7-day cutoff), 18-20 FCFS; $25. Not waterfront kept (canopy). PHONE added.",
+  "flags": [
+    "PHONE: stored '' -> (435) 896-1010 (Fillmore Ranger District, FS page). rec.gov still shows 435-743-5721 for the facility. The concessionaire (High Country Recreation) lists email only.",
+    "SITE COUNT: stored none -> 23 (FS: 18 singles + 2 doubles + 3 groups). The rec.gov catalog has 22 units (no site 16).",
+    "BOOKING: rec.gov sells 01-15, 17 and A-C; 18-20 are walk-up (stored fcfs some_sites kept). The FS map still labels every single site first-come - older map.",
+    "ALERT: forest alert 'PST 66 Rock Canyon Trail Temporarily Closed' - the trail that starts in the campground; campground status unaffected ('Site Open'). Not written as a status.",
+    "NOT WATERFRONT kept: Ivie Creek is a small stream running through the campground under continuous canopy; no site is shown open to it (default down).",
+    "RIG FIT: catalog lists 30 ft for RVs/trailers (site 12 trailer 35 ft) - a 23-ft rig fits; 'Any vehicles or trailers that can not fit in the designated site must be relocated to another site'.",
+    "ACCESS: four miles on county road 3300 from US-50; the FS says nothing about road conditions (no grade measured).",
+    "PIN fine: stored 39.01700,-112.08980 is 96 m from the catalog centroid 39.01786,-112.08985.",
+    "POLICY ROW (federal:usfs): no contradiction."
+  ]
+}
