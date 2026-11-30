@@ -43,3 +43,4 @@ Batches applied:
 - p3-709 (2026-11-30): 11 applied, 0 drops; 10064 -> lakeview, 9999 -> creekside; pins 10132/9958/10064; phones 9876/9958/10154; website 10154.
 - p3-710 (2026-11-30): 10 applied, 1 drop (10172 Rocky Ridge, ATV base); pin 9900; phones 9900/9874/9936; website 9936 (county page); no waterfront changes; UT lead 15 Sand Flats Echo/Juniper.
 - p3-711 (2026-11-30): 9 applied, 2 drops (15514 KOA Google 3.7, 9878 Twin Hollows Ivanpah); pin 10026; phone 10164; websites 10170 (county page), 10192 (RoverPass booking); no waterfront changes.
+- p3-712 (2026-11-30): 10 applied, 1 drop (9979 Sheep Creek, Ivanpah); 9934 -> riverview + pin; pin 10130; phones 10131/10130/10122; website 10142 (ActivityReg).
