@@ -46,3 +46,4 @@ Batches applied:
 - p3-712 (2026-11-30): 10 applied, 1 drop (9979 Sheep Creek, Ivanpah); 9934 -> riverview + pin; pin 10130; phones 10131/10130/10122; website 10142 (ActivityReg).
 - p3-713 (2026-11-30): 11 applied, 0 drops; 9970 -> lakefront; pin 10123 (~180 m); phones 9975/9935/10143/9970/10123.
 - p3-714 (2026-11-30): 10 applied, 1 drop (9875 Mexican Hat Rock); 10137 renamed Kolob Campground + website/phone; 9959/10085 -> not waterfront; phones 10017/9959/10085; websites 9972/9887; UT lead 16 Kolob Reservoir (WCWCD).
+- p3-715 (2026-11-30): 11 applied, 0 drops (9991 Balsam kept on site 001 with caveat); 9916 closed to fall 2028 (SR-153); 4 waterfront downgrades; pin 10076; 6 phones.

@@ -1,0 +1,94 @@
+{
+ "id": 10042,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10046994 (2026-11-30): '17 single campsites and 1 group day use site ... Vault toilets are provided'; 'sits alongside the Hayden Fork River. There are a number of small beaver ponds around the campground. It sits among a thin forest of pine and aspen'; 'about 34 miles south of Evanston, Wyoming just off the Mirror Lake Scenic Byway at an elevation of 8,960 feet'; notices 'No water available on site; bring all water needed', '14 day stay limit Gates open at 7am, close at 10pm', 'Horses/Off-road vehicles are prohibited in the campground', 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends', 'First Come First Served (FF) sites You must claim a FF site in person', 'Extra Vehicle - $10 per vehicle, per day (paid on-site cash/check)'; rules reservationCutOff 4 'Not Reservable', scanAndPay 1, hasTaxes 1; rates 2026 Peak 05-22..09-19 $25.96, 2027 First-come, First-served Season 05-29..09-20 $26.25 (WalkInStandardNonelectric)",
+  "recreation.gov campsite catalog 10046994 (catx.py, 2026-11-30): 17 STANDARD NONELECTRIC overnight sites, every one Non-Reservable; Max Vehicle Length 20 (3, 10), 22 (5, 8, 9), 25-45 on the other 12; site 1 is a reservable GROUP PICNIC AREA (day use); centroid 40.82371,-110.86339",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/beaver-view-campground (2026-11-30): Current Conditions 'No water available Season 5/22 - 9/19'; 'operated by a Concessionaire'; Restrooms 'Vault'; 'Potable water is not available at this site'; Evanston Ranger District Phone: (307) 789-3194",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts (saved 2026-11-30): no order names Beaver View or the Mirror Lake Highway",
+  "Esri World Imagery around 40.8237,-110.8634 with the catalog points (2026-11-30, rendered): one loop in open meadow and thin pine; a beaver pond ~60-75 m NE of sites 1 and 18, the Hayden Fork ~60-90 m south of sites 12-13 through trees"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 25.96,
+    "nightly_high": 26.25,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 10,
+     "per": "night"
+    },
+    "note": "$25.96 in 2026, $26.25 listed for 2027; pay on site. Extra vehicles $10 a day, cash or check."
+   },
+   "source": "recreation.gov 10046994 rates (2026 Peak $25.96; 2027-2028 First-come season $26.25) + notice ('Extra Vehicle - $10 per vehicle, per day'), read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 17,
+    "max_rig_ft": 45,
+    "note": "12 of the 17 sites are posted 25 ft or more; sites 3 and 10 are posted 20 ft, sites 5, 8 and 9 22 ft."
+   },
+   "source": "recreation.gov catalog 10046994 (17 overnight sites, Max Vehicle Length 20-45) + description ('17 single campsites'), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "recreation.gov catalog 10046994 (STANDARD NONELECTRIC, Water Hookup No), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "FS page ('No water available', Restrooms 'Vault') + recreation.gov notice ('No water available on site'), read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-22",
+    "closes": "09-19"
+   },
+   "source": "FS page ('Season 5/22 - 9/19') + recreation.gov 2026 season 05-22..09-19, read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "none",
+    "fcfs": "always",
+    "max_stay_nights": 14,
+    "min_stay": [
+     {
+      "nights": 2,
+      "applies": "weekend"
+     },
+     {
+      "nights": 3,
+      "applies": "holiday"
+     }
+    ],
+    "note": "Every campsite is first-come, paid on site (recreation.gov Scan & Pay); only the group day-use area can be reserved. A notice still lists weekend minimums, which may be relaxed for a same-day stay. Gates are locked from 10 p.m. to 7 a.m."
+   },
+   "source": "recreation.gov catalog 10046994 (all 17 overnight sites Non-Reservable) + rules (reservationCutOff 'Not Reservable', scanAndPay 1) + notices ('14 day stay limit', '2-night minimum stay on weekends; 3-night minimum stay on holiday weekends', 'Gates open at 7am, close at 10pm'), read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Forest Service campground in thin pine and aspen at 8,960 ft beside the Hayden Fork, just off the Mirror Lake Scenic Byway (SR-150) about 34 mi south of Evanston, WY; run by a concessionaire. Shade is limited and beaver ponds dot the area. No water: arrive with tanks full. Horses and off-road vehicles are not allowed in the campground. --Claude",
+ "summary": "BOOKING reservable true/some_sites -> false/none/always (all 17 overnight sites Non-Reservable, Scan & Pay; only the group day-use site books). Fees 26.25 -> 25.96-26.25 + extra vehicle $10; count 17, max 45 (12 sites 25 ft+); hookups none; vault, no water; season 05-22..09-19 added; 14-day limit; weekend minimums; note cleaned; not waterfront confirmed.",
+ "flags": [
+  "BOOKING: stored reservable true / fcfs some_sites -> reservable false, platform none, fcfs always. Every overnight site in the rec.gov catalog is Non-Reservable, the cutoff rule reads 'Not Reservable', scanAndPay is on, and 2027-2028 rates are a 'First-come, First-served Season'. Only site 1 (GROUP PICNIC AREA, day use) is reservable.",
+  "FIT: 5 of 17 sites posted under 23 ft (3 and 10 at 20 ft; 5, 8, 9 at 22 ft); 12 take 25-45 ft.",
+  "WATERFRONT: not waterfront confirmed - beaver pond ~60-75 m from the nearest overnight site (18, 40.82421,-110.86275) and the Hayden Fork ~60-90 m south of 12-13 through trees; no site within ~50 m over open ground. Pin 40.82430,-110.86280 is ~82 m from the catalog centroid - no move.",
+  "PHONE: '' -> '385-273-1100' (concessionaire, rec.gov 'For facility specific information, please call'); Evanston RD 307-789-3194 also posted.",
+  "STATUS: open (seasonal); no UWC alert names it."
+ ]
+}

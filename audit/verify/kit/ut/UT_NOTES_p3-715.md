@@ -1,0 +1,11 @@
+- 10076 done: creekside rec (river ~10-15 m), pin 294 m, count 42, season 05-08..09-13, after_cutoff
+- 10015 done: count 25, season 06-30..09-13, FIT flag trailer-only 25 ft, pets banned, phone add
+- 9916 done: TEMPORARILY CLOSED (SR-153, reopen goal fall 2028), count 10, season 06-20..09-14, phone add
+- 10005 done: fees 10-16, water off (sanitation), season 05-22..09-08, fcfs some_sites, phone add
+- 9991 done: DROP CANDIDATE fit (8/9 sites 20 ft, only 001 35 ft), count 9, season 05-15..09-13, min stays
+- 9908 done: access wording quoted (not drop), count 13, season 05-22..09-07, 1-8 res / 9-13 fcfs, phone add
+- 10042 done: FCFS only (Scan&Pay), fees 25.96-26.25, count 17 max 45, season 05-22..09-19, phone add
+- 9963 done: creekside -> not waterfront (flat 5-6 m above creek behind trees), FCFS, fees unknown
+- 10114 done: lakefront -> lakeview (terrace 9 m above full pool, road between), count 29, 16 take 23+, fees 20-35, one FHU site
+- 10129 done: lakefront -> lakeview (70 m, raised shore road), count 18+group, $60 FHU 50A, season 04-03..10-31, phone '' -> 801-388-1321
+- 14693 done: kept, $20-45 (FHU $40 weekday), Google 4.8/1009 shared w/ ski area, max stay 7, count 48+overflow
