@@ -1,0 +1,57 @@
+{
+  "id": 10053,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.fs.usda.gov/r04/ashley/recreation/red-canyon-campground, read 2026-11-29",
+    "https://www.recreation.gov/api/camps/campgrounds/233824 (description, notices, rules) + /rates, read 2026-11-29",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:233824 (8-site catalog with max vehicle lengths and points) + availability, read 2026-11-29",
+    "Esri World Imagery at 40.8896,-109.5592 (hw 350 m) with the catalog site points, viewed 2026-11-29"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 8, "max_rig_ft": 40, "pull_through": false,
+                 "note": "Small back-in spurs of mixed pavement and gravel. Only site 005 is posted over 22 ft (40 ft); sites 001 and 003 take 22 ft, 008 20 ft, and the rest 18 ft. One sleeping unit per site."},
+      "source": "recreation.gov catalog 233824 (sites 001-008, Max Vehicle Length 22/18/22/18/40/18/18/20, Driveway Entry Back-In) + notice ('There is not room for 2 sleeping units') + FS page ('Small camp spurs with a mix of pavement and gravel'), read 2026-11-29",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "FS page + recreation.gov notice ('No electric, water or sewer hookups are available'), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": true, "dump": false, "showers": false,
+                 "note": "Drinking water mid-late May to mid-September only. The nearest dump stations (fee) are at Antelope Flat, Deer Run, Firefighters and Lodgepole; showers at Deer Run and Mustang Ridge with a camping receipt. Firewood from the Greens Lake host."},
+      "source": "recreation.gov 233824 ('Vault toilets and drinking water are provided'; 'Drinking water is only available mid-late May through mid-September'; 'Dump stations are located at Antelope Flat, Deer Run, Firefighters, and Lodgepole'; 'Showers are located at Deer Run and Mustang Ridge') + FS page (same), read 2026-11-29",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-15", "closes": "09-15",
+                 "note": "Opening may move with the weather at 7,400 ft."},
+      "source": "recreation.gov 233824 rates (Peak Season 2026-05-15..09-15; 2028-05-15..09-15) + FS page ('Seasons of Use: May - Opening date may be adjusted due to weather - September'), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/233824",
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+                 "fcfs": "some_sites", "max_stay_nights": 16,
+                 "note": "Check-in 2 p.m., check-out 11 a.m. A second vehicle pays an extra-vehicle fee on site, in cash or by check."},
+      "source": "recreation.gov 233824 rules (reservationCutOff 4 days prior to arrival; maxConsecutiveStay 16) + notices ('This campground has first come, first served sites'; 'CHECK IN: Begins at 2 PM. CHECK OUT: By 11 AM'; 'Extra Vehicle will be charged $10 per vehicle per day. Cash or personal check'), read 2026-11-29",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 33, "nightly_high": 33, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"amount": 10, "per": "night"}},
+      "source": "recreation.gov 233824 /rates (Peak Season 2026-05-15..09-15 PeakSTANDARD NONELECTRIC 33) + notice ('Extra Vehicle will be charged $10 per vehicle per day'), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "Small Ashley NF campground in a pine-dotted meadow at 7,400 ft on the Red Canyon rim, by the Red Canyon Visitor Center and its cliffside overlooks of Flaming Gorge Reservoir, which lies far below. Greens Lake and Red Canyon Lodge are nearby. The Red Canyon Rim Trail starts at the visitor center. Not the Red Canyon near Bryce in southern Utah. --Claude",
+  "summary": "Confirmed on the FS page and recreation.gov: 8 back-in sites, no hookups, vault toilets, seasonal water, $33 plus $10 for an extra vehicle, season May 15-September 15, booking closes 4 days before arrival, some FCFS, 16-night limit. The catalog posts only site 005 over 22 ft (40 ft), so a 23-ft rig fits one site. The stored note's 'under ~26 ft' was wrong; max_rig_ft becomes 40 for that one site. Not waterfront: the sites sit in pine 100+ m back from the canyon rim, with the reservoir hundreds of feet below. Pin within ~30 m of the centroid.",
+  "flags": [
+    "RIG FIT: only site 005 (Max Vehicle Length 40) takes more than 22 ft; 001/003 22 ft, 008 20 ft, 002/004/006/007 18 ft. It stays eligible on that one site; the caveat is in the sites note.",
+    "Phone 435-784-3445 matches recreation.gov's facility phone; no change. Concessionaire customer service is (801) 226-3564.",
+    "Not waterfront, confirmed on imagery with the catalog points: every site is in open pine 100+ m from the rim, and Flaming Gorge Reservoir sits in the canyon far below. Greens Lake Campground (10050) is already in the DB, so no lead.",
+    "2027 availability not yet loaded (no future months returned), so the booking window wasn't measured; the policy row's default stands."
+  ]
+}

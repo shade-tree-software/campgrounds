@@ -1,0 +1,54 @@
+{
+  "id": 9892,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.nps.gov/cebr/planyourvisit/psc.htm (200, but a JS shell with no campground text; Wayback 2026-02-14 capture the same; the NPS API answered OVER_RATE_LIMIT), read 2026-11-29",
+    "https://www.recreation.gov/api/camps/campgrounds/233392 (description, notices, rules, amenities) + /rates, read 2026-11-29",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:233392 (25-site catalog with lengths, entry types, points) + availability May-July 2027, read 2026-11-29"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 25, "max_rig_ft": 40, "pull_through": true,
+                 "note": "18 RV sites and 7 tent-only sites (2, 3, 9, 13, 20, 23, 25). Sites 4, 6, 8, 14 and 21 take 40 ft (6, 8, 14, 21 pull-through); 5, 12, 19, 22 and 24 are limited to 25 ft; the rest 30 ft."},
+      "source": "recreation.gov catalog 233392 (sites 1-25: 18 'RV NONELECTRIC', 7 'TENT ONLY NONELECTRIC'; Max Vehicle Length 25/30/40; Driveway Entry Pull-through for 6, 7, 8, 10, 14, 16, 21), read 2026-11-29",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov catalog 233392 (every site NONELECTRIC; no hookup attributes) + amenities (water spigot only), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "showers": true, "potable_water": true,
+                 "note": "Warm showers by code from the campground host; drinking water in season. Firewood by donation."},
+      "source": "recreation.gov 233392 ('Restrooms with flush toilets are available. Showers with warm water are accessed using a code (ask campground host for code). Firewood is available onsite by donation'; amenities 'Flush Toilets (Seasonal)', 'Showers (Seasonal)', 'Drinking Water (peak season)', 'Utility Sinks'), read 2026-11-29",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "06-19", "closes": "09-20",
+                 "note": "2026 dates; 2027 opens June 18. Opening and closing depend on weather at 10,000 ft."},
+      "source": "recreation.gov 233392 rates (Peak Season 2026-06-19..09-20; 2027-06-18..09-20) + overview ('Available approximately from mid-June to late-September') + notice ('Opening and/or closing may occur earlier or later than posted dates'), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/233392",
+                 "max_stay_nights": 14,
+                 "note": "Every site is site-specific on recreation.gov; 14 nights at a stretch and 30 a year. A reservation not occupied by 11 a.m. the morning after arrival may be cancelled as a no-show. An entrance pass is required on top of the campground fee."},
+      "source": "recreation.gov 233392 catalog (all 25 'Site-Specific') + rules (maxConsecutiveStay 14, maxStay 30 nights Each Year) + notices ('Reservations that are not occupied by 11:00 a.m. the morning following the scheduled arrival date may be canceled as a no-show'; 'A valid entrance pass is required in addition to campground fees'), read 2026-11-29",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026-11",
+                 "note": "$30 a night, RV and tent sites alike; Senior and Access pass holders pay half."},
+      "source": "recreation.gov 233392 /rates (Peak Season 2026 and 2027: PeakRVNonelectric 30, PeakTentOnlyNonelectric 30) + notice ('America the Beautiful Senior and Access passes receive a 50% discount'), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "NPS Cedar Breaks NM campground at 10,000 ft near the rim of the amphitheater; three of the park's four trails are within walking distance. Two camping structures per site. Generators only 8-10 a.m. and 6-8 p.m. Summer nights often drop to 30-40 F, and afternoon thunderstorms are frequent. --Claude",
+  "summary": "Confirmed on recreation.gov: 25 sites (18 RV to 25-40 ft, 7 tent-only), no hookups, flush toilets, code showers, seasonal drinking water, $30, season June 19-September 20 (2026; 2027 June 18), 14-night stay limit. Pin ~60 m from the site centroid. NPS page is a JS shell and the NPS API was rate-limited, so the NPS-side campground record and park alerts stayed unread.",
+  "flags": [
+    "facilities.dump true (derived from note prose) has no source: recreation.gov's amenity list has no dump station and the NPS record was unreadable. Left as stored; worth clearing if no NPS source turns up.",
+    "Booking window not determined: recreation.gov's reservationCutOff rule reads 'Not Reservable' and June 2027 nights are all NYR, with no reservationWindow rule.",
+    "Phone 435-986-7120 matches recreation.gov's contact line and the NPS footer ((435) 986-7120); no change."
+  ]
+}

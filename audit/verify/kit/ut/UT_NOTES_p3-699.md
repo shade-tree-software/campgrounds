@@ -1,0 +1,12 @@
+# p3-699 notes
+- 10081 Monte Cristo: DONE
+- 9889 Natural Bridges: DONE
+- 9911 Needles: DONE (website/phone flags)
+- 10182 Nine Mile Ranch: DONE (Google 4.8/113; contrary creek claim kept down)
+- 10078 Perception Park: DONE (riverview -> not waterfront)
+- 9882 Pine Valley RA: DONE (still closed; order to 2027-01-15; phone empty->(435) 688-3200)
+- 9892 Point Supreme: DONE (NPS JS shell/API rate-limited; dump unsourced)
+- 10183 Strawberry Pinnacles (was Promised Land): DONE (rename/phone/site; contrary river claim kept not wf; sewer conflict)
+- 9891 Pyramid Ridge: DONE (count 14->24+2 group; BLM 503, Wayback 2026-07-08)
+- 10053 Red Canyon (Flaming Gorge): DONE (only site 005 fits; max_rig 26->40)
+- 9879 Red Cliffs: DONE (WF DOWN creekside->not; phone added; BLM 503, Wayback)

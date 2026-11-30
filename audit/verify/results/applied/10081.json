@@ -1,0 +1,59 @@
+{
+  "id": 10081,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/monte-cristo-campground (last updated 2026-09-15), read 2026-11-29",
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts (nothing for Monte Cristo or SR-39), read 2026-11-29",
+    "https://www.recreation.gov/api/camps/campgrounds/231946 (description, notices, rules) + /rates, read 2026-11-29",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:231946 (46-site catalog), read 2026-11-29"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 46, "max_rig_ft": 60,
+                 "note": "44 single-family sites plus 2 group sites (26, 27). 35 of the single sites list 25 ft or more (up to 60 ft at site 16); sites 1, 8, 11, 12, 14, 22 and 25 list 20-22 ft."},
+      "source": "recreation.gov 231946 catalog (44 STANDARD NONELECTRIC + 2 GROUP STANDARD NONELECTRIC, sites 1-47 without 36; Max Vehicle Length per site 20-60 ft, two sites blank) + description ('two group sites ... Several single-family sites'), read 2026-11-29",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0},
+      "source": "recreation.gov 231946 catalog (every site STANDARD NONELECTRIC; no Electricity Hookup attribute) + notice ('Hooking up to spigots or the power in the restrooms ... is strictly prohibited'), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": true,
+                 "note": "The FS page lists potable water and says the campground 'typically has water available', but a recreation.gov notice reads 'There is no water available on site; bring all water needed including drinking water'. Check before arriving with an empty tank."},
+      "source": "FS page ('Vault Toilets'; 'Potable water is available at this site'; 'This campground typically has water available. For the most current conditions ... refer to recreation.gov') + recreation.gov 231946 (amenities 'Vault Toilets', 'Water (Seasonal)'; notice 'There is no water available on site; bring all water needed including drinking water'), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/231946",
+                 "window_opens_days": 120,
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+                 "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+                 "max_stay_nights": 7,
+                 "note": "Every site books on recreation.gov up to four months ahead, until four days out (a notice says five). The 2027 rate table runs the opening week (June 26-July 2) and the closing week (September 9-14) as first-come seasons, claimed in person on the day; 2026 was reservable the whole season. The weekend and holiday minimums come from the campground's notice; recreation.gov's rule fields set none. Reserved sites are held until noon the day after arrival. Run by Utah Recreation (concessionaire)."},
+      "source": "recreation.gov 231946 rules (reservationWindow 4 Months, reservationCutOff 4 day(s) prior to arrival, maxConsecutiveStay 7, minWeekendStay 0 soft) + catalog (all 46 reservable) + rates ('First-come, First-served Season' 2027-06-26..07-02 and 2027-09-09..09-14; 'Peak Season' 2026-06-26..09-12 and 2027-07-03..09-08) + notices ('There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends'; 'For reservable sites, reservations must be made at least 5 days in advance'; 'Reserved sites will be held until 12pm on the day following your scheduled arrival date'), read 2026-11-29",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 27.63, "nightly_high": 27.63, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"amount": 10, "per": "night"},
+                 "note": "Single sites $27.63 a night, reserved or first-come (2026-2028 tables); group sites $259.32. Extra vehicle $10 a day and firewood $9, paid on site by cash or check. Up to 8 people a single site."},
+      "source": "recreation.gov 231946 /rates (Peak Season 2026-06-26..09-12 and 2027 'PeakStandardNonelectic' 27.63, 'WalkInStandardNonelectic' 27.63, group 259.32) + notices ('Extra Vehicle - $10 per vehicle, per day (paid on-site cash/check) Firewood - $9'; 'Max occupancy is 8 people per single site'), read 2026-11-29",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "06-26", "closes": "09-13",
+                 "note": "2026 season dates. The FS page also says some sites stay open through the elk and deer hunts."},
+      "source": "FS page ('Season 6/26 - 9/13'; 'This campground has sites that remain open through the elk and deer hunting season'; 'open seasonally'), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "USFS (Uinta-Wasatch-Cache NF, Ogden RD) campground on SR-39, the highest on the Ogden district, under spruce, fir and aspen; concessionaire-run. Horses are not allowed in the campground, and ATVs must be trailered a mile or more from it. --Claude",
+  "summary": "Confirmed nonelectric, reservable on rec.gov, $27.63. Count 47 -> 46 (44 single + 2 group, catalog), max_rig_ft 60 added; season 06-26..09-13 from FS; booking: 4-month window, 4-day cutoff, 2/3-night weekend/holiday minimums (notice), 7-night max (rule); first-come opening/closing weeks in 2027. Water conflict noted (rec.gov notice: no water). Pin 41.4635,-111.4975 is ~220 m N of the site centroid 41.4615,-111.4976 - within tolerance.",
+  "flags": [
+    "Water conflict: FS page 'Potable water is available at this site' vs recreation.gov notice 'There is no water available on site; bring all water needed including drinking water' (rec.gov amenities say 'Water (Seasonal)'). potable_water kept true with a facilities note; reviewer may prefer null.",
+    "Toilets: rec.gov description says 'Flush and vault toilets', FS page and rec.gov amenities list only vault toilets; stored flush_toilets true left alone (derived).",
+    "Phone (385) 273-1100 is the concessionaire (Utah Recreation); the Ogden Ranger District now posts (385) 405-7100 on the FS page (rec.gov still says 801-625-5112). Stored phone kept as the facility contact rec.gov names."
+  ]
+}

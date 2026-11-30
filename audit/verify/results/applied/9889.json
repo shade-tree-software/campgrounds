@@ -1,0 +1,51 @@
+{
+  "id": 9889,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.nps.gov/nabr/planyourvisit/camping.htm (JS shell; content read through the NPS API below), read 2026-11-29",
+    "https://developer.nps.gov/api/v1/campgrounds?parkCode=nabr (Natural Bridges Campground record), read 2026-11-29",
+    "https://www.recreation.gov/api/camps/campgrounds/272257 (description, notices, rules) + /rates, read 2026-11-29",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:272257 (12-site catalog) + availability months 2026-12..2027-06, read 2026-11-29"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 13, "max_rig_ft": 26,
+                 "note": "The 26-ft limit is combined length (vehicle plus trailer or towed car), set by the very tight loop road. Of the 12 sites in recreation.gov's catalog, site 10 lists 19 ft and sites 7 and 8 list 24 ft; the rest list 26 ft."},
+      "source": "NPS API (totalSites 13; rvMaxLength 26, 'RVs and trailers are allowed with a combined (vehicle + trailer or RV) length of 26 feet') + recreation.gov 272257 ('The campground includes 13 sites total'; notice 'the maximum length including cars and towed trailers/RV's permitted at this campground is 26 feet combined. Larger vehicles will not be able to navigate the campground loop road'; catalog Max Vehicle Length 19/24/26), read 2026-11-29",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov 272257 ('The campground does not provide water, showers, flushing toilets, RV hookups, or a dump station') + NPS API (electricalHookups 0; 'no running water, electricity, or hookups'), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "flush_toilets": false, "showers": false, "potable_water": false, "dump": false},
+      "source": "recreation.gov 272257 ('There are two pit toilets'; 'does not provide water, showers, flushing toilets, RV hookups, or a dump station. Drinking water is available at the visitor center, with a limit of five gallons per person, per day') + NPS API (toilets 'Vault Toilets - year round'; potableWater 'No water'; dumpStation 'No'; showers 'None'), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/272257",
+                 "window_opens_days": 180, "fcfs": "never", "max_stay_nights": 7,
+                 "note": "Every site books only on recreation.gov, same-day bookings included; there are no first-come sites. Stays are limited to 7 nights in any 30-day period and 14 nights a year. Check-in after 11 a.m., check-out 10 a.m."},
+      "source": "NPS API reservationInfo ('All sites are only reservable through Recreation.gov, including same-day bookings (if available). There are no first come first served sites'; numberOfSitesFirstComeFirstServe 0) + recreation.gov 272257 (rules maxConsecutiveStay 7, maxStay 14 Each Year; notices 'Length of stay is limited to seven (7) nights ... in any 30-day period or a total of 14 nights per year', 'Check in ... anytime after 11am. Check out is 10am'; availability: May 2027 nights 'Available', June 2027 'NYR' = six-month rolling window), read 2026-11-29",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 16, "nightly_high": 16, "currency": "USD", "checked": "2026-11",
+                 "note": "$16 a night all year ($8 with a Senior or Access pass); up to 8 people, 2 tents and 2 vehicles a site (a trailer counts as a vehicle)."},
+      "source": "recreation.gov 272257 /rates (Peak Season 2026-01-01..12-31 and 2027-01-01..12-31 'PeakTent/RV' 16) + NPS API fees ('Standard Site' 16.00 'all year'; 'Senior/Access Rate' 8.00) + notice 'Each campsite is limited to 8 persons, 2 tents, and 2 vehicles', read 2026-11-29",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "NPS API ('open year-round'; operatingHours 'The campground is generally open year-round') + recreation.gov 272257 ('The campground is open year-round'), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "NPS Natural Bridges NM, a quarter mile from the visitor center (drinking water there, 5 gallons per person a day; public Wi-Fi). Pinyon-juniper sites with views of the Bears Ears; no cell service. The RV Life 'Overflow Site' listing points at this campground; there is no separate developed overflow campground. --Claude",
+  "summary": "Confirmed 13 sites, 26-ft combined limit (NPS + rec.gov notice; site 10 is 19 ft, 7/8 are 24 ft), no hookups/water/dump, $16 all year, year-round, reservable only (fcfs never), 180-day window (calendar), 7 nights in 30 / 14 a year. Pin within ~30 m of the site centroid.",
+  "flags": [
+    "recreation.gov's catalog lists 12 sites (1-12) against 13 on the NPS page and rec.gov's own overview; count kept at 13 from NPS."
+  ]
+}

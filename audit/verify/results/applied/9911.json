@@ -1,0 +1,56 @@
+{
+  "id": 9911,
+  "checked": "2026-11-29",
+  "sources": [
+    "https://www.nps.gov/cany/planyourvisit/camp-need.htm (JS shell; content read through the NPS API below) - the stored needles-campground.htm answers 404, read 2026-11-29",
+    "https://developer.nps.gov/api/v1/campgrounds?parkCode=cany ('The Needles Campground' record), read 2026-11-29",
+    "https://www.recreation.gov/api/camps/campgrounds/251535 (description, notices, rules) + /rates, read 2026-11-29",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:251535 (25-site catalog), read 2026-11-29"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 26, "max_rig_ft": 28,
+                 "note": "Loop A (14 sites in the catalog, first-come) and Loop B (11 sites, 7 RV-usable and 4 tent-only, reservable); the NPS counts 26 sites, 5 of them tent-only. The 28-ft figure is combined vehicle-plus-trailer length and holds 'in most sites'."},
+      "source": "NPS API (totalSites 26, tentOnly 5; rvMaxLength 28, 'Maximum length is 28 feet') + recreation.gov 251535 ('Maximum combined vehicle and trailer length is 28 feet (8.5 m)'; notice 'Maximum combined length limit is 28 ft (8.5 m) in most sites'; catalog: Loop A 001-008 and 011-016 STANDARD, Loop B 017-027 with 019, 020, 023, 024 TENT ONLY), read 2026-11-29",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov 251535 ('There are no RV hook-ups. The campground does not have electricity, showers or a dump station'; notice 'There is no electricity in the Needles Campground') + NPS API (electricalHookups 0), read 2026-11-29",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "vault_toilets": true, "potable_water": true, "showers": false, "dump": false,
+                 "note": "Flush toilets and drinking water are seasonal; vault toilets year-round."},
+      "source": "NPS API amenities (toilets 'Flush Toilets - seasonal', 'Vault Toilets - year round'; potableWater 'Yes - seasonal'; dumpStation 'No'; showers 'None') + recreation.gov 251535 ('Drinking water and flush toilets are available in the campground'; 'does not have electricity, showers or a dump station'), read 2026-11-29",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/251535",
+                 "window_opens_days": 180, "fcfs": "some_sites", "max_stay_nights": 7,
+                 "season": {"year_round": false, "opens": "03-15", "closes": "11-15"},
+                 "note": "Loop B's individual sites book up to six months ahead for nights from March 15 to November 15; Loop A is first-come only all year, and outside that span every open site is first-come. The two accessible Loop A sites can be reserved by calling the Needles Visitor Center. Stays are limited to 7 consecutive nights and 14 nights a year. Check-out 10 a.m.; pay within 30 minutes of taking a first-come site."},
+      "source": "NPS API reservationInfo ('You may book individual campsites in Loop B up to six months in advance for nights between March 15 and November 15 ... Loop A is available first come, first served only'; numberOfSitesReservable 11, numberOfSitesFirstComeFirstServe 14; regulations 'Maximum stay: 7 consecutive nights ... Check-out time: 10 am') + recreation.gov 251535 (rules maxConsecutiveStay 7, maxStay 14 Each Year; notice on accessible sites 'contact the Needles Visitor Center ... (435) 259-4711'), read 2026-11-29",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026-11",
+                 "note": "$20 a night for an individual site, up to 10 people and 2 vehicles."},
+      "source": "recreation.gov 251535 /rates (Peak Season 2026-03-15..11-14 and 2027-03-15..11-15 'PeakSTANDARD NONELECTRIC' 20) + NPS API fees ('The Needles Campground Standard Site' 20.00; 'Group size limit is 10 people and 2 vehicles'), read 2026-11-29",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true, "note": "Loop A is open all year; Loop B closes in winter."},
+      "source": "NPS API operatingHours ('Individual sites at The Needles Campground are normally available year-round. Loop A is open year-round. During winter when The Needles is less busy, Loop B is closed'), read 2026-11-29",
+      "method": "manual"
+    }
+  },
+  "note": "Canyonlands NP, Needles District: sites among pinyon, juniper and slickrock on a paved road at the end of UT-211. The park calls it best suited to tents and small, self-contained campers and RVs, though most sites take 28 ft combined. Individual driveways can be steep with abrupt dips, and vehicle tires must stay on pavement. No cell coverage; no lights on park roads. --Claude",
+  "summary": "Confirmed 26 sites, 28-ft combined limit (most sites), no hookups/dump, $20, Loop B reservable Mar 15-Nov 15 (6-month window), Loop A first-come year-round; platform recreation.gov now on the entry; booking.season 03-15..11-15; season year_round (Loop A) added; seasonal flush toilets/water. Website and phone need changing (flags).",
+  "flags": [
+    "Website: https://www.nps.gov/cany/planyourvisit/needles-campground.htm answers 404 -> replace with https://www.nps.gov/cany/planyourvisit/camp-need.htm (the NPS API's url for The Needles Campground). Keep the recreation.gov line.",
+    "Phone: stored 435-719-2313 is the park's general line (page footer); the campground's own contact on recreation.gov and the NPS campground record is the Needles Visitor Center -> (435) 259-4711.",
+    "Pin 38.14345,-109.80410 sits on Loop A sites 011-012 (valid); the centroid of all 25 catalogued sites is about 38.1466,-109.8008 (~450 m NE), between the loops - no move needed unless a centroid is preferred.",
+    "Rig wording: 'best suited to tents and small, self-contained campers and RVs' - but the same pages state a 28-ft combined limit, which a 23-ft rig passes; kept as a caveat in the note."
+  ]
+}
