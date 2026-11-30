@@ -1,0 +1,14 @@
+# UT p3-702 notes
+- gateways: Beaver none (Bryce 81); Perry KOA none; Shadows Bryce 35 km; Springs Bryce 27 km; Circleville none (Bryce 60); Bluff none (Monument Valley 57).
+- Google (gm.py 2026-11-30): Beaver Canyon 4.6/198; Perry KOA 4.5/870; Shadows 4.8/127; Springs 4.1/24 ph 435-500-0466; Circleville 4.8/196; Cottonwood 4.6/146.
+- 14685 Beaver Canyon: DONE (long-stay drop candidate, $40 May 2026 report, 30A FHU reported)
+- 9944 Big Bend: DONE (riverfront->riverview lead, FCFS, season cleared, rename, lead Upper Big Bend)
+- 9872 Black Rock Rd: DONE (drop candidate no agency page; in ARIZONA; trust land)
+- 10082 Box Elder: DONE (7 RV singles, season 4/24-10/4, phone)
+- 15509 Perry KOA: DONE (37.89-99.89, open all year)
+- 14688 Bryce Canyon Shadows: DONE (no sewer, 31.95-40)
+- 10161 Bryce Canyon Springs: DONE (bookable Peek, phone, OHV + long-stay flags)
+- 10166 Circleville: DONE (confirmed; OHV wording flag)
+- 10094 Coral Pink: DONE (31 units, 28-45, year round)
+- 10156 Cottonwood: DONE (season 3/1-11/15, Campendium $47 5/26/26)
+- 10118 Deer Creek: DONE (3 loops, 85 sites, year_round via Fox Den, lakeview kept, ph 435-654-0171)

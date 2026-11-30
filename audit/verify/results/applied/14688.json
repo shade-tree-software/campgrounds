@@ -1,0 +1,47 @@
+{
+  "id": 14688,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.brycecanyoncamping.com/ (plain curl, read 2026-11-30): 'RV sites, equipped for RV's up to 40 feet. Each site features a private grass area, picnic table, and fire pit ... All RV sites have 50/30/20 amp power hookups. Other amenities include free Wi-Fi, and Potable water. No sewer at site, but we do have multiple dump stations. Pets welcome.' 'Starting at $34.95'; tent sites from $24.95; glamping cabins and tents from $49.95; 'new restrooms and shower facilities'; '24-Hour Laundry'; 'camp store'; playground; Bryce UTV Rentals on the same property; phone 435-300-1432",
+    "https://www.brycecanyoncamping.com/policies and /faq (read 2026-11-30): 'back-in RV sites with 50/30/20 amp power, water, and dump station access'; 'Price is for 2 guests, Additional charge for extra guests'; 'Additional daily fee for pets'; 'A maximum of 1 RV and 1 vehicle per site'; check-in 1:00 PM, check-out 11:00 AM; refund rules mention 'reservations of 14 days or longer'. No season or monthly rate stated.",
+    "ResNexus booking engine https://resnexus.com/resnexus/reservations/book/37B1C0E3-E926-4C3E-AA52-96435BE25DB9/ via the headless browser (read 2026-11-30): one night 2026-11-29 and 2027-01-13 'RV Back in' sites $31.95 / night; 2027-07-14 RV Back in #1-#8 $36.95, #11-#25 $40.00 / night; sites #1-#3 'rigs up to 40 feet', the rest 'rigs up to 36 feet'; a 'Good Sam / AAA / Military Discount' add-on ('If you are a member of goodsam, AAA, or active militar...')",
+    "Google Maps (gm.py, 2026-11-30): Bryce Canyon Shadows Campground 4.8 over 127 reviews, +1 435-300-1432, brycecanyoncamping.com, 2762 N Hwy 89, Panguitch",
+    "gateways.py (2026-11-30): Bryce Canyon NP gateway 35 km"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": false},
+      "source": "brycecanyoncamping.com ('All RV sites have 50/30/20 amp power hookups ... Potable water. No sewer at site, but we do have multiple dump stations'), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"max_rig_ft": 40, "pull_through": false, "note": "All RV sites are back-ins on grass; three take rigs to 40 ft, the rest to 36 ft."},
+      "source": "brycecanyoncamping.com ('RV sites, equipped for RV's up to 40 feet'; 'back-in RV sites') + ResNexus site list (#1-#3 'up to 40 feet', others 'up to 36 feet'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true, "camp_store": true, "wifi": true, "dump": true, "potable_water": true},
+      "source": "brycecanyoncamping.com ('new restrooms and shower facilities'; '24-Hour Laundry'; 'camp store'; 'free Wi-Fi, and Potable water'; 'multiple dump stations'), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://resnexus.com/resnexus/reservations/book/37B1C0E3-E926-4C3E-AA52-96435BE25DB9/"},
+      "source": "brycecanyoncamping.com BOOK NOW -> ResNexus engine quoting single nights, read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 31.95, "nightly_high": 40, "currency": "USD", "extra_person": {"included": 2}, "checked": "2026-11", "note": "One night for an RV back-in: $31.95 in late November and January; July 2027 $36.95-40. Pets extra."},
+      "source": "ResNexus engine one-night quotes 2026-11-29, 2027-01-13, 2027-07-14 + brycecanyoncamping.com ('Starting at $34.95') + /policies ('Price is for 2 guests, Additional charge for extra guests'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Campground on US-89 north of Panguitch with grass back-in RV sites, tent sites with water and power, and glamping cabins and tents; a UTV rental runs from the same property. --Claude",
+  "summary": "Operator site (curl) + ResNexus engine (headless) + Google. 50A + water, no sewer (dump stations), back-ins to 40 ft (most 36), showers/laundry/store. $31.95 (Nov/Jan) to $40 (Jul). Google 4.8/127; nightly, passes long-stay and price.",
+  "flags": [
+    "SEWER: stored derived note had full RV sites; operator says 'No sewer at site' -> sewer false; pull_through false (all back-ins).",
+    "SEASON: no season stated; the engine sells nights for 2026-11-29 and 2027-01-13 at $31.95, suggesting year-round, but season left unwritten.",
+    "DISCOUNT: the ResNexus engine offers a 'Good Sam / AAA / Military Discount' add-on; stored good_sam false (not a Good Sam Park in the directory). Amount not shown; not written.",
+    "UTV: Bryce UTV Rentals runs from the property ('Interested in Off-Roading Around Panguitch?'), but it is a general campground with RV, tent and glamping sites, not an OHV staging camp.",
+    "LONG-STAY passes: Google 4.8/127, nightly engine, no monthly offer. PRICE under the gate ($40 max RV night), Bryce Canyon NP gateway 35 km anyway."
+  ]
+}
