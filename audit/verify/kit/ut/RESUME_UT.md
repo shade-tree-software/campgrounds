@@ -60,3 +60,4 @@ Batches applied:
 - p3-724 (2026-11-30): 10 applied, drop 14690 Starlight (no motorhomes); 10014 closed to 2027-12-30 + not waterfront; 9953 4WD caveat North/Equestrian only; 5 phones.
 - p3-725 (2026-11-30): 11 applied, 0 drops; 10049 Stillwater -> creekside; phones 10049/10040/10013/13702/10020/9888; 9977 Tinney Flat kept with a Santaquin Canyon road caveat; UT leads 20-21 (Hayden Fork, Bear River) + 10058 possible mis-pin.
 - p3-726 (2026-11-30): 11 applied, 0 drops; 10144 Weber Memorial -> creekside; phones 10032/9954; kept with caveats 10024 Uinta Canyon (archived FS 22-ft max, gone from the current page) and 10003 Upper Narrows (South Willow trailer wording; now first-come only).
+- p3-727 (2026-11-30): 10 applied, 0 drops; 10008 Yellowstone -> riverview, 13598 Willow Park -> riverview + renamed (Lehi); 10025 Yellow Pine first-come only; phones 13598/9901/10007/10008; 13231 FS website + policy_ref. UT QUEUE COMPLETE.

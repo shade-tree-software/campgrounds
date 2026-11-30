@@ -1,0 +1,11 @@
+# UT_NOTES p3-727
+- 13232 White House: confirmed; fcfs S&P, platform none; not wf kept (125-200 m); fit unpublished caveat
+- 10023 Whiterocks: confirmed 8/21/30; fcfs (no rec.gov); season opens 05-15 only
+- 9986 Whiting: count 23->27, max 35; season 04-17..10-25; rec.gov rules; horse sites 023-025 at top end caveat
+- 13231 Willow Lake: lakeview KEPT; OHV staging flag; fcfs some_sites; season note Jun-Sep; add FS website
+- 13598 Willow Park: Lehi City operator; riverview lead 13-A..C; phone 385-201-1000; count 35 max 40
+- 10080 Willows: riverview KEPT (creekside cand.; 7/9/3 through willows, ~14 m river); fcfs unset; season 05-08..09-13
+- 9901 Yankee Meadow: not wf (res 1.2 km); fcfs some_sites; phone 435-865-3700; season note
+- 10025 Yellow Pine (Mirror Lake): reservable->false fcfs always (Scan&Pay); season 05-16..10-18; not wf kept
+- 10007 Yellowpine (Rock Creek): not wf kept (004/002 ~45 m through trees); phone 435-738-2482; toilets conflict; dump true
+- 10008 Yellowstone: riverfront->riverview rec (river ~15-20 m, pads unresolved); dam closure 3 km N not affecting; FR119 rough flag; OHV flag; phone 435-738-2482

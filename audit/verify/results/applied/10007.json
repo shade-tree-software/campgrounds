@@ -1,0 +1,55 @@
+{
+ "id": 10007,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/231910 'YELLOWPINE' (2026-11-30): 'single, double and group sites ... Accessible flush toilets and drinking water are provided. A dump station is located on-site'; 'situated among towering Ponderosa pines at an elevation of 7,200 feet ... Rock Creek flows alongside the campground'; notices 'This is Yellowpine Campground in Rock Creek Canyon; it is not on the Mirror Lake Highway near Kamas', 'Single sites are allowed 8 people, 1 vehicle, 1 RV/trailer and 1 tent; Double sites ... 16 people, 2 vehicles, 2 RV/trailers ...; Group sites ... 32 people, 4 vehicles, 4 RV/trailers'; rules only reservationCutOff 0 (no window, no stay limit published)",
+  "https://www.recreation.gov/api/camps/campgrounds/231910/rates (2026-11-30): Peak 2026-05-22..09-08 (also 2025, 2027, 2028) STANDARD NONELECTRIC $10, a u16 (double) type $16, GROUP $30",
+  "recreation.gov campsite catalog 231910 (2026-11-30): 17 sites, all reservable and Open - 15 STANDARD NONELECTRIC and 2 GROUP STANDARD NONELECTRIC (002, 004); RV/Trailer 25 ft on 11 sites, 30 ft on 6",
+  "https://www.fs.usda.gov/r04/ashley/recreation/yellowpine-campground (2026-11-30, last updated March 27, 2025): same description; 'Accessible flush toilets and drinking water are provided. A dump station is located on-site. Other amenities include a dump station, fishing dock and trash collection'; 'Reservations are available at recreation.gov'; Seasons of Use 'May-September'; '$10/night for single unit, $16/night for double unit and $30/night for group unit'; Restrooms 'Vault Restrooms Available'; 'Potable water is available at this site'; Latitude 40.536739 Longitude -110.637988; directions '... proceed about 19 miles to the campground'",
+  "https://www.fs.usda.gov/r04/ashley/offices (2026-11-30): 'Duchesne/Roosevelt Ranger District ... 85 West Main Duchesne ... Phone: 435-738-2482'",
+  "https://www.fs.usda.gov/r04/ashley/alerts (2026-11-30): nothing for Rock Creek or Yellowpine",
+  "Esri World_Imagery 400 m frame with the catalog points (2026-11-30, rendered, ~0.44 m/px): loops in ponderosa pine SW of Rock Creek (~10-13 m wide); the nearest sites, 004 and 002, are ~45 m from the creek through continuous trees; a footbridge crosses near 004"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2026-11", "extra_person": {"max_people": 8}, "note": "Single sites; double sites $16 a night, group sites $30."},
+   "source": "recreation.gov 231910 rates (STANDARD $10, double $16, GROUP $30) + FS page (same) + notice (8 people per single site), read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 17, "max_rig_ft": 30, "note": "Every site takes a 25-ft RV or trailer; six take 30 ft. Sites 002 and 004 are group sites."},
+   "source": "recreation.gov 231910 campsite catalog (17 sites; permitted-equipment lengths), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov 231910 catalog (all STANDARD NONELECTRIC), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"potable_water": true, "dump": true},
+   "source": "recreation.gov + FS page ('drinking water are provided. A dump station is located on-site'; 'Potable water is available at this site'), read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "note": "May to September, per the Forest Service; reservations run late May to early September."},
+   "source": "FS page (Seasons of Use 'May-September') + recreation.gov peak season 2026-05-22..09-08, read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/231910", "note": "All 17 sites book on recreation.gov; it publishes no booking window or stay limit for this campground."},
+   "source": "recreation.gov 231910 catalog (all 17 reservable) + rules (only reservationCutOff 0), read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Forest Service campground among tall ponderosa pines beside Rock Creek, 7,200 ft up on the south slope of the Uintas, about 19 miles up the Rock Creek road from the Rock Creek Store near Mountain Home. A paved interpretive nature trail runs through the campground, and Upper Stillwater Reservoir and the trailheads into the High Uintas Wilderness are close by. Not the Yellow Pine campground on the Mirror Lake Highway near Kamas. --Claude",
+ "summary": "Fees 10 confirmed (double/group in note, max 8); count 17 confirmed, max 30 added; hookups water/sewer false added; potable water and dump true added (toilet type conflict, left unset); season note May-Sep added; booking rec.gov confirmed with url. Not waterfront kept. Phone 435-738-2482 added. Note rewritten.",
+ "flags": [
+  "PHONE (blank) -> 435-738-2482 (Duchesne/Roosevelt Ranger District, Ashley NF offices page). The FS page lists only the Supervisor's Office, 435-789-1181.",
+  "TOILETS conflict: rec.gov and the FS description say 'Accessible flush toilets', but the FS amenity section says 'Vault Restrooms Available'. Neither flush_toilets nor vault_toilets was written; call the Duchesne/Roosevelt RD to confirm.",
+  "WATERFRONT not waterfront KEPT: Rock Creek is ~10-13 m wide (creek size). The nearest sites, 004 (40.53724,-110.63725) and 002 (40.53631,-110.63688), are ~45 m from it through continuous pine; the rest are farther back. 'Rock Creek flows alongside the campground' and the FS 'fishing dock' are not on-water evidence for any pad. The stored evidence agrees.",
+  "BOOKING: all 17 catalog sites are reservable and rec.gov posts no window or stay-limit rules, so window_opens_days, reserve_until, max_stay_nights and fcfs were not written. The federal row's 180-day default is inherited.",
+  "PIN 40.53674,-110.63799 (the FS point) sits inside the loops - fine.",
+  "SEASON: FS 'May-September' has no dates; the rec.gov peak season (05-22..09-08) is the rate season, so it was not written as the campground season."
+ ]
+}
