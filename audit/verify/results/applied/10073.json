@@ -1,0 +1,87 @@
+{
+ "id": 10073,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/anderson-cove-campground (read 2026-11-30, last updated 2026-09-08): 'Site Open'; 'Anderson Cove boat launch is closed as of 7/20/2026. The campground and day use areas will remain open for camping, picnicking, and personal non-motorized watercraft access'; 'Peak season 4/24-10/31~ First Come, First Served 11/1-12/31 ~ Winter Non-Peak Season 01/01-4/23'; 'paved roads and spurs'; 'trailer dump station'; 'A beach is an extension of the campground that is only available for day use.'; 'Restrooms Vault'; 'Potable water is available at this site.'; phone (385) 405-7100; lat/long 41.24975,-111.78615",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts (read 2026-11-30): Pineview Area closure order 04-19-25-715 covers the Pineview Trailhead road, New Point day-use construction and Port Boat Ramp - not Anderson Cove",
+  "https://www.recreation.gov/api/camps/campgrounds/232013 + /rates (2026-11-30): concessionaire Utah Recreation Company (385-273-1100); notices 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends', 'No electrical hookups available', 'For reservable sites, reservations must be made at least 5 days in advance', 'Max occupancy is 8 people per single site', 'Extra Vehicle- $15 per vehicle, per day'; rules reservationWindow 4 Months, reservationCutOff 4, maxConsecutiveStay 7, hasTaxes 1; 2026-27 rate table: standard $33.68 (peak and first-come seasons), double ($68.25), group $312.89; Non-Peak standard $33.98",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232013 (catalog, 2026-11-30): 117 units - 67 reservable STANDARD NONELECTRIC (loops A-D + ROAD; RV/Trailer/Tent, Max Vehicle Length 45 on most; 9 sites for 16 people = the doubles), 16 first-come Layton STANDARD sites 069-084 (RV/Trailer 48-120 ft driveways), 5 Layton sites 086-090 and 14 TENT ONLY sites (tent only), 10 yurts (103-112), 5 group sites",
+  "Esri World_Imagery + USGS 3DEP (2026-11-30), Pineview full pool 4,900 ft: Layton site 075 pad 4929.5 ft, bank drops 4927.8 -> 4909.6 ft between 15 and 20 m east, full-pool line ~25 m out behind a shrub fringe; D-loop site 061 pad 4932.5 ft, drops to 4902.6 ft by 30 m north, with the day-use beach between"
+ ],
+ "groups": {
+  "sites": {
+   "values": {
+    "count": 107,
+    "max_rig_ft": 45,
+    "note": "107 campsites: 67 reservable single and double sites (loops A-D and Road), 16 first-come RV sites in the Layton loop, 19 tent sites and 5 group sites; also 10 yurts."
+   },
+   "source": "recreation.gov campsite catalog for 232013 (67 reservable STANDARD sites, Max Vehicle Length 45 on most; Layton 069-084 first-come RV/Trailer; 19 tent-only), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0
+   },
+   "source": "recreation.gov 232013 notice ('Trailers/Campers and RVs: No electrical hookups available.'), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": true,
+    "dump": true,
+    "camp_store": true
+   },
+   "source": "fs.usda.gov Anderson Cove page ('Restrooms Vault'; 'Potable water is available at this site.'; 'trailer dump station'; 'some convenience items are for sale at the cabin') + recreation.gov 232013 amenities (General Store, Dump Station, Drinking Water (peak season)), read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "some_sites",
+    "window_opens_days": 120,
+    "reserve_until": {
+     "relative_to": "arrival",
+     "offset_hours": -96
+    },
+    "min_stay": [
+     {
+      "nights": 2,
+      "applies": "weekend"
+     },
+     {
+      "nights": 3,
+      "applies": "holiday"
+     }
+    ],
+    "max_stay_nights": 7,
+    "note": "Reservations open four months ahead and close five days before arrival; the Layton loop is first-come, and from November 1 to April 23 every site is first-come."
+   },
+   "source": "recreation.gov 232013 rules (reservationWindow 4 Months, reservationCutOff 4, maxConsecutiveStay 7) and notices ('There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends'; 'reservations must be made at least 5 days in advance'; FF sites 'must be claimed in person') + fs.usda.gov page ('Peak season 4/24-10/31~ First Come, First Served 11/1-12/31 ~ Winter Non-Peak Season 01/01-4/23'), read 2026-11-30; booking.season unchanged from fs.usda.gov ('Peak season 4/24-10/31') = the recreation.gov reservable span, read 2026-11-08",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 33.68,
+    "nightly_high": 68.25,
+    "currency": "USD",
+    "extra_vehicle": {
+     "amount": 15,
+     "per": "night"
+    },
+    "note": "Single sites $33.68 a night ($33.98 in the non-peak rate period), double sites $68.25, plus tax."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232013/rates (2026-27 seasons: STANDARD NONELECTRIC 33.68, double 68.25, Off Peak 33.98) + notice 'Extra Vehicle- $15 per vehicle, per day', rules hasTaxes 1, read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Concessionaire-run Forest Service campground (Ogden Ranger District) on Pineview Reservoir in Ogden Valley, about 10 mi east of Ogden: paved roads and spurs, lawns under shade trees, an entry station and a gate locked 10 p.m.-6 a.m., a boat ramp and a day-use swim beach. The first-come Layton loop sits on the point east of the main loops. The boat launch closed 2026-07-20; camping and non-motorized launching stayed open. --Claude",
+ "summary": "FS page + alerts + rec.gov API/rates/catalog + imagery/3DEP. Count 67 -> 107 (incl. 5 group sites; + 10 yurts), max 45 ft; electric 0 / vault / water / dump / store confirmed; booking adds 120-day window, 5-day cutoff, 2/3-night weekend/holiday minimums, 7-night max; fees 33.68-33.98 -> 33.68-68.25 (doubles) + $15 extra vehicle. Season (manual year_round) and booking.season untouched. Waterfront not waterfront kept; lakeview lead.",
+ "flags": [
+  "WATERFRONT LEAD (raise not waterfront -> lakeview): Layton first-come RV sites 074 (41.25085,-111.78050), 075 (41.25115,-111.78051) and 077 (41.25141,-111.78057) sit ~25-35 m from Pineview's full-pool line, but 3DEP puts pad 075 at 4929.5 ft with a steep bank down to 4909.6 ft within 20 m (full pool 4,900 ft) - ~9 m above full pool behind a shrub fringe, so it fails the kayak test; open grass between pad and bank on imagery. Reservable D-loop sites 060, 061, 063, 064 (41.2527,-111.7897) sit ~30-40 m back from the shore with the day-use swim beach between (pad 061 4932.5 ft, 9-10 m above full pool). Both groups are sold by the night (Layton first-come, D loop reservable). Sightline is from imagery and elevation only (no site photos read), so I did not treat it as confirmed: a lakeview raise for AWH to decide.",
+  "PHONE: stored 385-405-7100 (Ogden Ranger District) matches the FS page; rec.gov lists the concessionaire Utah Recreation Company at 385-273-1100 - keep the district number or add the concessionaire's.",
+  "STATUS: the boat launch has been closed since 2026-07-20 (FS current conditions); the campground stays 'Site Open'. Not a campground closure.",
+  "PIN: stored 41.24975,-111.78615 (the FS point, at the entrance off SR-39) is ~195 m from the site centroid 41.25108,-111.78652 - under 250 m, no move."
+ ]
+}

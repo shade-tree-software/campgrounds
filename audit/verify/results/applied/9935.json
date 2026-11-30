@@ -1,0 +1,38 @@
+{
+ "id": 9935,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.fs.usda.gov/r04/fishlake/recreation/bowery-creek-campground (read 2026-11-30): 'Closed for winter. Will reopen spring 2027'; 'Most sites have lake views. Flush toilets and drinking water are provided. Roads and parking spurs are paved. The lake is just a short walk below the site and across the road.'; 'on a sagebrush-covered hillside above the valley floor, offering sweeping views of Fish Lake'; 'Half of these campsites are available for reservation made in advance online; the other half are available on a first-come-first-serve basis.'; 'Seasons of Use May - September'; 'Camping stay limit is 16 days, 15 nights.'; 'OHVs are not allowed within the campground.'; 'Horse/Pack animals are not allowed at this site.'; concessionaire High Country Recreation; 'Fremont River Ranger District ... Phone: (435) 896-1020'",
+  "https://www.recreation.gov/api/camps/campgrounds/231918 + /rates (2026-11-30): 'This is NOT Bowery Haven Resorts Campground'; 'There are no electricity, water or sewer hookups at the campground.'; rules maxConsecutiveStay 15, reservationCutOff 4, weekend/holiday minimums 0; peak 2026-2028 05-15..09-14: STANDARD NONELECTRIC $25, double group $50, triple group $75",
+  "recreation.gov campsite catalog 231918 (2026-11-30): 41 units - 30 single STANDARD NONELECTRIC (9 reservable: 009-011, 015, 016, 025-028; 21 first-come), 11 group sites; RV/Trailer equipment; Max Vehicle Length 30-45 ft on singles, 72 at site 031",
+  "audit/recgov_calendar.json (231918): nights open 2026-06-22..2026-09-13, closed 09-14; open again from 2027-05-15",
+  "Esri World_Imagery + USGS 3DEP (2026-11-30): loops on an open sagebrush hillside north of UT-25; nearest sites 005-007 (38.5599-38.5606,-111.7090) ~110 m from the Fish Lake shore across the highway; pad 005 8864.8 ft vs lake surface 8846.2 ft"
+ ],
+ "groups": {
+  "sites": {"values": {"count": 41, "max_rig_ft": 72,
+             "note": "30 single sites (most take 30-45 ft; site 031 takes 72 ft) and 11 group sites; paved spurs."},
+            "source": "recreation.gov campsite catalog 231918 (30 STANDARD + 11 GROUP; Max Vehicle Length 30-45, 031 72) + fs.usda.gov ('Roads and parking spurs are paved'), read 2026-11-30", "method": "manual"},
+  "hookups": {"values": {"electric": 0, "water": false, "sewer": false},
+              "source": "recreation.gov 231918 notice ('There are no electricity, water or sewer hookups at the campground.'), read 2026-11-30", "method": "manual"},
+  "facilities": {"values": {"potable_water": true, "flush_toilets": true},
+                 "source": "fs.usda.gov Bowery Creek page ('Flush toilets and drinking water are provided.'), read 2026-11-30", "method": "manual"},
+  "booking": {"values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites",
+              "reserve_until": {"relative_to": "arrival", "offset_hours": -96}, "max_stay_nights": 15,
+              "note": "Nine single sites and most group sites book on recreation.gov; the other 21 single sites are first-come."},
+              "source": "fs.usda.gov ('Half of these campsites are available for reservation ... the other half are available on a first-come-first-serve basis'; 'stay limit is 16 days, 15 nights') + recreation.gov 231918 (rules reservationCutOff 4, maxConsecutiveStay 15; catalog 9 single sites reservable), read 2026-11-30", "method": "manual"},
+  "season": {"values": {"year_round": false, "opens": "05-15", "closes": "09-13",
+             "note": "Recreation.gov sells nights from May 15 to September 13; the Forest Service gives the season as May-September."},
+             "source": "audit/recgov_calendar.json 231918 (open through 2026-09-13, closed 09-14, open from 2027-05-15) + fs.usda.gov ('Seasons of Use May - September'; 'Closed for winter. Will reopen spring 2027'), read 2026-11-30", "method": "manual"},
+  "fees": {"values": {"nightly_low": 25, "nightly_high": 25, "currency": "USD",
+            "note": "Single sites $25 a night; double group sites $50, triple $75."},
+           "source": "https://www.recreation.gov/api/camps/campgrounds/231918/rates (2026-27 peak: STANDARD NONELECTRIC 25, DOUBLE-GROUP 50, TRIPLE-GROUP 75), read 2026-11-30", "method": "manual"}
+ },
+ "note": "Concessionaire-run Fishlake National Forest campground (not Bowery Haven Resort next door) on an open sagebrush and aspen hillside at about 9,000 ft above Fish Lake, across UT-25 from the shore; two entrances off the highway. The Pelican Canyon Trail starts in the campground. --Claude",
+ "summary": "FS page + rec.gov API/rates/catalog + calendar + imagery/3DEP. Count 43 -> 41 (30 single + 11 group), max 72 (031; most 30-45); no hookups / flush / water confirmed; booking adds platform, cutoff, 15-night max, fcfs some_sites confirmed; season 05-15..09-13 written; fees $25 confirmed. Lakeview kept (FS 'Most sites have lake views'; ~110 m across UT-25, ~6 m above). Phone flag.",
+ "flags": [
+  "WATERFRONT: lakeview kept. FS: 'Most sites have lake views' and 'The lake is just a short walk below the site and across the road'; imagery shows open sagebrush down to UT-25; nearest sites 005 (38.55994,-111.70903), 006, 007 are ~110 m from the shore across the highway, pad 005 at 8864.8 ft vs the lake at 8846.2 ft. The highway between rules out on-water. Replacement waterfront_evidence: 'FS page 2026-11-30: Most sites have lake views; lake across UT-25. Esri + 3DEP: sites 005-007 ~110 m from shore across the highway, ~6 m above the lake, open sagebrush - lakeview.'",
+  "PHONE: stored 435-836-2811 -> (435) 896-1020 (Fremont River Ranger District, on the FS campground page).",
+  "PIN: stored 38.56080,-111.71120 is ~100 m from the site centroid 38.56096,-111.71009 - fine. (rec.gov's facility point -111.68496 is ~2 km east - not used.)",
+  "NAME: rec.gov warns 'This is NOT Bowery Haven Resorts Campground' (the private resort adjacent) - kept in the note."
+ ]
+}
