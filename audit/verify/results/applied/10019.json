@@ -1,0 +1,54 @@
+{
+ "id": 10019,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10048170 (2026-11-30): 'Cobblerest Campground is a paved campground with 18 single campsites. Each with picnic tables and fire rings. Vault restroom facilities'; 'situated among a dense forest of pine, fir and aspen trees ... Thickets of willow line the Lower Provo River, which flows alongside the campground.'; 'elevation of 8,500 feet'; notices 'No water available on site; bring all water needed', 'pack it in, pack it out', 'Extra Vehicle - $10 per vehicle, per day', 'Horses/Off-road vehicles are prohibited in the campground', First Come First Served claiming rules; rules maxConsecutiveStay 7 consecutive nights, reservationCutOff 'Not Reservable', scanAndPay 1; phones Kamas Ranger District 435-783-4338, Utah Recreation 385-273-1100",
+  "https://www.recreation.gov/api/camps/campgrounds/10048170/rates (2026-11-30): only a 'First-come, First-served Season' - 2026 05-15..09-12, 2027 05-15..09-13; WalkIn standard $26.25",
+  "recreation.gov campsite catalog 10048170 (2026-11-30): sites 1-18, all STANDARD NONELECTRIC, reservable false, Drive In, Tent/RV25/Trailer25; centroid 40.59448,-110.97533",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/cobblerest-campground (read 2026-11-30): 'No water available Season 5/15 - 9/13'; 'This is a paved campground with no hook-ups.'; 'operated by a Concessionaire'; 'ATVs are prohibited.'; 'Restrooms Vault'; 'Potable water is not available at this site.'; 'Lower Provo River flows nearby, adjacent to the campground.'; Heber-Kamas RD Kamas Office (435) 783-4338",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts (2026-11-30): no alert names Cobblerest or this stretch of UT-150",
+  "Esri World_Imagery 440 m frame with catalog points + USGS NHD (2026-11-30): loop in dense conifer between UT-150 and the Lower Provo, whose pale gravel bed (~6-8 m) runs ~20-30 m SE of sites 4, 6 and 7 behind a band of conifers; no water surface or open ground between pads and bed visible"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 26.25, "nightly_high": 26.25, "currency": "USD", "checked": "2026-11", "extra_vehicle": {"amount": 10, "per": "night"}},
+   "source": "recreation.gov 10048170 rates (WalkIn standard $26.25) + notice 'Extra Vehicle - $10 per vehicle, per day', read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 18, "max_rig_ft": 25},
+   "source": "recreation.gov facility text ('18 single campsites') + catalog (all RV25/Trailer25), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "FS page ('a paved campground with no hook-ups') + STANDARD NONELECTRIC catalog, read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "FS page ('Restrooms Vault'; 'Potable water is not available at this site.') + recreation.gov notice ('No water available on site'), read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-15", "closes": "09-13", "note": "2026 closed September 12."},
+   "source": "FS page ('Season 5/15 - 9/13') + recreation.gov First-come seasons 2026 05-15..09-12, 2027 05-15..09-13, read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": false, "platform": null, "fcfs": "always", "max_stay_nights": 7, "note": "First-come only; pay on site or by recreation.gov Scan & Pay."},
+   "source": "recreation.gov catalog (all 18 sites reservable false) + rate table (First-come season only) + rules (reservationCutOff 'Not Reservable', scanAndPay 1, maxConsecutiveStay 7), read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Forest Service campground on the Mirror Lake Scenic Byway (UT-150), 19.3 miles east of Kamas at about 8,500 ft, in dense pine, fir and aspen beside the willow-lined Lower Provo River. Paved loop. Run by a concessionaire. No drinking water; arrive with a full tank and pack out trash. Mirror Lake rec pass required. Horses, ATVs and off-road vehicles are not allowed in the campground. --Claude",
+ "summary": "Fees 26.25 confirmed (+ extra vehicle $10); count 18 confirmed, max rig 25 added; hookups none (sewer added); vault, no potable confirmed; season added 05-15..09-13; BOOKING reservable true -> false, platform recreation.gov -> null, fcfs always, 7-night max (all 18 sites first-come, Scan & Pay). Waterfront not waterfront kept. Note cleaned.",
+ "flags": [
+  "BOOKING CONTRADICTION: stored reservable true / platform recreation.gov (and the old note's 'Reservable on recreation.gov') is wrong - every catalog site is reservable false, the rate table carries only a First-come season, and the rules read 'Not Reservable' with Scan & Pay. The FS page's 'Click here to access Recreation.gov' link points at that Scan & Pay listing.",
+  "STAY LIMIT: recreation.gov rule maxConsecutiveStay is 7 consecutive nights (shorter than the usual 14); the FS page names no limit.",
+  "WATERFRONT not waterfront KEPT: the Lower Provo here is a ~6-8 m gravel-bed stream (creek by size) whose bed runs ~20-30 m SE of sites 4 (40.59467,-110.97446), 6 (40.59507,-110.97431) and 7 (40.59526,-110.97428), but a band of conifers stands between, and canopy hides any path or bank; imagery cannot confirm an easy walk down. A possible creekside if ground photos show those pads open to the bank.",
+  "UNCONFIRMED: the kept note line 'Mirror Lake rec pass required' is not stated on the pages read (FS campground page, recreation.gov); it was left as found.",
+  "PHONE: stored 435-783-4338 matches the FS page (Kamas Office) - fine. Concessionaire 385-273-1100.",
+  "PIN: stored 40.59439,-110.97545 is ~15 m from the catalog centroid - fine."
+ ]
+}

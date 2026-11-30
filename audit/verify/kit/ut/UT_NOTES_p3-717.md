@@ -1,0 +1,12 @@
+# p3-717 notes
+- 13223 done: creekside confirmed (016/014/012), water outage FS 2026-09-17, max rig 60->40
+- 10056 done: lakeview confirmed (007/009 ~21 m above pool), dump->false, phone suggest 801-226-3564
+- 10066 done: pond candidate (sites 2/3/4, ~2-acre pond), season 05-29..09-13
+- 10043 done: riverview -> not waterfront candidate (creek 10-13 m, 75-130 m); phone '' -> 307-789-3194
+- 9995 done: no changes beyond season add; phone '' -> 801-977-4300
+- 10019 done: reservable true -> false (all FCFS, scan&pay), 7-night max
+- 13674 done: confirmed; no season source
+- 9906 done: no rec.gov listing; confirmed
+- 10046 done: no rec.gov, no rate, season May-Sep approx
+- 10058 done: creekside upgrade candidate (sites 1/6), only site 1 fits 23 ft
+- 9927 done: fee conflict FS 12 vs rec.gov 16; phone -> 435-896-1020

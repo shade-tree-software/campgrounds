@@ -155,3 +155,4 @@
 - [Drawdown reservoirs: high-water edge](feedback_drawdown_high_water_edge.md) — AWH 2026-11-22: measure to the beach/high-water line, not the drawn-down water; curation doc beats kit lessons (Hat Creek 15759 raised)
 - [Trip planner feature (later)](project_trip_planner_feature.md) — AWH wants a trip planner + viewer in the app, NOT now; first plan saved in trip_data/trip_plans/
 - [Trip driving limits](user_trip_driving_limits.md) — ≤300 mi or 6 h driving a day; dump + potable water at least every other night; hookups not needed; US highways West, interstates East
+- [Tent-only catalog vs a trailer length](feedback_tent_only_catalog_vs_trailer_length.md) — AWH 2026-11-30: rec.gov tent-only + FS/rec.gov trailer figure (24 ft) = boilerplate, keep with fit caveat (Bountiful Peak 10071 restored); no length figure still drops
