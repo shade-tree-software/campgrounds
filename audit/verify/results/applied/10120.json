@@ -1,0 +1,53 @@
+{
+  "id": 10120,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://stateparks.utah.gov/parks/steinaker/ (Wayback 20261115045015; live page bot-walled): 'Phone : 435-789-4432'; 'Park Elevation : 5,500 feet'; amenities Drinking Water, Dump Station, Electricity, Restrooms, Sewage Disposal, Hookups-Full, Hookups-Partial, RV, Water In Site, Cabin; no showers listed",
+    "https://stateparks.utah.gov/parks/steinaker/park-fees/ (Wayback 20261027182330): Winter Camping Full Hook-up (Sites 1-8) $35, Electric Only (Sites 16-23) $25, Dry Sites (Sites 9-15 and 24-31) $25, 'Per night (Extra vehicle: $15)'; Summer Camping $50 / $40 / $30, 'Per night (Extra vehicle: $20)'; Eagle Ridge Group Campground minimum $150; Dippy Cabin $80",
+    "https://utahstateparks.reserveamerica.com/camping/steinaker-state-park/r/campgroundDetails.do?contractCode=UT&parkId=342811 (read 2026-11-30): 'Status: Open year round.'; four-month rolling window; plus every campsiteDetails page (30 units): 8 STANDARD-FULL HOOKUP (sites 1-8, 20/30/50 A, water, sewer; site 1 'Non Reservable' host site), 8 STANDARD-PARTIAL HOOKUP (16-23, 20/30/50 A), 11 STANDARD dry, 1 TENT ONLY (9), the cabin and the group site; Max Vehicle Length up to 45 ft, pull-throughs; every site 'Open year round.'; check-in 4:00 pm, check-out 1:00 pm",
+    "Esri World Imagery + 3DEP EPQS (2026-11-30): loops on a juniper hillside west of the reservoir; RA GIS centroid 40.51774,-109.54115 (~20 m from the pin). The DEM's water surface is 1676.2 m; the vegetated/bare line east of the campground falls at ~1682 m, and the nearest loop pads (12, 14, 16) are 1684.6-1690.4 m and 100 m+ back. The RA points for 30 and 31 fall on the bare slope at/below that line with no pad visible on imagery"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 28, "max_rig_ft": 45, "pull_through": true,
+                 "note": "Site 1 is the host's and site 9 is tent-only."},
+      "source": "utahstateparks.reserveamerica.com parkId 342811 campsiteDetails (all units), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "utahstateparks.reserveamerica.com campsiteDetails (sites 1-8 full hookups, 16-23 electric, 20/30/50 A) + park fee page site ranges, read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"potable_water": true, "dump": true},
+      "source": "https://stateparks.utah.gov/parks/steinaker/ amenities list (Wayback 20261115045015)",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "utahstateparks.reserveamerica.com parkId 342811 ('Status: Open year round.', every site 'Open year round.') + the park's winter camping rates, read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 25, "nightly_high": 30, "currency": "USD", "checked": "2026-11-30",
+                 "surcharges": {"electric": 10, "full_hookup": 20, "weekend": 0},
+                 "extra_vehicle": {"amount": 20, "per": "night"},
+                 "reservation_fee": null,
+                 "note": "Dry sites $30 in summer, $25 in winter; electric-only $40 summer, $25 winter; full hookups $50 summer, $35 winter. An extra vehicle is $20 a night in summer, $15 in winter."},
+      "source": "https://stateparks.utah.gov/parks/steinaker/park-fees/ (Wayback 20261027182330)",
+      "method": "manual"
+    }
+  },
+  "note": "Utah state park campground on the west shore of Steinaker Reservoir, about 7 mi north of Vernal off US-191. Two loops on a juniper hillside above the water: full hookups on sites 1-8, electric on 16-23, the rest dry. --Claude",
+  "summary": "Utah State Parks page + fee page (Wayback, Nov/Oct 2026) + RA campground and all 30 campsiteDetails pages + imagery/3DEP. 28 family sites (8 full, 8 electric, 11 dry + tent-only 9; site 1 host), 50 A, pull-throughs to 45 ft, open year round. Summer $30/$40/$50, winter $25/$25/$35; $8 reservation fee cleared. Lakeview kept. Phone added.",
+  "flags": [
+    "PHONE '' -> 435-789-4432 (park page). WEBSITE unchanged.",
+    "FEES: nightly_low 30 -> 25 (winter dry/electric rate); reservation_fee 8 cleared per the state:UT rule; extra_vehicle $20 summer / $15 winter.",
+    "SITES: count 30 -> 28 (RA lists 28 family sites plus the cabin and the Eagle Ridge group site; site numbers 10, 25 and 29 are not on RA). max_rig_ft 45 holds; note's 'back-ins 25-30 ft' matches RA's MVL.",
+    "FACILITIES: stored showers true is unconfirmed: the park's amenities list says Restrooms and no showers; not rewritten either way.",
+    "WATERFRONT: lakeview kept (no change). Nearest loop pads are 100 m+ from the ~1682 m high-water line and 2.6-8 m above it, under juniper. The RA GIS points for sites 30 and 31 plot on the bare reservoir slope at or below that line, with no pad visible on imagery: the points look approximate, not a lakefront claim.",
+    "PIN: RA GIS centroid 40.51774,-109.54115, ~20 m from stored; fine.",
+    "STATUS: open; RA 'Open year round.'; check-in 4 pm / check-out 1 pm."
+  ]
+}

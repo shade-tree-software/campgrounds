@@ -1,0 +1,57 @@
+{
+  "id": 9893,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.recreation.gov/camping/campgrounds/234079 (facility, notices, rules and rate API, read 2026-11-30): 'gravel parking spurs, flush toilets and drinking water'; 'During the summer months, laundry and shower facilities are available at the general store nearby'; 'There are no electric, water, or sewer hookups at any campsite. Potable water is available throughout the campground. A dump station is open mid-May through mid-October'; 'No trailers or RVs are allowed in Loops B and C'; 'Generators are only permitted in Loop A'; facility phone 435-834-5322; reservationWindow 6 Months; rates RV NONELECTRIC $30 every 2026 and 2027 season (2026 seasons 03-25 to 10-31; 2027 04-15 to 10-31)",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:234079 (campsite catalog, 2026-11-30): 48 Loop A RV sites (back-ins; RV max length 20-30 ft, 42 of them 23 ft or more on the shorter of driveway and equipment limit), 17 Loop B + 35 Loop C tent-only, 1 group area; site centroid 37.62198,-112.17545 (~200 m from the pin)",
+    "https://developer.nps.gov/api/v1/campgrounds?parkCode=brca (NPS data API, 2026-11-30): '99 sites in 3 loops; Loop A is primarily for RVs; Loops B & C are tent-only ... A dump station is available in summer months near North Campground'; totalSites 99 (tentOnly 52, rvOnly 46, group 1); 'Open April through October, weather dependent'; Winter Closure 2026-11-01 to 2027-03-24; $30 per night tent or RV; showers None; phone 435-834-4771; regulations '14-day consecutive stay; up to 30 days per year' and 'Vehicles over 20 ft/6 m are restricted from parking in the Bryce Amphitheater April through October during shuttle hours'"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 98, "max_rig_ft": 30,
+                 "note": "Only Loop A's 46 sites take RVs or trailers; Loops B and C are for tents and camper vans."},
+      "source": "NPS campgrounds API (99 sites incl. 1 group; rvOnly 46, tentOnly 52) + recreation.gov 234079 catalog (Loop A RV max length up to 30 ft) + notice 'No trailers or RVs are allowed in Loops B and C', read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov 234079 notice 'There are no electric, water, or sewer hookups at any campsite', read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "potable_water": true, "showers": false, "dump": false},
+      "source": "recreation.gov 234079 ('flush toilets and drinking water'; showers and laundry at the general store nearby) + NPS API (showers None; dump station 'near North Campground'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"opens": "04-01", "closes": "10-31",
+                 "note": "Opening depends on snow; the park opened it on March 25 in 2026."},
+      "source": "NPS campgrounds API ('Open April through October, weather dependent'; winter closure 2026-11-01 to 2027-03-24) + recreation.gov 234079 rate seasons, read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov",
+                 "url": "https://www.recreation.gov/camping/campgrounds/234079",
+                 "max_stay_nights": 14},
+      "source": "recreation.gov 234079 (reservable sites, 6-month window) + NPS API regulations ('14-day consecutive stay; up to 30 days per year'), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026-11-30"},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/234079/rates (RV NONELECTRIC $30, 2026 and 2027 seasons) + NPS API ($30), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Bryce Canyon National Park campground under ponderosa pines, about 1.5 mi past the visitor center near Sunset Point, with a park shuttle stop at the entrance. Showers, laundry and a seasonal dump station are near North Campground and the general store. Vehicles over 20 ft may not park in the Bryce Amphitheater from April to October during shuttle hours. --Claude",
+  "summary": "rec.gov 234079 (facility, notices, rules, rates, catalog) + NPS data API. 98 family sites + group area; Loop A's 46 take RVs (max 30 ft, 42 fit 23 ft+), B/C tent and camper van only; no hookups; $30; April-October; 14-night limit. Phone added. Not waterfront kept.",
+  "flags": [
+    "PHONE '' -> 435-834-4771 (NPS campground contact; rec.gov lists the park line 435-834-5322).",
+    "WEBSITE: https://www.nps.gov/brca/planyourvisit/campgrounds.htm is the NPS reservationUrl but the page is a JS shell to curl (and an earlier fetch returned 404); keep with the rec.gov link.",
+    "SITES: count added 98 (99 incl. the group site). Loop A RV max lengths vary 20-30 ft; 6 Loop A sites are under 23 ft. max_rig_ft 30 holds.",
+    "FACILITIES: dump false holds (the dump is near North Campground, not at Sunset); rec.gov says flush toilets but the NPS API says 'Portable Toilets - seasonal'; flush_toilets written from rec.gov.",
+    "SEASON: April-October per NPS; 2026 actually opened March 25 per the rec.gov rate seasons. Status open (seasonally closed now).",
+    "BOOKING: rec.gov reservationWindow is 6 months (= the federal row's 180); fcfs not written (NPS's 'numberOfSitesFirstComeFirstServe 99' is a placeholder).",
+    "ACCESS: no rig warning for the campground; the 20-ft amphitheater parking limit is quoted in the note.",
+    "WATERFRONT: not waterfront kept; no water at the campground."
+  ]
+}

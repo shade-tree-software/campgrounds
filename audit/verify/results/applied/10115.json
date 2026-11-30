@@ -1,0 +1,60 @@
+{
+  "id": 10115,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://stateparks.utah.gov/parks/scofield/park-fees/ (live 403; Wayback 20261027182540): 'Standard Campsite (no services) ... $20', 'Partial-Hookup Sites Includes electrical and water $30', 'Full-Hookup Sites Includes sewer, electrical and water $35', 'Extra Vehicles Any additional vehicle staying at the campsite $15', 'Campsite Reservation Fee Per reservation $8'",
+    "https://stateparks.utah.gov/parks/scofield/ (Wayback 20260713101726): 'Both Mountain View and Madsen Bay Campgrounds are open for the season'; 'Madsen Bay Campground is on the northern shoreline and has recently been renovated with electric and water utilities. These sites are paved and larger to accommodate current camping trailers'; Phone 'Summer: 435-448-9449'; 'If you need assistance during the winter months please call 435-687-2491'",
+    "https://stateparks.utah.gov/parks/scofield/facilities/ (Wayback 20260809110040): 'Madsen Bay Campground facilities include: Sites 1-48 ... A dump station (entrance fee required) ... A campground bathroom with showers for campers is located at the center of the camping area'; Mountain View = 'Sites 50-78'",
+    "https://stateparks.utah.gov/parks/scofield/current-conditions/ (Wayback 20261027182552, 'Last Updated: October 7, 2026'): ramps, docks and fish cleaning stations closed; no campground closure",
+    "https://utahstateparks.reserveamerica.com parkId 344771 campsiteDetails for all 77 units (scraped 2026-11-30): MADS loop 46 sites = 36 STANDARD-PARTIAL HOOKUP (20/30/50, water), 4 STANDARD-FULL HOOKUP (37-40), 6 STANDARD no hookups (43-48); Max Vehicle Length 25-35 ft (all 46 take 25 ft+), 1-36 paved (mostly pull-through), 37-48 gravel back-ins; 'Status: Open year round.'; Max Reservation Window Wed Mar 31 2027; site alert 'Madsen Bay does have showers'; MOUN loop (Mountain View, sites 50-78) is the other campground",
+    "Esri World Imagery 39.8145,-111.1355 (hw 400) with the 46 MADS site points; USGS 3DEP EPQS 2026-11-30: site 35 pad 2327.4 m, hydro-flattened water surface 2322.29 m (~full pool 7,618 ft) ~40 m west of sites 31/35"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 46, "max_rig_ft": 35, "pull_through": true,
+                 "note": "Sites 1-36 paved, most pull-through (posted 25-35 ft); 37-48 gravel back-ins (35 ft)."},
+      "source": "ReserveAmerica parkId 344771 MADS campsiteDetails (46 sites; Max Vehicle Length 25-35; Driveway Entry Pull-Through on most of 1-36), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "ReserveAmerica MADS campsiteDetails (Electricity Hookup 20/30/50 and Water Hookup Y on sites 1-40; Sewer Hookup Y on 37-40), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "dump": true, "flush_toilets": true},
+      "source": "stateparks.utah.gov/parks/scofield/facilities/ (Wayback 20260809110040: 'A campground bathroom with showers for campers', 'A dump station', bathroom 'with running water'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "ReserveAmerica MADS sites ('Status: Open year round.', reservations sold through Mar 31 2027) + park page winter hours ('Winter: 8:00 a.m. to 5:00 p.m.'), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "reserveamerica",
+                 "url": "https://utahstateparks.reserveamerica.com/camping/scofield-state-park/r/campgroundDetails.do?contractCode=UT&parkId=344771"},
+      "source": "ReserveAmerica parkId 344771 (site-specific reservations, Max Reservation Window Wed Mar 31 2027 = 120 days), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 20, "nightly_high": 35, "currency": "USD", "checked": "2026-11",
+                 "surcharges": {"electric": 10, "full_hookup": 15, "weekend": 0},
+                 "reservation_fee": null,
+                 "note": "Standard sites $20, electric and water $30, full hookups $35. Extra vehicles $15."},
+      "source": "stateparks.utah.gov/parks/scofield/park-fees/ Wayback 20261027182540 ('Standard Campsite (no services) $20', 'Partial-Hookup Sites $30', 'Full-Hookup Sites $35', 'Extra Vehicles $15'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Utah state park campground at the north end of Scofield Reservoir, high in the Manti-La Sal Mountains. Renovated, paved sites on an open, shadeless slope above the marshy inlet bay; sites 37-48 are gravel back-ins by the entrance. Mountain View Campground, by the dam, is a separate entry. --Claude",
+  "summary": "Fees (Wayback, live 403) + park/facilities/conditions pages (Wayback) + all 77 RA units + imagery + 3DEP. Madsen Bay = 46 sites (36 W/E 50 A, 4 full hookup, 6 dry), 25-35 ft, mostly pull-through; showers, dump; year-round on RA; $20 dry / $30 W/E / $35 FHU (high was 20 -> 35). Pin fine (~30 m). Not waterfront stands; possible lakeview lead for sites 31-36.",
+  "flags": [
+    "FEES: nightly_high 20 -> 35 (full-hookup sites 37-40 are the highest RV tier); low stays $20 on dry sites 43-48 (gravel back-ins, posted 35 ft). Cleared the stored $8 reservation_fee (state:UT policy row).",
+    "WATERFRONT: stored 'not waterfront' stands. LEAD (lakeview at most): the west edge sites 31 (39.81526,-111.13758), 33 (39.81545,-111.13777), 35 (39.81574,-111.13795) and 36 sit ~40-55 m east of the full-pool line (3DEP hydro-flattened water 2322.3 m ~= full pool 7,618 ft) but ~5 m above it, with marsh/wetland vegetation of the Fish Creek inlet bay between; at current levels (59% in July 2026) the bay is a meadow on Esri imagery. Fails the kayak test; a reed/marsh belt is a screen. RA sets no Proximity to Water on any site. Not proposing a change.",
+    "PIN: stored 39.81472,-111.13723 vs the 46-site centroid 39.81476,-111.13686 (~32 m) - fine.",
+    "SITE COUNT: 46 RA sites on the MADS loop (the facilities page says 'Sites 1-48'; 41 and 42 do not exist on RA).",
+    "PHONE 435-448-9449 matches (park page lists it as the summer number; winter assistance 435-687-2491). WEBSITE fine (both links).",
+    "STATUS: open - the Oct 7 2026 conditions page closes only the boat ramps, docks and fish cleaning stations for the season.",
+    "POLICY ROW state:UT: RA window 120 days matches; RA check-in 3:00 pm / check-out 2:00 pm on these sites (the policy row lists Scofield under noon check-out, and the fee page says 'Check in 3pm, Check out 12pm') - the row and the fee page agree on noon; RA's 2 pm is RA's site field."
+  ]
+}

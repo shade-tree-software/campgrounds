@@ -1,0 +1,62 @@
+{
+  "id": 9990,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.recreation.gov/camping/campgrounds/231932 (facility, notices, rules, read 2026-11-30): 'Several sites, B loop, have full RV hookups. Flush toilets and drinking water are provided ... There are no shower facilities at this campground'; 'Camping fees include Boat-Launch, Day-Use areas, and dump stations'; '14 day stay limit, except in Long term sites, which is 30-142 day stays during operating season'; 'First Come First Served (FF) sites ... You must claim a FF site in person'; 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends'; 'The only electrical hookups available are in the B Loop'; 'Extra Vehicle $10 per vehicle, per day (paid on-site cash/check)'; phone 'HEBER RANGER DISTRICT 435-783-4338 OR UTAH RECREATION COMPANY 385-273-1100'; amenities incl. Dump Station, Flush Toilets (Seasonal), Water (Seasonal)",
+    "https://www.recreation.gov/api/camps/campgrounds/231932/rates (read 2026-11-30): Peak 2026-05-08 to 2026-10-10 and 2027-05-08 to 2027-10-11: STANDARD NONELECTRIC $37.23, STANDARD/RV ELECTRIC $49.68, a double nonelectric site $72.68, group $243.75-366.07",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:231932 (catalog, 2026-11-30): 232 units: Loop A 44 non-reservable, B 23 electric (50 A, water, sewer), C 37, E 18, F 45, G 58, 6 group + 1 pavilion; driveway/equipment lengths mostly 40-99 ft",
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/strawberry-bay-campground (read 2026-11-30): 'Site Closed' (off season); 'Season 5/8 - 10/11'; 'Roads are paved'; 'No ATVs or OHVs in campground'; 'This campground requires a 2 day minimum stay on weekends and a 3 day minimum stay on holiday weekends'; district phone (435) 654-0470",
+    "Esri World Imagery + 3DEP EPQS (2026-11-30): west lobe (loops A, B, C, E) on an open sagebrush peninsula; F and G across the bay, 150 m+ from water behind the access road. Loop A's south row (A28 40.17771,-111.16909; A30 40.17767,-111.16965; A32 40.17764,-111.17011; A34 40.17761,-111.17059) sits ~30-55 m from the reservoir edge over open sagebrush (A30 pad 2323.2 m; shoreline 2317-2319.5 m); E14 (40.17267,-111.16811) ~35-40 m, 2.3 m above the edge; C15 ~50-63 m; E13, E16 and C14 ~66-71 m"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 225, "pull_through": true,
+                 "note": "Loop A's 44 sites are first-come; only Loop B has hookups. Some sites are long-term rentals of 30-142 days."},
+      "source": "recreation.gov 231932 campsite catalog + notices, read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "recreation.gov 231932 catalog (23 Loop B sites: 50 A, water, sewer), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "potable_water": true, "showers": false, "dump": true},
+      "source": "recreation.gov 231932 facility description, notices ('dump stations') and amenities (Dump Station), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"opens": "05-08", "closes": "10-11"},
+      "source": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/strawberry-bay-campground ('Season 5/8 - 10/11') + recreation.gov 2027 peak season 05-08 to 10-11, read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov",
+                 "url": "https://www.recreation.gov/camping/campgrounds/231932",
+                 "fcfs": "some_sites", "max_stay_nights": 14,
+                 "note": "Two-night minimum on weekends, three on holiday weekends; Loop A is first-come."},
+      "source": "recreation.gov 231932 notices + catalog (Loop A non-reservable) + FS page, read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 37.23, "nightly_high": 49.68, "currency": "USD", "checked": "2026-11-30",
+                 "extra_vehicle": {"amount": 10, "per": "night"}},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/231932/rates (2026 and 2027 peak seasons) + notice 'Extra Vehicle $10 per vehicle, per day', read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Large national forest campground on a sagebrush peninsula at Strawberry Reservoir, about 6 mi off US-40 east of Heber City, with paved roads and the Strawberry Bay marina nearby. Loops F and G sit across the bay from the others. --Claude",
+  "summary": "rec.gov 231932 (facility, notices, rules, rates, catalog) + FS page + imagery/3DEP. 225 family sites (44 first-come in Loop A; 23 full-hookup 50 A in Loop B); $37.23/$49.68; season 5/8-10/11; 2-night weekend minimum; long-term sites exist. Lakefront kept as borderline on the Loop A south row and E14. Pin stays.",
+  "flags": [
+    "WATERFRONT: stored lakefront (no --AWH). Keep as borderline: Loop A's south row (A28, A30, A32, A34; first-come nightly sites) sits ~30-55 m from the reservoir over open sagebrush, and E14 (reservable nightly) is ~35-40 m out and 2.3 m above the edge. The imagery waterline and 3DEP disagree by ~2 m on where the edge is, so A30 reads 31 m on imagery but 55 m to the 2317 m line. C15 is ~50-63 m out; E13, E16 and C14 are 66-71 m; F and G are 150 m+ out behind the road. If the reviewer wants every named site clearly inside 50 m, this goes DOWN to lakeview. The agency full-pool figure was not found: usbr.gov did not answer.",
+    "PIN: stored 40.17700,-111.17260 is beside Loop B, ~230 m from the west-lobe (A/B/C/E) centroid. The all-site centroid (40.17942,-111.16445, 743 m) falls in the bay because loops F/G sit across it, so it is not a usable pin. Keep as is.",
+    "SPLIT? Loops F and G (103 sites, centroid ~40.1835,-111.1574) are ~1.2 km across the bay on their own spur, but they are the same rec.gov facility and name. Not recommended as a split; noted only.",
+    "LONG-TERM SITES: the rec.gov notice says 'Long term sites, which is 30-142 day stays during operating season'. Most sites are 14-night nightly sites, so this is not a seasonal park; noted only.",
+    "SITES: count 300 -> 225 (rec.gov catalog, non-group). pull_through added.",
+    "FACILITIES: dump added (rec.gov 'dump stations' / Dump Station amenity).",
+    "MIN STAY: a 2-night weekend minimum (3 nights on holidays) is a weekend-only rule, so it is not a standing minimum.",
+    "PHONE (385) 273-1100 matches the concessionaire on rec.gov; the FS district number is (435) 654-0470. WEBSITE unchanged.",
+    "STATUS: FS 'Site Closed' is the off-season closure (open 5/8-10/11).",
+    "OHV: the Strawberry OHV trail system is nearby, but 'No ATVs or OHVs in campground'; no flag."
+  ]
+}

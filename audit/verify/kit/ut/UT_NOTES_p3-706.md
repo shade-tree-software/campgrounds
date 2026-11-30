@@ -1,0 +1,12 @@
+# p3-706 notes
+- 10115 Scofield Madsen Bay: done; 46 sites, high 20->35, lakeview lead sites 31-36 (no change)
+- 9912 Singletree: done; FCFS 17/RES 14; rec.gov 25/50 vs FS 20/40; phone ''->435-896-1020
+- 10098 Snow Canyon: done; 29 drive-in, high 40->45
+- 9877 Zion South: done; pin move 317 m; 106 drive-in; 14-day window; note 13-ft claim dropped
+- 10173 South Forty: done; OHV-base drop candidate (Paiute base camp); 75 sites; $44; Google 4.6/211; share unmeasured
+- 9945 South Temple Wash: done; BLM page found; 10 sites + 2 grp, $15, FCFS; web/phone '' -> new
+- 10139 Spanish Fork River Park: done; pin move 350 m to overnight loop; riverview->creekside candidate (or down); fees unread; 3-night max
+- 10120 Steinaker: done; phone added; low 25, res fee cleared; count 28; lakeview kept; showers unconfirmed
+- 9893 Sunset Bryce: done; phone added; count 98; season 04-01..10-31; max 14
+- 10107 Utahraptor: done; PIN MOVE 916 m; phone 2614->3770; count 61; Fossil Flats split candidate
+- 9990 Strawberry Bay: done; lakefront borderline keep (A28-34, E14); count 225; season 05-08..10-11

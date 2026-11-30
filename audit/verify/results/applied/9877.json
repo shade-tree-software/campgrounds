@@ -1,0 +1,55 @@
+{
+  "id": 9877,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/272266 + /rates (read 2026-11-30): 'Flush toilets, drinking water, picnic tables, firepits and a dump station ... There are no hook-ups'; 'Reservations for South Campground are available up to 14 days before your arrival'; 'South Campground is open from early March to the end of October'; notices 'There is a 14 day maximum stay', 'No Shower or Laundry Facilities', and SR-9 tunnel limits ('vehicles exceeding 35'9\" long, 11'4\" tall, and 7'10\" wide will not be allowed to travel through the park on the Zion Mt Carmel Highway. Large vehicles must enter and exit through the South Entrance'); rules reservationWindow 14 days, maxConsecutiveStay 14, minConsecutiveStay 1 soft; rates Peak Season 2027-03-12..2027-10-30 STANDARD NONELECTRIC $35",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:272266 (catalog, read 2026-11-30): 124 sites = 106 STANDARD NONELECTRIC drive-in (loops A 60, B 46; 104 permit RV/Trailer, 103 of them 23 ft+, longest 57 ft) + 18 WALK TO tent sites; all Site-Specific; Water Hookup No on every site; Proximity to Water N/A on every site; check-in 12:00 PM, check-out 11:00 AM",
+    "https://developer.nps.gov/api/v1/campgrounds?parkCode=zion (the data behind https://www.nps.gov/zion/planyourvisit/south-campground.htm, read 2026-11-30): 'Campsites are typically available from mid-March through October 31'; 'All campsites in South Campground require reservations ... First-come, first-served sites are not available'; Winter Closure 2026-10-23..2027-03-14; 'Vehicle length limits for each site are provided in the site details on recreation.gov'; fee 'Standard Campsites' $35; flush toilets year round, potable water and dump station seasonal, showers none; phone 435-772-3256; point 37.20374,-112.98419",
+    "Esri World Imagery around the B loop (2026-11-30): the Virgin River is a ~15-20 m channel; the nearest drive-in sites (B17-B19, B44) sit ~60 m+ back across the Pa'rus Trail and riparian brush"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 106, "max_rig_ft": 57,
+                 "note": "104 of the drive-in sites take RVs or trailers, 103 of them 23 ft or longer; there are also 18 walk-to tent sites."},
+      "source": "recreation.gov catalog for 272266 (106 STANDARD NONELECTRIC + 18 WALK TO; RV/Trailer max_length up to 57), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "potable_water": true, "dump": true, "showers": false, "laundry": false},
+      "source": "recreation.gov 272266 description + notice 'No Shower or Laundry Facilities'; NPS campground data (flush toilets, potable water seasonal, dump station seasonal), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "recreation.gov 272266 ('There are no hook-ups in this campground'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"opens": "03-15", "closes": "10-31", "note": "Opens in mid-March; the exact date moves a few days each year."},
+      "source": "NPS campground data ('typically available from mid-March through October 31'; Winter Closure 2026-10-23 to 2027-03-14) + recreation.gov 2027 peak season from 2027-03-12, read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "window_opens_days": 14, "fcfs": "never", "max_stay_nights": 14,
+                 "note": "Sites open for booking 14 days before arrival, and a stay may run two days past that window. Every site needs a reservation; the primary occupant shows photo ID at check-in."},
+      "source": "recreation.gov 272266 rules (reservationWindow 14 Days, maxConsecutiveStay 14) + overview ('available up to 14 days before your arrival and may extend up to two days beyond') + NPS ('First-come, first-served sites are not available'), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "checked": "2026-11"},
+      "source": "recreation.gov 272266 rates (STANDARD NONELECTRIC $35, 2026 and 2027) + NPS fee 'Standard Campsites' $35, read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Zion National Park campground half a mile inside the South Entrance at Springdale, between the visitor center and the nature center, with the Watchman, Archeology and Pa'rus trails and the canyon shuttle a short walk away. Vehicles over 35 ft 9 in, 11 ft 4 in tall or 7 ft 10 in wide cannot use the Zion-Mount Carmel tunnel road and must come and go through Springdale. --Claude",
+  "summary": "rec.gov facility/rates/catalog + NPS campground data + imagery. 106 drive-in sites (104 RV, up to 57 ft) + 18 walk-to tent; no hookups; flush toilets, water, dump, no showers; mid-March to Oct 31; reservation-only, 14-day rolling window; $35. Pin moves ~317 m to the site centroid. The note's '13-ft height max' has no source and is dropped.",
+  "flags": [
+    "PIN MOVE: stored 37.20120,-112.98660 -> 37.20323,-112.98409 (centroid of 123 site points; ~317 m). NPS's own point 37.20374,-112.98419 agrees within ~60 m.",
+    "SITE COUNT: stored 117 -> 106 drive-in (+18 walk-to tent sites; 124 total per NPS and the catalog).",
+    "NOTE: the stored 'no length limit but 13-ft height max' has no source - rec.gov gives per-site lengths up to 57 ft (NPS's summary says 40) and no height limit at the campground. The real limit is the SR-9 tunnel (35'9\" long / 11'4\" tall / 7'10\" wide); a rig over that, which can include a 23-ft rig with mirrors over 7'10\", needs the South Entrance route from Springdale, which is the campground's own entrance anyway.",
+    "POLICY ROW federal: window 180 -> 14 days (NPS rolling window); fcfs never; max stay 14.",
+    "WATERFRONT: not waterfront kept. The Virgin River is ~15-20 m wide (creekside at most) and the nearest drive-in sites are ~60 m+ back across the Pa'rus Trail; catalog Proximity to Water N/A everywhere.",
+    "STATUS: open seasonally; Winter Closure 2026-10-23 to 2027-03-14 is the normal season close, not a status. PHONE 435-772-3256 matches. WEBSITE fine (the nps.gov page renders its content from the NPS API).",
+    "ENTRANCE: Zion charges a separate park entrance fee (rec.gov notice; the federal:nps row covers it)."
+  ]
+}
