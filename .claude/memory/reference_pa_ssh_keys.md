@@ -17,8 +17,10 @@ command="/usr/bin/rrsync -ro /home/shadetreesoftware/campgrounds",restrict  ssh-
 ```
 
 - `~/.ssh/pa_deploy_ed25519` → runs `pa-deploy-remote.sh` (in the repo) and nothing else.
-  It accepts exactly `status`, `deploy`, `deploy-no-reload` via `$SSH_ORIGINAL_COMMAND`
-  and refuses anything else. Used by `./deploy-to-pa.sh`.
+  It accepts exactly `status`, `reconcile`, `deploy`, `deploy-no-reload` and (since 2026-11-30, AWH
+  approved) `put-plan <slug> <sha256|new>` via `$SSH_ORIGINAL_COMMAND`, and refuses anything else.
+  `put-plan` is its only write: one plan JSON from stdin into `trip_data/trip_plans/`, hash-guarded.
+  Used by `./deploy-to-pa.sh` and `./plan-pa.sh push`.
 - `~/.ssh/pa_sync_ed25519` → `rrsync -ro`, i.e. read-only under the repo dir. Used by
   `./sync-from-pa.sh`, whose **remote paths are relative to that root** (`$PA_HOST:/trip_data/`).
 

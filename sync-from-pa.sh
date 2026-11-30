@@ -208,7 +208,19 @@ if [ $DO_DATA -eq 1 ]; then
   # are written and uploaded, PA holds the authoritative copy, and this is the
   # path by which it comes home. backup.sh carries it too, for the machine that
   # never talks to PA.
+  #
+  # trip_plans/ is plan-pa.sh's, not this script's (AWH 2026-11-30): a plain
+  # rsync would overwrite an unpushed local plan edit with PA's older copy, and
+  # --delete would remove every plan PA doesn't have. plan-pa.sh pulls with a
+  # hash check that refuses both. The research caches below are local-only by
+  # nature (RV Life per-state pulls, the RIDB campsite catalog fetched with the
+  # API key, the Good Sam directory, rec.gov rates, FS fees): PA never has them,
+  # so --delete used to wipe ~33 MB that takes hours to re-fetch. Excluding a
+  # path also protects it from --delete.
   pull trip_data trip_data \
+    --exclude 'trip_plans/' \
+    --exclude 'rvlife_*.json' --exclude 'ridb_campsites.json' --exclude 'ridb_gap_cache.json' \
+    --exclude 'goodsam_parks.json' --exclude 'recgov_rates.json' --exclude 'fs_fees.json' \
     --exclude 'secret_key' --exclude 'dev_cert.*' --exclude '__pycache__/' \
     --exclude 'models/' --exclude 'geonames/' --exclude 'place_context.json' \
     --exclude '*.corrupt-*' --exclude '*.tmp' --exclude 'forecast_cache.sqlite*'

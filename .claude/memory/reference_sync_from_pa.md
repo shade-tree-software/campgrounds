@@ -39,6 +39,7 @@ no `/home/...` prefix). The old `PA_PW`-in-`.env` + `pa-ask-pass.sh` askpass pat
   invalidate local logins and spread a production secret. Also skips `.thumbs/`
   (regenerated on demand, large) and `.trash/`.
 - **No `--delete` by default**, so a local-only file is never silently removed.
+- **`--delete` spares local-only data since 2026-11-30:** `trip_plans/` (owned by `plan-pa.sh`) and the research caches (`rvlife_*.json`, `ridb_campsites.json`, `ridb_gap_cache.json`, `goodsam_parks.json`, `recgov_rates.json`, `fs_fees.json`) are excluded. Before that, a `--delete` run would have wiped them (~33 MB, hours to re-fetch). A NEW local-only cache under trip_data/ must be added to the excludes.
 
 **Bug fixed 2026-07-20 (preflight must NOT decide "up to date"):** the space preflight
 prices only file TRANSFERS (bytes to send), not DELETIONS, and returns empty on a

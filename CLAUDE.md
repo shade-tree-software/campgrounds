@@ -266,7 +266,8 @@ Single mobile breakpoint at `max-width: 700px`; trips map has an extra `max-widt
 
 - The dev runner serves HTTPS with a persistent self-signed cert at `trip_data/dev_cert.{crt,key}` (geolocation needs a secure origin); `--http` falls back. PA handles TLS itself.
 - `backup.sh` / `restore.sh` bundle and restore the gitignored data (never `campgrounds.json`, which travels by git); `sync-from-pa.sh` is the usual incremental path. **Stop the app before restoring.**
-- `./deploy-to-pa.sh` = `git pull` on PA + touch the ekko WSGI file — **the reload is not optional**. SSH to PA is key-only via two restricted keys (forced-command deploy, read-only rrsync); a new machine gets its OWN keys, appended with `>>`.
+- `./deploy-to-pa.sh` = `git pull` on PA + touch the ekko WSGI file — **the reload is not optional**. SSH to PA is key-only via two restricted keys (forced-command deploy + `put-plan`, read-only rrsync); a new machine gets its OWN keys, appended with `>>`.
+- `./plan-pa.sh status|pull|push` moves the gitignored trip plans to and from PA (hash-guarded both ways; uploads go through the deploy key's `put-plan` command, its only write). `sync-from-pa.sh` skips `trip_plans/` and the local research caches, so `--delete` no longer removes them.
 - `./capture-pa-edits.sh` brings live admin-UI edits on PA down, commits, pushes, reconciles and deploys; it refuses when both sides could be right (deploy first, then capture).
 - **The one real hazard:** `campgrounds.json` and `roadside.json` are tracked in git AND written by the live admin UI, so PA's tree is legitimately dirty and those edits exist nowhere else. Bring them **down**; never `git checkout --` on PA, and never auto-roll-back with `git reset --hard`.
 

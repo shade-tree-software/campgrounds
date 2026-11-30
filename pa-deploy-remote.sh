@@ -9,7 +9,8 @@
 # this instead, handing the client's request over in $SSH_ORIGINAL_COMMAND. So
 # the key cannot run arbitrary commands: `ssh -i deploy_key pa 'rm -rf ~/photo_uploads'`
 # lands here, matches nothing in the case below, and is refused. That is the whole
-# point of the key — it can redeploy, and it can do nothing else. `restrict` adds
+# point of the key — it can redeploy and upload a trip plan (put-plan, below),
+# and it can do nothing else. `restrict` adds
 # no port/agent/X11 forwarding and no PTY.
 #
 # Keep this allowlist SMALL and keep every branch free of client-supplied data:
@@ -71,8 +72,63 @@ case "${SSH_ORIGINAL_COMMAND:-deploy}" in
     fi
     git log --oneline -1
     ;;
+  put-plan\ *)
+    # Upload one trip plan (AWH 2026-11-30): `put-plan <slug> <expect>` with the
+    # plan's JSON on stdin, written to trip_data/trip_plans/<slug>.json. Driven
+    # by plan-pa.sh. This widens the key from "redeploy" to "redeploy, and write
+    # plan files in that one gitignored folder" — nothing else.
+    #
+    # Client data reaches only three places, none of them a shell: `read`
+    # splits the words (no eval, no globbing), both words must match strict
+    # patterns before use, and the body is bytes on stdin that python only
+    # parses as JSON. The slug pattern is the app's own (trip_plans.SLUG_RE),
+    # so it can hold no '/', no '..' and no leading dot.
+    #
+    # <expect> guards against overwriting an edit made on PA since the client
+    # last pulled: the sha256 of the copy the client started from, or `new` for
+    # a plan PA must not already have. Anything else, or a mismatch, refuses.
+    read -r _cmd slug expect extra <<<"$SSH_ORIGINAL_COMMAND"
+    if [ -n "${extra:-}" ] \
+       || ! [[ "${slug:-}" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,80}$ ]] \
+       || ! [[ "${expect:-}" =~ ^([0-9a-f]{64}|new)$ ]]; then
+      echo "refused: usage put-plan <slug> <sha256|new>" >&2
+      exit 2
+    fi
+    dir="$REPO/trip_data/trip_plans"
+    mkdir -p "$dir"
+    target="$dir/$slug.json"
+    if [ -e "$target" ]; then
+      have="$(sha256sum "$target" | cut -d' ' -f1)"
+    else
+      have=new
+    fi
+    if [ "$have" != "$expect" ]; then
+      echo "refused: PA's copy of $slug changed since your last pull (PA has ${have:0:12}, you started from ${expect:0:12}); pull it again" >&2
+      exit 3
+    fi
+    tmp="$(mktemp "$dir/.upload.XXXXXX")"
+    trap 'rm -f "$tmp"' EXIT
+    # 2 MB cap: a 28-day plan is ~20 KB. One byte over the cap means truncated.
+    head -c 2000001 >"$tmp"
+    if [ "$(stat -c %s "$tmp")" -gt 2000000 ]; then
+      echo "refused: plan larger than 2 MB" >&2
+      exit 2
+    fi
+    if ! python3 -I -c '
+import json, sys
+plan = json.load(open(sys.argv[1], encoding="utf-8"))
+assert isinstance(plan, dict) and isinstance(plan.get("stops"), list)
+' "$tmp" 2>/dev/null; then
+      echo "refused: not a plan (JSON object with a stops list)" >&2
+      exit 2
+    fi
+    chmod 644 "$tmp"
+    mv -f "$tmp" "$target"
+    trap - EXIT
+    echo "uploaded: $slug.json sha256=$(sha256sum "$target" | cut -d' ' -f1)"
+    ;;
   *)
-    echo "refused: this key may only run 'status', 'reconcile', 'deploy' or 'deploy-no-reload'" >&2
+    echo "refused: this key may only run 'status', 'reconcile', 'deploy', 'deploy-no-reload' or 'put-plan'" >&2
     exit 2
     ;;
 esac
