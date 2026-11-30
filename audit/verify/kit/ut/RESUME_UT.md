@@ -8,7 +8,7 @@ Standing rulings carried from CA (also in lessons.txt / memory): 22-ft limit pas
 
 ## RESUME HERE
 
-STARTED 2026-11-29 (CA complete, pushed + deployed). Next id 15797. QUEUE COMPLETE 2026-11-30 (p3-697..727). LEADS STAGE: CA lead 2 Big River re-run first (AWH ruling 1), then UT leads 1-21 of audit/verify/leads/ut_leads.txt, one agent at a time (prompt = scratchpad ut_lead_template.txt with {NUM}/{SLUG}; apply with add_results.py --apply). Lead 21 Bear River: resolve against 10058 East Fork Bear River first. Then AZ.
+STARTED 2026-11-29 (CA complete, pushed + deployed). Next id 15798. QUEUE COMPLETE 2026-11-30 (p3-697..727). LEADS STAGE: (CA lead 2 Big River added as 15797 2026-11-30), then UT leads 1-21 of audit/verify/leads/ut_leads.txt, one agent at a time (prompt = scratchpad ut_lead_template.txt with {NUM}/{SLUG}; apply with add_results.py --apply). Lead 21 Bear River: resolve against 10058 East Fork Bear River first. Then AZ.
 
 To restart in a new session (repo root; S = the session scratchpad dir; ONE agent at a time; AWH says when to stop):
 
