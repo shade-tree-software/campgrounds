@@ -58,3 +58,4 @@ Batches applied:
 - p3-722 (2026-11-30): 11 applied, 0 drops; 13227 kept on rec.gov 35-ft spurs vs FS 20-ft line (caveat); 10033 -> lakefront, 10037 -> not, 9960 -> riverview; pins 10033/10037; phones 10033/9960/10037/9964/9941; 13227 policy_ref.
 - p3-723 (2026-11-30): 11 applied, 0 drops; 13707 Red Banks kept (uniform rec.gov 20-ft read as placeholder; ask); 9961 -> pond, 10089/14692 -> creekside, 10083 -> not; pins 9909/9961; 7 phones; websites 14707/14692/13707.
 - p3-724 (2026-11-30): 10 applied, drop 14690 Starlight (no motorhomes); 10014 closed to 2027-12-30 + not waterfront; 9953 4WD caveat North/Equestrian only; 5 phones.
+- p3-725 (2026-11-30): 11 applied, 0 drops; 10049 Stillwater -> creekside; phones 10049/10040/10013/13702/10020/9888; 9977 Tinney Flat kept with a Santaquin Canyon road caveat; UT leads 20-21 (Hayden Fork, Bear River) + 10058 possible mis-pin.

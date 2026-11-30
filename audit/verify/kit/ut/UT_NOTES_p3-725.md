@@ -1,0 +1,12 @@
+# p3-725 notes
+- 13229 Stateline: done. lakeview kept (037-041 behind boat-ramp road, full pool 45-60 m); rec.gov after_cutoff 120/4d; dump conflict; season 05-29..09-13
+- 10049 Stillwater: riverfront -> creekside (011/015/016/018, channel ~20 m); count 22; season 05-22..09-19; phone ''->385-273-1100
+- 10040 Sulphur: not wf kept (lead creekside 010 ~22 m); count 21; water conflict; season 05-22..09-19; phone ''->385-273-1100
+- 13702 Superbowl: FCFS confirmed, no lengths posted (borderline fit kept, unchanged); BLM page unpublished; phone ''->435-587-1500
+- 13230 Swaseys: riverfront KEPT (07-11, 25-31 m over open beach, ~3 m above); year-round; FCFS; phone ok
+- 10020 Swift Creek: no rec.gov -> FCFS/none/14; season May-Sep; fit caveat; phone ''->435-789-1181 (SO)
+- 10013 Tanners Flat: only upper loop on rec.gov, 4 RV sites 28-33 ft (borderline keep); no water; season 05-15..09-20; max stay 7; phone ''->385-273-1100
+- 9888 Te-Ah: max_rig 24->116; season 05-22..09-07; some_sites; phone ''->801-226-3564
+- 13706 Temple Mtn Townsite: FCFS year-round; max 60->55; OHV side flag; add BLM website
+- 9998 Timpooneke: SR-92 30 ft cap passes; 10 RV sites 30 ft; water conflict; season 05-22..10-11; max stay 7
+- 9977 Tinney Flat: DROP-CANDIDATE wording 'not recommended for large RVs and trailers' (recommend keep, caveat); count 10->15; no water; season 05-08..10-11; max 16
