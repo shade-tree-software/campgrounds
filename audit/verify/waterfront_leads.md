@@ -1741,3 +1741,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - (p3-702, UT 2026-11-30) 9944 Big Bend riverfront -> riverview (pads ~9 m above the river, tamarisk belt).
 - (p3-703, UT 2026-11-30) 10116 Starvation Mountain View not -> lakeview (MO07-MO20 ~65 m, 15 m above); 10126 Echo Dry Hollow lakefront kept (003D/006D 10-16 m); lead 3 Starvation Beach likely lakefront.
 - (p3-704, UT 2026-11-30) 9997 Dinosaur Green River riverfront -> riverview (willow belt, no site photo shows water); 10070 Lucerne lakeview kept (pads 6-7 m above full pool).
+- (p3-705, UT 2026-11-30) 10110 Palisade not -> lakeview (Arapeen 30-35 m but across the day-use swim beach; lakefront proposed, held down); 10155 Sand Island not -> riverview (bank heights unknown); 10138 Minersville lakefront kept; leads 8/10 Rockport Riverside/Crandall Cove carry rec tags.

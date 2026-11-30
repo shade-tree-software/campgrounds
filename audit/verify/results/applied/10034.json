@@ -1,0 +1,63 @@
+{
+  "id": 10034,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/mirror-lake-campground (curl 200, 2026-11-30): 'Season 6/22 - 9/20'; 'unpaved campground with no hook-ups'; 'Campsites 65-79 are equipped for equestrian use (horses, mules, lamas) hitching rails and feeding boxes'; 'operated by a Concessionaire'; 'Restrictions: ATVs and motorized boats are prohibited'; Restrooms 'Vault'; 'Potable water is available at this site'; Kamas office (435) 783-4338; lat/long 40.703092,-110.893501; alerts list shows nothing for this campground (Lake Speed Order only)",
+    "https://www.recreation.gov/api/camps/campgrounds/233730 (description, notices, rules) + /rates, read 2026-11-30: 'several single and double campsites'; 'Equestrian sites are available on a separate loop'; 'Many sites have partial lake views'; 'Vault toilets, drinking water and trash collection are provided'; 'Roads and parking spurs are dirt'; elevation 10,400 ft; notices '2-night minimum stay on weekends; 3-night minimum stay on holiday weekends', 'Extra Vehicle - $10 per vehicle/per day (paid on-site cash/check)', 'Max occupancy is 8 people per single site', 'For reservable sites, reservations must be made at least 5 days in advance', and 'There is no water available on site; bring all water needed'; rules reservationWindow 4 Months, reservationCutOff 4, maxConsecutiveStay 7, hasTaxes 1; rates PeakSTANDARD NONELECTRIC $27.70 (double $55.40, triple $82.20), 2026 peak 07-03..09-08 with First-come seasons 06-26..07-02 and 09-09..09-19, 2027 peak 06-26..09-20; phone 'KAMAS RANGER DISTRICT 435-783-4338 OR UTAH RECREATION COMPANY 385-273-1100'",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:233730 (77 units: loops A 24, B 14, C 16, D 9, HORS 14; 63 STANDARD NONELECTRIC RV/Tent/Trailer, 1 Pickup Camper/Tent, 13 EQUESTRIAN; Max Vehicle Length 19-74 ft, 75 of 77 at 23 ft+; 10 pull-through; all gravel; 13 sites tagged 'Lakefront' (B 040-045, A 047, D 048-053); site centroid 40.70248,-110.88484), read 2026-11-30",
+    "Esri World Imagery with the catalog points (500 m and 260 m frames, viewed 2026-11-30) + rec.gov site photos for 041, 044, 045 (viewed)"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 77, "max_rig_ft": 74, "pull_through": true,
+                 "note": "Loops A-D hold 64 general sites (one 19 ft and one 21 ft, the rest 23-74 ft); equestrian sites 65-79 sit on their own loop."},
+      "source": "recreation.gov 233730 catalog (77 units, loops, Max Vehicle Length, Driveway Entry) + FS page (equestrian sites 65-79), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "FS page ('unpaved campground with no hook-ups') + rec.gov catalog (every site NONELECTRIC), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": true,
+                 "note": "The Forest Service and the recreation.gov description list drinking water; one recreation.gov notice says there is none on site and to bring all water."},
+      "source": "FS page ('Restrooms: Vault', 'Potable water is available at this site') + rec.gov description ('Vault toilets, drinking water and trash collection are provided') and notice ('There is no water available on site'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "06-22", "closes": "09-20"},
+      "source": "FS page ('Season 6/22 - 9/20') + rec.gov rate seasons (2026 06-26..09-19, 2027 06-26..09-20), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/233730",
+                 "window_opens_days": 120,
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+                 "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+                 "max_stay_nights": 7,
+                 "note": "Sites book on recreation.gov up to four months ahead and until four days out (a notice says five). In 2026 the first and last week of the season were first-come only; the 2027 rate table is reservable for the whole season."},
+      "source": "rec.gov rules (reservationWindow 4 Months, reservationCutOff 4, maxConsecutiveStay 7) + notices (weekend/holiday minimums, '5 days in advance') + rate seasons (2026 First-come 06-26..07-02 and 09-09..09-19), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 27.7, "nightly_high": 27.7, "currency": "USD", "checked": "2026-11",
+                 "extra_vehicle": {"amount": 10, "per": "night"},
+                 "extra_person": {"max_people": 8},
+                 "note": "Single sites; double sites $55.40 and a triple $82.20. Tax included."},
+      "source": "recreation.gov 233730 rates (PeakSTANDARD NONELECTRIC $27.70, u46 $55.40, u70 $82.20, 2026-2028; hasTaxes) + notices ('Extra Vehicle - $10 per vehicle/per day', 'Max occupancy is 8 people per single site'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Uinta-Wasatch-Cache NF campground at 10,400 ft beside Mirror Lake on the Mirror Lake Scenic Byway (SR-150), run by a concessionaire. White fir forest with partial shade; dirt/gravel roads and spurs. Equestrian sites 65-79 are on their own loop with hitching rails. Motorized boats and ATVs are prohibited; a nature trail circles the lake and High Uintas Wilderness trails start nearby. --Claude",
+  "summary": "FS page + rec.gov (description, notices, rules, rates, 77-unit catalog) + imagery + site photos. 77 units (64 general in loops A-D, 13 equestrian on a separate loop), max 74 ft, no hookups, vault + water; $27.70 single; season 6/22-9/20; 4-month window, 4-day cutoff, 7-night max, 2/3-night weekend/holiday minimums. WATERFRONT LEAD: lakeview for B-loop sites 041-045 (not waterfront stored). Pin OK (180 m).",
+  "flags": [
+    "WATERFRONT LEAD (upgrade not waterfront -> lakeview, for the reviewer): rec.gov tags 13 sites 'Lakefront' (040-045, 047, 048-053). Plotted on Esri imagery: B-loop sites 044 (40.70359,-110.88512, 30 ft) and 042 (40.70379,-110.88511, 30 ft) are ~40-50 m from the east shore of the cove south of the peninsula, with a belt of conifers and the gravel lakeside nature trail between; 041 (40.70396,-110.88515, 40 ft) and 040 (60 ft) ~65-70 m across a marshy meadow; the D-loop 'Lakefront' sites 048-053 are ~110 m+ from the lake through dense forest. Not on-water (trees + trail, no open apron). The official rec.gov photo of site 044 shows the lake through the trees, and the description says 'Many sites have partial lake views' - a filtered view from named, nightly-sold RV sites (040-045), which meets the *view rule.",
+    "HORSES: equestrian sites 65-79 are a separate loop ('HORS' in the catalog; 'Equestrian sites are available on a separate loop') - horse camp beside the general loops, not mixed: keep.",
+    "WATER CONFLICT: FS page and rec.gov description/amenities say potable water; a rec.gov notice says 'There is no water available on site; bring all water needed for your stay including drinking water'. potable_water written true from the FS page with the conflict in facilities.note.",
+    "PHONE '' -> 435-783-4338 (Heber-Kamas RD Kamas office, FS page and rec.gov) or the concessionaire 385-273-1100 (Utah Recreation Company, rec.gov contact). WEBSITE fine.",
+    "PIN: stored 40.70087,-110.88551 is ~180 m from the catalog centroid 40.70248,-110.88484 - under 250 m, no move needed.",
+    "STATUS: FS page shows the off-season 'Site Closed' banner only; no closure alert for the campground (open next season).",
+    "POLICY ROW (federal:usfs / federal): rec.gov window here is 4 months (row 180 days) - written per entry."
+  ]
+}

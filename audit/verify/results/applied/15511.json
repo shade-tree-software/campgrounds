@@ -1,0 +1,55 @@
+{
+  "id": 15511,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://koa.com/campgrounds/moab/ (plain curl 403; read in the headless browser with the full Chrome/131 UA under flock, 2026-11-30): 'Open from March through November'; 'Pull-Thru or Back-In RV Sites. Max pull thru is 80 feet'; amenities '50 Max Amp', \"80' Max Length\", 'Pool (3/20 - 10/15)', RV Sites, Tent Sites; 'Wi-Fi, a general store, campsites with showers and 24-hour laundry'; hot tub, KampK9 park; recreation list includes '4-Wheeling' and 'ATV Riding' (area activities); 'Reserve: 1-435-241-7890'",
+    "https://koa.com/campgrounds/moab/reserve/ via koa.py in the same browser (RV, 2 adults, 23-ft motorhome, no slide-outs, no Rewards purchase), 2026-11-30: 2027-03-16 one night - Back In 30/20 A water/electric $70.00, Pull Thru 30/20 A full hookups $75.00, Back In 30/20 A full hookups $80.00, Pull Thru 50/30 A full hookups up to 35 ft $100.00 / up to 75 ft $110.00, KOA Patio $145.00, Patio Paw Pen $155.00; Back In No Hookups (not compatible with a motorhome); 2027-07-13 - $96.00 to $177.00 on the same types; 2027-11-16 - 'Sorry, the latest date you can make a reservation for is 11/8/2027.'",
+    "Google Maps (gm.py under flock, 2026-11-30): 'Moab KOA Holiday' 4.3 (2,015 reviews), 3225 S Hwy 191, Moab, +1 435-241-7890, koa.com/campgrounds/moab/",
+    "audit/price_research/gateways.py 38.52348,-109.49659 -> Arches NP (15 km); Canyonlands NP (29 km)"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "koa.com/campgrounds/moab/ ('50 Max Amp', full-hookup RV sites) + reserve step 2 (50/30 A full-hookup types), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"max_rig_ft": 80, "pull_through": true},
+      "source": "koa.com/campgrounds/moab/ ('Max pull thru is 80 feet', \"80' Max Length\") + reserve step 2 (Pull Thru types), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true, "camp_store": true, "wifi": true},
+      "source": "koa.com/campgrounds/moab/ ('Wi-Fi, a general store, campsites with showers and 24-hour laundry'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "03-01", "closes": "11-30",
+                 "note": "The operator says March through November; the 2027 booking calendar ends November 8."},
+      "source": "koa.com/campgrounds/moab/ ('Open from March through November') + reserve form ('the latest date you can make a reservation for is 11/8/2027'), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://koa.com/campgrounds/moab/reserve/"},
+      "source": "koa.com reserve form, read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 70, "nightly_high": 177, "currency": "USD", "checked": "2026-11",
+                 "note": "Before tax. March 2027 RV nights run $70 (back-in water/electric) to $155; mid-July $96 to $177."},
+      "source": "koa.com reserve step 2 quotes for 2027-03-16 and 2027-07-13 (RV, 2 adults, 23-ft motorhome), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "KOA Holiday on US-191 about 4 mi south of downtown Moab, with views of the red rock and La Sal Mountains. Back-in and pull-through RV sites (50/30-amp full-hookup and 30/20-amp water/electric), tent sites and cabins; pool and hot tub open late March to mid-October. --Claude",
+  "summary": "koa.com page + reserve form in the headless browser (curl 403), Google Maps, gateways.py. 50 A full hookups, 80-ft max, pull-throughs; open March-November (2027 bookings end Nov 8). Cheapest RV night $70 (March weekday, W/E back-in); summer $96-177. Over the $50 gate - PASSES on the gateway rule (Arches NP 15 km). Google 4.3 (2,015).",
+  "flags": [
+    "PRICE GATE: cheapest RV night a 23-ft motorhome can book is $70 (2027-03-16, back-in 30/20 A water/electric), summer peak $96-177 - over US$50. Passes on gateways.py: Arches NP 15 km (Canyonlands NP 29 km). Not a Good Sam Park (stored false; not re-checked). KOA Rewards is a paid membership (10% off) - not needed for the pass.",
+    "REVIEWS: Google 4.3 with 2,015 reviews (over 4.0, so no automatic drop); under ~4.5 while passing only via the gateway rule - for the reviewer's judgment, no drop proposed.",
+    "STATUS: open (operating, off-season now; reopens in March). 2027 booking calendar runs to 11/8/2027.",
+    "OHV: the KOA recreation list includes '4-Wheeling' and 'ATV Riding' as area activities; a general resort campground, not an OHV staging park - flag only.",
+    "PHONE 435-241-7890 matches the KOA page and Google. WEBSITE koa.com/campgrounds/moab/ fine (bot-walled to curl, live in a browser).",
+    "PIN: stored 38.52348,-109.49659 vs Google 38.52387,-109.49636 (~50 m) - fine.",
+    "UNREAD: site count (not stated on the page); nightly share is moot (an ordinary transient KOA)."
+  ]
+}

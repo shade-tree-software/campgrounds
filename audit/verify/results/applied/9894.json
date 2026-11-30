@@ -1,0 +1,57 @@
+{
+  "id": 9894,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.nps.gov/brca/planyourvisit/campgrounds.htm (curl 200, 2026-11-30): 'North campground (open year-round)'; 'Loop A & B now open for 2026 Season. Reservation only.'; 'Non-Peak Season, January 1 - May 16, 2026 (Loop A open year round, Loop B open March 25, 2026): Up to 6-month advance reservations via Recreation.gov'; Peak May 17 - October 4 and October 5 - December 31 the same; check out by 11:30 a.m.; RVs '$30 per site per night'; Senior/Access pass 50% off; campground phone 435-834-4771; 'vehicles over 23 ft (7 m) are restricted from parking in the Bryce Amphitheater during shuttle hours'",
+    "NPS alerts API (developer.nps.gov alerts?parkCode=brca, 2026-11-30): 'Dump Station Closed for Season - The dump station has closed due to early freezing temperatures ... Drinking fountains are also in the process of being winterized'; a trail closure; nothing closing the campground",
+    "https://www.recreation.gov/api/camps/campgrounds/234058 (description, notices, rules, rates) read 2026-11-30: 'very popular year-round site with paved roads, paved spurs in A and B loops ... flush toilets and drinking water'; 'laundry and shower facilities are available at the general store nearby'; notices 'There are no electric, water, or sewer hookups at any campsite. Potable water is available throughout the campground. A dump station is open mid-May through mid-October (weather depending) and there is no fee for registered campers', 'A 6 person maximum capacity is enforced', 'No trailers or RVs are allowed in Loops C and D ... tent campers and small camper vans only', 'Generators are only permitted in Loops A & B. Generator hours: 8 a.m. to 10 a.m and 6 p.m. to 8 p.m.'; rules maxConsecutiveStay 14, maxStay 30 days each year, reservationCutOff 0; rates $30 RV/tent all seasons 2026-2028; phone 435-834-5322",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:234058 (98 units: Loop A 30 + Loop B 21 RV NONELECTRIC, Loops C/D 47 tent-only; A/B Max Vehicle Length 18-99 ft, 45 of 51 at 23 ft+, none pull-through; A/B centroid 37.63825,-112.16734), read 2026-11-30"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 98, "max_rig_ft": 99, "pull_through": false,
+                 "note": "Loops A and B hold the 51 RV sites (18-99 ft, most 24 ft or more); loops C and D are tent and small-camper-van only."},
+      "source": "recreation.gov 234058 catalog (loops, types, Max Vehicle Length, Driveway Entry) + notice ('No trailers or RVs are allowed in Loops C and D'), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "rec.gov notice ('There are no electric, water, or sewer hookups at any campsite'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "potable_water": true, "dump": true,
+                 "note": "The free dump station opens mid-May to mid-October, weather permitting. Showers and laundry are at the general store nearby."},
+      "source": "rec.gov description + notice ('Potable water is available throughout the campground. A dump station is open mid-May through mid-October (weather depending) and there is no fee for registered campers'; 'laundry and shower facilities are available at the general store nearby'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true,
+                 "note": "Loop A stays open all winter; loop B opened March 25 in 2026."},
+      "source": "nps.gov/brca campgrounds page ('North campground (open year-round)'; 'Loop A open year round, Loop B open March 25, 2026'), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/234058",
+                 "window_opens_days": 180, "fcfs": "never", "max_stay_nights": 14,
+                 "note": "Reservation only, up to six months ahead and on the day itself; no more than 30 nights a year."},
+      "source": "nps.gov/brca ('Reservation only', 'Up to 6-month advance reservations via Recreation.gov') + rec.gov rules (reservationCutOff 0, maxConsecutiveStay 14, maxStay 30 days each year), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026-11",
+                 "extra_person": {"max_people": 6}},
+      "source": "nps.gov/brca ('RVs $30 per site per night') + rec.gov rates ($30 all seasons 2026-2028) + notice ('A 6 person maximum capacity is enforced'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Bryce Canyon NP campground in ponderosa pine beside the visitor center, a short walk to Sunrise Point and the rim trail; the park shuttle stops at the visitor center mid-April to mid-October. RV loops A and B have paved spurs and allow generators at set morning and evening hours; one RV per site. --Claude",
+  "summary": "NPS campgrounds page + NPS alerts + rec.gov (notices, rules, rates, 98-unit catalog). 51 RV sites in loops A/B (18-99 ft, no pull-throughs), 47 tent; no hookups; flush toilets, water, seasonal free dump; year-round (loop A); reservation only, 6-month window, same-day, 14-night max; $30. Pin OK (~190 m).",
+  "flags": [
+    "PHONE '' -> 435-834-4771 (campground phone, nps.gov/brca campgrounds page); rec.gov lists 435-834-5322 (park line). WEBSITE fine (campgrounds.htm 200).",
+    "STATUS: open (loop A year-round). NPS alert 2026-11: dump station closed for the season and drinking fountains being winterized - seasonal, not a closure.",
+    "PIN: stored 37.63790,-112.16950 is ~190 m W of the A/B site centroid 37.63825,-112.16734 - under 250 m, no move.",
+    "RIG: 6 of the 51 RV sites are under 23 ft (18, 20, 20, 20, 22, 22 ft) - fine for the entry. NPS restricts vehicles over 23 ft from Bryce Amphitheater parking during shuttle hours (park-wide, not the campground).",
+    "POLICY ROW (federal:nps): consistent - 6-month window; no FCFS ('Reservation only')."
+  ]
+}

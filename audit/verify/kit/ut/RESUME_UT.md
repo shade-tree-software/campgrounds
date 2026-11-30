@@ -36,3 +36,4 @@ Batches applied:
 - p3-702 (2026-11-30): 9 applied, 2 drops (9872 Black Rock Road, 14685 Beaver Canyon); 9944 renamed + riverview; phones 10082/10118/10161; UT lead 2 Upper Big Bend.
 - p3-703 (2026-11-30): 11 applied, 0 drops; 9898 reopened; 10116 -> lakeview; 10101 pin 330 m; phones 10126/10159; 10159 FS website + policy_ref; UT leads 3-5 (Starvation Beach/Indian Bay/Rabbit Gulch West).
 - p3-704 (2026-11-30): 11 applied, 0 drops; 9997 -> riverview; pins 9993 (350 m), 10070 (380 m); phones 9952/10041/10001; 10149 long-stay caveat added by me.
+- p3-705 (2026-11-30): 10 applied, 1 drop (10160 Red Ledge); 10110 + 10155 raised to views; pin 10138 (2.3 km); phones 10138/10034/9894/9895/10124; websites 10155 (rec.gov individual listing), 10138 (Rec1); UT leads 6-11 (Sand Hollow x2, Rockport splits x4).

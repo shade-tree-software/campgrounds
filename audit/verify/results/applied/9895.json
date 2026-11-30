@@ -1,0 +1,58 @@
+{
+  "id": 9895,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.fs.usda.gov/r04/dixie/recreation/panguitch-lake-north-campground (curl 200, 2026-11-30): 'The lake is located 1/2 mile from the campground'; 'Some single sites are available on a first come, first served basis'; '39 campsites ... 8 double sites ... 3 group sites'; 'Drinking water', 'Flush toilets', 'Dump station'; 'Seasons of Use: Late May - Mid September'; 'OHV/ATV use prohibited in the campground'; 'Maximum length of stay: 14 days'; Cedar City RD 435-865-3700; lat/long 37.701341,-112.655886; Dixie alerts page lists no closure for this campground",
+    "https://www.recreation.gov/api/camps/campgrounds/232080 (description, notices, rules, rates) read 2026-11-30: 'located on both the north side and the south side of the highway ... The south side is strictly for tent camping (no reservations)'; 'flush toilets and drinking water. There are no hook-ups ... fill your tanks at the dumpstation just east of the campground'; 'The campground road and parking spurs are paved'; 'lies on a hillside about a quarter-mile above the lake'; notices 'No showers, electricity or hookups', 'A daily fee will be charged ... for extra vehicles', 'Depending on weather conditions, the campground may be open for walk-in camping by May 14; after September 30, the south loop only will remain open for dry camping until the snow falls'; rules reservationCutOff 4, maxStay 14 nights rolling 30 days, minHolidayWeekendStay 3; rates PeakSTANDARD NONELECTRIC $30, double $60, group $92 / $66; peak 2026 05-22..09-14, 2027 05-28..09-06; customer service 801-226-3564 (concessionaire)",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:232080 (67 units: North loop 46 standard (31 reservable, 15 first-come) + 1 tent; South loop 17 tent-only; 3 group; North standard Max Vehicle Length 28-60 ft, 11 pull-through; North centroid 37.70228,-112.65765), read 2026-11-30"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 46, "max_rig_ft": 60, "pull_through": true,
+                 "note": "The north loop holds the RV sites (28-60 ft, paved spurs), 15 of them first-come; the tent-only south loop across SR-143 is not counted."},
+      "source": "recreation.gov 232080 catalog (NORT loop 46 STANDARD NONELECTRIC, 31 reservable; Max Vehicle Length; Driveway Entry) + description ('The south side is strictly for tent camping'), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "rec.gov notice ('No showers, electricity or hookups available at this campground'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"potable_water": true, "flush_toilets": true, "dump": true, "showers": false},
+      "source": "FS page ('Drinking water', 'Flush toilets', 'Dump station') + rec.gov description and notice ('No showers'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-22", "closes": "09-14",
+                 "note": "2026 dates; the 2027 season runs May 28 - September 6. Walk-in camping may start by May 14."},
+      "source": "FS page ('Late May - Mid September') + rec.gov peak seasons (2026 05-22..09-14, 2027 05-28..09-06) + notice ('may be open for walk-in camping by May 14'), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/232080",
+                 "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+                 "fcfs": "some_sites",
+                 "min_stay": [{"nights": 3, "applies": "holiday"}],
+                 "max_stay_nights": 14},
+      "source": "rec.gov rules (reservationCutOff 4, maxStay 14, minHolidayWeekendStay 3) + catalog (15 North sites not reservable) + FS page ('Some single sites are available on a first come, first served basis'), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026-11",
+                 "note": "Single sites; doubles $60. Extra vehicles pay a daily fee on site."},
+      "source": "recreation.gov 232080 rates (PeakSTANDARD NONELECTRIC $30, u34 double $60, 2026-2028) + notice ('A daily fee will be charged ... for extra vehicles'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Dixie NF campground in ponderosa pine on a hillside about a quarter mile above Panguitch Lake, on SR-143 14 mi southwest of Panguitch. Paved roads and spurs; the dump station is just east of the campground. OHVs may not be ridden in or out of the campground and must be trailered, though the Markagunt OHV trail system starts nearby. --Claude",
+  "summary": "FS page + Dixie alerts + rec.gov (description, notices, rules, rates, 67-unit catalog). North loop 46 RV sites (28-60 ft, 11 pull-through, 15 FCFS); no hookups; water, flush toilets, dump; late May - mid Sept; 4-day cutoff, 3-night holiday minimum, 14-night max; $30. Not waterfront (quarter mile above the lake) - stored value right. Pin OK.",
+  "flags": [
+    "PHONE '' -> 435-865-3700 (Cedar City Ranger District, FS page); the concessionaire's rec.gov customer-service line is 801-226-3564. WEBSITE fine.",
+    "SPLIT/SCOPE: rec.gov facility 232080 also covers the South loop across SR-143 (17 tent-only, first-come) - tent-only, not an entry; counts exclude it.",
+    "OHV: the campground bans OHV riding ('all OHV's must be trailered'); the Markagunt OHV system is nearby - a general campground, flag only.",
+    "STATUS: open seasonally (closed for winter now); no closure alert.",
+    "PIN: stored 37.70290,-112.65700 ~90 m from the North-loop centroid 37.70228,-112.65765 - fine.",
+    "POLICY ROW federal: no reservationWindow rule on rec.gov here (row's 180 days stands)."
+  ]
+}

@@ -1,0 +1,12 @@
+# p3-705 notes
+- 10034 Mirror Lake: done; 77 units, lakeview lead (B 040-045), phone '' -> 435-783-4338
+- 10138 Minersville: done; pin move 2.3 km to 38.2190,-112.8283; lakefront kept (west row 21-29); phone -> 435-421-4824
+- 15511 Moab KOA: done; $70 Mar low, $177 summer high; gateway Arches 15 km; Google 4.3/2015
+- 9894 North Bryce: done; phone '' -> 435-834-4771; reservation only
+- 10110 Palisade: done; lakefront upgrade candidate Arapeen PA15-21; 69 sites
+- 9895 Panguitch Lake North: done; phone '' -> 435-865-3700; 46 RV sites
+- 9899 Red Canyon: done; FCFS, 37 sites, showers $2.50
+- 10160 Red Ledge: done; drop candidate (long-term residents, weekly/monthly only >33ft); website dead
+- 10155 Sand Island: done; CLOSED since 2026-10-26 flood; riverview upgrade candidate; website 251941->10214711
+- 10124 Rockport: done; closed ~1 month from early Nov 2026 (bridge); lakeview confirmed; 4 split candidates; phone ''->435-336-2241
+- 10095 Sand Hollow Westside: done; 46 FHU; lakeview stands; leads Lakeview + Sandpit campgrounds
