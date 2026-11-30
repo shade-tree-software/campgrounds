@@ -1,0 +1,12 @@
+# UT p3-701 notes
+- 9931 Williams Bottom: DONE (FCFS 17, $20, 'tents and small trailers' flag w/ 23ft+38ft reviews, max_rig cleared)
+- 9926 Willow Flat: DONE (rendered NPS page; $15, 28 ft, rename flag)
+- 9914 Windwhistle: DONE (catalog 22-40ft, phone)
+- 10128 Bridger Bay: DONE. 59 RV units (24 prim + 35 W/E 50A), 30/40, year-round, lakeview kept (pads 7 m above 4212 line ~80 m; water ~950 m). Phone 801-725-9263.
+- 10127 White Rock Bay: DONE. 8 sites WRB13-20, season 03-01..11-30 from RA calendar, $40/2 veh; horse sites 13-14 flagged; not waterfront.
+- 9881 Baker Dam: DONE. 18 res-only, 15 RV 28-46, $12/$24, yr-round, phone 435-688-3200.
+- 10177 Ballard: DONE. 55 FHU PT, 44.79 / winter 29.77, phone booking, G 4.5/379, ATV flag.
+- 10157 Bauer's: DONE. 22 RV (20 FHU+2 W/E), $45/$51 flat via GS GraphQL (gsq.py), G 4.5/268, Zion 26 km.
+- 10135 Cisco: DONE. lakefront kept (strip 5933 ft, full pool 35-40 m over sand). fees 20/30.
+- 10133 Rendezvous: DONE. lakeview kept (55-70 m to full pool). pin move ~590 m to 41.84580,-111.34250. fees 40/55. season 05-01..10-23.
+- 10163 Bear Paw: DONE. $50/day, 15A, sites 3-10 4WD Required (7 OK), lakeview kept.

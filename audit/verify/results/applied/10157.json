@@ -1,0 +1,52 @@
+{
+ "id": 10157,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.bauersrv.com/ammenities (read 2026-11-30): 'We have have 20 RV sites and more than enough tent sites'; 'Full Hook-Ups / 14 Pull-Thrus / 6 Back-Ins / 30/50 amp Service / Large Rig Accommodations / Clean Restrooms and Showers / Laundry Facility / Free WiFi'; 'Multiple Shaded Tent spots'",
+  "https://www.bauersrv.com/contact (read 2026-11-30): 'We actually prefer to talk and make reservations over the phone ... if talking on the phone isn't your thing ... go to: https://reserve.campgroundbooking.com/bauers-canyon-ranch-park'; 90 West Center Street, Glendale; 'Tel: 1.435.648.2564'",
+  "Good Sam booking engine (reserve.campgroundreservations.com, gs_central_id 940000366; public GraphQL guestReservationSiteTypes, 2 adults, 1 vehicle, Class C 23 ft; read 2026-11-30): for 1-night stays on 2026-12-09, 2027-01-13, 2027-03-10, 2027-04-14, 2027-07-14 and 2027-10-20 the same three RV types: 'Back In Full Hookup' 6 sites, length 44, 30A/50A, daily_rate 5100 (cents); 'Pull Through Full Hookup' 14 sites, length 45, daily_rate 5100; 'Water & Electic Back-In' 2 sites, length 45, sewer false, daily_rate 4500; totals with tax $58.46 / $51.70; campground settings 'open_now': true, working dates 2026-01-01 to 2026-12-31; policy: 'If a guest is staying a month or longer, the rugs must be picked up during the day.'",
+  "Google Maps 'Bauers Canyon Ranch RV Park' (read 2026-11-30 via gm.py): 4.5 stars, 268 reviews, phone +1 435-648-2564, 90 W Center St, Glendale, at 37.31833,-112.59861",
+  "audit/price_research/gateways.py 37.31798,-112.59892 (run 2026-11-30): 'Zion NP (national park, 26 km)'",
+  "Esri World Imagery at the pin (read 2026-11-30): gravel pull-through rows among orchard trees on the north side of Center St, just west of US-89; no water nearby"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 22, "max_rig_ft": 45, "pull_through": true, "note": "20 full-hookup sites (14 pull-through, 6 back-in) and 2 water/electric back-ins, plus shaded tent sites."},
+   "source": "Good Sam booking engine site types (6 Back In Full Hookup, length 44; 14 Pull Through Full Hookup, length 45; 2 Water & Electic Back-In, length 45) + bauersrv.com amenities ('20 RV sites ... 14 Pull-Thrus / 6 Back-Ins'), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "bauersrv.com amenities ('Full Hook-Ups', '30/50 amp Service') + booking engine (electrical 30A/50A, water and sewer on the full-hookup types), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": true},
+   "source": "bauersrv.com amenities ('Clean Restrooms and Showers', 'Laundry Facility', 'Free WiFi'), read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "Good Sam booking engine (bookable on 1-night quotes in December 2026, January and March 2027; 'open_now': true) + Google listing, read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://reserve.campgroundbooking.com/bauers-canyon-ranch-park", "note": "The owners prefer reservations by phone; online booking is through Good Sam's reservation site."},
+   "source": "bauersrv.com contact page ('We actually prefer to talk and make reservations over the phone ... go to: https://reserve.campgroundbooking.com/bauers-canyon-ranch-park') + the engine answering with site types and prices, read 2026-11-30",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 45, "nightly_high": 51, "currency": "USD", "checked": "2026-11", "note": "Full hookups $51 a night, water and electric $45, before tax; the same rate in every month checked."},
+   "source": "Good Sam booking engine 1-night quotes for Dec 2026, Jan, Mar, Apr, Jul and Oct 2027 (daily_rate 5100 full hookup, 4500 water & electric), read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Owner-run RV park on a family ranch at 90 W Center St in Glendale, just off US-89 about 20 mi from Zion's east entrance; gravel sites among the orchard trees. --Claude",
+ "summary": "Operator site + Good Sam engine quotes (6 dates) + Google + gateways + imagery. Count 20 -> 22 (20 FHU + 2 W/E), max 65 -> 45 (engine type lengths), added rates $45 W/E / $51 FHU flat all year, laundry/flush, booking operator (Good Sam engine; phone preferred). Google 4.5/268. Price passes ($45 W/E tier; Zion gateway 26 km; GS 10% takes FHU to $45.90).",
+ "flags": [
+  "PRICE: cheapest RV night $45 + tax (2 water/electric back-ins, length 45); full hookups $51 + tax, identical on every date checked (Dec 2026 - Oct 2027). Passes: the $45 tier is under $50; gateways.py finds Zion NP at 26 km; the stored Good Sam discount would also take $51 to $45.90.",
+  "LONG-STAY TESTS: no minimum stay; nothing discourages nightly guests (the engine sells single nights, all 20-21 sites open on midweek dates); not 55+; RV sites are the main business. Monthly stays exist (policy: 'If a guest is staying a month or longer, the rugs must be picked up'), but imagery shows touring rigs, not a permanent-unit field. Google 4.5 (268 reviews).",
+  "SITES: max_rig_ft 65 -> 45: the stored 65 came from a directory; the engine gives 44-45 ft for every RV type.",
+  "PIN (no move needed): stored 37.31798,-112.59892 is on Center St at the park entrance, ~40 m south of the site rows (Google 37.31833,-112.59861)."
+ ]
+}
