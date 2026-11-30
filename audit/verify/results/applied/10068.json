@@ -1,0 +1,74 @@
+{
+ "id": 10068,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232025 (2026-11-30): 'several single and two double campsites ... Two accessible sites are available, both with cement parking spurs and site pads. All other sites have gravel surfaces. Some sites have partial lake views. Drinking water, vault toilets and trash collection are provided ... A camp host is located on-site. A dump station is located about half a mile away, across the road from Stateline.'; 'elevation of 9,400 feet'; notices 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends', 'For reservable sites, reservations must be made at least 5 days in advance', 'Extra Vehicle - $10 per vehicle, per day (paid on-site cash/check)', 'pack it in, pack it out'; rules maxConsecutiveStay 14, reservationWindow 4 Months, reservationCutOff 4, minHolidayWeekendStay 3 (softAny), scanAndPay 1; amenities 'Drinking Water (peak season)', Vault Toilets, Host",
+  "https://www.recreation.gov/api/camps/campgrounds/232025/rates (2026-11-30): 2027 Peak Season 06-12..09-01 single $23.27, double $51.02; First-come, First-served Season 2026-05-22..06-11, 2026-09-09..09-12, 2027-09-02..09-13 single $23.54, double $51.60",
+  "recreation.gov campsite catalog 232025 (catx.py, 2026-11-30): 29 sites 001-030 (no 013), all site-specific reservable; 28 singles + double 020; RV/Trailer max 25-95 ft (024 25 ft, 017 26 ft, 016 29 ft; 018/019/020/023 55-95 ft); centroid 40.96462,-110.38817",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/bridger-lake-campground (2026-11-30): 'Operating Dates 5/29-9/13'; 'This timbered campground is popular for the local fishing and is close to the lake with a boat ramp.'; 'operated by a Concessionaire'; '14 day stay limit'; 'Restrooms Vault'; Mountain View Ranger District Phone (307) 782-6555",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts (2026-11-30): no order naming Bridger Lake",
+  "Esri World_Imagery 600 m frame at 40.9650,-110.3895 with catalog site points (2026-11-30): loop runs N-S west of a marsh; Bridger Lake's open water lies SE, fringed by a ~40 m emergent reed belt; nearest sites 017/018/020 (~40.9638,-110.3884) and 026/027 (~40.9627,-110.3886) are ~50-60 m from the reed edge and ~90-105 m from open water through open lodgepole"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 23.27,
+    "nightly_high": 23.54,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {"included": 1, "amount": 10, "per": "night"},
+    "note": "Single sites $23.27 reserved in peak season, $23.54 first-come; the double site about $51."
+   },
+   "source": "recreation.gov 232025 rates (2027 Peak $23.27/$51.02; First-come season $23.54/$51.60) + notice ('Extra Vehicle - $10 per vehicle, per day'), read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 29,
+    "max_rig_ft": 95,
+    "note": "29 gravel sites (one double) in the recreation.gov catalog, taking RVs and trailers at 25 to 95 ft; two accessible sites have cement spurs."
+   },
+   "source": "recreation.gov campsite catalog 232025 (29 sites, RV max 25-95 ft) + facility description, read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov catalog 232025 (STANDARD/RV NONELECTRIC) + notice ('Hooking up to spigots ... is strictly prohibited'), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"potable_water": true, "vault_toilets": true, "dump": false},
+   "source": "recreation.gov 232025 ('Drinking water, vault toilets and trash collection are provided'; 'A dump station is located about half a mile away'), read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-29", "closes": "09-13"},
+   "source": "FS page ('Operating Dates 5/29-9/13') + recreation.gov 2027 seasons ending 09-13, read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "window_opens_days": 120,
+    "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+    "fcfs": "after_cutoff",
+    "max_stay_nights": 14,
+    "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+    "season": {"opens": "06-12", "closes": "09-01"},
+    "note": "Every site is reservable mid-June to the start of September; early and late season are first-come only, and sites unbooked inside the 5-day cutoff are claimed in person on arrival day (scan-and-pay). The weekend and holiday minimums come from the recreation.gov notice and may be relaxed for a same-day booking."
+   },
+   "source": "recreation.gov 232025 rules (reservationWindow 4 Months, reservationCutOff 4, maxConsecutiveStay 14, scanAndPay 1) + 2027 rate seasons + catalog (all 29 sites reservable) + notices, read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Forest Service campground at about 9,400 ft beside Bridger Lake on the north slope of the Uinta Mountains, reached from Mountain View, Wyoming, by county and forest gravel roads. Thin lodgepole, ponderosa and aspen with little shade; some sites have partial lake views across a reed fringe. Small boat ramp. A dump station is about half a mile away across the road from Stateline. Run by a concessionaire; pack out trash. --Claude",
+ "summary": "Fees 23.27-23.54 confirmed + extra vehicle; count 29 confirmed, max rig 95 added; hookups none; water/vault/dump-false confirmed; season 05-29..09-13 added; booking some_sites -> after_cutoff with 120-day window, 96 h cutoff, 14-night max, weekend minimums, booking season 06-12..09-01. Lakeview confirmed. Note cleaned.",
+ "flags": [
+  "WATERFRONT lakeview confirmed: open water is ~90-105 m from the nearest sites (017/018/020 ~40.9638,-110.3884; 026/027 ~40.9627,-110.3886) behind a ~40 m emergent reed belt; rec.gov 'Some sites have partial lake views'. All sites reservable by the night. Stored evidence stands, with one correction: the sites nearest the lake are 017-020 and 026-027 on the south loop, not 'RV sites 7-8' (007/008 sit on the north loop beside a marsh meadow, ~300 m from the lake).",
+  "BOOKING: stored fcfs some_sites -> after_cutoff: every catalog site is reservable; first-come only outside the peak season or inside the cutoff.",
+  "PHONE: stored 385-273-1100 is the concessionaire (rec.gov also gives Evanston-Mountain View RD 307-789-3194; FS page gives Mountain View RD (307) 782-6555). No change.",
+  "SHORT SITES: 024 (25 ft) and 017 (26 ft) are close to a 23-ft rig's length; most sites take 30-45 ft.",
+  "PIN: 157 m from the catalog centroid (stored pin sits on the south loop near site 022) - fine."
+ ]
+}

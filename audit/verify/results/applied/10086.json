@@ -1,0 +1,66 @@
+{
+ "id": 10086,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/247219 (2026-11-30): 'offers 10 single campsites. Each campsite is equipped with a fire ring and picnic table. This campground has vault restroom facilities.'; 'The Logan River flows past the campground'; notices 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends. 7 day stay limit', 'Trailers/Campers and RVs: Come with water tank filled', 'Extra Vehicle - $10 per vehicle, per day'; amenities Vault Toilets, Self Pay Station, Host (no drinking water listed); rules maxConsecutiveStay 7",
+  "https://www.recreation.gov/api/camps/campgrounds/247219/rates (2026-11-30): only 'First-come, First-served Season' rows - 2026-05-07..10-02 and 2027-05-09..10-04 at $23.10",
+  "recreation.gov campsite catalog 247219 (catx.py, 2026-11-30): 9 STANDARD NONELECTRIC sites 1-9 (site 3 double), every one 'Not Reservable', permitted RV 40 / Trailer 40 / Tent; site 2's longitude (-111.435250) is a catalog typo",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/bridger-campground (2026-11-30): 'No water available. All sites first come, first served. Open Dates- 5/8 -10/4'; 'operated by a Concessionaire'; '7 day stay limit'; 'Restrooms Flush'; 'Potable water is available at this site.'; Logan Ranger District Phone (435) 755-3620",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts (2026-11-30): Logan RD closures name Guinavah-Malibu, Dewitt Picnic Area, Wind Cave, Logan Cave, Gus Lind, Hatch Camp, Red Ryder - not Bridger",
+  "Esri World_Imagery 220 m frame at 41.7478,-111.7355 with catalog site points + USGS 3DEP EPQS (2026-11-30): Logan River ~10-12 m wide along the north and west edge under riparian brush; site 3 (41.748140,-111.735728, 1510.9 m) ~11 m from the edge (1510.2 m); site 1 (41.748132,-111.734999, 1511.7 m) ~13 m (1510.2 m); site 5 (41.747537,-111.736437, 1509.8 m) ~11 m (1508.7 m); site 4 ~21 m"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 23.1,
+    "nightly_high": 23.1,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}
+   },
+   "source": "recreation.gov 247219 rates (First-come, First-served Season 2026/2027 $23.10) + notice ('Extra Vehicle - $10 per vehicle, per day'), read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 9, "max_rig_ft": 40},
+   "source": "recreation.gov campsite catalog 247219 (sites 1-9, RV/Trailer 40 ft), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov catalog 247219 (STANDARD NONELECTRIC) + notice ('Hooking up to spigots or the power in the restrooms ... is strictly prohibited'), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true},
+   "source": "recreation.gov 247219 ('This campground has vault restroom facilities', amenity Vault Toilets), read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-08", "closes": "10-04"},
+   "source": "FS page ('Open Dates- 5/8 -10/4') + recreation.gov First-come season 2027-05-09..10-04, read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always",
+    "max_stay_nights": 7,
+    "note": "Every site is first-come, claimed in person on the day; recreation.gov lists the campground but takes no reservations."
+   },
+   "source": "FS page ('All sites first come, first served') + recreation.gov catalog (sites 1-9 all 'Not Reservable', rates only 'First-come, First-served Season') + 7-night limit, read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Forest Service campground beside the Logan River about 6 mi up Logan Canyon on US-89, at about 5,000 ft, under oak, maple, box elder and cottonwood. Run by a concessionaire. Arrive with a full water tank. --Claude",
+ "summary": "Booking reservable/some_sites -> false/fcfs always (all 9 catalog sites Not Reservable; FS 'All sites first come, first served'); fees 23.10 confirmed + extra vehicle; count 10 -> 9, max 40 ft added; season 05-08..10-04 added; 7-night max. WATERFRONT riverfront -> creekside (Logan River ~10-12 m). Note cleaned.",
+ "flags": [
+  "WATERFRONT riverfront -> creekside: the Logan River at the campground is ~10-12 m of open channel on Esri imagery (under the ~30 m bound). Sites 3 (41.748140,-111.735728), 1 (41.748132,-111.734999) and 5 (41.747537,-111.736437) sit ~11-13 m from the edge, 0.7-1.4 m above it on 3DEP, through riparian brush with no road between - an easy walk down; site 4 is ~21 m. All are first-come by the night (none reservable). Replacement evidence: 'rec.gov 247219 \"The Logan River flows past the campground\" + Esri 220 m frame with catalog site points: channel ~10-12 m (creek-size); sites 3, 1, 5 ~11-13 m from the edge, 0.7-1.4 m above it (3DEP) through brush -> creekside. --Claude'",
+  "SITES: rec.gov description says '10 single campsites' but the catalog has 9 (1-9, site 3 a double); count set to 9.",
+  "BOOKING: stored reservable true / some_sites -> false / always. The rec.gov weekend/holiday minimum notice is boilerplate on a campground with no reservable site, so no min_stay written.",
+  "WATER CONFLICT: FS 'Current Conditions: No water available' and rec.gov 'Come with water tank filled' (no drinking-water amenity) vs FS amenity block 'Potable water is available at this site' / 'typically has water'. potable_water left unset; the note says to arrive with a full tank.",
+  "RESTROOM CONFLICT: FS amenity 'Flush' vs rec.gov 'vault restroom facilities' - kept vault per rec.gov.",
+  "CATALOG TYPO: site 2 longitude -111.435250 (should be ~-111.7352); the 2821 m 'centroid' offset is that typo. Without it the centroid is ~41.7478,-111.7356, ~45 m from the stored pin - fine.",
+  "PHONE (435) 755-3620 matches the FS page; website OK."
+ ]
+}

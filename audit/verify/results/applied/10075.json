@@ -1,0 +1,77 @@
+{
+ "id": 10075,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10047013 (2026-11-30): 'This campground offers 7 single campsites and 1 double campsite, picnic tables, fire rings and vault restrooms. A host is not on-site but can be found at Magpie Campground (west) or South Fork Campground (east)'; 'situated among cottonwoods and willow ... The South Fork of the Ogden River runs alongside the campground'; notices 'Please bring your own drinking water This is a pack it in, pack it out facility', 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends', 'Trailers/Campers and RVs: Come with water tank filled', 'For reservable sites, reservations must be made at least 5 days in advance You must claim a FF site in person on the day you wish to check-in', 'Extra Vehicle - $10 per vehicle, per day (paid on-site cash/check)', 'Max occupancy is 8 people per single site', 'Gates open at 7am, Gates close at 10pm', 'Horses/Off-road vehicles are prohibited in the campground'; rules maxConsecutiveStay 7, reservationCutOff 4, reservationWindow 4 Months, scanAndPay 1, minWeekendStay 0 soft; amenities 'Drinking Water (peak season)', 'Vault Toilets'",
+  "https://www.recreation.gov/api/camps/campgrounds/10047013/rates (2026-11-30): 2027 Peak Season 05-16..09-08 single $27.48 / double $54.95; 2027 First-come seasons 05-08..05-15 and 09-09..09-14 single $27.48 / double $54.95",
+  "recreation.gov campsite catalog 10047013 (catx.py, 2026-11-30): 7 STANDARD NONELECTRIC sites, all reservable Site-Specific; 1-6 permit RV/Tent/Trailer at 28-40 ft (site 3 is the double, 40 ft), site 7 Tent only; Water Hookup No; centroid 41.27760,-111.65798 (stored pin 52 m off)",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/botts-campground (2026-11-30): 'Season 5/8-9/13'; 'on a curve along the South Fork of the Ogden River'; 'tubing down the South Fork Ogden River (a life jacket is required for all tubers)'; 'operated by a Concessionaire'; 'Restrooms Vault'; 'Potable water is available at this site.'",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts (2026-11-30): no order names Botts or SR-39 at the South Fork complex",
+  "Esri World Imagery at 41.2776,-111.6580 (220 m frame, and a 2.25x crop) with the catalog points (2026-11-30, rendered): South Fork channel ~15-18 m of water east of the loop; site 4 has open sandy ground to a ~5 m willow fringe at the bank; site 5 sits behind a thicker willow belt",
+  "USGS 3DEP (EPQS, 2026-11-30): site 4 (41.277549,-111.657784) 1600.1 m vs bank 41.27755,-111.657481 1598.7 m (~25 m, 1.4 m rise); site 5 (41.277731,-111.657750) 1600.0 m vs bank 41.27773,-111.657539 1599.0 m (~18 m); site 2 1599.7 m"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 27.48,
+    "nightly_high": 27.48,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {"included": 1, "amount": 10, "per": "night"},
+    "note": "$27.48 for a single site reserved or first-come; the double site (3) is $54.95. Extra vehicles $10 a day, cash or check on site."
+   },
+   "source": "recreation.gov 10047013 rates (2027 Peak and First-come seasons: single $27.48, double $54.95) + notice ('Extra Vehicle - $10 per vehicle, per day'), read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 7,
+    "max_rig_ft": 40,
+    "note": "Seven sites in the recreation.gov catalog, one a double; six take RVs and trailers at 28 to 40 ft and site 7 is tent-only."
+   },
+   "source": "recreation.gov campsite catalog 10047013 (7 sites; RV max length 28-40; site 7 Tent only), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov campsite catalog 10047013 (all STANDARD NONELECTRIC, Water Hookup No) + notice ('Hooking up to spigots or the power in the restrooms ... is strictly prohibited'), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true},
+   "source": "FS page ('Restrooms Vault') + recreation.gov 10047013 ('vault restrooms'), read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-08", "closes": "09-13"},
+   "source": "FS page ('Season 5/8-9/13') + recreation.gov 2027 rate seasons 05-08..09-14, read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "window_opens_days": 120,
+    "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+    "fcfs": "after_cutoff",
+    "max_stay_nights": 7,
+    "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+    "season": {"opens": "05-16", "closes": "09-08"},
+    "note": "Every site is reservable mid-May to early September; the first week of the season and the last week (early to mid-September) are first-come only, and sites unbooked inside the cutoff are claimed in person on arrival day (scan-and-pay). The weekend and holiday minimums come from the recreation.gov notice (its rule fields say 0) and may be relaxed for a same-day booking. The gate is closed 10 p.m. to 7 a.m."
+   },
+   "source": "recreation.gov 10047013 rules (reservationWindow 4 Months, reservationCutOff 4, maxConsecutiveStay 7, scanAndPay 1) + 2027 rate seasons + catalog (all 7 sites reservable) + notices, read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Small Forest Service campground on a bend of the South Fork Ogden River about 6 mi E of Huntsville on SR-39, among large old cottonwoods and willows; part of the South Fork recreation complex and run by a concessionaire, with the host at Magpie or South Fork campground. The river is popular for fishing and tubing (life jackets required for tubers). Arrive with the water tank filled; pack out trash. Bear country: store food and trash securely. --Claude",
+ "summary": "Fees 27.48 confirmed (+double $54.95, extra vehicle $10); count 8->7 (catalog), max 40 added; hookups none, vault toilets confirmed; season 05-08..09-13 added; booking rec.gov 120-day window, 4-day cutoff, fcfs some_sites->after_cutoff, 2/3-night weekend/holiday minimums, 7-night max; note cleaned. Waterfront riverfront -> creekside recommended (channel ~15-18 m).",
+ "flags": [
+  "WATERFRONT: stored 'riverfront' -> recommend 'creekside'. The South Fork Ogden River at Botts is ~15-18 m of water on Esri imagery - under the ~30 m line, creekside by size (same river as South Fork CG 10076, also recommended creekside in p3-715). The creekside value itself holds: site 4 (41.277549,-111.657784; RV/trailer 35 ft) has open sandy ground to a ~5 m willow fringe at the bank, ~25 m, pad 1600.1 m vs bank 1598.7 m (3DEP) - an easy walk down; site 5 (41.277731,-111.657750; 30 ft) is ~18 m from the bank behind a thicker willow belt. Both are reservable by the night. Replacement evidence: 'Esri + rec.gov catalog points + 3DEP (p3-716, 2026-11-30): South Fork Ogden River ~15-18 m wide at Botts (creekside by size); reservable RV sites 4 (~25 m over open sand and a thin willow fringe, 1.4 m rise) and 5 (~18 m behind willows) reach the bank by an easy walk.'",
+  "SITES: stored 8 (from the '7 single + 1 double' prose) -> 7 catalog units (sites 1-7; 3 is the double). Site 7 is tent-only.",
+  "BOOKING: stored fcfs 'some_sites' and the old note's 'Mix of reservable and FCFS sites' are wrong now: all 7 catalog sites are reservable; first-come only in the shoulder weeks and inside the cutoff.",
+  "WATER: FS page 'Potable water is available at this site' and rec.gov amenity 'Drinking Water (peak season)' vs rec.gov notice 'Please bring your own drinking water This is a pack it in, pack it out facility' - potable_water left unset (unknown).",
+  "PHONE: stored 385-405-7100 (Ogden Ranger District, as on the South Fork CG FS page); rec.gov lists the concessionaire 385-273-1100 and the older district 801-625-5112. No change.",
+  "discounts.military (derived, Good Sam directory) left alone - rec.gov is silent.",
+  "STATUS: no alert names Botts; open next season (05-08)."
+ ]
+}

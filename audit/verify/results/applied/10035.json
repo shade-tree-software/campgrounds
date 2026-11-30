@@ -1,0 +1,69 @@
+{
+ "id": 10035,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10047031 (2026-11-30): 'a beautiful high elevation campground with 20 single campsites. Vault restrooms are available'; 'situated adjacent to Butterfly Lake'; 'located just off the Mirror Lake Scenic Byway on the shores of its beautiful namesake lake at an elevation of 10,300 feet'; 'The lake is open only to non-motorized watercraft.'; notices 'No water available on site ; bring all of the water you will need for your stay including drinking water', '7 day stay limit', 'Extra Vehicle - $10 per vehicle, per day (paid on-site cash/check)', 'Horses/Off-road vehicles are prohibited in the campground'; rules maxConsecutiveStay 7; phone 385-273-1100; notice also gives Evanston/Mtn View District 307-789-3194",
+  "https://www.recreation.gov/api/camps/campgrounds/10047031/rates (2026-11-30): 2026 'First-come, First-served Season' 05-29..09-12 ($23.71 walk-in); 2027 'Peak Season' 05-29..09-13 and 2028 05-29..09-13 at $23.23",
+  "recreation.gov campsite catalog 10047031 (catx.py, 2026-11-30): sites 1-20, every one 'Not Reservable'; 19 permit RV 25 / Trailer 25 / Tent, site 4 tent only; centroid 40.72115,-110.86851",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/butterfly-campground-butterfly-lake (2026-11-30): 'Season opens May 30, 2025' (stale); 'This is an unpaved campground with no hook-ups. The nearest phone is 14 miles away.'; 'operated by a Concessionaire'; '7 day stay limit ATVs and motorized boats are prohibited.'; 'Restrooms Vault'; 'Potable water is not available at this site.'; FS point 40.720629,-110.866954; Evanston Ranger District Phone (307) 789-3194",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts (2026-11-30): Mirror Lake area standing orders (fee demo area, camping & vehicle order, lake speed order); nothing closes Butterfly",
+  "Esri World_Imagery 440 m frame at 40.7218,-110.8680 with catalog site points + USGS 3DEP EPQS (2026-11-30): the loops lie on the SOUTH shore of Butterfly Lake, WEST of SR-150; the stored pin (40.72280,-110.86560) is on the far (east) side of the highway in forest. Site 2 (40.721391,-110.866772, 3151.9 m) is ~30 m from the shore (40.721616,-110.866783, 3147.6 m) over open ground with scattered conifers; site 3 (40.721287,-110.867371, 3150.7 m) ~42 m from the shore (40.721659,-110.867478, 3147.8 m) across an open grassy apron; site 1 ~40 m (3153.0 vs 3148.6 m); sites 4 and 6 ~47-49 m behind a tree band"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 23.23,
+    "nightly_high": 23.71,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}
+   },
+   "source": "recreation.gov 10047031 rates (2027 Peak $23.23; 2026 first-come $23.71) + notice ('Extra Vehicle - $10 per vehicle, per day'), read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 20,
+    "max_rig_ft": 25,
+    "note": "20 single sites; 19 take RVs and trailers to 25 ft, one is tent-only."
+   },
+   "source": "recreation.gov campsite catalog 10047031 (sites 1-20; RV/Trailer 25 ft; site 4 Tent only), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "FS page ('no hook-ups') + recreation.gov STANDARD NONELECTRIC catalog, read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "FS page ('Restrooms Vault'; 'Potable water is not available at this site') + recreation.gov notice ('No water available on site'), read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-29", "closes": "09-13"},
+   "source": "recreation.gov 10047031 rate seasons (2026 05-29..09-12; 2027 05-29..09-13), read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always",
+    "max_stay_nights": 7,
+    "note": "Every site is first-come, claimed in person on the day; recreation.gov lists the campground but no site is reservable."
+   },
+   "source": "recreation.gov catalog (sites 1-20 all 'Not Reservable'; 2026 rate season 'First-come, First-served') + 7-night limit, read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Forest Service campground at about 10,300 ft on the south shore of Butterfly Lake, just off the Mirror Lake Scenic Byway (SR-150) in the High Uintas, among white fir. Unpaved roads and spurs. Run by a concessionaire. No drinking water; pack out trash. The lake is for non-motorized boats only. --Claude",
+ "summary": "Booking reservable/some_sites -> false/fcfs always (all 20 catalog sites Not Reservable); fees 23.23-23.71 + extra vehicle; count 20 confirmed, max rig 25 added; hookups/vault/no water confirmed; season 05-29..09-13 added. PIN MOVE 307 m (stored pin is across SR-150). WATERFRONT not waterfront -> lakefront candidate (sites 2, 3, 1 within ~30-42 m over open ground). Phone '' -> 385-273-1100. Note cleaned.",
+ "flags": [
+  "PIN MOVE (307 m): stored 40.72280,-110.86560 sits east of SR-150 in forest, across the highway from the campground. Target: catalog centroid 40.72115,-110.86851 (south-shore loops; FS point 40.720629,-110.866954 is the entrance).",
+  "WATERFRONT not waterfront -> lakefront (UPGRADE candidate): the stored evidence ('camp loop sits east of SR-150 with the road + forest between it and Butterfly Lake') was measured from the wrong pin. On Esri imagery the loops are on the lake's south shore west of the highway. Site 2 (40.721391,-110.866772) is ~30 m from the shore over open ground with scattered conifers, 4.4 m above the water on 3DEP (~15% average slope); site 3 (40.721287,-110.867371) is ~42 m across an open, unused grassy apron, 2.9 m above (~7%); site 1 (40.721251,-110.866609) ~40 m, 4.5 m above. All first-come by the night. Gentle slopes, no road or treeline between - walk-across, kayak test passes on slope though the rise exceeds 2 m. rec.gov: 'on the shores of its beautiful namesake lake'. If the reviewer reads the 3-4.5 m rise strictly, the fallback is lakeview (open sightline). Replacement evidence: 'Esri 440 m frame with rec.gov catalog points (2026-11-30): loops on Butterfly Lake's south shore west of SR-150; site 2 ~30 m from the shore over open ground (3DEP 3151.9 vs 3147.6 m, ~15%), site 3 ~42 m across an open grass apron (3150.7 vs 3147.8 m), site 1 ~40 m; first-come by the night -> lakefront. --Claude'",
+  "BOOKING: stored reservable true / some_sites -> false / always (catalog: all 'Not Reservable'; 2026 season was first-come). recreation.gov already carries 2027 and 2028 'Peak Season' rate rows at $23.23, which may mean reservations return for 2027 - re-check in spring.",
+  "PHONE: '' -> 385-273-1100 (concessionaire, recreation.gov facility phone); FS lists Evanston RD (307) 789-3194.",
+  "FIT: RV/Trailer limit 25 ft on every RV site - a 23-ft rig fits.",
+  "INCLUSION EVIDENCE says 'reservable + FCFS' - now first-come only; otherwise describes this campground."
+ ]
+}

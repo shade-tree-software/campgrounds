@@ -1,0 +1,74 @@
+{
+ "id": 13703,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233846 (2026-11-30): 'one group campsite that can accommodate groups of up to 30 people. Four single-family campsites are also available. Vault toilets are provided, but there is no drinking water or electricity. There are no garbage services ... Roads and parking spurs are dirt.'; 'Huntington Creek runs alongside the campground'; 'elevation of approximately 8,700 feet'; notices 'No drinking water available; please bring your own', 'Off-road vehicle use is prohibited within the campground'; rules maxConsecutiveStay 14, reservationCutOff 4; phone (435)384-2372",
+  "https://www.recreation.gov/api/camps/campgrounds/233846/rates (2026-11-30): Peak Season 2026-05-15..09-20 and 2027-05-15..09-20, family sites $5 (all sites on the same $5 template), group $50; First-come, First-served Season 2025-09-24..11-04 and 2026-10-14..12-31 at $5",
+  "recreation.gov campsite catalog 233846 (catx.py, 2026-11-30): family sites 1-6 (5 and 6 doubles) + group A; 1, 2, 3, 6 and A reservable, 4 and 5 'Not Reservable'; sites 3, 4, 5 permit RV/Trailer 25 ft, sites 1, 2, 6 RV with a 40-ft driveway and no length cap, group A 30 ft; centroid 39.54763,-111.16789 (31 m from the pin)",
+  "https://www.fs.usda.gov/r04/manti-lasal/recreation/bridges-campground (2026-11-30): 'Sites may be booked at Recreation.Gov through late September.'; 'Seasons of Use Mid-May - Late-September'; 'Reservations must be made at least four days in advance.'; 'Single Site: $5 per night (1 vehicle included per site) Double Site: $5 per night ... Group Site: $45 per night Additional Vehicle Fee: $10 per night'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; 'pack it in, pack it out'",
+  "Esri World_Imagery 220 m frame at 39.5478,-111.1678 with catalog site points (2026-11-30): sites 1-4 west of UT-31 under spruce, 5-6 east of the highway; Huntington Creek not visible under canopy"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 5,
+    "nightly_high": 5,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {"included": 1, "amount": 10, "per": "night"},
+    "note": "$5 a night for single and double sites alike."
+   },
+   "source": "FS page ('Single Site: $5 ... Double Site: $5 ... Additional Vehicle Fee: $10 per night') + recreation.gov 233846 rates ($5), read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 7,
+    "max_rig_ft": 40,
+    "note": "Six family sites (two doubles) and one group site; sites 3, 4 and 5 take RVs and trailers to 25 ft, sites 1, 2 and 6 have 40-ft dirt spurs."
+   },
+   "source": "recreation.gov campsite catalog 233846 (sites 1-6 + A, RV 25 ft on 3-5, 40-ft driveways on 1, 2, 6), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov 233846 ('no drinking water or electricity'; STANDARD NONELECTRIC), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "FS page ('Vault toilet(s)', 'Potable water is not available at this site') + recreation.gov notice, read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-15", "closes": "09-20"},
+   "source": "FS page ('Mid-May - Late-September') + recreation.gov Peak Season 05-15..09-20 (2026, 2027), read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "reserve_until": {"relative_to": "arrival", "offset_hours": -96},
+    "fcfs": "some_sites",
+    "max_stay_nights": 14,
+    "season": {"opens": "05-15", "closes": "09-20"},
+    "note": "Sites 1, 2, 3 and 6 and the group site are reservable to 4 days ahead, mid-May to late September; sites 4 and 5 are first-come."
+   },
+   "source": "recreation.gov 233846 catalog (1, 2, 3, 6, A reservable; 4, 5 Not Reservable) + rules (reservationCutOff 4, maxConsecutiveStay 14) + Peak Season dates; FS page ('Reservations must be made at least four days in advance'), read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Small Forest Service campground at about 8,700 ft in Huntington Canyon on the Huntington Canyon Scenic Byway (UT-31), at the mouth of Day Canyon, under spruce and aspen; sites lie on both sides of the highway. Dirt roads and spurs. No drinking water and no trash service: pack it out. Huntington Creek, a blue-ribbon trout stream, runs alongside, and the Left Fork of Huntington National Recreation Trail is nearby. --Claude",
+ "summary": "Fees $5 confirmed + extra vehicle $10; count 7 / max 40 confirmed; hookups none; vault/no water added; season 05-15..09-20 added; booking fcfs some_sites, 96 h cutoff, 14-night max added. Not waterfront kept. Note cleaned. Website add FS page; policy_ref missing.",
+ "flags": [
+  "POLICY ROW: entry carries no policy_ref, so it resolves to federal:UT (null) + federal. It is a Manti-La Sal NF campground - should carry policy_ref 'federal:usfs' like its neighbours.",
+  "WEBSITE: stored only https://www.recreation.gov/camping/campgrounds/233846 - add https://www.fs.usda.gov/r04/manti-lasal/recreation/bridges-campground (live, 2026-11-30).",
+  "PHONE: (435) 384-2372 matches recreation.gov - no change.",
+  "FEES: group site $45 on the FS page vs $50 on recreation.gov (group only; not written).",
+  "SEASON: recreation.gov also carries a 'First-come, First-served Season' into the fall (2025-09-24..11-04; 2026-10-14..12-31) at $5, but the FS page says 'Mid-May - Late-September'; season set to the FS dates.",
+  "SITES: rec.gov description still says 'Four single-family campsites'; the catalog has six (1-6).",
+  "WATERFRONT not waterfront kept: rec.gov says Huntington Creek 'runs alongside', but no site can be tied to the creek on imagery (canopy) - stays down.",
+  "PIN: 31 m from the catalog centroid - fine."
+ ]
+}

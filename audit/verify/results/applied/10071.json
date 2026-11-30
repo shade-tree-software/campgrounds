@@ -1,0 +1,69 @@
+{
+ "id": 10071,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233755 (2026-11-30): 'Picnic tables and campfire circles are provided, as are vault toilets'; 'set in an alpine basin high in the Wasatch Mountains at an elevation of 7,500 feet'; directions 'Continue 9 miles up steep, narrow, dirt-surfaced canyon road to the campground'; notices 'No water is available on site. Bring all need water including drinking water', 'There is a 2-night minimum stay on weekends; 3-night minimum stay on holiday weekends', 'Site access is a difficult, steep and winding dirt/gravel road; large vehicles, RVs/trailers over 24ft are not recommended', 'Group sites require reservations and must be made at least 5 days in advance. All other sites are FF FF sites must be claimed in person on that day', 'Extra Vehicle - $10 per vehicle, per day (paid on-site cash/check)', 'Max occupancy is 8 people per single site', 'Horses/Off-road vehicles are prohibited in the campground'; rules maxConsecutiveStay 7, reservationWindow 4 Months, reservationCutOff 4; phone 'SALT LAKE RANGER DISTRICT OFFICE 801-733-2660 OR UTAH RECREATION COMPANY 385-273-1100'",
+  "https://www.recreation.gov/api/camps/campgrounds/233755/rates (2026-11-30): 2027 Peak Season 06-26..09-14 single $21.29, double $42.58, group $97.59, day use $15",
+  "recreation.gov campsite catalog 233755 (catx.py, 2026-11-30) and the RIDB cache trip_data/ridb_campsites.json (fetched 2026-10-20): 29 STANDARD NONELECTRIC sites 1-29 (21, 25, 27 doubles), every one 'Not Reservable' and permitted equipment 'Tent' ONLY; one reservable GROUP site (RV/Tent/Trailer, 80 people); 5 day-use picnic sites; Max Vehicle Length 0 everywhere; centroid 40.97990,-111.80461 (stored pin 78 m off)",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/bountiful-peak-campground (2026-11-30): 'No water available. Season 6/26-9/13'; 'operated by a Concessionaire'; 'Located 8.1 miles up Farmington Canyon. This is a gravel, winding road, towing trailers over 24 ft' is not recommended.'; 'Restrooms Vault'; 'Potable water is not available at this site.'; 'Farmington Creek and several tributaries run through the area'; Salt Lake Ranger District Phone (801) 733-2660",
+  "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts (2026-11-30): Farmington Canyon Road fire-restriction and winter-camping orders only; no closure of the campground"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 21.29,
+    "nightly_high": 21.29,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {"included": 1, "amount": 10, "per": "night"},
+    "note": "$21.29 for a single site, $42.58 for a double, first-come and paid on arrival. Extra vehicles $10 a day, cash or check."
+   },
+   "source": "recreation.gov 233755 rates (2027 Peak Season single $21.29, double $42.58) + notice ('Extra Vehicle - $10 per vehicle, per day'), read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 29,
+    "note": "29 family sites (three doubles) plus one reservable group site; the recreation.gov catalog permits tents only on every family site."
+   },
+   "source": "recreation.gov campsite catalog 233755 (sites 1-29, equipment Tent only; GROUP RV/Tent/Trailer), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov catalog 233755 (STANDARD NONELECTRIC, Water Hookup No) + notice ('Hooking up to spigots or the power in the restrooms ... is strictly prohibited'), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "FS page ('Restrooms Vault', 'Potable water is not available at this site') + recreation.gov notice ('No water is available on site'), read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "06-26", "closes": "09-13"},
+   "source": "FS page ('Season 6/26-9/13') + recreation.gov 2027 Peak Season 06-26..09-14, read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always",
+    "max_stay_nights": 7,
+    "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+    "note": "Only the group site is reservable on recreation.gov (at least 5 days ahead); every family site is first-come, claimed in person on the day. The weekend and holiday minimums come from the recreation.gov notice and may be relaxed for a same-day stay."
+   },
+   "source": "recreation.gov 233755 notice ('Group sites require reservations ... All other sites are FF') + catalog (sites 1-29 Not Reservable) + rules (maxConsecutiveStay 7), read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Forest Service campground in an alpine basin at about 7,500 ft high above Farmington, among conifers and aspen, reached by about 8 mi of steep, narrow, winding gravel road up Farmington Canyon; the Forest Service says towing trailers over 24 ft is not recommended. Run by a concessionaire. No water: bring all drinking water and pack out trash. Off-road vehicles are not allowed in the campground. --Claude",
+ "summary": "DROP CANDIDATE: rec.gov catalog permits Tent only on all 29 family sites (only the group site takes RV/trailer). Fees 21.29 confirmed (+double, extra vehicle); count 29 added; hookups none; vault/no water confirmed; season 06-26..09-13 added; booking reservable true -> false, fcfs always (only the group site is reservable), 7-night max, weekend minimums; note rewritten (the 'several sites take RVs' claim is contradicted by the catalog).",
+ "flags": [
+  "DROP CANDIDATE (fit): the recreation.gov catalog permits ONLY 'Tent' on every one of the 29 family sites (1-29, all 'Not Reservable'); only the GROUP site (80 people) lists RV/Tent/Trailer. The RIDB cache fetched 2026-10-20 says the same. Max Vehicle Length is 0 everywhere. Same pattern as Spring 10084 (p3-700: a catalog permitting only tent equipment on every site is a drop regardless of RV boilerplate). Against it: the rec.gov notice addresses RVs ('Trailers/Campers and RVs: Come with water tank filled ... RVs/trailers over 24ft are not recommended') and the FS page only warns about towing over 24 ft - a 23-ft rig is under that wording. The stored note's 'several sites (e.g. 4, 16, 19, 21, 28) take RVs' has no source in the current catalog. Reviewer's call.",
+  "ACCESS: FS 'This is a gravel, winding road, towing trailers over 24 ft' is not recommended'; rec.gov 'Site access is a difficult, steep and winding dirt/gravel road; large vehicles, RVs/trailers over 24ft are not recommended'. A 23-ft rig is under the 24-ft figure, so on its own this is a caveat (kept in the note), not a drop.",
+  "BOOKING: stored reservable true (derived) -> false/fcfs always: only the group site is reservable; 'All other sites are FF'.",
+  "PHONE: stored 385-273-1100 is the concessionaire; FS page gives Salt Lake Ranger District (801) 733-2660. No change needed.",
+  "WATERFRONT: not waterfront confirmed (Farmington Creek tributaries 'run through the area' but no site is tied to them; the stored evidence line 'In-town/desert/no water body' is wrong in wording - it is an alpine basin - but the value stands).",
+  "PIN: 78 m from the catalog centroid - fine."
+ ]
+}

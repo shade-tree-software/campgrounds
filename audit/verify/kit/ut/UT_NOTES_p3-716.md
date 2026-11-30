@@ -1,0 +1,12 @@
+# p3-716 notes
+- 9976 done: TEMP CLOSED (fire rebuild, order to 2027-07-15), group+equestrian-only catalog flag, count 38
+- 10075 done: riverfront->creekside rec (15-18 m; sites 4,5), count 8->7, after_cutoff, season 05-08..09-13
+- 10071 done: DROP CANDIDATE tent-only catalog; reservable->false fcfs always; season 06-26..09-13
+- 10009 done: riverfront->creekside (~15-20 m channel); 2017 FS 'Maximum RV length 15 ft' fit flag; FCFS, May-Sep
+- 10086 done: riverfront->creekside (Logan ~10-12 m); all FCFS; count 9
+- 10068 done: lakeview confirmed (reed belt, ~90-105 m to water); after_cutoff; 14-night max
+- 13703 done: $5 confirmed; some_sites; policy_ref missing (federal:usfs); add FS website
+- 10047 done: lakeview confirmed (~210-220 m open meadow); $23 FS; FCFS; phone candidate 801-226-3564
+- 9956 done: FCFS scan&pay, year-round, 14 max; site-specific 4WD (20-21) quoted; BLM page via headless; phone 435-636-3600
+- 10035 done: PIN MOVE 307 m (across SR-150); lakefront upgrade candidate sites 2/3/1; FCFS all; phone ''->385-273-1100
+- 10065 done: FCFS confirmed, $20, 05-15..09-15; no fit restriction found; not waterfront

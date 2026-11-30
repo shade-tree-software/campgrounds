@@ -1,0 +1,67 @@
+{
+ "id": 9956,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10283369 (2026-11-30): 'Vault toilets are located at: Campsites 1-7 Campsites 18-21 The Buckhorn Pictograph Panel ... Swinging Bridge Campground Different sites are appropriate for different vehicles: RVs: all group sites; 1, 3, 8-11, 14, 17, 27, 30-32 Small trailers: all of the above plus 18, 19, 22-25, 28 Sites 20-21 are down a rough, narrow road with deep sand. High clearance and AWD/4WD required.'; directions 'This campground is located 15 miles from the nearest paved road. County roads in the San Rafael Swell are generally well-maintained but may be impassible for two-wheel drive vehicles in wet or icy conditions.'; notice 'The sizes and improvements of the campsites in Buckhorn Draw Campground vary ... BLM roads are infrequently maintained, and four wheel drive and high clearence are generally recommended if not required. Many parts of the Swell are prone to flash floods. Do not park or camp in washes.'; rates 'First-come, First-served Season' 2026-01-01..12-31 and 2027-01-01..12-31, standard $15, group $50",
+  "recreation.gov campsite catalog 10283369 (catx.py, 2026-11-30): 32 sites along ~10 km of Buckhorn Draw Road, all 'Not Reservable' (scan-and-pay); 25 standard + 7 group (04-07, 12, 16, 32)",
+  "https://www.blm.gov/visit/buckhorn-draw-dispersed-campground (plain curl 503, /visit/buckhorn-draw 403 'unexpected error'; read with the headless browser, full Chrome UA, 2026-11-30): 'There are many campsites along the nine miles of road between the canyon walls. The 26 individual sites are located along the Buckhorn Draw Road and are $15/night. There are 7 large group sites that are $50/night. You can pay using the fee envelopes or by using scan and pay through the recreation.gov app.'; 'Several vault toilets are located within the canyon. No electricity, water or sewer site hoo[kups]'; 'RVs: all group sites; 1, 3, 8-11, 14, 26, 29-31 Small trailers: all of the above plus 17-18, 22-25, 28 Sites 19-20 are down a rough, narrow road with deep sand. High clearance and AWD/4WD required.'; 'Stay Limit 14 days'; Price Field Office 435-636-3600"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 15,
+    "nightly_high": 15,
+    "currency": "USD",
+    "checked": "2026-11",
+    "note": "$15 for an individual site, paid by fee envelope or recreation.gov scan-and-pay."
+   },
+   "source": "BLM page ('Individual sites - $15/night') + recreation.gov 10283369 rates (2026/2027 standard $15), read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 32,
+    "note": "Numbered sites strung along about nine miles of Buckhorn Draw Road: RVs fit the group sites and a dozen individual sites, small trailers several more. Two sites need high clearance and 4WD."
+   },
+   "source": "recreation.gov catalog 10283369 (32 sites) + facility description and BLM page (RV / small-trailer site lists), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "BLM page ('No electricity, water or sewer site hoo[kups]'), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "BLM page ('Several vault toilets are located within the canyon. No electricity, water ...') + recreation.gov description, read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "recreation.gov 10283369 rates (First-come season 01-01..12-31 in 2026 and 2027); BLM page states no season, read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always",
+    "max_stay_nights": 14,
+    "note": "First-come only: pay by fee envelope or recreation.gov scan-and-pay on site."
+   },
+   "source": "recreation.gov catalog (all 32 sites 'Not Reservable') + BLM page ('fee envelopes or ... scan and pay'; 'Stay Limit 14 days'), read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "BLM designated campsites strung along about nine miles of Buckhorn Draw Road between sandstone canyon walls in the San Rafael Swell, from the top of the canyon down to the Swinging Bridge, past the Buckhorn pictograph panel. About 15 mi of county gravel road from pavement; the county roads may be impassable for two-wheel drive when wet or icy. Sites vary in size: RVs fit the group sites and sites 1, 3, 8-11, 14, 17, 27 and 30-32 (recreation.gov numbering), small trailers also 18, 19, 22-25 and 28; sites 20-21 are down a rough, sandy spur that needs high clearance and 4WD. Flash-flood country: never camp in the wash. --Claude",
+ "summary": "Fees $15 confirmed; count 32 confirmed; hookups none (sewer false added); vault/no water confirmed; season year-round added; booking reservable true -> false, fcfs always (scan-and-pay only), 14-night max. Not waterfront kept. Website add BLM page; phone '' -> 435-636-3600. Access quotes for reviewer.",
+ "flags": [
+  "ACCESS (reviewer's call, not a drop on my reading): the 4WD requirement is site-specific - rec.gov 'Sites 20-21 are down a rough, narrow road with deep sand. High clearance and AWD/4WD required.' (BLM numbers them 19-20). The campground road itself is Emery County road: 'County roads in the San Rafael Swell are generally well-maintained but may be impassible for two-wheel drive vehicles in wet or icy conditions.' The general rec.gov notice 'BLM roads are infrequently maintained, and four wheel drive and high clearence are generally recommended if not required' is about BLM roads in the Swell, not Buckhorn Draw Road. RVs are named for the group sites and 12 individual sites.",
+  "BOOKING: stored reservable true -> false / fcfs always: every catalog site is 'Not Reservable'; payment is fee envelope or scan-and-pay.",
+  "SITE NUMBERING: the BLM page and rec.gov disagree by one (BLM: 26 individual + 7 group = 33; RV sites '1, 3, 8-11, 14, 26, 29-31'; 4WD sites 19-20. rec.gov: 32 sites; RV '1, 3, 8-11, 14, 17, 27, 30-32'; 4WD 20-21). Count set to the catalog's 32; the note names rec.gov's numbering.",
+  "WEBSITE: stored only the recreation.gov link - add https://www.blm.gov/visit/buckhorn-draw-dispersed-campground (current BLM page; plain curl 503/403, read in the headless browser). blm.gov/visit/buckhorn-draw-campground (2023) is gone.",
+  "PHONE: '' -> 435-636-3600 (BLM Price Field Office, from the BLM page).",
+  "OHV: a general campground; the rec.gov page notes Cane Wash Road (technical OHV trails) is reachable from the draw - not an OHV staging camp. Flag only.",
+  "SPLIT CANDIDATE (for the reviewer; one rec.gov listing, so likely keep as one): clusters at the canyon top sites 1-7 (~39.1670,-110.7366), 8-11 (~39.1595,-110.7311), the middle 13-21 (~39.138,-110.705), 22-28 (~39.1225,-110.6905) and the bottom 29-32 near the Swinging Bridge (~39.0977,-110.6655), ~8 km end to end. The stored pin (39.12360,-110.69390) sits in the 22-28 cluster (~200 m from site 23), which includes RV site 27 - fine as a single pin. Catalog centroid 39.13859,-110.70693 is 2.0 km off only because the sites are linear.",
+  "WATERFRONT not waterfront kept (dry wash; the San Rafael River is ~2 km below sites 29-32 at the Swinging Bridge - entry 9953 covers that campground)."
+ ]
+}
