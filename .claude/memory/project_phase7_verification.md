@@ -8,7 +8,7 @@ metadata:
   modified: 2026-11-10T01:40:14.130Z
 ---
 
-**CA status (2026-11-29, AWH 'Pause when the current batches finish'):** queue complete through p3-696 (parallel agents, CA-only exception). Leads stage: lead 1 added as 15773; leads #2-35 in audit/verify/leads/ca_leads.txt remain, template audit/verify/leads/ca_lead_prompt_template.txt. Next id 15774. Unpushed since 4a3b90cb.
+**CA COMPLETE 2026-11-29:** queue p3-614..696 + leads 1-41 (adds 15773-15796), pushed + deployed. Next id 15797. Asks for AWH in audit/verify/asks.md. **UT STARTED 2026-11-29**: kit/ut/ (built from kit/ca/), RESUME at audit/verify/kit/ut/RESUME_UT.md, first batch p3-697, 340 queued; ONE agent at a time.
 
 **NEXT AFTER CALIFORNIA (AWH 2026-11-29):** when CA is complete (queue + leads stage), do **UT → AZ → NM → TX → OK → AR**, whole state by whole state, before anything the queue's own ranking would pick. **Why:** they are the states of AWH's planned fall Grand Canyon loop ([[project-trip-planner-feature]]), none had been touched, and 12 of the route's overnights are in them. **How to apply:** build each kit from kit/ca/ as CA was built from TN; recorded in kit/ca/RESUME_CA.md too. **Go-ahead given (AWH 2026-11-29): "When California is done, continue on with the next state."** So move straight from CA to UT, and on down the list, without stopping to ask; **Widened the same day: "You may continue running through all the remaining phase 7 states in succession unless told to stop."** After AR, keep going state by state through every phase-7 state still unverified (pick by the queue ranking), no go-ahead needed per state; still one agent at a time, and still present the open asks when AWH is ready.
 

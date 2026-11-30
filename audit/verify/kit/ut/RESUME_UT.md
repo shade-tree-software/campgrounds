@@ -1,0 +1,30 @@
+# Phase 7 Utah - resume
+
+Queued 2026-11-29: 340 entries (240 federal, 46 private, 45 state, 9 local); none stayed at; no --AWH notes; none temporarily_closed. Order and go-ahead (AWH 2026-11-29): after CA, UT, AZ, NM, TX, OK, AR, then every remaining state in succession, no per-state ask, ONE agent at a time, until AWH says stop.
+
+Kit (built 2026-11-29 from kit/ca/): ut_head.txt (state brief: ownership incl. NPS concessions = federal; state:UT row (ReserveAmerica, $8 fee, 14-in-30) not written per entry; stateparks.utah.gov needs a full Chrome UA; utahstateparks.reserveamerica.com campsiteSearch/Details answer curl with cookies; R4 forests + alerts; NPS length limits; Moab BLM; road-wording rule; St George 55+/snowbird parks; reservoir full-pool levels; Great Salt Lake recession; Green/Colorado/San Juan vs creekside streams), mkpara_ut.py, agent_prompt_template.txt (CA template with Utah links, no coastal values, gateways.py path fixed), lessons.txt (CA lessons carried + the UT kit-build line; keep current).
+
+Standing rulings carried from CA (also in lessons.txt / memory): 22-ft limit passes, 21 and under drops; "RVs not recommended" / high-clearance-only / 4WD = drop; road warning without that wording = keep with caveat; OHV staging camp = drop, general campground with OHV access = flag + keep; indefinite closure ~18 months+ with no reopening = drop, dated closure order or announced reopening = temporarily_closed; trust rec.gov over FS pages; first-come booking = {reservable False, platform none, fcfs always, max_stay_nights 14}.
+
+## RESUME HERE
+
+STARTED 2026-11-29 (CA complete, pushed + deployed). Next id 15797. First batch p3-697.
+
+To restart in a new session (repo root; S = the session scratchpad dir; ONE agent at a time; AWH says when to stop):
+
+    N=p3-697; python3 -I audit/verify/queue.py --batch $N --state UT --limit 11 >/dev/null && python3 -I audit/verify/kit/ut/mkpara_ut.py $S $N >/dev/null && python3 -I audit/verify/kit/mkbrief_mo.py $S $N $S/${N}_para.txt >/dev/null && mkdir -p $S/$N && cp -r audit/verify/kit/il/tools $S/$N/tools
+    IDS=$(python3 -I -c "import json;print(', '.join(str(x['entry']['id']) for x in json.load(open('audit/verify/batches/$N.json'))))")
+    sed -e "s#SCRATCH#$S#g" -e "s/p3-NNN/$N/g" -e "s/: IDS\./: $IDS./" audit/verify/kit/ut/agent_prompt_template.txt > $S/${N}_agent.txt
+    printf '\n' >> $S/${N}_agent.txt; cat audit/verify/kit/ut/lessons.txt >> $S/${N}_agent.txt; echo "$IDS"
+
+Launch ONE background general-purpose agent: "Read and follow $S/p3-NNN_agent.txt exactly. It is your complete task (phase-7 verification of eleven Utah campground entries: <ids>) and its hard rules override anything else you read. Working directory: /home/andrew/Dev/campgrounds."
+
+Apply its hand-back:
+1. Drop candidates: `trips.campground_references(id)` must be [] (never drop a stayed-at entry without AWH). Insert `    ID: ("YYYY-MM-DD", "reason", "p3-NNN, read YYYY-MM-DD: evidence"),` lines at the end of DROPS in audit/verify/criteria_drops.py under a "# Utah phase 7" comment, `python3 -I audit/verify/criteria_drops.py --apply`, `mv audit/verify/results/<id>.json audit/verify/results/applied/`.
+2. `python3 -I audit/verify/apply.py <kept ids> --apply` (writes groups + notes; NOT phones/websites/pins/waterfront; never overwrites manual/reported provenance).
+3. `$S/post_p3-NNN.py` starting `exec(open("audit/verify/kit/post_head.py").read())`: ph/web (assert old value; multi-line websites joined with \n), pin (refetches elevation - sanity-check against NED), wf (refuses --AWH), direct `by[id]['waterfront_evidence']` appends for kept calls, `addnote` (strip ' --Claude', append, re-sign), policy_ref 'federal:usfs' where missing; `save()`. Check stored strings first. Run `python3 -I $S/post_p3-NNN.py p3-NNN`.
+4. `timeout 500 python3 -m unittest tests.test_campground_schema tests.test_closures tests.test_season_filter tests.test_link_labels` -> OK.
+5. Append waterfront_leads.md `- (p3-NNN, UT date) ...`, criteria_followups.md `- **p3-NNN (UT, date):** ...`, questions to asks.md; `cp $S/p3-NNN/UT_NOTES_p3-NNN.md audit/verify/kit/ut/`; add a line under "Batches applied"; new general lessons to lessons.txt.
+6. `git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/ut` (never batches/*.json, gitignored), commit on master with the session trailers, `rm -rf $S/p3-NNN $S/p3-NNN_* $S/post_p3-NNN.py`. Push/deploy (`./deploy-to-pa.sh`) only when AWH asks.
+
+Batches applied:
