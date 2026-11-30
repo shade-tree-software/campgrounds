@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")/../../../.."
 : "${SCRATCH:?set SCRATCH to the session scratchpad dir}"
 python3 -I audit/verify/leads/add_results.py --apply | tail -2
-timeout 500 python3 -m unittest tests.test_campground_schema tests.test_closures tests.test_season_filter tests.test_link_labels tests.test_campground_store 2>&1 | tail -1
+timeout 500 ~/.virtualenvs/ekko/bin/python -m unittest tests.test_campground_schema tests.test_closures tests.test_season_filter tests.test_link_labels tests.test_campground_store 2>&1 | tail -1
 python3 -I - "$3" <<'PY'
 import sys,re
 p='audit/verify/kit/ut/RESUME_UT.md'; s=open(p).read().rstrip('\n')+'\n'+sys.argv[1]+'\n'
@@ -15,6 +15,6 @@ PY
 git add campgrounds.json campgrounds_audit.json audit/verify/leads/results/$1.json audit/verify/leads/verdicts.jsonl audit/verify/asks.md audit/verify/kit/ut/RESUME_UT.md audit/verify/kit/ca/RESUME_CA.md
 git commit -q -m "$2
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 git log --oneline -1
 rm -rf $SCRATCH/lead-$1 $SCRATCH/lead-$1_prompt.txt
