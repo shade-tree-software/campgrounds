@@ -8,7 +8,7 @@ Standing rulings carried from CA (also in lessons.txt / memory): 22-ft limit pas
 
 ## RESUME HERE
 
-STARTED 2026-11-29 (CA complete, pushed + deployed). Next id 15799. QUEUE COMPLETE 2026-11-30 (p3-697..727). LEADS STAGE: (CA lead 2 Big River added as 15797 2026-11-30), then UT leads 1-21 of audit/verify/leads/ut_leads.txt, one agent at a time (prompt = scratchpad ut_lead_template.txt with {NUM}/{SLUG}; apply with add_results.py --apply). Lead 21 Bear River: resolve against 10058 East Fork Bear River first. Then AZ.
+STARTED 2026-11-29 (CA complete, pushed + deployed). Next id 15800. QUEUE COMPLETE 2026-11-30 (p3-697..727). LEADS STAGE: (CA lead 2 Big River added as 15797 2026-11-30), then UT leads 1-21 of audit/verify/leads/ut_leads.txt, one agent at a time (prompt = scratchpad ut_lead_template.txt with {NUM}/{SLUG}; apply with add_results.py --apply). Lead 21 Bear River: resolve against 10058 East Fork Bear River first. Then AZ.
 
 To restart in a new session (repo root; S = the session scratchpad dir; ONE agent at a time; AWH says when to stop):
 
@@ -62,3 +62,4 @@ Batches applied:
 - p3-726 (2026-11-30): 11 applied, 0 drops; 10144 Weber Memorial -> creekside; phones 10032/9954; kept with caveats 10024 Uinta Canyon (archived FS 22-ft max, gone from the current page) and 10003 Upper Narrows (South Willow trailer wording; now first-come only).
 - p3-727 (2026-11-30): 10 applied, 0 drops; 10008 Yellowstone -> riverview, 13598 Willow Park -> riverview + renamed (Lehi); 10025 Yellow Pine first-come only; phones 13598/9901/10007/10008; 13231 FS website + policy_ref. UT QUEUE COMPLETE.
 - UT lead 1 (2026-11-30): kodachrome-arch ADDED as 15798 (13 water/electric RA sites A40-A52, $45, split from 10100 under ruling 3; season conflict caveated, call the park); Bryce View loop (20 ft) not added. Next id 15799.
+- UT lead 2 (2026-11-30): upper-big-bend-blm ADDED as 15799 (8 FCFS sites $20, BLM 'suitable for tent camping' vs 2016 RV-accessible map + 26-31 ft camper reports: fit caveat, call BLM Moab; riverview through a 15-25 m tamarisk belt). Next id 15800.
