@@ -24,6 +24,7 @@ from ridb.fetch_facility import (search_facilities, fetch_facility,
                                  availability_matrix, DEFAULT_FIT_FT, TIGHT_MIN_FT)
 import weather_finder
 import campground_schema
+import trip_plans
 from trips import (
     parse_trips, enrich_trip_locations,
                    create_trip, update_trip, delete_trip,
@@ -5655,6 +5656,59 @@ def api_weather_finder_forecast():
         },
         "days": days,
     })
+
+
+# ── Trip plans (read-only viewer) ──────────────────────────────────────────
+# Plans are JSON files Claude writes in conversation under trip_data/trip_plans/
+# (gitignored: a plan carries exact future dates and starts from home, and this
+# repo is public). The app only shows a plan and checks it against the database
+# as it stands today — see trip_plans.py. Contributor-only, like the Weather
+# Finder: planning is the contributors' work, and a share link or a
+# campgrounds-only account never sees it (default-deny covers the latter: these
+# endpoints are deliberately NOT on CAMPGROUNDS_ONLY_ENDPOINTS).
+TRIP_PLANS_DIR = os.path.join(TRIP_DATA_DIR, "trip_plans")
+
+
+def _locations_by_id():
+    return {e.get("id"): e for e in _read_campgrounds_raw() if e.get("id") is not None}
+
+
+@app.route('/plans')
+def plans_list():
+    """Page: every trip plan on this host."""
+    denied = _require_contributor_page()
+    if denied:
+        return denied
+    by_id = _locations_by_id()
+    policies = _load_policies()
+    rows = []
+    for slug, plan in trip_plans.list_plans(TRIP_PLANS_DIR):
+        checked = trip_plans.check_plan(plan, by_id, policies)
+        rows.append({"slug": slug, "plan": plan, "summary": checked["summary"]})
+    return render_template('trip_plans.html', title='Plans', active_nav='plans',
+                           is_admin=current_user.is_admin, plans=rows)
+
+
+@app.route('/plans/<slug>')
+def plan_detail(slug):
+    """Page: one plan — map, day cards and the live checks."""
+    denied = _require_contributor_page()
+    if denied:
+        return denied
+    plan = trip_plans.load_plan(TRIP_PLANS_DIR, slug)
+    if plan is None:
+        abort(404)
+    checked = trip_plans.check_plan(plan, _locations_by_id(), _load_policies())
+    home_cfg = _load_json(HOME_FILE)
+    home = None
+    if home_cfg.get("home_lat") is not None and home_cfg.get("home_long") is not None:
+        home = [home_cfg["home_lat"], home_cfg["home_long"]]
+    return render_template('trip_plan.html', title=plan.get("title") or 'Plan',
+                           active_nav='plans', is_admin=current_user.is_admin,
+                           plan=plan, slug=slug, stops=checked["stops"],
+                           end_findings=checked["end_findings"],
+                           end_label=checked["end_label"],
+                           summary=checked["summary"], home=home)
 
 
 # ── Photo move between stays/events ───────────────────────────────────────

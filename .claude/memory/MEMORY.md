@@ -153,7 +153,7 @@
 - [Bot-walled sites: headless, then archive](feedback_unread_retry_routes.md) — AWH 2026-11-21: ALL verifiers may fall back to headless browser, then Wayback; no captcha/proxy/login
 - [Audit-field sidecar split](project_campground_store_split.md) — 2026-11-21: evidence/note_scan/verify_scan in tracked campgrounds_audit.json; ALWAYS load/save…
 - [Drawdown reservoirs: high-water edge](feedback_drawdown_high_water_edge.md) — AWH 2026-11-22: measure to the beach/high-water line, not the drawn-down water; curation doc beats kit lessons (Hat Creek 15759 raised)
-- [Trip planner feature (later)](project_trip_planner_feature.md) — AWH wants a trip planner + viewer in the app, NOT now; first plan saved in trip_data/trip_plans/
+- [Trip planner feature](project_trip_planner_feature.md) — read-only /plans viewer BUILT 2026-11-30 (contributor-only, live DB checks); plan->trip + editing LATER; plans in trip_data/trip_plans/
 - [Trip driving limits](user_trip_driving_limits.md) — ≤300 mi or 6 h driving a day; dump + potable water at least every other night; hookups not needed; US highways West, interstates East
 - [Tent-only catalog vs a trailer length](feedback_tent_only_catalog_vs_trailer_length.md) — AWH 2026-11-30: rec.gov tent-only + FS/rec.gov trailer figure (24 ft) = boilerplate, keep with fit caveat (Bountiful Peak 10071 restored); no length figure still drops
 - [Default borderline rulings](feedback_default_borderline_rulings.md) — AWH 2026-11-30: 9 rules (one fitting site, placeholders, agency-separate splits, agency-named camping, sand, ATV-marketed parks stay, template text, washouts, group/horse-only out); every borderline keep = caveat + 'call to confirm'

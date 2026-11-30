@@ -73,6 +73,7 @@ CANDIDATES=(
   trip_data/access_log.jsonl
   trip_data/campground_views.jsonl
   trip_data/track_cache
+  trip_data/trip_plans
 )
 [[ "$WITH_PHOTOS" -eq 1 ]] && CANDIDATES+=(photo_uploads)
 

@@ -76,7 +76,7 @@ for m in users.json home.json \
          trip_data/photo_favorites.json trip_data/photo_people.json \
          trip_data/share_tokens.json trip_data/access_log.jsonl \
          trip_data/campground_views.jsonl \
-         trip_data/track_cache; do
+         trip_data/track_cache trip_data/trip_plans; do
   [[ -e "$m" ]] && PRESERVE+=("$m")
 done
 if [[ "${#PRESERVE[@]}" -gt 0 ]]; then

@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+
+{% block title %}{{ plan.title or 'Plan' }}{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ static_v('vendor/leaflet/leaflet.css') }}" />
+<script src="{{ static_v('vendor/leaflet/leaflet.js') }}"></script>
+{% endblock %}
+
+{% block style %}
+  .plan-page { max-width: 1100px; margin: 1.25rem auto; padding: 0 1rem; }
+  .plan-back { font-size: .85rem; color: var(--gray); text-decoration: none; }
+  .plan-back:hover { color: var(--navy); }
+  .plan-page h2 { color: var(--navy); font-size: 1.4rem; margin: .3rem 0 .2rem; }
+  .plan-sub { color: var(--gray); font-size: .9rem; }
+  .plan-flags { margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+  .flag-chip { font-size: .75rem; font-weight: 600; border-radius: 999px; padding: .1rem .55rem; }
+  .flag-chip.problem { background: var(--red-bg); color: var(--red); }
+  .flag-chip.warn { background: #fdf3d8; color: #7a5a00; }
+  .flag-chip.unknown { background: #eceef2; color: var(--gray); }
+  .flag-chip.ok { background: #e4f3e8; color: #1d6b34; }
+
+  .plan-brief {
+    margin-top: 1rem; background: var(--white); border: 1px solid var(--gray-light);
+    border-radius: 8px; padding: .85rem 1rem; box-shadow: var(--shadow); font-size: .9rem;
+  }
+  .plan-brief h3 { font-size: .75rem; text-transform: uppercase; letter-spacing: .03em; color: var(--navy); margin: .6rem 0 .25rem; }
+  .plan-brief h3:first-child { margin-top: 0; }
+  .plan-brief p { margin: 0; max-width: 80ch; }
+  .plan-brief ul { margin: 0; padding-left: 1.1rem; }
+  .plan-brief li { margin: .15rem 0; max-width: 80ch; }
+
+  #plan-map {
+    height: 420px; margin-top: 1rem; border-radius: 8px; border: 1px solid var(--gray-light);
+    z-index: 0;
+  }
+  .plan-map-status { font-size: .8rem; color: var(--gray); margin-top: .3rem; min-height: 1em; }
+
+  .plan-days { list-style: none; padding: 0; margin: 1rem 0 2rem; display: flex; flex-direction: column; gap: .6rem; }
+  .day-card {
+    background: var(--white); border: 1px solid var(--gray-light); border-left: 4px solid var(--navy);
+    border-radius: 8px; padding: .7rem .9rem; box-shadow: var(--shadow); scroll-margin-top: calc(var(--site-top-height, 0px) + 1rem);
+  }
+  .day-card.has-problem { border-left-color: var(--red); }
+  .day-card.has-warn { border-left-color: var(--gold); }
+  .day-card.home { border-left-color: var(--red); background: #fffafa; }
+  .day-card.flash { animation: plan-flash 1.2s ease-out; }
+  @keyframes plan-flash { from { box-shadow: 0 0 0 4px rgba(201,168,76,.6); } to { box-shadow: var(--shadow); } }
+  .day-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; }
+  .day-num {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 1.6rem; height: 1.6rem;
+    border-radius: 50%; background: var(--navy); color: #fff; font-size: .8rem; font-weight: 700; padding: 0 .3rem;
+  }
+  .day-card.home .day-num { background: var(--red); }
+  .day-date { font-size: .85rem; color: var(--gray); font-weight: 600; }
+  .day-name { font-weight: 700; color: var(--navy); }
+  .day-name a { color: inherit; text-decoration: none; }
+  .day-name a:hover { text-decoration: underline; }
+  .day-state { color: var(--gray); font-size: .85rem; }
+  .day-leg { font-size: .85rem; color: #333; margin-top: .25rem; }
+  .day-leg .over { color: #7a5a00; font-weight: 700; }
+  .day-facts { display: flex; flex-wrap: wrap; gap: .3rem .5rem; margin-top: .35rem; font-size: .8rem; }
+  .fact { background: #f1f3f6; border-radius: 4px; padding: .05rem .4rem; color: #333; }
+  .fact.yes { background: #e4f3e8; color: #1d6b34; }
+  .fact.no { background: var(--red-bg); color: var(--red); }
+  .fact.unk { background: #eceef2; color: var(--gray); }
+  .day-note { font-size: .85rem; margin-top: .35rem; color: #333; max-width: 85ch; }
+  .day-findings { list-style: none; padding: 0; margin: .4rem 0 0; font-size: .83rem; }
+  .day-findings li { padding-left: 1.1rem; position: relative; margin: .1rem 0; }
+  .day-findings li::before { position: absolute; left: 0; font-weight: 700; }
+  .day-findings li.problem { color: var(--red); }
+  .day-findings li.problem::before { content: '!'; }
+  .day-findings li.warn { color: #7a5a00; }
+  .day-findings li.warn::before { content: '▲'; font-size: .7rem; top: .1rem; }
+  .day-findings li.unknown { color: var(--gray); }
+  .day-findings li.unknown::before { content: '?'; }
+  .day-links { margin-top: .35rem; font-size: .8rem; display: flex; flex-wrap: wrap; gap: .25rem .8rem; }
+  .day-links a { color: var(--navy-light); }
+
+  @media (max-width: 700px) {
+    .plan-page { margin-top: .75rem; }
+    #plan-map { height: 300px; }
+  }
+{% endblock %}
+
+{% block content %}
+{% macro fmt_num(v) %}{{ '{:g}'.format(v) if v is number else v }}{% endmacro %}
+<div class="plan-page">
+  <a class="plan-back" href="{{ url_for('plans_list') }}">‹ All plans</a>
+  <h2>{{ plan.title or slug }}</h2>
+  <div class="plan-sub">
+    {% if plan.depart %}{{ plan.depart }}{% if plan['return'] %} to {{ plan['return'] }}{% endif %} · {% endif %}{{ summary.nights }} night{{ '' if summary.nights == 1 else 's' }} · about {{ '{:,}'.format(summary.miles) }} mi{% if plan.status %} · {{ plan.status }}{% endif %}
+  </div>
+  <div class="plan-flags">
+    {% if summary.problem %}<span class="flag-chip problem">{{ summary.problem }} problem{{ '' if summary.problem == 1 else 's' }}</span>{% endif %}
+    {% if summary.warn %}<span class="flag-chip warn">{{ summary.warn }} to check</span>{% endif %}
+    {% if summary.unknown %}<span class="flag-chip unknown">{{ summary.unknown }} unknown</span>{% endif %}
+    {% if not (summary.problem or summary.warn or summary.unknown) %}<span class="flag-chip ok">No issues found</span>{% endif %}
+  </div>
+
+  {% set c = plan.constraints or {} %}
+  <div class="plan-brief">
+    {% if plan.shape %}<h3>Route</h3><p>{{ plan.shape }}</p>{% endif %}
+    {% if c %}<h3>Limits</h3>
+    <p>{% if c.max_miles_per_day %}{{ c.max_miles_per_day }} mi{% endif %}{% if c.max_miles_per_day and c.max_drive_hours_per_day %} or {% endif %}{% if c.max_drive_hours_per_day %}{{ c.max_drive_hours_per_day }} h{% endif %} driving a day{% if c.dump_and_water %}; dump + potable water {{ c.dump_and_water }}{% endif %}{% if c.hookups %}; hookups {{ c.hookups }}{% endif %}.</p>
+    {% if c.avoid %}<ul>{% for a in c.avoid %}<li>Avoid: {{ a }}</li>{% endfor %}</ul>{% endif %}
+    {% endif %}
+    {% if plan.cautions %}<h3>Cautions</h3><ul>{% for x in plan.cautions %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+    {% if plan.booking %}<h3>Booking</h3><p>{{ plan.booking }}</p>{% endif %}
+  </div>
+
+  <div id="plan-map"></div>
+  <div class="plan-map-status" id="plan-map-status"></div>
+
+  <ol class="plan-days">
+    {% if plan.start %}
+    <li class="day-card home" id="day-start">
+      <div class="day-head"><span class="day-num">⌂</span><span class="day-date">{{ plan.depart or '' }}</span><span class="day-name">Leave {{ plan.start['from'] or 'home' }}</span></div>
+    </li>
+    {% endif %}
+    {% for s in stops %}{% set e = s.entry %}
+    {% set levels = s.findings | map(attribute='level') | list %}
+    <li class="day-card{% if 'problem' in levels %} has-problem{% elif 'warn' in levels %} has-warn{% endif %}" id="stop-{{ loop.index0 }}">
+      <div class="day-head">
+        <span class="day-num">{{ s.day }}</span>
+        <span class="day-date">{{ s.arrive_label or s.date }}{% if s.nights > 1 %} – {{ s.leave_label }} · {{ s.nights }} nights{% endif %}</span>
+        <span class="day-name">{% if e %}<a href="/campgrounds/map?focus={{ e.id }}">{{ e.name }}</a>{% else %}{{ s.name }}{% endif %}</span>
+        <span class="day-state">{{ (e.state if e else s.state) or '' }}</span>
+      </div>
+      {% set c = plan.constraints or {} %}
+      <div class="day-leg">
+        {% if s.miles is not none %}<span{% if c.max_miles_per_day and s.miles > c.max_miles_per_day %} class="over"{% endif %}>{{ fmt_num(s.miles) }} mi</span>{% endif %}{% if s.drive_hours is not none %} · <span{% if c.max_drive_hours_per_day and s.drive_hours > c.max_drive_hours_per_day %} class="over"{% endif %}>{{ fmt_num(s.drive_hours) }} h</span>{% endif %}{% if s.route %} · {{ s.route }}{% endif %}
+      </div>
+      <div class="day-facts">
+        {% for key, label in (('dump', 'Dump'), ('potable_water', 'Water')) %}
+          {% set v = s[key] %}<span class="fact {{ 'yes' if v is sameas true else ('no' if v is sameas false else 'unk') }}">{{ label }} {{ '✓' if v is sameas true else ('✗' if v is sameas false else '?') }}</span>
+        {% endfor %}
+        {% if e %}
+          {% if e.electric is not none %}<span class="fact">{{ e.electric ~ ' A' if e.electric else 'No electric' }}</span>{% endif %}
+          {% if e.nightly_low is not none %}<span class="fact">{{ '$' if e.currency != 'CAD' else 'C$' }}{{ fmt_num(e.nightly_low) }}{% if e.nightly_high and e.nightly_high != e.nightly_low %}–{{ fmt_num(e.nightly_high) }}{% endif %}/night</span>{% endif %}
+          {% if e.book_opens %}<span class="fact">Bookable from {{ e.book_opens }}</span>{% endif %}
+          {% if e.waterfront and e.waterfront != 'not waterfront' %}<span class="fact">{{ e.waterfront }}</span>{% endif %}
+        {% endif %}
+      </div>
+      {% if s.note %}<div class="day-note">{{ s.note }}</div>{% endif %}
+      {% if s.findings %}<ul class="day-findings">{% for f in s.findings %}<li class="{{ f.level }}">{{ f.text }}</li>{% endfor %}</ul>{% endif %}
+      {% if e %}<div class="day-links">
+        {% if e.ownership == 'federal' %}<a href="/campgrounds/availability?cg={{ e.name | urlencode }}&state={{ e.state | urlencode }}">Availability</a>{% endif %}
+        {% if e.booking_url %}<a href="{{ e.booking_url }}" target="_blank" rel="noopener">Book</a>{% endif %}
+        {% if e.website %}<a href="{{ e.website.split('\n')[0] }}" target="_blank" rel="noopener">Website</a>{% endif %}
+        {% if e.phone %}<a href="tel:{{ e.phone }}">{{ e.phone }}</a>{% endif %}
+      </div>{% endif %}
+    </li>
+    {% endfor %}
+    {% set end = plan.end or {} %}
+    {% if end %}
+    <li class="day-card home{% if end_findings %} has-warn{% endif %}" id="day-end">
+      <div class="day-head"><span class="day-num">⌂</span><span class="day-date">{{ end_label or end.date or '' }}</span><span class="day-name">Home</span></div>
+      <div class="day-leg">{% if end.miles is not none %}{{ fmt_num(end.miles) }} mi{% endif %}{% if end.drive_hours is not none %} · {{ fmt_num(end.drive_hours) }} h{% endif %}{% if end.route %} · {{ end.route }}{% endif %}</div>
+      {% if end_findings %}<ul class="day-findings">{% for f in end_findings %}<li class="{{ f.level }}">{{ f.text }}</li>{% endfor %}</ul>{% endif %}
+    </li>
+    {% endif %}
+  </ol>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const HOME = {{ home | tojson }};
+// Each stop's position: the live database entry's pin when it still exists,
+// else the plan's own copy (a dropped entry still draws where it was).
+const LIVE = {{ stops | map(attribute='entry') | list | tojson }};
+const STOPS = {{ stops | map(attribute='location') | list | tojson }}.map((loc, i) => {
+  const live = LIVE[i];
+  const text = (live && live.location) || loc || '';
+  const [lat, lng] = text.split(',').map(parseFloat);
+  return Number.isFinite(lat) && Number.isFinite(lng) ? [lat, lng] : null;
+});
+const DAYS = {{ stops | map(attribute='day') | list | tojson }};
+const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs => {
+  const ls = fs.map(f => f.level);
+  return ls.includes('problem') ? 'problem' : ls.includes('warn') ? 'warn' : '';
+});
+
+(function () {
+  const touchPrimary = window.matchMedia('(pointer: coarse)').matches;
+  const map = L.map('plan-map', { zoomControl: false, zoomSnap: 0, dragging: !touchPrimary });
+  const streets = window.ekkoStreetLayer().addTo(map);
+  L.control.layers(window.ekkoBaseLayers(streets, window.ekkoSatelliteLayer()),
+                   { '🗺️ State lines': window.ekkoBordersLayer() }).addTo(map);
+  map.whenReady(() => window.addMilesScaleBar && addMilesScaleBar(map));
+  map.createPane('routePane');
+  map.getPane('routePane').style.zIndex = 350;
+  const status = document.getElementById('plan-map-status');
+
+  const bounds = [];
+  if (HOME) {
+    const homeIcon = L.divIcon({
+      className: '',
+      html: `<div style="width:24px;height:24px;border-radius:50%;background:#bf0a30;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);"><svg width="14" height="14" viewBox="0 0 20 20" fill="#fff"><path d="M10 2 L2 9 L5 9 L5 17 L9 17 L9 12 L11 12 L11 17 L15 17 L15 9 L18 9 Z"/></svg></div>`,
+      iconSize: [24, 24], iconAnchor: [12, 12],
+    });
+    L.marker(HOME, { icon: homeIcon, zIndexOffset: 1000 }).addTo(map).bindTooltip('Home');
+    bounds.push(HOME);
+  }
+  STOPS.forEach((pt, i) => {
+    if (!pt) return;
+    bounds.push(pt);
+    const bg = LEVELS[i] === 'problem' ? '#bf0a30' : '#002868';
+    const ring = LEVELS[i] === 'warn' ? '#c9a84c' : '#fff';
+    const icon = L.divIcon({
+      className: '',
+      html: `<div style="width:24px;height:24px;border-radius:50%;background:${bg};color:#fff;font:700 11px/20px system-ui,sans-serif;text-align:center;border:2px solid ${ring};box-shadow:0 1px 4px rgba(0,0,0,.4);">${DAYS[i]}</div>`,
+      iconSize: [24, 24], iconAnchor: [12, 12],
+    });
+    const card = document.getElementById('stop-' + i);
+    const name = card ? card.querySelector('.day-name').textContent.trim() : '';
+    L.marker(pt, { icon, zIndexOffset: 800 }).addTo(map)
+      .bindTooltip(`Day ${DAYS[i]}: ${name.replace(/[<>&]/g, '')}`)
+      .on('click', () => {
+        if (!card) return;
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+      });
+  });
+  if (bounds.length) map.fitBounds(bounds, { padding: [24, 24] });
+
+  // Straight dashed legs first, replaced by road geometry when OSRM answers.
+  // Home's legs stay straight on purpose: routing them would send the home
+  // address to a third-party server, and the out-and-back drive is the one
+  // nobody needs drawn.
+  const pts = STOPS.filter(Boolean);
+  const dashed = { pane: 'routePane', color: '#002868', weight: 2.5, opacity: .7, dashArray: '6 6' };
+  if (HOME && pts.length) {
+    L.polyline([HOME, pts[0]], dashed).addTo(map);
+    L.polyline([pts[pts.length - 1], HOME], dashed).addTo(map);
+  }
+  if (pts.length < 2) return;
+  const straight = L.polyline(pts, dashed).addTo(map);
+
+  // The public OSRM demo server, called from the browser like the campground
+  // map's route tool. Cached per stop list so a reload doesn't re-ask it.
+  const coords = pts.map(([lat, lng]) => `${lng.toFixed(5)},${lat.toFixed(5)}`).join(';');
+  const cacheKey = 'planRoute:' + coords;
+  const draw = (lines) => {
+    straight.remove();
+    L.polyline(lines, { pane: 'routePane', color: '#002868', weight: 3.5, opacity: .8 }).addTo(map);
+    status.textContent = '';
+  };
+  try {
+    const hit = sessionStorage.getItem(cacheKey);
+    if (hit) { draw(JSON.parse(hit)); return; }
+  } catch (e) { /* storage off: just fetch */ }
+  status.textContent = 'Fetching road route…';
+  fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=simplified&geometries=geojson`)
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+    .then(j => {
+      const g = j.routes && j.routes[0] && j.routes[0].geometry;
+      if (!g) throw new Error(j.code || 'no route');
+      const lines = g.coordinates.map(([lng, lat]) => [lat, lng]);
+      try { sessionStorage.setItem(cacheKey, JSON.stringify(lines)); } catch (e) { /* full or off */ }
+      draw(lines);
+    })
+    .catch(() => { status.textContent = 'Road route unavailable; showing straight lines between stops.'; });
+})();
+</script>
+{% endblock %}

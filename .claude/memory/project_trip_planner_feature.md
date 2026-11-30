@@ -1,6 +1,6 @@
 ---
 name: project-trip-planner-feature
-description: "AWH wants a trip planner + viewer in the EKKO app LATER (not now, 2026-11-29); first plan saved as JSON+MD in trip_data/trip_plans/ as its seed"
+description: "Trip planner: step 1 (read-only /plans viewer, contributor-only) BUILT 2026-11-30; plan->trip conversion and editing LATER; plans live in gitignored trip_data/trip_plans/"
 metadata:
   node_type: memory
   type: project
@@ -8,7 +8,9 @@ metadata:
   modified: 2026-11-29T17:01:06.598Z
 ---
 
-AWH 2026-11-29: "I'd like to add a trip planner and viewer capability to the EKKO app, but not right now. We'll do that later." Don't start it until AWH asks.
+AWH 2026-11-29: "I'd like to add a trip planner and viewer capability to the EKKO app, but not right now."
+
+**AWH 2026-11-30: "1 now, 3 later, editing later".** Step 1 BUILT: a read-only viewer at `/plans` and `/plans/<slug>` (`trip_plans.py` + `templates/trip_plans.html` / `trip_plan.html`, `tests/test_trip_plans.py`, detail in docs/pages.md). It checks each stop against the live DB: dropped, closed, season, limits, dump/water, booking window. Step 3 (turn a plan into a trip) and browser editing wait until AWH asks. **Visibility was my default, AWH did not answer it:** contributors only, never share links or the campgrounds-only role. Revisit if AWH says otherwise.
 
 The first planned trip (a fall 2027 Grand Canyon loop, 28 days, out through Kansas/Colorado/Utah, home on I-40) is saved in **`trip_data/trip_plans/2027-fall-grand-canyon.json`** (structured: per-day `campground_id`, nights, miles, drive_hours, route text, `dump` / `potable_water` true/false/null, notes, cautions) plus a readable `.md` beside it. The JSON was shaped to seed the planner: stops reference campgrounds by id, like trips do.
 
