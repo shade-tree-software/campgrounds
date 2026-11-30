@@ -8,7 +8,7 @@ Standing rulings carried from CA (also in lessons.txt / memory): 22-ft limit pas
 
 ## RESUME HERE
 
-STARTED 2026-11-29 (CA complete, pushed + deployed). Next id 15804. QUEUE COMPLETE 2026-11-30 (p3-697..727). LEADS STAGE: (CA lead 2 Big River added as 15797 2026-11-30), then UT leads 1-21 of audit/verify/leads/ut_leads.txt, one agent at a time (prompt = scratchpad ut_lead_template.txt with {NUM}/{SLUG}; apply with add_results.py --apply). Lead 21 Bear River: resolve against 10058 East Fork Bear River first. Then AZ.
+STARTED 2026-11-29 (CA complete, pushed + deployed). Next id 15805. QUEUE COMPLETE 2026-11-30 (p3-697..727). LEADS STAGE: (CA lead 2 Big River added as 15797 2026-11-30), then UT leads 1-21 of audit/verify/leads/ut_leads.txt, one agent at a time (prompt = scratchpad ut_lead_template.txt with {NUM}/{SLUG}; apply with add_results.py --apply). Lead 21 Bear River: resolve against 10058 East Fork Bear River first. Then AZ.
 
 To restart in a new session (repo root; S = the session scratchpad dir; ONE agent at a time; AWH says when to stop):
 
@@ -68,3 +68,4 @@ Batches applied:
 - UT lead 4 (2026-11-30): starvation-indian-bay ADDED as 15801 (23 reservable primitive sites, $25, year-round, no hookups; lakefront on sites 04/05/08/10 under the few-sites rule; water + dump at the park's main area, 'on the property'). Next id 15802.
 - UT lead 5 (2026-11-30): starvation-rabbit-gulch-west ADDED as 15802 'Rabbit Gulch Campground' (24 reservable primitive sites, $25, dump at entrance no water; lakeview: 50-100 m shoreline thicket; Rabbit Gulch East undeveloped $15 FCFS folded into the note, not split). Next id 15803.
 - UT lead 6 (2026-11-30): sand-hollow-lakeview ADDED as 15803 (27 RA paved pull-throughs, W/E 50 A, 5 FHU, $45-50, year-round; lakeview: open water 140-170 m beyond a marsh belt; OHV noise caveat; RA 27 vs 2022 map 30, 3 FHU sites unsold). Next id 15804.
+- UT lead 7 (2026-11-30): sand-hollow-sandpit ADDED as 15804 (8 individual units of 21: 5 W/E 50 A + 3 dry, $35/$45; 13 group units; lakeview; beside the Sand Mountain OHV staging area, kept under ruling 6 with a noise caveat - drop if AWH reads it as a staging camp; sites.count 21 is the campground total). Next id 15805.
