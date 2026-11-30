@@ -1,0 +1,53 @@
+{
+ "id": 10051,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233821 (2026-11-30): 'eight single sites on the west side of the road; on the east side are two group sites for up to 40 people each ... Vault toilets and drinking water are provided. Roads and spurs on the west side are paved. Roads and parking areas on the east side are dirt.'; 'A forest of ponderosa pines towers over Greendale, offering partial shade'; 'at an elevation of 6,900 feet'; 'Flaming Gorge Reservoir is less than 5 miles from the campground'; notices 'The single site fee covers the cost of 1 vehicle. Each single site's maximum capacity is 2 vehicles ... There is not room for 2 sleeping units.', 'This campground has first come, first served sites', 'Drinking water is only available mid-late May through mid-September. No hookups available.', 'Dump stations are located at Antelope Flat, Deer Run, Firefighters, and Lodgepole. A fee is charged.', 'Showers are located at Deer Run and Mustang Ridge', 'Extra Vehicle will be charged $10 per vehicle per day. Cash or personal check.', 'Customer Service Please Contact 801-226-3564'; rules maxConsecutiveStay 16, reservationCutOff 4; facility phone 435-889-3000",
+  "https://www.recreation.gov/api/camps/campgrounds/233821/rates (2026-11-30): Peak 2026-05-15..09-15 and 2027-05-15..09-15 STANDARD NONELECTRIC $33, GROUP $173",
+  "recreation.gov campsite catalog 233821 (2026-11-30): singles 001, 003, 005, 006, 008 reservable; 002, 004, 007 first-come; paved spurs; Max Vehicle Length 001 45, 002 65, 003 40, 004 25, 005 30, 006 44 (pull-through), 007 35, 008 41; groups G01/G02 35 ft pull-through gravel",
+  "https://www.fs.usda.gov/r04/ashley/recreation/greendale-campground (read 2026-11-30, last updated March 31, 2025): 'Seasons of Use May - September'; 'For current rates visit Recreation.gov'; 'Vault Restrooms Available.'; 'Potable water is not available at this site. Waterline to this campground is scheduled for replacement in 2025.'; 'dump stations available for a fee at Antelope Flat, Deer Run, Firefighters Memorial, and Lodgepole'",
+  "https://www.fs.usda.gov/r04/ashley/alerts (2026-11-30): low-water boat-ramp notices on Flaming Gorge and the Yellowstone Reservoir closure; nothing names Greendale"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 33, "nightly_high": 33, "currency": "USD", "checked": "2026-11", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "note": "Group sites are $173 a night."},
+   "source": "recreation.gov 233821 rates (STANDARD NONELECTRIC $33, GROUP $173, 2026-2027) + notices ('The single site fee covers the cost of 1 vehicle'; 'Extra Vehicle will be charged $10 per vehicle per day'), read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 8, "max_rig_ft": 65, "pull_through": true, "note": "Paved spurs; site 002 takes 65 ft and 006 is a 44-ft pull-through; site 004 is limited to 25 ft. Two group sites across the road."},
+   "source": "recreation.gov description ('eight single sites') + catalog 233821 (Max Vehicle Length 25-65 ft; 006 Pull-Through), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov notice ('No hookups available'), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true, "dump": false, "showers": false},
+   "source": "recreation.gov 233821 ('Vault toilets and drinking water are provided'; 'Drinking water is only available mid-late May through mid-September'; dump stations and showers named at other campgrounds), read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "09-30", "note": "Approximate: the Forest Service gives May to September."},
+   "source": "FS page ('Seasons of Use May - September'), read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 16, "note": "Sites 001, 003, 005, 006, 008 and the group sites book on recreation.gov at least 4 days ahead; 002, 004 and 007 are first-come."},
+   "source": "recreation.gov catalog 233821 (reservable flags) + notice ('This campground has first come, first served sites') + rules (maxConsecutiveStay 16, reservationCutOff 4), read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Forest Service campground in ponderosa pines with partial shade in the Flaming Gorge National Recreation Area at 6,900 ft, just off US-191 about 2 miles north of the UT-44 junction. Flaming Gorge Reservoir is within 5 miles; the Bear Canyon trail to views of Red Canyon starts a mile away. One RV per site. Dump stations at Antelope Flat, Deer Run, Firefighters and Lodgepole; showers at Deer Run and Mustang Ridge. --Claude",
+ "summary": "Fees $33 confirmed + extra vehicle $10 (one included), group $173 in fees.note; count 8 confirmed, max rig 65 + pull-through added; hookups none (water/sewer added); vault + potable confirmed (FS conflict flagged), dump/showers false added; season May-Sept added (approx.); booking CORRECTED reservable false/fcfs always -> reservable recreation.gov, fcfs some_sites, 16-night max. Waterfront not waterfront kept. Note cleaned.",
+ "flags": [
+  "BOOKING CONTRADICTION: stored derived booking (reservable false, fcfs always) is contradicted by the recreation.gov catalog - singles 001, 003, 005, 006, 008 are reservable, 002/004/007 first-come. Written from recreation.gov.",
+  "WATER CONFLICT: recreation.gov 'Vault toilets and drinking water are provided' / 'Drinking water is only available mid-late May through mid-September'; the FS page (last updated March 31, 2025) 'Potable water is not available at this site. Waterline to this campground is scheduled for replacement in 2025.' Recreation.gov kept (potable true).",
+  "PHONE: stored 435-784-3445 (Flaming Gorge Ranger District). recreation.gov gives facility phone 435-889-3000 and 'Customer Service Please Contact 801-226-3564' (the concessionaire). Stored number is not wrong; reviewer may prefer 801-226-3564 for site questions.",
+  "WATERFRONT not waterfront kept: Flaming Gorge Reservoir is 'less than 5 miles' away; no water at the loop (stored imagery read agrees).",
+  "RIG: site 004 is limited to 25 ft; all others take 30 ft or more.",
+  "PIN: stored 40.88297,-109.46164 (FS point) is in the single-site loop, ~40 m from its centroid - fine."
+ ]
+}

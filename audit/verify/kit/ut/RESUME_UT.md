@@ -51,3 +51,4 @@ Batches applied:
 - p3-717 (2026-11-30): 11 applied, 0 drops; 10066 pond, 10058 creekside, 10043 not; 5 phones, 1 website. 10071 Bountiful Peak restored per AWH (tent-only = boilerplate when the agency gives a trailer length; keep with a fit caveat).
 - 9976 Blackhawk dropped per AWH 2026-11-30 (group + equestrian only).
 - Default rulings 2026-11-30: restored 10175/10173/10172 (ATV caveat); caveats + call lines on 9991/10058/10071 and CA 15782/15780/15781/11614; 10147 Crazy Horse. Big River lead pending.
+- p3-718 (2026-11-30): 10 applied, 1 drop (9974 Fish Creek, horses on every site); 10088 temporarily closed (reconstruction); pins 9966/10050/9950; phones 9955/9966/9950/9968/9939; 9937 group-site link removed.
