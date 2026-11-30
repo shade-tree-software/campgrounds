@@ -1,0 +1,49 @@
+{
+ "id": 10011,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233719 'UPPER STILLWATER' (2026-11-30): 'one group site that can accommodate up to 32 people ... RV parking. Single and double-family sites are available as well ... Flush toilets, drinking water and trash collection are provided. A campground host is on-site. A dump station is located 3 miles away at Yellowpine Campground'; 'just below the Upper Stillwater Dam at an elevation of 8,000 feet ... sparse shade'; 'To access the reservoir, visitors must hike in; The road to the reservoir is not currently open to vehicle traffic'; notice 'Single sites are allowed 8 people, 1 vehicle, 1 RV/trailer and 1 tent; Double sites are allowed 16 people, 2 vehicles, 2 RV/trailers and 2 tents'; rules reservationCutOff 0 (no window or stay rule posted)",
+  "https://www.recreation.gov/api/camps/campgrounds/233719/rates (2026-11-30): Peak 2026-05-22..09-08 and 2027-05-22..09-08 only: STANDARD NONELECTRIC $10, double $16, GROUP RV AREA $30",
+  "recreation.gov campsite catalog 233719 (public search API, 2026-11-30): 11 sites, all reservable - 10 STANDARD NONELECTRIC (01-06, 08, 12-14; Max Vehicle Length 25 on 8, 0 on 12 and 13), 1 GROUP RV AREA (07, 30 ft); paved driveways; no hookups",
+  "https://www.fs.usda.gov/r04/ashley/recreation/upper-stillwater-campground (2026-11-30): same description ('Flush toilets, drinking water and trash collection are provided ... dump station ... at Yellowpine Campground'); 'Reservations for Upper Stillwater Campground are available on recreation.gov'; Seasons of Use 'May-September'; 'Quiet time is 10 p.m. to 6 a.m. This includes all generators'; fees '$10/night for a single unit, $16/night for a doubl unit and $30/night for the group site'; Restrooms 'Vault Restrooms Available'; Water 'Potable water is available at this site'; Latitude 40.555803 Longitude -110.70128",
+  "https://www.fs.usda.gov/r04/ashley/alerts (2026-11-30): nothing for Upper Stillwater or the Rock Creek road (the Yellowstone Reservoir dam-removal closure is in the next drainage east)",
+  "Esri World_Imagery 360 m frame with the catalog points (2026-11-30, rendered): paved loop in open pine/aspen on a bench, meadow to the north; no water in the frame"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 16, "currency": "USD", "checked": "2026-11", "extra_person": {"max_people": 8}, "note": "$10 a single site, $16 a double; the group site is $30."},
+   "source": "recreation.gov 233719 rates ($10 / $16 / group $30) + FS fee line + notice ('Single sites are allowed 8 people, 1 vehicle'), read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 11, "max_rig_ft": 25, "note": "Ten single and double sites on paved spurs, eight posted at 25 ft (sites 12 and 13 have no length), plus a 30-ft group site."},
+   "source": "recreation.gov 233719 campsite catalog (11 sites; Max Vehicle Length per site), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": true, "dump": false, "note": "Dump station 3 miles away at Yellowpine Campground. Host on site."},
+   "source": "recreation.gov 233719 + FS page ('Flush toilets, drinking water and trash collection are provided ... A dump station is located 3 miles away at Yellowpine Campground'; Water 'Potable water is available'), read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-22", "closes": "09-08"},
+   "source": "recreation.gov rate seasons (Peak 05-22..09-08 in 2026 and 2027, nothing outside it) + FS 'Seasons of Use May-September', read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/233719", "note": "All 11 sites book on recreation.gov, up to the day of arrival."},
+   "source": "recreation.gov 233719 catalog (all 11 reservable) + rules (reservationCutOff 0) + FS page, read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Forest Service campground at 8,000 ft in sparse pine and aspen just below the concrete Upper Stillwater Dam, at the end of the Rock Creek road about 23 miles from the Rock Creek Store near Mountain Home; Rock Creek trout fishing, and the Stillwater trailhead into the High Uintas Wilderness starts beside the campground. The road up to the reservoir is closed to vehicles, so the reservoir is hike-in, carry-in boats only. --Claude",
+ "summary": "Fees 10 -> 10-16 (double $16) + 8-person cap; count 10 -> 11 (incl. the group site), max 25 confirmed; flush, water confirmed, dump false added; season 05-22..09-08 added; booking rec.gov confirmed (all sites reservable, same-day cutoff). Not waterfront kept. Note rewritten.",
+ "flags": [
+  "TOILETS conflict: rec.gov and FS description 'Flush toilets ... are provided', but the FS amenity block says 'Vault Restrooms Available.' flush_toilets true kept (rec.gov over FS).",
+  "SITES 10 -> 11: catalog 01-06, 08, 12, 13, 14 + group 07. Sites 12 and 13 post Max Vehicle Length 0 (unknown); the other eight singles are 25 ft.",
+  "BOOKING: no reservationWindow or max-stay rule on rec.gov; cutoff 0. Window, fcfs and max stay left unset. No first-come season in the rates.",
+  "SEASON: rec.gov sells only 05-22..09-08; FS says May-September. Wrote the rec.gov dates.",
+  "PIN 40.55565,-110.70150 is 88 m from the site centroid 40.55592,-110.70053 - fine.",
+  "PHONE 435-722-5018 (Roosevelt-Duchesne RD) kept; rec.gov lists no phone."
+ ]
+}

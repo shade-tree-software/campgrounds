@@ -1,0 +1,11 @@
+- 10091 Tony Grove: done. 36 sites (9 fit 23ft named), season 06-12..10-04, rec.gov 120/4d, max 7; not wf kept (evidence distance wrong, lake 80 m from 031); phone ok
+- 10032 Trial Lake: lakeview KEPT (3DEP pads 7-9 m above, 40-50 m); count 60->58, 45 fit; season 06-19..09-13; phone ''->385-273-1100
+- 9954 Twelve Mile Flat: done. 16 sites, max 35, , rec.gov some_sites, season 06-12..09-30; OHV side flag; phone ''->435-384-2372
+- 10024 Uinta Canyon: DROP CANDIDATE (FS posted 22-ft max RV length, singled out); count 24->23; fcfs only; not waterfront kept; season unset
+- 9981 Unicorn Ridge: confirmed; pass-based fees; season closes 11-30; ~6 spurs on imagery; fcfs
+- 10079 Upper Meadows: riverview KEPT (creekside candidate: site 4 2 m above ~12 m river through willows); fcfs some_sites->unset; season 05-08..09-13; water true (peak)
+- 10003 Upper Narrows: DROP CANDIDATE (sibling rec.gov text 'not recommended for trailer use'); booking reservable->false (S&P singles); count 6; season 05-08..09-27
+- 13292 Upper Onion Creek: confirmed; OHV side flag; 14 fcfs + 2 group; season unset
+- 10011 Upper Stillwater: confirmed; count 10->11; fees 10-16; season 05-22..09-08; toilets conflict flagged
+- 9980 Vernon Reservoir: lakeview KEPT (3DEP pads 6+ m above high-water, 50-80 m); count 10 added; fcfs; season unset
+- 10144 Weber Memorial: riverfront->creekside (stream 11-14 m); fees 30; fcfs max 7; hookups none
