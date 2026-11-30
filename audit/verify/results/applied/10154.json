@@ -1,0 +1,60 @@
+{
+  "id": 10154,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://staynearzion.com/ -> https://www.zionstays.com/mt-carmel (curl, 2026-11-30): 'Mount Carmel Motel and RV Parks / Gateway to Zion. Simple, affordable cabins, motel rooms, and RV parks'; nine RV listings 'Mt C- RV #1' ... 'Mt. C- RV #10' (no #6), each '$49 for 1 night • Mar 15 – Mar 16'; 'Prefer to book by phone? Call us at (435) 254-5305'",
+    "https://www.zionstays.com/property/608718723351577304/mt-c-rv-7 (curl, 2026-11-30): 'Our RV Park is best suited for 35′ and under. This is because of width, not length. We have had over 40′ plenty of times, but slide-outs can be a challenge with our trees. All sites have 30 and 50 amp, and wireless internet.'; 'This space, RV 7, has a size limit of 32ft RV or 28ft trailer.'; 'There are 2 common bathrooms for the RV spots. Each bathroom has one shower.'; '(Bathrooms and showers are closed for the winter months, December 1st to March 15 th)'; '4 people per site, $5 each for additional people.'; 'Laundry is also available to guests during the hours of 4pm to 10pm.'; 'We have been a family operation for nearly 40 years.'",
+    "zionstays.com RV #5/#8/#9 pages (curl, 2026-11-30): 'size limit of 40ft RV or 35ft trailer' (#5), '38ft RV or 35ft trailer' (#9), '36ft RV or 30ft trailer' (#8)",
+    "zionstays.com RV #5 booking widget (headless, 2026-11-30): 2027-07-13 and 2027-04-13 '$49 for 1 night (before taxes)' (Airbnb $56, Vrbo $54); 2027-01-12 'Choose available dates' (not bookable)",
+    "Google Maps panel via gm.py (headless, earlier this session): 'Mt. Carmel Motel and RV Park' 4.5 stars, 227 reviews, 435-254-5305, pin 37.2420054,-112.6710316, website staynearzion.com",
+    "audit/price_research/gateways.py 37.24192,-112.67096: 'Zion National Park (18 km)'"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 49, "nightly_high": 49, "currency": "USD", "checked": "2026-11",
+                 "extra_person": {"included": 4, "amount": 5, "per": "night"},
+                 "note": "RV sites $49 a night before tax in spring and summer 2027, for up to 4 people."},
+      "source": "zionstays.com RV #5 booking widget (2027-04-13 and 2027-07-13: '$49 for 1 night (before taxes)') + RV #7 page ('4 people per site, $5 each for additional people.'), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 9, "max_rig_ft": 40,
+                 "note": "Nine full-hookup sites under trees, posted for RVs of 32 to 40 ft (trailers 28 to 35 ft); wide slide-outs can be tight."},
+      "source": "zionstays.com Mount Carmel listing (nine RV listings #1-5, #7-10) + per-site pages ('size limit of 40ft RV or 35ft trailer' #5 ... '32ft RV or 28ft trailer' #7), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "zionstays.com RV #7 page ('All sites have 30 and 50 amp'; 'full hookups'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": true},
+      "source": "zionstays.com RV #7 page ('2 common bathrooms for the RV spots. Each bathroom has one shower.'; 'Laundry is also available to guests'; 'wireless internet'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "03-15", "closes": "11-30",
+                 "note": "RV sites book from mid-March; the bathhouse closes December 1 to March 15 and winter nights are not offered."},
+      "source": "zionstays.com RV pages ('Bathrooms and showers are closed for the winter months, December 1st to March 15 th'); booking widget offers RV nights from 2027-03-15 and refuses 2027-01-12, read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://www.zionstays.com/mt-carmel"},
+      "source": "zionstays.com (operator's direct booking site, 'Book Your Stay'; also by phone (435) 254-5305), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Family-run motel and RV park on US-89 in Mount Carmel, about 20 minutes from Zion's east entrance and an hour from Bryce Canyon, with farm and desert views. Sites sit among trees, so wide slide-outs can be tight; motel rooms and cabins share the property. --Claude",
+  "summary": "Keep: 9 full-hookup 30/50 A sites (count was 10), posted 32-40 ft, $49 before tax spring and summer 2027, Google 4.5/227, Zion gateway 18 km; season mid-Mar to Nov (bathhouse closed Dec 1-Mar 15); books direct on zionstays.com; phone 435-648-2268 -> 435-254-5305.",
+  "flags": [
+    "PHONE old -> new: 435-648-2268 -> 435-254-5305 (operator site 'Call us at (435) 254-5305' and Google). apply.py does not write it.",
+    "WEBSITE old -> new: https://staynearzion.com/ -> https://www.zionstays.com/mt-carmel (staynearzion.com redirects there). apply.py does not write it.",
+    "PRICE GATE: $49 before tax (passes; under $50). Gateway Zion NP 18 km also applies.",
+    "GOOGLE: 4.5 stars, 227 reviews (passes).",
+    "LONG-STAY: nightly direct-booking listings (also on Airbnb/Vrbo), no minimum, no monthly or lot sales seen - all five tests pass.",
+    "SITE COUNT: the operator lists nine RV sites (#1-5, #7-10; no #6). Stored 10 -> 9; #6 may simply be unlisted.",
+    "SEASON is partly inferred: the bathhouse dates are stated; RV nights are offered from March 15, and January is refused. Closing date 11-30 is taken from the bathhouse date.",
+    "PIN: stored 37.24192,-112.67096 vs Google 37.24201,-112.67103 (~12 m) - fine. Not waterfront - unchanged."
+  ]
+}

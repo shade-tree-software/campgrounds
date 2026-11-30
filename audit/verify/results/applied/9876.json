@@ -1,0 +1,36 @@
+{
+  "id": 9876,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.blm.gov/visit/hurricane-cliffs-designated-dispersed-camping-area (curl 200, 2026-11-30): 'Camping within the Hurricane Cliffs Recreation Area is limited to 56 designated sites. Each site is delineated with a numbered placard and metal fire ring. Sites are offered on a first-come, first-served basis and occupancy is limited to 14 days in a 28 day period. All sites are suitable for tent camping but not all sites are accessible to RVs or trailers. Please contact the St. George Field Office for current conditions and accessibility.'; 'Local roads may become impassable during wet weather.'; 'Restrooms are located at the nearby Sheep Bridge Trailhead, Jem Trailhead, and Virgin Dam Trailhead. Please utilize these facilities or a portable toilet at your site.'; 'Fees / No fees.'; 'This site is managed by St George Field Office ... 435-688-3200'; 'Primary access for alls sites is via Utah State Hwy 59 and State Hwy 9, east of Hurricane, UT.'; embedded ArcGIS map marker -113.239627,37.178389",
+    "https://www.recreation.gov/gateways/10301133 (search result only: a rec.gov gateway/information listing, no campground facility; /api/camps/campgrounds/10301133 'not found')",
+    "Esri World_Imagery (satpts.py, 2.2 km half-width around the stored pin and the BLM marker, 2026-11-30): dirt spur roads on the open sagebrush bench south of the Virgin River gorge; the stored pin sits on a spur road ~2.7 km NE of BLM's map marker"
+  ],
+  "groups": {
+    "booking": {
+      "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14},
+      "source": "https://www.blm.gov/visit/hurricane-cliffs-designated-dispersed-camping-area ('Sites are offered on a first-come, first-served basis and occupancy is limited to 14 days in a 28 day period'), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 56},
+      "source": "https://www.blm.gov/visit/hurricane-cliffs-designated-dispersed-camping-area ('limited to 56 designated sites ... numbered placard and metal fire ring'), read 2026-11-30",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 0, "nightly_high": 0},
+      "source": "https://www.blm.gov/visit/hurricane-cliffs-designated-dispersed-camping-area ('Fees / No fees.'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "BLM designated dispersed camping on the Hurricane Cliffs bench east of Hurricane, reached from SR-59 and SR-9, ~20-30 min from Zion's south entrance. Numbered sites with steel fire rings along dirt spur roads; every site takes a tent but not every site is accessible to RVs or trailers - BLM's St. George Field Office advises on current conditions and which sites suit a rig. The dirt roads can become impassable when wet. No toilets at the sites (restrooms at the Sheep Bridge, JEM and Virgin Dam trailheads). --Claude",
+  "summary": "Agency page found and confirmed (the stored BLM link is live, not an aggregator): 56 designated free FCFS sites, 14 days in 28; not every site takes an RV/trailer (no 4WD wording) - keep with caveat; phone '' -> 435-688-3200.",
+  "flags": [
+    "FIT/ACCESS: BLM says 'All sites are suitable for tent camping but not all sites are accessible to RVs or trailers. Please contact the St. George Field Office for current conditions and accessibility.' and 'Local roads may become impassable during wet weather.' No 4WD or high-clearance requirement or recommendation and no length cap on the BLM page. No agency list of which numbered sites take RVs was found (no PDF map; the page only embeds an ArcGIS map). Aggregator corroboration only: a Dyrt reviewer says the entrance map marks only a few sites as RV sites. Kept with the caveat in the note (AWH 2026-11-02: unclear fit = keep with caveat).",
+    "PHONE old -> new: '' -> '435-688-3200' (BLM St George Field Office, on the campground page). apply.py does not write it.",
+    "WEBSITE: stored https://www.blm.gov/visit/hurricane-cliffs-designated-dispersed-camping-area is BLM's own current page (200) - keep. rec.gov 10301133 is a gateway/information listing only, not a booking channel.",
+    "PIN: stored 37.19519,-113.21823 sits on a dirt spur on the bench south of the Virgin River gorge near Virgin Dam; BLM's own map marker is 37.178389,-113.239627 (~2.7 km SW, at the Sheep Bridge Rd / spur junction). The 56 sites are spread over several km of spurs, so no single loop exists; the BLM marker is the agency's point if a move is wanted. Not changed here.",
+    "WATERFRONT: not waterfront stands - sites are on the dry sagebrush bench; the Virgin River runs in a gorge below the bench (imagery 2026-11-30).",
+    "facilities.potable_water false (note-derived) left alone: the BLM page lists no water and sends campers to trailhead restrooms but does not state 'no water' outright."
+  ]
+}

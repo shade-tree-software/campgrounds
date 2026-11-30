@@ -1,0 +1,78 @@
+{
+  "id": 15512,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://koa.com/campgrounds/monument-valley/ (headless driver browser, 2026-11-30): 'MONUMENT VALLEY KOA JOURNEY'; 'Reserve: 1-435-210-8388'; 'Towering red pillars of sandstone give this valley its name and create the striking setting for this new KOA ... right from your full-hookup RV Site or Tent Site.'; 'Campground Amenities / 50 Max Amp / 75' Max Length / Firewood ($) / Dog Park'; camper reviews dated 10/8/2026-11/14/2026",
+    "https://koa.com/campgrounds/monument-valley/general-information/ (headless, 2026-11-30): 'Open March 2 to October 31'; 'Milepost 2, Highway 163 / Oljato-Monument Valley, UT 84536'; 'For RV sites, one vehicle is permitted in addition to the RV.'; 'We do offer coin operated dryers in our laundry facilities.'; 'Wi-Fi services are limited'",
+    "https://koa.com/campgrounds/monument-valley/amenities/ (headless, 2026-11-30): '50 Max Amp | 75' Max Length | Firewood | KampK9® | Camp Store | New restrooms | Playground'",
+    "https://koa.com/campgrounds/monument-valley/hot-deals/ (headless, 2026-11-30): 'Military / Thank You to all military veterans, service men and women, police, firefighters and first responders with 10% off their reservation.'",
+    "koa.py monument-valley (KOA booking form, RV, 2 adults, 23-ft motorhome, no slide-outs; 2026-11-30): 03/09/2027 and 07/13/2027 both 'Back In, 30/20 Amps, Full Hookups' 69.99 (desc 'These smaller sites are perfect for smaller RV's, compact trailers and vans. They can also accommodate tents.'), 'Pull Thru, 30/20 Amps, Full Hookups Short Pull Thru' 84.03, 'Pull Thru, 50/30/20 Amps, Full Hookups' 95.79 / 105.49, 'Back In, 50/30/20 Amps, Full Hookups, Patio' 105.49; 12/08/2026 and 01/12/2027 return 0 site types (closed season)",
+    "Google Maps panel via gm.py (headless, 2026-11-30): 'Monument Valley KOA Journey' 4.3 stars, 839 reviews, +1 435-210-8388, pin 37.017012,-110.1534726",
+    "audit/price_research/gateways.py 37.01844,-110.15492 (2026-11-30): 'Monument Valley (attraction, 6 km)'"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 69.99,
+        "nightly_high": 105.49,
+        "currency": "USD",
+        "checked": "2026-11",
+        "note": "Small 30-amp back-ins from $69.99 a night, 50-amp pull-throughs and patio sites to $105.49, before tax; the same in March and July 2027. Military and first responders get 10% off."
+      },
+      "source": "koa.py monument-valley quotes for 03/09/2027 and 07/13/2027 (RV, 2 adults, 23-ft motorhome; cheapest 'Back In, 30/20 Amps, Full Hookups' 69.99, dearest 105.49) + hot-deals page (military 10%), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 50,
+        "water": true,
+        "sewer": true
+      },
+      "source": "koa.py site types ('Full Hookups' on every RV type; '50/30/20 Amps') + amenities ('50 Max Amp'), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "pull_through": true,
+        "max_rig_ft": 75
+      },
+      "source": "koa.com/campgrounds/monument-valley/amenities/ ('75' Max Length') + koa.py site types ('Pull Thru ...'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "laundry": true,
+        "camp_store": true,
+        "wifi": true
+      },
+      "source": "koa.com general-information ('coin operated dryers in our laundry facilities'; 'Wi-Fi services are limited') + amenities ('Camp Store'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {
+        "year_round": false,
+        "opens": "03-02",
+        "closes": "10-31"
+      },
+      "source": "koa.com/campgrounds/monument-valley/general-information/ ('Open March 2 to October 31'); booking form returns no sites for December 2026 or January 2027, read 2026-11-30",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {
+        "military": true
+      },
+      "source": "koa.com/campgrounds/monument-valley/hot-deals/ ('Thank You to all military veterans ... with 10% off their reservation.'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "KOA Journey at milepost 2 on US-163 in Oljato-Monument Valley, on the open desert flat about 6 km from the Monument Valley Navajo Tribal Park road, with views of the buttes from the sites; camp store, dog park and playground. Wi-Fi is limited and cell and TV signal poor. --Claude",
+  "summary": "Keep: KOA Journey, open Mar 2-Oct 31, full hookups to 50 A, 75-ft max, Google 4.3/839; cheapest RV night $69.99 (30-amp back-in) is over the $50 gate but lifted by the Monument Valley gateway (6 km) and the posted 10% military/KOA Rewards discounts; fees low 68.20 -> 69.99.",
+  "flags": [
+    "PRICE GATE: cheapest real RV night $69.99 + tax ('Back In, 30/20 Amps, Full Hookups', same March and July 2027); summer peak top $105.49. Over US$50 - lifted by gateways.py 'Monument Valley (attraction, 6 km)'; also a posted member discount (KOA Rewards) and military 10%. Good Sam Park: no (stored good_sam false).",
+    "GOOGLE: 4.3 stars from 839 reviews (passes; under 4.5, but the price is gateway-lifted, not narrow).",
+    "LONG-STAY: transient KOA Journey; nightly booking engine, no minimum, no monthly or lot sales seen - all five tests pass.",
+    "SEASON: 'Open March 2 to October 31' - written (was absent).",
+    "PIN: stored 37.01844,-110.15492 vs Google 37.01701,-110.15347 - ~205 m; under 250 m, no move.",
+    "Phone 435-210-8388 and website confirmed. Not waterfront - unchanged (desert flat beside US-163)."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": 10109,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://stateparks.utah.gov/parks/millsite/ (direct 403; Wayback capture 20261027192916): 'Alert – Boat ramp is closed due to water levels- Launch at your own risk.'; 'Millsite Camping / Sites A, B, and, 1-10 have electric and water hookups. Sites 11-20 have electric-only hookups.'; 'Camping reservations for the 2026 season can be made through Reserve America. Reservations cannot be made through the State Park office phone line. You can make reservations 4 months in advance, but not within 48 hours of your arrival. Walk-in fees can be paid by fee envelope at the entrance station or by using Park Pass online'; 'Phone : 435-687-2491'; 'Water Level : 42%'; 'bring off-highway vehicles and mountain bikes to enjoy miles of trails in nearby Ferron Canyon'; amenities 'Drinking Water | Dump Station | Electricity | ... Restrooms | Showers | Sewage Disposal | ... Vault Toilets | Water In Site'",
+    "https://utahstateparks.reserveamerica.com/camping/millsite-state-park/r/campgroundDetails.do?contractCode=UT&parkId=344551 (curl + cookie jar, 2026-11-30): 'Status: Open year round.'; 'Due to the lack of group camping in this area, customers interested in booked the entire campground for use as a group site may contact the park directly'; Facility Rates 'Walk In Season Oct 02 2026 - Mar 31 2027 STANDARD-PARTIAL HOOKUP $30.00 STANDARD $25.00 / Peak Season Apr 01 2027 - Oct 01 2027 STANDARD-PARTIAL HOOKUP $30.00 STANDARD $25.00'; 'Phone Number: Information: (435)384-2552'; mailing 'BOX 1343 HUNTINGTON UT 84528'; GPS 39.09167, -111.19194",
+    "RA campsiteSearch + campsiteDetails for all 24 units (ra.py, 2026-11-30): MI01-MI10 Pull-Through, 'Electricity Hookup' 20/30/50, 'Water Hookup' Y, Max Vehicle Length 34-36; MI11-MI20 Back-In, 20/30/50, no water, Max Vehicle Length 34-48 (MI17 48, MI18 46); Site A / Site B 'Type: STANDARD-PARTIAL HOOKUP', Pull-Through, 20/30/50 + water, 'Site Reserve Type: Site-Specific'; Shelter 1-2 day-use pavilions ('Proximity to Water: Lakefront'); no sewer attribute on any unit; GIS points 39.09138-39.09338, -111.1927..-111.1950",
+    "Esri World_Imagery (satpts.py with the RA points, 450 m half-width, 2026-11-30): sites in a strip along the bench road SW of the beach/day-use bowl; reservoir far drawn down, water ~300-500 m north; bare open bowl between",
+    "USGS 3DEP EPQS (2026-11-30): sites 11/12 1895.8/1895.6 m; bowl rim 1889.6 m (39.0940,-111.1938) and 1888.9 m (39.0948) - then down to 1877 m at the drawn-down water"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 22, "max_rig_ft": 48, "pull_through": true,
+                 "note": "Sites A, B and 1-10 are pull-throughs with electric and water; 11-20 are back-ins with electric only, posted for rigs to 34-48 ft."},
+      "source": "RA campsiteDetails for Millsite parkId 344551 (MI01-MI20, Site A, Site B; Max Vehicle Length 34-48; Driveway Entry Pull-Through/Back-In) + stateparks.utah.gov/parks/millsite/ (Wayback 2026-10-27: 'Sites A, B, and, 1-10 have electric and water hookups. Sites 11-20 have electric-only hookups.'), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true},
+      "source": "RA campsiteDetails, parkId 344551 ('Electricity Hookup 20/30/50' on all 22 sites; 'Water Hookup Y' on A, B, MI01-MI10), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "dump": true, "potable_water": true},
+      "source": "stateparks.utah.gov/parks/millsite/ amenities (Wayback 2026-10-27: 'Drinking Water | Dump Station | ... Restrooms | Showers'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true,
+                 "note": "Open all year; October 2 to March 31 it runs as a walk-in season paid by fee envelope."},
+      "source": "RA campgroundDetails ('Status: Open year round.'; 'Walk In Season Oct 02 2026 - Mar 31 2027') + stateparks.utah.gov (Wayback 2026-10-27: 'Walk-in fees can be paid by fee envelope at the entrance station'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Utah State Park on a bench above the south shore of Millsite Reservoir, 4 mi west of Ferron at the mouth of Ferron Canyon, beside an 18-hole public golf course; OHV and mountain-bike trails up the canyon. The reservoir was drawn down to 42% in fall 2026 and the boat ramp was closed (launch at your own risk). --Claude",
+  "summary": "Keep: 22 sites (A, B, 1-20; A/B/1-10 pull-through E+W, 11-20 electric only), 20/30/50 A, rigs to 48 ft; open year round (walk-in season Oct 2-Mar 31); fees $25/$30 confirmed unchanged; lakeview stands (pads ~6 m above the bowl rim, water far drawn down); phone conflict 435-384-2552 (RA) vs 435-687-2491 (state page).",
+  "flags": [
+    "PHONE old -> new (reviewer's call): stored 435-384-2552 is what RA still lists ('Information: (435)384-2552'); the park's own page (Wayback 2026-10-27) now gives 'Phone : 435-687-2491' (the Huntington State Park office - RA's mailing address is also Huntington). Suggest 435-384-2552 -> 435-687-2491 following the park's published identity. apply.py does not write it.",
+    "FEES: stored $25 base + water $5 surcharge (2026-10-12) confirmed by RA's 2027 Peak and walk-in tables ($30 partial hookup / $25 standard) - not rewritten.",
+    "WATERFRONT: lakeview stands. Nearest RV pads (MI11 39.093217,-111.1942; MI12 39.093361,-111.1944) sit at 1895.6-1895.8 m; the bowl's rim (the likely full-pool edge; full-pool elevation not published anywhere read) is ~90-170 m north at ~1889 m, ~6 m below the pads - fails on-water by distance and the kayak test either way. RA's 'Lakefront' tag is on the two day-use shelters only.",
+    "STATUS: boat ramp closed for low water ('Boat ramp is closed due to water levels- Launch at your own risk', Wayback 2026-10-27) - campground unaffected; status group not written.",
+    "SITES: count 20 -> 22 (Sites A and B are bookable partial-hookup sites); max_rig_ft 46 (note-derived) -> 48 (MI17). Stored 'plus tent sites' in old note - RA lists no tent-only sites; note rewritten.",
+    "OHV: trails in nearby Ferron Canyon; a general state-park campground, not an OHV base - stays.",
+    "PIN: stored 39.09120,-111.19350 is at the entrance road ~140 m S of the site strip (centroid ~39.0924,-111.1940) - under 250 m. Websites confirmed (state page bot-walls curl, kept)."
+  ]
+}

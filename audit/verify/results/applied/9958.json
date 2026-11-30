@@ -1,0 +1,41 @@
+{
+  "id": 9958,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232253 (2026-11-30): 'JOES VALLEY RESERVOIR', facility_phone 435-384-2372, point 39.2951,-111.2923; 'The campground contains several single and double-family campsites ... Many sites have lake views and some sites are shaded. Vault toilets and drinking water are provided. Roads and parking spurs are paved.'; notices 'Horses are not allowed in the campground'; 'Off-road vehicle use is limited within the campground. Riders are permitted to leave/return from the campground to access trails but recreational riding inside the campground is not permitted.'; rules maxConsecutiveStay 14, reservationCutOff 4 'day(s) prior to arrival'; rates: Peak Season 2026-05-08..2026-10-04 and 2027-05-08..2027-10-04 STANDARD NONELECTRIC $10 / $18; 'First-come, First-served Season' 2026-10-14..2026-12-31 and spring 2025-04-21..05-07 at the same $10/$18",
+    "recreation.gov public campsite search for asset 232253 (catx.py, 2026-11-30): 51 sites, all 'STANDARD NONELECTRIC' Overnight, equipment RV/Tent/Trailer; 44 reservable (008-051), 7 not reservable (001-007); 'Max Vehicle Length' 30 (17 sites) or 40 (34 sites); 14 sites 'Max Num of People' 12 (004, 027-036, 048, 049, 051) at $18, the rest $10; no electric; site points 39.2940-39.2975, -111.2966..-111.2883 (centroid 39.29548,-111.29248)",
+    "https://www.fs.usda.gov/r04/manti-lasal/recreation/joes-valley-campground (curl 200, 2026-11-30): Current Conditions 'Joe's Valley Campground is open but water is not available 9.3.2026'; Active Alerts 'Joes Valley Campground Open'; 'Sites can be booked through early October.'; 'Several sites provide nice views of the reservoir, and some sites are shaded.'; 'Overnight Use: Single Site: $10 per night / Double Site: $18 per night'; 'Latitude: 39.29505854 / Longitude: -111.2918394'; 'Water / Potable water is not available at this site.'; 'Restrooms / Vault toilet(s)'; forest alerts list (Moab/Monticello road hazards, Black Canyon Fire order rescinded) - nothing closing this campground",
+    "Esri World_Imagery (satpts.py with the 51 catalog points, 600 m half-width, 2026-11-30): loops on the pinyon-juniper slope north of the reservoir's west arm; the nearest pads (023-027) ~200-250 m from the shore, with SR-29/FR 0170 and the boat-ramp/day-use lots between"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 10, "nightly_high": 18, "currency": "USD", "checked": "2026-11",
+                 "note": "Single sites $10 a night, double sites (up to 12 people) $18."},
+      "source": "https://www.fs.usda.gov/r04/manti-lasal/recreation/joes-valley-campground ('Single Site: $10 per night / Double Site: $18 per night') + recreation.gov 232253 rates (Peak 2026 and 2027: $10 / $18), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 51, "max_rig_ft": 40,
+                 "note": "51 single and double sites; 17 are posted for vehicles to 30 ft and 34 to 40 ft."},
+      "source": "recreation.gov campsite catalog, asset 232253 (51 sites; 'Max Vehicle Length' 30 x17, 40 x34), read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/232253",
+                 "fcfs": "some_sites", "reserve_until": {"relative_to": "arrival", "offset_hours": -96}, "max_stay_nights": 14,
+                 "note": "Sites 008-051 book on recreation.gov until four days before arrival; sites 001-007 are first-come only. Outside the summer season (May to early October) the rate tables run as a first-come season."},
+      "source": "recreation.gov 232253 rules (reservationCutOff 4 days prior to arrival; maxConsecutiveStay 14) + catalog (001-007 not reservable, 008-051 reservable) + rates ('First-come, First-served Season' rows), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Manti-La Sal NF campground on the pinyon-juniper slope above the west arm of Joes Valley Reservoir on the Wasatch Plateau, ~18 mi up SR-29 from Orangeville. Several sites look out over the reservoir; the boat ramp and day-use area are below the campground. OHV riders may ride out of the campground to the Arapeen trail system but not within it. --Claude",
+  "summary": "Confirmed 51 sites (44 reservable 008-051, 001-007 FCFS), RVs to 30/40 ft, $10 single / $18 double (high was 10); 4-day cutoff, 14-night limit; FS says open but water off since 2026-09-03; phone '' -> 435-384-2372; pin ~420 m to the site centroid.",
+  "flags": [
+    "WATER OUTAGE / FACILITIES CONFLICT: FS page 'Joe's Valley Campground is open but water is not available 9.3.2026' and 'Potable water is not available at this site.'; recreation.gov still says 'Vault toilets and drinking water are provided' and tags 10 sites 'Drinking Water'. facilities.potable_water true (note-derived) left alone - rec.gov is the newer booking record and the FS alert reads as a temporary 2026 outage; the status group (manual: 'open; sites booked late Sept 2026') can't be overwritten - AWH may want 'water off since 2026-09-03' in status.note.",
+    "PHONE old -> new: '' -> '435-384-2372' (recreation.gov facility phone, Ferron Ranger District). apply.py does not write it.",
+    "PIN (~420 m): stored 39.29630,-111.29670 sits at the west end by the FCFS sites 001-007; the 51 catalog points span ~700 m east-west. Target 39.29506,-111.29184 (the FS page's own point; catalog centroid 39.29548,-111.29248).",
+    "WATERFRONT: not waterfront stands as on-water (nearest pads 023-027 ~200-250 m from the shore with SR-29, the boat-ramp lots and day use between). LEAD: FS 'Several sites provide nice views of the reservoir' and rec.gov 'Many sites have lake views' - the south-facing pads on the open slope (roughly 017-030) look over the reservoir on imagery, but neither agency names the sites, so no upgrade written; a lakeview candidate if AWH accepts the agencies' wording.",
+    "OHV: a general campground with an OHV side (rec.gov: riders may leave/return to the Arapeen trail system; no recreational riding inside) - not an OHV staging camp; stays.",
+    "Old note's '2026 construction closure window' is no longer on recreation.gov (no such notice 2026-11-30) - removed. Website links (FS r04 page, rec.gov 232253) confirmed."
+  ]
+}

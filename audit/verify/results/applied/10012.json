@@ -1,0 +1,53 @@
+{
+  "id": 10012,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://www.fs.usda.gov/r04/ashley/recreation/moon-lake-campground (curl, 2026-11-30; last updated March 20, 2025): 'Most parking spurs are 16 X 65 feet. Most sites have lake views and some have lake access. Flush toilets, drinking water and trash collection are provided.'; 'Seasons of Use / May-September'; '$20/night for single site, and $32/night for double site'; 'Water / Potable water is not available at this site.'; 'Latitude: 40.570146 Longitude: -110.510771'",
+    "https://www.recreation.gov/camping/campgrounds/233815 (headless, 2026-11-30): 'Individual sites at this campground operate on a 6-month rolling basis'; 'Season Start May 23, 2027 / Season Closes Sep 07, 2027'; 'Standard Nonelectric $20.00 / Standard Nonelectric $32.00 / Tent Only Nonelectric $20.00'; 'You may stay up to 14 nights during a visit at this campground.'; 'Due to increased use, there is no guarantee that first come sites will be available'",
+    "recreation.gov RIDB facility 233815 + campsite catalog (2026-11-30): 54 sites - 46 'STANDARD NONELECTRIC' (RV/trailer permitted, 'Max Vehicle Length' 60 on 38, blank on 8) and 8 'TENT ONLY NONELECTRIC'; all 'Site-Specific'; facility phone 435-738-2482; Peak Season 2026-05-22..2026-09-08 and 2027-05-23..2027-09-07",
+    "https://www.fs.usda.gov/r04/ashley/projects/68805 (curl, 2026-11-30): 'Moon Lake Waterline and Spring Redevelopment ... to provide safe and reliable water to the Moon Lake recreation complex.' Decision '02/2026 (Estimated)', Implementation '06/2026 (Estimated)'",
+    "https://www.fs.usda.gov/r04/ashley/alerts (curl, 2026-11-30): no Moon Lake alert listed; recreation.gov alert API for 233815 returns no alerts",
+    "Esri World_Imagery export around 40.5695,-110.5100 with the 54 catalog points plotted (2026-11-30): northernmost sites 27-31 and 37-38 sit ~25-45 m behind a continuous tree band from the full-pool line (top of the bare drawdown apron); the drawn-down water is ~130 m beyond"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 20, "nightly_high": 32, "currency": "USD", "checked": "2026-11",
+                 "note": "Single sites $20 a night, double sites $32."},
+      "source": "FS page ('$20/night for single site, and $32/night for double site') + recreation.gov 233815 rates (Peak 2026 and 2027: $20 / $32), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 46, "max_rig_ft": 60,
+                 "note": "46 RV sites (some doubles) on paved spurs about 16 by 65 ft, plus 8 tent-only sites."},
+      "source": "recreation.gov campsite catalog 233815 (46 STANDARD NONELECTRIC, 'Max Vehicle Length' 60; 8 TENT ONLY) + FS page ('Most parking spurs are 16 X 65 feet'), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "potable_water": false},
+      "source": "FS page ('Potable water is not available at this site.'; 'Flush toilets ... are provided') + FS project 68805 (waterline and spring redevelopment, implementation 06/2026 estimated), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-23", "closes": "09-07",
+                 "note": "Late May to the day after Labor Day; in 2026 it ran May 22 to September 8."},
+      "source": "recreation.gov 233815 booking window ('Season Start May 23, 2027 / Season Closes Sep 07, 2027'; 2026 season 05-22..09-08) + FS 'Seasons of Use May-September', read 2026-11-30",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/233815", "max_stay_nights": 14},
+      "source": "recreation.gov 233815 rules ('You may stay up to 14 nights'; every catalog site 'Site-Specific'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Ashley NF on the south shore of Moon Lake, ~37 mi from Duchesne on paved but pot-holed roads. Most sites have lake views, some lake access; the adjacent Moon Lake Resort sells groceries, firewood and boat rentals. Potable water was out for 2026 while the water system is rebuilt after 2023 debris flows; bring water until it returns. No ATVs. --Claude",
+  "summary": "Confirmed: 46 RV sites to 60 ft (+8 tent), $20 single / $32 double (high was 20), rec.gov-reservable, 14-night limit, season May 23-Sep 7 2027 (written, was absent); potable water off (FS page) pending the waterline rebuild; lakeview stands behind a tree band; phone conflict noted.",
+  "flags": [
+    "WATER: FS page 'Potable water is not available at this site.' while both FS and rec.gov descriptions still say 'drinking water ... provided' and 'Water spigots are located throughout'. FS project 68805 (waterline + spring redevelopment) estimated implementation 06/2026; no current alert says whether water returns for 2027. Wrote potable_water false; note says 'out for 2026 ... until it returns' - recheck spring 2027.",
+    "WATERFRONT: lakeview stands. Northernmost sites 27, 28, 30, 31, 37, 38 (e.g. 28 at 40.57054,-110.50989; 31 at 40.57053,-110.50945) sit ~25-45 m from the full-pool line, but behind a continuous tree band, with the drawn-down water ~130 m off. Canopy screen = view; not upgraded.",
+    "PHONE old -> new (suggestion): 435-722-5018 (Roosevelt office) vs recreation.gov facility phone 435-738-2482 (Duchesne office) - both Duchesne-Roosevelt RD; apply.py does not write it.",
+    "PIN: stored 40.56960,-110.50900 vs FS point 40.570146,-110.510771 (~160 m) and site centroid ~40.5692,-110.5100 (~95 m); under 250 m, no move.",
+    "FCFS: rec.gov notice mentions 'first come sites' but every catalog site is Site-Specific reservable; fcfs left unset.",
+    "Booking window: '6-month rolling' (federal:usfs row) - not written per entry; cutoff 'Not Available' on RIDB, not written.",
+    "Group campground (rec.gov 231909) is a separate facility - not a split candidate (group-only)."
+  ]
+}

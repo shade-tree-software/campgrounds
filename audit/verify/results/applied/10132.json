@@ -1,0 +1,61 @@
+{
+  "id": 10132,
+  "checked": "2026-11-30",
+  "sources": [
+    "https://stateparks.utah.gov/parks/hyrum/ (403 to plain HTTP per the UT kit; read from Wayback capture https://web.archive.org/web/20261027184019/https://stateparks.utah.gov/parks/hyrum/): 'We have 32 campsites, two cabins and one large group site.'; 'Hours : Open Daily, 6 a.m. – 10 p.m.'; 'Phone : 435-245-6866'; amenities 'Dump Station', 'Showers', 'Hookups-Partial', 'RV', 'Water In Site'; banner 'Boat ramp closed: Launch at your own risk.'",
+    "https://stateparks.utah.gov/parks/hyrum/park-fees/ (Wayback 20261027184006): 'Camping Fees / Dry, Non-Hookup Sites / Per night. 1 RV/Camper and 8 people max per site. / $40'; 'Water and Power Hookup Sites / Per night. 1 RV/Camper and 8 people max per site. / $50'; 'Additional Camping Vehicle / Per night. One extra passenger vehicle allowed per site. / $25'; 'Cabins ... $150'; 'Large Group Camp Site ... $400'",
+    "https://stateparks.utah.gov/parks/hyrum/camping-and-lodging/ (Wayback 20261027184019): 'There are 32 campsites. RV pad sizes vary, go to Reserve America for more details.'; 'Power and Water Sites / Sites 1-5, 27-31 / Driveway Entry – Back-in / Power – 30A/50A / Water – Yes / Sewage – No, dump station available ... Waterfront View – No'; 'Waterfront Sites / Sites 14-26 / ... Power – No / Water – No, potable water available ... Waterfront View – Yes'; 'Standard Primitive Sites / Sites 6 – 13'; 'ADA Site / RV Pad Size : 15′ x 45′'",
+    "https://stateparks.utah.gov/parks/hyrum/current-conditions/ (Wayback 20261027184019, 'Last Updated: October 21, 2026'): 'Campground / Campground Availability : By Reservation / Restrooms and Showers : Open, Cleaned Daily'; 'Boat Ramp : Unavailable'",
+    "https://utahstateparks.reserveamerica.com/camping/hyrum-state-park/r/campsiteSearch.do?contractCode=UT&parkId=343401 + campsitePaging startIdx=25 + campsiteDetails.do for all 35 units (curl with cookie jar, 2026-11-30): 'Status: Closed through Wed Mar 31 2027'; '35 site(s) found / CABIN (2) / GROUP STANDARD (1) / STANDARD (22) / STANDARD-PARTIAL HOOKUP (10)'; sites 01-10 'Electricity Hookup: 30/50', 'Water Hookup: Y'; sites 11-13, 15-32 and 'Site 14 ADA' no hookups; every site 'Site Access: Drive-In', 'Driveway Entry: Back-In'; 'Driveway Length' 31-62 ft (site 23: 62; 13: 31); 'Proximity to Water: Lakefront' on 20-29, 31, 32 and both cabins; GIS points e.g. 01 41.627565,-111.8667; 23 41.626959,-111.8684; 32 41.627043,-111.8668; 19 41.627212,-111.8689",
+    "Esri World_Imagery (satpts.py with the 35 RA points, 900 m and 170 m half-widths, 2026-11-30) + USGS 3DEP EPQS: campground on the reservoir's north shore at 41.6272,-111.8678; pads of sites 21/23/27/29/32 at 1427.3-1427.8 m; vegetation edge in front of them 1426.7-1427.6 m, the bare drawdown band 1421-1422 m, imaged water 1420.4 m. Full pool 4,672.0 ft (1424.0 m) per Reclamation's Hyrum project page (usbr.gov/projects/index.php?id=145, via search result)"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 40,
+        "nightly_high": 50,
+        "currency": "USD",
+        "checked": "2026-10",
+        "surcharges": null,
+        "reservation_fee": null,
+        "extra_vehicle": {"included": 1, "amount": 25, "per": "night"},
+        "extra_person": {"max_people": 8},
+        "note": "Dry sites $40 a night; water-and-power sites $50. Each site takes one RV and up to 8 people."
+      },
+      "source": "https://stateparks.utah.gov/parks/hyrum/park-fees/ (Wayback 20261027184006: 'Dry, Non-Hookup Sites / Per night. 1 RV/Camper and 8 people max per site. / $40'; 'Water and Power Hookup Sites ... $50'; 'Additional Camping Vehicle / Per night ... $25'), read 2026-11-30",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": false},
+      "source": "https://stateparks.utah.gov/parks/hyrum/camping-and-lodging/ (Wayback 20261027184019: 'Power – 30A/50A / Water – Yes / Sewage – No, dump station available') + RA campsiteDetails (sites 01-10 'Electricity Hookup: 30/50', 'Water Hookup: Y'), read 2026-11-30",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 32, "max_rig_ft": 62, "pull_through": false,
+                 "note": "32 back-in sites (10 with water and 30/50-amp power), driveway lengths 31-62 ft on the booking site, so every site takes a 23-ft rig."},
+      "source": "https://stateparks.utah.gov/parks/hyrum/camping-and-lodging/ ('There are 32 campsites') + RA parkId 343401 campsiteDetails (sites 01-13, 15-32, 'Site 14 ADA'; 'Driveway Entry: Back-In'; 'Driveway Length' 31-62), read 2026-11-30",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "dump": true, "potable_water": true},
+      "source": "https://stateparks.utah.gov/parks/hyrum/current-conditions/ (Wayback 20261027184019: 'Campground ... Restrooms and Showers : Open, Cleaned Daily') + camping-and-lodging ('potable water available'; 'dump station available'), read 2026-11-30",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "04-01",
+                 "note": "Campground closed for the winter; the booking site shows it closed through March 31, 2027. The closing date was not posted."},
+      "source": "https://utahstateparks.reserveamerica.com/camping/hyrum-state-park/r/campsiteSearch.do?contractCode=UT&parkId=343401 ('Status: Closed through Wed Mar 31 2027'), read 2026-11-30",
+      "method": "manual"
+    }
+  },
+  "note": "Utah State Park on Hyrum Reservoir in the town of Hyrum, ~8 mi SW of Logan. The campground lines the reservoir's north shore beside the dam; the shoreline row looks across open bank to the water. The park also rents two cabins and a large group site. --Claude",
+  "summary": "Confirmed 32 back-in sites (10 water + 30/50 A, not '2 W/E + 10 E'), $40 dry / $50 W/E + $25 extra vehicle; season opens Apr 1 (RA closed through 2027-03-31); pin moved 1.1 km to the north-shore campground; lakeview kept after re-measure (pads ~3.5 m above full pool).",
+  "flags": [
+    "PIN MOVE (~1.1 km): stored 41.62290,-111.85550 is at a separate day-use/beach area on the reservoir's east shore; the RA GIS points put the campground on the north shore beside the dam. Target 41.6272,-111.8678 (centroid of the 32 RA site points; e.g. site 01 41.627565,-111.8667, site 19 41.627212,-111.8689). The stored curation_note 'Pinned to the shoreline camp loop above the beach' is wrong for the stored point.",
+    "WATERFRONT: lakeview KEPT, evidence needs replacing (the stored line was read at the wrong pin, 1.1 km SE). Re-measured at the RA site points: the shoreline row (RA sites 20-29, 31, 32, all tagged 'Proximity to Water: Lakefront'; Utah State Parks calls its 'Waterfront Sites 14-26' 'Waterfront View – Yes') sits on the open bank ~10-15 m from the full-pool line (4,672 ft = 1424.0 m) with no road or day use between, but the pads are at 1427.3-1427.8 m (3DEP), 3.3-3.8 m above full pool on a ~25-30% bare bank - the kayak test's 1-2 m band fails, so a view. At the imaged drawdown (1420.4 m) the water is ~35 m off and ~7 m down. Replacement evidence: 'RA GIS + Esri + 3DEP 2026-11-30: north-shore campground (41.6272,-111.8678); shoreline sites 20-29/31/32 (RA numbering) on open bank ~10-15 m from the 4,672-ft full-pool line, pads 3.3-3.8 m above it on a ~25-30% slope, nothing between - kayak test fails on height -> lakeview.' Lead for AWH only if a ~3.5 m open bank should pass.",
+    "SITE NUMBERING CONFLICT: the state page lists power-and-water sites as '1-5, 27-31' and waterfront sites as '14-26', while ReserveAmerica (the booking record, with GIS) puts 30/50 A + water on 01-10 (the back row by the parking lot) and 'Lakefront' on 20-29, 31, 32 (the shore row, confirmed on imagery). Both give 10 hookup sites; the note avoids site numbers.",
+    "FEES: re-based on the fee page; stored surcharges {electric 10, weekend 0} cleared in favour of low/high, and the per-entry reservation_fee 8 cleared (a state:UT row item). Day-use $15/$20 not written (not a camping fee).",
+    "SEASON: RA 'Closed through Wed Mar 31 2027' -> opens 04-01; the 2026 closing date was not found (the 2026-10-21 conditions page still said 'By Reservation'). Stored booking.fcfs after_cutoff (note-derived) left alone: the park page says 'Self-Pay Options Available', not specific to campsites.",
+    "Phone 435-245-6866 and both website links confirmed. Old note's '2 water+electric sites and 10 electric sites' was wrong (10 sites have both) - removed."
+  ]
+}
