@@ -1,0 +1,57 @@
+{
+ "id": 8002,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/lincoln/recreation/apache-campground (200, read 2026-12-01): 'Site Closed Closed for the winter season.'; 'First come, first serve. Accepts reservations. $32per night. Extra vehicle $10. 30' RV limit.'; 'Apache Campground offers 25 sites ... Tents and RVs up to 30 feet in length are permitted. No hook ups available.'; 'Seasons of Use Opens May 22 - Closure September 07, 2026 at noon. The last night to camp is September 06, 2026.'; 'Stay limit 14 days. No RV's > 30''; 'Discounts for National Parks Lifetime Senior and Access passes honored.'; 'Showers (available at Silver Overflow CG ): $7.00 per person per use RV Dump Station (available at Silver Overflow CG ): $15.00 per use'; concessionaire 'Explor US'; Sacramento Ranger District Phone: 575-682-2551; 'Vault Toliets'; 'Potable water is available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10211940 (read 2026-12-01): 'Apache Campground offers 24 sites that can accommodate tents or RVs up to 30 feet'; 'Between 05/22/2026 and 09/06/2026 this location is staffed. Please call (575) 682-1518'; notices 'Maximum RV length is 30 feet.', 'The stay limit at this campground is 14 days.', 'Extra Vehicles: ... $10.00 per night'; rules hasTaxes 1; rate table Peak Season 2026-05-22..09-06 and 2027-05-14..09-11, standard site $34; amenities list 'Flush Toilets', 'Water (Seasonal)'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10211940 (catalog, read 2026-12-01): 24 STANDARD NONELECTRIC sites, 19 reservable, 01-03, 05 and 25 not reservable (first-come); no length attributes; site centroid 32.96689,-105.72901",
+  "https://www.fs.usda.gov/r03/lincoln/alerts (read 2026-12-01): orders for Cedar Creek, NFSR 329, Bluff Springs, Sacramento RD dispersed camping - none names Apache, the Silver-Saddle-Apache complex or NM-244"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 34, "nightly_high": 34, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 1, "amount": 10, "per": "night", "max_vehicles": 2}, "note": "The Forest Service page posts $32 a night; recreation.gov prices 2026 and 2027 sites at $34 (taxes apply). Showers ($7 a person) and the dump station ($15) are at Silver Overflow campground nearby."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10211940/rates (Peak Season 2026 and 2027 $34; 'Most sites can accommodate a maximum of 1 extra vehicle for an additional charge of $10.00 per night') + FS page ('$32per night. Extra vehicle $10.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/10211940", "fcfs": "some_sites", "max_stay_nights": 14, "note": "Sites 01-03, 05 and 25 are first-come; the rest book on recreation.gov. Check-in after 2 p.m., check-out by noon."},
+   "source": "recreation.gov catalog 10211940 (5 sites not reservable) + FS page ('First come, first serve. Accepts reservations.'; 'Stay limit 14 days'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 24, "max_rig_ft": 30},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10211940 ('24 sites that can accommodate tents or RVs up to 30 feet'; catalog 24 units) + FS page ('No RV's > 30''), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.fs.usda.gov/r03/lincoln/recreation/apache-campground ('No hook ups available.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r03/lincoln/recreation/apache-campground ('Vault Toliets'; 'Potable water is available at this site.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "05-22", "closes": "09-06"},
+   "source": "https://www.fs.usda.gov/r03/lincoln/recreation/apache-campground ('Opens May 22 - Closure September 07, 2026 at noon. The last night to camp is September 06, 2026.'), read 2026-12-01; 2027 rec.gov rate season runs 05-14..09-11, dates not yet posted by the FS",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": true},
+   "source": "https://www.fs.usda.gov/r03/lincoln/recreation/apache-campground ('Discounts for National Parks Lifetime Senior and Access passes honored.'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Lincoln NF (Sacramento RD) campground in the Silver-Saddle-Apache complex off NM-244 about 4 miles from Cloudcroft (Forest Road 24C), in mixed conifer and aspen; interpretive trails. Concessionaire-run. Limited cell service. --Claude",
+ "summary": "FS + rec.gov: open 05-22..09-06 (2026), 24 sites to 30 ft, no hookups, vault toilets + potable water, $34 on rec.gov ($32 on the FS page), +$10 extra vehicle, 5 first-come sites (fcfs some_sites), 14 nights; phone empty -> 575-682-2551.",
+ "flags": [
+  "FEES: stored $32 (rec.gov 2026-10 read) -> $34: rec.gov rate table now prices 2026 and 2027 Peak Season sites at $34 (hasTaxes); the FS page still posts '$32per night'. Wrote rec.gov per the trust-rec.gov rule.",
+  "SEASON written from the FS page (2026: opens May 22, last night Sept 6). The 2027 rec.gov rate season is 05-14..09-11, so 2027 dates may differ; FS has not posted them.",
+  "PHONE: empty -> 575-682-2551 (Sacramento Ranger District, FS page). Staffed-season concession line (575) 682-1518 per rec.gov.",
+  "SITES: FS prose says 25 sites; rec.gov overview and catalog say 24 - wrote 24.",
+  "FACILITIES: rec.gov amenity list says 'Flush Toilets'; FS page says 'Vault Toliets' - kept vault.",
+  "PIN 32.96749,-105.72884 is ~70 m from the site centroid (32.96689,-105.72901) - no move. WEBSITE (FS + rec.gov) confirmed. STATUS: open (winter closure banner is the season). WATERFRONT: not waterfront kept (forest, no water)."
+ ]
+}

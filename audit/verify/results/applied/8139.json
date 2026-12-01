@@ -1,0 +1,54 @@
+{
+ "id": 8139,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://circlecrosspark.com/rates/ (plain requests answer 406 Mod_Security; read in the headless browser with the full desktop Chrome UA, 2026-12-01): '2026 Season: May 1st - October 1st $45/day $290/week $700/month *special pricing applies to Space #40'",
+  "https://circlecrosspark.com/about-us/, /amenities/, /rules/, /book-here/ (headless browser, 2026-12-01): 'located on six acres ... neighboring the historic Circle Cross Ranch and Lincoln National Forest. We have been serving travelers exploring the Timberon area for over 20 years.'; 'spacious gravel sites with full hookups and grass yards, a common area including a fireplace, pavilion, restrooms with showers, WiFi, laundry, and ice'; 'full hookups (30/40/50 amp)'; 'Rental rate covers space rent for 2 adults ... (your choice of 20/30/50 AMP electricity connection, water, and sewer drain)'; 'We will charge five dollars ($5.00) for each additional guest (over age 13) per night. Maximum of 8 persons per space.'; 'Only one vehicle is permitted to park per site, in addition to one RV. If you need additional parking, please schedule a reservation for another space'; 'Absolutely no camping outdoors, no tents allowed'; 'Absolutely no charcoal or wood burning of any kind.'; 'Check-out is at 11:00 AM'; 'Last updated 4/18/2026'; book link https://letscamp.ca/camps/circle-cross-rv-park",
+  "https://letscamp.ca/api/camps/circle-cross-rv-park?locale=en (Let's Camp, the operator's booking engine, 2026-12-01): status live, minimumPrice 45, phone '1 (575) 987-2651', address '1282 Sacramento River Road, Timberon', lat/lng 32.6499001,-105.7009068, amenities washroom/sewageDump/wifi/iceAvailable/laundry, maxRVLength 70 ft, minNights 1, check-in 13:00, futureAvailableDates 2027-05-01..2027-10-19",
+  "Google Maps (headless browser, earlier this batch 2026-12-01): Circle Cross RV Park 4.6 stars / 48 reviews, +1 575-987-2651, 1282 Sacramento River Rd, Timberon NM 88350, point 32.65115,-105.70088",
+  "Esri World_Imagery z18 at 32.6503,-105.7009 (2026-12-01): gravel loops among ponderosa pine with a pavilion building; the site rows are almost empty (no long-term rigs visible); no water visible at the pads"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 45, "nightly_high": 45, "currency": "USD", "checked": "2026", "extra_person": {"included": 2, "amount": 5, "per": "night", "max_people": 8}, "note": "Weekly ($290) and monthly ($700) rates are offered; electricity is included, nothing metered. Extra guests over 13 pay $5 a night; a second car needs a second site at the regular rate."},
+   "source": "https://circlecrosspark.com/rates/ ('2026 Season: May 1st - October 1st $45/day $290/week $700/month') + /rules/ ('space rent for 2 adults'; '$5.00 for each additional guest (over age 13) per night. Maximum of 8 persons per space.'), headless browser 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://letscamp.ca/camps/circle-cross-rv-park", "note": "Books through Let's Camp from the park's Book Here page. Check-in 1 p.m., check-out 11 a.m."},
+   "source": "https://circlecrosspark.com/book-here/ ('Click Here to Book!' -> letscamp.ca/camps/circle-cross-rv-park) + Let's Camp API (minNights 1, check-in 13:00), 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://circlecrosspark.com/rules/ ('your choice of 20/30/50 AMP electricity connection, water, and sewer drain'), headless browser 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": true},
+   "source": "https://circlecrosspark.com/amenities/ ('restrooms (including showers)'; 'WiFi'; 'laundry (washer/dryer)') + /rules/ ('Fireplace Pavilion with two (2) separate Bathrooms/Showers'), headless browser 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "05-01", "closes": "10-01"},
+   "source": "https://circlecrosspark.com/rates/ ('2026 Season: May 1st - October 1st'), headless browser 2026-12-01; Let's Camp shows 2027 open dates 05-01..10-19",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"max_rig_ft": 70},
+   "source": "https://letscamp.ca/api/camps/circle-cross-rv-park (metaData.maxRVLength 70 ft), 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Private seasonal (summer-only) RV park on six acres in the pines beside Lincoln NF and the Circle Cross Ranch in Timberon, a remote Sacramento Mountains village; gravel sites with grass yards, a fireplace pavilion with restrooms and showers. Well water and remote utilities can be interrupted. No tents, no wood or charcoal fires; guests may not enter the adjoining ranch land. Abundant elk, deer and turkey. --Claude",
+ "summary": "Operator site (headless; Mod_Security 406s curl) + Let's Camp: 2026 season May 1 - Oct 1, $45/day (2 adults, +$5 extra guest), full hookups 20/30/50 amp, showers/laundry/WiFi, books on Let's Camp; Google 4.6/48; price passes.",
+ "flags": [
+  "ROUTE: circlecrosspark.com answers plain requests 406 (Mod_Security); every operator page was read in the headless browser with the full desktop Chrome UA under the lock. (One earlier curl with that UA was discarded and not used.)",
+  "SEASON: stored 05-01..09-30 (approximate, derived) -> 05-01..10-01 per the 2026 rates page; Let's Camp's 2027 open dates run 05-01..10-19, so closing may move later in 2027.",
+  "LONG-STAY: weekly $290 and monthly $700 offered beside $45/day; nightly is the headline rate and the engine books one night (minNights 1). No discouraging wording. Mostly seasonal (summer-only) - said in the note. Imagery shows an almost empty park. Google 4.6 / 48.",
+  "PRICE GATE: $45 before tax - passes.",
+  "SITES: count 40 and pull_through left as stored (derived); the operator pages name 'Space #40' but give no count or site types, and the map page shows only an image. Max RV 70 ft per Let's Camp.",
+  "BOOKING platform: Let's Camp is not in the platform list -> 'operator'. WEBSITE: second URL is the newmexico.org listing (tourism aggregator) - suggest dropping it, keep circlecrosspark.com.",
+  "PHONE 575-987-2651 confirmed; PIN 32.64990,-105.70085 matches the engine point (32.6499001,-105.7009068) - no move. Not waterfront kept."
+ ]
+}

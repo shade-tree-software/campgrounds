@@ -1,0 +1,57 @@
+{
+ "id": 8008,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/lincoln/recreation/deerhead-campground (200, read 2026-12-01): 'Site Closed'; 'Reservations accepted'; 'Deerhead Campground offers 19 sites and is very close to the Village of Cloudcroft. Access to the Rim Trail (T105) trailhead is just across the street.'; 'Seasons of Use Opens May 15 - Closure October 11, 2026 at noon. The last night to camp is October 10, 2026.'; 'Stay limit 14 days, 20 sites, no RV's >25''; 'Discounts for National Parks Lifetime Senior and Access passes honored.'; 'Single Site: $32 per night Additional Vehicle Fee: $10 per vehicle per night'; 'Showers $7.00 (available at near by Silver Overflow Campground )'; concessionaire 'Explor US'; Sacramento Ranger District Phone: 575-682-2551; 'Vault Toliets'; 'Potable water is available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10303036 (read 2026-12-01): 'standard sites, accommodating both tent and RV camping. Amenities include picnic tables, grills, fire rings, drinking water spigots, vault toilets and paved parking spurs'; 'Between 05/15/2026 and 09/26/2026 this location is staffed. Please call (575) 682-1518'; notices 'Maximum RV length is 25 feet', 'The stay limit at this campground is 14 days.', 'Extra Vehicles: ... $10.00 per night'; rules hasTaxes 1; rates Peak Season 2026-05-15..09-26 $34, First-come, First-served Season 2026-09-27..10-10 $34, Peak 2027-05-14..09-25 $34",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10303036 (catalog, read 2026-12-01): 19 STANDARD NONELECTRIC sites, Max Vehicle Length 25 on all, 17 reservable, sites 1 and 8 first-come; site centroid 32.94337,-105.74635",
+  "https://www.fs.usda.gov/r03/lincoln/alerts (read 2026-12-01): no order naming Deerhead or NM-130",
+  "Esri World_Imagery 500 m frame with catalog site points (2026-12-01): the pin is at the entrance off NM-130, ~60 m from sites 4-5; sites 14-19 run ~300 m west along the loop"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 34, "nightly_high": 34, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 1, "amount": 10, "per": "night", "max_vehicles": 2}, "note": "The Forest Service page posts $32 a night; recreation.gov prices 2026 and 2027 sites at $34 (taxes apply). Showers ($7) at Silver Overflow campground."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10303036/rates (2026 and 2027 $34; extra vehicle $10.00 per night, max 1) + FS page ('Single Site: $32 per night Additional Vehicle Fee: $10'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/10303036", "fcfs": "some_sites", "max_stay_nights": 14, "season": {"opens": "05-15", "closes": "09-26"}, "note": "Sites 1 and 8 are first-come; from late September to closing the whole campground is first-come. Check-in after 2 p.m., check-out by noon."},
+   "source": "recreation.gov 10303036 rates (Peak Season 2026-05-15..09-26 reservable; First-come, First-served Season 09-27..10-10) + catalog (sites 1, 8 not reservable) + FS page ('Stay limit 14 days'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 19, "max_rig_ft": 25},
+   "source": "https://www.fs.usda.gov/r03/lincoln/recreation/deerhead-campground ('offers 19 sites'; 'no RV's >25'') + rec.gov catalog (19 sites, Max Vehicle Length 25), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov catalog 10303036 (all STANDARD NONELECTRIC; water from spigots, no site hookups), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r03/lincoln/recreation/deerhead-campground ('Vault Toliets'; 'Potable water is available at this site.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "05-15", "closes": "10-10"},
+   "source": "https://www.fs.usda.gov/r03/lincoln/recreation/deerhead-campground ('Opens May 15 - Closure October 11, 2026 at noon. The last night to camp is October 10, 2026.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": true},
+   "source": "https://www.fs.usda.gov/r03/lincoln/recreation/deerhead-campground ('Discounts for National Parks Lifetime Senior and Access passes honored.'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Lincoln NF (Sacramento RD) campground on NM-130 about a mile south of Cloudcroft, under tall pines with paved roads and spurs; views toward the White Sands flats, elk often seen. The Rim Trail (T105) trailhead is across the road. Concessionaire-run; limited cell service. --Claude",
+ "summary": "FS + rec.gov: open 05-15..10-10 (2026), 19 sites, RVs to 25 ft, no hookups, vault toilets + spigot water, $34 on rec.gov ($32 FS), +$10 vehicle, sites 1 and 8 first-come + first-come after 09-26, 14 nights; phone empty -> 575-682-2551.",
+ "flags": [
+  "FEES: stored $32 -> $34 (rec.gov 2026/2027 rate tables, hasTaxes); FS page still posts $32 - wrote rec.gov.",
+  "PHONE: empty -> 575-682-2551 (Sacramento Ranger District, FS page); staffed-season concession line (575) 682-1518 (rec.gov).",
+  "SITES: FS prose says '19 sites' and, in Restrictions, '20 sites'; catalog 19 - wrote 19. Max 25 ft fits a 23-ft rig.",
+  "PIN 32.94401,-105.74398 is at the campground entrance off NM-130, ~60 m from sites 4-5 and ~230 m east of the all-site centroid (32.94337,-105.74635) - under 250 m, no move (optional re-pin to ~32.9435,-105.7460, the FS point).",
+  "WEBSITE (FS + rec.gov) confirmed. STATUS open (winter banner is the season). WATERFRONT: not waterfront kept."
+ ]
+}

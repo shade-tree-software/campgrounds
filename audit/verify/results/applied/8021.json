@@ -1,0 +1,54 @@
+{
+ "id": 8021,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/carson/recreation/agua-piedra-campground-and-group-shelters (200, last updated September 28, 2026, read 2026-12-01): 'Site Closed' (off-season banner); '40 single sites, each with a picnic table and fire ring / Two double sites, each with two tables and a fire ring. / Two group shelters located west of the campground.'; 'Restricted to Trailers under 36''; 'Single Site: $30.00 per night (includes parking for one vehicle) Additional Vehicle Fee: $15.00 per vehicle per night Group Shelter A (Up to 50 people): $150.00 per night Group Shelter B (Up to 100 People): $175.00 per night ... Senior/Access Pass Discount (1 vehicle per night): $15.00'; 'Vault Toilet (10)'; 'Potable water is available at this site.'; Camino Real Ranger District (575) 587-2255; 'There are no campsites that allow horses or horse facilities within the campground.' The old link /r03/carson/recreation/agua-piedra-campground 404s.",
+  "https://www.recreation.gov/api/camps/campgrounds/234700 (read 2026-12-01): '40 single sites ... two double sites ... First-come, first-served sites are available'; 'Vault toilets, drinking water from faucets'; rules maxConsecutiveStay 14, reservationCutOff 4 days prior to arrival; notice 'Opening and closing dates are weather permitting, please call 928-537-8888'; rate table 2026: First-come season 05-08..05-21 and 09-11..09-27, Peak Season 05-22..09-10, STANDARD NONELECTRIC $30, the u30 (double) type $50",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:234700 (catalog, read 2026-12-01): 46 units = 2 host (001-002), 2 group shelters, 42 public single/double sites; 26 reservable RV/tent/trailer sites (016-025, 027-042), sites 003-015 and 043-044 not reservable (first-come); site 026 tent only; Max Vehicle Length 20 (003, 007, 008, 026), 25-36 most, 40 (009, 013); all NONELECTRIC",
+  "https://www.fs.usda.gov/r03/carson/alerts + water-systems-out-service-some-recreation-sites + post-storm-road-conditions (read 2026-12-01): no order or water outage naming Agua Piedra or NM-518",
+  "Esri World_Imagery export 600 m frame at 36.1325,-105.5285 with the catalog site points (2026-12-01): Rio Pueblo runs along the north edge; nearest Lower-loop sites (003, 007, 008) ~60-90 m from the channel through conifers; loops A/B 200 m+ up the slope"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 1, "amount": 15, "per": "night"}, "note": "Double sites $50 a night on recreation.gov. Group shelters $150 (A, up to 50) and $175 (B, up to 100). Senior/Access pass: $15 a night."},
+   "source": "https://www.fs.usda.gov/r03/carson/recreation/agua-piedra-campground-and-group-shelters ('Single Site: $30.00 per night (includes parking for one vehicle) Additional Vehicle Fee: $15.00 per vehicle per night') + recreation.gov rates 234700 (double type $50), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/234700", "fcfs": "some_sites", "max_stay_nights": 14, "reserve_until": {"relative_to": "arrival", "offset_hours": -96}, "note": "Sites 016-025 and 027-042 are reservable in the peak season (late May to about Sept 10); the Lower loop (003-015) and 043-044 are first-come, paid on site, and the whole campground runs first-come in the May and September shoulders."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234700 (reservationCutOff 4 days, maxConsecutiveStay 14; 'First-come, first-served sites are available'; rate seasons) + campsite catalog (reservable flags), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 42, "max_rig_ft": 36},
+   "source": "https://www.fs.usda.gov/r03/carson/recreation/agua-piedra-campground-and-group-shelters ('40 single sites' + 'Two double sites'; 'Restricted to Trailers under 36''), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov catalog 234700 (every site STANDARD NONELECTRIC, no water/sewer hookup attribute), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r03/carson/recreation/agua-piedra-campground-and-group-shelters ('Vault Toilet (10)'; 'Potable water is available at this site.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": true},
+   "source": "https://www.fs.usda.gov/r03/carson/recreation/agua-piedra-campground-and-group-shelters ('Senior/Access Pass Discount (1 vehicle per night): $15.00'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Carson NF campground on NM-518 in the upper Rio Pueblo canyon (Camino Real RD), in spruce-fir and aspen: a Lower loop near the river plus Loops A and B up the slope, and two reservable group shelters west of the campground. A few sites take only 20 ft (003, 007, 008 and tent-only 026), so pick a 25-ft+ site. Rio Pueblo trout fishing with a barrier-free trail and small pier; the Cordova Canyon and Agua Piedra trails start here. Bears frequent the area; no off-road vehicles. --Claude",
+ "summary": "FS page + rec.gov: $30 single (doubles $50), +$15 extra vehicle, 42 sites (count 44 -> 42, 2 more are host sites), trailers under 36 ft, vault toilets + potable water, no hookups; booking reservable:false/fcfs always -> rec.gov reservable with first-come Lower loop (fcfs some_sites, 14 nights, 4-day cutoff). Open (off-season 'Site Closed' banner), no alerts.",
+ "flags": [
+  "BOOKING: stored reservable false / fcfs always (derived from note) was wrong - rec.gov 234700 sells 26 individual sites (016-025, 027-042) in the peak season; 003-015 and 043-044 are first-come only.",
+  "SEASON (not changed, for a human): stored closes 09-10 (derived from the rec.gov calendar) is the end of the reservable Peak Season; the 2026 rate table also has first-come seasons 05-08..05-21 and 09-11..09-27, so the campground seems to open about May 8 and close about Sept 27 (rec.gov: 'Opening and closing dates are weather permitting'). A rate season is not a statement, so left as is; FS page gives no dates.",
+  "SITES: count 44 -> 42 (FS: 40 single + 2 double; the catalog's 001-002 are host sites). max_rig_ft 36 kept on the FS 'Restricted to Trailers under 36''; the catalog lists 40 ft at sites 009 and 013.",
+  "WEBSITE: stored is the rec.gov page only; add the FS page https://www.fs.usda.gov/r03/carson/recreation/agua-piedra-campground-and-group-shelters (website old -> new: 'https://www.recreation.gov/camping/campgrounds/234700' -> 'https://www.fs.usda.gov/r03/carson/recreation/agua-piedra-campground-and-group-shelters\\nhttps://www.recreation.gov/camping/campgrounds/234700').",
+  "PHONE 575-587-2255 (Camino Real RD) matches the FS page; rec.gov's concessionaire line is 928-537-8888 - no change.",
+  "PIN 36.13180,-105.52699 sits on Loop A (site 013), ~80 m from the centroid of all sites (~36.1325,-105.5268) - no move.",
+  "WATERFRONT: not waterfront kept. The Rio Pueblo (a stream well under 30 m) passes 60-90 m north of the Lower loop's nearest sites (003, 007, 008) through conifers - not creekside under the ~50 m open-ground rule; the group shelters (tagged 'Riverfront' on rec.gov) are not individual RV sites."
+ ]
+}

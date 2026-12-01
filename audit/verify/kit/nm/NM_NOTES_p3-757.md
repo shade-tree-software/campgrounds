@@ -1,0 +1,11 @@
+# p3-757 NM notes
+- 8021 Agua Piedra: FS page slug agua-piedra-campground-and-group-shelters; rec.gov sells 26 sites; Lower loop FCFS; result written.
+- 8144 Angel Peak: $50/$45 disc, phone, Google 4.6/54, mostly monthly 'as availability allows' -> reviewer flag. written.
+- 8002 Apache, 8008 Deerhead: rec.gov $34 vs FS $32; seasons from FS; phone 575-682-2551. written.
+- 7976 Arroyo Hondo: no water (BLM), riverfront->riverview proposed, $5-7, phone 758-8851 -> 751-4899? written.
+- 8131 Camp Eagle Nest: bookmysites engine 39 sites $40-60; PIN on Golden Eagle RV Park -> move to 36.5525,-105.2630; lead Golden Eagle. written.
+- 8139 Circle Cross: headless (406 curl), $45, season 05-01..10-01, Let's Camp. written.
+- 7979 Clear Creek: season 05-07..11-15 rec.gov; water conflict FS no / rec.gov yes. written.
+- 7996 Cosmic: FS yr-round free FCFS 14d; PIN MOVE 963 m to 33.4801,-108.9231; phone 575-539-2481. written.
+- 7955 Datil Well: BLM yr-round $20/30, FCFS fee station, 14d, phone 575-835-0412; 21 vs 22 sites conflict. written.
+- 7975 Dog Canyon: DROP CANDIDATE - no agency page; SMA says DOD land at pin. written (no groups).
