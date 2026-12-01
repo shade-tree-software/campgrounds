@@ -1,0 +1,12 @@
+# p3-764 notes
+- 8053 Lake Van: done (reported 5/0 2026, 50A, lakeview kept, phone 5482)
+- 8158 Lawhorn: done (no rate posted; camper 5 2024 in note; gateway WS 29 km; Google 4.3/18)
+- 7941 Leasburg: done (23 sites, high 35, fcfs never, phone, year-round)
+- 8065 Little Vineyard: done (fees 37 pre-tax, phone, GS ok)
+- 8122 Mama Bear: done (30.25, phone booking, 50A)
+- 7959 Manzano Mtns: done (27 sites, season Apr1-Nov30, phone, portable toilets)
+- 8081 Manzano's: done (49, 2-night min, 55+ monthly only)
+- 8000 Mesa: done (lakeview kept, phone RD, fees 15-25, season)
+- 8111 Moonflower: DROP CANDIDATE (site 404, RoverPass gone, Google temporarily closed)
+- 8088 Mountain Meadows: done (40-45, booking operator)
+- 8120 Mountain Springs: done (30A nightly, 0, long-term split)

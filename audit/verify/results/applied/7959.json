@@ -1,0 +1,56 @@
+{
+ "id": 7959,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/manzano-mountains-state-park/ (200, read 2026-12-01): 'Nestled in the wooded foothills of the Manzanos'; 'Park Elevation 7,250 ft'; 'Campground Facilities: 23 Developed Campsites 9 + E Sites (30 amp) Water in Campground Restrooms: Portable toilets'; 'Group Shelter By Reservation Only'; 'Mile Marker 3, Hwy 131 Mountainair, NM 87036 1-505-469-7608'",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Closure/Index (read 2026-12-01), Manzano Mountains: 'Park closed for winter season from December 1 through March 31, however, the actual opening and closing dates will depend on weather and road conditions.'; /Restriction/Index: Stage I fire restrictions (10/27/2026 - ongoing); /Announcement/Index: 'All campers and vehicles must be parked within a designated camping/parking space'",
+  "https://newmexicostateparks.reserveamerica.com/camping/manzano-mountains/r/campgroundDetails.do?contractCode=NM&parkId=430018 (curl with cookie jar, read 2026-12-01): 'Status: Closed through Wed Mar 31 2027'; season schedule 'Peak Thu Apr 01 2027 - Fri Oct 15 2027', 'Walk In Sat Oct 16 2027 - Tue Nov 30 2027'; 'WATER : Campsites do not have water. Potable water is available at the dump station potable water hydrant 24 hours a day.'; 'There are no water hook-ups at campsites.'; amenity 'Dump Station'; GPS 34.60333,-106.36144",
+  "audit/state_park_fees/nm_sites_2026-10-12.json + nm_booking_rates_2026-10-12.jsonl (ReserveAmerica per-site reads and 1-night quotes for 2027-06-15, read 2026-10-12): 27 drive-in sites, East Loop 01-14 and West Loop 15-27, plus a group shelter; electric sites 05, 07, 08, 09, 11, 12 'Electricity Hookup: 30' and 06, 10 ADA, 14 'Electricity Hookup: 50', each 'Residents of NM / $25.00 Per Night ... Non-Residents / $30.00'; all others '$15.00 ... Non-Residents / $20.00'; lengths 20 (10 ADA) to 64 ft (06), 01/02/18/27 at 24 ft",
+  "Google Maps 'Manzano Mountains State Park' (tools/gm.py, 2026-12-01): 4.6 stars, 291 reviews, 505-469-7608, point 34.60343,-106.36097",
+  "Esri World_Imagery 700 m frame at 34.6030,-106.3615 (2026-12-01): campground loops under pinyon-juniper and ponderosa; no water; stored pin 34.60320,-106.36220 at the loops"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 30, "currency": "USD", "nonresident": {"type": "surcharge", "amount": 5, "per": "night", "applies_to": "base"}, "surcharges": {"weekend": 0, "electric": 10}, "checked": "2026", "note": "Developed sites $15; electric sites $25. Non-residents pay $5 more."},
+   "source": "ReserveAmerica parkId 430018 quotes for 2027-06-15 (electric 'Residents of NM / $25.00 Per Night ... Non-Residents / $30.00'; others '$15.00 ... $20.00'), read 2026-10-12, + emnrd.nm.gov park page, read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 27, "max_rig_ft": 64},
+   "source": "ReserveAmerica parkId 430018 site list (27 drive-in sites, 01-27; site 06 'Max Vehicle Length: 64'), read 2026-10-12",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": false},
+   "source": "ReserveAmerica per-site 'Electricity Hookup' (06, 10 ADA, 14 at 50; 05, 07-09, 11, 12 at 30), read 2026-10-12, + RA banner 'There are no water hook-ups at campsites', read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"dump": true, "potable_water": true, "showers": false, "vault_toilets": null},
+   "source": "emnrd.nm.gov park page ('Water in Campground Restrooms: Portable toilets') + ReserveAmerica ('Potable water is available at the dump station potable water hydrant 24 hours a day'; 'Dump Station'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "04-01", "closes": "11-30", "note": "Closed Dec 1 - Mar 31 (dates depend on weather and road conditions); Oct 16 - Nov 30 is first-come, first-served."},
+   "source": "EMNRD closure alert ('Park closed for winter season from December 1 through March 31') + ReserveAmerica season schedule ('Peak Apr 01 - Oct 15', 'Walk In Oct 16 - Nov 30'; 'Status: Closed through Wed Mar 31 2027'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "reserveamerica", "url": "https://newmexicostateparks.reserveamerica.com/camping/manzano-mountains/r/campgroundDetails.do?contractCode=NM&parkId=430018", "window_opens_days": 180},
+   "source": "ReserveAmerica parkId 430018 ('can be made up to 6 Month(s) in advance'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Small state park in the pinyon-juniper and ponderosa foothills of the Manzano Mountains, 13 mi NW of Mountainair, at about 7,250 ft, in an East (electric) and West loop. Sites have no water; fill at the dump-station hydrant. Portable toilets only, no showers. Sites 10 (20 ft) is too short for a 23-ft rig; 01, 02, 18 and 27 are 24 ft. --Claude",
+ "summary": "EMNRD page + alerts + ReserveAmerica read: sites 23 -> 27 (RA sells 01-27; EMNRD page says 23), max_rig_ft 64 added; electric 50 confirmed (3 x 50 A, 6 x 30 A), water false added; fees high 15 -> 30 (non-resident electric); facilities vault_toilets true -> null (EMNRD: portable toilets), potable added, dump/no showers confirmed; season added Apr 1 - Nov 30 (walk-in only from Oct 16); booking platform/url/window added; phone '' -> 505-469-7608; not waterfront; pin OK.",
+ "flags": [
+  "PHONE '' -> 505-469-7608 (park page, alerts and Google).",
+  "SEASONAL CLOSURE (not temporary): closed now, 'Closed through Wed Mar 31 2027' on RA; season written Apr 1 - Nov 30 with the weather caveat. Stage I fire restrictions in force (not written).",
+  "SITES 23 -> 27: EMNRD's page says '23 Developed Campsites' and '9 + E Sites (30 amp)', but ReserveAmerica sells 27 drive-in sites (01-27) and lists 50 A on sites 06, 10 ADA and 14. Took RA's catalog; the EMNRD figure looks dated.",
+  "FACILITIES vault_toilets true -> null: EMNRD 'Restrooms: Portable toilets'.",
+  "BOOKING fcfs not written: reservations Apr 1 - Oct 15, walk-in (first-come) season Oct 16 - Nov 30 per RA's schedule - put in the season note since no fcfs value fits a seasonal split.",
+  "FIT: 10 ADA is 20 ft (too short); 01, 02, 18, 27 are 24 ft; every other site 25-64 ft.",
+  "WATERFRONT not waterfront CONFIRMED (dry foothill woodland).",
+  "PIN OK: stored 34.60320,-106.36220 at the loops; Google/RA points ~70-115 m E."
+ ]
+}
