@@ -1,0 +1,82 @@
+{
+ "id": 7995,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/santafe/recreation/vista-linda-campground (plain curl, 2026-12-01): 'Site Open'; 'This popular campground is open year round.'; 'The Jemez River, adjacent to the campground, offers excellent fishing'; 'The campground has 13 units with grills. Host is present on-site. Amenities include drinking water, paved access and vault toilets. No hook-ups or dump station available. Tents, RV's and trailers up to 40 feet and pull through capability.'; '14-day stay maximum.'; 'Single Site: $20 per night Starting 5/9/2025 the site will be $20.00 per site, per night ... Only two (2) vehicles are permitted at each camp site, this includes the tow vehicle or RV.'; 'The water spigots can be utilized to fill buckets or jugs, no hose hookup capability to fill RV's/Campers.'; Jemez Ranger Station (575) 829-3535; lat/long 35.71663976,-106.72162047",
+  "https://www.recreation.gov/api/camps/campgrounds/10311388 + /rates (2026-12-01): notices 'This campground will be reservations only for the season.', 'No dump station available', 'There is no electrical hookups'; rate 'PeakSingleSite-2Vehicles' $20 for 2026-06-30..2026-12-31, 2027 and 2028; facility point 35.715519,-106.7215448",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10311388 (catx.py, 2026-12-01): 13 sites 'STANDARD NONELECTRIC', all reservable, Main Loop 01-13, RV and Trailer max length 40 each; equipment incl RV, Trailer, Fifth Wheel",
+  "https://www.recreation.gov/api/camps/availability/campground/10311388/month (2026-12-01): December 2026 nights 'Available'/'Reserved' (reservable now, in winter); January-June 2027 'NYR' (not yet released)",
+  "Esri World_Imagery with the 13 rec.gov site points (satpts.py, 180 m half-width, 2026-12-01): the loop sits between NM-4 and the Jemez River; the river channel runs 35-55 m W of sites 08, 11, 12 and 13 inside a continuous cottonwood bosque belt - no open ground to the water"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 20,
+    "nightly_high": 20,
+    "currency": "USD",
+    "extra_vehicle": {
+     "included": 2,
+     "per": "night",
+     "max_vehicles": 2
+    },
+    "note": "$20 a site per night (since 2025-05-09); two vehicles a site, the RV included."
+   },
+   "source": "https://www.fs.usda.gov/r03/santafe/recreation/vista-linda-campground ('Single Site: $20 per night'; 'Only two (2) vehicles are permitted at each camp site') + https://www.recreation.gov/api/camps/campgrounds/10311388/rates ($20 2026-2028), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://www.fs.usda.gov/r03/santafe/recreation/vista-linda-campground ('No hook-ups or dump station available.') + rec.gov catalog (13 STANDARD NONELECTRIC), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 13,
+    "max_rig_ft": 40,
+    "pull_through": true
+   },
+   "source": "https://www.fs.usda.gov/r03/santafe/recreation/vista-linda-campground ('13 units'; 'Tents, RV's and trailers up to 40 feet and pull through capability.') + rec.gov catalog (13 sites, RV/Trailer 40 ft), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "potable_water": true,
+    "vault_toilets": true,
+    "dump": false,
+    "note": "Drinking-water spigots fill jugs only; no hose fill for RV tanks."
+   },
+   "source": "https://www.fs.usda.gov/r03/santafe/recreation/vista-linda-campground ('Amenities include drinking water, paved access and vault toilets. No hook-ups or dump station available.'; 'no hose hookup capability to fill RV's/Campers'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "https://www.fs.usda.gov/r03/santafe/recreation/vista-linda-campground ('This popular campground is open year round.') + rec.gov December 2026 nights selling, read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/10311388",
+    "max_stay_nights": 14,
+    "note": "Reservation-only on recreation.gov (its notice: 'reservations only for the season'); December 2026 is selling now, 2027 dates not yet released. Check-in 1 p.m., check-out 11 a.m."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10311388 (notice 'This campground will be reservations only for the season.'; all 13 sites reservable; availability Dec 2026 selling) + https://www.fs.usda.gov/r03/santafe/recreation/vista-linda-campground ('14-day stay maximum'; check-in/out), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Jemez Ranger District campground in the red-rock San Diego Canyon south of Jemez Springs, in a cottonwood bosque beside the Jemez River (fishing access, the river behind a belt of trees); paved access and paved sites, host on site, some sites shaded. --Claude",
+ "summary": "FS page + rec.gov 10311388 catalog/rates/availability + imagery: $20 confirmed (since 2025-05-09, 2 vehicles a site); 13 sites, RV/trailer 40 ft, pull-throughs confirmed; no hookups, potable water (jugs only) + vault toilets, dump false added; season year_round added (FS 'open year round', Dec 2026 selling); booking reservable on rec.gov with url, 14-night max; note trimmed (fields, old 'FCFS off-season' contradicted); pin on the loop; not waterfront kept (river behind a bosque belt).",
+ "flags": [
+  "BOOKING: the old note's 'FCFS off-season' is contradicted - rec.gov's notice says 'This campground will be reservations only for the season.' and December 2026 nights are selling; fcfs left unset (no page says walk-ups are refused or allowed).",
+  "WATERFRONT (no change, not waterfront kept): rec.gov says 'The Jemez River runs parallel to the campground'. Imagery with the rec.gov site points: the channel (well under 30 m - creek size) runs ~35-55 m W of sites 08/11/12/13 (e.g. site 12 at 35.71614,-106.72181) inside a continuous cottonwood bosque - no open apron, so not creekside on the curation rule.",
+  "PIN: stored 35.71690,-106.72170 sits in the middle of the 13 site points (site 04 at 35.71689,-106.72149) - fine.",
+  "WEBSITE (FS r03 page + rec.gov 10311388) and PHONE 575-829-3535 (Jemez Ranger Station) confirmed. Status: FS 'Site Open'; no Santa Fe NF alert names Vista Linda."
+ ]
+}

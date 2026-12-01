@@ -1,0 +1,12 @@
+# p3-768 notes
+- 7995 Vista Linda: done ($20, 13 sites 40ft, year_round, rec.gov reservation-only, not wf)
+- 8112 Wild Willy's: done ($30+, G 4.6/196, phone booking)
+- 8089 Deming Roadrunner: done (website hijacked, no rate, G 4.1/260)
+- 7972 Aguirre Spring: done ($7 FCFS, 23ft rec max keep, water at entrance)
+- 14701 Akers: done ($45 tax incl 2026-01, long-stay-leaning caveat, G 4.5/116)
+- 8133 Angel Nest: done ($45, 61 FHU, G 4.7/92, phone)
+- 8128 Arrowhead: done (site timeout; Wayback 2021 layout; no rate; G 4.2/95)
+- 8075 Bar S: done ($32/34.50, operator booking, G 4.4/303)
+- 8084 Bluffview: done ($50 at gate passes, electric 50, phone reservation-only, G 4.3/192)
+- 8104 Cielo Vista: done - DROP CANDIDATE Google 3.7/117; no tents/no wifi; $42
+- 7942 Bluewater: done (lakeview kept, Northpoint lead; high 30; phone 505-876-2391)

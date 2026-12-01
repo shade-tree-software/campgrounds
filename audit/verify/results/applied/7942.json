@@ -1,0 +1,75 @@
+{
+ "id": 7942,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/bluewater-lake-state-park/ (plain curl, 200, read 2026-12-01): 'Park Elevation 7,554 ft'; 'Campground Facilities: 149 Developed Campsites 14 Electric Sites Water in Campground RV Dump Station Group Campsites Primitive Camping: Beach Camping Boat-in Camping Restrooms: Restrooms with water Showers Vault Toilets (no water)'; '30 Bluewater State Park Road Prewitt, NM 87045 505-876-2391'; gate hours summer Apr 1-Oct 31 6 am-9 pm, winter Nov 1-Mar 31 7 am-5 pm; '*Reservations for Bluewater Lake begin on May 15th to Sept 15th ... Only half of our sites are reservation only, the other half are first come first serve. Shoreline camping is available as well. **All sites are first come first serve during this time.'; ALERT on public-water-system notice ('You do not have to boil water')",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/{Announcement,Closure,Restriction}/Index (read 2026-12-01): Bluewater Lake (505) 876-2391 - seasonal gate hours, EV charging station, Stage II fire restrictions (posted 3/15/2026 - ongoing); no campground closure posted",
+  "https://newmexicostateparks.reserveamerica.com/camping/bluewater-lake/r/campgroundDetails.do?contractCode=NM&parkId=430001 (cookie jar, 200, read 2026-12-01): 'Status: Open year round.'; loops Boure, CANYONSIDE NON-ELECTRIC, Lakeside, Lower ELECTRIC LOOP, Northpoint, PINON CLIFF NON-ELECTRIC, Primitive Camping, UPPER ELECTRIC LOOP; gate-hours alert ('Any arrivals after the scheduled hourly closure will not be able to get to sites until the next morning')",
+  "audit/state_park_fees/nm_booking_rates_2026-10-12.jsonl (ReserveAmerica per-site quotes for 2027-06-15, read 2026-10-12): 71 numbered sites listed - 39 bookable online (Lakeside 12, Canyonside 8, Pinon Cliff 6, Upper Electric 7, Lower Electric 6) and 32 'Not available online' (Northpoint 14, Boure 7, Pinon Cliff 7, Canyonside 4); non-electric $15 resident, electric $25 resident; electric sites 30 A except Lower Electric site 13 at 50 A; posted lengths 25-120 ft; Primitive $10 resident / $15 non-resident",
+  "https://www.emnrd.nm.gov/wp-content/uploads/sites/7/Bluewater-Lake_Map_Park_2023.pdf (park map, read 2026-12-01): Northpoint (65-78), Boure (56-62), Lakeside (A-C, 41-49), Pinon Cliffs (28-40), Canyonside (16-27), 1-7 Upper Electric Loop and the Lower Electric loop (8-15), all off the one park road within ~1.4 km",
+  "https://geoinfo.nmt.edu/publications/periodicals/nmg/5/n1/nmg_v5_n1_p14.pdf (New Mexico Geology 1983, via search snippet 2026-12-01): 'At the crest of the uncontrolled siphon spillway (elevation 7,402 ft), the dam impounds 38,500 acre-ft'; ungated spillway crest 7,405 ft. snoflo.org (USGS gauge summary): seasonal average pool 7,372 ft, record maximum 7,389 ft, 45% of normal storage on 2026-08-06",
+  "Esri World_Imagery (750 m and 300 m frames, 2026-12-01) + USGS 3DEP EPQS elevations (2026-12-01): lake drawn far down (water ~400 m+ off the loops, survey water surface 7,383 ft). Lakeside road 7,454-7,461 ft and Pinon Cliffs road 7,452 ft sit on a juniper bluff ~15 m above the 7,402-7,405 ft full-pool line, ~100-150 m off it; Northpoint loop (35.3036,-108.1085) at 7,416-7,419 ft, with the 7,402-7,405 contour ~35-50 m W of its west edge (7,406.8 ft at 35.30362,-108.10887; 7,398.8 ft at -108.10909)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 15,
+    "nightly_high": 30,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Developed site $15 a night for residents, electric $25; non-residents $20 / $30. Primitive shore camping $10 ($15 non-residents)."
+   },
+   "source": "https://www.emnrd.nm.gov/spd/fees-permits/ schedule (state:NM policy row) + audit/state_park_fees/nm_booking_rates_2026-10-12.jsonl (non-electric $15, electric $25 resident quotes), read 2026-10-12; non-resident electric $30 = $20 developed + $10 electric",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50
+   },
+   "source": "audit/state_park_fees/nm_booking_rates_2026-10-12.jsonl (Upper/Lower Electric sites 'Electricity Hookup': '30', Lower Electric 13 '50') + https://www.emnrd.nm.gov/spd/find-a-park/bluewater-lake-state-park/ ('14 Electric Sites'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 149,
+    "note": "14 electric sites on the Upper and Lower Electric loops; the rest non-electric across five campgrounds."
+   },
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/bluewater-lake-state-park/ ('149 Developed Campsites 14 Electric Sites'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "vault_toilets": true,
+    "dump": true,
+    "potable_water": true
+   },
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/bluewater-lake-state-park/ ('Water in Campground RV Dump Station'; 'Restrooms with water Showers Vault Toilets (no water)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "reserveamerica",
+    "url": "https://newmexicostateparks.reserveamerica.com/camping/bluewater-lake/r/campgroundDetails.do?contractCode=NM&parkId=430001",
+    "fcfs": "some_sites",
+    "note": "Reservable May 15 - Sep 15, when about half the sites are reservation-only and half first-come; every site is first-come the rest of the year."
+   },
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/bluewater-lake-state-park/ ('Reservations for Bluewater Lake begin on May 15th to Sept 15th ... Only half of our sites are reservation only, the other half are first come first serve'; 'All sites are first come first serve during this time') + audit/state_park_fees/nm_booking_rates_2026-10-12.jsonl (39 of 71 sites bookable online), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Several campgrounds on a piñon-juniper bluff above the east shore of Bluewater Lake, west of Grants: Northpoint, Boure, Lakeside, Piñon Cliffs and Canyonside, plus the Upper and Lower Electric loops; primitive shoreline and boat-in camping too. The entrance gate is locked overnight (9 pm-6 am in summer, 5 pm-7 am in winter), so late arrivals wait until morning. The lake is often far below full pool, leaving a wide dry shore. --Claude",
+ "summary": "park page + alerts + RA + map + 3DEP: lakeview kept (bluff loops ~15 m over the 7,402-7,405 ft full pool, 100-150 m off; Northpoint closer - lead); fees high 15 -> 30 (non-resident electric); 149 sites / 14 electric (30 A, one 50 A) confirmed; showers/flush+vault/dump/water confirmed; year-round confirmed (season group manual, untouched), reservable May 15-Sep 15 (half the sites), first-come otherwise; phone '' -> 505-876-2391; note rewritten (boilerplate stripped, gate-hours and low-lake caveats).",
+ "flags": [
+  "WATERFRONT (lakeview kept, no change): full pool = siphon-spillway crest 7,402 ft (ungated crest 7,405 ft; New Mexico Geology 1983). Lakeside (A-C, 41-49) and Piñon Cliffs (28-40) sit on the bluff at 7,451-7,461 ft (3DEP), ~15 m above full pool and ~100-150 m off the full-pool line - views. The lake was far down on imagery (water 400 m+ off, ~45% storage Aug 2026).",
+  "WATERFRONT LEAD (Northpoint, not raised): the Northpoint loop (sites 65-78, ~35.3036,-108.1085) stands at 7,416-7,419 ft with the 7,402-7,405 ft contour only ~35-50 m west of its west-edge sites over bare open slope (map suggests 72-74), ~4 m above full pool. Site numbers can't be tied to positions from the map, the 1983 crest and the gauge's record max (7,389 ft) don't agree (possible datum difference), and the lake rarely nears full pool - so unsure -> stays a view. Reviewer may consider lakefront for the Northpoint west-edge sites.",
+  "FEES: nightly_high 15 -> 30 (non-resident price of the best RV site type, an electric site: $20 developed + $10 electric). Electric sites carry no water hookup (resident quote $25 = $15 + $10). The stored fees note's schedule/reservation boilerplate stripped (it lives in the state:NM row).",
+  "PHONE: '' -> 505-876-2391 (park page and alerts).",
+  "SPLIT: none - every loop is off the one park road within ~1.4 km (Northpoint at the N end to Piñon Cliffs at the S end); one entry. RA 'Max Vehicle Length' at Northpoint is a uniform 80 (placeholder); lengths elsewhere 25-120 ft, so a 23-ft rig fits every loop.",
+  "PIN: stored 35.29846,-108.10845 lies on the park road by Lakeside, mid-park among the loops - fine.",
+  "OTHER: Stage II fire restrictions in force (posted 2026-03-15); a public-water-system notice alert (no boil order). The park lists horseback riding; no horse sites in the RA catalog.",
+  "SEASON: stored year_round true confirmed ('Status: Open year round.' on RA; winter gate hours on the park page) - group not rewritten because it is manual. Its note ('Reservable May 15 - Sep 15; first-come (walk-in) the rest of the year.') describes the reservation window, now in booking.note - reviewer may clear season.note."
+ ]
+}
