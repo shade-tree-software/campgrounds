@@ -765,6 +765,9 @@ DROPS = {
     9943: ("2026-11-30", "does not fit a 23-ft rig: the BLM lists it as not RV accessible", "p3-719, read 2026-11-30: BLM Colorado Riverway map (2016) lists 'Hal Canyon 11 No' under RV Accessible and draws it tent-only; the live BLM page is silent; the only rig report is 19 ft (Campendium); the stored 'max RV ~24 ft' was Grandstaff's label"),
     10004: ("2026-11-30", "tent-only: every site is a tent site, no length figure", "p3-720, read 2026-11-30: rec.gov catalog lists all 3 sites as Small Tent/Tent (2 and 3 hike-in), no length figure anywhere; the stored '3 single drive-in vehicle sites' is not borne out; access road also 'not recommended for trailer use'"),
     14690: ("2026-11-30", "operator excludes motorhomes", "p3-724, read 2026-11-30: starlightcampingkanab.com Vehicle Restrictions: 'NO Large RVs or large Camp Trailers. No Motorhomes at all. Large Vans ARE allowed.'"),
+    # Arizona phase 7
+    11403: ("2026-11-30", "open-beach camping: no designated sites or pads, rigs park on the bare sandy lakeshore flat (EKKO no-sand rule)", "p3-728, read 2026-11-30: FS Tonto page 'When water levels are low, this beach-like retreat offers more room for camping, beaching and launching your boat ... RVers prefer this area due to the flexibility to spread out along the shoreline'; Esri imagery at 33.87974,-111.61558 shows no loop or pads, only a vehicle-tracked sand flat"),
+    11579: ("2026-11-30", "no live web presence (site down since 2023, no booking channel or current rate) and horse pens among the RV sites", "p3-728, read 2026-11-30: cedarcreekhorsecamp.com does not resolve; Wayback 2023-10-31..2024-12-24 all 'Gone Fishin'... our website is down'; Google listing has no website and no reviews; 2022 page 'For horse campers we have 12 x 24 pens with riding right from camp', imagery shows round pens among the rigs"),
 }
 
 if __name__ == "__main__":

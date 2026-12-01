@@ -1,0 +1,96 @@
+{
+ "id": 11398,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.fs.usda.gov/r03/coconino/recreation/ashurst-lake-campground (2026-11-30): 'Site Open'; 'Recreation Region: Flagstaff Ranger District'; 'Both campgrounds hug the lakeshore'; '14 campsites are available for reservation on Recreation.gov and 11 campsites are first-come, first-served'; 'Seasons of Use Early May to mid-October'; 'Tents, motorhomes and trailers up to 35 feet are permitted at both campgrounds. No utility hookups. 14-day stay limit.'; 'Single Site: $27 per night (up to 8 people and 1 vehicle) Additional Vehicle Fee: $10 per vehicle per night'; 'Off-Season: Free (before and after the listed \"Open Season\" when the roads are open, but the concessionaire is not maintaining the site)'; 'Contact Phone: 928-774-9671'; elevation 7,132 ft",
+  "https://www.recreation.gov/api/camps/campgrounds/10210112 (2026-11-30): '25 singles unit sites (Ashurst), tables, fire rings, and cooking grills, drinking water, toilets (vault and compost type)'; notice 'motor homes and trailers up to 35 feet'; 'Extra vehicle fee of $10.00 per night'; amenities 'Drinking Water (peak season)', 'Vault Toilets', 'Host'; 'please call (928) 774-9671'",
+  "https://www.recreation.gov/api/camps/campgrounds/10210112/rates (2026-11-30): Peak Season 2026-05-01..2026-10-11 $29; 2027-04-30..2027-10-10 $29; 2028-04-28..10-08 $29",
+  "recreation.gov campsite catalog for facility 10210112 (2026-11-30): 25 STANDARD NONELECTRIC sites, 20 reservable (19 RV/tent + 1 tent-only, site 22) and 5 not reservable (01-05); no hookups, no length attribute",
+  "Esri World Imagery with the rec.gov site points (2026-11-30): sites 01/02 nearest the lake, ~50-58 m from the shore behind a band of junipers; the rest of the loop 100-200 m back; boat ramp/parking to the N at the shore. USGS EPQS: site 01 ~7,130 ft, lake ~7,115 ft"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 29,
+    "nightly_high": 29,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 10,
+     "per": "night"
+    },
+    "note": "The forest page still says $27; recreation.gov charges $29 for 2026-2028. Off-season camping is free when the road is open but nothing is maintained."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10210112/rates + fs.usda.gov Ashurst Lake page, read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/10210112",
+    "fcfs": "some_sites",
+    "max_stay_nights": 14,
+    "note": "recreation.gov lists 20 of the 25 sites as reservable (sites 01-05 first-come); the forest page says 14 reservable and 11 first-come."
+   },
+   "source": "recreation.gov campsite catalog 10210112 + FS page '14-day stay limit', read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 25,
+    "max_rig_ft": 35
+   },
+   "source": "FS page 'motorhomes and trailers up to 35 feet' + rec.gov '25 singles unit sites', read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "FS page 'No utility hookups' + rec.gov catalog (all 25 STANDARD NONELECTRIC), read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": true,
+    "flush_toilets": false,
+    "showers": false
+   },
+   "source": "rec.gov 'drinking water, toilets (vault and compost type)', amenities 'Drinking Water (peak season)', read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "10-11",
+    "note": "Managed season early May to mid-October (recreation.gov sells 2026-05-01 to 10-11 and 2027-04-30 to 10-10); drinking water in season only."
+   },
+   "source": "FS 'Seasons of Use Early May to mid-October' + rec.gov rate seasons, read 2026-11-30",
+   "method": "manual"
+  },
+  "status": {
+   "values": {
+    "operating": "open"
+   },
+   "source": "FS page 'Site Open', read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Coconino NF campground on the west shore of Ashurst Lake, about 20 miles SE of Flagstaff off Lake Mary Road on a graveled forest road. Boat ramp on the lake; sister campground Forked Pine is across the lake. --Claude",
+ "summary": "Open; rec.gov $29 (was $27 from the FS page); rec.gov catalog 20 reservable / 5 FCFS; 25 sites, 35 ft, no hookups; season May 1-Oct 11; lakeview stays (sites 01/02 ~50-58 m behind junipers). Note cleaned (Mormon Lake RD -> Flagstaff RD; site/booking facts moved to fields).",
+ "flags": [
+  "WATERFRONT: lakeview stays. Sites 01 (35.02046,-111.40749) and 02 (35.02023,-111.40754) are the closest, ~50-58 m from the shoreline across a band of junipers (not an open apron); the rest of the loop is 100-200 m back. Stored evidence (75-125 m) is roughly right; no upgrade.",
+  "FEES: rec.gov rate $29 (2026-2028 peak seasons) replaces the FS page's $27.",
+  "BOOKING split: rec.gov catalog says 20 reservable (19 RV + tent site 22) and 5 non-reservable (01-05); FS page says 14 / 11. Rec.gov used; booking window not posted in the API.",
+  "PHONE: stored '' -> 928-774-9671 (FS page 'Contact Phone' and rec.gov 'please call (928) 774-9671').",
+  "WEBSITE unchanged (FS page live). Pin 35.02050,-111.40800 sits on the loop (site 03 area) - fine.",
+  "DATA: rec.gov site 08 point (35.02957,-111.40099) is 1.2 km off the loop - a catalog error, ignored.",
+  "LEAD: sister campground Forked Pine is already in the DB (11442)."
+ ]
+}
