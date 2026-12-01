@@ -1,0 +1,80 @@
+{
+ "id": 11435,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/coconino/recreation/dairy-springs-campground (200, last updated May 22, 2026; read 2026-12-01): '15 sites are reservable, and 15 sites are on a first-come, first-served basis.'; 'Seasons of Use Early-May to mid-October.'; 'Check-in: 2 p.m. Check-out: 11 a.m.'; 'Campsite: $30 per night, up to eight people with one vehicle. Second vehicle per night: $10 additional. Group site: $135'; 'Contact Name: Coconino Hospitality Contact Phone: 928-774-9671'; 'Restrooms Vault'; 'Potable water is available at this site.'; GPS 34.95621,-111.48542; 7,170 ft",
+  "https://www.recreation.gov/api/camps/campgrounds/232144/rates (2026-12-01): 2026 'First-come, First-served Season' 2026-05-01 - 2026-05-14 and 'Peak Season' 2026-05-15 - 2026-10-11, 'STANDARD NONELECTRIC': 32, 'GROUP STANDARD NONELECTRIC': 145 (the $32 standard rate also in 2022-2025)",
+  "https://www.recreation.gov/api/camps/campgrounds/232144 (2026-12-01): notices 'Tents and small motor homes up to 35-ft. are permitted', 'No hookups', 'Campsites #25-30 are available as first come first served sites', '$10 per night ... second vehicle'; stay limit 14 nights",
+  "recreation.gov campsite catalog (asset 232144, 2026-12-01): 32 sites - 21 STANDARD NONELECTRIC reservable, 6 STANDARD NONELECTRIC first-come (25-30), 3 TENT ONLY (01-03, 18-20 ft), 2 group; standard-site Max Vehicle Length 25-40 ft (longest 40 on 09, 11, 12, 14), so 27 sites take a 23-ft rig; site centroid ~34.9562,-111.4862 (pin on the campground)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 32,
+    "nightly_high": 32,
+    "currency": "USD",
+    "checked": "2026",
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 10,
+     "per": "night"
+    },
+    "note": "The Forest Service page still says $30; recreation.gov charges $32."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232144/rates ('Peak Season 2026-05-15 - 2026-10-11 ... STANDARD NONELECTRIC 32') + rec.gov notice ('$10 per night ... second vehicle'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/232144",
+    "fcfs": "some_sites",
+    "max_stay_nights": 14
+   },
+   "source": "recreation.gov 232144 (catalog: 21 reservable standard sites; notice 'Campsites #25-30 are available as first come first served sites'; 14-night limit) + FS page ('15 sites are reservable, and 15 sites are on a first-come, first-served basis'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 30,
+    "max_rig_ft": 40
+   },
+   "source": "recreation.gov campsite catalog for 232144 (30 single sites incl. 3 tent-only, plus 2 group; longest Max Vehicle Length 40 ft on sites 09, 11, 12, 14), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232144 (notice 'No hookups'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": true
+   },
+   "source": "https://www.fs.usda.gov/r03/coconino/recreation/dairy-springs-campground ('Restrooms Vault'; 'Potable water is available at this site.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "10-15",
+    "note": "Approximate: the Forest Service says early May to mid-October; the 2026 season on recreation.gov ran May 1 to October 11, first-come only until May 14."
+   },
+   "source": "https://www.fs.usda.gov/r03/coconino/recreation/dairy-springs-campground ('Seasons of Use Early-May to mid-October.') + recreation.gov 2026 rate seasons, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Coconino NF (Mormon Lake RD) campground in old ponderosa pine and oak on the west side of seasonal Mormon Lake, about 21 mi SE of Flagstaff via Lake Mary Road; gravel roads and spurs. Sites 25-30 are kept first-come. --Claude",
+ "summary": "FS page + rec.gov 232144: early May-mid Oct, 30 single sites (21 reservable on rec.gov, 6 FCFS #25-30, 3 tent-only) + 2 group, $32 on rec.gov ($30 on FS page), +$10 second vehicle, vault toilets, water, no hookups. max_rig 35 -> 40 from the catalog; all values now manual.",
+ "flags": [
+  "FEES: FS page '$30 per night' vs recreation.gov rate table $32 (every season 2022-2026) - rec.gov wins; stored $30 -> $32.",
+  "BOOKING: FS says 15 reservable / 15 FCFS; the rec.gov catalog has 21 reservable standard sites and 6 FCFS (25-30) plus 3 tent-only - rec.gov trusted for the platform; fcfs some_sites either way."
+ ]
+}
