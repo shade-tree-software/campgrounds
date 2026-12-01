@@ -1,0 +1,44 @@
+{
+ "id": 7989,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.nps.gov/band/planyourvisit/juniper-family-campground.htm (200, 'Last updated: April 28, 2025', read 2026-12-01): 'With 53 individual sites and 2 group camp sites'; 'Individual campsites are $20/night with a 50% discount offered to Interagency Senior and Lifetime Access pass holders. Individual campsites in Loops B & C are reservable up to 6 months in advance through www.recreation.gov . Campsites in Loop A are available as first-come, first-serve year-round.'; 'Each loop has its own comfort station with restrooms and running water. No showers are available. Water spigots with potable water are centrally located in each loop.'; 'No hookups are available at any campsites.'; 'RV dump station is located on the road into the campground, however, water at the dump station is turned off during winter months (no filling water tanks or dumping mid-october to mid-april).'; 'Camping Loop C (Coyote Loop) is closed seasonally on November 1 and reopens March 1.'; 'Generators may only be used from 8:00am to 8:00pm.'; 'Juniper Campground has a limited number of pull-through spots for larger vehicles.'; 'Phone: 505 672-3861'",
+  "https://www.recreation.gov/api/camps/campgrounds/233395 (read 2026-12-01): 'Abert's Squirrel Loop (Loop A) campsites are available year-round as first-come, first serve only'; 'Most individual campsites are reservable up to 6 months in advance (some are first-come, first-served only)'; 'Potable water is available year-round at spigots'; 'A seasonal RV dump station is located inside the entrance to the campground (open mid-April thru October).'; 'RV dump station has been turned off for season (11/10/25).'; 'Bandelier National Monument charges an entrance fee separate from camping fees.'; 'Individual campsites allow only one (1) RV per site.'; facility phone 505-672-3861",
+  "https://www.recreation.gov/api/camps/campgrounds/233395/rates (read 2026-12-01): 2026 and 2027 rows, individual sites $20, group $50",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233395 (tools/catx.py, read 2026-12-01): 50 records = 15 Abert's Squirrel (not reservable), 15 Black Bear + 18 Coyote (reservable), 2 tent-only group sites; all STANDARD NONELECTRIC, no hookups; RV max lengths up to 50 ft (site 55), 40 ft (9, 52), 35 ft (3, 10, 11); 18 ft and under at 22, 46 and the tent-only 15, 18, 20, 21, 26, 47",
+  "Esri World_Imagery 1 km frame with the rec.gov site points (2026-12-01): the three loops sit on the mesa SW of NM-4; stored pin 35.79595,-106.27514 is at the NM-4 entrance junction, ~320 m from the nearest site and 568 m from the site centroid 35.79646,-106.28139"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026", "note": "Bandelier's entrance fee is charged separately."},
+   "source": "NPS page ('Individual campsites are $20/night') + recreation.gov 233395 rates (2026/2027 $20) + notice ('charges an entrance fee separate from camping fees'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 53, "max_rig_ft": 50, "pull_through": true},
+   "source": "NPS page ('53 individual sites'; 'a limited number of pull-through spots for larger vehicles') + recreation.gov 233395 catalog (site 55 RV 50 ft), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": true, "dump": true, "showers": false},
+   "source": "NPS page ('comfort station with restrooms and running water. No showers are available. Water spigots with potable water'; 'RV dump station is located on the road into the campground') + recreation.gov ('seasonal RV dump station ... open mid-April thru October'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "window_opens_days": 180, "fcfs": "some_sites", "note": "Loop A (Abert's Squirrel) is first-come all year; Loops B and C reservable."},
+   "source": "NPS page ('Loops B & C are reservable up to 6 months in advance through www.recreation.gov . Campsites in Loop A are available as first-come, first-serve year-round.'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Three loops on the open mesa just inside Bandelier's main entrance, a short drive or the Frey Trail from Frijoles Canyon. Loop C (Coyote) closes November 1 to March 1. Most sites are 30 ft or less and shade is limited; a few take a 40-50 ft rig. The dump station's water is off mid-October to mid-April. Food lockers at every site for bears. Generators 8 am to 8 pm. --Claude",
+ "summary": "NPS page + rec.gov read: $20 confirmed (entrance fee separate); 53 sites added, max rig 36 -> 50 (site 55), pull-through added; flush toilets/water confirmed, seasonal dump + no showers added; booking platform/6-month window added, Loop A FCFS confirmed; season year_round kept (Loop C closed Nov 1-Mar 1, in note); phone '' -> 505-672-3861; PIN move 568 m to the loops.",
+ "flags": [
+  "PIN MOVE 568 m: stored 35.79595,-106.27514 sits at the NM-4 entrance junction, ~320 m from the nearest site. Move to the rec.gov site centroid 35.79646,-106.28139 (Black Bear loop; loop centroids A 35.79646,-106.27951, B 35.79678,-106.28068, C 35.79622,-106.28386).",
+  "PHONE '' -> 505-672-3861 (NPS page and rec.gov 'main office'; the campground itself is unstaffed).",
+  "SITES: NPS says 53 individual sites; recreation.gov lists 48 individual (15 A + 15 B + 18 C) plus 2 tent-only group sites. 53 written from NPS.",
+  "SEASON (derived, kept): year_round true holds for Loop A; Loop C 'closed seasonally on November 1 and reopens March 1' - in note. Dump water off mid-October to mid-April ('turned off for season (11/10/25)').",
+  "FIT: about 25 of the 48 individual sites take a 24-ft or longer RV; 22 (16 ft), 46 (18 ft) and the tent/vehicle-only 15, 18, 20, 21, 26, 47 do not.",
+  "NOTE: stored note's loop names were right but 'Black Bear reservable year-round, Coyote reservable Mar-Oct' is replaced by the NPS wording; 'only a handful of sites over 30 ft' kept in substance.",
+  "WATERFRONT not waterfront confirmed: dry mesa top, no water body."
+ ]
+}

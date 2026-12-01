@@ -27,7 +27,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15831. NEXT: p3-763.
+Next id 15831. NEXT: p3-764.
 
 Batches applied:
 - p3-757 (2026-12-01, first NM batch): 9 applied, 2 drops (7975 Dog Canyon no agency camping area; 8144 Angel Peak 'daily visitors as availability allows' at $50); 7976 riverfront->riverview; pins 8131 (760 m)/7996 (960 m)/8008; phones 8002/8008/7976/7996/7955; websites 8021/8139; lead 1 Golden Eagle RV.
@@ -36,3 +36,4 @@ Batches applied:
 - p3-760 (2026-12-01): 11 applied, 0 drops; pins 7999 (695 m) / 7936 / 7992; phones 7961/7999/7992; 8069 renamed Boot Hill RV Park; 8093 creekside candidate held for AWH.
 - p3-761 (2026-12-01): 9 applied, 2 drops (8004 Cimarron Valle Vidal mixed horse sites; 8101 Caballo Lake RV Park long-stay test 2); 7931 lakefront->lakeview; 7965 closure lapsed -> open; 8115 pin; phones 7931/7932/7946/8115; websites 8115 (edan.io out) / 7948; leads 6-8 (6 = Caballo Riverside split).
 - p3-762 (2026-12-01): 11 applied, 0 drops; 7963 pin off the marina lot (840 m); 8073 Good Sam discounts by hand; phones 7994/8003/7970; 8003 rec.gov POI out; Elephant Butte lakeview candidates 7937/7953 held for AWH.
+- p3-763 (2026-12-01): 11 applied, 0 drops; pins 7989 (568 m) / 8056 / 8009; phones 7993/8009/8059/7973/7968/7989; 8054 https; leads 9-10.

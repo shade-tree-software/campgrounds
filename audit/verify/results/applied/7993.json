@@ -1,0 +1,44 @@
+{
+ "id": 7993,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/carson/recreation/elephant-rock-campground (200, 'Last updated October 1, 2026', read 2026-12-01): 'Site Closed'; 'A forested campground along Highway 38 near Red River, both the town and waterway.'; 'Trailer waste disposal within 1 mile'; 'Seasonal closure on Sept. 30, 2025.'; 'Single Site: $30 per night (includes parking for one vehicle) Additional Vehicle: $15 per night Senior/Access Pass Discount: $15.00 per night (single vehicle) Day Use/Picnic: $15.00' followed by an older block 'Campsite (includes parking for one vehicle) $22/night ... Extra vehicle $11/night'; 'Vault Toilet (4)'; 'Potable water is available at this site.'; Lat/Long 36.70601,-105.45601; Carson NF alerts page (read 2026-12-01) names no closure for Elephant Rock or NM-38",
+  "https://www.recreation.gov/api/camps/campgrounds/251359 (read 2026-12-01): 'This campground offers 20 single sites, potable water, and vault toilets.'; 'a single loop that meanders up a hillside with several sites featuring stone terracing ... tucked in among a mixture of ponderosa pine, aspen, fir and spruce'; 'The Red River is across the road from the campground but is not accessible.'; 'For facility specific information, please call (928) 537-8888.'; notices 'FIRST COME FIRST SERVE sites must be booked in person', 'Extra Vehicles: Cannot be paid for in advance - upon arrival coordinate with the host', 'Off-road vehicles are not allowed in the campground.', 'Opening and closing dates are weather permitting'",
+  "https://www.recreation.gov/api/camps/campgrounds/251359/rates (read 2026-12-01): 2026 'First-come, First-served Season' 05-08..05-21, 'Peak Season' 05-22..09-10, FCFS 09-11..09-30; 2027 Peak 05-21..09-09, FCFS 09-10..09-30; every row STANDARD NONELECTRIC $30",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:251359 (tools/catx.py, read 2026-12-01): 21 records = 20 public + 020 HOST; 2 TENT ONLY (002, 005), 011 tent-only 10 ft; 17 RV sites 24-44 ft (003 44 ft, 008 41 ft); not reservable: 002, 011, 017, 018, 019, 021 (plus host); no Proximity to Water tags",
+  "Esri World_Imagery 360 m frame + World_Topo_Map 900 m frame with the rec.gov site points (2026-12-01): the loop sits on the hillside north of NM-38; the Red River runs south of the highway; stored pin 36.70592,-105.45563 is ~140 m from the site centroid (inside the area)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 1, "amount": 15, "per": "night"}, "note": "Extra vehicles pay the host on arrival; they cannot be paid in advance."},
+   "source": "recreation.gov 251359 rates (2026/2027 STANDARD NONELECTRIC $30) + FS page ('Single Site: $30 per night (includes parking for one vehicle) Additional Vehicle: $15 per night') + rec.gov notice ('Extra Vehicles: Cannot be paid for in advance'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov 251359 catalog (every site STANDARD/TENT NONELECTRIC, no hookup attributes), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 20, "max_rig_ft": 44},
+   "source": "recreation.gov 251359 description ('20 single sites') + catalog per-equipment RV length up to 44 ft (site 003; 41 ft at 008), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "FS page ('Vault Toilet (4)'; 'Potable water is available at this site.'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Single loop climbing a hillside above NM-38 between Questa and Red River, with stone-terraced sites under ponderosa, aspen, fir and spruce. The Red River is across the highway and has no access from the campground. No off-road vehicles in the campground. --Claude",
+ "summary": "FS page (Oct 2026) + rec.gov: $30 confirmed, $15 extra vehicle added; 20 sites confirmed, max rig 39->44 (rec.gov 003); no hookups, water + vault toilets confirmed; not waterfront confirmed (rec.gov: river across the road, not accessible); phone '' -> 928-537-8888; note trimmed of field facts.",
+ "flags": [
+  "PHONE '' -> 928-537-8888 (rec.gov 251359 'For facility specific information, please call (928) 537-8888' - the concessionaire's line). Neither FS page names the district office; Columbine (7994, same district) used Questa Ranger District 575-586-0520 - either works.",
+  "SEASON (manual, not overwritten): stored closes 09-30 matches rec.gov's 2026/2027 first-come rows ending 09-30. rec.gov's 2026 first-come season began 05-08; a reviewer may add opens 05-08 (2027 opening rows not posted yet).",
+  "FEES: the FS page carries two fee blocks - '$30 per night ... Additional Vehicle: $15' and an older '$22/night ... Extra vehicle $11/night'; rec.gov sells every 2026/2027 night at $30, so $30 is written.",
+  "BOOKING (manual, not overwritten): 6 public sites are first-come (002 tent, 011, 017, 018, 019, 021), 'must be booked in person'; stored fcfs some_sites matches.",
+  "FIT: 17 of 20 public sites take an RV 24-44 ft; 002/005 tent-only and 011 (10 ft tent) do not. Site 006 is 24 ft.",
+  "STATUS: FS 'Site Closed' banner is the off-season; Carson NF alerts name nothing here. Open in season. Concessionaire-run (rec.gov contact camping@rrmofa.com); ownership federal stays.",
+  "WATERFRONT not waterfront CONFIRMED: rec.gov 'The Red River is across the road from the campground but is not accessible.'"
+ ]
+}

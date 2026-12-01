@@ -1,0 +1,55 @@
+{
+ "id": 8009,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/carson/recreation/fawn-lakes-campground (200, 'Last updated August 28, 2026', read 2026-12-01): 'Site Open'; 'Current Conditions Closes for season on September 23, 2026'; 'A very popular campground with some sites right on the Red River.'; 'Active Alerts Fawn Lakes Drained'; '22 combination tent and trailer campsites Tables, fireplaces, toilets. Water from river not recommended for drinking'; 'Seasonal closure on Sept. 24, 2025.'; 'Single Site: $30.00 per night (includes parking for one vehicle) Additional Vehicle Fee: $15.00 per vehicle per night Day Use: $15.00 per vehicle per day Senior/Access Pass Discount: $15.00'; 'Vault Toilet (3)'; 'Potable water is available at this site.'; 'Red River runs along the campground.'; 'Heavy spring runoff in 2019 broke the Fawn Lakes dam and damaged the sidewalk, pullouts and pier.'",
+  "https://www.fs.usda.gov/r03/carson/alerts (read 2026-12-01): 'Fawn Lakes Drained ... The adjacent campground remains open for the spring and summer seasons.' (start June 1, 2019); no other alert names Fawn Lakes or NM-38",
+  "https://www.recreation.gov/api/camps/campgrounds/233388 (read 2026-12-01): 'The campground contains 18 family overnight sites, of which three are tent-only sites. Vault toilets and drinking water are provided.'; 'The Red River runs adjacent to the campground ... ponderosa pine that blankets the campground and offers partial shade.'; 'An RV dump station is within 1 mile of the campground.'; 'For facility specific information, please call (928) 537-8888.'; notices 'FIRST COME FIRST SERVE sites must be booked in person', 'Extra Vehicles: Cannot be paid for in advance'",
+  "https://www.recreation.gov/api/camps/campgrounds/233388/rates (read 2026-12-01): 2026 FCFS 05-08..05-21, Peak 05-22..09-10, FCFS 09-11..09-23; 2027 Peak 05-21..09-09, FCFS 09-10..09-30; STANDARD and TENT ONLY NONELECTRIC $30",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233388 (tools/catx.py, read 2026-12-01): 18 sites - 13 STANDARD NONELECTRIC (001-007, 013, 014, 016-019) and 5 TENT ONLY in the Tent Loop (008-012); RV/trailer lengths 001 40, 002 30, 003 32, 004 34, 005 45, 006 32, 007 20, 013 32, 014 25, 016 45, 017 45, 018 30 ft; 019 Tent/Trailer 14 ft; not reservable: 002, 007, 014, 018, 019, 010, 011; no Proximity to Water tags, no site photos",
+  "Esri World_Imagery 300 m frame + World_Topo_Map 260 m and 900 m frames with the rec.gov site points (2026-12-01): sites lie between NM-38 and the Red River under continuous ponderosa canopy; the topo stream line passes ~5-20 m south of RV sites 003, 005 and 006 but sits ~25-30 m north of the open channel strip visible south of tent site 010, so it is offset; the stored pin 36.70601,-105.44901 is in unbroken forest ~135 m SW of the site centroid, on the far (south) side of the stream line"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 1, "amount": 15, "per": "night"}, "note": "Extra vehicles pay the host on arrival; they cannot be paid in advance."},
+   "source": "recreation.gov 233388 rates (2026/2027 STANDARD NONELECTRIC $30) + FS page ('Single Site: $30.00 per night (includes parking for one vehicle) Additional Vehicle Fee: $15.00 per vehicle per night'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "note": "First-come sites are sold in person at the campground only."},
+   "source": "recreation.gov 233388 catalog (11 of 18 sites reservable; 002, 007, 014, 018, 019, 010, 011 not) + notice ('FIRST COME FIRST SERVE sites must be booked in person. DO NOT call to determine availability'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "05-08", "closes": "09-23", "note": "2026 dates (weather permitting); 2027's posted rows run to 09-30, its opening rows are not out yet."},
+   "source": "FS page ('Closes for season on September 23, 2026') + recreation.gov 233388 rates (2026 first-come season from 05-08; 'Opening and closing dates are weather permitting'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov 233388 catalog (every site NONELECTRIC, no hookup attributes), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 18, "max_rig_ft": 45},
+   "source": "recreation.gov 233388 description ('18 family overnight sites, of which three are tent-only') + catalog RV lengths to 45 ft (005, 016, 017), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "FS page ('Vault Toilet (3)'; 'Potable water is available at this site.') + rec.gov ('Vault toilets and drinking water are provided'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "On the Red River 3 miles west of Red River village off NM-38 (Enchanted Circle Scenic Byway), under ponderosa pine. A small tent loop sits apart at the east end. The namesake Fawn Lakes have been drained since 2019 spring runoff broke their dam. --Claude",
+ "summary": "FS page (Aug 2026) + rec.gov: $30 confirmed, $15 extra vehicle added; 18 sites (11 RV sites 25-45 ft), max rig 34->45; reservable with 7 first-come sites; season 05-08..09-23 (2026) added; dry, water + vault toilets confirmed; phone '' -> 928-537-8888; creekside upgrade held as a lead (canopy).",
+ "flags": [
+  "WATERFRONT LEAD (not changed; stored 'not waterfront', not --AWH): FS 'A very popular campground with some sites right on the Red River.' and 'Red River runs along the campground.'; rec.gov 'The Red River runs adjacent to the campground'. The Red River here is a mountain stream well under 30 m, so creekside is the ceiling. The Esri topo stream line passes ~5-20 m south of reservable RV sites 003 (36.70688,-105.44840; 32 ft), 005 (36.70679,-105.44801; 45 ft) and 006 (36.70682,-105.44787; 32 ft), and the tent loop 008-012 sits beside it - but the whole campground is under continuous ponderosa canopy, rec.gov has no water tags or site photos, and the topo line is offset ~25-30 m from the one open channel strip visible (south of tent site 010). The sites can't be shown on open ground, so the value stays down; a reviewer with site photos could raise it to creekside on 003/005/006.",
+  "LAKE: the Fawn Lakes ponds have been drained since the 2019 dam break (FS alert 'Fawn Lakes Drained') - no lake value.",
+  "PIN (under 250 m, optional): stored 36.70601,-105.44901 sits in forest ~135 m SW of the loop and across the stream line; site centroid ~36.70705,-105.44830 (between sites 004 and 013). The FS page carries the stored point; rec.gov's facility point (36.72333,-105.44833) is ~1.9 km north and wrong.",
+  "PHONE '' -> 928-537-8888 (rec.gov 233388 'For facility specific information, please call (928) 537-8888', the concessionaire). Questa Ranger District 575-586-0520 is the agency alternative.",
+  "SITE COUNT: FS page says '22 combination tent and trailer campsites'; rec.gov description and catalog say 18 (5 tent-only in the catalog, 3 in the description) - rec.gov written.",
+  "FIT: 007 (20 ft) and 019 (14-ft trailer, no RV) are too short; 11 RV sites take 25-45 ft.",
+  "STATUS: open in season ('The adjacent campground remains open for the spring and summer seasons'); concessionaire-run (camping@rrmofa.com); ownership federal stays."
+ ]
+}
