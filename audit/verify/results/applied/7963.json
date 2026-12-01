@@ -1,0 +1,49 @@
+{
+ "id": 7963,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/elephant-butte-lake-state-park/ (read 2026-12-01): 'The campgrounds are along Sumac Rd from there.'; 'Desert Cove & Quail Run Electric Camping Map'; '575-744-5923'",
+  "https://www.emnrd.nm.gov/spd/wp-content/uploads/sites/7/ElephantButteLake_Map_DesertCoveQuailRun.pdf (read 2026-12-01): 'Desert Cove 50 Amp Sites 1-17' south of 'Sumac Rd'; 'Comfort Station Showers'; 'Dump Station'; 2 'Volunteer', 3 'Camphost'",
+  "https://newmexicostateparks.reserveamerica.com/camping/elephant-butte-lake/r/campgroundDetails.do?contractCode=NM&parkId=430010 (read 2026-12-01): 'Status: Open year round.'; 'Reservations can be made for today and can be made up to 6 Month(s) in advance.'; 'RELEASED FOR RESERVATIONS / FIRST COME, FIRST SERVED ON THE SECOND DAY AFTER 4:00 P.M.'",
+  "ReserveAmerica campsiteDetails for all 16 DESERT COVE CAMPGROUND ELECTRIC sites (1, 4-14, 15A, 15B, 16, 17; read 2026-12-01): 'Electricity Hookup: 50', 'Water Hookup: Y', 'Proximity to Water: 3/4 mile' at every site; 'Max Vehicle Length' 20 (sites 1 and 12) to 40; site 7 'MAXIMUM VEHICLE LENGTH 60 FEET', site 8 '58 FEET'; 'ASPHALT PAD SURFACE ... SITE IS LEVEL WITH PAVED SURFACE'; GIS 33.18772-33.18827, -107.20701 to -107.20833",
+  "audit/state_park_fees/nm_booking_rates_2026-10-12.jsonl (RA quotes for 2027-06-15, read 2026-10-12): all 16 sites 'Residents of NM / $30.00 Per Night ... Non-Residents / $35.00 Per Night'",
+  "https://www.emnrd.nm.gov/spd/fees-permits/ (read 2026-12-01): water $5, electric $10 add-ons; reservation $3.50/night, $10 max",
+  "Esri World Imagery render 33.1845,-107.2060 +/-600 m with the stored pin and RA site coordinates (2026-12-01) + Open-Meteo DEM (loop 1364 m)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 35, "surcharges": {"weekend": 0, "electric": 10, "water": 5}, "note": "Water and electric sites: $30 for New Mexico residents, $35 for non-residents. ReserveAmerica adds $3.50 a night, at most $10."},
+   "source": "ReserveAmerica quotes for every Desert Cove site ('Residents of NM / $30.00 Per Night ... Non-Residents / $35.00 Per Night', read 2026-10-12) + https://www.emnrd.nm.gov/spd/fees-permits/, read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "reserveamerica", "url": "https://newmexicostateparks.reserveamerica.com/camping/elephant-butte-lake/r/campgroundDetails.do?contractCode=NM&parkId=430010", "window_opens_days": 180, "fcfs": "some_sites", "note": "Reservable all year, up to 6 months ahead and for same-day arrival; unreserved sites are first come, first served, and a no-show's site is released on the second day after 4 pm."},
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/elephant-butte-lake/r/campgroundDetails.do?contractCode=NM&parkId=430010 ('Reservations can be made for today and can be made up to 6 Month(s) in advance.'; 'FIRST COME, FIRST SERVED ON THE SECOND DAY AFTER 4:00 P.M.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.emnrd.nm.gov/spd/wp-content/uploads/sites/7/ElephantButteLake_Map_DesertCoveQuailRun.pdf ('Desert Cove 50 Amp Sites 1-17') + ReserveAmerica 'Electricity Hookup: 50', 'Water Hookup: Y' at all 16 sites, read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 16},
+   "source": "ReserveAmerica site list: 16 Desert Cove sites (1, 4-14, 15A, 15B, 16, 17; 2 and 3 are volunteer/camphost per the EMNRD map), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true, "potable_water": true},
+   "source": "https://www.emnrd.nm.gov/spd/wp-content/uploads/sites/7/ElephantButteLake_Map_DesertCoveQuailRun.pdf ('Comfort Station Showers'; 'Dump Station') + RA 'Water Hookup: Y', read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Small paved loop of level asphalt pads off Sumac Rd in the main developed area, sharing a comfort station and dump station with the larger Quail Run loop next door; desert scrub, and the lake is out of sight about 3/4 mile east. --Claude",
+ "summary": "EMNRD map + RA (park page, all 16 sites): 16 sites confirmed, 50 A + water (electric added), showers + dump confirmed; reservable all year 6 months ahead; $30/$35; PIN ~840 m off (stored point is the Marina del Sur parking lot); not waterfront confirmed.",
+ "flags": [
+  "PIN ~840 m OFF: stored 33.18080,-107.20530 is on the Marina del Sur / visitor-area parking lot (imagery 2026-12-01). The Desert Cove loop (EMNRD map; RA GIS for sites 1-17 at 33.18772-33.18827, -107.20701 to -107.20833) is at about 33.18805,-107.20765, south of Sumac Rd beside Quail Run. Move the pin there; elevation_meters there ~1364 (DEM) vs stored 1367.",
+  "WATERFRONT 'not waterfront' CONFIRMED: RA gives every site 'Proximity to Water: 3/4 mile'; on imagery the loop is behind Sumac Rd and the main park road, ~500 m of desert scrub from even the high-water beach of the cove east of it; full pool (4,407 ft project datum, ~1357 m) vs the loop at ~1364 m DEM. Suggested waterfront_evidence: 'Loop at 33.18805,-107.20765 (moved pin), ~500 m W of the cove's high-water beach behind Sumac Rd and the park road; RA: 3/4 mile to water; not waterfront.'",
+  "FIT: RA's field lists sites 1 and 12 at 'Max Vehicle Length: 20' (others 25-40; descriptions give pads to 60 ft at site 7). Other sites fit a 23-ft rig, so no criteria problem; stored max_rig_ft 40 (derived) matches the RA field maximum and is left as stored.",
+  "NOTE: dropped the old --Claude text 'developed sites with electric+water hookups, fire ring/grill/table. Electric sites reservable Mar 1-Sep 30 via ReserveAmerica, otherwise FCFS' (redundant with hookups/booking, and RA books it all year: 'Reservations can be made for today and can be made up to 6 Month(s) in advance'); 'near the visitor center/marina' was the wrong pin's location.",
+  "Phone 575-744-5923 confirmed (EMNRD page)."
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": 7994,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/carson/recreation/columbine-campground (200, 'Last updated October 1, 2026', read 2026-12-01): 'Site Closed'; 'Set along the Red River in a steep canyon, this site is at the base of the Columbine Canyon Trail'; 'Seasons of Use Seasonal closure on Sept. 30, 2025.'; 'Single Site: $30.00 per night (includes parking for one vehicle) Additional Vehicle Fee: $15.00 per vehicle per night Day Use: $15.00 per vehicle per day Senior/Access Pass Discount: $15.00'; 'Questa Ranger District ... Phone: (575) 586-0520'; 'Vault Toilet (6)'; 'Potable water is available at this site.'; 'Access two streams for fishing: Red River / Columbine Creek'; 'There are no campsites that allow horses or horse facilities within the campground.'; Carson NF alerts list (Post-Storm Road Conditions, High-Elevation Snow, prescribed fire, Hopewell Lake closure) - none names Columbine",
+  "https://www.recreation.gov/api/camps/campgrounds/251436 (read 2026-12-01): 'This campground offers 26 single sites, potable water, and vault toilets.'; 'no water can be filled directly into a trailer, rv, or motorhome anywhere in this campground - the potable water is only for filling containers'; 'One small loop at the campground entrance, has all open sites and views of the towering mountains. The other is a long loop up the canyon along the fast-flowing Columbine Creek. The campsites in this loop are tucked in among pine, spruce and some aspen'; 'The Red River runs near the campground and can be accessed near the first loop.'; notices 'FIRST COME FIRST SERVE sites must be booked in person', 'Off-road vehicles are not allowed in the campground. Horses are not allowed in the campground.', 'For facility specific information, please call (928) 537-8888'; rules reservationCutOff 4 days",
+  "https://www.recreation.gov/api/camps/campgrounds/251436/rates (read 2026-12-01): 2026 'First-come, First-served Season' 05-08..05-21, 'Peak Season' 05-22..09-10, 'First-come, First-served Season' 09-11..09-30; 2027 Peak 05-21..09-09, FCFS 09-10..09-30; every row STANDARD NONELECTRIC 30",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:251436 (tools/catx.py, read 2026-12-01): 27 sites - 25 STANDARD NONELECTRIC (16 reservable, 9 not: 007, 008, 021-027) permitting RV/Trailer/Tent, 2 TENT ONLY (016, 019); per-equipment RV lengths 21 ft (011) to 70 ft (027), 65 ft at 022 and 026; 'Proximity to Water: Riverfront' on 001-006; per-site GIS points",
+  "Esri World_Imagery 240 m and 600 m frames + Esri World_Topo_Map 600 m frame with the 27 rec.gov site points plotted (tools/satpts.py, tools/topopts.py, 2026-12-01): the topo's Red River line runs just south of NM-38, ~25-40 m north/northeast of entrance-loop sites 004-006 with a strip of trees between; the Columbine Creek line runs up the middle of the long loop, ~2-30 m from sites 014-018 and ~40-50 m from the west-row sites 020-025; the long loop is under continuous canopy, so imagery cannot show the creek itself; the stored pin 36.68138,-105.51544 sits on the entrance road between NM-38 and the first loop, ~90 m from site 001"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 1, "amount": 15, "per": "night"}, "note": "Extra vehicles pay on arrival with the host; they cannot be paid in advance."},
+   "source": "FS page ('Single Site: $30.00 per night (includes parking for one vehicle) Additional Vehicle Fee: $15.00 per vehicle per night') + recreation.gov 251436 rates (2026/2027 STANDARD NONELECTRIC 30) and notice ('Extra Vehicles: Cannot be paid for in advance - upon arrival coordinate with the host'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov 251436 catalog (all sites NONELECTRIC) + description ('no water can be filled directly into a trailer, rv, or motorhome anywhere in this campground'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 26, "max_rig_ft": 70},
+   "source": "recreation.gov 251436 description ('26 single sites') + catalog per-equipment RV length up to 70 ft (027; 65 ft at 022 and 026), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "FS page ('Vault Toilet (6)'; 'Potable water is available at this site.'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Two loops in a steep canyon between Questa and Red River where Columbine Creek meets the Red River: a small open loop at the entrance near the river, and a long shaded loop up the canyon along Columbine Creek under pine, spruce and aspen. The Columbine Canyon Trail into the Columbine-Hondo Wilderness starts at the back. The drinking water is for filling containers only; it cannot be piped into an RV. No horses or off-road vehicles in the campground. --Claude",
+ "summary": "FS page (Oct 2026) + rec.gov: $30 confirmed, $15 extra vehicle added; 26 sites confirmed, max rig 40->70 (rec.gov 027); dry, container-only water confirmed; reservable with 9 first-come sites (stored manual booking left); creekside confirmed with a canopy caveat; phone '' -> 575-586-0520.",
+ "flags": [
+  "WATERFRONT creekside KEPT (not --AWH). Columbine Creek and this stretch of the Red River are both well under 30 m wide, so creekside is the ceiling. Evidence: rec.gov's description ('a long loop up the canyon along the fast-flowing Columbine Creek'; 'The Red River ... can be accessed near the first loop'), rec.gov 'Proximity to Water: Riverfront' tags on 001-006, and the Esri topo stream lines, which put Columbine Creek ~2-30 m from sites 014 (36.67929,-105.51483), 015 (36.67896,-105.51494), 016 tent-only, 017 (36.67785,-105.51539) and 018 (36.67755,-105.51517) - all RV/trailer sites of 33-40 ft, 014/015/017/018 reservable by the night - and the Red River ~25-40 m from 004-006 with a strip of trees between. The long loop is under continuous canopy, so imagery can veto nothing there; the call rests on the agency description plus the stream lines. Suggested evidence: 'p3-762 2026-12-01: rec.gov 251436 site GIS on Esri topo: Columbine Creek ~2-30 m from RV sites 014/015/017/018 in the canyon loop (under canopy); Red River ~25-40 m from entrance-loop sites 004-006 (rec.gov Riverfront tags); both streams under 30 m -> creekside.'",
+  "PHONE '' -> 575-586-0520 (FS page 'Questa Ranger District ... Phone: (575) 586-0520'). The concessionaire's line for site information is (928) 537-8888 (rec.gov 'For facility specific information, please call (928) 537-8888').",
+  "SEASON (manual, not overwritten): stored closes 09-30 matches rec.gov's 2026 and 2027 first-come rows ending 09-30. rec.gov's 2026 first-come season began 05-08 (2027's opening rows are not posted yet); the FS page still reads 'Seasonal closure on Sept. 30, 2025.' A reviewer may add opens ~05-08 (rec.gov 2026 rows; 'Opening and closing dates are weather permitting').",
+  "BOOKING (manual, not overwritten): rec.gov rules add a 4-day reservation cutoff (reservationCutOff 4 'day(s) prior to arrival'); 16 standard sites reservable, 9 first-come (007, 008, 021-027) 'must be booked in person'.",
+  "STATUS: FS 'Site Closed' banner is the off-season; no Carson NF alert names Columbine. Open in season.",
+  "FIT: site 011's RV/trailer length is 21 ft; every other standard site is 25 ft or more. Run by a concessionaire (rec.gov contact camping@rrmofa.com); ownership federal stays."
+ ]
+}

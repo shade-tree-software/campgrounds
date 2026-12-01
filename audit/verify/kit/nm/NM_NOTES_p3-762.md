@@ -1,0 +1,11 @@
+# p3-762 notes
+- 8007 Coal Mine: done (FCFS since 2025, trailer<22 caveat, 7 sites 25-45 ft)
+- 7994 Columbine: done (creekside kept; phone; max rig 70)
+- 8082 Deming RV: done (keep; 122 sites; Google 4.6/272)
+- 14699 Dream Catcher: done (keep, no website, Google 4.3/369)
+- 8003 El Morro NM CG: done
+- 8129 El Morro RV Park: done (keep, $45 30A, 14-night max)
+- 7970 El Vado: done (lakeview kept vs 6902 ft full pool; season 04-02..12-01; horse sites 23/24 caveat)
+- 8073 EB Lake RV Resort: done ($51 over gate, keep on Good Sam exception)
+- 7937 Lions Beach: done (40 sites, sewer cleared, lakeview Loop B recommended)
+- 7953 South Monticello: done (50A, lakeview east-end recommended); 7963 Desert Cove: done (pin 840 m off)

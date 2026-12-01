@@ -1,0 +1,54 @@
+{
+ "id": 8082,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://demingrvparkandstorage.com/rates/ (200, '© 2026', read 2026-12-01): 'Open Year-Round We welcome guests 365 days a year'; 'Daily & Weekly Rates Full Hookup RV Sites Starting at $40 /night $205/week'; 'Partial Hookup RV Sites Starting at $30 /night $180/week'; 'Boondocking Starting at $18 /night $105/week'; 'Monthly Rates Full Hookup RV Sites Starting at $320 /month'; 'Partial Hookup RV Sites Starting at $280 /month'; '(575) 546-4058'; '1795 O Kelley Rd SE, Deming, NM 88030'",
+  "https://demingrvparkandstorage.com/ (200, read 2026-12-01): '122 Sites'; 'Whether you're stopping for a night or planning an extended stay, you'll enjoy full or partial hookup sites, spacious boondocking areas, free Wi-Fi, clean restrooms, laundry facilities, a dump station, dog park, game room'; 'long pull-thru sites'; 'each site having 20/30/50 amp power and water, sewer at our full hookup sites'; Book Now -> https://www.campspot.com/book/lowhirvranch (Campspot answers plain curl 403; engine not read)",
+  "https://demingrvparkandstorage.com/about/faq/ (200, read 2026-12-01): 'Rates starting at $18/night or $105/week.'; 'To stay long term (30 days or more), give our team a call at (575) 546-4058'; 'Rates starting at $280/month.'",
+  "https://demingrvparkandstorage.com/about/rules/ (200, read 2026-12-01): 'Payment is due at check-in.'; 'One RV and one auto/motorcycle per site.'; 'Up to 5 people per paid site.'; 'Checkout 11am'; 'All weekly and monthly stays electricity is metered and charged back to customer.'",
+  "https://demingrvparkandstorage.com/amenities/ (200, read 2026-12-01): 'Full Hookups', 'Laundry Facilities', '20/30/50 Amp Power', 'Sewer', 'Clean & Spacious Bathrooms', 'Dump Station', 'Showers', 'High-Speed Wi-Fi', 'Propane Sales', 'Vehicle And Mini Storage'",
+  "Google Maps (headless gm.py, 2026-12-01): 'Deming RV Park and Storage' 4.6 on 272 reviews, 1795 O'Kelly Rd SE, +1 575-546-4058, demingrvparkandstorage.com, point 32.21123,-107.73576 (~40 m from the pin)",
+  "python3 audit/price_research/gateways.py 32.2115,-107.7355 (2026-12-01): none within 40 km (White Sands NP 160 km)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 40, "currency": "USD", "checked": "2026", "extra_person": {"max_people": 5}, "note": "From $30 partial hookup (water and electric) and $40 full hookup; boondocking from $18. Weekly from $180 and monthly from $280; weekly and monthly stays pay metered electricity."},
+   "source": "https://demingrvparkandstorage.com/rates/ ('Full Hookup RV Sites Starting at $40 /night $205/week'; 'Partial Hookup RV Sites Starting at $30 /night $180/week'; 'Boondocking Starting at $18 /night') + /about/rules/ ('Up to 5 people per paid site.'; 'All weekly and monthly stays electricity is metered'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/book/lowhirvranch", "note": "Book online or by phone; stays of 30 days or more by phone. Checkout 11 a.m."},
+   "source": "https://demingrvparkandstorage.com/ (Book Now -> campspot.com/book/lowhirvranch) + /about/faq/ ('To stay long term (30 days or more), give our team a call') + /about/rules/ ('Checkout 11am'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://demingrvparkandstorage.com/rates/ ('Open Year-Round We welcome guests 365 days a year'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://demingrvparkandstorage.com/ ('each site having 20/30/50 amp power and water, sewer at our full hookup sites'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 122, "pull_through": true},
+   "source": "https://demingrvparkandstorage.com/ ('122 Sites'; 'long pull-thru sites'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"laundry": true, "showers": true, "dump": true, "wifi": true},
+   "source": "https://demingrvparkandstorage.com/amenities/ ('Laundry Facilities', 'Showers', 'Dump Station', 'High-Speed Wi-Fi'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "RV park on open desert at Deming's southeast edge, a couple of miles off I-10, with full-hookup, water-and-electric and boondocking sites, a game room, dog park, propane sales and vehicle and mini storage. Long-term guests stay too; nightly guests are welcome year-round. --Claude",
+ "summary": "Operator site (2026): $30 partial / $40 full hookup nightly confirmed, weekly/monthly + metered electric in fees.note; year-round; 20/30/50 A full hookups confirmed; sites 70 -> 122 (home page), pull-throughs; books on Campspot (lowhirvranch) or phone; wifi added. Google 4.6/272. Passes price, presence and long-stay tests.",
+ "flags": [
+  "PRIVATE GATES: cheapest RV night $30 (partial hookup, operator rates page, read 2026-12-01) - under US$50; no gateway needed (none within 40 km). Google 4.6 on 272 reviews; RV Life 4.5 / $$ (stored). Presence: operator site with phone + Campspot engine.",
+  "LONG-STAY TESTS: 1 nightly rate posted (pass); 2 booking engine + phone (pass); 3 no age rule or lot sales found (pass); 4 nightly share not measured (Campspot 403 to curl) but the site leads with 'stopping for a night or planning an extended stay', reviews read on the home page describe one-night stops (pass on the evidence); 5 no lots/memberships sold (pass). Monthly from $280 with metered electric.",
+  "SITE COUNT: stored 70 (note-derived) -> 122 (home page '122 Sites'); the count may include boondocking spots.",
+  "Campspot slug is 'lowhirvranch' (the engine name differs from the park name; likely an earlier name). Engine not read: CloudFront 403 to plain curl.",
+  "Pin 32.21150,-107.73550 is ~40 m from Google's point; fine. Phone 575-546-4058 and website confirmed."
+ ]
+}

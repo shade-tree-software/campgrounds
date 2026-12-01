@@ -1,0 +1,51 @@
+{
+ "id": 8003,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.nps.gov/elmo/planyourvisit/campgrounds.htm (200, 'Last updated: October 15, 2026', read 2026-12-01): 'El Morro National Monument operates a free, nine-site campground with two vault toilets. The campground is open 24/7 year-round. Each site has a graveled tent pad, picnic table, and ground grill for fires. During the warmer months, water is available in spigots centrally located along the campground loop. When overnight temperatures begin to drop below freezing, water is turned off for the season'; 'Sites are available by self-registration on a first-come, first-served basis; reservations are not accepted. The campground occasionally fills up on weekends from May through September. El Morro National Monument does not collect camping fees'; 'Campsites are limited to no more than eight people, two tents, and two vehicles per site.'; 'The campground has a limit of 14 days per calendar year.'; 'There are no hookups for recreational vehicles (RVs). The length limit on all RVs is 27 feet overall. This is measured from the front of the truck to the end of the trailer.'; 'Phone: 505 783-4226 x801'",
+  "https://developer.nps.gov/api/v1/alerts?parkCode=elmo (DEMO_KEY, read 2026-12-01): 'Water in campground is shut off for the winter' (2026-10-15: 'Small containers may be filled at the visitor center'); 'Park closed Tuesdays & Wednesdays' (winter visitor-center hours); 'Trail Closure for Restoration' (Headland Trail south portion) - no campground closure",
+  "https://developer.nps.gov/api/v1/campgrounds?parkCode=elmo (read 2026-12-01): 'El Morro Campground' 35.03689,-108.33681, totalSites 9, electricalHookups 0, no reservation URL, 'open 7 days/week, all year round'",
+  "https://www.recreation.gov/api/camps/campgrounds/258737 -> 'not found' (258737 is an information POI, not a bookable campground), read 2026-12-01",
+  "Google Maps (rev3.py, 2026-12-01): 'El Morro National Monument Campground' 4.7 on 58 reviews"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 0, "nightly_high": 0, "currency": "USD", "checked": "2026"},
+   "source": "NPS campgrounds page ('free, nine-site campground'; 'does not collect camping fees; campsites are fee-free'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always", "max_stay_nights": 14, "note": "Self-registration, first-come only; it occasionally fills on weekends from May through September. The 14-day limit is per calendar year. Up to 8 people, 2 tents and 2 vehicles a site."},
+   "source": "NPS campgrounds page ('Sites are available by self-registration on a first-come, first-served basis; reservations are not accepted'; 'limit of 14 days per calendar year'; 'no more than eight people, two tents, and two vehicles per site'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "NPS campgrounds page ('The campground is open 24/7 year-round.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "NPS campgrounds page ('There are no hookups for recreational vehicles (RVs).'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 9, "max_rig_ft": 27},
+   "source": "NPS campgrounds page ('nine-site campground'; 'The length limit on all RVs is 27 feet overall.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true, "note": "Spigot water only in the warmer months; it is shut off when nights freeze (off since 2026-10-15), when small containers can be filled at the visitor center during open hours."},
+   "source": "NPS campgrounds page ('two vault toilets'; 'During the warmer months, water is available in spigots ... water is turned off for the season') + NPS alert 2026-10-15 ('Water in campground is shut off for the winter'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Small free campground in meadow and juniper with views of Inscription Rock, a short drive from the visitor center off NM-53. No trails start from the campground, and the visitor center and trails close each night. The 27-ft limit is overall length, truck to trailer end. --Claude",
+ "summary": "NPS page (Oct 2026) + API: free, 9 sites, first-come self-registration, open year-round, 14 days per calendar year, 27-ft overall RV limit, vault toilets, seasonal spigot water (off for winter since 2026-10-15) - all confirmed and written manual; phone '' -> 505-783-4226.",
+ "flags": [
+  "FIT: NPS 'The length limit on all RVs is 27 feet overall' - a 23-ft rig passes.",
+  "PHONE '' -> 505-783-4226 (NPS page footer 'Phone: 505 783-4226 x801').",
+  "WEBSITE: the second line https://www.recreation.gov/camping/poi/258737 is an information POI (no campground record; reservations not accepted). Optional removal; the NPS page is the source.",
+  "Pin 35.03690,-108.33640 is ~37 m from the NPS campground point 35.03689,-108.33681; fine. Open now (no campground closure; winter water shut-off only)."
+ ]
+}
