@@ -1,0 +1,47 @@
+{
+ "id": 11397,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.recreation.gov/camping/campgrounds/232204 (facility API + rates, 2026-12-01): 'The facility provides 63 campsites, including some that can accommodate RVs or tents, others are for tents only and two group sites'; 'Due to water restrictions, RVs must arrive with their water tanks already filled. Water is available at Big Lake, just 10 miles away if needed. Limited drinking water is available at the campground.'; notices 'No hookups available.', 'FIRST COME FIRST SERVE sites must be booked in person', 'Extra Vehicles: Cannot be paid for in advance - upon arrival coordinate with the host', 'Opening and closing dates are weather permitting, please call 928-537-8888', 'Bears frequent the area'; 2026 rates: First-come season 05-15..05-21, Peak 05-22..09-17, First-come season 09-18..10-15, STANDARD NONELECTRIC $26 throughout; 2027 Peak 05-21..09-16, First-come 09-17..10-14, $26",
+  "recreation.gov campsite catalog 232204 (2026-12-01): 61 single STANDARD NONELECTRIC sites + 2 group; singles 001-040 reservable (38), 041-063 first-come (23); RV/Trailer max length 45 ft on 25 sites, 40 ft on 5, 35 on 7, 30 on 5, 20 on 1 (029), 0 on 19 (tent-only); 'Max Num of People' 8 per single site; site coordinates centroid 33.96606,-109.48472",
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/winn-campground (curl 200, last updated May 13, 2026): 'No utility hookups are available.'; 'Restrooms Vault Toilet'; 'Potable water is not available at this site.'; 'Single Site: $20 per night'; 'Additional Camp Unit $14.00 fees collected at the campground'; group sites $125; lat/long 33.96516,-109.48420; 'on Forest Road 554, just off State Road 273, between Sheeps Crossing and the Phelps Trailhead'"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 63, "max_rig_ft": 45},
+   "source": "recreation.gov facility 232204 description ('63 campsites') + campsite catalog (RV/Trailer max length 45 ft on 25 sites), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": null},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/winn-campground ('Vault Toilet'; 'Potable water is not available at this site.') vs recreation.gov 232204 ('Limited drinking water is available at the campground') - conflicting, so potable water left unknown; read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-15", "closes": "10-15", "note": "Weather permitting. Reservations cover late May to mid-September; the first and last weeks are first-come."},
+   "source": "recreation.gov rates 232204 (2026: First-come 05-15..05-21, Peak 05-22..09-17, First-come 09-18..10-15; 2027 Peak 05-21..09-16, First-come 09-17..10-14) + notice 'Opening and closing dates are weather permitting', read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/232204", "fcfs": "some_sites", "note": "Sites 1-40 are reservable in peak season; sites 41-63 and the shoulder weeks are first-come, claimed in person."},
+   "source": "recreation.gov campsite catalog 232204 (001-040 reservable, 041-063 not) + notice 'FIRST COME FIRST SERVE sites must be booked in person' + rate seasons, read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 26, "nightly_high": 26, "currency": "USD", "checked": "2026", "extra_person": {"max_people": 8}, "note": "Extra vehicles are paid to the host on arrival. Group sites $125."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232204/rates (STANDARD NONELECTRIC $26, 2026 and 2027 seasons) + catalog 'Max Num of People' 8 + notice on extra vehicles + FS page group fee, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Apache-Sitgreaves NF campground in the White Mountains SW of Greer, on FR 554 off SR 273 near Sheeps Crossing and the Mt. Baldy trailheads; some sites border a meadow where elk graze at dusk. About a third of the single sites are tent-only. Arrive with full water tanks: the Forest says there is no potable water, recreation.gov says limited drinking water; Big Lake, ~10 mi, has water. Bears frequent the area. --Claude",
+ "summary": "rec.gov + catalog + FS page read: 63 sites (42 take RVs, 30-45 ft; 19 tent-only), sites 1-40 reservable, 41-63 FCFS; $26; season 05-15..10-15 (stored closes 09-17 was the reservable edge); potable water conflicting -> unknown; FS page fee $20 stale; pin/phone/websites OK.",
+ "flags": [
+  "POLICY/PAGE CONTRADICTION: the FS page (updated 2026-05-13) says 'Single Site: $20 per night' and 'Additional Camp Unit $14.00'; recreation.gov charges $26 for 2026 and 2027. Fees written from rec.gov.",
+  "WATER CONTRADICTION: FS 'Potable water is not available at this site' vs rec.gov 'Limited drinking water is available at the campground'; stored potable_water true cleared to unknown, with the full-tanks advice in the note.",
+  "SEASON: stored closes 09-17 was only the end of the reservable peak; the campground runs first-come to 10-15 (2026) / 10-14 (2027), opening 05-15.",
+  "NOTE: removed the unsourced 'access road is rough' claim - neither agency page mentions road conditions (the FS directions are SR 273 to FR 554).",
+  "PIN OK: stored 33.96520,-109.48550 is ~120 m from the site centroid 33.96606,-109.48472 and ~46 m from the nearest site.",
+  "PHONE OK: 928-537-8888 (rec.gov contact). WEBSITES OK.",
+  "WATERFRONT: not waterfront kept (meadow-side; no water named at the sites)."
+ ]
+}

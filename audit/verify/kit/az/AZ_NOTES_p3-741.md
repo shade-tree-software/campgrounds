@@ -1,0 +1,12 @@
+# p3-741 notes
+- 11481 Verde River: temporarily closed (flood Nov 2026), no nightly rate, Sedona gateway 32 km, G4.5/624, not wf confirmed
+- 14849 Villa Alameda: DROP CANDIDATE 55+ ('Adult (55+) RV Park'); call for rates; G4.5/78
+- 11331 Virgin River Canyon: done; count 108, rec.gov 25 res/83 FCFS, 1-month window, riverview->not waterfront (incised 17-35 m below, photos no water)
+- 11467 Watson Lake: done; PIN MOVE 1.1 km -> 34.5931,-112.4238; rules confirmed; recdesk booking
+- 11457 West Pinal: done; phone new 520-509-3555; count 24; fcfs never; 14-night
+- 11395 White Horse: done; lakefront kept (064/029/g027), pin move 260m -> 35.1170,-112.0168, phone 928-537-8888, water off 2026
+- 11335 White Spar: done; phone 928-443-8000; FS $10 peak contradicts rec.gov $18; count 56; pin optional
+- 11454 White Tank: done; phone -> (602) 506-2930 ext. 5; amperage unsourced (hookups not written); fcfs always
+- 11357 Willard Springs: MVUM corridor found (dots from ~0.5 mi in); ML2 high-clearance class flagged (lean keep); pin move 0.9 km; phone 928-526-0866
+- 11397 Winn: done; season 05-15..10-15; potable water conflict -> unknown; FS $20 vs rec.gov $26
+- 11358 Yavapai: done; electric 50 = site 9 only (reservable); season 04-01..10-31; FS 'No RV hook-ups' vs rec.gov

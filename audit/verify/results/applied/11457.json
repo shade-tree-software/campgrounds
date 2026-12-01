@@ -1,0 +1,37 @@
+{
+ "id": 11457,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.pinal.gov/1309/West-Pinal-Kortsen-Park (curl 403 Cloudflare; headless browser, full Chrome UA, 2026-12-01): '160-acre community park located near the community of Stanfield'; 'Overnight Camping'; '23 Shaded Picnic / Ramada Sites'; '4 Group Sites'; 'Overnight camping is available for a small fee. Camping fees must be paid through our online reservation site. Standard sites can be reserved for $10 per night, and a nominal reservation fee depends on the type of site'; 'Group reservations are available for Sites 10, 12, 20, and 21 ... $35 per night'; 'Cash Payments for overnight camping are not accepted.'; 'Park Hours Dawn to 10:00 p.m.'; 'Phone: 520-509-3555'",
+  "https://www.campspot.com/park/west-pinal-park (headless, 2026-12-01): 4.8 (266 verified ratings); 'Pardon our Dust! West Pinal Park is undergoing improvements ... Some campsites may not be available ... Construction is expected to be completed by early December.'; RV Sites 24, Pull-Through 21, Concrete Pad 24; Standard Pull Through Site / Small RV or Trailer Site / Small Site from $10, Group Site / Large Group Site $35; 'A 14-day camping limit is enforced without exception. Campers must leave the campground for a minimum of 7 days before returning.'",
+  "Campspot site-type pages 14228 / 14226 / 14227 (headless, 2026-12-01): Standard Pull Through Sites 'Max Length Allowed 50 ft', motorhome/fifth-wheel allowed; Small RV or Trailer Sites 08 30 ft and 09 25 ft; Small Site 24 15 ft (van/car/tent only)",
+  "Campspot availability API park 1442 (headless, 2027-01-12 and 2027-03-13, 2 adults): every standard type totalTripPrice $13 for one night (= the $10 site + the $3 reservation fee), group types $38",
+  "Google Maps (headless, 2026-12-01): 'West Pinal County Park' 4.5 (136 reviews), +1 520-509-3555, site pinal.gov/1309, point 32.84035,-112.11308 (stored pin 32.84041,-112.11313, ~8 m)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 24, "max_rig_ft": 50, "pull_through": true},
+   "source": "Campspot park page ('RV Sites 24', 'Pull-Through 21') + site-type page 14228 ('Max Length Allowed 50 ft'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/park/west-pinal-park", "fcfs": "never", "max_stay_nights": 14, "note": "Every night must be booked and paid online; no cash. After 14 nights, a camper must stay away 7 days before returning."},
+   "source": "https://www.pinal.gov/1309/West-Pinal-Kortsen-Park ('Camping fees must be paid through our online reservation site'; 'Cash Payments for overnight camping are not accepted. All payments and reservations must be made through our online reservation site.') + Campspot ('A 14-day camping limit ... minimum of 7 days before returning'), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "reservation_fee": 3, "checked": "2026", "note": "Group sites (10, 12, 20, 21) $35 a night."},
+   "source": "https://www.pinal.gov/1309/West-Pinal-Kortsen-Park ('Standard sites can be reserved for $10 per night'; group '$35 per night') + Campspot availability park 1442 ($13 total for one night on standard types = $10 + $3 reservation fee), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Pinal County community park near Stanfield, ~1 mi off I-8, with desert trails and dark-sky viewing. Dry camping on concrete pads, each with a shaded ramada, picnic table and grill. --Claude",
+ "summary": "County page (headless) + Campspot read: $10 + $3 reservation fee, 24 Campspot units, standard pull-throughs to 50 ft, online-only (no cash, fcfs never), 14-night limit then 7 days away; new phone 520-509-3555; pin OK; construction through early December.",
+ "flags": [
+  "PHONE: stored '' -> 520-509-3555 (county park page and Google).",
+  "WEBSITE: stored lines current (pinal.gov refuses curl with Cloudflare 403 but loads headless; Campspot listing live).",
+  "STATUS: open; Campspot says 'undergoing improvements ... Some campsites may not be available ... Construction is expected to be completed by early December' (2026). Not a closure.",
+  "PIN: stored 32.84041,-112.11313 matches Google (~8 m). No move.",
+  "Site counts: county says 23 ramada sites + 4 group sites (picnic and camping share them); Campspot lists 24 RV units including 4 group types. Small Site 24 (15 ft) and site 09 (25 ft) are tight or too small; the 17 standard pull-throughs take 50 ft."
+ ]
+}

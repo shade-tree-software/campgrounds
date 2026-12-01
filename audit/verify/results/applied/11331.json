@@ -1,0 +1,52 @@
+{
+ "id": 11331,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.blm.gov/visit/virgin-river-canyon-recreation-area (curl, 200, 2026-12-01): 'accessed from the Cedar Pocket Exit (mile post 18). The overnight-use fee is $8 per site per night and the day-use fee is $2 per vehicle. Overnight use is limited to 14-night stays. The recreation area currently has 25 of the best sites only available through recreation.gov reservations. The remaining 83 sites are first come, first serve (FF) payable onsite by using the Scan and Pay feature on the recreation.gov app.'; 'The campground and day-use areas also both have scenic trails leading to the Virgin River.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10086109 + /rates (2026-12-01): 108 overnight sites, 25 reservable, rest first-come via Scan and Pay; $8 per site per night, year-round rate season; 14-night limit (14 days in 28, then move 30 miles); paved access, pull-through parking, drinking water, flush toilets, no electrical hookups or dump station; 12 shade shelters; booking window 1 month; '0.1 mile hike down to the Virgin River via the River Trail ... from the lowest parking in the lower loop'; phone 435-688-3200; facility point 36.951117,-113.79346",
+  "recreation.gov campsite catalog 10086109 (search API, 2026-12-01): 109 sites in Upper and Lower Loops - 50 RV NONELECTRIC (22 reservable), 28 PARKING, 29 TENT ONLY, 2 group shelters; Max Vehicle Length 30 ft (58 sites) / 60 ft (50) / 130 (group); no electric/water/sewer attributes; site centroid 36.95006,-113.79397",
+  "recreation.gov site photos for sites 19, 25 (Upper Loop, south edge) and 92 (Lower Loop, south edge), viewed 2026-12-01: shade shelter, table, desert scrub and canyon walls; no water visible in any",
+  "Esri World_Imagery with catalog site points (rendered and viewed 2026-12-01, 350 m and 200 m half-widths): both loops on an open desert bench; Virgin River (~15-25 m channel with riparian strip) runs ~80-150 m S/SW of the lower loop's southern sites and ~150 m+ E of the upper loop; USGS EPQS: lower-loop site 100 669 m, upper-loop sites ~686-689 m, river at 36.9487,-113.7960 652 m - the river is 17-35 m below the sites in an incised channel"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 108, "max_rig_ft": 60, "pull_through": true},
+   "source": "recreation.gov 10086109 ('108 overnight sites'; 'pull-through parking') + catalog Max Vehicle Length 30/60 ft on RV sites; BLM page '25 ... reservations ... remaining 83 sites', read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov 10086109 ('no electrical hookups'); catalog: all 50 RV sites typed RV NONELECTRIC, read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": true, "dump": false},
+   "source": "recreation.gov 10086109 (drinking water, flush toilets, no dump station), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "recreation.gov 10086109/rates (single year-round rate season at $8), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/10086109", "window_opens_days": 30, "fcfs": "some_sites", "max_stay_nights": 14, "note": "25 sites reservable; the other 83 are first-come, paid on site with recreation.gov Scan and Pay (have the app installed and logged in before arriving). 14 days in any 28, then move 30 miles."},
+   "source": "https://www.blm.gov/visit/virgin-river-canyon-recreation-area ('25 of the best sites only available through recreation.gov reservations. The remaining 83 sites are first come, first serve (FF) payable onsite by using the Scan and Pay feature'; 'limited to 14-night stays') + recreation.gov 10086109 (booking window 1 month), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 8, "nightly_high": 8, "currency": "USD", "checked": "2026", "note": "Day use $2 a vehicle."},
+   "source": "https://www.blm.gov/visit/virgin-river-canyon-recreation-area ('$8 per site per night and the day-use fee is $2 per vehicle') + recreation.gov 10086109/rates, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "BLM Arizona Strip campground in the Virgin River Gorge off I-15 (Cedar Pocket exit, MP 18), ~20 mi SW of St. George UT, with shade shelters at the sites; a short trail from the lower loop drops to the Virgin River. --Claude",
+ "summary": "BLM + rec.gov + catalog read: 108 sites (count 77 -> 108), 25 reservable on rec.gov with a 1-month window, 83 first-come Scan and Pay; $8, day use $2; no hookups, water + flush toilets, no dump; RV sites take 30-60 ft; year-round; 14-night limit. Waterfront riverview -> not waterfront (river incised 17-35 m below, 80-150 m off, no water in site photos).",
+ "flags": [
+  "WATERFRONT riverview -> not waterfront (downgrade, unsure after every source): the river is reached by a '0.1 mile hike down' from the lower loop; on Esri imagery the nearest RV sites (Lower Loop 90-94 around 36.9493,-113.7967; Upper Loop 19/25 around 36.9490,-113.7920) are ~80-150 m from the ~15-25 m channel, and DEM puts the sites 17-35 m above the river in an incised channel. rec.gov photos of sites 19, 25 and 92 (the south-edge sites closest to it) show no water. A view from the bench edge is possible but unconfirmed, so it goes down. Stored value is not --AWH.",
+  "PIN: stored 36.95129,-113.79366 is ~140 m from the site centroid 36.95006,-113.79397 and ~25 m from rec.gov's facility point - no move.",
+  "WEBSITE/PHONE: stored blm.gov + rec.gov lines both current; phone 435-688-3200 matches rec.gov (BLM St. George field office). No change.",
+  "BOOKING: window_opens_days 30 is rec.gov's '1 Month' rule for this facility, overriding the inherited 180.",
+  "STATUS: open; no BLM alert on the page."
+ ]
+}

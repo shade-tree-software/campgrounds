@@ -1,0 +1,51 @@
+{
+ "id": 11358,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.recreation.gov/camping/campgrounds/251964 (facility API + rates, 2026-12-01): 'Yavapai Campground has 19 single occupancy campsites and two double occupancy campsites. Campsites number 4, 16, and 21 are walk-in only and cannot be reserved.'; 'All campsite driveways are back-in and have asphalt surfaces.'; 'Campsite 9 has a 50 amp available.'; 'two composting restrooms, trash dumpsters, and water faucets. There is no dump station in the campground.'; 'available April thru October'; notices 'There are no RV hookups or dump stations. Exception: Site 9 has electrical hookup.', 'Maximum stay limit is 14 days within 30 consecutive days', '$5.00 fee for a second vehicle', 'Single campsites are designed for up to 5 people and double campsites for up to 10 people', 'maximum vehicle length of 40 feet'; rules maxStay 14 nights 'Rolling 30 Days'; rates 2026 and 2027 Peak 04-01..10-31: STANDARD NONELECTRIC $18, STANDARD ELECTRIC $24, double $36",
+  "recreation.gov campsite catalog 251964 (2026-12-01): 21 sites; site 9 'STANDARD ELECTRIC', reservable, RV/Trailer 37 ft; sites 4, 16, 21 not reservable; RV max 40 ft on 12 sites, 25 ft on sites 3, 4, 10; site centroid 34.60231,-112.54100",
+  "https://www.fs.usda.gov/r03/prescott/recreation/yavapai-campground (curl 200, last updated April 26, 2025): '21 campsites'; 'Drinking water'; 'Composting toilets'; 'Maximum vehicle length is 40-feet'; 'No RV hook-ups'; 'Drinking water is available for use on site, but not for filling RV water tanks'; 'Seasons of Use April 1 - October 31'; 'Single Site: $18 per night Double Site: $36 per night Additional Vehicle Fee: $5 per vehicle per night'; lat/long 34.60244,-112.54049",
+  "https://www.fs.usda.gov/r03/prescott/alerts (curl 200, 2026-12-01): nothing for Granite Basin or Yavapai Campground"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": false, "sewer": false},
+   "source": "recreation.gov 251964 ('Campsite 9 has a 50 amp available'; 'There are no RV hookups or dump stations. Exception: Site 9 has electrical hookup.') + catalog (site 9 STANDARD ELECTRIC, reservable, $24), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 21, "max_rig_ft": 40, "pull_through": false},
+   "source": "recreation.gov 251964 ('19 single occupancy campsites and two double'; 'All campsite driveways are back-in'; 'maximum vehicle length of 40 feet') + FS page, read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true, "dump": false},
+   "source": "FS page ('Composting toilets'; 'Vault toilet(s)'; 'Potable water is available at this site') + recreation.gov ('There is no dump station in the campground'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "04-01", "closes": "10-31"},
+   "source": "FS page ('Seasons of Use April 1 - October 31') + recreation.gov rate seasons 04-01..10-31 for 2026 and 2027, read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/251964", "fcfs": "some_sites", "max_stay_nights": 14, "note": "Sites 4, 16 and 21 are walk-in only. 14 nights in any 30 days anywhere on the Prescott NF."},
+   "source": "recreation.gov 251964 ('Campsites number 4, 16, and 21 are walk-in only and cannot be reserved'; rule maxStay 14 nights 'Rolling 30 Days'), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 18, "nightly_high": 24, "currency": "USD", "checked": "2026", "extra_person": {"max_people": 5}, "extra_vehicle": {"amount": 5, "per": "night"}, "note": "$24 is electric site 9. Double sites $36 for up to 10 people."},
+   "source": "recreation.gov rates 251964 (2026/2027: NONELECTRIC $18, ELECTRIC $24, double $36) + notices ('$5.00 fee for a second vehicle'; 'Single campsites are designed for up to 5 people') + FS page ('Additional Vehicle Fee: $5 per vehicle per night'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Prescott NF campground in the Granite Basin Recreation Area ~7 mi NW of Prescott below Granite Mountain (NOT Lynx Lake), among granite boulders and pines. Site 9 is the only one with electric. Sites 3, 4 and 10 take RVs only to 25 ft. The faucets are not for filling RV tanks. Small Granite Basin Lake (electric motors to 10 hp) and Granite Mountain Wilderness trails are nearby. --Claude",
+ "summary": "rec.gov + catalog + FS page read: 21 back-in sites, 40 ft max (3/4/10 at 25 ft), site 9 the only electric (50 A, reservable, $24) so electric 50 stays; Apr 1-Oct 31; $18/$24, $5 extra vehicle; sites 4/16/21 walk-in; no dump; pin/phone/websites OK.",
+ "flags": [
+  "HOOKUPS: electric 50 confirmed but it is ONE site: rec.gov 'Campsite 9 has a 50 amp available' and catalog site 9 STANDARD ELECTRIC, publicly reservable at $24 (so not a host pad). The FS page's 'No RV hook-ups' (updated 2025-04-26) contradicts it; rec.gov trusted per the standing rule.",
+  "PIN OK: stored 34.60230,-112.54070 is ~28 m from the site centroid 34.60231,-112.54100; FS point 34.60244,-112.54049.",
+  "PHONE OK: 928-443-8000 (Bradshaw Ranger District, named by rec.gov). WEBSITES OK.",
+  "SEASON written: April 1 - October 31 (FS and rec.gov agree).",
+  "WATERFRONT: not waterfront kept; Granite Basin Lake is reached by trail or 'by driving a short distance' (rec.gov)."
+ ]
+}
