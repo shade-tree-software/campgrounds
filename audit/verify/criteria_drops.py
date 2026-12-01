@@ -843,6 +843,8 @@ DROPS = {
     11470: ("2026-12-01", "no camping offered: operator site has no RV or camping wording; only an unclaimed RoverPass stub", "p3-752, read 2026-12-01: all 8 pages of the fairground site carry no RV/camping wording; RoverPass listing unclaimed with no rate; operator a 'privately owned 501 (C)3 non-profit' (stored local); Google 4.4/253 reviews the event venue"),
     14865: ("2026-12-01", "age-restricted 55+ park", "p3-752, read 2026-12-01: operator 'Adobe Village RV Park is an active 55 plus community'; $45 + tax nightly, mostly annual/seasonal"),
     11434: ("2026-12-01", "open-shore sand camping only, no designated sites (sand rule; Bartlett Flat 11403 precedent)", "p3-753, read 2026-12-01: FS 'There are no designated campsites at this shoreline area, but camping along the shore is allowed'; imagery a bare sandy wash-mouth flat ~65x100 m with no loop or pads; 3DEP 581.4-585.8 m vs Apache Lake full pool ~583 m, so the camping ground is drawdown shore"),
+    11443: ("2026-12-01", "agency says high-clearance vehicles only on the only access road (EKKO is not high-clearance)", "p3-754, read 2026-12-01: Prescott NF page 'The road is an unimproved dirt road, high clearance vehicles only.' and 'High-clearance vehicle is recommended for those who plan to visit recreation sites in Horsethief Basin.' (FR 52, the only access)"),
+    14829: ("2026-12-01", "age-restricted 55+ long-term mobile-home park selling homes", "p3-754, read 2026-12-01: operator 'Everyone's Favorite Long Term 55+ RV Park', 'Affordable Mobile Homes For Rent and For Sale', map titled 'GOLD WATER Mobile Home Park'; nights by phone request only"),
 }
 
 if __name__ == "__main__":

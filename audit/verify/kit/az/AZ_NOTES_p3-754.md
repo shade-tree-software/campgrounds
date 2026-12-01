@@ -1,0 +1,11 @@
+# AZ p3-754 working notes (2026-12-01)
+- 11441 Diamond Rock, 11444 Horse Springs: done (closed by ASNF order 03-01-26-004; DR creekside, HS not waterfront).
+- 11442 Forked Pine: done (lakefront kept, sites 06/10; fee 29 rec.gov).
+- 11429 Fourmile Canyon: done.
+- 11443 Hazlett Hollow: done - DROP CANDIDATE high clearance only FR 52; now free.
+- 11445 Kehl Springs: done (free from 2026-11-01).
+- 11474 Kearny Lake: done - lakefront->not waterfront (sites below lake behind bank, 3DEP), pin in lake -> 33.05134,-110.89840 (~135 m), no current rate.
+- 11419 Hawley Lake: done - lakefront confirmed (~34 m rig pad), fit cleared, $200/day 'Hawley Lake Campground' rental identity question.
+- 14879 Fisher's Landing: done, keep.
+- 14829 Goldwater: DROP CANDIDATE 55+ mobile home park selling homes; phone (928) 919-7035.
+- 14840 Happy Trails: NO RESULT - rv + booking pages captcha (headless 'Confirm you are human'), curl 429, Wayback last 2023-12.

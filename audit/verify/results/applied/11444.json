@@ -1,0 +1,55 @@
+{
+ "id": 11444,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/horse-springs-campground (200, 'Site Closed', last updated November 17, 2026; read 2026-12-01): 'Horse Springs Campground includes new toilet facilities, a group ramada and a picnic area. Most of the campground is relatively accessible. The East Fork meanders through the forested valley shaded by tall ponderosa pines and bordered by grasses, alders, and streamside hardwoods.'; Active Alerts 'Amended Temporary Emergency Closure'; 'Utility hookups are not available'; '27 single unit sites'; 'Concessionaire operated'; 'Single Site: $16 per night ... Per vehicle per night $16.00 ... *Additional Camp Unit $16.00 Interagency/Senior Discount $8.00'; 'Vault Toilet (3)'; 'Potable water is not available at this site.'; GPS 33.78745556,-109.3443306; 7,610 ft; FR 249 ('wide, graveled') then FR 276; no contact phone on the page",
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/alerts/amended-temporary-emergency-closure (200, read 2026-12-01): 'Alert Start Date: November 24, 2026'; 'Alert End Date: December 31, 2027'; 'Order Number: 03-01-26-004'; '... includes the following campgrounds: Diamond Rock, Aspen, Deer Creek, Racoon, Horse Springs, West Fork, and Buffalo Crossing.'",
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/buffalo-crossing-campground (read by p3-753 2026-12-01): 'Drinking water at Diamond Rock area and Horse Springs Campground.'",
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/offices (read by p3-753 2026-12-01): 'Alpine Ranger District ... Phone: (928) 339-5000'",
+  "recreation.gov search API 'Horse Springs' (2026-12-01): no Arizona listing -> first-come",
+  "Esri World_Imagery 260 m and 500 m frames (2026-12-01): loop roads under near-continuous ponderosa canopy west of the East Fork, a ~5-10 m stream; the loop road nearest the stream is ~60-100 m back; a narrow grass strip runs along the west bank; no pads visible within ~50 m of the water; FS point ~140 m SSE of the stored pin, beside the stream"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 16, "nightly_high": 16, "currency": "USD", "checked": "2026", "note": "Each additional camp unit $16, collected at the campground."},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/horse-springs-campground ('Single Site: $16 per night'; 'Additional Camp Unit fees collected at the campground. *Additional Camp Unit $16.00'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always"},
+   "source": "recreation.gov search (no Horse Springs listing) + FS page (no reservation text), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 27, "max_rig_ft": null},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/horse-springs-campground ('27 single unit sites'; no length posted - the stored 32 ft came from note prose with no agency source), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/horse-springs-campground ('Utility hookups are not available'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": null},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/horse-springs-campground ('Vault Toilet (3)'; 'Potable water is not available at this site.') against the Buffalo Crossing page ('Drinking water at Diamond Rock area and Horse Springs Campground.') - official pages conflict, left unknown; read 2026-12-01",
+   "method": "manual"
+  },
+  "status": {
+   "values": {"operating": "temporarily_closed", "reopens": "closure order runs through 2027-12-31 unless rescinded", "note": "Closed after flood damage to FSR 276 under Forest Order 03-01-26-004 (amended November 2026), which closes the East Fork Black River road and its campgrounds; it may reopen sooner."},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/alerts/amended-temporary-emergency-closure ('Order Number: 03-01-26-004'; 'December 31, 2027'; '... includes the following campgrounds: ... Horse Springs ...'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Apache-Sitgreaves NF (Alpine RD) campground in tall ponderosa along the East Fork of the Black River, on FR 276 about 13 mi from Alpine via FR 249; group ramada and picnic area; concessionaire run. No length limit is posted, and the FS pages disagree on whether drinking water is offered - call the Alpine Ranger District to confirm. --Claude",
+ "summary": "FS page (updated 2026-11-17): 27 sites, $16, 3 vault toilets, no hookups, concessionaire, FCFS (no rec.gov listing); closed under ASNF flood order 03-01-26-004 to 2027-12-31 -> temporarily_closed. max_rig_ft 32 (note prose, unsourced) cleared; potable_water cleared (FS pages conflict). Waterfront riverfront -> not waterfront (loops 60-100 m back under canopy from a ~5-10 m creek). Phone empty -> (928) 339-5000.",
+ "flags": [
+  "STATUS: temporarily_closed - ASNF Order 03-01-26-004 (alert start 2026-11-24, end 2027-12-31) closes FSR 276 and names Horse Springs.",
+  "WATERFRONT: riverfront -> not waterfront (default down). The East Fork Black River here is a ~5-10 m stream (creek by size, so riverfront is wrong in any case). On Esri imagery the loop roads sit under near-continuous ponderosa canopy ~60-100 m west of the stream; a narrow grass strip lines the bank, but no pads are visible within ~50 m and the FS page (unlike Diamond Rock/Buffalo Crossing) makes no 'few steps from the stream' claim; no site numbers are published. The stored evidence ('loop sites line the west bank within ~50m across unused meadow apron') does not match the imagery at the pin. If site-level evidence turns up (a numbered site on the bank grass), creekside would be the value. waterfront_evidence replacement: 'Esri 2026-12-01 at 33.7887,-109.3450: East Fork ~5-10 m wide; loops under pine canopy 60-100 m back, no pads within ~50 m visible, FS page silent on site-to-stream distance -> not waterfront (unsure, default down)'.",
+  "PHONE: empty -> (928) 339-5000 (Alpine Ranger District, ASNF offices page).",
+  "FIT: no length posted by FS; the stored max_rig_ft 32 has no source - cleared, caveat in note ('Most of the campground is relatively accessible' is the only FS wording).",
+  "WATER: FS facility line says 'Potable water is not available at this site'; the Buffalo Crossing page says 'Drinking water at ... Horse Springs Campground' - potable_water cleared to unknown.",
+  "SEASON: stored approximate May-October (note prose) left alone; the FS page gives no season.",
+  "CONCESSION: 'Concessionaire operated' - concessionaire not named on the page."
+ ]
+}
