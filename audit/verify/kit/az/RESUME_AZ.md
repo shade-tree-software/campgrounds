@@ -68,3 +68,4 @@ Batches applied:
 - AZ lead 8 (2026-12-01): spider-rock-campground ADDED 15828 (Navajo family-run, $20 dry, Google 4.0/81). Next id 15829.
 - AZ lead 9 (2026-12-01): craggy-wash-dispersed ADDED 15829 (BLM-named, free, 14 days). Next id 15830.
 - AZ lead 10 (2026-12-01): katherine-landing-rv-park ADDED 15830 (federal concession, $55, lakeview). AZ LEADS DONE. Next id 15831.
+- 2026-12-01 (AWH): age-restricted drops reversed - 22 restored (asks.md 'Age-restricted parks'); age is a note line, never a drop.

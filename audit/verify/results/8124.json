@@ -1,0 +1,47 @@
+{
+ "id": 8124,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.socorrocounty.net/recreation (plain curl, 2026-12-01): 'Escondida Lake Park offers fishing and camping, RV hookups, picnic sites, a playground, tent sites, bathrooms and potable water.'; 'call the Park Manager's Office at (575) 835- 2029 during business hours'; 'Stays are limited to seven (7) consecutive nights per visit.'; 'Reservations may be booked online via Bonfire .'; 'Online booking is highly recommended. Reservations made by phone are not guaranteed.'; 'NO CANCELATION REFUND WILL BE ISSUED UNLESS BEFORE 48 HOURS OF RESERVATION DATE'; 'Reservations will be held until 10 PM on the first day of the reservation'; 'Escondida Lake is a popular fishing hole'",
+  "Camping Fees sheet embedded on that page (https://docs.google.com/spreadsheets/d/1Phc8CSxU-NbGPy1Cj53Wc_-ZgQfeIcuPV9aU5bJ-P04, CSV export 2026-12-01): 'Full hook-up sites (sewer, water, and electricity),22'; 'Non-hook-up sites,14'; 'Tent Camping,10'",
+  "RV Campsite Maps on that page (images viewed 2026-12-01): sites '01-FHU' to '16-FHU' (12 in a row along the north edge of the paved lot, 13-16 on its east side) and 'Dry Site' A-D at the row's west end",
+  "https://book.letsbonfire.com/Escondidalake (headless browser, landing page only, 2026-12-01): 'Escondida Lake'; 'MUST HAVE EMAIL CONFIRMATION'; '27 Pueblito Road, Socorro, NM 87801'; 'RV / Trailer'; search not automated (reCAPTCHA)",
+  "Esri World Imagery around 34.1238,-106.8905 (viewed 2026-12-01): fishing lake ~2.8 acres (pixel count), its north tip ~55 m from Dry Site A across a dirt park road and ~100-180 m from the FHU row"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 14, "nightly_high": 22, "currency": "USD", "checked": "2026", "note": "Full-hookup sites are the higher rate; dry RV sites the lower."},
+   "source": "Socorro County 'Camping Fees' sheet on https://www.socorrocounty.net/recreation (FHU 22, non-hook-up 14), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"water": true, "sewer": true},
+   "source": "Socorro County fee sheet 'Full hook-up sites (sewer, water, and electricity)', read 2026-12-01 (amperage not stated)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 20},
+   "source": "Socorro County RV Campsite Maps: 16 FHU sites + Dry Sites A-D, read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"potable_water": true},
+   "source": "https://www.socorrocounty.net/recreation ('bathrooms and potable water'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://book.letsbonfire.com/Escondidalake", "max_stay_nights": 7, "note": "Book online on the county's Bonfire page; phone reservations are not guaranteed unless the first night is prepaid (cash or check at the county Annex II, 1404 Enterprise Rd). A reservation is held until 10 PM on the first day. No refund on cancellations inside 48 hours."},
+   "source": "https://www.socorrocounty.net/recreation ('Reservations may be booked online via Bonfire'; 'Reservations made by phone are not guaranteed'; 'Stays are limited to seven (7) consecutive nights'; 'held until 10 PM'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Socorro County park on a small stocked fishing lake about 2 mi north of Socorro (I-25 exit 152, then 1.4 mi north): one row of full-hookup sites and four dry sites along the edge of a paved lot, with playground, picnic area and tent sites; the lake sits beyond a park road to the southwest. Electric amperage isn't posted; call the park manager's office to confirm. --Claude",
+ "summary": "County page + fee sheet + site map: 16 FHU + 4 dry RV sites, FHU $22 / dry $14 (were $18/$10 in the note), Bonfire booking, 7-night limit; amperage unconfirmed; waterfront lakeview -> not waterfront (2.8-acre fishing pond across a road); phone -> park manager's office.",
+ "flags": [
+  "WATERFRONT lakeview -> not waterfront (downgrade): Escondida Lake is ~2.8 acres on imagery (pixel count) and the county itself calls it 'a popular fishing hole', so it is a pond under the curation rule; the nearest RV site (Dry Site A) is ~55 m from its north tip across a dirt park road, and the 16 FHU sites are 100-180 m off. A pond across a road is not waterfront. Pond centre ~34.1220,-106.8908; RV row ~34.12365,-106.89014.",
+  "PHONE 575-835-0589 -> 575-835-2029: the stored number is the county government's general line; the page gives '(575) 835- 2029' for the Park Manager's Office (a caretaker cell is also listed, under a personal name not copied).",
+  "Pin fine: the RV row centroid ~34.12365,-106.89014 is ~95 m from the stored 34.12300,-106.88950.",
+  "HOOKUPS electric 30 (derived from the old note's '15/30 amp') left as stored: the county pages do not state amperage.",
+  "Website https://www.socorrocounty.net/recreation confirmed (the Bonfire link is in booking.url)."
+ ]
+}

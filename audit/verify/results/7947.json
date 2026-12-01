@@ -1,0 +1,54 @@
+{
+ "id": 7947,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/heron-lake-state-park/ (plain curl, 2026-12-01): alert 'Heron Lake Boat Ramp is closed due to low water levels. Please contact park for updates.'; 'only no-wake boating is allowed'; 'A variety of shoreline campgrounds—both primitive and developed'; 'Park Elevation: 7,167 ft'; '8 developed campgrounds', '192 Developed Campsites', '54 Water & Electric Sites', 'RV Dump Station', 'Potable Water', 'Restrooms with water', 'Showers', 'Vault Toilets'; '575-588-7470'",
+  "https://www.emnrd.nm.gov/wp-content/uploads/sites/7/Heron-Lake_Map_Park_2023.pdf (2026-12-01): Willow Creek and Blanco campgrounds by the Visitor Center; Brushy Point, Island View, Salmon Run on the south shore; Ridge Rock, Ponderosa, La Laja near Los Ojos at the west end",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Closure/Index (2026-12-01): Heron Lake 6/20/2025-ongoing 'All boat ramps (and courtesy docks) at Heron Lake State Park are currently unavailable for boaters due to extremely low lake levels'; 5/26/2026 Rio Chama Trailhead closed for construction; no campground closure",
+  "https://newmexicostateparks.reserveamerica.com/camping/heron-lake/r/campsiteDetails.do?contractCode=NM&parkId=430012&siteId=<id> for all 179 camping sites (curl with cookie jar, 2026-12-01): every site 'Site Reserve Type: Site-Specific'; BLANCO ELECTRIC 37 sites 'Electricity Hookup: 30', 'Water Hookup: Y', Max Vehicle Length 40-65; WILLOW CREEK PARTIAL HOOKUP 12 at 30 A + water, 35-50 ft; WILLOW CREEK FULL HOOKUP 1, 2 (30 A) and 4 (50 A), water + sewer, 45-50 ft; non-electric loops BRUSHY POINT 37 (15-25 ft), ISLAND VIEW 28 (all 25 ft, all 'Proximity to Water: Lakefront'), SALMON RUN 17 (25 ft), RIDGE ROCK 16 (20-40 ft), PONDEROSA 16 (15-40 ft), LA LAJA 7 (25-45 ft), WILLOW CREEK NON ELECTRIC 5 (25-40 ft), PIEDRA COVE 1 (15 ft); Brushy Point 87-98 and 100 'Proximity to Water: Lakefront'; GIS points per site",
+  "audit/state_park_fees/nm_booking_rates_2026-10-12.jsonl (ReserveAmerica quotes for 2027-06-15, read 2026-10-12): non-electric loops $15, BLANCO ELECTRIC and WILLOW CREEK PARTIAL HOOKUP $30, WILLOW CREEK FULL HOOKUP $35 (residents); state:NM schedule +$5 non-resident",
+  "Reclamation, Heron Reservoir 2010 Bathymetric Survey (usbr.gov/tsc): 'active conservation pool elevation 7,186.1' ft = 2,190.3 m, used as the full-pool line",
+  "USGS 3DEP elevation (elevation.nationalmap.gov exportImage) + Esri World Imagery with the 2,190.3 m contour drawn and the RA site points plotted (tools/fr.py, 2026-12-01)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "ReserveAmerica campsiteDetails parkId 430012: Blanco and Willow Creek partial-hookup sites 30 A + water; Willow Creek Full Hookup sites 1, 2 (30 A) and 4 (50 A) with water and sewer, all Site-Specific and quoted at $35, read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 192, "max_rig_ft": 65, "pull_through": true},
+   "source": "EMNRD park page '192 Developed Campsites' + ReserveAmerica per-site 'Max Vehicle Length' (Blanco up to 65 ft; pull-throughs in Blanco and Ridge Rock), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "vault_toilets": true, "dump": true, "potable_water": true},
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/heron-lake-state-park/ ('RV Dump Station', 'Potable Water', 'Showers', 'Vault Toilets'), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 15,
+    "nightly_high": 40,
+    "currency": "USD",
+    "nonresident": {"type": "surcharge", "amount": 5, "per": "night", "applies_to": "base"},
+    "surcharges": {"weekend": 0, "electric": 10, "water": 5, "sewer": 5},
+    "checked": "2026",
+    "note": "Non-electric loops are the lower rate; Blanco and Willow Creek water-and-electric sites $30 for residents; the three Willow Creek full-hookup sites $35 for residents, $40 non-residents."
+   },
+   "source": "ReserveAmerica parkId 430012 quotes for 2027-06-15 (non-electric $15, W+E $30, FHU $35), read 2026-10-12; state:NM schedule non-resident +$5",
+   "method": "manual"
+  }
+ },
+ "note": "Large state park on Heron Lake, a no-wake lake, with developed campgrounds spread around the south and east shores in pinyon, juniper and ponderosa: the water-and-electric loops (Blanco, Willow Creek) sit by the visitor center well above the shoreline, while the non-electric Island View, Brushy Point and Salmon Run loops run out to the high-water line; Ridge Rock, Ponderosa and La Laja are near the west end. Many non-electric sites are posted at 15-20 ft; Island View and Salmon Run take 25 ft. Very low water has closed all boat ramps since 2025; call the park to confirm lake conditions. --Claude",
+ "summary": "EMNRD + all 179 RA sites: 52 30/50 A sites (3 FHU), non-electric loops; fees high 15 -> 40 (FHU non-res), low 15 kept, row boilerplate replaced; electric 50 + sewer added; max_rig 50 -> 65; boat ramps closed for low water; lakefront sites at full pool in Island View/Brushy Point/Salmon Run, but the pinned electric cluster is ~200 m+ back - SPLIT recommended.",
+ "flags": [
+  "SPLIT CANDIDATE (recommended): the stored entry is pinned at the Willow Creek/Blanco electric cluster (centroid ~36.6931,-106.6618; 52 W+E sites incl. 3 FHU plus 5 Willow Creek non-electric; stored pin 36.69440,-106.65950 is ~150 m off and fine for it). (a) SOUTH SHORE: Island View 28 (centroid 36.67631,-106.68385), Salmon Run 17 (36.67488,-106.68882) and Brushy Point 37 (36.68279,-106.67837) - 82 non-electric sites, ~2-2.5 km SW on their own spur off NM-95, ~36.6790,-106.6830; (b) WEST END: Ridge Rock 16 (36.66834,-106.70984), Ponderosa 16 (36.67039,-106.71291), La Laja 7 (36.67185,-106.71550), Piedra Cove 1 - 40 sites ~4.5-5 km W near Los Ojos/La Laja boat ramp, ~36.6699,-106.7124. All book on https://newmexicostateparks.reserveamerica.com/camping/heron-lake/r/campgroundDetails.do?contractCode=NM&parkId=430012 (loops are RA loops of one facility).",
+  "WATERFRONT (stored not waterfront, not --AWH): correct for the pinned Willow Creek/Blanco cluster - nearest pads (Willow Creek 13, 36.69575,-106.66065, 2203.8 m) are ~200 m and 13 m above the 2,190.3 m full-pool contour; Blanco 36-40 ~240-270 m. BUT measured to Reclamation's 7,186.1 ft active conservation pool on 3DEP with RA site points, sites a 23-ft rig can use reach the high-water line over open grass: Island View 110 (36.677162,-106.683046, pad 2193.3 m, 18 m), 111 (36.677255,-106.683238, 21 m), 119 (36.676726,-106.684381, 2192.3 m, 17 m), 118/120-123 (24-27 m) - all 25 ft and RA-tagged 'Lakefront'; Brushy Point 68 (36.683193,-106.678936, 10 m), 69/70 (15-16 m), 97 (36.682845,-106.676600, 14 m) - 25 ft (92-96 are lakefront too but posted 15-20 ft); Salmon Run 139-141 (36.6753-36.6756,-106.6893 to -106.6897, 14-19 m). The 2,190.3 m contour sits just beyond the juniper edge on imagery, so the ground between is open grass sloping 2-3 m. If split, the south-shore entry is lakefront (caveat: the lake has been far below full pool since 2025 and the water is now hundreds of metres out); if not split, lakefront with a caveat naming Island View 110/111/118-123. Datum caveat: 3DEP is NAVD88; the Reclamation figure is likely NGVD29 (~1 m lower), which would put the line slightly closer to the sites.",
+  "STATUS: open; EMNRD alert and closure index say all boat ramps and docks are unavailable for extremely low water (posted 6/20/2025, ongoing). Rio Chama Trailhead closed for construction (5/26/2026). No campground closure.",
+  "FEES: stored nightly_high 15 is wrong - the park has W+E ($30/$35 non-res) and FHU ($35/$40 non-res) sites; high -> 40. fees.note was the state:NM row boilerplate; replaced with this park's own prices.",
+  "HOOKUPS: electric 50 (Willow Creek Full Hookup site 4) and sewer true (FHU sites 1, 2, 4) added; RA also shows Island View 116 (20/30/50 + water + sewer) and Blanco 25 (sewer) - probably host/staff pads, not counted.",
+  "FIT: most Brushy Point (15-25 ft) and many Ponderosa/Ridge Rock sites are under 23 ft; Island View, Salmon Run and the electric loops take 25-65 ft. Named in the note.",
+  "Phone 575-588-7470 confirmed (park page, closures index, park map)."
+ ]
+}

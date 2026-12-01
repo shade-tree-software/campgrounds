@@ -1,0 +1,59 @@
+{
+ "id": 8095,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://elpasowestrvpark.com/ (plain curl answers Mod_Security 406; read in the headless browser with a desktop Chrome UA, 2026-12-01): 'Daily or Monthly Rates'; 'Full hook-up sites: 66 Pull-throughs, 31 Back-ins'; 'Pull-through Sites Accommodating 70+ Feet'; 'All Sites 20/30/50 Amp'; 'Free WiFi'; 'Free Cable TV'; 'Restrooms with Showers'; 'Laundry Facilities'; 'Pet Friendly with Fenced Dog Park'; 'NO Public RV Dumping Station On-Site'",
+  "https://elpasowestrvpark.com/rates/ (headless browser, 2026-12-01): 'Daily Rate: $47.62 (including tax) / $42.86 (with Discount) / $40.47 (with Military Discount)'; '15% Military Discount Available on Daily Rates Only'; 'AAA, AARP & Good Sam Discounts Available on Daily Rates Only'; '(Rate includes Water, Sewer, Cable, and WiFi)'; 'Monthly Rate: $450.00 + $100 Electric Deposit Billed @ $0.17 KWH'; '*These rates include 2 adults. (Please check with management about additional adults)'; 'Check-out time: 11:00 a.m.'; '$15.00 cancellation fee'",
+  "https://elpasowestrvpark.com/reservations/ (headless browser, 2026-12-01): 'Submit the form below to request a reservation ... No reservations are final until a member of our staff has contacted you to confirm'; site types 'Normal RV Site / Deluxe RV Site / Pull-thru / Tent site / Dry Camping Area'",
+  "https://elpasowestrvpark.com/location/ (headless browser, 2026-12-01): '1415 Anthony Dr. Anthony, NM 88021 Phone: (575) 882-7172 ... GPS: 32.019848,-106.603285'; 'From I-10 take Exit 162 ... across from the Dos Lagos Golf Club'",
+  "Google Maps place card via gm.py (2026-12-01): 'El Paso West RV Park' 4.4 stars, 221 reviews, phone +1 575-882-7172, 1415 Anthony Dr, Anthony, NM 88021, pin 32.02032,-106.60428"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 47.62,
+    "nightly_high": 47.62,
+    "currency": "USD",
+    "tax": {"included": true},
+    "extra_person": {"included": 2},
+    "checked": "2026-12",
+    "note": "Daily rate for 2 adults, tax included, with water, sewer, cable and WiFi; $42.86 with an AAA, AARP or Good Sam discount and $40.47 with the 15% military discount (daily rates only). Monthly $450 plus metered electric. Ask the office about additional adults."
+   },
+   "source": "https://elpasowestrvpark.com/rates/ ('$47.62 (including tax)', '$42.86 (with Discount)', '*These rates include 2 adults'), read 2026-12-01 in the headless browser",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"good_sam": true, "military": true},
+   "source": "https://elpasowestrvpark.com/rates/ ('AAA, AARP & Good Sam Discounts Available on Daily Rates Only'; '15% Military Discount Available on Daily Rates Only'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://elpasowestrvpark.com/ ('Full hook-up sites'; 'All Sites 20/30/50 Amp'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 97, "max_rig_ft": 70, "pull_through": true},
+   "source": "https://elpasowestrvpark.com/ ('Full hook-up sites: 66 Pull-throughs, 31 Back-ins'; 'Pull-through Sites Accommodating 70+ Feet'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "https://elpasowestrvpark.com/ ('Restrooms with Showers', 'Laundry Facilities', 'Free WiFi'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone", "note": "Reservations by the website's request form; the office calls back (usually within 48 hours) to take a card and confirm. Cancel at least 48 hours ahead or one night is charged, plus a $15 cancellation fee; monthly reservations are non-refundable."},
+   "source": "https://elpasowestrvpark.com/reservations/ + /rates/ ('Submit the form below to request a reservation ... No reservations are final until a member of our staff has contacted you to confirm'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "RV park in Anthony, just off I-10 (exit 162) between Las Cruces and El Paso, across from the Dos Lagos golf course; shade trees, cable TV, a fenced dog park and a tent/dry-camping area. Sells daily and monthly stays. No public dump station. --Claude",
+ "summary": "Operator site (browser; curl 406) read: $47.62 incl. tax for 2 adults ($42.86 GS/AAA/AARP, $40.47 military), 97 full-hookup 20/30/50 A sites (66 pull-throughs to 70+ ft), showers/laundry/WiFi, request-form booking (phone), monthly $450; Google 4.4/221; passes the gate.",
+ "flags": [
+  "PRICE GATE: passes - $47.62 a night INCLUDING tax (so under $50 before tax too), $42.86 with the Good Sam/AAA/AARP discount; read 2026-12-01. Google 4.4 / 221 reviews.",
+  "LONG-STAY: the park sells daily and monthly ($450 + metered electric) stays ('Daily or Monthly Rates'). No booking engine (request form), so the nightly share is unmeasured; a nightly rate is posted on its own site with a phone (test 2 passes), no minimum, no lot sales. Read as an ordinary transient park with a monthly side.",
+  "BOOKING: stored none -> reservable by request form confirmed by staff = platform 'phone' (per the 'Book Now opens a contact form is phone booking' lesson).",
+  "Pin confirmed: operator GPS 32.019848,-106.603285 is ~25 m from the stored 32.01966,-106.60341. Phone 575-882-7172 confirmed (site + Google). Website elpasowestrvpark.com is live (Mod_Security blocks curl only); Google lists epwestrvpark.com - keep the stored one."
+ ]
+}

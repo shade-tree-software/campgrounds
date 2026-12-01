@@ -158,3 +158,4 @@
 - [Tent-only catalog vs a trailer length](feedback_tent_only_catalog_vs_trailer_length.md) — AWH 2026-11-30: rec.gov tent-only + FS/rec.gov trailer figure (24 ft) = boilerplate, keep with fit caveat (Bountiful Peak 10071 restored); no length figure still drops
 - [Default borderline rulings](feedback_default_borderline_rulings.md) — AWH 2026-11-30: 9 rules (one fitting site, placeholders, agency-separate splits, agency-named camping, sand, ATV-marketed parks stay, template text, washouts, group/horse-only out); every borderline keep = caveat + 'call to confirm'
 - [Dev box environment](reference_dev_box_env.md) — app venv is ~/.virtualenvs/ekko (system python3 lacks Flask); source .env before git push if the session started without it
+- [Age-restricted = note line](feedback_age_restricted_note_line.md) — AWH 2026-12-01: 55+/adults-only never a drop on its own; 22 AZ parks restored; kit templates fixed

@@ -1,0 +1,54 @@
+{
+ "id": 7969,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/elephant-butte-lake-state-park/ (plain curl, 2026-12-01): '173 Developed Campsites', '144 W+ E Sites', '8 W+E+S Full Hookup Sites', 'RV Dump Station'; 'Desert Cove & Quail Run Electric Camping Map'; 'Park Elevation 4,527 ft'",
+  "https://www.emnrd.nm.gov/spd/wp-content/uploads/sites/7/ElephantButteLake_Map_DesertCoveQuailRun.pdf (rendered and viewed 2026-12-01): 'Quail Run 50 Amp Sites 18-44'; site 19 'Volunteer', site 34 'Camphost'; 'Comfort Station Showers' and 'Dump Station' between Quail Run and Desert Cove, south of Sumac Rd",
+  "https://newmexicostateparks.reserveamerica.com/camping/elephant-butte-lake/r/campsiteDetails.do?contractCode=NM&siteId=<id>&parkId=430010 for all 25 QUAIL RUN CAMPGROUND ELECTRIC sites (18, 20-33, 35-44; curl with a cookie jar, 2026-12-01): every site 'Electricity Hookup: 50', 'Water Hookup: Y', no sewer attribute, 'Driveway Surface: Paved', 'Site Reserve Type: Site-Specific'; back-ins 18-33 'Max Vehicle Length' 20 (24, 27, 28, 30), 25 (20, 21, 26, 32), 30 (18, 25, 31), 32 (33), 35 (22, 23, 29); pull-throughs 35-44 'Driveway Length: 84', 'Max Vehicle Length' 25 (35) or 40 (36-39), none posted on 40-44; site 43 'SITE DIMENSION 10'X73' HAS ASPHALT PAD'; GIS points 33.18837-33.18978, -107.20906 to -107.21040",
+  "audit/state_park_fees/nm_booking_rates_2026-10-12.jsonl (ReserveAmerica 1-night quotes for 2027-06-15, read 2026-10-12): all 25 Quail Run sites '$30.00 Per Night' (the water-and-electric price)",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Closure/Index (2026-12-01): Elephant Butte's only closure is the Long Point area (10/28/2026, reopening March 1, 2027) - not Quail Run"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": null},
+   "source": "ReserveAmerica campsiteDetails for all 25 Quail Run sites ('Electricity Hookup: 50', 'Water Hookup: Y', no sewer attribute; all quoted at the $30 water-and-electric price) + EMNRD map 'Quail Run 50 Amp Sites 18-44', read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 25, "max_rig_ft": 40, "pull_through": true},
+   "source": "ReserveAmerica loop QUAIL RUN CAMPGROUND ELECTRIC: 25 public sites (18, 20-33, 35-44), pull-throughs 35-44, 'Max Vehicle Length: 40' on 36-39, read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true},
+   "source": "https://www.emnrd.nm.gov/spd/wp-content/uploads/sites/7/ElephantButteLake_Map_DesertCoveQuailRun.pdf ('Comfort Station Showers', 'Dump Station'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "reserveamerica"},
+   "source": "ReserveAmerica parkId 430010: every Quail Run site 'Site Reserve Type: Site-Specific', read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 30,
+    "nightly_high": 35,
+    "currency": "USD",
+    "nonresident": {"type": "surcharge", "amount": 5, "per": "night", "applies_to": "base"},
+    "surcharges": {"weekend": 0},
+    "checked": "2026",
+    "note": "Every site is water and electric."
+   },
+   "source": "ReserveAmerica parkId 430010 quotes for all 25 Quail Run sites, 2027-06-15 ('$30.00 Per Night' residents), read 2026-10-12; state:NM schedule non-resident +$5; hookups re-read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Paved loop south of Sumac Rd in Elephant Butte Lake State Park's main developed area, beside Desert Cove and sharing its comfort station and dump station; open desert scrub, with the lake out of sight to the east. Back-ins 24, 27, 28 and 30 are posted at 20 ft; pull-throughs 35-44 have 84-ft paved driveways. --Claude",
+ "summary": "RA (all 25 sites) + EMNRD map: 25 reservable 50-amp water+electric sites (18-44 less host 19/34), pull-throughs 35-44, max 40 ft; electric 50 added; sewer cleared (no RA site has it; the 4-5 'full-hookup' sites in the old note aren't in this loop); showers/dump at the shared comfort station; high 30 -> 35 (non-res); not waterfront kept.",
+ "flags": [
+  "HOOKUPS: stored sewer true (derived from the old note's '4-5 pull-through full-hookup sites') is contradicted - no Quail Run site on ReserveAmerica carries a sewer hookup and all 25 quote the $30 water-and-electric price; cleared. The park's 8 full-hookup sites are elsewhere in the park.",
+  "Pin fine: the RA site centroid is ~33.1891,-107.2099, ~70 m from the stored 33.18850,-107.21020.",
+  "WATERFRONT not waterfront KEPT: an inland loop west of Desert Cove (whose RA sites read 'Proximity to Water - no' / 3/4 mile); Quail Run's cached RA amenities also read 'Near Water - no'.",
+  "Fit: 21 of 25 sites take a 23-ft rig; 24, 27, 28 and 30 are posted at 20 ft (named in the note). Phone 575-744-5923 confirmed (closures page)."
+ ]
+}
