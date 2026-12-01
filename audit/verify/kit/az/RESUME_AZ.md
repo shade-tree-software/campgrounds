@@ -58,3 +58,4 @@ Batches applied:
 - p3-755 (2026-12-01): 10 applied, 1 drop (11427 Margies Cove West high-clearance); 11417 Oak Flat -> private (Resolution Copper); 11422/13713 temporarily closed; 11422 riverfront->creekside; phones 11447/11417/11421/11422; website 11417.
 - p3-756 (2026-12-01): 7 applied, 5 drops (11423 Rustler high-clearance rec.; 11424 Soldier Creek + 11438 Cunningham re-drop, Swift Trail dirt; 11416 Standard Wash OHV area; 14838 Sunsites mobile-home park); pin 11439 335 m; phones 11439/11436/11600. AZ QUEUE EMPTY.
 - u-13 (2026-12-01, retry): 14840 Happy Trails read via WP REST API + Campspot, applied, no drop.
+- AZ lead 1 (2026-12-01): arivaca-rv-retreat SKIPPED (dead name; Mesquite Ranch add payload in kept_results). Next id 15817.
