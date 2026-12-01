@@ -63,3 +63,4 @@ Batches applied:
 - AZ lead 3 (2026-12-01): coyote-howls-west ADDED 15818 (Why Domestic Water Improvement District, local; 37 FHU sites, $42.11; online booking off for winter). Next id 15819.
 - AZ lead 4 (2026-12-01): west-sedona-designated-areas ADDED 15819-15825 (Forest Order 03-04-06-26-04; free, 14-day). Next id 15826.
 - AZ lead 5 (2026-12-01): tombstone-rv-park ADDED 15826 (GS Park, ~$49 pre-tax, horse corrals separate). Next id 15827.
+- AZ lead 6 (2026-12-01): tombstone-livery-stable-rv SKIPPED (price $55 / RV Life $$$ + horse-facility character). lead_template.txt fixed: it pointed agents at ut_leads.txt (leads 1-5 vetted the right AZ lead by slug). Next id 15827.
