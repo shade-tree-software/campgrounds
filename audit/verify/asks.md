@@ -904,3 +904,4 @@ FS page and rec.gov both say "This campground is best suited for small vehicles 
 - **11425 Stockton Pass** (p3-756): 'Trailers must be under 22 feet' - kept with the 22-ft caveat (strictly ≤21 ft).
 - **11600 Wheatfields Lake (Navajo Nation)** (p3-756): kept, but no current official page names camping (Navajo Parks page gone since 2025). Drop under ruling 4 if you prefer.
 - **14838 Sunsites Trailer Park** (p3-756): dropped as a mobile-home / long-stay park despite a posted $35 nightly rate. Reversible.
+- **14840 Happy Trails (Meadview)** (u-13): kept; horses allowed as an $11/day add-on kept on the guest's own site (no separate horse area) - treated as amenity-level like Wildcat. Say if mixed horse/RV sites should drop.
