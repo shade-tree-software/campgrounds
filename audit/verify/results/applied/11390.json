@@ -1,0 +1,58 @@
+{
+ "id": 11390,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/coconino/recreation/rock-crossing-campground (curl, full Chrome UA, 200, 2026-12-01): 'Site Closed / Closed for the season.'; 'The campground is comprised of 31 individual family sites and two double sites ... drinking water, vault toilets, trash collection, and campground hosts. There are no utility hookups or showers.'; 'Some sites are reservable on Recreation.gov ; some are on a first-come, first-served basis.'; 'Seasons of Use Early-May to late-September.'; 'Single Site: $20 per night (up to 8 people and 2 vehicles) Double Site: $40 per night (up to 16 people and 4 vehicles)'; 'Contact Phone: 928-477-2255'; 'maximum RV or trailer length of 32 ft.'; 'Latitude: 34.56276 Longitude: -111.21888'; 'Access : ... AZ 87 to FR 751 then southeast 3 miles.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10107666 (200, 2026-12-01): phone 928-477-2255; notices 'No utility hooksups or dump station.', 'RV's and Trailers up to 35' are allowed at several sites.', 'Campground roads and parking spurs are gravel.', 'Off-road vehicles may only be driven to enter and leave the campground.'; description 'maximum RV or trailer length of 32''",
+  "https://www.recreation.gov/api/camps/campgrounds/10107666/rates (200, 2026-12-01): Peak 2026-05-01 to 2026-09-30 and 2027-04-30 to 2027-09-30, 'PeakCampsite-8Guests' $20, 'PeakCampsite-16Guests' $40",
+  "recreation.gov campsite search, asset 10107666 (200, 2026-12-01): 35 STANDARD NONELECTRIC sites in loop A, 15 reservable / 20 not; Max Vehicle Length 35 ft at 11 sites (5, 6, 11, 13, 17, 21, 24, 26, 28, 29, 31), 30 ft at 32, 20 ft at 19 and 35, unstated at the walk-up sites; Water Hookup 'No'",
+  "Esri World Imagery (350 m half-width at the pin, 2026-12-01): gravel loop in open ponderosa pine running ~400 m south of the FR 751 turn-off where the pin sits; no water in frame"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 40, "currency": "USD", "checked": "2026-12",
+              "note": "Single sites $20, double sites (up to 16 people) $40."},
+   "source": "Forest Service page fee section + recreation.gov rate table, read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 33, "max_rig_ft": 35, "note": "31 single and 2 double sites on gravel spurs; recreation.gov lists 11 reservable sites at 35 ft (the Forest Service page says 32 ft)."},
+   "source": "Forest Service page '31 individual family sites and two double sites'; recreation.gov notice 'RV's and Trailers up to 35' are allowed at several sites' and campsite catalog, read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "Forest Service page 'There are no utility hookups or showers'; recreation.gov 'No utility hooksups or dump station', read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true, "showers": false, "dump": false},
+   "source": "Forest Service page (drinking water, vault toilets, no showers); recreation.gov notice 'No utility hooksups or dump station', read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14},
+   "source": "Forest Service page 'Some sites are reservable on Recreation.gov ; some are on a first-come, first-served basis.', '14-day stay limit.'; recreation.gov catalog 15 of 35 reservable, read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "09-30", "note": "Early May to late September (recreation.gov sells 2027-04-30 to 09-30)."},
+   "source": "Forest Service page 'Seasons of Use Early-May to late-September.' + recreation.gov rate seasons 2026 and 2027, read 2026-12-01",
+   "method": "manual"
+  },
+  "status": {
+   "values": {"operating": "open"},
+   "source": "Forest Service page 'Closed for the season' (seasonal closure only, no alert for the campground); recreation.gov 2027 season on sale, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Coconino National Forest (Mogollon Rim Ranger District) campground in ponderosa pine and oak at 7,300 ft, 3 miles down FR 751 off AZ-87, about 2 miles from C.C. Cragin (Blue Ridge) Reservoir and near Knoll Lake. Gravel roads and spurs; bear food lockers. Part reservable, part first-come. --Claude",
+ "summary": "FS page + rec.gov: $20 single / $40 double, 33 sites (rec.gov 35 in catalog, 15 reservable), 35 ft at 11 sites (FS says 32), no hookups/showers/dump, drinking water + vault toilets; early May-late Sep; phone '' -> 928-477-2255.",
+ "flags": [
+  "PHONE: '' -> 928-477-2255 (Mogollon Rim Ranger District, on both the FS page and recreation.gov). Not written by apply.py.",
+  "MAX RIG: FS page says 32 ft; recreation.gov says 'up to 35' ... at several sites' and lists 35 ft at 11 sites - 35 kept (rec.gov outranks the FS page). Either way a 23-ft rig fits.",
+  "OHV: recreation.gov/FS 'Off-road vehicles may only be driven to enter and leave the campground' - a general campground rule, no OHV staging; no flag needed beyond this.",
+  "PIN: stored 34.56433,-111.21875 is at the FR 751 turn-in; the FS point 34.56276,-111.21888 is ~175 m south, inside the loop - no move.",
+  "STATUS: FS 'Closed for the season' is the normal winter closure; open status kept. Website (rec.gov + FS) matches."
+ ]
+}

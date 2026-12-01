@@ -26,7 +26,7 @@ Apply its hand-back:
 6. `git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/ut` (never batches/*.json, gitignored), commit on master with the session trailers, `rm -rf $S/p3-NNN $S/p3-NNN_* $S/post_p3-NNN.py`. Push/deploy (`./deploy-to-pa.sh`) only when AWH asks.
 
 ## RESUME HERE
-Next id 15817. NEXT: batch p3-739.
+Next id 15817. NEXT: batch p3-740.
 Batches applied:
 - p3-728 (2026-11-30, first AZ batch): 9 applied, 2 drops (11403 Bartlett Flat open-beach sand camping; 11579 Cedar Creek Horse Camp no live presence + pens among rigs); 11577 renamed Dreamers RV Park (ATV caveat); 11471 Buckeye Equestrian kept (barns separate, ask logged); pins 11409 (290 m), 11330 (360 m), 11471 (640 m); phones 11398/11365; AZ lead 1 Arivaca RV Retreat.
 - p3-729 (2026-11-30): 9 applied, 2 drops (11581 La-Z-Daze Google 3.8/114 + no presence; 11344 Kofa Palm Canyon Road high-clearance on refuge map); 11578 lakefront->lakeview; 11462 Estrella temporarily_closed (new campground ~March 2027); dispersed 11342/11407 confirmed on MVUMs, 11347 Dome Rock on BLM La Posa maps; phones 11347/11385/11407/11462; websites 11347/11407/11342/11578; AZ lead 2 Wickenburg Community Center RV.
@@ -39,3 +39,4 @@ Batches applied:
 - p3-736 (2026-12-01): 9 applied, 2 drops (11360 Indian Bread Rocks now picnic-only; 14848 Kofa Mountain 55+); 11561 pond->not + call caveat; 11591 pin 1.3 km + evidence corrected; 11333 pin 394 m; phone 11377.
 - p3-737 (2026-12-01): 10 applied, 1 drop (14855 Mission View 55+); pins 11587/11350/11332; phones 11451/11353/11332/275; website 11451; 275 stale status note cleared by hand.
 - p3-738 (2026-12-01): 8 applied, 3 drops (11368 Oatman Dispersed North, no agency names it; 14825 Pioneer and 14836 Quail Ridge 55+); pins 11562 (4.5 km, evidence corrected)/11588/11334; phones 11334/11329/11367; websites 11329/11367.
+- p3-739 (2026-12-01): 9 applied, 2 drops (11533 Ramblin' Roads and 14853 Shady Acres 55+); 11596 riverfront->riverview, 11593 lakefront->lakeview; 11546 call caveat; phone 11390; website 11343; leads 5-6.

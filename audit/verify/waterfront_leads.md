@@ -1773,3 +1773,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - (p3-736, AZ 2026-12-01) 11561 La Siesta pond -> not waterfront (loop ~200 m from a pond-or-lawn patch); 11591 Lake Havasu SP lakefront kept, evidence corrected (old read was the boat-trailer lot) and pin moved 1.3 km; 11333 Kaibab Lake lakeview kept with doubt.
 - (p3-737, AZ 2026-12-01) 11451 Lake Pleasant lakefront kept (Bajada 134-140, Scute 115-120 within ~30 m of full pool); 11595 Lyman Lake lakeview kept (~90 m to full pool); 11322 Lees Ferry riverview kept; 11353 Lynx not waterfront.
 - (p3-738, AZ 2026-12-01) 11592 Patagonia Lake SP lakefront kept (East NE loop and West NW lane 20-40 m); 11562 Old Desert Bull evidence corrected after a 4.5 km pin move.
+- (p3-739, AZ 2026-12-01) 11596 River Island SP riverfront -> riverview (beachfront sites across day-use swim beach on a cove); 11593 Roper Lake SP lakefront -> lakeview (tree clumps, cabins on the sand).

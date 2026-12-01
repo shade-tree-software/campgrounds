@@ -1,0 +1,12 @@
+# p3-739 notes
+- 11483 Queen Mine: done; $55 card/$50 cash INCL tax, 25 sp, 30A, G4.7/232, no gateway; at gate
+- 11533 Ramblin Roads: DROP CANDIDATE 55+ ('We are a 55+ RV Park'); $40 eff 2022; G4.5/127; no groups
+- 11601 Rancho Verde: done; site refused conn, Wayback 2026; $65-80, 40 FHU 50A; passes Sedona gateway 32 km; G4.4/141; 'adult oriented' no cutoff
+- 11596 River Island: $50 all, 37 sites (34 bookable), riverfront->riverview (sites 30-37 behind swim beach), OHV flag, military false.
+- 11343 Road Runner: designated (62 FR 60915 + TMA Map 2 'ROADRUNNER RECREATION AREA'); free 14d; website -> YFO; host/La Paz Valley Rd claims dropped.
+- 11390 Rock Crossing: $20/$40, 33 sites, 35 ft (FS 32), early May-late Sep, phone ''->928-477-2255.
+- 11337 Hoyer: $38 rec.gov (FS $24 stale), 90 sites, season manual kept (rec.gov to 10-15), flush_toilets unsupported flag.
+- 11593 Roper Lake: $25-50, 50 sites, lakefront->lakeview (Gila 46-48 behind shoreline trees/cabins), military false, hot tub dropped.
+- 11503 Shadow Ridge: $44.45 tax incl, 125 FHU, all ages, Google 4.5/109, good_sam true (operator 10%), keep.
+- 14853 Shady Acres: DROP CANDIDATE 55-plus ('a pleasant 55-plus community of manufactured homes and RVs'); $50 daily; G4.1/101.
+- 11546 Silverbelt: Firefly live, rate unread (rv-park 404, Firefly reCAPTCHA); 2023 wayback $40/$45; G4.6/60; status unclear (calendar 0 avail).

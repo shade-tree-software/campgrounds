@@ -793,6 +793,8 @@ DROPS = {
     11368: ("2026-12-01", "no agency names this camping area (default ruling 4)", "p3-738, read 2026-12-01: BLM Kingman Field Office page lists only Burro Creek and Wild Cow Springs; the Route 66 byway page tags 'DISPERSED CAMPING' for the whole byway and names no site, its only dispersed text being Warm Springs Wilderness 'Four-wheel drive is required'; imagery shows RVs on a gravel pull-off at 34.9536,-114.4100 but nothing designates it"),
     14825: ("2026-12-01", "age-restricted 55+ park, mostly long-stay", "p3-738, read 2026-12-01: page title '55+ RV Park in Wellton, Arizona', 'An Active 55+ Community'; nightly only on first-come 'Yellow sites', 'Most of the park: Monthly, seasonal and annual stays.'"),
     14836: ("2026-12-01", "age-restricted 55+ community", "p3-738, read 2026-12-01: leases page 'We are a 55+ community.'; about page 'Our full-time 55+ community'; home page 'NO RV DUMP STATION AVAILABLE'"),
+    11533: ("2026-12-01", "age-restricted 55+ park (contradicts the stored '55+ not enforced')", "p3-739, read 2026-12-01: about page 'We are a 55+ RV Park with 177 full hook-up RV sites'; amenities page '55+ RV PARK'; only posted rates 'Effective April 1, 2022'"),
+    14853: ("2026-12-01", "age-restricted 55+ manufactured-home community", "p3-739, read 2026-12-01: operator Western Management 'Shady Acres is a pleasant 55-plus community of manufactured homes and RVs'; RV lots daily $50 / weekly $215 / monthly $430 (undated); Google 4.1 from 101"),
 }
 
 if __name__ == "__main__":
