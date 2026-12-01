@@ -1,0 +1,12 @@
+# p3-742 notes
+- 11551 1899: done; 23 RV + 5 tent all $30 Checkfront (headless), no electric, sewer->false, G4.8/38
+- 11544 Ajo: done; website->ajogolfandrv.com/rv-park-1, phone->928-210-3541, $20-35, hookups Nov-May, G4.7/57 golf
+- 11506 Alaskan: done; $20/25 confirmed (undated page), phone platform, G4.5/141 (907 phone on Google)
+- 14837 Alpine Village: done; 50 sp 20/30/50, $40 (2023 sheet), yearround, part residents, G4.8/107; lead Meadow View RV (12 sp)
+- 11345 Apache Trout: done; 64 units, 31 FHU 50A, $38/58, phone->928-537-8888
+- 14820 Arizona West: DROP CANDIDATE 55+ ('A 55+ RV PARK!'); $50; 227 back-in; G4.3/131
+- 14862 Bear Paw: DROP CANDIDATE reviewer (adult community no age, $49.95, G4.2/66, residency); renamed Resort
+- 11383 Bermuda Flat: DROP CANDIDATE sand (Bartlett precedent, reversible); lakefront if kept; season 02-16/11-14; 14-day
+- 11475 Blake Ranch: keep; 2026 $47.49 back-in/$52.49 PT, newbook, G4.4/592
+- 14818 Blue Sky Ranch: DROP CANDIDATE x3 (55+, G3.9/139, 'a couple of sites for overnight guests'); $50
+- 11563 Box 8 Ranch: DROP CANDIDATE presence (box8ranch.com parked GoDaddy since 2025-08), no rate; G4.6/73

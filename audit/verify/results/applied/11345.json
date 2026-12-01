@@ -1,0 +1,48 @@
+{
+ "id": 11345,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/234708 (facility API, 2026-12-01): 'There are 22 double sites, one group site that can accommodate 50 people, another that can hold 100 and more than 20 individual sites. This is the only campground in the lake recreation area that has sites with full hookups. Flush toilets and showers'; 'a short walk away from the 450-acre Big Lake'; phone 928-537-8888, camping@rrmofa.com; notices 'FIRST COME FIRST SERVE sites must be booked in person', 'Extra Vehicles: Cannot be paid for in advance', 'Opening and closing dates are weather permitting, please call 928-537-8888'; rules maxStay 14 'Rolling 30 Days', minWeekendStay 2, minHolidayWeekendStay 3, reservationCutOff 2; amenities 'Dump Station', 'Flush Toilets', 'Showers', 'Water Hookups'",
+  "https://www.recreation.gov/api/camps/campgrounds/234708/rates (2026-12-01): 2026 Peak 05-15..09-17 and walk-in 05-01..05-14 / 09-18..10-31 (2027 Peak 05-14..09-17, walk-in 09-18..10-31): STANDARD NONELECTRIC $38, STANDARD ELECTRIC $58, double non-electric $65 peak ($58 walk-in), GROUP STANDARD ELECTRIC (double) $105, Pine Group $250, Fir Group $425",
+  "recreation.gov campsite catalog 234708 (search API, 2026-12-01): 64 units - 38 single sites (21 STANDARD ELECTRIC, 17 STANDARD NONELECTRIC), 24 double sites (10 electric), Fir Group and Pine Group; 31 units 50 A + water + sewer (sites 46-86 in Aspen and Oak loops); 14 units not reservable (first-come); RV/Trailer permitted on every unit, Max Vehicle Length 40-80 ft; site centroid 33.86808,-109.41425",
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/apache-trout-campground (curl 200, last updated May 13, 2026): banner 'Seasonal Closure'; 'There are 41 electrical full hook up sites and 81 non-electrical sites.'; 'Check-in is 2 p.m.; checkout is 1 p.m.'; 'Sites may be available before and after the reservation period on a first-come, first-served basis'; fee list 'Single Site: $30 per night Single Site with electric hook-up: $46 per night Double Site: $50 ... Standard, non-electric and electric sites: $26 Standard Full-Hook Up $42.00'; 'Potable water is available at this site.'",
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/alerts (curl 200, 2026-12-01): only Springerville RD item is the Benny Creek / Southfork closure order; nothing for Big Lake or Apache Trout"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "recreation.gov catalog 234708 (31 units 'Electricity Hookup' 50 with water and sewer hookups, reservable) + facility description ('sites with full hookups'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 64, "max_rig_ft": 80},
+   "source": "recreation.gov catalog 234708 (64 units: 38 single, 24 double, 2 group; Max Vehicle Length 40-80 ft, RV/Trailer on every unit), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true, "potable_water": true},
+   "source": "recreation.gov 234708 amenities ('Dump Station', 'Flush Toilets', 'Showers') + FS page ('Potable water is available at this site.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/234708", "fcfs": "some_sites", "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}], "max_stay_nights": 14, "note": "14 units are first-come and must be claimed in person (no phone holds). Reservations close 2 days before arrival. Peak (reservable) season 2026 May 15 - Sep 17; May 1-14 and Sep 18 - Oct 31 are walk-in, weather permitting."},
+   "source": "recreation.gov 234708 (notice 'FIRST COME FIRST SERVE sites must be booked in person'; rules minWeekendStay 2, minHolidayWeekendStay 3, reservationCutOff 2, maxStay 14 'Rolling 30 Days'; rate seasons Peak vs First-come) + catalog (14 non-reservable units), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 38, "nightly_high": 58, "currency": "USD", "checked": "2026", "note": "$38 single without hookups, $58 single with 50 A full hookups; double sites $65 (non-electric, $58 walk-in) and $105 (electric). Extra vehicles are paid to the host on arrival. The Forest Service page still lists older fees ($26-46)."},
+   "source": "recreation.gov rates 234708 (2026 and 2027 Peak: STANDARD NONELECTRIC $38, STANDARD ELECTRIC $58, double $65 / $105) + notice 'Extra Vehicles: Cannot be paid for in advance', read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Concession-run Apache-Sitgreaves NF campground at the Big Lake Recreation Area (about 9,100 ft) in the White Mountains, a short walk from 450-acre Big Lake; the only Big Lake campground with full hookups (Aspen sites 46-63 and the Oak loop). Popular with groups: many double sites plus two large group sites. --Claude",
+ "summary": "rec.gov facility/rates/catalog + FS page read: 64 units (38 single, 24 double, 2 group), 31 with 50 A full hookups, 14 FCFS, RV to 40-80 ft; $38/$58 singles (2026/2027), doubles $65/$105; 2/3-night weekend/holiday minimums, 14 max, 2-day cutoff; dump, showers, flush toilets, potable water. Count 41->64; facilities/booking/fees written. Phone flag (concessionaire 928-537-8888).",
+ "flags": [
+  "PHONE: stored 928-333-6200 (Springerville Ranger District) -> 928-537-8888, the concessionaire line recreation.gov names ('please call 928-537-8888') - same change p3-741 made at White Horse.",
+  "FEES: FS page (updated 2026-05-13) lists two stale fee sets ($30/$46/$50/$84 and $26/$42); recreation.gov charges $38/$58 for 2026 and 2027 - rec.gov written per the standing rule.",
+  "COUNT: FS '41 electrical full hook up sites and 81 non-electrical sites' counts site numbers (doubles twice, group pads); rec.gov's catalog has 64 bookable units, 31 with hookups - catalog written.",
+  "SEASON: not written - FS page shows only a 'Seasonal Closure' banner, rec.gov says 'Opening and closing dates are weather permitting'; rate seasons run May 1 - Oct 31 (2026) and are described in booking.note.",
+  "OPEN: no Apache-Sitgreaves alert for Big Lake (only the Benny Creek / Southfork closure on the same district).",
+  "PIN OK: stored 33.86750,-109.41410 is ~66 m from the catalog centroid 33.86808,-109.41425. WATERFRONT: not waterfront kept ('a short walk away from' Big Lake). Websites OK."
+ ]
+}
