@@ -839,6 +839,9 @@ DROPS = {
     11393: ("2026-12-01", "no agency names camping here (default ruling 4)", "p3-751, read 2026-12-01: no BLM page or map names Blankenship Wash; aggregators only (The Dyrt: high clearance required; Campendium longest rig 26 ft)"),
     11362: ("2026-12-01", "no agency names camping here (default ruling 4)", "p3-751, read 2026-12-01: no BLM page names Snyder Hill (blm.gov/visit slugs 404, no rec.gov listing; only BLM record a 2023 parcel-fence CX); an unverified Dyrt caption 'Snyder Hill BLM east - PERMANENTLY CLOSED'"),
     11392: ("2026-12-01", "no agency designation; pin on private land, adjacent flat is Bureau of Reclamation not BLM", "p3-751, read 2026-12-01: BLM surface-management layer puts the pin on PRIVATE land (the VFW post), the flat to the north is USBR; no agency names camping there"),
+    11411: ("2026-12-01", "agency length limit under 23 ft (trailer limits apply to EKKO)", "p3-752, read 2026-12-01: FS Coronado page 'Trailers limited to 16 feet'; stored 24 ft came from reviews only"),
+    11470: ("2026-12-01", "no camping offered: operator site has no RV or camping wording; only an unclaimed RoverPass stub", "p3-752, read 2026-12-01: all 8 pages of the fairground site carry no RV/camping wording; RoverPass listing unclaimed with no rate; operator a 'privately owned 501 (C)3 non-profit' (stored local); Google 4.4/253 reviews the event venue"),
+    14865: ("2026-12-01", "age-restricted 55+ park", "p3-752, read 2026-12-01: operator 'Adobe Village RV Park is an active 55 plus community'; $45 + tax nightly, mostly annual/seasonal"),
 }
 
 if __name__ == "__main__":

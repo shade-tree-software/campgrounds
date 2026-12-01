@@ -1,0 +1,55 @@
+{
+ "id": 11413,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/264779 (2026-12-01): 'Facilities : 15 single-unit sites by reservations only.'; 'Campground roads and parking spurs are gravel.'; notices: 'Due to the flooding rain in the fall of 2027, the road leading to this campground was washed away. Until road repairs can be made this campground will remain closed. Stay tuned for updates.'; 'Two vehicles per campsite. A fee of $10 per night will be collected at the campground for the second vehicle.'; 'No hookups'; amenities 'Drinking Water', 'Vault Toilets'; contact '(928) 774-9671'",
+  "https://www.recreation.gov/api/camps/campgrounds/264779/rates (2026-12-01): 'Peak Season 2026-05-01 - 2026-09-26: PeakStandardNonelectric 29' (also $29 in 2022-2025)",
+  "recreation.gov campsite catalog (api/search/campsites asset_id 264779, 2026-12-01): 15 sites - 12 STANDARD NONELECTRIC permitting RV (Max Vehicle Length 40, 40, 35, 33, 33, 33, 30, 28, 26, 26, 22, 14) and 3 TENT ONLY; 10 RV sites take 23 ft+ (01-04, 06-10, 12)",
+  "https://www.fs.usda.gov/r03/coconino/recreation/double-springs-campground (200, 2026-12-01): banner 'Site Temporarily Closed / Closed for season'; 'Seasons of Use Early May to mid-October.'; 'Number of sites: 15 (all reservable) Campsite: $27 per night, up to eight people with one vehicle. Second vehicle per night: $10 additional.'; 'Contact Name: Coconino Hospitality Contact Phone: 928-774-9671'; 'Latitude: 34.94223 Longitude: -111.49403'",
+  "https://www.fs.usda.gov/r03/coconino/alerts (200, 2026-12-01): flood closures listed are Red Rock RD (Cave Springs, Chavez Crossing, Beaver Creek); nothing names Double Springs, Mormon Lake Road or FR 90",
+  "recreation.gov availability month API 2026-10 and 2027-05: no availability rows (2027 season not yet released)",
+  "Esri World_Imagery 700 m frame with the stored pin, FS and rec.gov points (2026-12-01): stored pin 34.9427,-111.4911 is on Mormon Lake Road at the campground turn-off; the gravel loop is ~270 m WSW around 34.9422,-111.4940"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 29, "nightly_high": 29, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/264779/rates ('Peak Season 2026-05-01 - 2026-09-26 PeakStandardNonelectric 29') + rec.gov notice ('A fee of $10 per night will be collected at the campground for the second vehicle'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/264779", "fcfs": "never"},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/264779 ('15 single-unit sites by reservations only') + FS page ('Number of sites: 15 (all reservable)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 15, "max_rig_ft": 40},
+   "source": "recreation.gov campsite catalog for 264779 (15 sites; longest 'Max Vehicle Length' 40 on sites 02 and 08; 10 RV sites take 23 ft+), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/264779 (notice 'No hookups'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"potable_water": true, "vault_toilets": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/264779 (amenities 'Drinking Water', 'Vault Toilets'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "10-15", "note": "Approximate: the Forest Service says early May to mid-October; the 2026 reservation season ran May 1 to September 26."},
+   "source": "https://www.fs.usda.gov/r03/coconino/recreation/double-springs-campground ('Seasons of Use Early May to mid-October.'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Historic 1930s Coconino NF campground in a grassy draw of ponderosa pine and Gambel oak below Double Spring, off Mormon Lake Road about 24 mi SE of Flagstaff. Gravel roads and spurs; camp host on site; no horses, two tents a site. The Lake View Trail (2 mi) climbs to overlooks of Mormon Lake. Recreation.gov carries a notice that a flood washed out the access road and the campground stays closed until it is repaired - call Coconino Hospitality to confirm it is open. --Claude",
+ "summary": "rec.gov + FS: 15 sites all reservable, $29 (rec.gov 2026; FS page still says $27), 2nd vehicle $10, no hookups, water + vault toilets, max 40 ft (10 RV sites 23 ft+), early May-mid Oct. rec.gov notice says road washed out / closed - status left open, flagged. Pin ~270 m off at the turn-off.",
+ "flags": [
+  "STATUS CONFLICT (not written): rec.gov notice 'Due to the flooding rain in the fall of 2027 [sic], the road leading to this campground was washed away. Until road repairs can be made this campground will remain closed.' The FS page shows only 'Closed for season' (normal in December) and the Coconino alerts page lists no Double Springs closure; rec.gov sold a 2026 season (May 1-Sep 26). The year in the notice is impossible, so whether it is current is unknown - left status alone, note carries a call-to-confirm line. Reviewer may set temporarily_closed if the 2027 season does not load.",
+  "FEE CONFLICT: rec.gov $29 (2022-2026 rate tables) vs FS page $27 - wrote rec.gov per the trust-rec.gov rule.",
+  "PIN: stored 34.9427,-111.4911 is at the turn-off on Mormon Lake Road; move ~270 m to the loop at 34.9422,-111.4940 (FS page gives 34.94223,-111.49403).",
+  "sites.max_rig_ft: stored 35 (note prose) -> 40 (rec.gov catalog, sites 02 and 08).",
+  "WEBSITE OK (rec.gov + FS r03). PHONE '(928) 774-9671' OK (Coconino Hospitality, the concessionaire, on both pages); Flagstaff Ranger Station 928-526-0866.",
+  "Waterfront 'not waterfront' OK (spring above camp; Mormon Lake is overlook-only)."
+ ]
+}

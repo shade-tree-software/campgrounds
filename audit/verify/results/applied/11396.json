@@ -1,0 +1,48 @@
+{
+ "id": 11396,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/rim-campground (200, last updated November 4, 2026; read 2026-12-01): banner 'Site Closed' (off-season); 'This campground is generally open May 1 -Columbus Day weekend annually (conditions permitting)'; 'Rim Campground has 26 sites (of which sites 14 through 26 are available for advanced reservation). All sites provide approximately 40 feet of parallel parking (no spurs). Sites can accommodate tents as well as pop-up campers and short trailers and motorhomes. There are two loops which have 13 sites per loop ... accessible vault toilets, drinking water and trash service. A camp host is available'; 'Single Site: $18 per night / Additional Vehicle Fee: $12 per vehicle'; 'includes eight people and one vehicle'; amenity block 'Restrooms Vault Toilet / Water Potable water is not available at this site.' [contradicts 'drinking water' above]; only phone on the page is the Supervisor's Office 928-333-6280",
+  "https://www.recreation.gov/api/camps/campgrounds/256345 + /rates (2026-12-01): same 26-site / sites 14-26 reservable text; 'All sites have parallel parking in front of campsite and are approximately 40 feet ... trailer and motorhomes'; notices 'There are no parking spurs at this campground', 'A fee for extra vehicles, $10.00 will be collected at the facility', 'There is no electricity / water / sewer site hook-ups at this facility', 'Only quiet generators are permitted'; 'For facility specific information, please call (928) 535-0181'; amenities ['Host','Vault Toilet']; rate seasons 2026: FCFS 04-24..05-07, Peak 05-08..10-11; 2027: FCFS 04-23..05-06, Peak 05-07..10-10, FCFS 10-11..10-30, all $18",
+  "recreation.gov campsite catalog (256345, 2026-12-01): 26 STANDARD NONELECTRIC, 13 reservable + 13 not, all equipment RV/Tent/Trailer, Max Vehicle Length 32 on all 26; availability 2026-09: 139 nights Reserved",
+  "Apache-Sitgreaves alerts (amended temporary emergency closure, forest road conditions, 14-day limit order), read 2026-12-01: nothing naming Rim Campground; the FSR 300 closure segment in the amended order is far east (110°09'W, near FSR 140), not the Rim Road at the campground"
+ ],
+ "groups": {
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "10-12", "note": "Approximate: generally open May 1 through Columbus Day weekend, conditions permitting."},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/rim-campground ('This campground is generally open May 1 -Columbus Day weekend annually (conditions permitting)'), read 2026-12-01; rec.gov 2026 rate seasons 04-24..10-11 agree",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 18, "nightly_high": 18, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 1, "amount": 12, "per": "night"}, "extra_person": {"included": 8}},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/rim-campground ('Single site non-electric $18 per night, $12 extra vehicle charge, includes eight people and one vehicle') + rec.gov rates $18, read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/256345", "fcfs": "some_sites", "note": "Sites 14-26 reservable; sites 1-13 first-come."},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/rim-campground ('26 sites (of which sites 14 through 26 are available for advanced reservation)') + rec.gov catalog 13 reservable / 13 not, read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 26, "max_rig_ft": 32, "pull_through": false, "note": "No spurs: rigs park parallel along the loop road, about 40 ft per site."},
+   "source": "FS page ('All sites provide approximately 40 feet of parallel parking (no spurs)') + rec.gov notice 'There are no parking spurs at this campground' + rec.gov catalog Max Vehicle Length 32 on all 26 sites, read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "rec.gov notice 'There is no electricity / water / sewer site hook-ups at this facility.', read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Apache-Sitgreaves NF campground (Black Mesa Ranger District) in ponderosa pine near the edge of the Mogollon Rim, on FR 300 about 1 mi off SR 260, with long views from the rim. Two loops of 13 sites; Woods Canyon Lake and its store and boat rentals are about 3 mi away. Quiet generators only. --Claude",
+ "summary": "FS + rec.gov: 26 sites (14-26 reservable, 1-13 FCFS), parallel parking ~40 ft, no spurs, 32 ft catalog limit; $18, extra vehicle $12 (FS) / $10 (rec.gov); season May 1-Columbus Day weekend (stored 05-15..09-07 replaced); no hookups. Water contradictory on the FS page - left. Off-season 'Site Closed' banner = season, not status.",
+ "flags": [
+  "SEASON: stored 05-15..09-07 (derived) -> 05-01..10-12 approx from FS 'generally open May 1 -Columbus Day weekend'.",
+  "FACILITIES CONFLICT: FS prose and rec.gov description say 'drinking water', but the FS amenity block says 'Potable water is not available at this site.' and rec.gov amenities list only Host and Vault Toilet. Stored potable_water true left as is (derived); worth a call to the Black Mesa Ranger District to confirm.",
+  "FEE CONFLICT: extra vehicle $12 on the FS page vs '$10.00' in the rec.gov notice; wrote the FS figure (dated page, updated 2026-11-04).",
+  "SITES: no spurs - all parking is parallel along the loop road (~40 ft). FS 'short trailers and motorhomes'; catalog 32 ft. A 23-ft rig fits.",
+  "PHONE: '' -> '(928) 535-0181' (rec.gov 'For facility specific information, please call'); rec.gov facility_phone 928-535-9859 differs. FS page gives only the Supervisor's Office 928-333-6280.",
+  "STATUS: 'Site Closed' banner is the off-season closure, not a temporary closure - status not written. No alert names Rim.",
+  "WATERFRONT: 'not waterfront' OK (Woods Canyon Lake ~3 mi). Pin matches the FS GPS line exactly."
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": 11364,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/tonto/recreation/schoolhouse-campground (200, 2026-12-01): banner 'Site Temporarily Closed - Due to lake levels, this campground and boat launch are currently closed. We apologize for any inconvenience this may have, the nearest boat launch is Windy Hill.'; 'Water is not available at this recreational area.'; 'First come, first serve for even numbered sites. Reservations can be arranged for odd numbered sites on Recreation.gov ... Reservations are only available November 1st through April 30th.'; 'This campground offers 40 campsites within Mesquite Loop ... Most sites offer pull through parking'; 'vault toilets'; 'Open Season: Year Round / Reservations Open : May - October / First Come First Serve Only: November - April' [contradicts the line above]; '14-day stay limit for camping.'; 'Only trailers under 32 feet allowed.'; 'Single Site: $20 per night Double Site: $40 per night'; 'Tonto Basin Ranger Station ... Phone: (602) 225-5395'",
+  "https://www.recreation.gov/api/camps/campgrounds/249291 + /rates (2026-12-01): 'Maximum trailer length is 32'. Fees will be collected for extra vehicles. Stay limit 14 days.'; rules maxStay 14 nights rolling 30 days; rate tables 2026-11-01..12-31 and 2027-01-01..03-15 'PeakSingleCampsite 20 / PeakDoubleCampsite 40' (reservable), 2026-03-16..10-31 and 2027-03-16..10-31 'First-come, First-served Season WalkInSingleCampsite 20'; facility phone 'TONTO BASIN RANGER DISTRICT (602) 225-5395'",
+  "recreation.gov campsite catalog (asset_id 249291, 2026-12-01): 40 STANDARD NONELECTRIC sites, 20 reservable / 20 not; every site 'Max Vehicle Length 50' (uniform placeholder); site centroid 33.64865,-111.01129",
+  "USGS 3DEP (epqs, 2026-12-01) north from site 205 (33.65035,-111.01176): 664.5 m at the site, 662.1 m at +40 m, 657.8 m at +67 m, 653.9 m at +78 m; Roosevelt full pool 2,151 ft = 655.6 m is crossed ~70 m north of site 205, the nearest pad",
+  "Esri World_Imagery 1.2 km frame with all 40 rec.gov site points (2026-12-01; drawdown capture): Mesquite Loop sits on a juniper/mesquite bench; a continuous tree belt ~60 m deep separates the northern tip (sites 196-205) from the bare drawdown shore; boat ramp and lot to the west"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/249291",
+    "fcfs": "some_sites",
+    "max_stay_nights": 14,
+    "season": {
+     "opens": "11-01",
+     "closes": "03-15"
+    },
+    "note": "Odd-numbered sites are reservable in the winter season and even-numbered sites are first-come; from March 16 through October 31 every site is first-come. The Forest Service page gives the reservable season as November 1 to April 30."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/249291/rates (reservable 'Peak' seasons 2026-11-01..12-31 and 2027-01-01..03-15; 'First-come, First-served Season' 2026-03-16..10-31) + FS page ('First come, first serve for even numbered sites. Reservations can be arranged for odd numbered sites'), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 20,
+    "nightly_high": 20,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Double site $40 a night; extra vehicles pay a fee."
+   },
+   "source": "https://www.fs.usda.gov/r03/tonto/recreation/schoolhouse-campground ('Single Site: $20 per night Double Site: $40 per night') + rec.gov rates ('PeakSingleCampsite 20'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 40,
+    "max_rig_ft": 32,
+    "pull_through": true
+   },
+   "source": "https://www.fs.usda.gov/r03/tonto/recreation/schoolhouse-campground ('40 campsites within Mesquite Loop'; 'Most sites offer pull through parking'; 'Only trailers under 32 feet allowed.') + rec.gov ('Maximum trailer length is 32''), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "potable_water": false,
+    "vault_toilets": true
+   },
+   "source": "https://www.fs.usda.gov/r03/tonto/recreation/schoolhouse-campground ('Water is not available at this recreational area.'; 'vault toilets'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "https://www.fs.usda.gov/r03/tonto/recreation/schoolhouse-campground ('Open Season: Year Round'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Tonto NF campground on a mesquite and juniper bench near the east shore of Roosevelt Lake, about 11 mi south of Roosevelt Dam via FR 447. Mesquite Loop's sites have shade ramadas and grills; the adjacent paved boat ramp works only when the lake is above 2,110 ft, and a tree belt separates the loop from the shore. Summer heat runs well over 100 F, past what many RV air conditioners can handle. --Claude",
+ "summary": "FS + rec.gov: still CLOSED 'due to lake levels' (status confirmed, dated). 40 sites, odd reservable Nov 1-Mar 15 (rec.gov; FS says to Apr 30), even FCFS, all FCFS Mar 16-Oct 31; $20 single/$40 double; trailers under 32 ft; 14-day limit; vault toilets, NO water (stored potable_water true -> false). Not waterfront confirmed at full pool 655.6 m. Phone '' -> (602) 225-5395.",
+ "flags": [
+  "STATUS: still temporarily closed, FS banner 'Due to lake levels, this campground and boat launch are currently closed' (no reopening date) - matches the stored manual status (2026-11-08); not rewritten. Not yet 18 months - not an indefinite-closure drop.",
+  "FACILITIES: stored potable_water true (derived) -> false: FS and rec.gov both say 'Water is not available at this recreational area.'",
+  "BOOKING CONFLICT: the FS page contradicts itself ('Reservations are only available November 1st through April 30th' vs 'Reservations Open : May - October / First Come First Serve Only: November - April'); rec.gov's 2026-27 rate tables sell the odd sites Nov 1-Mar 15 and run FCFS Mar 16-Oct 31. Wrote the rec.gov window; booking.note gives the FS figure.",
+  "WATERFRONT: 'not waterfront' confirmed. Nearest pad (site 205, 664.5 m) is ~70 m from the 2,151-ft (655.6 m) full-pool contour, down ~9 m through a continuous tree belt - neither on-water nor an open view. Stored evidence agrees.",
+  "PHONE: '' -> '(602) 225-5395' (Tonto Basin Ranger District, on both pages). Website OK. Pin 33.6491,-111.0118 is ~70 m from the site centroid 33.64865,-111.01129 - OK.",
+  "Tonto Pass: not needed for camping (site fee via the fee machine or rec.gov); the boat launch needs a copy of the camping confirmation or a Tonto pass."
+ ]
+}
