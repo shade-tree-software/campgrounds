@@ -1,0 +1,48 @@
+{
+ "id": 7932,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/brantley-lake-state-park/ (200, dateModified 2026-09-14, read 2026-12-01): 'Located fifteen miles North of Carlsbad, NM ... developed and primitive campsites and restrooms with showers'; 'Park Elevation 3,295 ft.'; Campground Facilities: '51 Developed Campsites', '38 W+ E Sites (30 amp)', '10 W+ E Sites (50 amp)', '3 W+E+S Full Hookup Sites (50 amp)', 'Water in Campground', 'RV Dump Station'; Primitive Camping: 'Shoreline Camping', 'Boat-in Camping'; Restrooms: 'Restrooms with water', 'Showers', 'Vault Toilets'; HOURS 'Camping Open 24/7 with Pay Stations'; ADDRESS & PHONE '33 East Brantley Lake Rd. Carlsbad, NM 88221 ... 1-505-690-2757'",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Announcement/Index, /Closure/Index, /Restriction/Index (read 2026-12-01): nothing posted for Brantley Lake",
+  "https://newmexicostateparks.reserveamerica.com/camping/brantley-lake/r/campgroundDetails.do?contractCode=NM&parkId=430039 + campsiteDetails.do for all 46 RV sites (curl with cookie jar, 2026-12-01): 'Status: Open year round.'; loops LIMESTONE CAMPGROUND (003-049) and LIMESTONE ELECTRIC (028ADA); every site 'Site Reserve Type: Site-Specific', 'Water Hookup: Y', 'Electricity Hookup: 20/30' or '20/30/50'; site 004 'Sewer Hookup: Y'; 'Max Vehicle Length' 30-67 ft (042 67 ft); site 021: 'ASPHALT RV PAD DIMENSIONS 10X30 ... SHOWERHOUSE/BATHROOM 70 YARDS ... LAKE 3/4 MILE', 'Lean To/Shelter: Y'",
+  "audit/state_park_fees/nm_booking_rates_2026-10-12.jsonl (ReserveAmerica quotes for 2027-06-15, read 2026-10-12): water/electric sites 'Residents of NM / $30.00 Per Night ... Non-Residents / $35.00'; full-hookup 004 '$35.00 ... $40.00'; Rocky Bay and Seven Rivers Primitive '$10.00 ... $15.00'",
+  "Esri World_Imagery 1.8 km frame with the RA site points + USGS EPQS 3DEP (2026-12-01): sites ~1010-1012 m on open desert; Brantley Lake's water ~991 m (3DEP) 400-500 m north-west, shoreline drainages ~993-995 m; stored pin 32.56380,-104.38050 is ~105 m from the site centroid 32.56472,-104.38072"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 40, "currency": "USD", "checked": "2026", "note": "Water-and-electric sites $30; full-hookup sites $35. Non-residents pay $5 more. The park's primitive shoreline areas (Rocky Bay, Seven Rivers, $10) are separate from this campground."},
+   "source": "ReserveAmerica parkId 430039 quotes for 2027-06-15 ('Residents of NM / $30.00 Per Night ... Non-Residents / $35.00' water/electric; '$35.00 ... $40.00' full hookups site 004), read 2026-10-12",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "park page ('10 W+ E Sites (50 amp)', '3 W+E+S Full Hookup Sites (50 amp)') + ReserveAmerica per-site 'Electricity Hookup: 20/30/50', 'Sewer Hookup: Y' (004), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 51, "max_rig_ft": 67},
+   "source": "park page ('51 Developed Campsites') + ReserveAmerica per-site 'Max Vehicle Length' 30-67 ft (site 042 67 ft), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "vault_toilets": true, "potable_water": true, "dump": true},
+   "source": "park page ('Water in Campground', 'RV Dump Station', 'Restrooms with water', 'Showers', 'Vault Toilets'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "reserveamerica", "url": "https://newmexicostateparks.reserveamerica.com/camping/brantley-lake/r/campgroundDetails.do?contractCode=NM&parkId=430039"},
+   "source": "ReserveAmerica parkId 430039: 46 RV sites, each 'Site Reserve Type: Site-Specific', read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Limestone Campground on an open desert rise about 3/4 mile from the south-west shore of Brantley Lake, north of Carlsbad; asphalt pads with sheltered picnic tables. --Claude",
+ "summary": "Park page (Sep 2026) + RA per-site reads: 51 developed sites (46 on RA, all site-specific; 30 and 50 A water/electric, 3 full hookups), 30-67 ft, open year round; $30 resident W/E to $40 non-resident FHU (high was 30); max rig 50 -> 67; flush + vault toilets and potable water added. Not waterfront confirmed ('LAKE 3/4 MILE'). Phone: park page now prints 1-505-690-2757.",
+ "flags": [
+  "PHONE: the park page's ADDRESS & PHONE block prints '1-505-690-2757'; stored 575-457-2384 (the long-standing park office line) is not on the page. Suggest 505-690-2757, or keep both if the reviewer prefers the office line.",
+  "WATERFRONT not waterfront CONFIRMED: RA tags most sites 'Proximity to Water: Lakefront' and several 'Site View Type: Lake', but its own site description says 'LAKE 3/4 MILE' (site 021); on imagery + 3DEP the sites sit at ~1010-1012 m on open desert 400-500 m from water at ~991 m, shoreline drainages ~993-995 m between. A distant view across open desert is possible from the west loop (030-048) but not shown by any site photo - no lead raised.",
+  "SITES: park page counts 51 developed sites; RA lists 46 RV sites (45 in LIMESTONE CAMPGROUND + 028ADA) plus two primitive shoreline areas and group shelters; only site 004 shows sewer on RA though the page says 3 full-hookup sites.",
+  "FEES: nightly_high 30 -> 40 (non-resident full hookups); low $30 confirmed. Old fees.note's booking/fee-schedule boilerplate replaced.",
+  "NOTE: dropped the counts/hookups/lengths/booking (fields hold them) and the unverified 'privacy wall'; 'covered picnic table' kept as RA's 'Lean To/Shelter: Y'.",
+  "PIN 32.56380,-104.38050 ~105 m from the RA site centroid - fine. Website confirmed."
+ ]
+}

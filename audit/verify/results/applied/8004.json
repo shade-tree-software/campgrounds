@@ -1,0 +1,44 @@
+{
+ "id": 8004,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/carson/recreation/cimarron-campground (200, 'Last updated December 1, 2026', read 2026-12-01): 'Site Closed'; 'Current Conditions Closes November 30'; 'The campground contains 32 campsites, which includes 11 horse sites, two double sites and 25 single-family sites.'; 'Seasons of Use Mid-Spring - Fall'; 'within the annual eastside Valle Vidal closure between January 1 and April 1'; 'Single Site: $22.00 per night ... Double Site: $40.00 per night ... Fees are charged mid-May through end of September.'; 'Questa Ranger District ... Phone: (575) 586-0520'; 'Latitude: 36.7703 Longitude: -105.2054'; directions 'Travel on 1950 (a gravel road) ... Continue on Forest Service Road 1950, 10 miles to the junction with Forest Road 1910. Climb 1 mile up the hill'; 'Vault Toilet (4)'; 'Potable water is not available at this site.'; 'There are 11 horse campsites. Water is currently off due to a system issue.'; 'Horse corrals are available at eleven campsites.'; 'The nearby Shuree Ponds are a short hike or drive from the campground.'",
+  "https://www.recreation.gov/camping/campgrounds/233389 via the public campground API (tools/rg.py, 2026-12-01): 'The campground contains 36 overnight campsites, which includes eleven horse sites and one double site. Vault toilets are provided.'; 'Horse corrals and water troughs are available in the campground.'; notices 'Access roads may have sharp rocks and gravel: bring a spare tire and changing tools.', 'FIRST COME FIRST SERVE sites must be booked in person.', 'Horse facilities are available. Off-road vehicles are not allowed in the campground.', 'This site is pack it in pack it out. No trash services here.'; rules maxStay 14 / 'Rolling 30 Days'; rate seasons Peak late May - mid Sep $22 (EQUESTRIAN and STANDARD NONELECTRIC), double $40, Transition Oct 1 - Nov 30 $0",
+  "recreation.gov campsite catalog 233389 (tools/catx.py + rsites.py, 2026-12-01): 36 sites; Loop A 001-011 includes EQUESTRIAN NONELECTRIC 001 and 004; Loop B 012-036 includes EQUESTRIAN 012, 014, 015, 016, 018, 019, 023, 024, 025 among STANDARD sites; no electric/water/sewer attributes; posted lengths 24-70 ft (007 shows 180); centroid 36.76990,-105.20265",
+  "Esri World_Imagery 1.4 km frame with the catalog site points (2026-12-01): both loops in spruce/fir forest on a slope; Shuree Ponds ~650 m north-east beyond forest and meadow; no water at the sites"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 22, "nightly_high": 22, "currency": "USD", "checked": "2026", "note": "Double site $40. Fees are charged mid-May through September; no fee in the fall transition season."},
+   "source": "FS page 'Single Site: $22.00 per night ... Double Site: $40.00 per night ... Fees are charged mid-May through end of September.' + rec.gov rate table (Transition Oct 1 - Nov 30 $0), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/233389", "fcfs": "some_sites", "max_stay_nights": 14},
+   "source": "rec.gov 233389: 'FIRST COME FIRST SERVE sites must be booked in person.', maxStay 14; catalog mixes reservable and walk-in sites, read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 36},
+   "source": "rec.gov 'The campground contains 36 overnight campsites' + catalog of 36 sites (the FS page says 32), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "FS page 'Vault Toilet (4)', 'Potable water is not available at this site.', 'Water is currently off due to a system issue.', read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Remote Carson NF campground at about 9,300 ft in the Valle Vidal, in spruce, aspen and fir, about 29 mi from supplies in Costilla. Eleven horse sites with corrals are mixed into both loops. Reached by 11+ mi of gravel FR 1950 and a 1-mile climb on FR 1910; the roads carry sharp rock, so bring a spare. The water system is off and there is no trash service. Inside the annual Valle Vidal elk closure Jan 1 - Apr 1. Shuree Ponds and Comanche Creek are nearby for fishing. --Claude",
+ "summary": "FS page (updated today) + rec.gov: 36 sites (FS says 32) incl. 11 equestrian sites interspersed in both loops -> DROP CANDIDATE under the horse-separation rule. $22 (double $40), reservable + some first-come, 14 nights; water OFF (potable false); closed for the season after Nov 30. Not waterfront confirmed. Phone add 575-586-0520.",
+ "flags": [
+  "DROP CANDIDATE (horse sites mixed into the general loops, AWH 2026-11-12): rec.gov 'includes eleven horse sites ... Horse corrals and water troughs are available in the campground'; FS 'Horse corrals are available at eleven campsites.'; the catalog interleaves EQUESTRIAN NONELECTRIC sites with STANDARD sites in both loops - Loop A 001 and 004 among 002-011, Loop B 012, 014, 015, 016, 018, 019, 023, 024, 025 among 013-036. No separate horse loop or no-horse rule for the general sites. If kept, the proposed note names the mix.",
+  "ACCESS (no drop): only 'Access roads may have sharp rocks and gravel: bring a spare tire and changing tools.' and 'Travel on 1950 (a gravel road)'; no 4WD/high-clearance wording.",
+  "STATUS/SEASON: FS 'Site Closed' / 'Closes November 30' (seasonal, not a temporary closure); 'Seasons of Use Mid-Spring - Fall'; Valle Vidal annual closure Jan 1 - Apr 1; rec.gov peak season ~late May - mid Sep, fall transition Oct 1 - Nov 30 at $0. No published opening date - season not written; reviewer could set closes 11-30.",
+  "FACILITIES: potable_water true -> false ('Potable water is not available at this site.' / 'Water is currently off due to a system issue.'); may return when the system is repaired.",
+  "SITES: rec.gov and the catalog say 36; the FS page says 32 (and its 11+2+25 adds to 38). Count 36 written. max_rig_ft 32 (derived from the old note) left; the catalog posts 24-70 ft per site, so 32 understates - reviewer may raise to 70.",
+  "PHONE: stored blank -> 575-586-0520 (Questa Ranger District, FS page; rec.gov facility_phone matches). The concessioner line on rec.gov is 928-537-8888.",
+  "WATERFRONT not waterfront CONFIRMED (Shuree Ponds ~650 m NE beyond forest; FS 'a short hike or drive').",
+  "PIN 36.77010,-105.20450 ~170 m from the catalog centroid 36.76990,-105.20265 - fine. Websites confirmed."
+ ]
+}

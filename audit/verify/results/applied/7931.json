@@ -1,0 +1,49 @@
+{
+ "id": 7931,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/bottomless-lakes-state-park/ (200, dateModified 2026-10-06, read 2026-12-01): 'Lea Lake Campground Facilities', '32 total campsites with hook-ups', '6 full hook-up campsites, 26 sites with water/electric hook-ups', 'RV Dump Station', 'Group Shelter', 'Restrooms with showers'; Lea Lake Day-Use Area: 'Beach', 'Restrooms (seasonal closure)', '24 Picnic Shelters'; 'Fishing: is NOT permitted at Lea Lake or the Lea Lake Day Use Area'; 'Lower Lakes Area: 10 Developed Campsites, Vault Toilets'; '545 A Bottomless Lakes Rd. Roswell, NM 88201 575-988-3638'",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Announcement/Index, /Closure/Index, /Restriction/Index (read 2026-12-01): Bottomless Lake '(575) 988-3638' - 'WIFI at the Lea Lake Campground is currently experiencing technical difficulties' (7/20/2026 - ongoing); drone prohibition; no closure for Bottomless Lakes",
+  "https://newmexicostateparks.reserveamerica.com/camping/bottomless-lakes/r/campgroundDetails.do?contractCode=NM&parkId=430002 + campsiteDetails.do for all 33 sites (curl with cookie jar, 2026-12-01): loops 'Lea Lake' (16 RV sites 08-017, 024, 028-032 + tent-only D11-D13), 'LEA LAKE ELECTRIC' (18-23, 25-27) and 'LEA LAKE FULL HOOKUPS' (03-07); every RV site 'Site Reserve Type: Site-Specific', 'Electricity Hookup: 20/30/50', 'Water Hookup: Y'; 03-07 also 'Sewer Hookup: Y'; 'Max Vehicle Length' 35-60 ft (18-20 35 ft, 21-27 40 ft, 024/028-032 60 ft pull-through); 18-23, 25-27 and 4-7 tagged 'Proximity to Water: Lakefront'; 'Type of Shade: Shelter'; GIS points per site",
+  "audit/state_park_fees/nm_booking_rates_2026-10-12.jsonl (ReserveAmerica quotes for 2027-06-15, read 2026-10-12): water/electric sites 'Residents of NM / $30.00 Per Night ... Non-Residents / $35.00 Per Night'; full-hookup sites 03-07 'Residents of NM / $35.00 ... Non-Residents / $40.00'",
+  "Esri World_Imagery 500 m and 240 m frames with the RA site points plotted (tools/satpts.py, 2026-12-01): Lea Lake's south shore is ~40-45 m north of the nearest RV sites (25-27), with the campground's upper loop road and a sand/gravel strip between; the shelters inside the upper loop nearest the water are the tent-only sites D11-D13; sites 18-23 sit along the foot of the bluff 150-250 m from the water; stored pin 33.31540,-104.33090 is on NM-409 ~154 m SW of the RV-site centroid 33.31633,-104.32968"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 40, "currency": "USD", "checked": "2026", "note": "Water-and-electric sites $30; the five full-hookup sites (03-07) $35. Non-residents pay $5 more."},
+   "source": "ReserveAmerica parkId 430002 quotes for 2027-06-15 ('Residents of NM / $30.00 Per Night ... Non-Residents / $35.00' water/electric; '$35.00 ... $40.00' full hookups), read 2026-10-12; site hookups re-read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "ReserveAmerica campsiteDetails parkId 430002 ('Electricity Hookup: 20/30/50', 'Water Hookup: Y' on all 30 RV sites; 'Sewer Hookup: Y' on 03-07) + park page '6 full hook-up campsites, 26 sites with water/electric hook-ups', read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 32, "max_rig_ft": 60, "pull_through": true},
+   "source": "park page ('32 total campsites with hook-ups') + ReserveAmerica per-site 'Max Vehicle Length' 35-60 ft, 'Driveway Entry: Pull-Through' on 024, 028-032 and 25-27, read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true},
+   "source": "park page Lea Lake Campground Facilities ('RV Dump Station', 'Restrooms with showers'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "reserveamerica", "url": "https://newmexicostateparks.reserveamerica.com/camping/bottomless-lakes/r/campgroundDetails.do?contractCode=NM&parkId=430002"},
+   "source": "ReserveAmerica parkId 430002: all 30 RV sites 'Site Reserve Type: Site-Specific', read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Lea Lake Campground at Bottomless Lakes, New Mexico's first state park: sheltered sites on a desert bench below red bluffs at the south end of Lea Lake, a spring-fed sinkhole lake. The swim beach, summer pedal-boat and paddleboard rentals and the day-use area are next door; fishing is not allowed at Lea Lake. The park's Lower Lakes area (10 developed sites, vault toilets) is separate. --Claude",
+ "summary": "Park page (Oct 2026) + RA per-site reads: 32 hookup sites (30 RV on RA: 25 water/electric 20/30/50 A, 5 full hookups 03-07; tent-only D11-D13), 35-60 ft, all site-specific reservable; $30 resident W/E to $40 non-resident FHU (high was 30); max rig 60 written; flush toilets added. Lakefront -> lakeview recommended (loop road between). Phone -> 575-988-3638.",
+ "flags": [
+  "WATERFRONT lakefront -> LAKEVIEW recommended (not --AWH). RA site GIS on Esri imagery: the nearest RV sites, 25-27 (33.31680,-104.33025 / 33.31685,-104.33003 / 33.31689,-104.32980; water/electric, 40 ft, sold by the night on RA), are ~40-45 m from Lea Lake's south shore, but the campground's own upper loop road runs between them and the water, with a sand/gravel strip beyond (curation doc: a campground's loop road between sites and water blocks on-water). The shelters inside that upper loop, nearest the water, are the TENT-ONLY sites D11-D13 (33.31697-33.31721,-104.32934..-104.32952) and earn nothing. RA's 'Proximity to Water: Lakefront' tags on 18-23 (along the bluff foot, 150-250 m from the water) and 4-7 (~55 m+, two roads between) are loose. Lea Lake is a spring-fed sinkhole lake, not a reservoir, so no drawdown applies. The stored evidence ('pads ~20-40m from Lea Lake SE shore across open desert apron, no treeline/buffer') leaves out the loop road. Suggested evidence: 'p3-761 2026-12-01: RA site GIS on Esri imagery: nearest RV sites 25-27 ~40-45 m from Lea Lake's south shore with the campground's upper loop road between; waterside shelters D11-D13 are tent-only -> lakeview.'",
+  "PHONE 575-624-6058 -> 575-988-3638 (park page 'ADDRESS & PHONE ... 575-988-3638' and the parks announcement board 'Bottomless Lake (575) 988-3638').",
+  "PIN 33.31540,-104.33090 sits on NM-409 ~154 m SW of the RV-site centroid 33.31633,-104.32968 - under the 250 m line; optional move to the centroid.",
+  "FEES: nightly_high 30 -> 40 (non-resident full hookups); low $30 (resident water/electric) confirmed. Old fees.note's booking/fee-schedule boilerplate replaced.",
+  "BOOKING: all 30 RV sites are site-specific reservable on RA; no first-come RV site is listed at Lea Lake. Stored fcfs 'some_sites' (note-derived) left alone - the state row's first-come statement may still apply at the campground - but the reviewer may prefer 'never'.",
+  "Announcement (7/20/2026, ongoing): campground WiFi 'currently experiencing technical difficulties' - not written.",
+  "LEAD: Bottomless Lakes 'Lower Lakes Area: 10 Developed Campsites, Vault Toilets' (park page) is not in the DB and is not on ReserveAmerica's parkId 430002 list; it is a separate area along the lower lakes north of Lea Lake - not vetted."
+ ]
+}

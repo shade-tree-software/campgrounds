@@ -1,0 +1,12 @@
+# p3-761 NM notes
+- 7931 Bottomless Lakes: written. lakefront->lakeview (loop road; D11-13 tent). phone 575-988-3638. high 40. lead Lower Lakes 10 sites.
+- 7932 Brantley: written. NW confirmed (lake 3/4 mi). count 51, max 67, high 40; phone 505-690-2757 on page.
+- 8101 Caballo Lake RV Park: written. DROP CANDIDATE 55+; Google 4.3/118; website roverpass->none.
+- 7938 Caballo SP: written. lakeview kept (Palomino 'LAKEVIEW', pads ~20 m above full pool); Riverside split candidate 21 sites 32.89049,-107.29330.
+- 7946 Chosa: written. all confirmed; phone add 575-234-5972; not on rec.gov.
+- 8115 Chupadero: written. no operator site (edan.io generated); Google 4.6/86; phone ->575-518-8264; pin ~280 m W.
+- 8004 Cimarron VV: written. DROP CANDIDATE horse sites interspersed both loops; water off; closes Nov 30; phone 575-586-0520.
+- 7965 Cimarron Canyon: written. status temp_closed->open; pond kept (035/036/039/040); count 45, max 45, 5/0; Tolby lead.
+- 8048 Socorro: written. page confirms 50 sp/50A/FHU/WiFi; ResNexus blocked; fees left.
+- 7935 City of Rocks: written. 50A on E5-E7; 53 sites; max 50; fees 15/35.
+- 7948 Clayton Lake: written. lakeview kept (C9 35 m over ledge); 25 sites; fees 15/35; west end winter closure; website 301.

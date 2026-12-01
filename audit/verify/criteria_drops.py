@@ -857,6 +857,8 @@ DROPS = {
     7981: ("2026-12-01", "sites capped at ~20 ft", "p3-758, read 2026-12-01: BLM Wild Rivers page: 'Recreational vehicles and small RV's under 20ft can fit in driveways.' (Taos Field Office wording for the Wild Rivers rim campgrounds, not BLM-wide boilerplate)"),
     8142: ("2026-12-01", "Google under 4.0 with 25+ reviews", "p3-758, read 2026-12-01: Google 3.9/55 (listing shared with the lodge rooms); RV Life 2.5 (8 ratings); operator: RV space 35 ft or less, 30 A, $30 + tax, 'SORRY WE DO NOT OFFER RESTROOMS OR SHOWERS'"),
     8153: ("2026-12-01", "permanently closed", "p3-759, read 2026-12-01: Google 'Pinion Hills RV Park', 8251 US-380, Capitan - 'Permanently closed' (4.1/17); RV Life record 12347 closed=1; pinonhillsrvpark.com NXDOMAIN, last Wayback capture 2018-08-18"),
+    8101: ("2026-12-01", "long-stay park with no nights demonstrably for sale (test 2: no operator site or booking site; only rate a 2022 camper report)", "p3-761, read 2026-12-01: no operator website (only an unclaimed RoverPass listing); Campendium Mar 2026 'No children allowed as this is a 55+ park', 'Full-time residents present', 'Lots of long term campers'; only rate $18 (2022 camper report); Google 4.3/118; no gateway within 40 km"),
+    8004: ("2026-12-01", "horse sites interspersed in the general loops (AWH 2026-11-12)", "p3-761, read 2026-12-01: rec.gov 'includes eleven horse sites ... Horse corrals and water troughs are available in the campground'; FS 'Horse corrals are available at eleven campsites.' Equestrian sites Loop A 001, 004 and Loop B 012, 014-016, 018, 019, 023-025 - mixed into both loops, no separate horse camp"),
 }
 
 if __name__ == "__main__":

@@ -27,10 +27,11 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15831. NEXT: p3-761.
+Next id 15831. NEXT: p3-762.
 
 Batches applied:
 - p3-757 (2026-12-01, first NM batch): 9 applied, 2 drops (7975 Dog Canyon no agency camping area; 8144 Angel Peak 'daily visitors as availability allows' at $50); 7976 riverfront->riverview; pins 8131 (760 m)/7996 (960 m)/8008; phones 8002/8008/7976/7996/7955; websites 8021/8139; lead 1 Golden Eagle RV.
 - p3-758 (2026-12-01): 9 applied, 2 drops (7981 El Aguaje 'small RVs under 20ft'; 8142 Mountain Valley Lodge Google 3.9/55); 8005 riverfront->creekside; 8028 temporarily closed to 2027-06-16; 7978 renamed Lower Ridge Road Electric Area; phones 8028/8005/8011/8013; websites 8141/8143 (dead) /8005; leads 2-3.
 - p3-759 (2026-12-01): 10 applied, 1 drop (8153 Pinon Hills permanently closed); 8027 riverfront->creekside + temporarily closed (FR 284 washout); 8019 creekside->not waterfront; 8020 pin to overflow lot; phones 8017/8162/8018/8027/8010/8020; 8017 website; leads 4-5.
 - p3-760 (2026-12-01): 11 applied, 0 drops; pins 7999 (695 m) / 7936 / 7992; phones 7961/7999/7992; 8069 renamed Boot Hill RV Park; 8093 creekside candidate held for AWH.
+- p3-761 (2026-12-01): 9 applied, 2 drops (8004 Cimarron Valle Vidal mixed horse sites; 8101 Caballo Lake RV Park long-stay test 2); 7931 lakefront->lakeview; 7965 closure lapsed -> open; 8115 pin; phones 7931/7932/7946/8115; websites 8115 (edan.io out) / 7948; leads 6-8 (6 = Caballo Riverside split).
