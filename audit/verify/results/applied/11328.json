@@ -1,0 +1,61 @@
+{
+ "id": 11328,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.nps.gov/glca/planyourvisit/camping.htm (2026-11-30): 'Campgrounds Operated by the National Park Service - These campgrounds do not take reservations and do not have phone numbers. You can pay online for a site but it does not reserve a site'; Lake Powell high-water level 3,700 feet; campground cards load by script (read through the NPS API below)",
+  "NPS API developer.nps.gov/api/v1/campgrounds?parkCode=glca (DEMO_KEY, 2026-11-30): 'Beehives Primitive Campground' 36.938243,-111.496291: 'No reservations. $14 per night. 21 designated sites. Across the highway from Wahweap South Entrance. Picnic table at each site. No hookups or dump stations. Pack it in, pack it out. No campfires or glass containers. Three-night camping limit.'; fees '$14 per site per night. Limit 3 nights. pay at the Automatic Fee Machine'; reservable 0 / first-come 21; rvAllowed 1, trailerAllowed 1, rvMaxLength 0, trailerMaxLength 0 (not stated); rvInfo 'No hookups, dump station, or restrooms. Pack it in, pack it out. Portable toilets required.'; amenities toilets 'Vault Toilets - year round', potable water 'No water', showers 'None', trash collection 'No'; access 'Unpaved Roads - All vehicles OK in good weather'; hours 'Open all day, every day'; pay URL pay.gov/public/form/start/1578620920",
+  "NPS API alerts?parkCode=glca (2026-11-30): Chains Road closure, Lees Ferry partial closure, water advisory, launch ramps - nothing on Beehives",
+  "https://www.recreation.gov/camping/poi/10046512 (headless, 2026-11-30): information-only POI 'Beehives Primitive Campground', 36°56'17.7\" N 111°29'46.6\" W, no booking",
+  "Esri World Imagery at 36.9383,-111.4962 (400 m and 1,500 m half-width, 2026-11-30): ~21 gravel spurs off a loop on a desert bench west of US-89; Lake Powell's nearest water ~1.2 km NE above the dam; campground at 1,184 m vs the 3,700 ft (1,128 m) full pool - not waterfront"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 14, "nightly_high": 14, "currency": "USD", "checked": "2026-11"},
+   "source": "NPS Glen Canyon campground data (developer.nps.gov), read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 21},
+   "source": "NPS Glen Canyon campground data ('21 designated sites'), read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "NPS: 'No hookups or dump stations', read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"potable_water": false, "dump": false, "showers": false},
+   "source": "NPS: 'No water', 'No hookups or dump stations', showers 'None', read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 3, "platform": "none"},
+   "source": "NPS: 'No reservations ... Three-night camping limit'; pay at the fee machine or pay.gov after taking a site, read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "NPS operating hours 'Open all day, every day', read 2026-11-30",
+   "method": "manual"
+  },
+  "status": {
+   "values": {"operating": "open"},
+   "source": "NPS campground data and park alerts, read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Primitive National Park Service campground in Glen Canyon NRA, on a sandstone bench across US-89 from the Wahweap south entrance near Page, reached by an unmarked dirt road (all vehicles OK in good weather). Gravel sites with picnic tables; no trash collection (pack it in, pack it out), no campfires or glass. The park lists vault toilets but also says 'portable toilets required' - bring one. Pay at the fee machine or on pay.gov once on a site. No rig length posted. --Claude",
+ "summary": "Confirmed via the NPS campground data: $14, 21 first-come sites, 3-night limit, no hookups, water, dump or showers, open year round, unpaved access 'all vehicles OK in good weather'. Not waterfront confirmed (~1.2 km from Lake Powell, 56 m above full pool). Note cleaned; the unsourced '~25 ft' and Beehive Trail claims dropped.",
+ "flags": [
+  "OWNERSHIP: the brief calls it tribal; it is National Park Service (Glen Canyon NRA) - stored federal is right.",
+  "SITES max_rig_ft 25 (derived from the old note) has no source: NPS gives no RV or trailer length (rvMaxLength/trailerMaxLength 0). Imagery shows long gravel spurs. Left alone; consider clearing it.",
+  "TOILETS: the NPS data contradicts itself - amenities 'Vault Toilets - year round' vs rvInfo 'No hookups, dump station, or restrooms ... Portable toilets required'. Neither written.",
+  "ACCESS: 'Unpaved Roads - All vehicles OK in good weather' - no clearance or 4WD wording; kept.",
+  "WATERFRONT: not waterfront confirmed - pads at ~1,184 m vs 3,700 ft (1,128 m) full pool, nearest Lake Powell water ~1.2 km NE.",
+  "BOOKING: platform 'none' - payment only (fee machine or pay.gov), no reservations. The rec.gov POI 10046512 is information-only; website line kept (live) but it books nothing.",
+  "PHONE 928-608-6200 (park main line) unchanged; the camping page says NPS campgrounds have no phone of their own. Website lines live, unchanged. Pin 36.93847,-111.49624 within ~25 m of the NPS point - fine.",
+  "ENTRANCE: not written - the NPS data says the campground is across the highway from the Wahweap south entrance and doesn't say whether a park entrance fee applies.",
+  "POLICY ROW: federal:nps - nothing contradicted."
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": 11496,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.ajoheightsrvpark.com/rates-amenities/ (read 2026-11-30, page (c) 2026, no rate date): 'Daily, monthly, and long-term stays'; 'we're now open year-round offering great rates and special discounts for Good Sam, AAA, and CAA Family Passport members'; 'RV Site Rates DAILY $48 WEEKLY $336* MONTHLY $450*'; '*Monthly and long-terms guests pay their own electric. Discounted, long-term rates are for minimum stay of 3 months.'; 'Spacious, paved sites with patios'; 'Back-in and pull-thru sites available'; 'Full hook-ups with 30/50 amp service'; 'WiFi', 'Cable TV', 'Immaculate restrooms & showers', 'Laundry', 'Recreation room'; 'We Fill Up Fast. Don't Be Disappointed, Book Now!'",
+  "https://www.ajoheightsrvpark.com/about/park-policies/ (read 2026-11-30): 'PET FRIENDLY - ALL AGES WELCOME'; 'Check out time - 11am'; 'We offer a discount of 10% with your Good Sam, AAA, or CAA Family Passport membership'; 'One pet per site ... 25 lbs maximum'",
+  "https://www.ajoheightsrvpark.com/reservations/ (read 2026-11-30): 'Call us at (520) 387-6796 or request your reservation below' - a request form (dates, unit type, unit length), not an instant booking engine; 'Ideal For Snowbirds, Workers And Retirees'",
+  "https://www.ajoheightsrvpark.com/about/ (read 2026-11-30): 'For oilfield workers, travel nurses, and border-wall employees, we're close to your job. Stay as long as you like - we're open year-round.'",
+  "Google Maps place panel (2026-11-30): 'Ajo Heights RV Park' 4.5 stars, 83 reviews, 2000 N Ajo Gila Bend Hwy, +1 520-387-6796, 32.39366,-112.87165",
+  "audit/price_research/gateways.py 32.3931,-112.8718 (2026-11-30): 'none within 40 km; nearest: Phoenix 139 km'",
+  "Esri World Imagery at the pin (2026-11-30): pin on the west row of the park's red-gravel sites east of AZ-85; the loop and east rows about half filled in the image; desert, no water"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 48, "nightly_high": 48, "currency": "USD", "checked": "2026-11",
+              "note": "$48 a day, $336 a week; $450 a month plus electric needs a 3-month minimum. 10% off for Good Sam, AAA or CAA members (about $43). Rates undated on the page."},
+   "source": "https://www.ajoheightsrvpark.com/rates-amenities/ + /about/park-policies/, read 2026-11-30",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"good_sam": true},
+   "source": "https://www.ajoheightsrvpark.com/about/park-policies/ 'We offer a discount of 10% with your Good Sam, AAA, or CAA Family Passport membership', read 2026-11-30 (contradicts the directory-derived good_sam false; military stays as derived from the Good Sam directory)",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://www.ajoheightsrvpark.com/reservations/",
+              "note": "Reservation request form or phone; the park confirms. Office 8 am-5 pm daily; check-out 11 am."},
+   "source": "https://www.ajoheightsrvpark.com/reservations/ + park policies, read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "rates-amenities 'Full hook-ups with 30/50 amp service', read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "rates-amenities 'Back-in and pull-thru sites available', read 2026-11-30 (site count not stated - derived 38 left as is)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "rates-amenities 'Immaculate restrooms & showers', 'Laundry', 'WiFi', read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Landscaped RV park on the Gila Bend highway in Ajo, the last town before Organ Pipe Cactus NM: paved sites with patios, cable TV, a recreation room and a dog area; all ages, small pets only (one per site, 25 lb maximum). Popular with snowbirds and long-stay workers. --Claude",
+ "summary": "Operator rates, policies, reservations and about pages read 2026-11-30: $48 daily confirmed (undated; $43 with the operator's 10% Good Sam/AAA/CAA discount), $336 week, $450 month needs 3 months. Derived good_sam false overwritten -> true (operator-stated 10%). Google 4.5 (83). Price gate passes on the base $48 (no gateway within 40 km). Long-stay tests pass on wording (daily rate posted, all ages, year-round), booking is a request form. Not waterfront confirmed. Note rewritten (cash/check claim not on current pages).",
+ "flags": [
+  "PRIVATE GATES: $48/night base < $50 (operator page, undated, read 2026-11-30); also 10% off for Good Sam/AAA/CAA = $43.20 (operator-posted). gateways.py: none within 40 km. Presence: operator site, request form, Google 4.5/83; RV Life 4.5, $$ (stored).",
+  "LONG-STAY TESTS: daily price posted (test 1); booking is a reservation request form, not an engine (test 2 passes on posted price + form); monthly $450 requires a 3-month minimum - a long-term product, not a standing minimum for nightly guests; 'Ideal For Snowbirds, Workers And Retirees', 'We Fill Up Fast'; nightly share not measurable; imagery shows the park roughly half full. Snowbird check: 'ALL AGES WELCOME'; open year-round; no monthly-preferred wording beyond the marketing to workers/snowbirds. Call the park to confirm nightly sites are kept in winter.",
+  "DISCOUNTS: operator states 10% for Good Sam -> good_sam true overrides the derived false (the directory lists gs false). Military: derived true from the Good Sam directory; not stated by the operator.",
+  "NOTE: the stored 'cash/check payment' and '~38-site' claims are on no current page; dropped from the note (sites.count 38 left as derived).",
+  "OHV: the area page mentions BLM ATV riding nearby; not marketed from the park. No flag.",
+  "PIN: 32.3931,-112.8718 on the park (Google 60 m N); no move.",
+  "PHONE/WEBSITE: unchanged ((520) 387-6796; https://www.ajoheightsrvpark.com/).",
+  "STATUS: open year-round. Not waterfront confirmed.",
+  "POLICY ROW: none for private AZ."
+ ]
+}

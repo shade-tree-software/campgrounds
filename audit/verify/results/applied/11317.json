@@ -1,0 +1,63 @@
+{
+ "id": 11317,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.nps.gov/orpi/planyourvisit/twin-peaks.htm (last updated December 23, 2025; read 2026-11-30): 'Reservations are made through Recreation.gov or by calling 877-444-6777 to reserve a site the same day and up to six (6) months in advance.'; 'The cost is $20.00 per night and holders of the Golden Age/Senior pass or Access pass receive a 50% discount.'; 'The park entrance fee is not included in the camping fee and is $25.00 per vehicle for 7 days.'; 'The campground has 208 sites, including 34 tent only sites and 174 RV sites, four large enough to accommodate RVs up to 45 feet in length.'; 'Visitors may stay for 21 consecutive days with a maximum of 28 days per calendar year.'; 'Hookups are not available.'; 'All the restrooms have running water and flush toilets, and 3 have free solar-heated showers. Potable water is available throughout the campground and a dump-and-fill station is provided for RVs.'; 'Generator use is always prohibited in sites 113-208.'",
+  "https://www.recreation.gov/api/camps/campgrounds/270816 (2026-11-30): 'Campsites are available by reservation only . Same day reservations may be available. Reservations can be made up to 6 months in advance.'; 'Restrooms 3,4, and 6 are closed April-December . Site numbers 71-145 are closed April-December.'; 'No hookups available for electricity, water or sewer. A dump station is located at the southern end of the campground'; 'RVs are not permitted in sites 175-208.'; notice 'Stays are limited to 21 consecutive days during peak season (November 15th-April 15th), and 28 total days per calendar year.'; rules maxConsecutiveStay 21, maxStay 28 'Each Year'",
+  "https://www.recreation.gov/api/camps/campgrounds/270816/rates (2026-11-30): Peak Season 2026-01-01..12-31 and 2027-01-01..12-31 'RV NONELECTRIC' 20, 'TENT ONLY NONELECTRIC' 20, group areas 50",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:270816 (catalog, 2026-11-30): 208 sites - 170 RV NONELECTRIC (RV/Trailer/Fifth Wheel permitted; Max Vehicle Length 25 ft x19, 28 x57, 35 x62, 40 x29, 45 x4), 34 TENT ONLY, 4 group; site-point centroid 31.94078,-112.81105 (27 m from the stored pin)",
+  "https://www.recreation.gov/api/camps/availability/campground/270816/month?start_date=2027-05-01 (2026-11-30): 208 sites, 3,663 site-nights 'Available' in May 2027 - the campground sells through the summer",
+  "https://developer.nps.gov/api/v1/campgrounds?parkCode=orpi (DEMO_KEY, 2026-11-30): Twin Peaks 'Open 24 hours.'; totalSites 208, tentOnly 34, rvOnly 174, group 5, rvMaxLength 45; alerts list road closures elsewhere in the monument and a feral-dog warning at the campground, no campground closure"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026-11",
+              "entrance": {"resident": 25, "nonresident": 25, "per": "vehicle_stay", "name": "7-day vehicle entrance pass"},
+              "note": "$20 a site, RV or tent (2026 and 2027 recreation.gov tables); group areas $50. The monument's entrance fee is charged on top: $25 per vehicle, good for 7 days (interagency passes honored)."},
+   "source": "NPS Twin Peaks page '$20.00 per night' + '$25.00 per vehicle for 7 days'; rec.gov 270816 rates 2026/2027, read 2026-11-30",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": true},
+   "source": "NPS Twin Peaks page 'holders of the Golden Age/Senior pass or Access pass receive a 50% discount', read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "never", "window_opens_days": 180, "max_stay_nights": 21,
+              "note": "Reservation only, same day up to six months ahead. 21 consecutive nights in peak season (Nov 15 - Apr 15) and 28 nights a calendar year."},
+   "source": "rec.gov 270816 'Campsites are available by reservation only ... up to 6 months in advance' + rules maxConsecutiveStay 21 / maxStay 28; NPS page, read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "NPS page 'Hookups are not available.'; rec.gov 'No hookups available for electricity, water or sewer.', read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 208, "max_rig_ft": 45},
+   "source": "NPS page '208 sites, including 34 tent only sites and 174 RV sites, four large enough to accommodate RVs up to 45 feet'; rec.gov catalog RV sites 25-45 ft, read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "potable_water": true, "dump": true},
+   "source": "NPS page 'flush toilets ... free solar-heated showers. Potable water is available throughout the campground and a dump-and-fill station', read 2026-11-30",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "Sites 71-145 and restrooms 3, 4 and 6 close April-December."},
+   "source": "rec.gov 270816 rate seasons Jan 1 - Dec 31 2026/2027 + availability calendar selling May 2027 + 'Site numbers 71-145 are closed April-December'; NPS API 'Open 24 hours.', read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Main campground of Organ Pipe Cactus NM, in Sonoran desert 1.5 mi from the Kris Eggle Visitor Center, near the Mexican border. Tent-only sites 175-208 take no RVs. Generators are banned in sites 113-208 and limited to 8-10 a.m. and 4-6 p.m. elsewhere from Labor Day to Memorial Day. --Claude",
+ "summary": "NPS page + rec.gov 270816 read 2026-11-30: $20 confirmed (2026/2027), $25 7-day entrance on top, Senior/Access 50%; reservation only, 6-month window, 21 consecutive / 28 a year; 208 sites (174 RV, 34 tent), RV sites 25-45 ft so a 23-ft rig fits every one; no hookups, flush toilets, solar showers, potable water, dump. Open year-round (sites 71-145 close Apr-Dec). Pin on the loops (27 m). All derived groups re-sourced manual; note trimmed. Not waterfront confirmed.",
+ "flags": [
+  "FIT: NPS 'four large enough to accommodate RVs up to 45 feet'; rec.gov catalog RV sites Max Vehicle Length 25 ft (19 sites) to 45 ft (4) - a 23-ft rig fits all 170 RV sites. No posted combined-length limit below that.",
+  "BOOKING WINDOW: rec.gov/NPS 'up to 6 months in advance', same-day possible; reservation only (no first-come).",
+  "PHONE 520-387-6849 confirmed (NPS page; rec.gov facility_phone adds x 7302). Websites (NPS page + rec.gov 270816) confirmed.",
+  "STATUS: open. NPS alerts close several backcountry roads in the monument (East/West Border Road, South Puerto Blanco Drive etc.) and warn of feral dogs at the campground - nothing closes the campground or SR 85.",
+  "PIN 31.94090,-112.81130: 27 m from the rec.gov RV-site centroid 31.94078,-112.81105 - kept.",
+  "WATERFRONT: not waterfront confirmed (desert).",
+  "POLICY ROW federal:nps: no contradiction (180-day window matches 'six months')."
+ ]
+}

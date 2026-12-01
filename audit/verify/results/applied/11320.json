@@ -1,0 +1,55 @@
+{
+ "id": 11320,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://willowbeachharbor.com/campground-rv-park/ (Cloudflare refused curl; read in the headless browser with the full Chrome UA, 2026-11-30): 'Nestled in the hillside above Willow Beach, our park treats you to breathtaking vistas of the Colorado River, Black Canyon'; rate table 'RV Sites Tent Sites Nightly $80 $45 Weekly $480 $250 Monthly $1325 N/A'; 'Check-in at the retail store is from 8am - 4pm. After hour check-ins are located at the campground.'; '28 full-service RV sites - All RV sites include water, sewer, electric, fire ring and picnic table. Only one camping unit is allowed per site.'; '9 Tent Camping sites ... TENT SITES ARE NOT ACCESSIBLE BY VEHICLE'; '24-hour shower facility and laundry'; 'Gift and Convenience Store and seasonal grill'; 'Fishing pier and swim beach', 'Launch Ramp', 'Marina with Boat Rentals'; 'Due to our canyon location, Wi-Fi and cellular service are unavailable.'; 'Maximum of two pets per site.'; Reserve Now -> https://secure.webrez.com/hotel/2941; phone 855-918-5253; 'GUEST SERVICES IS AN AUTHORIZED CONCESSIONER OF THE NATIONAL PARK SERVICE'",
+  "https://secure.webrez.com/hotel/2941 (2026-11-30): 'Willow Beach Marina & Campground' booking engine behind a 'Verifying you are human' check - not passed, no dates priced",
+  "NPS API campgrounds?parkCode=lake (2026-11-30): 'Willow Beach RV Park' 28 sites, 28 electrical hookups, rvOnly 28, no reservationUrl, rvMaxLength 0 (not stated), 35.87336,-114.65216; 'Willow Beach Campground' 9 tent-only sites",
+  "https://www.nps.gov/lake/planyourvisit/fees.htm (read 2026-11-30): 'All park visitors are required to purchase a recreational use pass upon entering Lake Mead National Recreation Area'; 'Private Vehicle $25.00 Admits a private non-commercial vehicle for 1-7 days.'; Willow Beach listed among the entrance stations; NPS alerts for lake list nothing at Willow Beach",
+  "recreation.gov search 'willow beach' (2026-11-30): only the Arkansas River COE Willow Beach (232746); no Arizona listing - booking is the concessioner's alone",
+  "Esri World Imagery 500 m around 35.8725,-114.6560 (2026-11-30): the RV loops sit on a bench up the side wash at ~35.8734,-114.6523; the river / Lake Mohave edge at the marina is ~640 m west, below and behind ridges; no site within 50 m of water"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 80, "nightly_high": 80, "currency": "USD", "checked": "2026-11",
+              "entrance": {"resident": 25, "nonresident": 25, "per": "vehicle_stay", "name": "Lake Mead NRA 7-day private vehicle pass"},
+              "note": "$80 a night for a full-hookup RV site ($480 a week, $1,325 a month); walk-in tent sites $45. The Lake Mead NRA entrance pass is paid on top. Online quote not readable (the booking engine's human check)."},
+   "source": "willowbeachharbor.com/campground-rv-park/ rate table + nps.gov/lake fees page, read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://secure.webrez.com/hotel/2941",
+              "note": "Booked through the concessioner (Guest Services) online or at 855-918-5253, not recreation.gov; ADA sites by phone. Check-in at the retail store 8 am-4 pm, after-hours check-in at the campground."},
+   "source": "willowbeachharbor.com/campground-rv-park/ 'Reserve Now' link + rec.gov search, read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"water": true, "sewer": true},
+   "source": "willowbeachharbor.com 'All RV sites include water, sewer, electric', read 2026-11-30 (amperage not stated - derived 50 left as is)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 28},
+   "source": "willowbeachharbor.com '28 full-service RV sites'; NPS API 28 RV sites, read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "camp_store": true},
+   "source": "willowbeachharbor.com '24-hour shower facility and laundry', 'Gift and Convenience Store', read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Concessioner-run RV park in Lake Mead NRA on a bench above Willow Beach on the Colorado River (Lake Mohave) below Hoover Dam, with views over Black Canyon; the marina, launch ramp, fishing pier and swim beach are down the hill. No Wi-Fi or cell service in the canyon. --Claude",
+ "summary": "Concession page (headless) + NPS API + NPS fees read 2026-11-30: $80 RV / $45 tent confirmed, 28 full-hookup sites, showers, laundry, store; booking via the concessioner's webrez engine (human check, not priced) or 855-918-5253, no rec.gov listing. Entrance $25 vehicle 7-day added. Not waterfront confirmed (~640 m to water). Pin fine. No length limit posted anywhere.",
+ "flags": [
+  "WATERFRONT: stored 'not waterfront' confirmed. The RV loops (~35.8734,-114.6523) sit on a bench up a side wash; the nearest water (the marina at Willow Beach, ~35.8720,-114.6610) is ~640 m west, below and behind ridges. The operator's 'vistas of the Colorado River, Black Canyon' are not a basis for a view value under the curation doc; imagery suggests ridges block the river from most loops. No change.",
+  "FIT: no RV length limit posted by the concessioner or NPS (rvMaxLength 0 = not stated). The stored pull_through is from note prose and is not on the current page; left as is. Imagery shows short back-in and pull-through spurs on tight loops - call Willow Beach to confirm a 23-ft rig.",
+  "BOOKING: no recreation.gov listing (search shows only Arkansas's COE Willow Beach). Concession engine https://secure.webrez.com/hotel/2941 sits behind a human check, not passed.",
+  "HOOKUPS: amperage not stated on the current page; derived electric 50 left unconfirmed.",
+  "DISCOUNTS: Good Sam directory lists 'Willow Beach Marina & Campground' gs true, military true (derived values stand; the concession page does not mention them).",
+  "PIN: stored 35.8731,-114.6533 is ~95 m west of the loops (NPS 35.87336,-114.65216); no move.",
+  "PHONE/WEBSITE: unchanged (855-918-5253; both lines live). nps.gov/lake/planyourvisit/willow-beach.htm now 404s - replace with https://www.nps.gov/lake/planyourvisit/fees.htm or drop that line.",
+  "STATUS: open; no Willow Beach alert.",
+  "POLICY ROW federal:nps: entrance written per entry since the Lake Mead fees page states it; no contradiction."
+ ]
+}
