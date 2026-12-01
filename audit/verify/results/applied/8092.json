@@ -1,0 +1,41 @@
+{
+ "id": 8092,
+ "checked": "2026-12-01",
+ "sources": [
+  "http://www.stagecoachrvranch.com/ (read 2026-12-01; the https site fails with a certificate for another host name): 'Privacy Screens and Concrete Pads', '30 & 50 Amp Hookups', 'Water and Sewer Hook Ups', 'All spots are drive-through', 'Free Internet', 'Coin Operated Laundry', 'Clubhouse with Pool Tables', 'Handicap Restrooms and Showers', 'Adults only park', 'Small pets under 35 lbs are invited'; 'Rate information Nightly / Weekly: Call for pricing Monthly: $275 standard, $300 Inc Private Patio (Plus electric on monthly plans)'; 'Click Here to Book a stay with us' -> https://www.campspot.com/book/Stagecoach-RV-Park; 545 O'Kelley Rd SE, Deming; 575-543-5119",
+  "https://www.campspot.com/api/gator-core/v2/parks/slug/Stagecoach-RV-Park (headless browser, read 2026-12-01): 'Stagecoach Rv Park - Deming, NM'; description 'Whether you're stopping for a night or planning a longer stay ... reserve your spot at Stagecoach RV Park today!'; features Clubhouse, Internet Access, Laundry (additional cost), Showers; phone 5755435119; point 32.211182,-107.746413. The availability API returned HTTP 500 for 2027-02-09 and 2027-06-15 (no nightly quote read)",
+  "https://stagecoach-rvpark.com/ (the domain of the Campspot listing's email, read 2026-12-01): 'Coming Soon ... We're under construction'",
+  "Google Maps (headless browser, read earlier this batch): Stagecoach RV Park 4.4 stars, 114 reviews, 545 O'Kelly Rd SE, point 32.21109,-107.74638"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "http://www.stagecoachrvranch.com/ ('30 & 50 Amp Hookups', 'Water and Sewer Hook Ups'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "http://www.stagecoachrvranch.com/ ('All spots are drive-through'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": true},
+   "source": "http://www.stagecoachrvranch.com/ ('Free Internet', 'Coin Operated Laundry', 'Handicap Restrooms and Showers'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/book/Stagecoach-RV-Park"},
+   "source": "http://www.stagecoachrvranch.com/ ('Click Here to Book a stay with us' -> Campspot) + the Campspot park record, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Private RV park on O'Kelley Rd SE, ~4 mi S of I-10 and a few miles from downtown Deming, with concrete pads behind privacy screens and a clubhouse. Its own site calls it an adults-only park, posts monthly rates and gives nightly prices only by phone; call the park to confirm a nightly stay. --Claude",
+ "summary": "operator page (http) + Campspot record read: DROP CANDIDATE adults-only ('Adults only park'); 30/50 A full hookups, all drive-through, showers/restrooms/laundry/wifi confirmed; books on Campspot (url added) but the availability API gave 500, so no nightly rate; monthly $275 posted; Google 4.4/114; website https -> http.",
+ "flags": [
+  "DROP CANDIDATE (AZ/NM ruling: 55+/adults-only = drop): the operator's page states 'Adults only park'. The Campspot listing it links to is silent on age (its guest form shows the default Children/Adults counts, which is not a statement either way).",
+  "LONG-STAY character: 'Nightly / Weekly: Call for pricing' and 'Monthly: $275 standard, $300 Inc Private Patio (Plus electric on monthly plans)'. A Campspot booking engine is linked (price indicator present) but no nightly quote could be read: the availability API returned HTTP 500 on both test dates. Nightly share unmeasured. Google 4.4 stars, 114 reviews.",
+  "WEBSITE https://www.stagecoachrvranch.com/ fails (certificate for another host name); propose http://www.stagecoachrvranch.com/ plus https://www.campspot.com/book/Stagecoach-RV-Park. The Campspot listing's email domain stagecoach-rvpark.com is an 'under construction' page.",
+  "PHONE 575-543-5119 confirmed.",
+  "PIN OK: stored 32.21087,-107.74661 vs Campspot 32.211182,-107.746413 (~40 m) and Google 32.21109,-107.74638 (~30 m)."
+ ]
+}

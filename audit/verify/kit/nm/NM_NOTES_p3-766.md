@@ -1,0 +1,12 @@
+# p3-766 notes
+- 8083 Ruins Road: done (40-45, 51 sites, G 4.5/157, website https->http, river-site lead)
+- 8006 San Antonio: done (riverview->not waterfront rec, 20 sites, max 40, phone 829-3535)
+- 8080 Rusty's: done (38 June 2026, campspot, long-stay unmeasured, API 500)
+- 8052 San Jon: done (no own page, reported fees 0, max stay 1, village hall phone lead)
+- 15462 Santa Fe KOA: done (year-round, 50A 65ft, gateway Santa Fe 18 km ok)
+- 8125 Scenic Canyon: done (DROP CAND adults 30+, phone 252-412-3011, letscamp)
+- 8114 Sierra Hermosa: done (38 2026, pond upgrade candidate sites 4-8, phone booking)
+- 8076 Sky Mountain: done (season manual, wf not confirmed via photos, 3-night weekend min)
+- 8105 Spring River: done (no posted rate, long-stay borderline flag, 60 sites, phone '' -> 575-625-5530)
+- 8092 Stagecoach: done (DROP CANDIDATE adults only; monthly $275; campspot 500)
+- 7950 Sugarite: done (Lake Alice closed 2026-10-01 partial; no water; split candidate Soda Pocket; fees 15-35)

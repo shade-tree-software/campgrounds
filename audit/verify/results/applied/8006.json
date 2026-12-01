@@ -1,0 +1,55 @@
+{
+ "id": 8006,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233390 (read 2026-12-01): 'The campground has 20 standard sites that can accommodate tents, trailers and RVs. A group area on the north end ... includes nine tent sites'; 'sites 1-6 have water and electric hookups'; 'Drinking water and vault toilets are provided. Parking areas, spurs and roads within the campground are paved'; 'open from May through October'; notices 'Online reservations are payment for two vehicles MAXIMUM', 'No dump station available at this campground', 'Maximum vehicle length is 40 feet, please check each site for specifics'; rule maxStay 14; facility_phone 575-829-3535",
+  "https://www.recreation.gov/api/camps/campgrounds/233390/rates (read 2026-12-01): 2026-05-09 to 2026-10-14 and 2027-05-09 to 2027-10-14 'Peak', then 'Walk In' to mid-November: STANDARD NONELECTRIC 20, STANDARD ELECTRIC 30, TENT ONLY 20, GROUP 150",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A233390 (catx.py, read 2026-12-01): 30 catalog rows - sites 001-006 STANDARD ELECTRIC 50 A + water (RV 28-50 ft), 007-010 and 021-025 STANDARD NONELECTRIC (RV 30-50 ft), 020 trailer 18 ft, 026-029 tent, 011-019 + GA hike-in group tent sites; every row tagged 'Riverfront'",
+  "https://www.fs.usda.gov/r03/santafe/recreation/san-antonio-campground (read 2026-12-01): 'Site Closed' (off-season); 'Located along the San Antonio River, the campground is situated in Ponderosa Pines and and forest meadows'; '20 single sites. The campground has six camp sites with electric and water hook-ups for trailers and RVs up to 35 feet'; 'Seasons of Use May - 10/23/24'; '$10 per site, per night for single family unit no hook-ups; $15 per night for hook-up sites. Only two (2) vehicles are permitted at a camp site.'; 'Senior Pass (Lifetime and Annual) and Access Pass holders receive a 50% discount on single unit campsites'; forest alerts list nothing for San Antonio",
+  "rec.gov site photos 001, 002, 021, 023, 024, 025 (cdn.recreation.gov, read 2026-12-01): paved pads in open ponderosa; 001/002 look across a grass meadow to a red-brown willow belt; no water visible in any",
+  "Esri World_Imagery z18/z19 with the rec.gov site points (2026-12-01): the San Antonio is a ~3-6 m creek in a willow strip W of the campground; RV sites 021-024 sit ~36-46 m from the channel behind a continuous belt of ponderosa, 001/002 ~45-50 m across the meadow and the willow belt, 007-010 ~60 m+"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 30, "currency": "USD", "extra_vehicle": {"included": 2, "max_vehicles": 2}, "checked": "2026", "note": "Recreation.gov: $20 a standard site, $30 a water/electric site (sites 1-6). The Forest Service page still shows $10 / $15. Two vehicles at most per site."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233390/rates (2026 and 2027 Peak: STANDARD NONELECTRIC 20, STANDARD ELECTRIC 30) + notice 'Online reservations are payment for two vehicles MAXIMUM' + FS page 'Only two (2) vehicles are permitted at a camp site', read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 20, "max_rig_ft": 40},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233390 ('20 standard sites'; notice 'Maximum vehicle length is 40 feet, please check each site for specifics') + FS page ('20 single sites'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "recreation.gov catalog (sites 001-006 'Electricity Hookup 50', 'Water Hookup Y') + campground record ('sites 1-6 have water and electric hookups'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true, "dump": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233390 ('Drinking water and vault toilets are provided'; 'No dump station available at this campground'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/233390", "max_stay_nights": 14, "note": "Reservable mid-May to mid-October; recreation.gov's rate table lists a walk-in season after that, to mid-November. Two vehicles per site."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233390 (rule maxStay 14) + /rates ('Peak' 2026-05-09 to 2026-10-14, 'Walk In' 2026-10-15 to 2026-11-17) + FS page ('All reservations are completed through the Recreation.gov website'; '14 day stay maximum'), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": true},
+   "source": "FS page ('Senior Pass (Lifetime and Annual) and Access Pass holders receive a 50% discount on single unit campsites'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Santa Fe NF campground in ponderosa pine and meadows beside the small San Antonio River in the Jemez, with a paved walking trail along the stream for fishing. Paved spurs; sites 1-6 carry the hookups. A group area with nine walk-in tent sites sits at the north end. Near La Cueva, Spence Hot Spring and Battleship Rock. --Claude",
+ "summary": "rec.gov record/rates/catalog + FS page read: fees 20-30 confirmed (rec.gov; FS page shows stale $10/$15); sites count 6 -> 20, max_rig 35 -> 40 (rec.gov notice); hookups 50A + water confirmed; potable water added, vault/no dump confirmed; booking rec.gov + url + 14-night max; Senior/Access 50% confirmed on the FS page; season (manual) left; phone '' -> 575-829-3535; WATERFRONT riverview -> not waterfront recommended (creek-size stream, no water visible in site photos, pine/willow screen).",
+ "flags": [
+  "WATERFRONT riverview -> not waterfront RECOMMENDED (default-down). The San Antonio here is a ~3-6 m creek in a willow strip (creek by size, so a 'river' view value doesn't fit either way). The nearest RV sites (021-024, rec.gov points ~35.8858-35.8860,-106.6470) are ~36-46 m from the channel behind a continuous belt of ponderosa; 001/002 (35.8867,-106.6470) look across a meadow to the willow belt ~45-50 m off; rec.gov's own photos of 001, 002, 021, 023, 024 and 025 show pine forest and the willow belt but no water. Every catalog row's 'Riverfront' tag (hike-in group tent sites included) is the loose tag. Creekside fails too (pine/willow screen, Honeymoon Flat precedent). Replacement evidence: 'Esri z19 + rec.gov site points and photos, 2026-12-01: ~3-6 m creek W of the loop in a willow strip; RV sites 021-024 36-46 m off behind continuous ponderosa, 001/002 ~45-50 m across meadow + willow belt; no water visible in rec.gov site photos -> not waterfront'.",
+  "FEES: FS page '$10 per site ... no hook-ups; $15 per night for hook-up sites' vs recreation.gov $20 / $30 (2026 and 2027 rate tables) - wrote rec.gov; the FS page is stale.",
+  "SITES/LENGTH: FS 'six camp sites with electric and water hook-ups for trailers and RVs up to 35 feet' vs rec.gov per-site RV limits 28-50 ft and notice 'Maximum vehicle length is 40 feet' - wrote 40. Fourteen RV sites fit a 23-ft rig (001-010, 021-025); 020 is an 18-ft trailer site, 026-029 tent.",
+  "SEASON (manual 05-01 to 10-23, from the FS page's 'May - 10/23/24') left. rec.gov's rate table runs reservations 2026-05-09 to 10-14 and 2027-05-09 to 10-14 with a 'Walk In' rate to mid-November; the FS 10/23 date is from 2024.",
+  "PHONE '' -> 575-829-3535 (Jemez Ranger District, rec.gov facility_phone).",
+  "STATUS open: the FS 'Site Closed' banner is the off-season; forest alerts (Hermits Peak/Calf Canyon, Field Tract, Jacks Creek) don't touch San Antonio.",
+  "PIN 35.88661,-106.64694 at site 001 - OK."
+ ]
+}
