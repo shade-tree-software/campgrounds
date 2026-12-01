@@ -26,7 +26,7 @@ Apply its hand-back:
 6. `git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/ut` (never batches/*.json, gitignored), commit on master with the session trailers, `rm -rf $S/p3-NNN $S/p3-NNN_* $S/post_p3-NNN.py`. Push/deploy (`./deploy-to-pa.sh`) only when AWH asks.
 
 ## RESUME HERE
-Next id 15817. NEXT: batch p3-751.
+Next id 15817. NEXT: batch p3-752.
 Batches applied:
 - p3-728 (2026-11-30, first AZ batch): 9 applied, 2 drops (11403 Bartlett Flat open-beach sand camping; 11579 Cedar Creek Horse Camp no live presence + pens among rigs); 11577 renamed Dreamers RV Park (ATV caveat); 11471 Buckeye Equestrian kept (barns separate, ask logged); pins 11409 (290 m), 11330 (360 m), 11471 (640 m); phones 11398/11365; AZ lead 1 Arivaca RV Retreat.
 - p3-729 (2026-11-30): 9 applied, 2 drops (11581 La-Z-Daze Google 3.8/114 + no presence; 11344 Kofa Palm Canyon Road high-clearance on refuge map); 11578 lakefront->lakeview; 11462 Estrella temporarily_closed (new campground ~March 2027); dispersed 11342/11407 confirmed on MVUMs, 11347 Dome Rock on BLM La Posa maps; phones 11347/11385/11407/11462; websites 11347/11407/11342/11578; AZ lead 2 Wickenburg Community Center RV.
@@ -51,3 +51,4 @@ Batches applied:
 - p3-748 (2026-12-01): 7 applied, 4 drops (11535 Snowbird RV 3.9; 14824 Sun Ridge 55+; 11497 Stampede borderline; 11569 Snowbird West Facebook-only, no result file); phone 15402; website 11472; 14826 55+ claim removed (unsupported).
 - p3-749 (2026-12-01): 10 applied, 1 drop (11479 Tombstone Territories 3.8/132); 11354 Tortilla temporarily closed + pin 850 m; pin 11405 260 m; phones 11565/11405/11449/11354/11349; website 14817.
 - p3-750 (2026-12-01): 10 applied, 1 drop (11511 Yuma KOA peak price); 11469 riverfront->not, 11388 lakeview->not; 11351 temporarily closed to 2028; pins 11366/11351/11469/11465; phones 11366/11361/11352/11388; websites 11352/11461; 11539 renamed.
+- p3-751 (2026-12-01): 7 applied, 4 drops (ruling 4: 11394 Lone Tree, 11393 Blankenship Wash, 11362 Snyder Hill, 11392 Yuma VFW); phones 11356/11391; websites 11466/11473; leads 9-10.

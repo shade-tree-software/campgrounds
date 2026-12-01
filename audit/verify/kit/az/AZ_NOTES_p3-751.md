@@ -1,0 +1,11 @@
+# p3-751 notes
+- 11356 Katherine Landing: DONE. $30 FCFS yr-round, 173 sites. RV park split lead (rec.gov 10224525, Cloudbeds). Phone 928-754-3245.
+- 11394 Lone Tree / 11393 Blankenship: DONE both drop candidates (no BLM naming; visitor map names only Craggy Wash = lead)
+- 11459 McHood: DONE lakeview confirmed, $15 FCFS
+- 11391 Mittry: DONE lakefront kept (clearing to shore at pier), 14/28, phone 928-317-3200
+- 11466 Navajo Fair: DONE $10/$25, year-round ex events; owner nonprofit flag; website -> navajocountyfair.net
+- 11363 Ponderosa: DONE closed for winter (seasonal), $22 +$8 veh, 14 day
+- 11362 Snyder Hill: DONE drop candidate (no BLM naming); pin on road
+- 11460 Verde Valley Fair: DONE FCFS $20/$30, ownership -> private? flag
+- 11392 Yuma VFW: DONE drop candidate (no designation; pin PVT, flat is USBR)
+- 11473 Bouse: DONE $10/$20 +kWh; equestrian camping separate

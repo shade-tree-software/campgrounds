@@ -893,3 +893,4 @@ FS page and rec.gov both say "This campground is best suited for small vehicles 
 - **11569 Snowbird West, Salome** (p3-748): dropped with Norma's - Facebook-only snowbird dry camp, no website/booking channel, rate only a 2025 camper report. Restore both if Google + phone should carry these.
 - **11511 Yuma Riverfront KOA** (p3-750): dropped on the January rate ($60, $54 with KOA Rewards; only July reaches $50). Reversible.
 - **11352 Garland Prairie Road Dispersed** (p3-750): kept with the same ML2 'high clearance' road-class caveat as Willard Springs 11357 - one ruling covers both.
+- **11362 Snyder Hill BLM (Tucson)** (p3-751): dropped under ruling 4 with Lone Tree 11394, Blankenship Wash 11393 and Yuma VFW 11392 - no BLM page or map names any of them. Snyder Hill is long-known and heavily reviewed; restore with a call-the-Tucson-FO (520-258-7200) caveat if you'd rather keep it.

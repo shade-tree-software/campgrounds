@@ -1,0 +1,41 @@
+{
+ "id": 11363,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/tonto/recreation/ponderosa-campground-and-group-sites (200, 'Last updated November 4, 2026', read 2026-12-01): 'Site Closed: Closed for the winter.'; 'Current Conditions: Firewood sales and dump station are unavailable at this time.'; 'The facility provides 47 single campsites and two group sites'; 'Reservations can be made by visiting Recreation.gov. Reservations must be made 3 days ahead of arrival and can be made up to 6 months in advance for the standard sites'; '14-day stay limit.'; 'Open Season: April - October'; 'Interagency Senior/Access Recreation Passes provide a 50% discount to Single Campsites ONLY'; 'Overnight Use: Single Site: $22 per night Group Site: $100 per night'; 'Payson Ranger Station ... Phone: (928) 474-7900'; 'Latitude: 34.298858 Longitude: -111.113656'; 'Second vehicle charge of $8 per night is required if applicable'; 'Restrooms Vault toilet(s) / Water Potable water is available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/234563 (2026-12-01): 'The facility provides 48 single campsites and two group sites'; 'first-come, first-serve sites are available with payment completed using the on-site fee machine. No cash is accepted.'; notices: 'Extra (second) vehicle charge of $8 per night ... Maximum of 2 vehicles per campsite', 'There are no electricity, water or sewer site hookups.', 'No Dump or Fill Station Services.', 'Maximum stay limit is 14 days within 30 consecutive days on the Tonto National Forest'; rules maxStay 14 'Rolling 30 Days', minWeekendStay 2, reservationCutOff 3",
+  "https://www.recreation.gov/api/camps/campgrounds/234563/rates (2026-12-01): 2026 'First-come, First-served Season' 04-01 to 04-14 and 'Peak Season' 04-15 to 11-01, STANDARD NONELECTRIC $22, group $100; 2027 Peak 04-15 to 11-02",
+  "recreation.gov campsite catalog, asset 234563 (public search API, 2026-12-01): 51 sites - 35 reservable + 14 non-reservable STANDARD NONELECTRIC (RV/Trailer/Tent), 2 group; no host-named site; max vehicle length mostly 35 ft (23 sites), 1 at 20 ft, 6 at 25 ft, 13 at 37-70 ft"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 22, "nightly_high": 22, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 1, "amount": 8, "per": "night"}, "note": "$8 a night for a second vehicle (two vehicles per site; an RV towing a car counts as one). Card only at the fee machine."},
+   "source": "https://www.fs.usda.gov/r03/tonto/recreation/ponderosa-campground-and-group-sites ('Single Site: $22 per night'; 'Second vehicle charge of $8 per night') + recreation.gov 234563 notices and rates, read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": true},
+   "source": "https://www.fs.usda.gov/r03/tonto/recreation/ponderosa-campground-and-group-sites ('Interagency Senior/Access Recreation Passes provide a 50% discount to Single Campsites ONLY'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true, "dump": false},
+   "source": "https://www.fs.usda.gov/r03/tonto/recreation/ponderosa-campground-and-group-sites ('Vault toilet(s)'; 'Potable water is available at this site'; 'dump station are unavailable at this time') + recreation.gov 234563 ('No Dump or Fill Station Services.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"max_stay_nights": 14},
+   "source": "recreation.gov 234563 (maxStay 14 'Rolling 30 Days'; 'Maximum stay limit is 14 days within 30 consecutive days') + FS page ('14-day stay limit.'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "summary": "FS page (updated 2026-11-04) and rec.gov agree: $22, $8 second vehicle, 14-day limit, vault toilets + potable water, no hookups, no dump now. Closed for the winter (seasonal, matching the manual April-October season). 35 reservable + 14 FCFS sites. Pin, phone, website OK.",
+ "flags": [
+  "STATUS/SEASON: FS page shows 'Site Closed: Closed for the winter' - the normal seasonal closure (stored manual season 04-01..10-31, 'Open Season: April - October'). Rec.gov 2026 rates run the season 04-01 (FCFS only until 04-14) to 11-01 and 2027 to 11-02 - a day or two past the stored close; not a contradiction worth overwriting the manual season.",
+  "SITES: counts disagree - FS 47 singles, rec.gov description 48 (stored), catalog 49 standard (35 reservable + 14 FCFS). Left 48.",
+  "DUMP: FS 'dump station unavailable at this time' implies one exists but is out of service; rec.gov says 'No Dump or Fill Station Services'. Written dump false.",
+  "BOOKING (manual, not overwritten): reservations close 3 days before arrival and a 2-night weekend minimum applies to reservations (rec.gov rules); left out of the structured group since the stored manual fcfs some_sites already covers the walk-up sites.",
+  "Policy row federal:usfs reservation fee $8 - not contradicted ('reservation fees apply').",
+  "PIN: stored 34.29886,-111.11400 vs FS 34.298858,-111.113656 (~32 m) - OK. PHONE (928) 474-7900 OK. WEBSITE OK."
+ ]
+}
