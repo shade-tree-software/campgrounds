@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: SCRATCH=<scratchpad> lead_apply.sh SLUG "commit summary" "resume line"
-set -e
+set -eo pipefail
 cd "$(dirname "$0")/../../../.."
 : "${SCRATCH:?set SCRATCH to the session scratchpad dir}"
 python3 -I audit/verify/leads/add_results.py --apply | tail -2
