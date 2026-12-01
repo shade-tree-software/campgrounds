@@ -1,0 +1,46 @@
+{
+ "id": 11534,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://wheelinnrvpark.com/ (curl 403 Cloudflare; headless render 200, 2026-12-01): 'KANAB, UTAH – RV PARK – LONG PULL THROUGH SPACES'; 'located just 7 miles south of Kanab, Utah. We are a newly opened RV park centrally located between Zion National Park, Bryce Canyon National Park, the north rim of the Grand Canyon, and Lake Powell'; 'BOOK NOW', 'CALL (435) 689-1908'",
+  "https://wheelinnrvpark.com/park-details/ (headless render after the Cloudflare check, 2026-12-01): 'free park-wide Wi-Fi'; 'daily, weekly, and monthly rates'; 'Daily – $35.00 per night for 30 or 50 amp', 'Weekly – $175.00 per week', 'Monthly – $500.00 per month'; 'Our park has 32 pull-thru, full hookup sites. Each site is universal, measuring 80 feet long and 20 feet wide. We offer the choice between 30 amp and 50 amp electrical hookups.'; long-term agreements 'a minimum of six months'; 'Generators prohibited within the park'; pets 'Not permitted in restrooms'; fire rings available",
+  "RV Life reviews API park 252843 (2026-12-01, camper reports): overnight stops 10/2023 ($44), 8/2024 ($25), 10/2024 ($30), 4/2025 ($21 weekly), 5/2025 ($35, site 23 pull-through) - 'Basic Parking Lot with Convenient Location'",
+  "Google Maps (gm.py, 2026-12-01): 'Wheel Inn RV Park', 295 West Pratt St, Fredonia - 4.2 (102 reviews), +1 435-689-1908, pin 36.94468,-112.53383 (~90 m from stored)",
+  "audit/price_research/gateways.py 36.9455,-112.5335: nearest gateway Zion NP 44 km (outside 40 km) - price under the gate anyway"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "checked": "2026", "note": "$35 a night for 30 or 50 A; $175 a week, $500 a month."},
+   "source": "https://wheelinnrvpark.com/park-details/ ('Daily – $35.00 per night for 30 or 50 amp', 'Weekly – $175.00 per week', 'Monthly – $500.00 per month'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://wheelinnrvpark.com/park-details/ ('32 pull-thru, full hookup sites', 'the choice between 30 amp and 50 amp electrical hookups'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 32, "pull_through": true, "max_rig_ft": 80},
+   "source": "https://wheelinnrvpark.com/park-details/ ('Our park has 32 pull-thru, full hookup sites. Each site is universal, measuring 80 feet long and 20 feet wide.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"wifi": true},
+   "source": "https://wheelinnrvpark.com/park-details/ ('free park-wide Wi-Fi'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator"},
+   "source": "https://wheelinnrvpark.com/ + /park-details/ ('BOOK NOW' buttons; 'CALL (435) 689-1908'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Small, plain RV park on US-89A in Fredonia, 7 mi south of Kanab, UT - a base for Zion, Bryce, the Grand Canyon North Rim and Lake Powell. Gravel pull-throughs; generators not allowed. Some longer-term sites too. --Claude",
+ "summary": "Operator site read (Cloudflare passed in headless): $35 a night 30/50 A, weekly $175, monthly $500; 32 full-hookup pull-throughs, 80 x 20 ft; free Wi-Fi; Book Now + phone. Pool/playground/clubhouse/laundry in the stored note are not on the operator's pages (dropped from note). Google 4.2/102.",
+ "flags": [
+  "NOTE: the stored note's 'pool, playground, laundry, clubhouse' appear on none of the operator's pages read (home, park-details) - dropped from the note; stored facilities.laundry (derived from that note) left unsourced. Camper reports call it a 'Basic Parking Lot'.",
+  "BOOKING PLATFORM: the 'BOOK NOW' engine was not identified (button target not captured in the rendered text) - written as operator; confirm if needed.",
+  "LONG STAY: daily/weekly/monthly rates; long-term agreements are a separate 'Alternative Sites' option (six-month minimum). Camper reports 2023-2025 are overnight stops. Ordinary transient park; not age-restricted on what was read.",
+  "Name/phone/website match. Pin OK (~90 m from Google). Not waterfront confirmed (in-town lot)."
+ ]
+}

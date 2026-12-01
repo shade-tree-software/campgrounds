@@ -1,0 +1,54 @@
+{
+ "id": 11405,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10085626 (200, 2026-12-01): Overview 'located along the eastern portion of Lake Mead in Arizona. It’s open year-round and features paved sites that can accommodate tents or RVs'; Facilities 'Paved roads lead to each site, and the sites are asphalt. There are multiple water spigots and restrooms ... The restrooms have sinks and toilets. There are no showers. ... An RV dump station and water refill station are located near the entrance'; notice 'Lake Mead NRA does require an entrance fee in addition to camping fees'; 'Reservations are required for all sites through this reservation system and can be made the same day as arrival. Cash is not accepted'; 'The campground can accommodate RVs, but there are no hookups.'; 'Camping is limited to 30 days in any developed campground'; facility_rules maxStay 30; phone 702-293-8906; no RV length posted",
+  "https://www.recreation.gov/api/camps/campgrounds/10085626/rates (200, 2026-12-01): STANDARD NONELECTRIC $20 a night, 2026-01-01..12-31 (same 2022-2026)",
+  "recreation.gov public campsite search, asset 10085626 (catx.py, 2026-12-01): 69 sites, all STANDARD NONELECTRIC Overnight reservable; 57 permit RV/Trailer/Tent/Car, 12 Car/Tent only; no Max Vehicle Length on any site",
+  "recreation.gov availability, 10085626 (2026-12-01): December 2026 - May 2027 open for booking, June 2027 'NYR' from mid-month, July 2027 all NYR - a ~6-month rolling window",
+  "https://www.nps.gov/places/temple-bar.htm (200, 2026-12-01): amenities list Toilet - Flush, Water - Drinking/Potable, Dump Station; 'RV's may park in any NPS campsite; however, there are no hookups.' https://www.nps.gov/lake/planyourvisit/campgrounds.htm: concession full-hookup RV sites at Temple Bar are booked with the concessioner. No RV length limit on either NPS page. NPS campgrounds API answered OVER_RATE_LIMIT (unread)",
+  "https://www.nps.gov/lake/planyourvisit/fees.htm (200, 2026-12-01): 'Private Vehicle $25.00 Admits a private non-commercial vehicle for 1-7 days.'",
+  "Esri World_Imagery (1.8 km frame) + USGS EPQS 3DEP (2026-12-01): the campground is the tree-shaded loops running ~550 m south from the stored pin; north tip 36.0313,-114.3250 = 395.7 m; toward the marina 36.0352,-114.3218 = 370.4 m (below Lake Mead full pool 1,229 ft = 374.6 m) - the full-pool line is ~400-500 m from the nearest loop, with the concession RV park and marina lot between"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026", "entrance": {"resident": 25, "nonresident": 25, "per": "vehicle_stay", "name": "Lake Mead NRA private vehicle pass (1-7 days)"}, "note": "$20 a night for every site (2026). The Lake Mead NRA entrance fee ($25 a private vehicle for 1-7 days) is charged on top of camping."},
+   "source": "recreation.gov 10085626 rates (STANDARD NONELECTRIC $20, 2026) + notice ('Lake Mead NRA does require an entrance fee in addition to camping fees') + https://www.nps.gov/lake/planyourvisit/fees.htm ('Private Vehicle $25.00 Admits a private non-commercial vehicle for 1-7 days.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov 10085626 notice ('The campground can accommodate RVs, but there are no hookups.') + catalog (69 STANDARD NONELECTRIC), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 69},
+   "source": "recreation.gov public campsite search, asset 10085626 (69 sites; 57 permit RV/Trailer), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"potable_water": true, "dump": true, "flush_toilets": true, "showers": false},
+   "source": "recreation.gov 10085626 ('multiple water spigots and restrooms', 'There are no showers.', 'An RV dump station and water refill station are located near the entrance') + https://www.nps.gov/places/temple-bar.htm ('Toilet - Flush'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "recreation.gov 10085626 ('It’s open year-round'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/10085626", "fcfs": "never", "window_opens_days": 180, "max_stay_nights": 30, "note": "Every site must be reserved on recreation.gov, same-day bookings included; no cash on site."},
+   "source": "recreation.gov 10085626 ('Reservations are required for all sites through this reservation system and can be made the same day as arrival. Cash is not accepted'; maxStay 30) + availability calendar (open through May 2027, NYR from June 2027), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "NPS campground at Temple Bar on the Arizona side of eastern Lake Mead, about 90 minutes from Kingman or Las Vegas: paved sites shaded by palms, oleanders and cottonwoods, with tables and fire pits or grills; 12 of the sites are tent-only. Summer highs pass 100F June-August. The marina's separate concession RV park with full hookups books with the concessioner. --Claude",
+ "summary": "rec.gov + NPS read: $20 every site 2026, no hookups, 69 sites (57 RV-permitted; stored 71), water/flush restrooms/dump, no showers, year-round, reservation-only on rec.gov (same day OK), 6-month window, 30-night limit, $25 NRA vehicle pass on top. No RV length posted anywhere. Not waterfront confirmed (full pool ~400-500 m).",
+ "flags": [
+  "RV LENGTH: no RV/combined length limit is posted for Temple Bar on rec.gov, the NPS place page or the Lake Mead campgrounds page (and no per-site Max Vehicle Length in the catalog); 57 of 69 sites permit RV/Trailer, paved, asphalt pads. The NPS campgrounds API was rate-limited (unread).",
+  "SITES: stored 71 (note prose) -> 69 from the rec.gov catalog; 12 are Car/Tent only.",
+  "WATERFRONT: not waterfront confirmed. Lake Mead full pool 1,229 ft (374.6 m): the nearest loop (north tip 36.0313,-114.3250, 395.7 m) is ~400-500 m from the full-pool line (36.0352,-114.3218 is 370.4 m), with the concession RV park and marina between. Today's water is ~1 km off.",
+  "PIN: stored 36.03170,-114.32525 sits at the north tip/entrance of the loops; campground centroid ~36.0294,-114.3248 (~260 m S) - optional re-pin.",
+  "PHONE: '' -> '702-293-8906' (recreation.gov facility phone, 'For facility specific information, please call (702) 293-8906'). Websites OK (rec.gov 10085626 + nps.gov/places/temple-bar.htm)."
+ ]
+}

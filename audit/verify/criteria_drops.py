@@ -833,6 +833,7 @@ DROPS = {
     14824: ("2026-12-01", "age-restricted 55+ park", "p3-748, read 2026-12-01: operator FAQ 'Is Sunridge RV Park a 55+ park? Yes. Sunridge RV Park is an active 55 plus community, as are all five RV parks run by Sampson Enterprises'"),
     11497: ("2026-12-01", "borderline price with a mediocre review score and a placeholder website (AWH 2026-10-31 borderline rule)", "p3-748, read 2026-12-01: stampederv.org 'Website coming soon' (ResNexus/CampLife links only); CampLife Oct 2026 $47.95-49.95 before tax, no rate quoted Dec 2026 on; camper reports $52 (11/2026) and $55 (9/2026); Google exactly 4.0 from 281; no gateway, not a GS Park"),
     11569: ("2026-12-01", "snowbird dry-camp park with no website or booking channel (Facebook only; long-stay test 2 fails, same as Norma's 11527)", "p3-748, read 2026-12-01: own pages login-walled (Facebook intro 'Our guest use solar/generators', sites.google.com login), Wayback 2020/2022 only ('A Community: Retired and Semi-retired'); rate only from a January 2025 Campendium report ($25); Google 4.5 from 32"),
+    11479: ("2026-12-01", "Google rating under 4.0 with 25+ reviews; recent camper reports of disrepair", "p3-749, read 2026-12-01: Google Maps 3.8 from 132; RV Life 10/2026 'Park in Disrepair ... very unkempt', 10/2026 'Gone downhill, the pits ... weeds 2 ft high', 7/2026 pool no longer available to campers; $40/$50 + tax"),
 }
 
 if __name__ == "__main__":

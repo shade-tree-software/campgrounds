@@ -1,0 +1,44 @@
+{
+ "id": 11449,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://the-rvpark.com/rates/ (200, 2026-12-01): 'Please note that tent camping is not allowed.'; 'Full 30/50 amp Daily $52.00 /Weekly $312.00 Book online now!'; 'Dump Station: Fee: $10.00'; 'Full Hookups', 'Laundry Rooms', 'Wifi', 'Pick your site!'; 'Dry Camp Daily $30.00 /Weekly$180'",
+  "https://the-rvpark.com/services/ (200, 2026-12-01): 'Full hookups are available. Sites are $52.00 per night or $312.00 per week. Pricing is subject to change and may vary for special events.'",
+  "https://the-rvpark.com/about-us/ (200, 2026-12-01): 'an accessible, all-ages, horse and pet-friendly park ... two separate dog parks, sundries, laundry facilities, a new RV Office and shower building ... WIFI, dump stations, parts, supplies, and propane'; https://the-rvpark.com/welcome/: 'The Southwestern Fair Commission, Inc Management Team'; events on the fairgrounds around the park; https://the-rvpark.com/hours/: office 9-5 daily, 520-762-8579",
+  "Booking engine linked from every page: https://pima.bookmysites.com/reservations/checkout-availability (curl: JS shell with Cloudflare Turnstile; headless render 2026-12-01: 'Sorry This page is not available right now!') - availability unread",
+  "RV Life reviews API park 3422 (2026-12-01, camper reports): overnight stays 2/2026 ($47 Good Sam, '30 amp sites were not open due to recent event'), 3/2026 ($50, $52, $70), 8/2026 ($52, back-in full hookup, 'Drive up self service') - ordinary nights outside the fair",
+  "Google Maps (gm.py, 2026-12-01): 'The RV Park at the Pima County Fair', 11300 S Houghton Rd, Tucson - 4.3 (504 reviews), +1 520-762-8579, pin 32.04575,-110.78294"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 52, "currency": "USD", "checked": "2026", "note": "Dry camp $30 a night ($180 a week); full hookup 30/50 A $52 a night ($312 a week). Dump station $10. Prices may change for special events."},
+   "source": "https://the-rvpark.com/rates/ ('Full 30/50 amp Daily $52.00 /Weekly $312.00'; 'Dry Camp Daily $30.00 /Weekly$180'; 'Dump Station: Fee: $10.00') + /services/ ('may vary for special events'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://the-rvpark.com/rates/ ('Full 30/50 amp'; 'Full Hookups') + /services/ ('Full hookups are available'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"dump": true, "showers": true, "laundry": true, "wifi": true},
+   "source": "https://the-rvpark.com/about-us/ ('a new RV Office and shower building', 'laundry facilities', 'WIFI, dump stations') + /rates/, read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://pima.bookmysites.com/reservations/checkout-availability", "fcfs": null},
+   "source": "https://the-rvpark.com/rates/ ('Book online now!', 'Pick your site!' -> pima.bookmysites.com), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "RV park on the Pima County Fairgrounds southeast of Tucson (Houghton Rd off I-10), run by the Southwestern Fair Commission on county land: gravel sites with little shade, big-rig and rally friendly, horse- and pet-friendly with two dog parks. No tents. Fairground events can fill or shut parts of the park and change prices, notably around the spring fair. --Claude",
+ "summary": "Operator site read: daily $52 full hookup 30/50 A, dry camp $30, weekly rates, online booking (bookmysites), showers/laundry/dump/Wi-Fi - fees/hookups/facilities/booking written manual. Stored sewer false and FCFS-only corrected. Ordinary nights shown by 2026 camper reports. Google 4.3/504.",
+ "flags": [
+  "FAIRGROUNDS TEST: passes - the RV park posts ordinary daily and weekly rates and an online booking engine, and RV Life camper reports show plain overnight stays in Feb, Mar and Aug 2026 outside the fair. The engine itself was unavailable to the headless browser ('This page is not available right now!'), so no availability was read.",
+  "HOOKUPS: stored sewer false (derived from the old note 'no sewer at site') -> true: the operator says 'Full 30/50 amp' and 'Full hookups are available'; camper reports list sewer yes.",
+  "BOOKING: stored reservable false / fcfs always (derived) -> reservable true, platform operator (pima.bookmysites.com, 'Book online now!'); fcfs cleared (not stated).",
+  "FEES: stored $52/$52 -> low $30 (dry-camp RV site, tents not allowed) / high $52 (full hookup). Local - no price gate.",
+  "OWNERSHIP: county fairgrounds run by the Southwestern Fair Commission, Inc. (the management named on the site) - kept local per the fair-association and county-concession precedents.",
+  "PHONE: '' -> '520-762-8579' (operator site and Google). Website OK. Pin OK (Google 32.04575,-110.78294, ~140 m). Not waterfront confirmed."
+ ]
+}

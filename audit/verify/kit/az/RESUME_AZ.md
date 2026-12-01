@@ -26,7 +26,7 @@ Apply its hand-back:
 6. `git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/ut` (never batches/*.json, gitignored), commit on master with the session trailers, `rm -rf $S/p3-NNN $S/p3-NNN_* $S/post_p3-NNN.py`. Push/deploy (`./deploy-to-pa.sh`) only when AWH asks.
 
 ## RESUME HERE
-Next id 15817. NEXT: batch p3-749.
+Next id 15817. NEXT: batch p3-750.
 Batches applied:
 - p3-728 (2026-11-30, first AZ batch): 9 applied, 2 drops (11403 Bartlett Flat open-beach sand camping; 11579 Cedar Creek Horse Camp no live presence + pens among rigs); 11577 renamed Dreamers RV Park (ATV caveat); 11471 Buckeye Equestrian kept (barns separate, ask logged); pins 11409 (290 m), 11330 (360 m), 11471 (640 m); phones 11398/11365; AZ lead 1 Arivaca RV Retreat.
 - p3-729 (2026-11-30): 9 applied, 2 drops (11581 La-Z-Daze Google 3.8/114 + no presence; 11344 Kofa Palm Canyon Road high-clearance on refuge map); 11578 lakefront->lakeview; 11462 Estrella temporarily_closed (new campground ~March 2027); dispersed 11342/11407 confirmed on MVUMs, 11347 Dome Rock on BLM La Posa maps; phones 11347/11385/11407/11462; websites 11347/11407/11342/11578; AZ lead 2 Wickenburg Community Center RV.
@@ -49,3 +49,4 @@ Batches applied:
 - p3-746 (2026-12-01): 9 applied, 2 drops (14827 OG RV 55+ / site dead, no result file; 11527 Norma's long-stay no website); 11414 + 11399 view -> not waterfront; 11378 moved to Apache-Sitgreaves + rec.gov; phones 11414/11378/11399; websites 11378/11464.
 - p3-747 (2026-12-01): 5 applied, 6 drops (11570 Pattie's long-stay no rate; 11521 Prospectors 3.9; 11580 Yuma River 3.0; 14861 Riverside 55+; 11400 Riggs Flat high-clearance/22 ft; 11505 Quartzsite RV peak price); website 11540; asks logged for 11400/11505.
 - p3-748 (2026-12-01): 7 applied, 4 drops (11535 Snowbird RV 3.9; 14824 Sun Ridge 55+; 11497 Stampede borderline; 11569 Snowbird West Facebook-only, no result file); phone 15402; website 11472; 14826 55+ claim removed (unsupported).
+- p3-749 (2026-12-01): 10 applied, 1 drop (11479 Tombstone Territories 3.8/132); 11354 Tortilla temporarily closed + pin 850 m; pin 11405 260 m; phones 11565/11405/11449/11354/11349; website 14817.
