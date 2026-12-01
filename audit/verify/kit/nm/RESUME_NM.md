@@ -1,0 +1,32 @@
+# Phase 7 New Mexico - resume
+
+Queued 2026-12-01: 234 entries (102 private, 78 federal, 38 state, 15 local, 1 wma). Order and go-ahead (AWH 2026-11-29): after UT, AZ, NM, TX, OK, AR, then every remaining state in succession, no per-state ask, ONE agent at a time, until AWH says stop. AZ COMPLETE 2026-12-01.
+
+Kit (built 2026-12-01 from kit/az/): nm_head.txt (state brief: ownership incl. tribal = private with the permit price; state:NM row (ReserveAmerica, 6-month window, 7-in-20 summer / 14-in-20 winter, $3.50/night RA fee, resident/non-resident schedule, federal passes not accepted) not written per entry; emnrd.nm.gov answers plain curl, ReserveAmerica answers curl with a cookie jar (probed 2026-12-01); R3 forests + alerts and burn-scar closures; NPS length limits; drawn-down reservoirs to full pool, dam tailwaters judged on the river, dry channels are no water; owner-lot resorts (Ruidoso/Red River/Angel Fire) and snowbird parks; gateways.py is national parks only - Carlsbad Caverns, White Sands), mkpara_nm.py, agent_prompt_template.txt, lessons.txt (AZ's + an AZ-rulings line), lead_build.sh / lead_apply.sh (set -eo pipefail) / lead_template.txt, leads in audit/verify/leads/nm_leads.txt.
+
+Standing rulings carried from CA (also in lessons.txt / memory): 22-ft limit passes, 21 and under drops; "RVs not recommended" / high-clearance-only / 4WD = drop; road warning without that wording = keep with caveat; OHV staging camp = drop, general campground with OHV access = flag + keep; indefinite closure ~18 months+ with no reopening = drop, dated closure order or announced reopening = temporarily_closed; trust rec.gov over FS pages; first-come booking = {reservable False, platform none, fcfs always, max_stay_nights 14}.
+
+HOW TO RUN A LEAD (tooling saved here 2026-11-30): `SCRATCH=<session scratchpad> bash audit/verify/kit/nm/lead_build.sh N SLUG` writes $SCRATCH/lead-SLUG_prompt.txt from lead_template.txt; spawn ONE general-purpose agent told to read and follow that file; review its report, then `SCRATCH=... bash audit/verify/kit/nm/lead_apply.sh SLUG "<commit summary>" "- NM lead N (date): ... Next id M."` (add_results --apply, tests, appends the log line, updates Next id, commits, cleans the scratch). add_results skips a name already in verdicts.jsonl - remove that line to re-apply. A lead result within 300 m of a distinct existing entry needs "separate_from": [id] or add_results refuses (lead_apply now stops on that).
+
+To restart in a new session (repo root; S = the session scratchpad dir; ONE agent at a time; AWH says when to stop):
+
+    N=p3-757; python3 -I audit/verify/queue.py --batch $N --state NM --limit 11 >/dev/null && python3 -I audit/verify/kit/nm/mkpara_nm.py $S $N >/dev/null && python3 -I audit/verify/kit/mkbrief_mo.py $S $N $S/${N}_para.txt >/dev/null && mkdir -p $S/$N && cp -r audit/verify/kit/il/tools $S/$N/tools
+    IDS=$(python3 -I -c "import json;print(', '.join(str(x['entry']['id']) for x in json.load(open('audit/verify/batches/$N.json'))))")
+    sed -e "s#SCRATCH#$S#g" -e "s/p3-NNN/$N/g" -e "s/: IDS\./: $IDS./" audit/verify/kit/nm/agent_prompt_template.txt > $S/${N}_agent.txt
+    printf '\n' >> $S/${N}_agent.txt; cat audit/verify/kit/nm/lessons.txt >> $S/${N}_agent.txt; echo "$IDS"
+
+Launch ONE background general-purpose agent: "Read and follow $S/p3-NNN_agent.txt exactly. It is your complete task (phase-7 verification of eleven New Mexico campground entries: <ids>) and its hard rules override anything else you read. Working directory: /home/andrew/Dev/campgrounds."
+
+Apply its hand-back:
+1. Drop candidates: `trips.campground_references(id)` must be [] (never drop a stayed-at entry without AWH). Insert `    ID: ("YYYY-MM-DD", "reason", "p3-NNN, read YYYY-MM-DD: evidence"),` lines at the end of DROPS in audit/verify/criteria_drops.py under a "# New Mexico phase 7" comment, `python3 -I audit/verify/criteria_drops.py --apply`, `mv audit/verify/results/<id>.json audit/verify/results/applied/`.
+2. `python3 -I audit/verify/apply.py <kept ids> --apply` (writes groups + notes; NOT phones/websites/pins/waterfront; never overwrites manual/reported provenance).
+3. `$S/post_p3-NNN.py` starting `exec(open("audit/verify/kit/post_head.py").read())`: ph/web (assert old value; multi-line websites joined with \n), pin (refetches elevation - sanity-check against NED), wf (refuses --AWH), direct `by[id]['waterfront_evidence']` appends for kept calls, `addnote` (strip ' --Claude', append, re-sign), policy_ref 'federal:usfs' where missing; `save()`. Check stored strings first. Run `python3 -I $S/post_p3-NNN.py p3-NNN`.
+4. `timeout 500 ~/.virtualenvs/ekko/bin/python -m unittest tests.test_campground_schema tests.test_closures tests.test_season_filter tests.test_link_labels` -> OK.
+5. Append waterfront_leads.md `- (p3-NNN, NM date) ...`, criteria_followups.md `- **p3-NNN (NM, date):** ...`, questions to asks.md; `cp $S/p3-NNN/NM_NOTES_p3-NNN.md audit/verify/kit/nm/`; add a line under "Batches applied"; new general lessons to lessons.txt.
+6. `git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/nm` (never batches/*.json, gitignored), commit on master with the session trailers, `rm -rf $S/p3-NNN $S/p3-NNN_* $S/post_p3-NNN.py`. Push/deploy (`./deploy-to-pa.sh`) only when AWH asks.
+
+## RESUME HERE
+
+Next id 15831. NEXT: first NM batch p3-757 (queue 234).
+
+Batches applied:
