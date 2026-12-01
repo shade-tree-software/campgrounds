@@ -1,0 +1,12 @@
+# p3-769 notes
+- 8127 Clovis Point: done ($37.69/$40, GS engine only sites 26-28 nightly, primarily long term flag, G 4.7/81)
+- 8110 Clovis RV Park: done ($45/50, website dead -> squarespace, temp-housing leaning, G 4.7/123)
+- 8159 Clovis RV Ranch: done - DROP CANDIDATE long-stay test 2 (no rate, 'long-term RV enthusiasts', email to inquire), G 4.6/74
+- 7987 Cochiti: done ($15/20, 80 sites, season 03-01..11-30, phone 505-465-2557, Ringtail lakeview lead)
+- 7962 Conchas: done (lakeview confirmed, pin move 2.2 km to North Area, high 35, electric 50, 74 sites, 57 ft)
+- 8157 Continental Divide: done; DROP CANDIDATE Google 3.8/54; phone ''->575-519-4266
+- 8047 Coronado: done (season year_round added, not waterfront confirmed)
+- 8086 Dancing Eagle: done (pin move 260 m, showers off-site, $18)
+- 14703 Eagle Rock: done ($40, 47 lots, 50A full, request form, weekly conflict)
+- 7998 Echo: done (FCFS, 8 sites, 30 ft, $20/35, website FS link updated)
+- 14700 Edgington: done (Firefly captcha -> no price; booking -> operator Firefly)

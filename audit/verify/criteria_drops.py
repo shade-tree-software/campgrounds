@@ -861,6 +861,8 @@ DROPS = {
     8004: ("2026-12-01", "horse sites interspersed in the general loops (AWH 2026-11-12)", "p3-761, read 2026-12-01: rec.gov 'includes eleven horse sites ... Horse corrals and water troughs are available in the campground'; FS 'Horse corrals are available at eleven campsites.' Equestrian sites Loop A 001, 004 and Loop B 012, 014-016, 018, 019, 023-025 - mixed into both loops, no separate horse camp"),
     8111: ("2026-12-01", "no live web presence and no current price (private)", "p3-764, read 2026-12-01: moonflowermeadow.com 404 (curl, full UA, headless); RoverPass page redirects to the San Patricio city list; Google 'Temporarily closed' 4.6/21, newest review ~2 years old; last rate $45 (Wayback Apr 2024); last Wayback capture 2025-12-16"),
     8104: ("2026-12-01", "Google reviews under 4.0 (private)", "p3-768, read Google 2026-12-01: 3.7 stars / 117 reviews; operator site also says no tents, no wifi, markets to long-term residents"),
+    8157: ("2026-12-01", "Google reviews under 4.0 (private)", "p3-769, read Google 2026-12-01: 3.8 stars / 54 reviews; also sells weekly/monthly and long-term tiny-home parking"),
+    8159: ("2026-12-01", "long-stay park (test 2: no nightly rate, no booking site)", "p3-769, read clovisrvranch site 2026-12-01: 'serene environment for long-term RV enthusiasts', '$100 deposit for monthly guests', 'inquire about spaces available please send us an email'; no rate on any page, no engine"),
 }
 
 if __name__ == "__main__":

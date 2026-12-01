@@ -1,0 +1,78 @@
+{
+ "id": 8127,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://clovispointrv.com/ (plain curl, 2026-12-01): 'Monthly rate is $350 plus electric - Nightly rate is $40 - Weekly rate is $180'; 'We are a GoodSam Park and proud partners with Open Roads. Whether you're here for a month or just passing through'; 'All of our spots are pull through spaces, roughly 120 ft long, and are full hook-ups with 20/30/50 amp connections, water hookups and sewer'; 'Our park is primarily long term so we do not keep office hours.'; '961 Curry Rd H, Clovis, NM 88101 **Google Maps does seem to struggle with our address'; Book Now -> reserve.campgroundreservations.com/search_sites?gs_campground_id=202222231",
+  "https://clovispointrv.com/clovis-point-rv-horse-stables/ (About Us, plain curl, 2026-12-01): 'All 72 parking spots are \"pull through\". All lots 4 times larger than standard size. All lots have 50, 30, and 20 amp hookups ... Fiber optic (12 lots) and fast, safe, secure 5G WiFi.'; 'Fire pits, picnic tables, dog runs, laundry mat and showers. Quiet hours enforced. $40.00 per night. Group Rates available. Military Discount.'; 'We have 34 horse stalls, both covered and open.'",
+  "https://clovispointrv.com/amenities/ (plain curl, 2026-12-01): '30/50amp, 20amp electrical connections'; 'Showers/Laundry Facilities'; 'ALL Pull-thru'; 'GOOD SAM Discount'; 'Military Discount & Group Discounts'",
+  "https://clovispointrv.com/contact/ (plain curl, 2026-12-01): phone 575-760-4180; '961 CR H, Clovis, NM 88101 (East side of Humphreys Rd.. around the curve)'; GPS 34.39922, -103.16113",
+  "https://api.campgroundreservations.com/graphql (Good Sam booking engine behind the Book Now button, public guestReservationSites query, 2 adults, 23-ft motorhome, 2026-12-01): one night 2026-12-08, 2026-12-19, 2026-12-29 and 2027-03-09 each offers only sites 26, 27, 28 ('Pull Through Full Hookup', 120 ft, 20/30/50A, water, sewer) at daily_rate $37.69, total $40.49 with tax; working dates 2026-01-01..2026-12-31, open_now true; policy: 'NO TENTS', 'There is a requirement of 10 years or newer for the camping unit ... Any unit older than 10 years must be approved by management', 'Go-carts, stand-up electric scooters, and ATV's, are not allowed'",
+  "Google Maps (headless browser, gm.py, 2026-12-01): Clovis Point RV Park 4.7 stars, 81 reviews, 961 Humphrey Rd, Clovis, NM 88101, phone 575-760-4180, point 34.39975,-103.16051",
+  "Esri World_Imagery (satpts.py, 2026-12-01): Clovis Point's RV lot lies east of the office between ~-103.1600 and -103.1570; Clovis RV Ranch's rows sit west of Humphrey Rd ~230 m SW"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 37.69,
+    "nightly_high": 37.69,
+    "currency": "USD",
+    "checked": "2026-12",
+    "note": "$40 a night posted ($37.69 before tax on the booking engine); weekly $180, monthly $350 plus electric."
+   },
+   "source": "https://clovispointrv.com/ ('Nightly rate is $40 - Weekly rate is $180 - Monthly rate is $350 plus electric') + Good Sam engine reserve.campgroundreservations.com gs_campground_id=202222231 (one night 2026-12-08: daily_rate $37.69, total $40.49), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://clovispointrv.com/ ('full hook-ups with 20/30/50 amp connections, water hookups and sewer'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 72,
+    "pull_through": true
+   },
+   "source": "https://clovispointrv.com/clovis-point-rv-horse-stables/ ('All 72 parking spots are \"pull through\"'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "laundry": true,
+    "wifi": true
+   },
+   "source": "https://clovispointrv.com/amenities/ ('Showers/Laundry Facilities'; 'Safe Wifi through out the park'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://reserve.campgroundreservations.com/search_sites?gs_campground_id=202222231",
+    "note": "Books online on the Good Sam reservation engine or by phone; no office hours (mostly long-term park)."
+   },
+   "source": "https://clovispointrv.com/ (Book Now -> reserve.campgroundreservations.com; 'Our park is primarily long term so we do not keep office hours') + engine query 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {
+    "good_sam": true,
+    "military": true
+   },
+   "source": "https://clovispointrv.com/ ('We are a GoodSam Park') + https://clovispointrv.com/amenities/ ('GOOD SAM Discount'; 'Military Discount & Group Discounts'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Big-lot RV park on the east edge of Clovis near Clovis Community College (961 CR H, on the east side of Humphrey Rd around the curve - map apps struggle with the address); every site a very long pull-through, 34 horse stalls for rent, playground, dog park, fire pits. No tents; rigs must be 10 years old or newer unless management approves. Mostly long-term: the operator calls the park 'primarily long term', and only about 3 of its 72 sites showed for nightly booking online. --Claude",
+ "summary": "Operator site + Good Sam engine read: $40 posted / $37.69 before tax on the engine (weekly $180, monthly $350+E), 72 pull-throughs 20/30/50A FHU, showers/laundry/wifi, GS + military confirmed; booking platform operator (GS engine) added; LONG-STAY concern: 'primarily long term', only sites 26-28 offered online on four dates (3 of 72); Google 4.7/81.",
+ "flags": [
+  "LONG-STAY (reviewer): operator: 'Our park is primarily long term so we do not keep office hours.' and leads its home page with 'take advantage of our monthly rates'. The Good Sam engine offered only sites 26, 27 and 28 for one night on 2026-12-08, 2026-12-19, 2026-12-29 and 2027-03-09 - 3 of 72 sites (~4%, under 1 in 10: test 4 borderline/fails on occupancy). A nightly rate IS posted ($40) and the engine sells single nights (test 2 passes); no lots sold, no age rule, no seasonal-preferred wording. Possible drop candidate on test 4 if the reviewer reads the engine as the nightly share; otherwise keep with the mostly-long-term note written.",
+  "PRIVATE GATES: $37.69 before tax ($40 posted) passes the price gate; Good Sam Park (operator states it). Presence: operator site + engine + phone; Google Maps 4.7 stars / 81 reviews, phone 575-760-4180.",
+  "RIG RULE: engine policy 'requirement of 10 years or newer for the camping unit' - a 2023 rig passes until 2033; added to the note. 'NO TENTS'.",
+  "PHONE 575-760-4180 and WEBSITE https://clovispointrv.com/ confirmed. PIN: stored 34.39922,-103.16109 (= the contact page's GPS) sits on Humphrey Rd at the entrance; Esri imagery shows the pull-through rows ~240 m east, centroid ~34.3995,-103.1585 (just under the 250 m line - optional move). The separate Clovis RV Ranch (8159) is ~230 m SW across the road (own rows west of Humphrey Rd) - distinct parks. Not waterfront kept (town edge)."
+ ]
+}

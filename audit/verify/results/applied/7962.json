@@ -1,0 +1,65 @@
+{
+ "id": 7962,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/conchas-lake-state-park/ (200, read 2026-12-01): 'Park Elevation 4,253 ft'; 'Online Reservation Sites : 24 W + E Sites (30 amp) / 7 Developed sites with water near by / 16 W hookup Sites / 1 RV Dump Station / Non-Reservation Sites: 9 W + E Sites (30 amp) / 17 W hookup Sites / 1 Handicap Site / Primitive Camping: Estimate of 500 total primitive campsites along Cove Shoreline and Central Shoreline'; 'Restrooms with water', 'Showers', 'Vault Toilets'; 501 Bell Ranch Road; 575-868-2270",
+  "https://www.emnrd.nm.gov/wp-content/uploads/sites/7/Conchas-Lake_Map_Park_2023.pdf (park map 8/2012): Bell Point, North Area and Cove campgrounds on the north shore ~1-2 miles north of the Army Corps of Engineers offices; Central Recreation Area at the south end",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/{Closure,Restriction,Announcement,BoatingCondition}/Index (read 2026-12-01): no Conchas closure or restriction; Announcement (since 8/16/2022): north-area ramp open, 'Lake levels are very low'; BoatingCondition: 'Elevation 4,184.240 ... Last Updated 11/23/2026'",
+  "https://newmexicostateparks.reserveamerica.com/camping/conchas-lake/r/campgroundDetails.do?contractCode=NM&parkId=430007 (curl with cookie jar, 2026-12-01): 'Status: Open year round'; Stage II Fire Restrictions alert; loops BELL POINT ELECTRIC, COVE CAMPGROUND NON-ELECTRIC, NORTH CAMPGROUND ELECTRIC, NORTH CAMPGROUND NON-ELECTRIC + 2 primitive areas (70 units); Season Schedule Walk In Sep 16 2026-Apr 30 2027, Peak May 01-Sep 15 2027; amenities Dump Station, Marina, Modern Restrooms, Showers; GPS 35.39694,-104.18167",
+  "newmexicostateparks.reserveamerica.com campsiteDetails.do for all 70 units (curl, 2026-12-01): N3 'Electricity Hookup: 50', 'MAXIMUM VEHICLE LENGTH 57 FEET 50 AMP ELECTRICAL SERVICE ... GRAVEL PAD ... 250 YARDS TO LAKE, PULL THRU SITE, LAKE VIEW'; North electric N3/N6/N7/N9-N12 50 A; Bell Point B-5, B-10..B-33 'Electricity Hookup: 20/30' and '50 YARDS TO LAKE'; B-06/07/09 30 A; max vehicle length 57 ft on 26 units, 50 on 8",
+  "audit/state_park_fees/nm_booking_rates_2026-10-12.jsonl (ReserveAmerica quotes for 2027-06-15, read 2026-10-12): non-electric $15 ($20 non-res), water $20 ($25), water+electric $30 ($35), primitive areas $10 ($15)",
+  "Esri World_Imagery (3,200 m, 1,000 m and 360 m frames, 2026-12-01) + USGS EPQS 3DEP: developed loops on the north shore - Bell Point ~35.4294,-104.1922, North Area ~35.4268,-104.1920, Cove ~35.4211,-104.1916; the stored pin 35.40710,-104.19250 is the Corps office complex just north of the dam. Lidar water surface 4,197 ft; Bell Point outer pads 4,228-4,234 ft ~15-20 m back on a rock rim; the nearest North Area shelter (35.42635,-104.19412) 4,222 ft, ~28 m from the bank (4,197-4,200 ft). Normal lake level 4,200 ft (Wikipedia, secondary)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 15,
+    "nightly_high": 35,
+    "currency": "USD",
+    "checked": "2026-12",
+    "note": "Water-only sites $20 and water-and-electric sites $30 for residents ($25/$35 non-residents); shoreline primitive areas $10 ($15)."
+   },
+   "source": "newmexicostateparks.reserveamerica.com parkId 430007 per-site quotes for 2027-06-15 (nm_booking_rates_2026-10-12.jsonl) + live site pages read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true
+   },
+   "source": "newmexicostateparks.reserveamerica.com campsiteDetails.do?siteId=1123 (N3: 'Electricity Hookup: 50', '50 AMP ELECTRICAL SERVICE'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 74,
+    "max_rig_ft": 57,
+    "pull_through": true
+   },
+   "source": "emnrd park page (24+7+16 reservable, 9+17+1 non-reservation developed sites) + ReserveAmerica site pages ('MAXIMUM VEHICLE LENGTH 57 FEET', 'PULL THRU SITE'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "dump": true,
+    "showers": true,
+    "flush_toilets": true,
+    "vault_toilets": true,
+    "potable_water": true
+   },
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/conchas-lake-state-park/ ('1 RV Dump Station', 'Restrooms with water', 'Showers', 'Vault Toilets'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Reservoir state park on the Canadian River. The developed campgrounds are on the north shore: Bell Point (water and electric, adobe shade shelters on a rocky rim above the lake), North Area (water and electric, gravel pull-throughs) and Cove (non-electric and water-only), with a marina and boat ramp between them; hundreds of primitive shoreline sites along the Cove and Central shorelines. Lake levels have run very low. --Claude",
+ "summary": "emnrd + RA (70 site pages) read: lakeview confirmed (Bell Point/North Area on a rim 6-10 m above the water); pin is at the Corps offices, ~2.2 km S of the campgrounds -> move; fees high 15 -> 35 (non-res W+E); electric 30 -> 50 (North loop); 74 sites, max 57 ft, pull-throughs; showers/flush/vault toilets added; note rewritten.",
+ "flags": [
+  "PIN MOVE (~2.2 km): stored 35.40710,-104.19250 is the Army Corps office complex just north of the dam, not a campground. Target the North Area campground 35.4268,-104.1920 (Bell Point 35.4294,-104.1922 and Cove 35.4211,-104.1916 flank it). elevation_meters 1297 -> ~1288 (North Area pads 4,222-4,231 ft, 3DEP).",
+  "WATERFRONT lakeview CONFIRMED: Bell Point B-5, B-10..B-33 ('50 YARDS TO LAKE' on every site page - boilerplate) sit on a rock rim, outer pads 4,228-4,234 ft ~15-20 m from the lidar water (4,197 ft) - 8-10 m above a 4,200 ft normal pool; North Area N3/N6/N7/N9-N13 ('250 YARDS TO LAKE ... LAKE VIEW'); the nearest North Area shelter 35.42635,-104.19412 is 4,222 ft ~28 m from the bank - ~6 m above pool, fails the kayak test. All are nightly-reservable sites. Suggested evidence: 'p3-769 2026-12-01: Esri + 3DEP: Bell Point outer pads 4,228-4,234 ft 15-20 m from the water on a rock rim; nearest North Area shelter 4,222 ft at 28 m; pool ~4,200 ft -> lakeview.'",
+  "HOOKUPS: emnrd still says 'W + E Sites (30 amp)', but ReserveAmerica's North Area electric sites (N3, N6, N7, N9-N12) are 'Electricity Hookup: 50' / '50 AMP ELECTRICAL SERVICE' -> electric 50 written; Bell Point is 20/30.",
+  "FEES: stored nightly_high 15 was the base; high is now $35 (non-resident water+electric). The stored fees.note restated the state fee schedule and RA fee (policy row) - replaced with the per-park line.",
+  "SEASON: kept year_round with its note (RA 'Open year round'; reservable Peak May 1-Sep 15, walk-in the rest).",
+  "STATUS: RA shows a Stage II fire-restriction alert (no fires) and the state announcement says lake levels are very low (4,184.24 ft on 2026-11-23, ~16 ft below normal) - no closure.",
+  "No split: the south side is already entry 13289 (South Area Campground, USACE); the Central Recreation Area primitive shoreline is part of this park's primitive camping."
+ ]
+}

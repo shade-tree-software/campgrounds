@@ -1,0 +1,68 @@
+{
+ "id": 7998,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/carson/recreation/echo-campground (200, read 2026-12-01; page updated 2026-06-24 per the sister page): 'Site Open'; 'The campground contains eight campsites and a group shelter for up to 40 people, which is reservable online.'; 'Campsites cannot accommodate large RVs (maximum length is 30 feet).'; 'Campsites #2, #4, and #8 have pull through driveways.'; 'Overnight Use: Single Site: $20 per night / Double Site: $35 per night / Additional Vehicle Fee: $5 per vehicle per night / $50 for Group Shelter'; 'Potable water is not available at this site. The water system is currently offline and under repair. It is expected to be back online by late July 2026.'; 'Electric hookups are available at each campsite.'; restrooms yes; phone (575) 684-2489; elevation 6,620 ft",
+  "https://www.recreation.gov/api/camps/campgrounds/10212015 + /rates (rg.py, 2026-12-01): 'Echo Amphitheater'; 'eight campsites with electric hook-ups ... small and medium-sized RVs'; 'Our water system is temporarily out of service'; notice 'Water is temporarily NOT available at Echo Amphitheater'; 'A self-pay station is located at the entrance'; rules reservationCutOff 'Not Reservable'; 2026-2028 rates Single (RV ELECTRIC) $20, Double $35, Group Shelter $50; amenity Vault Toilets",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10212015 (catx.py, 2026-12-01): sites 01-08 STANDARD ELECTRIC, reservable false, 30/50 A, RV max 30 ft, pull-through 02/04/08; Group Shelter reservable; a Scan and Pay unit; May 2027 calendar: 9 units 'Not Reservable', the group shelter 'Available'",
+  "https://www.fs.usda.gov/r03/carson/recreation/abiquiu (200): lists 'Echo Campground - Site Open'"
+ ],
+ "groups": {
+  "sites": {
+   "values": {
+    "count": 8,
+    "max_rig_ft": 30,
+    "pull_through": true
+   },
+   "source": "https://www.fs.usda.gov/r03/carson/recreation/echo-campground ('eight campsites', 'maximum length is 30 feet', 'Campsites #2, #4, and #8 have pull through driveways'), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 20,
+    "nightly_high": 35,
+    "currency": "USD",
+    "checked": "2026-12",
+    "note": "$20 a single site, $35 a double site; $5 per additional vehicle."
+   },
+   "source": "https://www.fs.usda.gov/r03/carson/recreation/echo-campground (Single Site $20, Double Site $35, Additional Vehicle $5) + recreation.gov rates 10212015, read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "none",
+    "fcfs": "always"
+   },
+   "source": "recreation.gov 10212015 (sites 01-08 reservable false; calendar 'Not Reservable'; 'A self-pay station is located at the entrance') + FS page (only the group shelter 'is reservable online'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": false,
+    "sewer": false
+   },
+   "source": "recreation.gov catalog 10212015 ('Electricity Hookup 30/50' at sites 01-08) + FS 'Electric hookups are available at each campsite', read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "recreation.gov 10212015 (Vault Toilets; water system out of service) + FS page ('Potable water is not available at this site'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Small Carson National Forest campground beside US 84 below the Echo Amphitheater sandstone cliff, about 17 miles northwest of Abiquiu, with a paved trail to the amphitheater. Eight electric sites, first-come with a self-pay station; the group shelter is reservable. No drinking water while the water system is under repair - bring your own. --Claude",
+ "summary": "FS + rec.gov read: 8 electric sites (was 9), max 30 ft (was 54), first-come self-pay (was reservable on rec.gov), $20/$35 (low was 10); water off (repair slipped past its late-July 2026 target); FS website link updated.",
+ "flags": [
+  "BOOKING CHANGE: stored reservable true / recreation.gov -> first-come. rec.gov lists sites 01-08 as reservable false and the May 2027 calendar shows them 'Not Reservable'; a self-pay station at the entrance; the FS page says only 'a group shelter ... which is reservable online'.",
+  "SITES: count 9 -> 8 and max_rig_ft 54 -> 30 (FS: 'Campsites cannot accommodate large RVs (maximum length is 30 feet)'; rec.gov RV max 30). A 23-ft rig fits.",
+  "FEES: low 10 -> 20. The $10 'ScanPay 1' line in rec.gov's rate table is a non-electric scan-and-pay template, not a campsite the FS page prices; FS posts $20 single / $35 double.",
+  "WATER: still off - FS: 'expected to be back online by late July 2026', that date has passed and rec.gov still carries 'Water is temporarily NOT available'. potable_water false kept.",
+  "WEBSITE old -> new (second line): https://www.fs.usda.gov/r03/carson/recreation/abiquiu -> https://www.fs.usda.gov/r03/carson/recreation/echo-campground. FS calls it 'Echo Campground'; rec.gov 'Echo Amphitheater'.",
+  "Phone 575-684-2489 confirmed (Canjilon RD). Pin 36.35937,-106.52406 matches the FS/rec.gov point (36.359085,-106.523575) - fine. Not waterfront (desert cliff site) - no water nearby."
+ ]
+}
