@@ -809,6 +809,16 @@ DROPS = {
     11564: ("2026-12-01", "adults-only park by its own description (default ruling 7), resident-oriented", "p3-743, read 2026-12-01: rates page 'Coach Stop RV Park is an Adults Only Park'; 'long-lasting resident relationships', 'Daily, Monthly, Weekly or Yearly Lot Rentals'"),
     14852: ("2026-12-01", "age-restricted over-55 resort, mostly annual, over the price gate in winter", "p3-743, read 2026-12-01: \"We are an 'over-55' resort.\" \"Short term pull-through rentals may be approved for guests who are under 55.\"; $53 Nov-Feb, no gateway within 40 km (Phoenix 147 km)"),
     14850: ("2026-12-01", "age-restricted 55+ community, mostly seasonal", "p3-743, read 2026-12-01: operator 'Age 55+ Community \u2022 Open Oct. 1st through April 15th.'"),
+    14833: ("2026-12-01", "age-restricted adults 40+ park (adults-only parks take the 55+ rule)", "p3-744, read 2026-12-01: operator 'Adults 40+ only'; $50/$60/$75, Google 4.2 from 280"),
+    14857: ("2026-12-01", "age-restricted 55+ community selling park-model homes", "p3-744, read 2026-12-01: '55+ Community & RV Park'; Campspot guest category 'Adults (55+)'; 'Or live here year-round', 'Homes For Sale'"),
+    14822: ("2026-12-01", "age-restricted 55+, mostly seasonal", "p3-744, read 2026-12-01: 'A 55+ Park'; nightly Oct-Apr only, 'No daily rates in January'; $300 monthly vs $48 nightly; RV inspected before a space is assigned"),
+    14859: ("2026-12-01", "age-restricted 55+, over the price gate, no nightly sales", "p3-744, read 2026-12-01: '#1 RV Resort for Seniors/55+'; $75, no gateway within 40 km (Las Vegas 132 km); site pages 'Nightly N/A', contact form only, homes sold on lots"),
+    14842: ("2026-12-01", "age-restricted 55+, over the price gate", "p3-744, read 2026-12-01: 'age qualified resort (55+) and does not allow reservations with children'; $61/$72 on 2027-01-26, 10% off $54.90, no gateway"),
+    14866: ("2026-12-01", "over the price gate; age-qualified resort", "p3-744, read 2026-12-01: $60-73 a night, Good Sam 10% still over $50, no gateway within 40 km; operator 'an age qualified Encore resort'"),
+    14843: ("2026-12-01", "age-restricted 55+, over the price gate", "p3-744, read 2026-12-01: 'Minimum check-in age is 55 years.'; $63/$66, no gateway"),
+    14844: ("2026-12-01", "age-restricted 55+", "p3-744, read 2026-12-01: 'one person must be at least 55 years of age. All other persons must be 40 years of age or older'"),
+    14841: ("2026-12-01", "over the price gate in peak season (peak/January rate decides)", "p3-744, read 2026-12-01: value site $59 in January, Good Sam 10% -> $53.10 (June $55 -> $49.50); no gateway within 40 km; Google 4.2 from 133"),
+    11455: ("2026-12-01", "over the price gate; privately operated (ATI), not the fairgrounds", "p3-744, read 2026-12-01: $65 a night, $60 with Good Sam/FMCA, no gateway within 40 km (Sedona 53 km); fair's site never mentions it, footer 'Also from ATI' (private RV resorts), email atiaz.com"),
 }
 
 if __name__ == "__main__":

@@ -1,0 +1,59 @@
+{
+ "id": 14857,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.stayatdesertvistarvresort.com/ (curl 403 Cloudflare; headless Chrome with full desktop UA, 200, 2026-12-01): 'Welcome Home to Desert Vista RV Resort / 55+ Community & RV Park / An Arizona Gem: The Ideal Destination for Park Models and RVs'; 'our tranquil and inviting 55+ adult community is the perfect haven for both short and long-term stays'; 'Daily, weekly & monthly stays are available. Or live here year-round.'; 'Book Your Stay' -> https://www.campspot.com/park/desert-vista-rv-resort-mesa-az; 'Homes For Sale' and 'Vacation Rentals' menus; resident portal (RentCafe); 'Managed by Inland Residential Real Estate Services, LLC'; '+1 480-663-3383'",
+  "https://www.stayatdesertvistarvresort.com/amenities (headless, 200, 2026-12-01): 'Adult Park'; 'Clubhouse with Full Kitchen and Wi-Fi'; '50-amp Full Hookups'; 'Laundry Facility'; 'Heated Pool and Jacuzzi'; 'Controlled Access Gated'. /homesforsale answered a Cloudflare challenge (unread, not retried).",
+  "https://www.campspot.com/park/desert-vista-rv-resort-mesa-az (headless, 2026-12-01): '55+ adult community'; filter 'RV Sites 38', 'Tent Sites 0', '50-Amp 37', 'Sewer Hook-Up 37', 'Back-In 37', 'Concrete Pad 37'; 'Up to $75/night'",
+  "Campspot API via headless Chrome (x-client-type CONSUMER; 2026-12-01): park 4390, guest category 'Adults (55+)'; one-night lists: 2026-12-08 'Back-In' avg $78 (6 sites available, 42-45 ft), 2027-01-26 'Back-In' $78 (13 available, 34-45 ft), 2027-06-08 'Back-In' $78 (17 available); 'Wait Unit' type 'No campsites available'. The average includes Campspot's $3 minimum booking fee ($75 site charge).",
+  "Google Maps (headless, 2026-12-01): 'Desert Vista RV Resort (55+)' 4.4 (78 reviews), +1 480-663-3383, 124 S 54th St, Mesa, point 33.4130519,-111.715876 (= stored pin)",
+  "audit/price_research/gateways.py 33.4131,-111.7159 (2026-12-01): 'Mesa (metro, 11 km); Phoenix (metro, 33 km)'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 75,
+    "nightly_high": 75,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "$75 a night on Campspot in December, January and June alike, plus Campspot's booking fee and tax; weekly and monthly stays also sold."
+   },
+   "source": "Campspot API, park 4390 'Back-In' one-night averages $78 = $75 site charge + Campspot's $3 fee on 2026-12-08, 2027-01-26 and 2027-06-08 (read 2026-12-01); campspot.com park page 'Up to $75/night'",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://www.stayatdesertvistarvresort.com/amenities ('50-amp Full Hookups') + Campspot filter ('50-Amp 37', 'Sewer Hook-Up 37', 'Water Hook-Up 37'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "laundry": true,
+    "wifi": true
+   },
+   "source": "https://www.stayatdesertvistarvresort.com/amenities ('Laundry Facility'; 'Clubhouse with Full Kitchen and Wi-Fi'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "campspot",
+    "url": "https://www.campspot.com/park/desert-vista-rv-resort-mesa-az"
+   },
+   "source": "https://www.stayatdesertvistarvresort.com/ ('Book Your Stay' -> campspot.com/park/desert-vista-rv-resort-mesa-az; single nights quoted 2026-12-01)",
+   "method": "manual"
+  }
+ },
+ "note": "AGE-RESTRICTED: 55+. A gated 55+ park-model and RV community in east Mesa; about 37 back-in RV sites are sold by the night alongside year-round residents and park models for sale. --Claude",
+ "summary": "Operator site (headless; curl 403) + Campspot read: '55+ Community & RV Park', park models and homes for sale, year-round residents; 37-38 back-in 50 A full-hookup RV sites on Campspot at $75/night (Dec, Jan and June), 6-17 open for a single night. Google 4.4/78. DROP CANDIDATE (55+); price over $50 but passes on the Mesa metro gateway (11 km).",
+ "flags": [
+  "DROP CANDIDATE (55+): home 'Welcome Home to Desert Vista RV Resort / 55+ Community & RV Park'; Campspot guest category 'Adults (55+)'; Google name 'Desert Vista RV Resort (55+)'.",
+  "PRICE: $75 site charge every date read (2026-12-08, 2027-01-26, 2027-06-08; Campspot average $78 with its $3 fee) - over US$50; good_sam false (derived), no member discount; PASSES on gateways.py 'Mesa (metro, 11 km)'.",
+  "LONG STAY / HOME COMMUNITY: 'The Ideal Destination for Park Models and RVs', 'Or live here year-round', 'Homes For Sale' menu with a sales contact, resident rent portal. Campspot sells 37 back-in RV sites by the night (13 open for 2027-01-26); the park's total lot count and the park-model share are not posted (homes page Cloudflare-blocked), so test 5 (homes vs RV sites) is unmeasured. Single nights are really for sale (test 2 passes).",
+  "WEBSITE: stored https://www.stayatdesertvistarvresort.com/ is right (Cloudflare blocks curl; loads in a browser). Phone 480-663-3383 matches. Pin = Google point. Not waterfront."
+ ]
+}

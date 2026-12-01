@@ -1,0 +1,51 @@
+{
+ "id": 11373,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/kaibab/recreation/dogtown-lake-campground (curl, 200, 2026-12-01): 'Site Open'; '2026: May 15 - October 31 - Reservations available through recreation.gov'; 'No Sewage dump station available.'; 'No swimming allowed in the lake'; 'Only small electric boat motors (not exceeding 10 manufacturer-rated horsepower) are allowed'; 'Maximum campground stay limit is 14 days.'; 'Single Site: $30 per night (up to 8 people and 1 vehicle) / Double Site: $50 per night (up to 16 people and 2 vehicles) / Group Site: $300 per night'; 'Vault toilets'; 'Potable water is available at this site.'; directions FR 173 -> FR 140 -> FR 132, 'The roads are paved and gravelled for all-weather use.'; Latitude 35.205611, Longitude -112.125711",
+  "https://www.fs.usda.gov/r03/kaibab/alerts (curl, 200, 2026-12-01): no alert names Dogtown Lake or its access roads; forest-wide 'Heavy storm damages received - use extreme caution' (11/2/2026); FR 354 closure is elsewhere",
+  "https://www.recreation.gov/api/camps/campgrounds/233956 (2026-12-01): 'DOGTOWN LAKE CAMPGROUND AND GROUP'; 'The campground offers 50 individual campsites, four double sites and one group site'; 'The sites are level with pull-through and back-in options for RVs. Restrooms, garbage bins and water faucets are available, however, there is no dump station'; 'situated in a pine forest along the shore of a small and scenic lake'; notices 'FIRST COME FIRST SERVE sites must be booked in person', 'No utility hookups.', 'Opening and closing dates are weather permitting, please call 928-537-8888'; rules minHolidayWeekendStay 3 (to 2050), minWeekendStay 2 ended 2024-10-01; rate table Peak 2026-05-15..2026-09-17 and 2027-05-14..2027-09-16 'STANDARD NONELECTRIC' $30, First-come First-served season 2026-09-18..2026-10-31 $30; facility_phone 928-699-1239; point 35.2111667,-112.1238333",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233956 (2026-12-01): 55 sites; 29 + 2 reservable standard, 19 standard not reservable (walk-up), 5 group/double; max lengths 15 ft x4, 20 ft x18, 25 ft x5, 30, 35, 40 ft x26; no electric/water/sewer attributes; site centroid 35.21256,-112.12191 (lat 35.2102-35.2139, lon -112.1243 to -112.1193), Loops A and B"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026", "note": "Single site $30 (up to 8 people, 1 vehicle); double site $50; group site $300. Extra vehicles paid to the host on arrival. $8 recreation.gov reservation fee."},
+   "source": "https://www.fs.usda.gov/r03/kaibab/recreation/dogtown-lake-campground ('Single Site: $30 per night (up to 8 people and 1 vehicle)') + recreation.gov rate table 2026 and 2027 Peak 'STANDARD NONELECTRIC' $30, read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233956 notice 'No utility hookups.' + campsite catalog (all 55 STANDARD/GROUP NONELECTRIC), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 55, "pull_through": true, "max_rig_ft": 40, "note": "50 single sites, 4 double, 1 group. Posted lengths: 26 sites to 40 ft, a handful at 25-35 ft, 22 sites capped at 15-20 ft."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233956 ('50 individual campsites, four double sites and one group site'; 'pull-through and back-in options for RVs') + campsite catalog max lengths, read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"potable_water": true, "dump": false},
+   "source": "https://www.fs.usda.gov/r03/kaibab/recreation/dogtown-lake-campground ('Potable water is available at this site.'; 'No Sewage dump station available.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "05-15", "closes": "10-31"},
+   "source": "https://www.fs.usda.gov/r03/kaibab/recreation/dogtown-lake-campground ('2026: May 15 - October 31'); recreation.gov rate seasons Peak 2026-05-15..09-17 + First-come First-served 09-18..10-31, read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/233956", "fcfs": "some_sites", "min_stay": [{"nights": 3, "applies": "holiday"}], "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233956 ('FIRST COME FIRST SERVE sites must be booked in person'; rules minHolidayWeekendStay 3, minWeekendStay ended 2024-10-01) + catalog (19 of 55 not reservable) + FS page ('Maximum campground stay limit is 14 days.'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Kaibab NF (Williams RD) campground in ponderosa pine beside small Dogtown Lake, about 7 mi SE of Williams on paved and graveled forest roads (FR 140, FR 132). Many sites are capped at 15-20 ft; book one posted 25 ft or longer. The double sites and a group site are separate. No swimming; electric boat motors only. --Claude",
+ "summary": "FS page + rec.gov read: open May 15 - Oct 31 (closed for the season now), $30 single sites, 55 sites (50 single, 4 double, 1 group), no hookups, potable water, no dump, 19 walk-up sites, 3-night holiday minimum, 14-day limit. About 33 sites fit a 23-ft rig. Not waterfront kept; pin about 360 m off the site loops.",
+ "flags": [
+  "PIN MOVE (~360 m): stored 35.2098,-112.1240 sits at the south edge of the site spread (near the lake/day-use side); campsite centroid 35.2126,-112.1219 (rec.gov facility point 35.2112,-112.1238 is 155 m from stored; FS page point 35.2056,-112.1257 is the lake/day-use area). Suggest 35.2126,-112.1219 for the loops.",
+  "WATERFRONT kept 'not waterfront' (defaults down): rec.gov says 'situated in a pine forest along the shore of a small and scenic lake', but no site is named as lakeside in the catalog (only 'Shade' attributes). The southern sites reach to within about 50 m of the stored pin, so a re-audit with imagery could find a few lakeside sites; not upgraded here.",
+  "FIT: 22 of the 55 sites are capped at 15-20 ft and 5 at 25 ft; 26 run to 40 ft. Plenty fit a 23-ft rig.",
+  "PHONE: stored 928-537-8888 is the concessionaire line rec.gov names for opening dates (rec.gov facility_phone 928-699-1239; Williams RD office 928-635-5600). Kept.",
+  "STATUS: closed for the season (2026 season ended Oct 31); FS banner 'Site Open' is the generic page state. No closure alert names Dogtown; forest-wide 11/2/2026 storm-damage caution."
+ ]
+}

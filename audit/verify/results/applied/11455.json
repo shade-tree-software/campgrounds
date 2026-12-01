@@ -1,0 +1,51 @@
+{
+ "id": 11455,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://fairgroundsrvpark.com/ (curl, 200, 2026-12-01): 'Full hookup sites in Prescott Valley, Arizona. Stay a night, a week, or the season.'; 'Full hookups, an on-site management office, a big laundry room and a propane refill station. Paved lanes, mature shade trees'; footer 'Also from ATI' listing Orchard Ranch RV Resort, Orchard Ranch North, Picacho Peak RV Resort, Sierra Pacific",
+  "https://fairgroundsrvpark.com/rates (curl, 200, 2026-12-01): 'Daily Year round $65.00 $60.00' (Regular / Good Sam); 'Daily $65 $60 with Good Sam or FMCA'; 'Weekly Year round $375.00'; 'Monthly September through May $590.00', 'Monthly June through August $700.00'; 'Rates are based on two people per site. Each additional person is $2.00 per day. There are no refunds and no pro-rating of site rent.'; 'Electric deposit $100', 'Cable TV $35/mo'; 'on AZ-89A in Prescott Valley, right by the Yavapai County Fairgrounds'",
+  "https://fairgroundsrvpark.com/faq (curl, 200, 2026-12-01): 'RV sites are $65 a night year round, or $60 with Good Sam'; 'Every site is a full hookup site, and there is a propane refill station on site.'; 'Send a request from our Book page or call the office on (928) 227-3310. Once a site is assigned you have 24 hours to send a non-refundable deposit'; 'The office is open Monday to Friday, 9:00 a.m. to 3:30 p.m.'; 'There is a self-registration kiosk'; 'All RVs must be RVIA approved, self-contained and owner occupied. We cannot accept units more than 25 years old, and units o[ver 10 years are visually inspected]'; 'up to two pets per site ... breed restrictions'; 'This is a high wind area, so campfires are not permitted'",
+  "https://fairgroundsrvpark.com/book (curl, 200, 2026-12-01): request form, 'Full Hookup RV Site ... From $65 /night'; 'Daily maintenance keeps our laundry, showers, and sites spotless.' /amenities and /map read too (site map image only, no site count).",
+  "https://www.yavapaifair.com/ (curl, 2026-12-01): the fair's own site never mentions the RV park or RV nights. atiaz.com (the park's email domain) is Appraisal Technology LLC, a private commercial real-estate firm in Tempe.",
+  "Google Maps (headless, 2026-12-01): 'Fairgrounds RV Park' 4.0 (240 reviews), +1 928-227-3310, point 34.6477388,-112.2832245",
+  "Esri World_Imagery export bbox -112.2875,34.6445,-112.2760,34.6560 (viewed 2026-12-01): the paved RV park (rows of RVs) runs from about 34.6533 down to 34.6475 at about -112.2832 to -112.2812, west of the fairground barns and track; stored pin falls north-east of it near the AZ-89A frontage, outside the site rows",
+  "audit/price_research/gateways.py 34.6503,-112.2817 (2026-12-01, earlier read): none within 40 km (Sedona 53 km)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 65, "nightly_high": 65, "currency": "USD", "checked": "2026", "extra_person": {"included": 2, "amount": 2, "per": "night"}, "note": "$65 a night year round, $60 with Good Sam or FMCA; $375 a week; $590 a month Sep-May, $700 Jun-Aug plus metered electric. Deposit is non-refundable and there are no refunds."},
+   "source": "https://fairgroundsrvpark.com/rates ('Daily Year round $65.00 $60.00'; 'Each additional person is $2.00 per day'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"water": true, "sewer": true},
+   "source": "https://fairgroundsrvpark.com/faq ('Every site is a full hookup site'), read 2026-12-01; amperage not posted",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": false},
+   "source": "https://fairgroundsrvpark.com/book ('Daily maintenance keeps our laundry, showers, and sites spotless') + / ('a big laundry room') + /faq (Wi-Fi: 'No'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://fairgroundsrvpark.com/rates ('Daily Year round $65.00'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://fairgroundsrvpark.com/book", "note": "Request form or phone; a site is assigned and a non-refundable deposit is due within 24 hours. Self-registration kiosk after office hours."},
+   "source": "https://fairgroundsrvpark.com/faq ('Send a request from our Book page or call the office on (928) 227-3310 ... 24 hours to send a non-refundable deposit'; 'self-registration kiosk'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Full-hookup RV park on AZ-89A in Prescott Valley beside the Yavapai County Fairgrounds, paved lanes with some shade trees. RVs must be RVIA-certified, self-contained and no more than 25 years old; units over 10 years are inspected. No campfires (high-wind area) and no generators. --Claude",
+ "summary": "Operator site read: year-round full-hookup park beside (not run by) the Yavapai County Fairgrounds, sells ordinary nights at $65 ($60 Good Sam/FMCA), request-form or phone booking with non-refundable deposit; operator appears to be a private firm (ATI). Google 4.0/240. DROP CANDIDATE on the private price gate if ownership is corrected to private. Pin about 350 m off the site rows.",
+ "flags": [
+  "OWNERSHIP: stored 'local' looks wrong. The park is 'right by the Yavapai County Fairgrounds', not part of it: the fair's own site never mentions it, the footer reads 'Also from ATI' with four private RV resorts (Orchard Ranch, Picacho Peak, Sierra Pacific), and the contact domain atiaz.com is a private Tempe real-estate firm. Suggest ownership 'private'. The fairground rule is satisfied either way: ordinary nights sell year round.",
+  "DROP CANDIDATE (price, if private): $65 a night; $60 with Good Sam or FMCA (good_sam true); a 10% Good Sam cut would be $58.50 - still over US$50. gateways.py: none within 40 km (Sedona 53 km). Google 4.0 (240) passes the review screen.",
+  "PIN MOVE (~350 m): stored 34.6529,-112.2803 is north-east of the park, near the highway frontage; the site rows centre at about 34.6502,-112.2823 on imagery (Google's point 34.6477,-112.2832 is the south end/office). Suggest 34.6502,-112.2823.",
+  "RIG RULES: 'We cannot accept units more than 25 years old, and units over 10 years are visually inspected'; RVIA-approved, self-contained, owner-occupied. A 2023 rig passes.",
+  "HOOKUPS: stored electric 50 came from note prose; the site posts no amperage. Left as is (not contradicted).",
+  "NOTE: stored note's 'patios and fencing between sites', 'pull-through and back-in gravel sites' and 'concessionaire-operated on the fairgrounds' are not on the operator's pages; rewritten. Website and phone match."
+ ]
+}
