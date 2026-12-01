@@ -1,0 +1,53 @@
+{
+ "id": 11340,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/tonto/recreation/houston-mesa-campground-and-equestrian-sites (200, 2026-12-01): 'Site Open'; 'Current Conditions Firewood sales, dump station and shower building are unavailable at this time.'; 'Houston Mesa has 102 campsites, including 28 equestrian sites for campers with horses or mules, and 29 tent-only sites ... The horse camping section (Mule Deer Loop) is across the street from the main campground'; 'Reservations must be made 3 days ahead of arrival and can be made up to 6 months in advance.'; '14-day stay limit.'; 'No firewood sales, no dump station and no shower building.'; 'Seasons of Use Main campground open Year-Round Horse Camp open from April 1 - November 1'; 'Check in: 2:00 p.m.; Check-out: 12:00 p.m.'; 'Single Site: $29 per night Equestrian Site: $22 per night Group Site with electric hook-up: $170 per night'; 'Payson Ranger Station ... Phone: (928) 474-7900'",
+  "https://www.recreation.gov/api/camps/campgrounds/232355 (tools/rg.py, 2026-12-01): notices 'Second (extra) vehicle charge of $8 per night is required. An RV towing a car counts as one vehicle ... No more than 2 vehicles per site.'; 'Check in time is 2:00pm and check out time is 11:00am'; 'For first come first serve sites, you must physically arrive'; 'Maximum stay limit is 14 days within 30 consecutive days'; rules reservationCutOff 3; amenities 'Flush Toilets', 'Self Pay Station', 'Water Spigot'; rate seasons 'First-come, First-served Season' 2027-01-01 to 2027-04-30 and 2028-01-01 to 2028-04-30, Peak (reservable) May-early November, STANDARD NONELECTRIC $29",
+  "recreation.gov campsite catalog 232355 (tools/catx.py, 2026-12-01): 86 sites - 30 STANDARD NONELECTRIC for RV/trailer (28 reservable), 26 tent-only, 29 equestrian; RV lengths 20-99 ft; no electric, no water or sewer hookups",
+  "Esri World Imagery z16 (2026-12-01): main campground loops on the north side of Houston Mesa Road just east of AZ-87, where the stored pin sits; the Mule Deer horse loop is a separate loop to the east (recreation.gov's point 34.27,-111.3142 falls there)"
+ ],
+ "groups": {
+  "status": {
+   "values": {"operating": "open", "note": null, "reopens": null},
+   "source": "https://www.fs.usda.gov/r03/tonto/recreation/houston-mesa-campground-and-equestrian-sites ('Site Open'), read 2026-12-01; the improvement closure through Oct 1, 2026 has ended",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": true, "showers": false, "dump": false, "note": "The Forest Service says the shower building and dump station are unavailable at this time (December 2026)."},
+   "source": "https://www.fs.usda.gov/r03/tonto/recreation/houston-mesa-campground-and-equestrian-sites ('dump station and shower building are unavailable at this time'; 'No firewood sales, no dump station and no shower building') + recreation.gov amenities ('Flush Toilets', 'Water Spigot'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov campsite catalog 232355: every single site NONELECTRIC, no water or sewer hookup attribute 'Yes' (only the group site has electric), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 102, "max_rig_ft": 99},
+   "source": "https://www.fs.usda.gov/r03/tonto/recreation/houston-mesa-campground-and-equestrian-sites ('Houston Mesa has 102 campsites') + recreation.gov catalog (RV lengths to 99 ft), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 29, "nightly_high": 29, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 1, "amount": 8, "per": "night"}},
+   "source": "https://www.fs.usda.gov/r03/tonto/recreation/houston-mesa-campground-and-equestrian-sites ('Single Site: $29 per night') + recreation.gov notice ('Second (extra) vehicle charge of $8 per night ... No more than 2 vehicles per site'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14, "note": "All sites first come, first served January through April; May to early November reservable on recreation.gov at least 3 days ahead and up to 6 months out, with a few first-come sites. Pay at the fee machine (card only) for a first-come site. Mule Deer Loop sites 7-18 require horses or mules."},
+   "source": "FS page ('Reservations must be made 3 days ahead of arrival and can be made up to 6 months in advance'; '14-day stay limit'; 'Fee Machine located in each Campground area. Debit or Credit only') + recreation.gov rate seasons ('First-come, First-served Season' Jan 1-Apr 30) and catalog (non-reservable sites), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Tonto NF (Payson Ranger District) campground about a mile north of Payson on Houston Mesa Road, in mixed pine and shrub at 5,200 ft; the separate Mule Deer horse loop sits across the road and opens April-November. Nearby non-motorized trails. --Claude",
+ "summary": "FS page + rec.gov re-read: SITE OPEN (closure through Oct 1, 2026 ended) -> status open; showers and dump currently unavailable (written false with a note); $29, extra vehicle $8; 30 RV sites to 99 ft, no hookups; FCFS Jan-Apr, reservable May-Nov 3+ days ahead; main campground year-round. Horse sites are a separate loop across the road - no horse drop.",
+ "flags": [
+  "STATUS: temporarily_closed ('through Oct 1, 2026', derived) -> open; the FS page now says 'Site Open'. status.note and reopens cleared.",
+  "FACILITIES: showers true / dump true (derived) -> false, because the FS says 'dump station and shower building are unavailable at this time' and lists 'no dump station and no shower building'. If the reviewer prefers to treat that as temporary, leave them absent instead; the group note states the date.",
+  "HORSE RULE: equestrian sites are in the separate Mule Deer Loop 'across the street from the main campground' - not mixed into the general loops; keep.",
+  "SEASON: year_round (manual) left as is - FS 'Main campground open Year-Round'; the horse loop's April-November season is in the note.",
+  "PHONE: 928-474-7900 (Payson Ranger Station) confirmed by FS; recreation.gov lists facility phone 928-468-7135. No change.",
+  "PIN: stored 34.26992,-111.31931 sits at the main campground loops; recreation.gov's 34.27,-111.31417 (~470 m east) falls in the horse loop - no move.",
+  "NOTE rewritten: dropped the closure sentence and the site breakdown (now in fields/status), the reservation sentence (booking group). Not waterfront confirmed."
+ ]
+}

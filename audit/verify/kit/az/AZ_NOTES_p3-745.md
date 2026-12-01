@@ -1,0 +1,12 @@
+# p3-745 notes (2026-12-01)
+- 11552 Goldfield: done; $30 dry/$50 hookup (live undated), phone booking, gate at line + Mesa 32 km; Google shared attraction 4.6/15581
+- 11526 Havasu Springs: done; no rate (IRM engine 'Unable to access data server'), RoverPass unclaimed $65, CRA membership affiliate, lakefront->lakeview (pads ~7 m above), G4.5/1382, website drop CRA sales domain
+- 11402 Hi Jolly: done; FR 1997 designation + 2024 plan, free 14d, website 404->YFO, phone ''->928-317-3200
+- 11514 Hidden Oasis: done; site dead/hijacked -> wikieup.org, no rate, long-stay flag, phone ->928-765-2439, G4.4/118
+- 11550 Hidden Treasures: done; $40 confirmed, Campspot $42 w/ fee, G4.0/51, keep
+- 15400 Holbrook KOA: done; koa.py $44.88-93.88 winter, keep, G4.2/1430
+- 11486 Holiday Palms: done; $45 off-peak/$68 peak NewBook, GS park, mostly seasonal winter, OHV caveat, name -> RV Resort
+- 11500 Hon-Dah: done; $43+tax, phone ->928-369-7400, nightly by phone (online weekly only), seasonal-resident caveat, 10-yr rig rule, pin 515 m from Google office (in loops, no move)
+- 11340 Houston Mesa: done; OPEN now, showers/dump unavailable, $29 + $8 vehicle, FCFS Jan-Apr
+- 14834 Diamond J: done; Adult RV Park (adults-only note line), $50 incl tax / $54, G4.0/218
+- 11456 La Paz County Park: done; riverfront kept on ramada 200-216 (~20 m, caveat rule 7), $35-55, phone booking

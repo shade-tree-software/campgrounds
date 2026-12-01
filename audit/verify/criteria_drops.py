@@ -819,6 +819,8 @@ DROPS = {
     14844: ("2026-12-01", "age-restricted 55+", "p3-744, read 2026-12-01: 'one person must be at least 55 years of age. All other persons must be 40 years of age or older'"),
     14841: ("2026-12-01", "over the price gate in peak season (peak/January rate decides)", "p3-744, read 2026-12-01: value site $59 in January, Good Sam 10% -> $53.10 (June $55 -> $49.50); no gateway within 40 km; Google 4.2 from 133"),
     11455: ("2026-12-01", "over the price gate; privately operated (ATI), not the fairgrounds", "p3-744, read 2026-12-01: $65 a night, $60 with Good Sam/FMCA, no gateway within 40 km (Sedona 53 km); fair's site never mentions it, footer 'Also from ATI' (private RV resorts), email atiaz.com"),
+    14834: ("2026-12-01", "adults-only park by its own description (adults-only parks take the 55+ rule)", "p3-745, read 2026-12-01: home page 'Adult RV Park-Call for Reservations'; $50/$54 incl. taxes, cash or check, phone booking; Google 4.0 from 218"),
+    11514: ("2026-12-01", "residential long-stay park with no published nightly rate (long-stay test 2; an RV Life tier does not stand in)", "p3-745, read 2026-12-01: 'Daily, Monthly, and Yearly rates apply. Call us'; 'Many of our residents ... live here on a weekly or monthly basis. Quite a few guests become permanent residents.'; old domain hiddenoasisrv.com now a hosting placeholder"),
 }
 
 if __name__ == "__main__":
