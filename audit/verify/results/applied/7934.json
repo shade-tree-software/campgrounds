@@ -1,0 +1,48 @@
+{
+ "id": 7934,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/oliver-lee-memorial-state-park/ (200, read 2026-12-01): 'quiet camping in the Chihuahuan Desert, and pools of water under the cottonwood trees of Dog Canyon'; 'Campground Facilities: 15 water + electric (30 amp) 1 ADA water + electric (50 amp) Dump station 24 developed dry sites (8 with tent pads) 2 ADA developed dry sites 6 water hydrants for non-electric sites'; 'Primitive Camping: None'; 'Restrooms with water Showers Vault Toilets'; 'Group Picnic Shelter Group Campsite'; '409 Dog Canyon Rd. Alamogordo, NM 88310 Landline (575) 437-8284 (505) 660-7381'",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Announcement/Index (read 2026-12-01), Oliver Lee: 'The entry to Oliver Lee Memorial State Park is currently under construction. This work is projected to wrap up around December 2026. The park will be open during this time with the following exceptions: The group area will be closed. No overflow camping will be available. The dump station will be closed. Alternate dump sites available upon request. Sites 9-13 are the closest to the construction zone.' (9/16/2026 - 12/31/2026); 'The park's gate is open 24/7.'",
+  "https://newmexicostateparks.reserveamerica.com/camping/oliver-lee-memorial/r/campgroundDetails.do?contractCode=NM&parkId=430037 (curl with cookie jar, read 2026-12-01): 'Status: Open year round.'; 'Reservations can be made for today and can be made up to 6 Month(s) in advance.'; 'IMPORTANT INFORMATION : The Dump Station is down at Oliver Lee Memorial SP at this time.'; Stage I fire restrictions; amenity 'Drinking Water'",
+  "audit/state_park_fees/nm_sites_2026-10-12.json + nm_booking_rates_2026-10-12.jsonl (ReserveAmerica per-site reads and 1-night quotes for 2027-06-15, read 2026-10-12): 42 sites in loops A and B; W+E 01-10 and 20-24, 26 (30 A; 03 and 23/ADA 50 A) 'Residents of NM / $30.00 ... Non-Residents / $35.00'; non-electric 11-19, 28-44 '$15.00 ... Non-Residents / $20.00'; lengths 25-45 ft (41: 60 ft), 33 (tent pad) 20 ft",
+  "Esri World_Imagery 900 m frame at 32.7476,-105.9161 (2026-12-01): the two interlocking loops on the alluvial fan at the mouth of Dog Canyon; stored pin on the north arc of the loop; the canyon's cottonwood strip ~150 m N"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 35, "currency": "USD", "nonresident": {"type": "surcharge", "amount": 5, "per": "night", "applies_to": "base"}, "surcharges": {"weekend": 0, "electric": 10, "water": 5}, "checked": "2026", "note": "Developed dry sites $15; water and electric sites $30. Non-residents pay $5 more."},
+   "source": "ReserveAmerica parkId 430037 quotes for 2027-06-15 (W+E 'Residents of NM / $30.00 Per Night ... Non-Residents / $35.00'; non-electric '$15.00 ... $20.00'), read 2026-10-12, + emnrd.nm.gov park page, read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 42, "max_rig_ft": 60},
+   "source": "emnrd.nm.gov park page (15 + 1 W+E, 24 + 2 developed dry = 42) + ReserveAmerica per-site lengths (25-45 ft, site 41 60 ft), read 2026-10-12 / 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "emnrd.nm.gov park page ('15 water + electric (30 amp) 1 ADA water + electric (50 amp)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true, "vault_toilets": true, "potable_water": true},
+   "source": "emnrd.nm.gov park page ('Dump station'; '6 water hydrants for non-electric sites'; 'Restrooms with water Showers Vault Toilets') + ReserveAmerica ('Drinking Water'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "reserveamerica", "url": "https://newmexicostateparks.reserveamerica.com/camping/oliver-lee-memorial/r/campgroundDetails.do?contractCode=NM&parkId=430037", "window_opens_days": 180},
+   "source": "ReserveAmerica parkId 430037 ('Reservations can be made for today and can be made up to 6 Month(s) in advance.'; every site quoted online for 2027-06-15), read 2026-12-01 / 2026-10-12",
+   "method": "manual"
+  }
+ },
+ "note": "Desert campground at the mouth of Dog Canyon below the Sacramento Mountains escarpment, ~10 mi S of Alamogordo, with sheltered tables, a visitor center and Oliver Lee's reconstructed ranch house; the Dog Canyon trail climbs from the park past spring-fed pools. Entry-road construction through about December 2026 closes the dump station and group area and runs nearest sites 9-13. --Claude",
+ "summary": "EMNRD page + alerts + ReserveAmerica read: sites 40 -> 42, max 60 added; electric 30 -> 50 (sites 03, 23 ADA), water confirmed; fees low $15 confirmed, high 15 -> 35 (non-resident W+E); showers/dump confirmed, vault/potable added; booking url/window added; year-round confirmed (manual, untouched); phone '' -> 575-437-8284; construction alert in note; not waterfront confirmed; pin OK.",
+ "flags": [
+  "PHONE '' -> 575-437-8284 (park page 'Landline (575) 437-8284'; the page and the alerts also give (505) 660-7381, a mobile line).",
+  "STATUS open: entry construction 'projected to wrap up around December 2026' - dump station closed (alternates on request), group area closed, no overflow camping; RA banner 'The Dump Station is down'. Kept dump true (temporary), put the dated caveat in the note.",
+  "BOOKING fcfs left inherited: the park page's 'Reservation Sites Year Round: June through September ...' list is garbled; RA quoted every one of the 42 sites online for June 2027.",
+  "FIT: site 33 (tent pad) is 20 ft; every other site 25 ft or more.",
+  "WATERFRONT not waterfront CONFIRMED: Dog Canyon's spring-fed creek is ~150 m N under cottonwoods.",
+  "PIN 32.74760,-105.91610 on the campground loop - OK."
+ ]
+}

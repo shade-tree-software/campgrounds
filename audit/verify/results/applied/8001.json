@@ -1,0 +1,53 @@
+{
+ "id": 8001,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10303056 (read 2026-12-01): 'This campground offers standard sites, accommodating both tent and RV camping. Amenities include picnic tables, grills, fire rings, drinking water spigots, vault toilets and paved parking spurs.'; 'elevation of 8700 feet ... heavily forested'; notices 'Maximum RV length is 35 feet.', 'The stay limit at this campground is 14 days.', 'Most sites can accommodate a maximum of 1 extra vehicle for an additional charge of $10.00 per night'; 'Between 05/15/2026 and 09/26/2026 this location is staffed. Please call (575) 682-1518'; amenities 'Drinking Water', 'Vault Toilets', 'Water (Seasonal)'; concessionaire email vista-rec.com",
+  "https://www.recreation.gov/api/camps/campgrounds/10303056/rates (read 2026-12-01): Peak Season 2026-05-15 to 2026-09-26 and 2027-05-14 to 2027-09-25: PeakSingle 34, PeakDouble 41, PeakTriple 52, one further category 60",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10303056 (tools/catx.py, read 2026-12-01): 23 STANDARD NONELECTRIC sites in Butterfly (1-14) and Chipmunk (15-23) loops; 18 reservable, 4 not reservable (5, 6, 15, 18), site 7 (32 people) permits Tent only; Max Vehicle Length 35 (8 sites), 34 (21), others blank",
+  "https://www.fs.usda.gov/r03/lincoln/recreation/pines-campground (200, read 2026-12-01): 'has 24 sites. Out of these 24 sites, 21 are single units, 2 are double units and 1 is a triple unit site'; 'RV's are limited to a maximum length of 35 feet'; 'First come, first serve. Reservations accepted. Cost: $32-$50. 40' RV limit.'; 'Opens May 15 - Closure September 27, 2026 at noon. The last night to camp is September 26, 2026.'; 'Single Site: $32 ... Double Site: $39 ... Triple Site: $49 ... Quadruple Site: $57 ... Additional Vehicle Fee: $10 per vehicle per night'; 'Water: Free if camping'; 'Address: 4 Lost Lodge Rd, Cloudcroft, NM 88317 Phone: 575-682-2551'",
+  "https://www.fs.usda.gov/r03/lincoln/alerts (200, read 2026-12-01): no order names Pines Campground or NM-244 (Cedar Creek, Bluff Springs, NFSR 329, Sacramento RD dispersed-camping orders only)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 34, "nightly_high": 52, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 10, "per": "night", "max_vehicles": 2}, "checked": "2027", "note": "Single sites $34, double $41, triple $52; the quadruple site (7) is $60 and permits tents only on recreation.gov. The Forest Service page still posts the older $32-57."},
+   "source": "recreation.gov rates for campground 10303056 (Peak Season 2027-05-14 to 2027-09-25: PeakSingle 34, PeakDouble 41, PeakTriple 52, a fourth category 60) + notice ('1 extra vehicle for an additional charge of $10.00 per night'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 23, "max_rig_ft": 35},
+   "source": "recreation.gov campsite catalog for 10303056 (23 sites) + notice 'Maximum RV length is 35 feet.' + FS page 'RV's are limited to a maximum length of 35 feet', read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov campsite catalog for 10303056 (every site STANDARD NONELECTRIC, no water or sewer hookup attribute) + FS page (tables, fire rings, gray water sumps, toilets), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"potable_water": true, "vault_toilets": true},
+   "source": "recreation.gov 10303056 ('drinking water spigots, vault toilets'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-15", "closes": "09-26", "note": "2026: open May 15, last night September 26."},
+   "source": "https://www.fs.usda.gov/r03/lincoln/recreation/pines-campground ('Opens May 15 - Closure September 27, 2026 at noon. The last night to camp is September 26, 2026.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/10303056", "fcfs": "some_sites", "max_stay_nights": 14, "note": "Sites 5, 6, 15 and 18 are first-come only."},
+   "source": "recreation.gov campsite catalog (4 of 23 sites not reservable) + notice 'The stay limit at this campground is 14 days.' + FS page 'First come, first serve. Reservations accepted.', read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Shaded fir-forest campground at about 8,700 ft just NE of Cloudcroft off NM-244, in Butterfly and Chipmunk loops with paved roads and spurs, across the highway from the Fir group areas; trails lead to the Osha Trail and views of the Mexican Canyon Trestle and the Tularosa Basin. --Claude",
+ "summary": "rec.gov detail/rates/catalog + FS page + Lincoln alerts read: fees 32-57 -> 34-52 (rec.gov 2027; quad site tent-only), extra vehicle $10 added; sites 23 / 35 ft confirmed; no hookups, water + vault toilets confirmed; season May 15 - Sep 26 added; booking url, fcfs some_sites (5, 6, 15, 18), 14-night stay added; phone '' -> 575-682-2551; open (no closure); not waterfront; pin OK.",
+ "flags": [
+  "PHONE '' -> 575-682-2551 (Sacramento Ranger District, on the FS page). In season the concessionaire's staff answer (575) 682-1518 (rec.gov).",
+  "FEES: FS page posts the older $32/$39/$49/$57; rec.gov's 2026-2028 tables are $34/$41/$52 plus a $60 category; written rec.gov. The FS page also says '24 sites ... 21 single, 2 double, 1 triple' and both '40' RV limit' and 'No RV's > 35''; rec.gov catalog has 23 sites and 35 ft.",
+  "OWNERSHIP federal (USFS, concessionaire-run - Vista Recreation per rec.gov contact email) - correct.",
+  "WATERFRONT not waterfront CONFIRMED (forest ridge, no water).",
+  "PIN 32.96720,-105.73680 is within ~60 m of the site-point centroid (~32.9671,-105.7370) - OK.",
+  "STATUS open (seasonally closed for winter, no closure order)."
+ ]
+}

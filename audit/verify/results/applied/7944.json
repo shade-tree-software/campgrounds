@@ -1,0 +1,52 @@
+{
+ "id": 7944,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/oasis-state-park/ (200, read 2026-12-01): 'set among cottonwood trees, shifting sand dunes, and a small fishing lake'; 'Online Reservation Sites : 7-Developed sites w/water (Sites 1-7) 6-W & E (30 amp) Sites 11-16 3-W & E (30 amp) Sites 11-16 1-W & E & S (50 amp) Site 17 5-W & E (30 amp) Sites 19-23 2-W & E (50 amp) Sites 24-25 1-Handicap site W & E (50 amp) Site 26 Non-Reservation Sites: 3-Developed sites w/water (Sites 8-10) 1-Handicap site W & E (50 amp) Site 27 2-W & E Sites (50 amp) Sites 28-29 Primitive Camping: None.'; 'Restrooms with water Showers Vault Toilets ... Dump Station'; '1891 Oasis Rd. Portales, NM 88130 575-356-5331'",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Announcement/Index (read 2026-12-01), Oasis (575) 356-5331: 'Developed camping is available with both reservation and first come, first served sites. Electric sites are available by reservation and first come, first served sites.'; /Closure/Index lists nothing for Oasis",
+  "https://newmexicostateparks.reserveamerica.com/camping/oasis/r/campgroundDetails.do?contractCode=NM&parkId=430021 (curl with cookie jar, read 2026-12-01): 'Status: Open year round.'; 'Reservations can be made for today and can be made up to 6 Month(s) in advance.'; amenities 'Dump Station', 'Hot Showers', 'Toilet, Flush', 'Toilet, Pit/Vault'; Stage II fire restrictions banner",
+  "audit/state_park_fees/nm_sites_2026-10-12.json + nm_booking_rates_2026-10-12.jsonl (ReserveAmerica per-site reads and 1-night quotes for 2027-06-15, read 2026-10-12): 28 sites - Hide-A-Way 1-4 (40 ft; 2-4 no water 'Residents of NM / $15.00 ... Non-Residents / $20.00', 1 with water $20/$25), Cottonwood 5-10 (54-59 ft, water, $20/$25; 8-10 'Not available online'), Indian Grass Electric 11-17 and 19-29 (43-100 ft; W+E 30/50 A '$30.00 ... Non-Residents / $35.00'; 17 W+E+S '$35.00 ... Non-Residents / $40.00'; 27-29 W+E+S 'Not available online'); every site 'Near Water - no'",
+  "Esri World_Imagery 900 m frame at 34.2598,-103.3509 (2026-12-01): loops in the cottonwoods around the visitor-center road; the fishing pond (~1 ha) lies ~300 m SE; stored pin at the north loop beside the visitor center"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 40, "currency": "USD", "nonresident": {"type": "surcharge", "amount": 5, "per": "night", "applies_to": "base"}, "surcharges": {"weekend": 0, "electric": 10, "water": 5, "sewer": 5}, "checked": "2026", "note": "Developed sites without water (Hide-A-Way 2-4) $15; water-only sites $20; water and electric $30; site 17's full hookup $35. Non-residents pay $5 more."},
+   "source": "ReserveAmerica parkId 430021 quotes for 2027-06-15 (Hide-A-Way 2 'Residents of NM / $15.00 ... Non-Residents / $20.00'; site 17 '$35.00 ... Non-Residents / $40.00'), read 2026-10-12, + emnrd.nm.gov park page, read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 28, "max_rig_ft": 100},
+   "source": "emnrd.nm.gov park page (sites 1-17 and 19-29 listed; the duplicated '3-W & E (30 amp) Sites 11-16' line not counted) + ReserveAmerica per-site lengths (40-100 ft; site 24 100 ft), read 2026-10-12 / 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "emnrd.nm.gov park page ('1-W & E & S (50 amp) Site 17'; '2-W & E (50 amp) Sites 24-25'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true, "flush_toilets": true, "vault_toilets": true},
+   "source": "emnrd.nm.gov park page ('Restrooms with water Showers Vault Toilets'; 'Dump Station') + ReserveAmerica amenities ('Hot Showers', 'Toilet, Flush'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "ReserveAmerica parkId 430021 ('Status: Open year round.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "reserveamerica", "url": "https://newmexicostateparks.reserveamerica.com/camping/oasis/r/campgroundDetails.do?contractCode=NM&parkId=430021", "window_opens_days": 180, "fcfs": "some_sites", "note": "Sites 8-10 and 27-29 are first-come only; the rest book online, same-day included."},
+   "source": "emnrd.nm.gov park page ('Non-Reservation Sites: 3-Developed sites w/water (Sites 8-10) 1-Handicap site W & E (50 amp) Site 27 2-W & E Sites (50 amp) Sites 28-29') + ReserveAmerica ('Reservations can be made for today and can be made up to 6 Month(s) in advance.'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Shaded campground among cottonwoods and shifting sand dunes N of Portales on the Llano Estacado, beside a small stocked fishing pond. Indian Grass is the electric loop; Hide-A-Way and Cottonwood are the non-electric loops. --Claude",
+ "summary": "EMNRD page + alerts + ReserveAmerica read: sites count 28 added, max 100 added; hookups 50 A/water/sewer (site 17) confirmed; fees low $15 confirmed, high 15 -> 40 (non-resident full hookup, site 17); showers/dump confirmed, flush/vault added; year-round confirmed; booking fcfs some_sites confirmed (8-10, 27-29), url/window added; phone confirmed; not waterfront confirmed (pond ~1 ha); pin OK.",
+ "flags": [
+  "PHONE 575-356-5331 confirmed (park page).",
+  "WATERFRONT not waterfront CONFIRMED: the fishing 'lake' is a ~1 ha pond ~300 m SE of the loops; RA tags every site 'Near Water - no'.",
+  "SITES: EMNRD lists 'Sites 11-16' twice (6 and 3 sites); RA's catalog and the site numbers give 28 (1-17, 19-29). pull_through (derived from old note prose) has no source on either page - left as stored.",
+  "PIN 34.25980,-103.35090 sits at the north (Indian Grass) loop by the visitor center - OK.",
+  "STATUS open; Stage II fire restrictions in force (RA banner) - not written."
+ ]
+}

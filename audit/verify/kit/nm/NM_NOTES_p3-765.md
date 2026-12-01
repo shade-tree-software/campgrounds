@@ -1,0 +1,12 @@
+# p3-765 notes
+- 7944 Oasis: done (28 sites, high 40, fcfs some 8-10/27-29)
+- 7934 Oliver Lee: done (42 sites, 50A, high 35, construction note, phone 437-8284)
+- 7980 Mora: done (temp closed to summer 2027, riverfront->creekside proposed, phone 670-8196)
+- 8001 Pines: done (34-52, season 5/15-9/26, fcfs some, phone 682-2551)
+- 8087 NRA WC: done (40/45, 4.8/637, gunfire caveat)
+- 8136 Ponil: done (25-45, 4.4/84)
+- 8117 Rampy: done (free 3-night, reported)
+- 8068 Raton Pass: done (42-50 RoverPass, G 4.0/116)
+- 7988 Riana: done (lakeview confirmed, pin move ~300 m, phone 685-4561)
+- 8151 Rio Costilla: done (FCFS, season 5/15-Labor Day, potable false)
+- 8072 Rose Valley: done (53-63, passes via GS 10%, 69 sites, phone 534-4277)

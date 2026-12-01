@@ -1,0 +1,54 @@
+{
+ "id": 7980,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/pecos-canyon-state-park/ (200, read 2026-12-01): 'this newly created state park is currently under development'; 'Campground Facilities: 33 Primitive Sites ... Terrero by Reservation Only Mora by Reservation only'; 'Vault Toilets'; '505-670-8196'",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Announcement/Index (read 2026-12-01), Pecos Canyon (505) 670-8196: 'Construction on the bridge near Mora campground, and the campground itself will begin May 28, 2025, and will be closed until summer of 2027.' (posting 5/23/2025 - 10/1/2027); /Closure/Index: 'Mora Campground will be closed to the public starting May 28, 2025, for bridge and campground construction. Expected re-opening will be summer 2027.' (5/23/2025 - 10/1/2027); 'Periodic operational closures due to construction of new park facilities.' (9/17/2026 - 9/30/2028)",
+  "https://newmexicostateparks.reserveamerica.com/camping/pecos-canyon-state-park/r/campgroundDetails.do?contractCode=NM&parkId=431500 (curl with cookie jar, read 2026-12-01): loops Bert Clancy, Jamie Koch (group shelter), Mora, Terrero; amenities 'Fire Rings', 'Vault Toilet'; Stage II fire restrictions",
+  "audit/state_park_fees/nm_sites_2026-10-12.json + nm_booking_rates_2026-10-12.jsonl (ReserveAmerica per-site reads, read 2026-10-12): Mora 01, 03-11 (10 sites, 24-40 ft, 'Electric Hookup - no, Full Hookup - no'), every one 'No pricing information available ... Not available online.'; Terrero sites in the same park 'Residents of NM / $15.00 Per Night ... Non-Residents / $20.00'",
+  "Esri World_Imagery frames 500 m at 35.7424,-105.6762 and 240 m at 35.7435,-105.6772 (2026-12-01, winter scene with snow): the Mora loop on an open meadow ~150 m NNW of the stored pin (pin at the buildings by the bridge); the stream along the loop's east side is a ~5-8 m channel; the loop's east arm runs ~25-35 m from it over open meadow with scattered trees"
+ ],
+ "groups": {
+  "status": {
+   "values": {"operating": "temporarily_closed", "reopens": "summer 2027", "note": "Closed from May 28, 2025, for bridge and campground construction."},
+   "source": "EMNRD closure notice ('Mora Campground will be closed to the public starting May 28, 2025, for bridge and campground construction. Expected re-opening will be summer 2027.'), read 2026-12-01; ReserveAmerica lists every Mora site 'Not available online'",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 10, "max_rig_ft": 40},
+   "source": "ReserveAmerica parkId 431500 per-site catalog (Mora 01, 03-11; lengths 24-40 ft, site 04 40 ft), read 2026-10-12",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "emnrd.nm.gov park page ('33 Primitive Sites') + ReserveAmerica Mora sites ('Electric Hookup - no, Full Hookup - no'), read 2026-12-01 / 2026-10-12",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true},
+   "source": "emnrd.nm.gov park page ('Vault Toilets') + ReserveAmerica ('Vault Toilet'), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 20, "currency": "USD", "nonresident": {"type": "surcharge", "amount": 5, "per": "night", "applies_to": "base"}, "surcharges": {"weekend": 0}, "checked": "2026", "note": "No-hookup sites $15; non-residents pay $5 more. Mora is not sold while it is closed; the figure is what the park charges at Terrero."},
+   "source": "ReserveAmerica parkId 431500 Terrero quotes for 2027-06-15 ('Residents of NM / $15.00 Per Night ... Non-Residents / $20.00'; Mora 'Not available online'), read 2026-10-12",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "reserveamerica", "url": "https://newmexicostateparks.reserveamerica.com/camping/pecos-canyon-state-park/r/campgroundDetails.do?contractCode=NM&parkId=431500", "window_opens_days": 180, "fcfs": "never", "note": "Reservation only (park page) once it reopens."},
+   "source": "emnrd.nm.gov park page ('Mora by Reservation only') + ReserveAmerica ('up to 6 Month(s) in advance'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Small no-hookup campground in Pecos Canyon State Park on NM-63, on an open meadow where the Mora River meets the Pecos, with picnic tables and fire rings. The loop is being rebuilt, so its layout may change when it reopens. --Claude",
+ "summary": "EMNRD page + closures + ReserveAmerica read: status -> temporarily_closed (since 2025-05-28, reopens summer 2027); sites 8 -> 10, max 40 added; hookups none added; vault toilets added; fees high 15 -> 20 (non-resident, Terrero quote, Mora unsold); booking reservation-only, url/window added; phone '' -> 505-670-8196; riverfront -> creekside proposed (channel ~5-8 m); pin OK.",
+ "flags": [
+  "STATUS temporarily_closed: EMNRD 'Mora Campground will be closed to the public starting May 28, 2025, for bridge and campground construction. Expected re-opening will be summer 2027.' A reconstruction closure with an announced reopening - keep (not a drop candidate).",
+  "WATERFRONT riverfront -> creekside (waterfront lead; not --AWH): the stream beside the loop measures ~5-8 m wide on Esri imagery at the campground - well under the ~30 m riverfront bar. The loop's east-arm pads sit ~25-35 m from the channel over open meadow with scattered trees (easy walk down), so creekside holds on the pre-construction layout; site numbers can't be tied to the imagery (no RA site map, and the loop is being rebuilt). Replacement evidence: 'Esri imagery 2026-12-01 at 35.7435,-105.6772: Mora loop on an open meadow; the adjacent stream is ~5-8 m wide; east-arm pads ~25-35 m from it over open meadow with scattered trees -> creekside (under 30 m, not riverfront). Loop under reconstruction 2025-2027: re-check when it reopens.' If AWH requires named sites even for creekside, the fallback is not waterfront until the rebuilt loop is mapped.",
+  "PHONE '' -> 505-670-8196 (park page and alerts).",
+  "SITES 8 -> 10: RA lists Mora 01 and 03-11 (no 02), 24-40 ft; the park page's '33 Primitive Sites' is the park total (Terrero, Bert Clancy, Mora). FIT: 05 and 11 are 24 ft; all fit a 23-ft rig.",
+  "BOOKING: the park page says 'Mora by Reservation only'; while closed RA sells none of it. fcfs written never on that page line.",
+  "SEASON year_round left as stored (derived): RA's 'Open year round' is the park's status, and the Mora loop has no season of its own while closed.",
+  "PIN 35.74237,-105.67624 sits at the buildings by the bridge ~150 m SSE of the meadow loop (~35.7435,-105.6772) - under 250 m, OK. Terrero (7986) is a separate campground 0.5 km W."
+ ]
+}

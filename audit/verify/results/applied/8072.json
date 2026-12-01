@@ -1,0 +1,50 @@
+{
+ "id": 8072,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://rosevalleyrv.com/ (JS site; headless browser with full Chrome UA after plain curl returned an empty shell, read 2026-12-01): 'Online booking is available for daily and weekly back-in and pull-thru sites.'; 'We offer casita rentals and monthly sites upon availability'; 'call us at 575-534-4277'; 'Good Sam Club members: 10% Good Sam Discount on Daily Rates (applies to Back-In and Pull-thru sites only)!'",
+  "https://rosevalleyrv.com/rv-sites (headless browser, read 2026-12-01): 'Choose from 69 spacious back-in and pull-thrus and relax with 20-ft of green space between sites. Plug in to our full hook-ups and enjoy free wi-fi.'; 'You're more than welcome to stay one night'; '$53/day Back-in Site ... Price includes 2 adults; $10.00/day for extra adult age 18 & above ... Rates do not include a reservation fee and taxes ... Weekly rates - $316 Monthly rates - $500 plus electricity'; '$63/day Pull-thru Site ... Monthly rates - $700 limited availability'; 'Sites offer 30-amp or 50-amp connections'; 'Each site has full hook-ups, and we also offer modern sanitary connections at our Dump Station facility'; 'Absolutely NO open flame cookers, no charcoal, or no pit fires - Propane grills only'",
+  "https://rosevalleyrv.com/about-us (headless browser, read 2026-12-01): 'The Bath House at the park's center offers four large bathrooms with showers. The laundry room ... four pay-washers and dryers'; 'a modern 69-space RV park with cozy casitas'; walking trail along the arroyo",
+  "https://app.fireflyreservations.com/Reserve/Property/RoseValleyRVRanch1/ (headless browser one-night search, 2 adults, 23 ft, no slides, read 2026-12-01): 'RV Back In ... $53.00 avg per night', 'RV Back In (Metered) $53.00', 'RV Pull Thru $63.00'; 'Because of limited availability of long term sites, please call the RV office at 575-534-4277 to make reservations that are longer than 7 days.'; unit classes include Pull Thru - Monthly, Park Model, Casita, Storage",
+  "Google Maps 'Rose Valley RV Ranch' (headless browser, read 2026-12-01): 4.5 stars, 267 reviews, 2040 Memory Ln; +1 575-534-4277. Reviews: '2 months ago ... more of a trailer park vibe. No picnic tables or fire pits, and most \"residents\" seemed to be semi permanent'; 'a month ago | What a gem! Wish we could stay longer!'; '9 months ago | We spent two nights at the park'",
+  "audit/price_research/gateways.py 32.78385,-108.25437 (2026-12-01): 'none within 40 km; nearest: White Sands NP 195 km'",
+  "Esri World_Imagery 400 m at 32.78385,-108.25437 (2026-12-01): pin at the entrance-road bend ~130 m N of the gravel site rows; rigs on most rows; no water"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 53, "nightly_high": 63, "currency": "USD", "extra_person": {"included": 2, "amount": 10, "per": "night"}, "checked": "2026", "note": "Back-in sites $53, pull-throughs $63, for 2 adults; 10% off daily rates for Good Sam members. A reservation fee and tax are extra; no refunds for early departure. Weekly and limited monthly rates."},
+   "source": "Firefly one-night search ('RV Back In ... $53.00', 'RV Pull Thru $63.00') + rosevalleyrv.com/rv-sites ('Price includes 2 adults; $10.00/day for extra adult'; 'Rates do not include a reservation fee and taxes') + home page Good Sam 10%, read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://app.fireflyreservations.com/Reserve/Property/RoseValleyRVRanch1/", "note": "Book online for up to 7 nights; call the office for longer stays."},
+   "source": "Firefly portal ('please call the RV office at 575-534-4277 to make reservations that are longer than 7 days') + home page ('Online booking is available for daily and weekly back-in and pull-thru sites'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 69, "pull_through": true},
+   "source": "rosevalleyrv.com/rv-sites ('Choose from 69 spacious back-in and pull-thrus') + about-us ('a modern 69-space RV park'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "rosevalleyrv.com/rv-sites ('Sites offer 30-amp or 50-amp connections'; 'Each site has full hook-ups'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true, "dump": true},
+   "source": "rosevalleyrv.com/about-us ('four large bathrooms with showers', laundry) + rv-sites ('free wi-fi', 'Dump Station facility'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "RV park on a former dairy at the east edge of Silver City, with gravel sites separated by about 20 ft of space and shrubs, a walking trail along the arroyo, a book exchange and a barn for group rallies; propane grills only, no campfires. Many sites hold longer-staying rigs. Rental casitas too. --Claude",
+ "summary": "operator home/RV/about pages + Firefly + Google read (JS site via headless browser): fees added 53-63 (Firefly + operator; extra adult $10 over 2); booking online via Firefly up to 7 nights, url added; sites 57 -> 69; hookups 50A full, showers/laundry/wifi/dump confirmed; Good Sam 10% confirmed on the operator page; price gate passes only via Good Sam (back-in $47.70); Google 4.5 (267); phone '' -> 575-534-4277; long-stay caveat; pin OK.",
+ "flags": [
+  "PRICE GATE: back-in $53 and pull-through $63 for 2 adults (Firefly one-night search and the operator page agree, read 2026-12-01) - over US$50. PASSES via the operator-posted '10% Good Sam Discount on Daily Rates (applies to Back-In and Pull-thru sites only)': back-in $47.70 (a 23-ft rig fits a back-in). gateways.py: none within 40 km. Before tax and the unstated reservation fee.",
+  "LONG-STAY: monthly back-ins $500 and pull-through monthly '$700 limited availability'; the Firefly portal says 'limited availability of long term sites'. A review 2 months ago: 'most \"residents\" seemed to be semi permanent'; other recent reviews are 1-2 night stays ('We spent two nights at the park'). Nightly rates are posted on the operator's own engine and the site says 'You're more than welcome to stay one night' - keep, with the long-stay caveat in the note. Google 4.5 stars, 267 reviews.",
+  "PHONE '' -> 575-534-4277 (operator; second line 575-519-2325). WEBSITE https://rosevalleyrv.com/ confirmed live (JS site-builder page).",
+  "SITES 57 -> 69 (operator, twice). Casitas and park models are a minor add-on.",
+  "PIN 32.78385,-108.25437 at the entrance-road bend ~130 m N of the site rows - under 250 m, OK.",
+  "WATERFRONT not waterfront CONFIRMED (dry arroyo only)."
+ ]
+}
