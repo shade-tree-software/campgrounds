@@ -1,0 +1,49 @@
+{
+ "id": 11369,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232203 (read 2026-12-01): 'a relatively small facility with 26 individual campsites and one group site'; 'The main campground loop road has a fairly tight turning radius hedged by trees so no RV/trailer over 32' is recommended'; 'All campsites, loop road, vault restrooms, and water hydrants'; 'Some sites are directly on the lakeshore with a view of the water'; 'the nearest showers are at Canyon Point Campground 10 miles away'; notices 'Payment for a second vehicle will be collected at check-in ($13.00)', 'Walk-in season dates (end-Apr. to mid-May) are weather permitting only.'; rules maxConsecutiveStay 14, minWeekendStay 2, minHolidayWeekendStay 3",
+  "https://www.recreation.gov/api/camps/campgrounds/232203/rates (read 2026-12-01): Peak Season 2026-05-08..2026-10-11 'PeakSTANDARD NONELECTRIC': 38; First-come Season 2026-10-12..10-31 and 2027-04-23..05-06 'Walk InSTANDARD NONELECTRIC': 38; Peak 2027-05-07..2027-10-10: 38; group 200",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232203 (catalog, read 2026-12-01): 24 sites - 23 STANDARD NONELECTRIC (003-025) + 1 GROUP; Max Vehicle Length 19 (024), 22 (017, 019), 25-45 on the other 20; 005, 009, 011 Pull-through; 'Lakefront' tags on 021, 023, 024",
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/spillway-campground (curl, full Chrome UA, 200, last updated November 4, 2026): 'Site Closed' (off-season banner); 'generally open May 1 - October 31 annually (conditions permitting)'; 'Single site non-electric $36 per night includes eight people and one vehicle. Extra vehicle in same site is $12 per night'; 'Vault Toilet (3)'; 'Potable water is available at this site.'; 'Contact Name: Advenco LLC area manager (May - October) Contact Phone: (928)535-0181'; 'Latitude: 34.33198333 Longitude: -110.9364167'",
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/alerts and /alerts/amended-temporary-emergency-closure (read 2026-12-01): flood closure order 03-01-26-004 (to 2027-12-31) names Ice Cave Trailhead etc. on the Lakeside RD - nothing for Woods Canyon Lake or Spillway; fire danger Low, no fire restrictions",
+  "Esri World_Imagery with the catalog site points + USGS 3DEP EPQS (2026-12-01): lake surface 2288.4 m at 34.3342,-110.93898; site 023 2294.3 m, site 021 2293.6 m"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 38, "nightly_high": 38, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 13, "per": "night"}, "checked": "2026", "note": "recreation.gov charges $38 a night in both the 2026 and 2027 peak and walk-in seasons; the Forest Service page still says $36 (extra vehicle $12 there, $13 on recreation.gov) and that the site fee covers eight people."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232203/rates (2026 + 2027 seasons, STANDARD NONELECTRIC $38) and the facility notice '($13.00)' for a second vehicle, read 2026-12-01; FS page $36/$12 noted",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}], "max_stay_nights": 14, "note": "Reservable on recreation.gov for the peak season (2026: May 8 - Oct 11; 2027: May 7 - Oct 10); outside it, the late-April to early-May and Oct 12-31 nights are first-come walk-in, weather permitting."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232203 (rules minWeekendStay 2, minHolidayWeekendStay 3, maxConsecutiveStay 14; walk-in season notice) and /rates (Peak vs First-come seasons), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov catalog: every individual site is type STANDARD NONELECTRIC; facility description lists each site's spur, table, fire ring and grill with shared 'water hydrants' and 'vault restrooms', read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true, "showers": false},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/spillway-campground ('Vault Toilet (3)', 'Potable water is available at this site.'); recreation.gov 'the nearest showers are at Canyon Point Campground 10 miles away', read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "recreation.gov catalog: sites 005, 009 and 011 'Driveway Entry: Pull-through', read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Concession-run Apache-Sitgreaves NF campground (Black Mesa RD) in pine, oak and fir above the dam end of Woods Canyon Lake on the Mogollon Rim; the lake loop trail passes the campground and the lake allows electric motors only. The loop road turns tightly among trees, and sites 17, 19 and 24 post under 23 ft. --Claude",
+ "summary": "rec.gov: $38 (2026 + 2027; stored $36 = the FS page's stale figure), 23 non-electric individual sites + 1 group in the catalog, 3 pull-throughs, 20 sites 25 ft+, weekend 2 / holiday 3-night minimum, 14-night max, walk-in shoulders. Not waterfront confirmed (lakefront-tagged sites ~100 m back, ~6 m above the lake, under canopy). Pin 459 m off. Open in season; no closure order covers it.",
+ "flags": [
+  "PIN: stored 34.33084,-110.94191 sits on the Woods Canyon Lake road ~459 m WSW of the loop; move to the centroid of the 23 individual catalog sites 34.33228,-110.93723 (the FS page's 34.33198,-110.93642 is the loop's east side, also fine).",
+  "WATERFRONT (not waterfront confirmed, lead logged): rec.gov says 'Some sites are directly on the lakeshore with a view of the water' and tags 021, 023, 024 'Lakefront'. On Esri imagery those pads (34.33275,-110.93731 / 34.33281,-110.93744 / 34.33284,-110.93757) sit ~100-120 m from the south shore under continuous pine/fir canopy; 3DEP gives the lake at 2288.4 m (dam-full; the lake is a small fixed-spillway reservoir) and pads 021/023 at 2293.6-2294.3 m, ~6 m up. Not on the water; a view through the trees can't be confirmed from imagery, so the stored value stays. 024 is also 19 ft, too short for a 23-ft rig.",
+  "FEES: rec.gov $38 for 2026 and 2027 vs the FS page '$36 per night' and '$12' extra vehicle (rec.gov $13); wrote rec.gov per the trust-rec.gov rule.",
+  "SITES (manual, not overwritten): stored count 25 (manual 2026-11-08). The catalog has 23 individual sites (003-025) + 1 group; the rec.gov prose says '26 individual campsites and one group site'. Suggest count 23 from the catalog if the reviewer wants it changed. max_rig_ft 32 (AWH's rec.gov choice) stands; 20 of 23 sites post 25 ft+.",
+  "CONCESSION: operated by Advenco LLC (FS contact, May-Oct, 928-535-0181 = stored phone; Black Mesa RD office 928-535-7300). Ownership federal correct.",
+  "STATUS: FS 'Site Closed' banner is the off-season (open May 1 - Oct 31); the forest's flood emergency closure 03-01-26-004 covers Lakeside RD sites, not Woods Canyon Lake. Open in season."
+ ]
+}

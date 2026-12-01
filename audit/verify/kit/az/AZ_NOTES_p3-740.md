@@ -1,0 +1,12 @@
+# p3-740 notes
+- 11369 Spillway: done; rec.gov $38 (FS $36 stale), 23+1grp catalog, pin 459 m -> 34.33228,-110.93723, not wf confirmed (lakefront tags ~100 m, 6 m up, canopy), min 2/3.
+- 11525 Split Rail: done; $50 nightly (Wayback 2026-08; engine $52.70 incl tax), 76 RV sites (33 annual), 26 online, G4.3/130, under-55 guest clause flagged, ATV caveat.
+- 11482 Sun Valley: DROP CANDIDATE Google 3.9/189; no rate/engine (phone only).
+- 14856 Sunrise RV Resort: DROP CANDIDATE 55+ ('At least one guest per RV must be 55 or older'); $59-104; Mesa gateway 25 km; G4.4/197.
+- 11557 Gateway=Avery's RV Park: DROP CANDIDATE Google 3.8/27; $35 daily Jan 2025; Springerville RV Park already 11501.
+- 11498 Lakes at St David: $42 summer/$59 peak standard, 21+ Nov-Apr (note line), ponds tree-lined -> not waterfront (lead), G4.7/250.
+- 11513 Oasis Aztec Hills: 35 sites ParkWith (no online booking, no prices), phone reservations, no rate anywhere; G4.8/93.
+- 11477 Tier Drop: $40 daily posted, 60 of 249 short-term (24%), ParkWith 120 online, G4.3/137; pin ~180 m off (across road).
+- 11495 Tradewinds: $45 daily (2026-11 image), Campspot no availability on 4 dates, ATV 'staging areas' flag, G4.4/355.
+- 15403 Tucson KOA: $35 summer / $69 winter cheapest (koa.py), $133 high, G4.6/2235, Tucson gateway; website slug tucson-lazydays on Google.
+- 11323 Tusayan-Montane: 160 sites, pull-thru 35 ft, no hookups, spigots (no tank fill), $10-40 + $8 fee, max 14; close 11-30 flagged (season manual).

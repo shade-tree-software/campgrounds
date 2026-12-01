@@ -1,0 +1,51 @@
+{
+ "id": 11525,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.splitrailrvparkaz.com/ (all pages, curl full Chrome UA 2026-12-01): HTTP 403 'Checking Your Request' bot wall - read via Wayback",
+  "Wayback https://web.archive.org/web/20260808040049/https://www.splitrailrvparkaz.com/rates (capture 2026-08-08): 'SITE RENTAL Sites include water & sewer - Electric is billed separately. Annual Site Rate....$2,200 1 Payment, 12 Month Contract; Annual Site Monthly Pay....$275; Monthly Site....$330; Weekly Site....$220; Nightly Site....$50'; 'SITE RENTAL *PRIME* October - February ... Monthly Site \"Prime\" ....$440'; ATV rentals $235-$450, guided tours from $650; 'Split Rail RV Park and ATV Rental 1258 N Central Blvd, Quartzsite, AZ 85346 (928) 927-5296'; Book Now -> https://parkwith.us/camps/split-rail-rv-park",
+  "Wayback https://web.archive.org/web/20260808044639/https://www.splitrailrvparkaz.com/rv-park (2026-08-08): 'Our full hookup sites ... clean, spacious bathrooms and laundry facilities'; 'rec room with a full kitchen, a library'; 'our park offers ATV rentals and access to trails just off BLM land, mini golf'; 'on-site RV-certified technicians'",
+  "Park rules PDF via Wayback (https://www.splitrailrvparkaz.com/_files/ugd/82b3f1_5c241e8ffc6e476184ba8aaf14a6acbb.pdf, 'Revised 06/01/2024'): lease-tenant rules - 'Guest(s) stays by individuals under 55 must be approved by Park Manager'; 'RV's coming into the park are to be 10 years old or less and required to leave the park within 15 years'; 'Electricity is paid by Tenant. Meters are read on the 1st of each month'; 'No joy riding of any kind. Mufflers are a must.'",
+  "https://parkwith.us/camps/split-rail-rv-park (ParkWith engine, curl + headless browser under the lock, full Chrome UA, 2026-12-01): RV search Dec 15-16 2026, 30 A -> Sites 35, 36, 38, 43, 53, 68, 74 'Water Sewage 40ft $52.70 1 night including taxes & fees'; embedded catalog of 81 site records: 33 tagged 'ANNUAL SITE', 43 'ALL', 2 'PARK MODEL', 3 'NON RENTABLE'; electric 20/30/50; max_length 40 (one 29); 'showers':'hot','public_bathrooms':true,'has_laundry':true,'dump_station':true,'has_wifi':true; 'max_stay_nights':29 ('For reservations longer than %% nights, please call us'); public sites API: 26 bookable sites, available_count 15 (Dec 15 2026), 7 (Jan 19 2027), 24 (Jun 15 2027)",
+  "Google Maps (headless, 2026-12-01): 'Split Rail RV Park' 4.3 (130 reviews), +1 928-927-5296, splitrailrvparkaz.com, 1258 N Central Blvd, point 33.6850,-114.2174",
+  "python3 audit/price_research/gateways.py 33.68560,-114.21930: none within 40 km (Joshua Tree NP 149 km)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 50, "nightly_high": 50, "currency": "USD", "checked": "2026", "note": "Posted nightly $50 before tax (the engine quotes $52.70 a night with taxes and fees, Dec 2026); weekly $220, monthly $330 ($440 Oct-Feb) and annual contracts, with electricity metered on monthly and longer stays."},
+   "source": "Operator rates page via Wayback 2026-08-08 ('Nightly Site.... $50') + ParkWith engine quote $52.70 incl. taxes & fees for 2026-12-15, read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "ParkWith site catalog (electric '20/30/50', '30/50', water true, sewage true), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 76, "max_rig_ft": 40},
+   "source": "ParkWith site catalog: 81 site records = 33 'ANNUAL SITE' + 43 'ALL' RV sites + 2 'PARK MODEL' + 3 'NON RENTABLE'; max_length 40 ft, read 2026-12-01 (stored 80 had no source)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "dump": true, "wifi": true},
+   "source": "ParkWith site catalog ('showers':'hot','has_laundry':true,'dump_station':true,'has_wifi':true) and the rv-park page 'bathrooms and laundry facilities', read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://parkwith.us/camps/split-rail-rv-park", "note": "Online booking (ParkWith) covers up to 29 nights; longer stays by phone."},
+   "source": "Rates page 'Book Now' -> parkwith.us/camps/split-rail-rv-park; engine 'max_stay_nights':29, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Quartzsite RV park on N Central Blvd with gravel full-hookup sites, a rec room with kitchen and library, potlucks and music nights, mini golf and on-site RV technicians. Mostly long-stay: about 26 of its 76 RV sites are sold online by the night, the rest leased by the season or year. It rents ATVs for the BLM trails nearby, so expect ATV traffic. --Claude",
+ "summary": "Rates via Wayback (live site bot-walled): nightly $50 (engine $52.70 incl. tax, Dec 2026), weekly/monthly/annual; ParkWith engine: 76 RV sites (33 annual-lease), 26 bookable online, 20/30/50 A FHU, 40 ft; Google 4.3/130; no gateway. Passes the gate at exactly $50; a tenant-rules clause about under-55 guests flagged.",
+ "flags": [
+  "PRICE GATE (at the line): cheapest RV night $50 before tax (posted; engine $52.70 incl. taxes & fees for Dec 15 2026; one nightly rate year-round). Not over US$50, so it passes; no Good Sam Park (good_sam false), no gateway within 40 km (Joshua Tree 149 km). Google 4.3 (130 reviews) - a narrow pass with sub-4.5 reviews, which the reviewer may treat as borderline (Benson I-10 at $50 + 4.1 was dropped; Queen Mine at $50 + 4.7 kept). I read it as borderline-keep.",
+  "AGE: the 2024 park-rules PDF (written for lease tenants) says 'Guest(s) stays by individuals under 55 must be approved by Park Manager' and also 'without practicing acts discriminating of age'. No 55+ statement on the rates/RV-park pages or the engine ('adult_cutoff_age' null). The stored note's 'All-ages, family-friendly' rested on Campendium and is dropped; the reviewer may want to call (928-927-5296) to ask whether nightly guests under 55 are accepted.",
+  "LONG STAY: test 1 nightly posted (pass); test 2 $50 nightly posted + online engine (pass); test 3 nothing discouraging nightly guests found; test 4 26 of 76 RV sites bookable online (~34%) - in the 10-50% caveat band, note says so; test 5 no lots sold (2 park models are non-rentable). Winter availability Jan 19 2027: 7 sites open, so nightly guests are taken in season. No summer closure (Jun 2027 open, 24 available).",
+  "RIG AGE: tenant rules 'RV's coming into the park are to be 10 years old or less' (lease tenants; EKKO 2023 passes until 2033).",
+  "OHV (ruling 6): the park rents ATVs and markets 'access to trails just off BLM land'; riding is on BLM, not its own grounds ('No joy riding of any kind' in the park) - stays with the ATV-traffic caveat in the note.",
+  "WEBSITE: splitrailrvparkaz.com is live but bot-walled (403 'Checking Your Request') - keep it; consider adding the booking link https://parkwith.us/camps/split-rail-rv-park (written as booking.url). Phone 928-927-5296 matches. Pin 33.68560,-114.21930 vs Google 33.6850,-114.2174 (~180 m) - no move.",
+  "discounts.military true (Good Sam directory, derived) left alone; the engine carries one unnamed 10%-off discount, not stated as military or Good Sam."
+ ]
+}

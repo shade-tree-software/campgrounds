@@ -1,0 +1,49 @@
+{
+ "id": 11498,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://thelakesatstdavid.com/rates/ (curl, full Chrome UA, 200, 2026-12-01): 'Peak Season Nov 1 – Apr 30' Daily/Weekly/Monthly: 'Standard Full hookups $59 $300 $615', Premium $66, Gazebo $68, 'Lakefront By the lakes · 1-month max $69', Gazebo & Dog Run $74; 'Summer Season May 1 – Oct 31': Standard $42 $225 $480, Premium $48, Gazebo $50, Lakefront $52, Gazebo & Dog Run $57; 'Daily & weekly rates add tax; monthly rates add metered electric.'; 'Full hookups with 50-amp service — lakefront sites also offer 30-amp and 110'; 'Pull-through and back-in options'; 'Fiber Wi-Fi throughout the resort'; 'Monthly stays, November through April'; 'Check Availability & Book' -> https://resnexus.com/resnexus/reservations/book/AF925BF8-942B-4CF3-A0DE-F74CFFBD3922/?NewSearch=1 (ResNexus not opened: Incapsula, per the standing source list)",
+  "https://thelakesatstdavid.com/contact-us/ (FAQ, 200, 2026-12-01): 'Is The Lakes at St. David an adults-only resort? Yes — during our peak season. November through April: guests must be 21 years or older. May through October: guests of all ages are welcome'; 'We generally accept RVs that are 10 years old or newer. If your RV is older ... request an exception by emailing current photos'; 'Tent camping, car camping, and pop-up campers are not permitted.'; 'Our lakes are stocked for catch-and-release fishing'; 'Swimming, boating, kayaking, paddleboards, and wading are not permitted in the lakes.'; check-in 1:00 PM, check-out 11:00 AM",
+  "https://thelakesatstdavid.com/policies/ (200, 2026-12-01): 'From November through April, the resort operates as an Adults-Only (21+) destination.'; 'RVs are subject to visual inspection upon arrival.'",
+  "https://thelakesatstdavid.com/ (200, 2026-12-01): '180+ Full-hookup sites'; '40+ Acres · 3 levels'; 'two sparkling fishing ponds'; 'Laundry On-site'; resort map https://thelakesatstdavid.com/wp-content/themes/lakes-stdavid/assets/images/resort-map.jpg (Lakefront class = sites 1-29 around the two ponds; bathrooms, laundry, pool)",
+  "Esri World_Imagery 2026-12-01 at 31.88978,-110.21293 (240 m and 800 m frames): two ponds ~50x68 m and ~65x55 m (~0.3 ha each = ponds under the 2 ha rule), ringed by a tree belt; the sites on the south and east banks sit ~10-25 m from the water among scattered trees",
+  "Google Maps (headless, 2026-12-01): 'The Lakes at St. David RV Resort' 4.7 (250 reviews), 801 S Lee St",
+  "python3 audit/price_research/gateways.py 31.88950,-110.21180: none within 40 km (Saguaro NP 59 km)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 42, "nightly_high": 74, "currency": "USD", "checked": "2026", "note": "Standard site $42 a night May-Oct, $59 Nov-Apr; premium, gazebo and lakefront sites cost more. Monthly stays add metered electric."},
+   "source": "https://thelakesatstdavid.com/rates/ (Summer Season May 1 – Oct 31 Standard $42; Peak Season Nov 1 – Apr 30 Standard $59 ... Gazebo & Dog Run $74), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://resnexus.com/resnexus/reservations/book/AF925BF8-942B-4CF3-A0DE-F74CFFBD3922/?NewSearch=1"},
+   "source": "https://thelakesatstdavid.com/rates/ 'Check Availability & Book' (ResNexus engine), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://thelakesatstdavid.com/contact-us/ FAQ: 'All RV sites include full hookups with water, sewer, and electric service'; 'All other RV sites: 50 AMP service only', read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://thelakesatstdavid.com/rates/ 'Pull-through and back-in options', read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"laundry": true, "wifi": true},
+   "source": "https://thelakesatstdavid.com/ 'Laundry On-site'; rates page 'Fiber Wi-Fi throughout the resort', read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Private RV resort on three tiers in the high desert of St. David: shaded sites around two small stocked catch-and-release fishing ponds (no boating, swimming or wading), open mountain-view sites above. Adults only (21+) from November through April, all ages in summer; RVs are expected to be 10 years old or newer (older by photo approval). A winter snowbird community, with many guests staying by the month. --Claude",
+ "summary": "Operator rates/FAQ/policies read: Standard $42 (May-Oct) / $59 (Nov-Apr), lakefront and gazebo classes higher; ResNexus booking; 21+ adults-only Nov-Apr; 50 A FHU; Google 4.7/250; no gateway. Passes the price gate on the summer base; nightly share unmeasured; ponds ringed by trees - left not waterfront.",
+ "flags": [
+  "PRICE: cheapest RV night $42 (Standard, Summer Season May 1 – Oct 31, before tax) - passes the any-season gate; peak Nov-Apr Standard $59 is over US$50 (no gateway within 40 km; not a Good Sam Park). Google 4.7 (250) - not a mediocre-review case.",
+  "AGE: 'From November through April, the resort operates as an Adults-Only (21+) destination' - adults-only, not 55+; under the 2026-11-12 caveat-band rule an adults-only park stays with a note line (written). Reviewer may still weigh it.",
+  "LONG STAY: test 1/2 nightly rate posted + ResNexus booking (pass); test 3 no standing minimum found (lakefront class has a '1-month max'); test 4 unmeasured - ResNexus not opened and no nightly/seasonal site split published (180+ sites); test 5 no lots or homes sold (seven casitas rented). Rig photos are asked only for RVs older than 10 years; 'RVs are subject to visual inspection upon arrival' applies to all - EKKO (2023) needs no approval.",
+  "WATERFRONT (stays not waterfront, possible lead): the operator's 'Lakefront' class (sites 1-29 on its resort map) rings two ponds of ~0.3 ha each (Esri, centred 31.88978,-110.21293); a tree belt lines both banks, so the sites sit behind/under trees ~10-25 m from the water. Under the pond rule there is no view value, so default-down keeps not waterfront; a reviewer who reads the south-bank sites (map 21-29, ~31.8893,-110.2128) as open ground could make it `pond`. Lakefront sites are sold by the night ($52 summer, $69 peak).",
+  "Phone 520-593-1313 and website match. Pin 31.88950,-110.21180 sits in the park's central loop (~100 m east of the ponds) - no move. Stored sites.count 180 (derived) matches '180+ Full-hookup sites' but was not rewritten since the page gives a floor."
+ ]
+}

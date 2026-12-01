@@ -1,0 +1,38 @@
+{
+ "id": 15403,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://koa.com/campgrounds/tucson/reserve/ (KOA booking form via the audit driver browser under the lock, koa.py, 2026-12-01; RV, 2 adults, a 23-ft motorhome, no slide-outs): one night 2027-07-13 - 14 RV site types, cheapest '$35.00 avg/night' (Pull Thru and Back In, 50/30/20 Amps, Full Hookups, Patio / Patio Grass), dearest $95 (Buddy Site); one night 2027-01-19 - cheapest $69.00 (Back In, Patio), $74 (Pull Thru, Patio), dearest $133.00 (KOA Patio Sky Deck); every type '50/30/20 Amps, Full Hookups'; Pull Thru and Back In types",
+  "Google Maps (headless, 2026-12-01): 'Tucson KOA Resort' 4.6 (2,235 reviews), +1 520-799-3701, koa.com/campgrounds/tucson-lazydays/, 5151 S Country Club Rd, point 32.15786,-110.92351 (~55 m from the stored pin)",
+  "python3 audit/price_research/gateways.py 32.1579,-110.92294: 'Tucson (metro, 9 km); Saguaro NP (national park, 18 km)'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 35, "nightly_high": 133, "currency": "USD", "checked": "2026", "note": "Dynamic KOA pricing: a plain patio site was $35 a night in July 2027 and $69 in January 2027; premium patio types (fire feature, paw pen, sky deck, buddy) cost more."},
+   "source": "https://koa.com/campgrounds/tucson/reserve/ quotes for 2027-07-13 ($35 cheapest) and 2027-01-19 ($69 cheapest, $133 Sky Deck), 1 night, 2 adults, 23-ft motorhome, read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "KOA booking form site types '50/30/20 Amps, Full Hookups' (all 14), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "KOA booking form 'Pull Thru, 50/30/20 Amps, Full Hookups, Patio', read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://koa.com/campgrounds/tucson/reserve/"},
+   "source": "KOA booking form koa.com/campgrounds/tucson/reserve/ (books one night online), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "KOA resort on S Country Club Rd in south Tucson, among citrus trees and desert landscaping; site types run from plain gravel-and-patio pads to premium patios with fire features, fenced paw pens, solar shade parasols or elevated sky decks. --Claude",
+ "summary": "KOA booking form read (Jul + Jan 2027): 14 full-hookup 50 A site types, cheapest $35 (summer) / $69 (winter), dearest $133; Google 4.6/2,235; Tucson metro gateway 9 km. Passes the price gate on any season; keep.",
+ "flags": [
+  "PRICE: cheapest real RV night $35 (plain patio FHU, 2027-07-13); winter peak cheapest $69 (2027-01-19), over US$50 but the any-season rule passes it, and gateways.py names Tucson metro (9 km) and Saguaro NP (18 km) anyway. Not a Good Sam Park.",
+  "WEBSITE: stored https://koa.com/campgrounds/tucson/ still loads the booking form (koa.py used that slug), but Google's listing now points to https://koa.com/campgrounds/tucson-lazydays/ - consider updating if the old slug is retired. Phone 520-799-3701 matches. Pin ~55 m from Google's point - no move.",
+  "No age restriction seen on the booking form (children are a guest field; one site type is marketed 'Ideal for families'). Site count 384 in inclusion_evidence comes from RV Life only - not written."
+ ]
+}

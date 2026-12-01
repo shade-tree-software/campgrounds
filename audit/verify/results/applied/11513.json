@@ -1,0 +1,40 @@
+{
+ "id": 11513,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://oasisrvaz.com/ (curl, full Chrome UA, 200, 2026-12-01): 'We fill up quick! Please call in advance to reserve your space at our beautiful RV Park'; '1401 S Ave 66 E, Dateland, AZ 85333, USA (928)454-2229'; 'Book Your Stay' -> https://parkwith.us/camps/the-oasis-rv-park-at-aztec-hills; no rate on the site",
+  "https://oasisrvaz.com/about-1 (200, 2026-12-01): 'We cater to both short-term and long-term guests.'; 'Nightly, Weekly, and Monthly back in or pull through sites include water, septic, and 30 or 50 amp electrical connections.'; amenities 'Propane Filling Station, Restrooms, Laundry, Swimming Pool, heated seasonally, Clubhouse'",
+  "https://parkwith.us/camps/the-oasis-rv-park-at-aztec-hills (ParkWith, curl 2026-12-01): embedded catalog of 35 sites - 18 pull-through / 17 back-in, electric 30, 30/50 or 50 (one 'basic'), max_length 32-50 ft, 'showers':'hot', 'has_laundry':true; every site 'is_bookable':false and no price on any site ('calculated_nightly_price_in_cents':null); public sites API for Dec 15 2026, Jan 19 2027 and Jun 15 2027 returned total_count 0 - the engine sells nothing online; 'max_stay_nights':27",
+  "Wayback CDX for oasisrvaz.com: one capture (home page, 2026-06-12) - no rates page archived",
+  "Google Maps (headless, 2026-12-01): 'Oasis RV Park at Aztec Hills' 4.8 (93 reviews), +1 928-454-2229, oasisrvaz.com, 1401 S Ave 66 E, Dateland, point 32.80458,-113.50154",
+  "Esri World_Imagery 2026-12-01 at the stored pin (300 m half-width): pin sits on the park's central site rows - no move"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://oasisrvaz.com/about-1 'sites include water, septic, and 30 or 50 amp electrical connections'; ParkWith catalog electric 30/50 and 50, read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 35, "max_rig_ft": 50, "pull_through": true},
+   "source": "ParkWith site catalog (35 sites, 18 pull-through, max_length up to 50 ft) + about page 'back in or pull through sites', read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true},
+   "source": "https://oasisrvaz.com/about-1 'Restrooms, Laundry'; ParkWith catalog 'showers':'hot', read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone"},
+   "source": "https://oasisrvaz.com/ 'Please call in advance to reserve your space'; its ParkWith page sells no site online (every site is_bookable false, API total_count 0), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Desert RV park off I-8 at Dateland with gravel sites, restrooms, a seasonally heated pool, a clubhouse and propane filling. It takes nightly, weekly and monthly guests and says it fills up quickly, so call ahead. --Claude",
+ "summary": "Operator site + ParkWith catalog read: 35 sites (18 pull-through, up to 50 ft), 30/50 A FHU, showers, laundry; reservations by phone (engine lists sites but books none online); no rate anywhere; Google 4.8/93. Ordinary private park - passes presence (site + phone) and price (RV Life $$ tier).",
+ "flags": [
+  "PRICE: no nightly rate on the operator site, its ParkWith page (no prices) or Wayback (one home-page capture). The stored note's '$35 pull-thru' had no source and is dropped from the note. Not long-stay in character ('short-term and long-term guests', 'Nightly, Weekly, and Monthly'), so the RV Life $$ tier stands in for price. Price gate untested.",
+  "Phone (928) 454-2229 and website match. Google 4.8 (93)."
+ ]
+}

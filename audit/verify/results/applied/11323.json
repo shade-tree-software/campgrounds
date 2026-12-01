@@ -1,0 +1,45 @@
+{
+ "id": 11323,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/234488 (plain HTTP, 2026-12-01; updated 2026-08-22): 'The campground has 142 single campsites across 5 loops ... There are also 18 double campsites ... 30 of these sites are non-reservable and only available on a first-come, first-served basis. All other sites are reservable.'; '... access to nearby vault toilets'; 'Centralized water spigots and trash dumpsters are available in the Flameflower Loop for all campers. Due to limited water supply, RVs are not permitted to fill holding tanks.'; notices 'No utility hookups are available.', 'Pull-through sites can accommodate RVs up to 35 feet in length.', 'No dumping of waste or grey water inside the campground; there is a dump station and water fill inside Grand Canyon National Park.', 'No shower or laundry facilities are available'; facility_rules maxConsecutiveStay 14; point 35.93694,-112.12306",
+  "https://www.recreation.gov/api/camps/campgrounds/234488/rates (2026-12-01): Peak 2026-05-15..09-30 and 2026-10-01..10-10: STANDARD NONELECTRIC $20, Double Sites $40; First-come First-served Season 2026-05-01..05-14 and 2026-10-11..11-30: FCFS SINGLE SITE $10, FCFS DOUBLE SITE $20 (water-off rates); same tables for 2027",
+  "https://www.fs.usda.gov/r03/kaibab/recreation/tusayan-montane-formerly-ten-x-campground (200, 2026-12-01): 'Site Open'; '2026: Open May 1 on first come/first serve basis. Reservations through Recreation.gov - last day November 30'; 'The \"pull-through\" sites can accommodate up to a 35-foot RV'; 'Most sites listed as \"parallel\" or \"back-in\" are only able to accommodate 2 automobiles or one small 5th Wheel or RV.'; 'Single Site: $20 per night ... Double Site: $40 per night'; 'All bookings are subject to a one-time $8 reservation fee.'; 'Potable water is available at this site.'; alert listed is unrelated (SR 67 at Jacob Lake)",
+  "trip_data/ridb_campsites.json (RIDB catalog fetched 2026-10-20): 132 STANDARD NONELECTRIC (97 pull-through, mostly 35-36 ft), 26 TENT ONLY, 2 group, 7 management",
+  "Esri World Imagery around 35.9362,-112.1243 (900 m square, rendered and viewed 2026-12-01): five forested loops east of AZ-64; stored pin 35.93518,-112.12559 sits on the south-west loop, ~160 m from the loop cluster's centre - no move"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 40, "currency": "USD", "reservation_fee": 8, "checked": "2026", "note": "Single $20, double $40 in the main season; $10 single / $20 double first-come in early May and from mid-October when the water is off."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234488/rates (2026 seasons) + Kaibab NF page 'Single Site: $20 per night ... Double Site: $40 per night ... one-time $8 reservation fee', read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/234488", "fcfs": "some_sites", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234488 ('30 of these sites are non-reservable and only available on a first-come, first-served basis. All other sites are reservable.'; maxConsecutiveStay 14), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234488 notice 'No utility hookups are available.', read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 160, "max_rig_ft": 35, "pull_through": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234488 ('142 single campsites ... 18 double campsites'; 'Pull-through sites can accommodate RVs up to 35 feet in length') + Kaibab NF page, read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true, "dump": false, "showers": false, "laundry": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234488 ('nearby vault toilets'; 'Centralized water spigots ... for all campers'; 'No dumping of waste or grey water inside the campground'; 'No shower or laundry facilities are available') + Kaibab NF 'Potable water is available at this site.', read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Ponderosa pine and Gambel oak forest 2 mi south of Tusayan, about 4 mi from the Grand Canyon South Rim entrance. Most back-in and parallel sites take only a small RV, so a 23-ft rig wants a pull-through. RV tanks may not be filled at the spigots; water fill and a dump station are inside the national park. Trails link the campground to Tusayan and the Arizona Trail. --Claude",
+ "summary": "rec.gov + Kaibab NF read: 160 sites (142 single + 18 double, 30 FCFS), pull-throughs to 35 ft, no hookups, vault toilets + spigot water (no tank fill, no dump); $20/$40 peak, $10/$20 water-off shoulder, $8 res fee, 14-night max. Corrected stored count (70 -> 160), potable_water (false -> true) and the note's back-in lengths.",
+ "flags": [
+  "SEASON (manual value kept): stored season {opens 05-01} (manual 2026-11-08) has no closes. The FS page says 'Reservations through Recreation.gov - last day November 30' and the rec.gov rate table's last season is 'First-come, First-served Season' 2026-10-11..2026-11-30, both pointing to a 11-30 close - a reviewer may want to add closes 11-30; not written because the provenance is manual and the FS wording names the reservation cutoff, not the campground's close.",
+  "NOTE CORRECTION: the stored note's 'back-in/parallel sites up to 34-38 ft' is contradicted by the Kaibab NF page ('Most sites listed as \"parallel\" or \"back-in\" are only able to accommodate 2 automobiles or one small 5th Wheel or RV'); the RIDB catalog does list some back-ins at 35-45 ft. The stored '~70 sites' is replaced by rec.gov's 142 + 18.",
+  "Phone 928-638-2443 matches rec.gov and FS. Website unchanged. Not waterfront (forest, no water). No OHV issue ('No use of off-highway vehicles inside this facility'). Policy row federal:usfs window_opens_days 180 left inherited (no page states the window)."
+ ]
+}

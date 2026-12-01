@@ -795,6 +795,10 @@ DROPS = {
     14836: ("2026-12-01", "age-restricted 55+ community", "p3-738, read 2026-12-01: leases page 'We are a 55+ community.'; about page 'Our full-time 55+ community'; home page 'NO RV DUMP STATION AVAILABLE'"),
     11533: ("2026-12-01", "age-restricted 55+ park (contradicts the stored '55+ not enforced')", "p3-739, read 2026-12-01: about page 'We are a 55+ RV Park with 177 full hook-up RV sites'; amenities page '55+ RV PARK'; only posted rates 'Effective April 1, 2022'"),
     14853: ("2026-12-01", "age-restricted 55+ manufactured-home community", "p3-739, read 2026-12-01: operator Western Management 'Shady Acres is a pleasant 55-plus community of manufactured homes and RVs'; RV lots daily $50 / weekly $215 / monthly $430 (undated); Google 4.1 from 101"),
+    11482: ("2026-12-01", "Google rating under 4.0 with 25+ reviews (AWH 2026-11-02 standing rule)", "p3-740, read 2026-12-01: Google Maps 3.9 from 189 reviews; operator site posts no rate, booking by phone"),
+    14856: ("2026-12-01", "age-restricted 55+ resort", "p3-740, read 2026-12-01: rates page 'Age-qualified 55+ At least one guest per RV must be 55 or older.'; home page 'Your 55+ RV Resort'"),
+    11557: ("2026-12-01", "Google rating under 4.0 with 25+ reviews (AWH 2026-11-02 standing rule)", "p3-740, read 2026-12-01: park now 'Avery's RV Park' (averysaz.com/rv-park); Google Maps 3.8 from 27 reviews on the RV park's own listing; 'Daily - $35 utilities included' (rates as of January 2025)"),
+    11525: ("2026-12-01", "borderline price with a questionable policy (standing call AWH 2026-10-31): exactly $50, Google 4.3, and guests under 55 need manager approval", "p3-740, read 2026-12-01 (site bot-walled; Wayback 2026-08-08 + ParkWith engine): $50 nightly ($52.70 incl. tax), no discount or gateway; 2024 tenant rules PDF 'Guest(s) stays by individuals under 55 must be approved by Park Manager'; only 26 of 76 RV sites sold online; Google 4.3 from 130"),
 }
 
 if __name__ == "__main__":
