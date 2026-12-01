@@ -1766,3 +1766,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - (p3-728, AZ 2026-11-30) 11398 Ashurst lakeview kept (sites 01/02 ~50-58 m behind junipers); 11590 Cattail Cove lakeview kept (beach/ramp/parking between pads and lake); 11403 Bartlett Flat lakefront moot (dropped, sand rule).
 - (p3-729, AZ 2026-11-30) 11578 Horseshoe Cienega lakefront -> lakeview (west loop 65-95 m over open grass, tribal 75-ft setback, no sites within 50 m); 11589 Fool Hollow lakeview kept (nearest RV pads 60-75 m behind a bluff-top tree band).
 - (p3-730, AZ 2026-11-30) 11371 Lakeview lakeview confirmed (~150-160 m); 11401 Oxbow riverfront kept (west bank, 10-15 m); 11412 Rose Canyon not waterfront (~455 m).
+- (p3-731, AZ 2026-11-30) 11376 Sunny Flat creekside -> not waterfront (Cave Creek 40-60 m under canopy, unnumbered first-come loop).

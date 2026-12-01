@@ -1,0 +1,71 @@
+{
+ "id": 11355,
+ "checked": "2026-11-30",
+ "sources": [
+  "https://www.fs.usda.gov/r03/tonto/recreation/sharp-creek-campground-and-group-sites (last updated November 4, 2026; read 2026-11-30): 'Site Closed Closed for the winter.'; 'Sharp Creek is a small campground with 28 campsites conveniently spread out into three loops ... An additional loop contains three group campsites'; 'These campsites are spread out with several back-in and pull-through sites for RVs.'; 'Reservations must be made 3 days ahead of arrival and can be made up to 6 months in advance for standard sites'; '14-day stay limit.'; 'Open Season: April - October'; 'Interagency Senior/Access Recreation Passes provide a 50% discount to Single Campsites ONLY'; 'Single Site: $29 per night Group Site: $150 per night'; 'Second vehicle charge of $8 per night'; 'Vault toilet(s)'; 'Potable water is available at this site.'; 'Payson Ranger Station ... Phone: (928) 474-7900'; alerts strip: 'No Fire Restrictions', no Sharp Creek closure",
+  "https://www.recreation.gov/api/camps/campgrounds/233898 (2026-11-30): '19 Sites are reservable and 9 sites are first-come, first-serve. Payment for first-come, first-serve sites is completed using the on-site fee machine.'; notice 'Extra (second) vehicle charge of $8 per night ... Maximum of 2 vehicles per campsite.'; 'Maximum stay limit is 14 days within 30 consecutive days'; rules minWeekendStay 2 ('Ignore Holidays'), reservationCutOff 3 days; 'For facility specific information, please call (928) 474-7900'",
+  "https://www.recreation.gov/api/camps/campgrounds/233898/rates (2026-11-30): Peak Season 2026-04-15..2026-11-01 and 2027-04-15..2027-11-02 'STANDARD NONELECTRIC': 29, 'GROUP STANDARD NONELECTRIC': 150; First-come season 2027-04-01..04-14 Walk In $29",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233898 (catalog, 2026-11-30): 20 reservable records - 14 STANDARD NONELECTRIC (RV/Tent/Trailer; Max Vehicle Length 25-120 ft, only site 013 at 25), 3 TENT ONLY, 3 GROUP; no electric/water/sewer attributes; site points: Oak loop 007-018 and Juniper loop 019-028 around 34.3071,-111.0030, Pine tent sites, group loop MANZ 1-3 near 34.3010,-110.9990",
+  "Esri World Imagery with the catalog site points plotted (700 m half-width, 2026-11-30): stored pin 34.30658,-110.99553 sits on the AZ 260 roadway; the family loops lie ~690 m west-southwest under ponderosa pine"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 29,
+    "nightly_high": 29,
+    "currency": "USD",
+    "checked": "2026-11",
+    "extra_vehicle": {"included": 1, "amount": 8, "per": "night", "max_vehicles": 2},
+    "note": "Single site $29; group sites $150."
+   },
+   "source": "FS page 'Single Site: $29 per night Group Site: $150 per night' + rec.gov rates 2026/2027 + rec.gov notice 'Extra (second) vehicle charge of $8 per night ... Maximum of 2 vehicles per campsite', read 2026-11-30",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "some_sites",
+    "window_opens_days": 180,
+    "reserve_until": {"relative_to": "arrival", "offset_hours": -72},
+    "min_stay": [{"nights": 2, "applies": "weekend"}],
+    "max_stay_nights": 14,
+    "note": "19 sites reservable (3 days ahead, up to 6 months out; group sites 12 months), 9 first-come paid at the on-site fee machine (card only). 14 days in 30 on the Tonto NF."
+   },
+   "source": "rec.gov 233898 description + rules (minWeekendStay 2, reservationCutOff 3) + FS page 'Reservations must be made 3 days ahead of arrival and can be made up to 6 months in advance for standard sites', read 2026-11-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "rec.gov catalog 233898: every site typed NONELECTRIC, no water/sewer hookup attributes; FS page lists no hookups, read 2026-11-30",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 28, "pull_through": true},
+   "source": "FS page '28 campsites ... three loops' + 'several back-in and pull-through sites for RVs', read 2026-11-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "FS page 'Vault toilet(s)', 'Potable water is available at this site.', read 2026-11-30",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": true},
+   "source": "FS page 'Interagency Senior/Access Recreation Passes provide a 50% discount to Single Campsites ONLY', read 2026-11-30",
+   "method": "manual"
+  }
+ },
+ "note": "Tonto NF campground in ponderosa pine below the Mogollon Rim, on the south side of AZ 260 about 1.5 mi east of Christopher Creek; the creek is under a mile away. Family sites sit on the Oak and Juniper loops, with tent sites on the Pine loop and three group sites around an open field. --Claude",
+ "summary": "FS page + rec.gov 233898 read 2026-11-30: $29 single (confirmed, re-sourced), $8 second vehicle; 28 sites, 19 reservable / 9 FCFS (fee machine), 6-month window, 3-day cutoff, 2-night weekend minimum, 14-day limit; no hookups, vault toilets, potable water; pull-throughs; RV sites post 25-120 ft. Closed for the winter now (seasonal, Apr-Oct; season manual left alone). Phone empty -> (928) 474-7900. PIN ~690 m off (on AZ 260) -> loops. Note rewritten. Not waterfront confirmed.",
+ "flags": [
+  "PIN: stored 34.30658,-110.99553 sits on the AZ 260 roadway ~690 m east-northeast of the family loops -> 34.3071,-111.0030 (centroid of the rec.gov Oak 007-018 and Juniper 019-028 site points, checked on Esri imagery). The FS page gives 34.30351,-110.99998 / 34.29972,-110.99806 (the group-site area).",
+  "PHONE: empty -> (928) 474-7900 (Payson Ranger Station, given by both the FS page and rec.gov 'For facility specific information'). rec.gov's facility_phone field holds 928-468-7135 (different; the description text points to 474-7900).",
+  "WEBSITE: both stored links work (FS page and rec.gov 233898) - keep.",
+  "FIT: catalog RV sites post 25 ft (site 013) up to 120 ft; a 23-ft rig fits all 14 reservable RV sites. Tent-only Pine sites 001/002/005 (20-25 ft driveways) excluded.",
+  "STATUS: FS banner 'Site Closed Closed for the winter.' is the off-season (Open Season April - October), not a closure.",
+  "SEASON (manual, left alone): April-October. rec.gov sells FCFS from April 1 and reservations from about April 15 to early November (2026-04-15..11-01, 2027-04-15..11-02) - slightly past the FS 'October'.",
+  "WATERFRONT: not waterfront confirmed - sites are on a forested hillside; Christopher Creek is 'less than a mile away'.",
+  "POLICY ROW federal:usfs: no contradiction (180-day window matches the FS '6 months')."
+ ]
+}
