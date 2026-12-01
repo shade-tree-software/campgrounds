@@ -27,7 +27,8 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15831. NEXT: p3-758.
+Next id 15831. NEXT: p3-759.
 
 Batches applied:
-- p3-757 (2026-12-01, first NM batch): 9 applied, 2 drops (7975 Dog Canyon no agency camping area; 8144 Angel Peak 'daily visitors as availability allows' at \$50); 7976 riverfront->riverview; pins 8131 (760 m)/7996 (960 m)/8008; phones 8002/8008/7976/7996/7955; websites 8021/8139; lead 1 Golden Eagle RV.
+- p3-757 (2026-12-01, first NM batch): 9 applied, 2 drops (7975 Dog Canyon no agency camping area; 8144 Angel Peak 'daily visitors as availability allows' at $50); 7976 riverfront->riverview; pins 8131 (760 m)/7996 (960 m)/8008; phones 8002/8008/7976/7996/7955; websites 8021/8139; lead 1 Golden Eagle RV.
+- p3-758 (2026-12-01): 9 applied, 2 drops (7981 El Aguaje 'small RVs under 20ft'; 8142 Mountain Valley Lodge Google 3.9/55); 8005 riverfront->creekside; 8028 temporarily closed to 2027-06-16; 7978 renamed Lower Ridge Road Electric Area; phones 8028/8005/8011/8013; websites 8141/8143 (dead) /8005; leads 2-3.

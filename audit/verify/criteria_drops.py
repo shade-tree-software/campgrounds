@@ -854,6 +854,8 @@ DROPS = {
     # New Mexico phase 7
     7975: ("2026-12-01", "no agency names a camping area (default ruling 4)", "p3-757, read 2026-12-01: stored link is the BLM Las Cruces District landing page; the district Camping on Public Lands brochure lists only Aguirre Spring and Three Rivers; BLM Dog Canyon URLs 404; Oliver Lee SP: 'Primitive Camping: None'; BLM land-status layer puts the pin on DOD land"),
     8144: ("2026-12-01", "operator wording discourages nightly guests (reviewer rule 2026-11-11), at the $50 gate line", "p3-757, read 2026-12-01: angelpeakrv.com 'We cater to the long-term monthly RV owners and also welcome daily or weekly visitors as availability allows'; $50 a night (at the gate), phone only, no booking engine; imagery ~15 RVs filling the lot; Google 4.6/54"),
+    7981: ("2026-12-01", "sites capped at ~20 ft", "p3-758, read 2026-12-01: BLM Wild Rivers page: 'Recreational vehicles and small RV's under 20ft can fit in driveways.' (Taos Field Office wording for the Wild Rivers rim campgrounds, not BLM-wide boilerplate)"),
+    8142: ("2026-12-01", "Google under 4.0 with 25+ reviews", "p3-758, read 2026-12-01: Google 3.9/55 (listing shared with the lodge rooms); RV Life 2.5 (8 ratings); operator: RV space 35 ft or less, 30 A, $30 + tax, 'SORRY WE DO NOT OFFER RESTROOMS OR SHOWERS'"),
 }
 
 if __name__ == "__main__":
