@@ -26,7 +26,7 @@ Apply its hand-back:
 6. `git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/ut` (never batches/*.json, gitignored), commit on master with the session trailers, `rm -rf $S/p3-NNN $S/p3-NNN_* $S/post_p3-NNN.py`. Push/deploy (`./deploy-to-pa.sh`) only when AWH asks.
 
 ## RESUME HERE
-Next id 15818. QUEUE DONE 2026-12-01 (p3-728..756). NEXT: AZ leads 1-10 (audit/verify/leads/az_leads.txt) via lead_build.sh / lead_apply.sh; next id 15817.
+Next id 15819. QUEUE DONE 2026-12-01 (p3-728..756). NEXT: AZ leads 1-10 (audit/verify/leads/az_leads.txt) via lead_build.sh / lead_apply.sh; next id 15817.
 Batches applied:
 - p3-728 (2026-11-30, first AZ batch): 9 applied, 2 drops (11403 Bartlett Flat open-beach sand camping; 11579 Cedar Creek Horse Camp no live presence + pens among rigs); 11577 renamed Dreamers RV Park (ATV caveat); 11471 Buckeye Equestrian kept (barns separate, ask logged); pins 11409 (290 m), 11330 (360 m), 11471 (640 m); phones 11398/11365; AZ lead 1 Arivaca RV Retreat.
 - p3-729 (2026-11-30): 9 applied, 2 drops (11581 La-Z-Daze Google 3.8/114 + no presence; 11344 Kofa Palm Canyon Road high-clearance on refuge map); 11578 lakefront->lakeview; 11462 Estrella temporarily_closed (new campground ~March 2027); dispersed 11342/11407 confirmed on MVUMs, 11347 Dome Rock on BLM La Posa maps; phones 11347/11385/11407/11462; websites 11347/11407/11342/11578; AZ lead 2 Wickenburg Community Center RV.
@@ -60,3 +60,4 @@ Batches applied:
 - u-13 (2026-12-01, retry): 14840 Happy Trails read via WP REST API + Campspot, applied, no drop.
 - AZ lead 1 (2026-12-01): arivaca-rv-retreat SKIPPED (dead name; Mesquite Ranch add payload in kept_results). Next id 15817.
 - AZ lead 2 (2026-12-01): wickenburg-community-center-rv ADDED 15817 (town lot, $45 W/E, phone reservations). Next id 15818.
+- AZ lead 3 (2026-12-01): coyote-howls-west ADDED 15818 (Why Domestic Water Improvement District, local; 37 FHU sites, $42.11; online booking off for winter). Next id 15819.
