@@ -891,3 +891,5 @@ FS page and rec.gov both say "This campground is best suited for small vehicles 
 - **11505 Quartzsite RV Resort** (p3-747): dropped on the winter rate ($55-81.25 Nov-Jan, no gateway, no Good Sam); $39 off-season.
 - **11497 Stampede RV Park, Tombstone** (p3-748): dropped under the borderline-price rule - CampLife $47.95-49.95 in Oct but camper reports $52-55 this fall, Google exactly 4.0/281, operator site a 'coming soon' placeholder. Reversible.
 - **11569 Snowbird West, Salome** (p3-748): dropped with Norma's - Facebook-only snowbird dry camp, no website/booking channel, rate only a 2025 camper report. Restore both if Google + phone should carry these.
+- **11511 Yuma Riverfront KOA** (p3-750): dropped on the January rate ($60, $54 with KOA Rewards; only July reaches $50). Reversible.
+- **11352 Garland Prairie Road Dispersed** (p3-750): kept with the same ML2 'high clearance' road-class caveat as Willard Springs 11357 - one ruling covers both.
