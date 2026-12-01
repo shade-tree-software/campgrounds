@@ -1,0 +1,12 @@
+# AZ p3-755 working notes (2026-12-01)
+- 11446 Knoll Lake: done (FCFS $20, season mid-May-early Sept, 32 ft cleared).
+- 11447 Los Burros: done (free FCFS, horse camping allowed flag, phone Lakeside RD).
+- 11420 Lower Wolf Creek: done ($10+$5 veh, Memorial Day-Sept 7, FCFS).
+- 11427 Margies Cove West: done - DROP CANDIDATE high-clearance 2WD road.
+- 14867 Meadview RV: done (keep; rate not re-read, ResNexus; Google 4.7/266).
+- 13599 North Clifton: done (riverview kept, PA 50%, long-stay heavy unmeasured, phone Google 865-9064).
+- 11417 Oak Flat: done (now Resolution Copper land, azoakflat.com, free FCFS 16 units, trailers <30).
+- 11437 Peppersauce: done (22 ft & trailers discouraged flag, water conflict cleared, count cleared).
+- 13713 Pine Flat West: done (temporarily_closed flood, 32/48, waterfront lead canopy).
+- 11421 Powell Springs: done (free, 11 sites, max rig cleared, phone Verde RD 928-567-4121).
+- 11422 Raccoon: done (temporarily_closed order, riverfront->creekside at most, count/season cleared, phone Alpine RD).

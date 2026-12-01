@@ -26,7 +26,7 @@ Apply its hand-back:
 6. `git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/ut` (never batches/*.json, gitignored), commit on master with the session trailers, `rm -rf $S/p3-NNN $S/p3-NNN_* $S/post_p3-NNN.py`. Push/deploy (`./deploy-to-pa.sh`) only when AWH asks.
 
 ## RESUME HERE
-Next id 15817. NEXT: batch p3-755. RETRY 14840 Happy Trails (captcha in p3-754) after the queue empties.
+Next id 15817. NEXT: batch p3-756. RETRY 14840 Happy Trails (captcha in p3-754) after the queue empties.
 Batches applied:
 - p3-728 (2026-11-30, first AZ batch): 9 applied, 2 drops (11403 Bartlett Flat open-beach sand camping; 11579 Cedar Creek Horse Camp no live presence + pens among rigs); 11577 renamed Dreamers RV Park (ATV caveat); 11471 Buckeye Equestrian kept (barns separate, ask logged); pins 11409 (290 m), 11330 (360 m), 11471 (640 m); phones 11398/11365; AZ lead 1 Arivaca RV Retreat.
 - p3-729 (2026-11-30): 9 applied, 2 drops (11581 La-Z-Daze Google 3.8/114 + no presence; 11344 Kofa Palm Canyon Road high-clearance on refuge map); 11578 lakefront->lakeview; 11462 Estrella temporarily_closed (new campground ~March 2027); dispersed 11342/11407 confirmed on MVUMs, 11347 Dome Rock on BLM La Posa maps; phones 11347/11385/11407/11462; websites 11347/11407/11342/11578; AZ lead 2 Wickenburg Community Center RV.
@@ -55,3 +55,4 @@ Batches applied:
 - p3-752 (2026-12-01): 8 applied, 3 drops (11411 Cochise Stronghold 16-ft trailers; 11470 Cochise County Fairground no camping; 14865 Adobe Village 55+); 11384 riverview->not; 11413 washout caveat + pin 270 m; phones 11381/11364/11396; websites 11381/11599.
 - p3-753 (2026-12-01): 10 applied, 1 drop (11434 Crabtree Wash sand rule); 11431/11440 temporarily closed (FSR 276 order) + riverfront->creekside; 11432 creekside->not; pin 14878 490 m; phones 11433/11432/11440; website 11438.
 - p3-754 (2026-12-01): 8 applied, 2 drops (11443 Hazlett Hollow high-clearance only; 14829 Goldwater 55+ mobile-home park); 14840 unread (captcha) - retry; 11441/11444 temporarily closed; 11441 riverfront->creekside, 11444 riverfront->not, 11474 lakefront->not; pin 11474 135 m out of the lake; phones 11441/11444.
+- p3-755 (2026-12-01): 10 applied, 1 drop (11427 Margies Cove West high-clearance); 11417 Oak Flat -> private (Resolution Copper); 11422/13713 temporarily closed; 11422 riverfront->creekside; phones 11447/11417/11421/11422; website 11417.

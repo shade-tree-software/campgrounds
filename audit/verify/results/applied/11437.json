@@ -1,0 +1,53 @@
+{
+ "id": 11437,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/coronado/recreation/peppersauce-campground (200, last updated October 20, 2026, read 2026-12-01): 'Site Open'; 'Current Conditions Flash Flood Risk.'; 'Campsites at Peppersauce are spread throughout a creekside oasis of enormous Arizona sycamores and Arizona walnut trees'; 'rocky streambed is dry most of the year'; 'This year-round facility is a popular stop among off-road vehicle enthusiasts and families.'; 'The facility is equipped with vault toilets, several tables and benches, a grill, campfire rings and lantern posts. ... First-come, first-served individual campsites are also available.'; 'Seasons of Use Year-round'; 'Restrictions RV Camping is 22 feet and less. No RV hook-ups. Trailers are discouraged as the sites are small and there are no pull-throughs. ... Limit of 2 vehicles and 10 persons per site. Campers must occupy site for the first 24 hours. 14-day stay limit per year.'; 'Overnight Use: Single Site: $15 per night Double Site: $30 per night Group Site: $50 per night, plus $10 per vehicle per night'; 'Cash or checks are accepted for payment at the campground.'; 'Travel Considerations Located on a dirt road suitable for passenger vehicles.'; amenity box: 'Water Potable water is available at this site.'; 'Santa Catalina Ranger District ... Phone: (520) 749-8700'; 'Latitude: 32.53833333 Longitude: -110.7163889'",
+  "https://www.recreation.gov/api/camps/campgrounds/233222 (read 2026-12-01): 'Peppersauce Campground has one reservable group camping area for up to 35 people at a time.'; 'First-come, first-served individual campsites are also available.'; notices: 'The road going into the group site is impassible for most low clearance passenger cars, trailers, and RVs.'; 'Trailers are discouraged; sites are small and do not have pull-throughs'; 'No hookups'; 'No cell phone service'; 'No off-road vehicle riding in the campground or group area'; reservationCutOff units 'Not Reservable'. Catalog (tools/catx.py 233222): 1 site, 'GROUP STANDARD AREA NONELECTRIC', max length 22 - no individual sites listed"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 2, "max_vehicles": 2}, "note": "Double site $30 a night. Cash or check at the campground."},
+   "source": "https://www.fs.usda.gov/r03/coronado/recreation/peppersauce-campground ('Single Site: $15 per night Double Site: $30 per night'; 'Limit of 2 vehicles and 10 persons per site'; 'Cash or checks are accepted'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always", "max_stay_nights": 14},
+   "source": "https://www.fs.usda.gov/r03/coronado/recreation/peppersauce-campground ('First-come, first-served individual campsites'; '14-day stay limit per year') + recreation.gov 233222 (only the group area is listed), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": null, "max_rig_ft": 22, "pull_through": false},
+   "source": "https://www.fs.usda.gov/r03/coronado/recreation/peppersauce-campground ('RV Camping is 22 feet and less'; 'there are no pull-throughs'); no current source gives the site count (rec.gov catalog holds only the group area), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.fs.usda.gov/r03/coronado/recreation/peppersauce-campground ('No RV hook-ups'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": null},
+   "source": "https://www.fs.usda.gov/r03/coronado/recreation/peppersauce-campground ('equipped with vault toilets'; water: the amenity box says 'Potable water is available at this site' while the facilities prose and rec.gov list none - conflicting, so unknown), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.fs.usda.gov/r03/coronado/recreation/peppersauce-campground ('Seasons of Use Year-round'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Small creekside campground under big sycamores and walnuts in Peppersauce Canyon, ~8 mi from Oracle on the dirt Mount Lemmon Control Road (FR 38). Sites are small, take RVs of 22 ft or less and trailers are discouraged, so a 23-ft rig will be tight - call the Santa Catalina Ranger District to confirm. The creek is dry most of the year but floods fast in storms. Off-road riders use the area; no riding in the campground. No cell service. --Claude",
+ "summary": "FS page: open, year-round, $15 single/$30 double FCFS, RVs 22 ft and less, trailers discouraged, no pull-throughs, no hookups, vault toilets, water conflicting (cleared); rec.gov 233222 is the group area only; site count cleared (no source).",
+ "flags": [
+  "RIG FIT (borderline, not dropped): agency 'RV Camping is 22 feet and less' and 'Trailers are discouraged as the sites are small and there are no pull-throughs'. The discouragement names trailers, not motorhomes, and a 22-ft cap is within the ~23-ft tolerance the brief allows, so kept with the doubt in the note. If the reviewer reads 22 ft as under the floor, it is a drop candidate.",
+  "ACCESS: FS 'Located on a dirt road suitable for passenger vehicles.' The rec.gov notice 'The road going into the group site is impassible for most low clearance passenger cars, trailers, and RVs.' is about the group site only, not the individual sites.",
+  "OHV (ruling 6): 'a popular stop among off-road vehicle enthusiasts and families'; 'Off-road vehicle trails are also available in the area'; rec.gov 'No off-road vehicle riding in the campground or group area'. A general campground with an OHV side - stays; flagged only.",
+  "WATER CONFLICT: FS amenity box 'Potable water is available at this site' vs the facilities prose (vault toilets, tables, grills, rings - no water) and the old note's 'no drinking water'. potable_water cleared to null (unknown); call (520) 749-8700 to settle.",
+  "SITES: count 17 was note-derived and no current source gives it - cleared to null.",
+  "STATUS: 'Site Open', with a 'Flash Flood Risk' current-conditions banner. No status group.",
+  "PHONE 520-749-8700 matches the FS page. Website unchanged.",
+  "WATERFRONT: not waterfront kept (creek dry most of the year; stored value not challenged).",
+  "PIN: stored 32.53781,-110.71790 vs FS 32.53833,-110.71639 is ~150 m - under 250 m, no move."
+ ]
+}
