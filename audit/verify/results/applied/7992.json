@@ -1,0 +1,52 @@
+{
+ "id": 7992,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/santafe/recreation/black-canyon-campground (200, 'Last updated October 29, 2026', read 2026-12-01): 'Site Closed Closed until May 2027'; 'Recreation Region: Española Ranger District'; 'A few are available on a first-come, first-served basis. There are 36 units for cars and RVs.'; 'Accessible vault toilets are provided. The highway to the campground is paved. There is currently no water available on the campground, bring your own water.'; 'adjacent to New Mexico's Hyde State Park, where a dump station is available'; 'Please note that some sites are available first come, first served.'; 'Seasons of Use May 1 - October 15'; 'Senior Pass (Lifetime and Annual) and Access Pass holders receive a 50% discount on single unit campsites.'; 'Overnight Use: Single Site: $10 per night'; 'Campsites maybe reserved, with a minimum of 4 days in advance, by visting:https://www.recreation.gov'; 'Latitude: 35.72642218 Longitude: -105.8375088'; 'no water will be available at Black Canyon Campground through the 2025 season'",
+  "https://www.recreation.gov/api/camps/campgrounds/231894 + /rates (tools/rg.py, 2026-12-01): phone 505-753-7331; 'This location has limited staffing. Please call (505) 753-7331'; notices 'Our facility is experiencing a temporary water outage. Please bring all the water you'll need', 'Additional fees will be collected for extra vehicles at the campground - $5.00 per extra vehicle - limit of one.'; rules maxStay 14 nights ('Rolling 60 Days'), reservationCutOff 4; amenities 'Paved Parking', 'Paved Sites', 'Vault Toilets'; rate seasons 2026-05-01..2026-10-18 and 2027 'PeakSTANDARD NONELECTRIC': 20, 'PeakWALK TO': 20",
+  "recreation.gov per-site catalog 231894 (tools/catx.py, 2026-12-01): 36 sites - 28 STANDARD NONELECTRIC for RV/Tent/Trailer (15 reservable, 13 not), 8 tent-only (6 walk-to); RV max lengths 20-61 ft, most 27-49 ft; one RV site 'Pull-through' (RV 27 ft, driveway 30), the rest back-in; no electric/water/sewer attributes",
+  "Esri World Imagery (tools/sat.py, 300 m half-width, 2026-12-01): campground road runs SE down the canyon from NM-475; the stored pin is at the upper end near the turn off the highway, the FS point 268 m SE on the loop road among the sites"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026", "extra_vehicle": {"amount": 5, "per": "night", "max_vehicles": 2}, "note": "The Forest Service page still posts $10 a night; recreation.gov charges $20 for 2026 and 2027. One extra vehicle at most, $5."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/231894/rates (2026-05-01..2026-10-18 and 2027 seasons 'PeakSTANDARD NONELECTRIC': 20) + rec.gov notice 'Additional fees will be collected for extra vehicles at the campground - $5.00 per extra vehicle - limit of one.', read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/231894", "fcfs": "some_sites", "max_stay_nights": 14, "reserve_until": {"relative_to": "arrival", "offset_hours": -96}, "note": "Reservations close 4 days before arrival; some sites stay first-come."},
+   "source": "https://www.fs.usda.gov/r03/santafe/recreation/black-canyon-campground ('Campsites maybe reserved, with a minimum of 4 days in advance'; 'some sites are available first come, first served') + recreation.gov rules (maxStay 14, reservationCutOff 4), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "05-01", "closes": "10-15"},
+   "source": "https://www.fs.usda.gov/r03/santafe/recreation/black-canyon-campground ('Seasons of Use May 1 - October 15'; 'Closed until May 2027'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 36, "max_rig_ft": 61, "pull_through": true},
+   "source": "https://www.fs.usda.gov/r03/santafe/recreation/black-canyon-campground ('There are 36 units for cars and RVs') + recreation.gov per-site catalog 231894 (RV max lengths to 61 ft; one RV 'Pull-through' site, RV 27 ft), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false, "dump": false},
+   "source": "https://www.fs.usda.gov/r03/santafe/recreation/black-canyon-campground ('Accessible vault toilets are provided.'; 'Potable water is not available at this site.'; dump station at adjacent Hyde Memorial State Park), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov per-site catalog 231894 (every site STANDARD NONELECTRIC or WALK TO; no water/sewer attributes) + FS page (no water on the campground), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Popular Santa Fe NF campground on paved Hyde Park Road (NM-475), about 7 miles northeast of Santa Fe beside Hyde Memorial State Park, where there is a dump station. Paved back-in sites under pine, aspen and fir, with a few walk-to tent sites; a 1.5-mile loop trail starts in the campground. No water on the campground since at least 2025; bring all you need. Limited cell coverage. --Claude",
+ "summary": "FS page (updated 2026-10-29) + rec.gov: season May 1 - Oct 15 (closed until May 2027 = seasonal), 36 units, rec.gov $20 (FS page still says $10), some FCFS, 14-night limit, 4-day reservation cutoff, no water, vault toilets, sites to 61 ft. Phone added. Note cleaned.",
+ "flags": [
+  "FEE CONFLICT: FS page 'Single Site: $10 per night' vs recreation.gov $20 for the 2026 and 2027 seasons - wrote $20 (rec.gov is the booking channel and current; AWH trust-rec.gov rule).",
+  "STATUS: FS page 'Site Closed / Closed until May 2027' read as the ordinary seasonal closure (season May 1 - Oct 15), not a temporary closure; no status written.",
+  "WATER: no potable water ('through the 2025 season' on the FS page; rec.gov 'temporary water outage') - potable_water false confirmed; dump written false as the dump is at the neighbouring state park. Revisit if water returns.",
+  "PIN (optional, 268 m): stored 35.72790,-105.83985 sits at the upper end of the campground road near NM-475; the FS point 35.72642,-105.83751 is on the loop among the sites. Just over the 250 m mark; a move to the FS point is reasonable.",
+  "PHONE: empty -> 505-753-7331 (recreation.gov facility phone, Española Ranger District). Websites confirmed.",
+  "DISCOUNT: FS page says Senior and Access Pass holders get 50% off single sites (matches the inherited interagency row; not rewritten)."
+ ]
+}

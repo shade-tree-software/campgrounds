@@ -1,0 +1,13 @@
+# p3-760 NM notes
+- 7961 Three Rivers: done; FCFS, year-round, $25 RV/$10; phone -> (575) 525-4300
+- 7936 Valley of Fires: done; 25 sites, 15-25, some_sites, 24h cutoff; pin move 300 m -> 33.6820,-105.9240
+- 8140 West Lake: done; $40 incl tax, Google 4.7/14, pin ~105m optional
+- 15460 KOA Alamogordo: done; 50.40-71.80, gateway White Sands 25km
+- 8091 Along the River: done; $45-70, creekside lead, Google 4.3/214
+- 7999 Apache Creek: done; pin move 695m to FS point; phone added
+- 8132 Apache RV Park: done; $42+tax, Google 4.7/43, mixed long-stay, ATV caveat
+- 7992 Black Canyon: done; rec.gov $20 vs FS $10; season 05-01..10-15; phone added
+- 8061 Blaze-in-Saddle: done; site confirmed, fees left (Campspot 10-13)
+- 8093 Bonito Hollow: done; $44-49 ResNexus, season 04-01..10-15, creekside candidate 14-17
+- 8069 Boot Hill: done; $55-85+tax, GS Park + gateway, mostly monthly, recent 1-star upkeep reviews, name -> RV Park
+- apply.py dry run: 11 results ready, 11 note rewrites, no !!; driver quit (PID 133858 gone)

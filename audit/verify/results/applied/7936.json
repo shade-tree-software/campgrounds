@@ -1,0 +1,49 @@
+{
+ "id": 7936,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.blm.gov/visit/valley-fires-recreation-area (200, read 2026-12-01): '13 of the campsites have 30- and 50-amp electrical hookups and water hookups, all sites have picnic shelters, tables, trashcans and barbeque grills ... Showers are provided in the main restroom/shower house. An RV dump station is also available.'; 'There is a shower house with flush toilets centrally located within the campground, as well as accessible vault toilets and water spigots scattered throughout the area.'; 'Some of the campsites offer online reservations through Recreation.gov'; 'Fees Day Use - single vehicle, $5. Tent Camping - $15. ... with water & electric (sites 2-13 and 15), $25. without water & electric (sites1, 14, 16-19), $15. dump fee - $30. Group Shelter - group use, $35.'; 'Season/Hours Open year-round.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10060263 (2026-12-01): phone 575-648-2241; notices 'Reservations must be made 24-hours in advance. OPEN campsites may not be reserved the same day.', 'RESERVATIONS: Check-out time is 11:00 AM and Check-in time 2:00 PM MST.', 'BLM staff CANNOT make or change Reservations'; rules maxConsecutiveStay 14; /rates 2026 and 2027: RVSiteElectricandwater $25, RVNonelectric $15, TentOnlyNonelectric $15, GroupShelter $35",
+  "recreation.gov campsite catalog (api/search/campsites asset_id 10060263, 2026-12-01): 25 numbered sites + 2 group shelters; sites 2-13 and 15 RV ELECTRIC with water, Max Vehicle Length 40; 1, 14, 16-19 RV NONELECTRIC (1, 14, 16, 18 max 20 ft; 17, 19 max 40 ft); 20-25 TENT ONLY; reservable: 2, 3, 5, 6, 9, 12, 15 (electric), 14, 17, 18 (non-electric), 20, 22 (tent); site points around 33.6795-33.6843, -105.9217 to -105.9260",
+  "Esri World Imagery (tools/sat.py, 450 m half-width centred 33.6820,-105.9240, 2026-12-01): the paved campground road and shelters run SW-NE along the kipuka east of the nature-trail loop; the stored pin 33.68400,-105.92520 falls ~120 m west of the road, on the lava beside the trail loop"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 25, "currency": "USD", "checked": "2026", "note": "Water-and-electric sites $25; sites without hookups and tent sites $15; group shelter $35. One dump is included with a camping stay. Day use $5 a vehicle."},
+   "source": "https://www.blm.gov/visit/valley-fires-recreation-area (fee list) + https://www.recreation.gov/api/camps/campgrounds/10060263/rates (2026/2027 tables), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "reserve_until": {"relative_to": "arrival", "offset_hours": -24}, "max_stay_nights": 14, "note": "10 of the 19 RV sites are reservable (electric 2, 3, 5, 6, 9, 12, 15; no hookups 14, 17, 18); the rest are first-come. Open sites cannot be reserved the same day. Check-in 2 p.m., check-out 11 a.m."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10060263 (notices 'Reservations must be made 24-hours in advance. OPEN campsites may not be reserved the same day.'; maxConsecutiveStay 14) + campsite catalog reservable flags, read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.blm.gov/visit/valley-fires-recreation-area ('Season/Hours Open year-round.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.blm.gov/visit/valley-fires-recreation-area ('13 of the campsites have 30- and 50-amp electrical hookups and water hookups'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 25, "max_rig_ft": 40},
+   "source": "recreation.gov campsite catalog, facility 10060263 (sites 1-25, Max Vehicle Length 40 on 15 RV sites), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "vault_toilets": true, "potable_water": true, "dump": true},
+   "source": "https://www.blm.gov/visit/valley-fires-recreation-area ('shower house with flush toilets ... accessible vault toilets and water spigots'; 'An RV dump station is also available'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "BLM recreation area 4 miles west of Carrizozo on US-380, on a kipuka (an island of older ground) at the edge of the Carrizozo Malpais lava flow, with a picnic shelter at every site and views over the lava. Sites 1, 14, 16 and 18 post a 20-ft vehicle limit. The paved Malpais Nature Trail and the Kipuka Trail start from the campground. --Claude",
+ "summary": "BLM + rec.gov (live): 25 sites (13 W/E 30/50-amp $25, 6 dry $15, 6 tent $15), 10 RV sites reservable, rest first-come, 24-h reservation cutoff, 14-night max, year-round; showers, dump. Max 40 ft. Pin ~300 m off on the lava -> move. Note cleaned.",
+ "flags": [
+  "PIN MOVE ~300 m: stored 33.68400,-105.92520 lies on the lava west of the campground road beside the nature-trail loop. Target 33.6820,-105.9240 (centre of the rec.gov site points 2-19 along the paved loop).",
+  "Phone 575-648-2241 (visitor center, rec.gov facility phone) confirmed; camp host (575) 973-3094 also posted. Website lines (BLM page + rec.gov 10060263) confirmed.",
+  "Not waterfront confirmed (desert lava field). No closure or alert posted; fire-restriction check by phone (575) 627-0272 per rec.gov."
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": 8069,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://boothillrvparknm.com/ (200, read 2026-12-01): title 'Welcome to Boot Hill RV Resort'; 'Kick Off Your Boots At Boot Hill RV Park'; 'Amenities * FREE Wi-Fi * On-site Dumpster * Security Cameras * Gated Community * Book Exchange * Movie Theater Room * Exercise Room * Horseshoes * Basketball * Laundry Facilities * Showers / Restrooms * Fenced in Dog Runs'; 'Give us a call at: 575-439-6224'; 'Sites fill fast, especially during the winter & spring seasons'; '*Nightly, weekly, & monthly rates available *Good Sam & Military discounts offered on all of our nightly RV stays.'; '1 Dog Ranch Rd, Alamogordo'; 'Copyright © 2026 Boot Hill RV Park LLC'",
+  "https://boothillrvparknm.com/rates (200, read 2026-12-01): 'Call or text 575-888-7031 to check availability or reserve your site.'; 'Standard RV Site * Nightly - $55 + tax * Weekly - $295 + tax * Monthly - $550 + electric'; 'Covered RV Site * Nightly - $70 + tax ... Monthly - $675 + electric'; 'Covered RV + Carport + Private Patio * Nightly - $85 + tax ... Monthly - $800 + electric'; furnished cabins by the month 'Ideal for temporary housing, work stays, relocation'",
+  "https://boothillrvparknm.com/park-map (200, two map images read 2026-12-01): site map with a Good Sam logo, rows 200-210, 301-309, 401-414, 501-510, 601-606, covered and patio sites, storage units, courtyard and pavilion; policies '*Our rates include the first 2 people, 1 RV, 1 tow vehicle & 2 pets.'; '*Tents are not permitted.'; '*Generators may not be run during quiet hours.'; '*1 RV and two vehicles per site'; '*Check out is 11am'; '*Monthly prices are based on a 30 day month.'; '*Fees assessed for late rent payments.'; amenities 'Restrooms Showers Laundry WIFI Full Hook ups 30 amp Svc 50 amp Svc Exercise Room Cabins Storage units'",
+  "python3 audit/price_research/gateways.py 32.99671,-105.98854 (2026-12-01): White Sands NP (national park, 30 km)",
+  "Google Maps (headless gm.py + rev3.py, limited view, 2026-12-01): 'Boot Hill RV Park' 4.4 on 285 reviews, 1 Dog Ranch Rd, 575-439-6224, boothillrvparknm.com, point 32.99677,-105.98837 (~17 m from the pin); reviews read: 'a month ago' 5/5 ('There are monthly's here'), 'a month ago' 1/5 ('Very disappointing experience and absolutely not worth the price. The hot tub water was dirty ... There was trash in the same areas for an entire month'), '3 weeks ago' 1/5 ('The park, especially the dog park, is poorly maintained ... trash everywhere'), '6 months ago' 5/5, Tripadvisor '6 months ago' 1/5 (five unanswered attempts to reserve)",
+  "Esri World Imagery (tools/sat.py, 150 m half-width, 2026-12-01): gated park east of US-54/70 at Dog Ranch Road; almost every pad occupied, many under covers, rows of storage units; the pin is at the entrance off Dog Ranch Road"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 55, "nightly_high": 85, "currency": "USD", "checked": "2026", "tax": {"included": false}, "extra_person": {"included": 2}, "note": "Standard site $55, covered $70, covered with carport and patio $85, each plus tax; weekly and monthly rates posted. Rates include 2 people, 1 RV, 1 tow vehicle and 2 pets."},
+   "source": "https://boothillrvparknm.com/rates ('Standard RV Site * Nightly - $55 + tax'; 'Covered RV Site * Nightly - $70 + tax'; 'Covered RV + Carport + Private Patio * Nightly - $85 + tax') + park-map policies ('Our rates include the first 2 people, 1 RV, 1 tow vehicle & 2 pets.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone", "note": "Call 575-439-6224, or call or text 575-888-7031; also by email. Check-in 1 p.m., check-out 11 a.m."},
+   "source": "https://boothillrvparknm.com/ ('Give us a call at: 575-439-6224 or e-mail us'; 'Check In for RVs: 1pm') + /rates ('Call or text 575-888-7031 to check availability or reserve your site.') + park-map policies ('Check out is 11am'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://boothillrvparknm.com/park-map (amenities 'Full Hook ups 30 amp Svc 50 amp Svc'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "https://boothillrvparknm.com/ ('FREE Wi-Fi'; 'Laundry Facilities'; 'Showers / Restrooms'), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"good_sam": true, "military": true},
+   "source": "https://boothillrvparknm.com/ ('Good Sam & Military discounts offered on all of our nightly RV stays.') + park map Good Sam logo, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Gated private park about 5 miles north of Alamogordo on US-54/70 at Dog Ranch Road, about 30 km from White Sands National Park. Many monthly tenants; it fills in winter and spring. Standard, covered and covered-with-patio sites; exercise room, movie room, courtyard and fenced dog runs. No tents. Recent reviews (late 2026) complain of upkeep (trash, the dog park, a hot tub). --Claude",
+ "summary": "Operator site: $55 standard / $70 covered / $85 covered + patio, plus tax; weekly and monthly; Good Sam and military discounts on nightly stays (GS Park: $49.50); phone/text booking; 30/50-amp full hookups, showers, laundry, Wi-Fi. Google 4.4/285 with recent 1-star upkeep complaints. Many monthly tenants. Note cleaned.",
+ "flags": [
+  "PRICE GATE: base $55 plus tax - over US$50, but a Good Sam Park ('Good Sam & Military discounts offered on all of our nightly RV stays'; Good Sam logo on the park map; already on audit/price_research/overgate_2026-10-19/exempt.json as 'Good Sam Park: 49.50 after 10%') AND gateways.py finds White Sands NP at 30 km -> passes on both exceptions.",
+  "LONG-STAY SHARE: monthly rates for every site type, furnished cabins by the month for 'temporary housing, work stays, relocation', late-rent fees, a gated park, and imagery with almost every pad occupied, many under covers -> mostly long-stay by appearance (the share can't be measured; perhaps two-thirds or more). Nightly rates are posted and the operator offers nightly discounts, with no discouraging wording, no age rule and no minimum, so test 2 passes. The note says it is mostly monthly.",
+  "REVIEWS (Google tiebreaker, AWH): 4.4 on 285 overall, but 2 of the 5 recent reviews are 1-star ('Very disappointing experience and absolutely not worth the price' a month ago; 'poorly maintained ... trash everywhere' 3 weeks ago), plus a Tripadvisor 1-star 6 months ago about unanswered reservation attempts. Above the 4.0 floor; worth a look given the over-$50 base.",
+  "NAME: stored 'Boot Hill RV Resort'; the operator's own branding is now 'Boot Hill RV Park' (heading, park map, 'Boot Hill RV Park LLC'; Google 'Boot Hill RV Park'), with 'Resort' only left in the page title -> suggest renaming to 'Boot Hill RV Park' (apply.py does not write names).",
+  "PHONE: 575-439-6224 confirmed (also on Google); the rates page adds 'Call or text 575-888-7031' - left as stored. Website confirmed. Pin OK (~17 m from Google). Stored sites count 50 / pull_through (derived) not on the current pages; the map shows about 57 numbered RV sites - left as stored. Season not stated."
+ ]
+}
