@@ -1,0 +1,12 @@
+# AZ p3-748 notes
+- 15402 done: KOA 8.89-56.89, Google 4.1/731
+- 11537 done: lakeview kept (bench ~10 m above water)
+- 11491 done: long-stay borderline, price unread (ResNexus), camper $25-35
+- 11372 done: $27 rec.gov, season unchanged
+- 11472 done (Wayback 2026-05-18 + WebTrac)
+- 11535 done: DROP cand Google 3.9/125; $50 at gate
+- 11569 NO RESULT: FB content unavailable w/o login, Google Site login-walled, Wayback only 2010/2020/2022 (stale)
+- 11501 done: $50 at gate; laundry true
+- 11497 done: CampLife Oct-2026 $47.95-49.95; TripAdvisor -> drop
+- 14826 done: 55+ unsupported by operator (review only); $30+elec
+- 14824 done: 55+ confirmed by operator FAQ -> drop candidate

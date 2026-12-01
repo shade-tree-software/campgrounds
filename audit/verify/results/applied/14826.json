@@ -1,0 +1,55 @@
+{
+ "id": 14826,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://suncountryrv.com/ and /rates/ - plain curl 403; read with the headless browser (full Chrome UA), 200, 2026-12-01: 'Stay a Night or the Whole Winter'; 'full-hookup RV sites, clean showers, two laundry rooms, a library, a game room, picnic areas, propane on-site'; 'During the snowbird season, the park stays active...'; 'Off-road riders love how quickly they can reach nearby ATV routes and BLM land'; quoted guest review 'Small quiet 55 and over RV park. Located in Wellton AZ.'; Rates: '* Rates are subject to change; electric is not included; taxes not included.' Daily 'FULL HOOKUP RV SITES starting at $30/night'; weekly from $150, monthly from $300, seasonal from $1800 'Annually'",
+  "https://suncountryrv.com/book-online/ (headless browser, 200, 2026-12-01; Newbook engine): '50 Amp Daily Rv Site Rental' - 'RV site with water and sewer, electric charged at $.16 KWH' - '$30.00 / night'; equipment types include Motorhome",
+  "https://suncountryrv.com/support-faq/ (headless browser, 200, 2026-12-01): 'Long-term stays are available, but an application is required.'; 'Do you stay open year-round? You betcha, we're open all year! From October through April, we have a dedicated snowbird season'; 'We have full hookup sites, including pull-through options. All of our sites include water, sewer, and 30/50-amp electric'; 'Laundry room and restrooms'",
+  "https://suncountryrv.com/rules/, /about-the-park/, /amenities/, /full-hookup-rv-sites-wellton-arizona/, /long-term-rv-sites-yuma-arizona/ (headless browser, 200, 2026-12-01): no age rule anywhere; 'Up to 2 pets are allowed per site'; office M-F 9-12; 'Off-road riders also join us for extended stays thanks to our easy access to local ATV trails'; 'WiFi is available through a local provider'; amenities list Showers, Restrooms, 2 Laundry Rooms",
+  "RV Life reviews API park 249223 (2026-12-01, camper reports): 10/2023 $27 'Basically a place for snowbirds, they put us across the street'; 11/2023 $20; 11/2024 monthly",
+  "Google Maps (headless gm.py, 2026-12-01): 'Sun Country RV Park', 10321 E Fresno St, Wellton - 4.3 (61 reviews), +1 928-785-4072, 32.67321,-114.13817",
+  "trip_data/goodsam_parks.json: 'Sun Country RV Park' gs true (Good Sam Park), military true"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026", "tax": {"included": false}, "note": "$30 a night for a full-hookup site plus metered electric at $0.16 a kWh and tax; weekly from $150, monthly from $300."},
+   "source": "https://suncountryrv.com/rates/ ('starting at $30/night'; 'electric is not included; taxes not included') + book-online ('electric charged at $.16 KWH' '$30.00 / night'), read 2026-12-01 in the headless browser",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://suncountryrv.com/support-faq/ ('All of our sites include water, sewer, and 30/50-amp electric') + book-online ('50 Amp Daily Rv Site Rental'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://suncountryrv.com/support-faq/ ('We have full hookup sites, including pull-through options.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true},
+   "source": "https://suncountryrv.com/amenities/ ('2 Laundry Rooms', 'Showers', 'Restrooms'; 'include restrooms and showers') + support-faq ('Laundry room and restrooms'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://suncountryrv.com/support-faq/ ('You betcha, we're open all year!'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://suncountryrv.com/book-online/", "note": "Nightly sites book online (Newbook) or by phone; long-term stays need an application with a fee."},
+   "source": "https://suncountryrv.com/book-online/ (Newbook '50 Amp Daily Rv Site Rental') + support-faq ('Long-term stays are available, but an application is required ... There is an application fee'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Older snowbird RV park just off I-8 in Wellton, full hookups with pull-throughs, busy October to April with dances, shuffleboard, karaoke and potlucks; nightly guests are usually put on the sites across the street from the main park. Off-road riders come for the nearby BLM ATV routes. A guest review calls it a 55-and-over park, but its own pages post no age rule - call the Sun Country RV Park to confirm. --Claude",
+ "summary": "Operator site (curl 403, read in the headless browser) confirms $30/night + metered electric + tax, full hookups 30/50 A with pull-throughs, showers/restrooms/two laundries, open all year, Newbook online booking - written manual. The stored 'AGE-RESTRICTED: 55+' is not supported by any operator page (only a quoted guest review). Good Sam Park; Google 4.3/61.",
+ "flags": [
+  "AGE (reviewer's call): stored note says 'AGE-RESTRICTED: 55+.', but no operator page (rules, FAQ, about, rates, booking) states an age rule. The only mention is a guest review quoted on the home page: 'Small quiet 55 and over RV park. Located in Wellton AZ.' The FAQ and booking engine sell daily sites to anyone. Not a drop on the evidence read; note rewritten with 'call the Sun Country RV Park to confirm'.",
+  "LONG STAY / SNOWBIRD: 'Stay a Night or the Whole Winter'; monthly from $300, seasonal from $1800; long-term application with a fee; camper 10/2023 'Basically a place for snowbirds, they put us across the street'. Nightly sells online ('50 Amp Daily Rv Site Rental', 'LAST BOOKING PLACED YESTERDAY'). Mostly a winter-season community - said in the note.",
+  "OHV (ruling 6, flag only): marketed to ATV riders ('Off-road riders also join us for extended stays thanks to our easy access to local ATV trails'; riding is on nearby BLM land, not the park's grounds) - stays with the caveat; noise caveat in the note.",
+  "PRICE: $30 + metered electric ($0.16/kWh) + tax - well under the gate. Good Sam Park (gs true). Google 4.3 / 61.",
+  "WIFI: 'WiFi is available through a local provider' (a subscription, not park Wi-Fi); a quoted review says 'No wifi but cell' - wifi not written.",
+  "WEBSITE: suncountryrv.com 403s plain curl but loads in a browser - keep. Phone 928-785-4072 matches. Pin OK (~5 m from Google)."
+ ]
+}

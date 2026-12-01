@@ -1,0 +1,54 @@
+{
+ "id": 15402,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://koa.com/campgrounds/seligman/reserve/ (KOA booking form via the headless driver, koa.py; RV, 2 adults, Motorhome/23 FT/No Slideouts; 2026-12-01): one night from 2027-01-12, 2027-05-18 and 2027-07-13 each returned the same 4 site types - 'Pull Thru, 30 Amps, Water/Electric' $48.89 avg/night; 'Pull Thru, 50 Amps, Water/Electric' $48.89; 'Pull Thru, 50 Amps, Full Hookups' $56.89 ('The sites can acommodate any rig from 40 to 73 feet'); 'Pull Thru, 50/30/20 Amps, Full Hookups' $56.89; each 'Up to 8 people', 'Gravel', 'Save 10% at check out with KOA Rewards.'",
+  "https://koa.com/campgrounds/seligman/ (headless driver, 2026-12-01; plain curl gets Cloudflare): 'All of our sites at the Seligman/Route 66 KOA are pull-through sites.'; 'Max pull thru: 73 feet.'; '50 Max Amp'; \"73' Max Length\"; 'Wi-Fi'; 'Pool (5/22 - 9/15)'; 'Propane ($)'; 'Dog Park'; 'Extended Stays'; 'Reserve 7 nights, get the 7th night free!'; camper review dated 11/17/2026: 'For a one night stop, it works. But kind of a sad looking KOA Journey. Appeared to be mostly full-timers. Train tracks are very close'",
+  "https://koa.com/campgrounds/seligman/amenities/ (headless driver, 2026-12-01): 'Open All Year'; 'Reserve: 1-800-562-4017'; 'Info: 1-928-422-3358'; '21305 I-40 Business Loop'; 'Laundry Facility'; 'General Store'; 'Wi-Fi'; 'Propane'",
+  "Google Maps (headless gm.py, 2026-12-01): 'Seligman / Route 66 KOA Journey' 4.1 (731 reviews), +1 800-562-4017, 21305 I-40BL, ~110 m from the stored pin, not marked closed",
+  "gateways.py 35.32242,-112.85397: none within 40 km (Grand Canyon NP 106 km)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 48.89, "nightly_high": 56.89, "currency": "USD", "checked": "2026", "tax": {"included": false}, "note": "KOA's quotes for a 23-ft motorhome, before tax: pull-through water/electric sites $48.89 and full-hookup pull-throughs $56.89 on January, May and July 2027 weeknights alike. Rates cover up to 8 people. KOA Rewards members save 10%; 7th night free on a 7-night booking."},
+   "source": "https://koa.com/campgrounds/seligman/reserve/ (one night from 2027-01-12, 2027-05-18 and 2027-07-13; RV, 2 adults, Motorhome/23 FT/No Slideouts: 'Pull Thru, 30 Amps, Water/Electric' $48.89 avg/night ... 'Pull Thru, 50 Amps, Full Hookups' $56.89; 'Up to 8 people.'; 'Reserve 7 nights, get the 7th night free!'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://koa.com/campgrounds/seligman/amenities/ ('50 Max Amp') + reserve quotes ('Pull Thru, 50 Amps, Full Hookups', 'Pull Thru, 30 Amps, Water/Electric'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true, "max_rig_ft": 73},
+   "source": "https://koa.com/campgrounds/seligman/ ('All of our sites at the Seligman/Route 66 KOA are pull-through sites.'; 'Max pull thru: 73 feet.'; \"73' Max Length\"), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"laundry": true, "camp_store": true, "wifi": true},
+   "source": "https://koa.com/campgrounds/seligman/amenities/ ('Laundry Facility'; 'General Store'; 'Wi-Fi'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://koa.com/campgrounds/seligman/amenities/ ('Open All Year'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://koa.com/campgrounds/seligman/reserve/", "note": "KOA's own booking form; also by phone (1-800-562-4017)."},
+   "source": "https://koa.com/campgrounds/seligman/ ('BOOK NOW'; 'Reserve: 1-800-562-4017') + the reserve form, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "KOA Journey on the I-40 Business Loop (Historic Route 66) at the east edge of Seligman, all gravel pull-throughs in high desert; seasonal pool (late May to mid-September), dog park, cabins and tent sites. A rail line runs close by and trains pass through the night. --Claude",
+ "summary": "KOA engine quotes $48.89 (water/electric pull-through) to $56.89 (full hookups) for a 23-ft motorhome on Jan/May/Jul 2027 weeknights - stored fees confirmed and written manual; 50 A, full hookups, all pull-throughs to 73 ft, laundry/store/Wi-Fi, open all year. Passes the gate at $48.89. Google 4.1/731.",
+ "flags": [
+  "PRICE GATE: passes narrowly - cheapest RV night $48.89 before tax (pull-through 30 A or 50 A water/electric) on 2027-01-12, 2027-05-18 and 2027-07-13 alike; full hookups $56.89. Not a Good Sam Park (stored good_sam false); KOA Rewards 10% is a KOA membership. No gateway within 40 km (Grand Canyon NP 106 km). Google 4.1 / 731 - under ~4.5, so per the narrow-pass rule this is the reviewer's call, not an automatic drop; RV Life stored 4.0 / $$$.",
+  "LONG STAY: KOA lists 'Extended Stays' and a 7th-night-free offer, and a 2026-11-17 camper review on koa.com says 'Appeared to be mostly full-timers'. All four RV site types sell single nights on the engine on every date tried, so it is not long-stay in character; mentioned for the reviewer.",
+  "PHONE: stored 800-562-4017 is KOA's reservation line (also Google's). The campground's own line on its amenities page is 'Info: 1-928-422-3358'. apply.py writes no phones: suggest 800-562-4017 -> 928-422-3358 (or keep both).",
+  "WEBSITE OK: https://koa.com/campgrounds/seligman/ (plain curl gets Cloudflare 403; loads in the headless browser).",
+  "PIN OK: stored 35.32242,-112.85397 is ~110 m from Google's point (35.32272,-112.85515). Not waterfront (desert, no water).",
+  "UNSOURCED: no site count stored; the inclusion_evidence's '73 sites' (RV Life) is not on KOA's pages read (73 is the max pull-through length) - worth correcting if anyone edits that evidence line.",
+  "Discounts: military true (Good Sam directory, derived) left alone - KOA pages read are silent."
+ ]
+}

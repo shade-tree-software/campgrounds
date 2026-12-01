@@ -1,0 +1,42 @@
+{
+ "id": 11372,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/sinkhole-campground (200, 2026-12-01): 'Site Closed' (off-season); 'This campground is generally open May 1 - October 31 annually (conditions permitting)'; 'Seasons of Use: Opens May 1 Annually - Closes October 31 Annually'; 'Sinkhole Campground has 26 sites (sites 14 through 26 are available for advanced reservation). Sites 1 through 13 are first-come, first served. ... All sites are back-in.'; 'accessible vault toilets, drinking water and trash service. A camp host is available'; 'Single site non-electric $25 per night, $12 extra vehicle charge, includes eight people and one vehicle.'; 'Willow Springs Lake which is approximately one mile from the campground'; Elevation 7,560 feet",
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/alerts/amended-temporary-emergency-closure (200, 2026-12-01): flood closure covers the Ice Cave Trailhead area only - not Sinkhole; forest-road-conditions-alert (200): general caution on flood-damaged FS roads, nothing specific to Sinkhole or Willow Springs Lake Rd",
+  "https://www.recreation.gov/api/camps/campgrounds/256344 (200, 2026-12-01): same 26-site description; facility_rules reservationCutOff 4, hasTaxes 1; amenities Host, Vault Toilet; notices on leashed dogs and 'Only quiet generators are permitted'",
+  "https://www.recreation.gov/api/camps/campgrounds/256344/rates (200, 2026-12-01): STANDARD NONELECTRIC $27 in every season - Walk In 2026-04-24..05-07, Peak 2026-05-08..10-11, Walk In 2026-10-12..10-31; 2027 Walk In 04-23..05-06, Peak 05-07..10-10, Walk In 10-11..10-30",
+  "recreation.gov public campsite search, asset 256344 (catx.py, 2026-12-01): 13 sites (014-026), all STANDARD NONELECTRIC, reservable, RV/Trailer/Tent, Max Vehicle Length 35, Driveway Length 50"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 27, "nightly_high": 27, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 1, "amount": 12, "per": "night"}, "note": "$27 a night on recreation.gov in every season (the Forest Service page still says $25); one vehicle and up to eight people included, $12 a night for an extra vehicle."},
+   "source": "recreation.gov 256344 rates (STANDARD NONELECTRIC $27, 2025-2028 Peak and Walk In) + FS page ('$12 extra vehicle charge, includes eight people and one vehicle'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 26, "pull_through": false, "max_rig_ft": 35},
+   "source": "FS page + recreation.gov description ('26 sites'; 'All sites are back-in') + rec.gov catalog (Max Vehicle Length 35 on all 13 reservable sites), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/sinkhole-campground ('accessible vault toilets, drinking water and trash service'; 'Potable water is available at this site.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/256344", "fcfs": "some_sites", "reserve_until": {"relative_to": "arrival", "offset_hours": -96}, "note": "Sites 14-26 book on recreation.gov in the peak season (May 8 - October 11 in 2026), until four days before arrival; sites 1-13 are always first-come. The opening and closing weeks run as first-come seasons."},
+   "source": "FS page ('sites 14 through 26 are available for advanced reservation). Sites 1 through 13 are first-come, first served.') + recreation.gov 256344 (facility_rules reservationCutOff 4; rates Peak vs Walk In seasons), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Apache-Sitgreaves NF (Black Mesa RD) campground in ponderosa pine off Willow Springs Lake Rd (FR 149) near Hwy 260, about a mile from Willow Springs Lake; the only place overnight camping is allowed around the lake. Back-in sites on chip-seal spurs with fire ring, grill and table; trash service and a camp host. Quiet generators only. Heavy rain is common in July and August and nights are cold. --Claude",
+ "summary": "FS page + rec.gov confirm 26 back-in sites (14-26 reservable, 1-13 FCFS), max 35 ft, vault toilets + drinking water, non-electric. Fee written $27 from rec.gov (FS page says $25). Season May 1-Oct 31 (manual, unchanged); rec.gov sells first-come weeks from late April. Currently in its off-season ('Site Closed'). Not waterfront (lake ~1 mi).",
+ "flags": [
+  "FEES: stored $25 (FS page) -> $27 written from recreation.gov rates (every season 2025-2028 $27). The FS page's 'Single site non-electric $25 per night' is out of date per rec.gov.",
+  "SEASON (manual 05-01/10-31, NOT changed): FS page agrees ('Opens May 1 Annually - Closes October 31 Annually'), but rec.gov rates open a Walk In season 2026-04-24 (2027-04-23, 2028-04-23). Reviewer may consider an earlier open; FS still says 'generally open May 1'.",
+  "STATUS: FS page currently shows 'Site Closed' - the normal off-season (closes October 31), not a temporary closure. The forest's flood emergency closure covers the Ice Cave Trailhead only.",
+  "HOOKUPS: rec.gov catalog has all 13 reservable sites as STANDARD NONELECTRIC; FS 'Single site non-electric' - derived electric 0 / water false / sewer false consistent, not rewritten.",
+  "Pin OK: stored 34.30507,-110.8842 vs rec.gov facility 34.30481,-110.88542 (~115 m). Phone 928-535-0181 matches rec.gov. Website OK."
+ ]
+}
