@@ -1,0 +1,12 @@
+# AZ p3-756 working notes (2026-12-01)
+- 11418 Rainbow: done (rec.gov $34-36, reservable + FCFS loop F, 2/3-night min, water conflict cleared).
+- 14830 Rocking K Grande: done ($50 exactly passes; snowbird, no age rule; Google 4.7/40).
+- 11423 Rustler Park: done - DROP CANDIDATE (FR 42/42D 'high-clearance vehicles ... are recommended'); 22 ft; water false; phone Douglas RD.
+- 11424 Soldier Creek: done - DROP CANDIDATE (mile 29.7 AZ 366, dirt 'High-clearance recommended', >22 ft not recommended; like Riggs Flat).
+- 11439 Spencer Canyon: done (FCFS, $31, 22 ft/small motorhomes caveat, pin 335 m, phone concession 928-978-2508).
+- 11416 Standard Wash: done - DROP CANDIDATE (BLM names it only 'Standard Wash OHV Area', OHV trail-system access point; no agency camping page).
+- 11425 Stockton Pass: done - borderline DROP CANDIDATE ('Trailers must be under 22 feet'); individual sites FCFS, year-round, $15.
+- 14838 Sunsites: done - LONG-STAY DROP CANDIDATE (mobile home + monthly builder RV park; $35/$135/$285), Google 4.5/48.
+- 14828 Wayside Oasis: done - keep w/ caveats ($30 FHU 50A, $10 dry; long-stay borderline; ATV noise; Wickenburg Rd warning). Google 4.6/270.
+- 11600 Wheatfields: done - no live official page (web presence flag), phone -> 928-724-2220 NN F&W, lakefront kept (apron pull-offs ~45 m), no groups.
+- 11436 White Rock: done (year-round, $15, 13 spaces, 22 ft caveat, potable false, phone -> 520-761-6000).

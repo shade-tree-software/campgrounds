@@ -1,0 +1,49 @@
+{
+ "id": 11418,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/rainbow-campground (200, last updated May 13, 2026, read 2026-12-01): 'Site Open'; 'The facility boasts 165 campsites organized into six loops. Four double sites are available for up to 16 people each ... A small store nearby sells gas, food, boat rentals and firewood. A campground host is available on-site'; General Information: 'Dump station', 'Paved roads', 'Showers', 'Campsites 130 thru 152 (loop F) are available on a first come first serve bases', 'Electric hookups are not available'; 'Seasons of Use May 15'; fee box 'Single Site: $26-$28 per night Double Site: $90 per night Standard Family Sites per night $20 - $22 ... Mini Group Sites (2, 47, 80) per night $22 - $80 ... Reservation Fee $10.00'; amenity box 'Flush Toilets'; 'Potable water is not available at this site.'; 'Latitude: 33.876275 Longitude: -109.40385'",
+  "https://www.recreation.gov/api/camps/campgrounds/232200 (read 2026-12-01): facility 'RAINBOW (AZ)', phone 928-537-8888, not deactivated; notices: 'Standard Single Family sites: Recreation Use Fee allows ONE camping unit ONLY'; 'Extra Vehicles: Cannot be paid for in advance - upon arrival coordinate with the host'; 'FIRST COME FIRST SERVE sites must be booked in person.'; 'No hookups available'; 'Opening and closing dates are weather permitting, please call 928-537-8888'; rules minWeekendStay 2, minHolidayWeekendStay 3; amenities 'Flush Toilets'",
+  "https://www.recreation.gov/api/camps/campgrounds/232200/rates (read 2026-12-01): 2026 'Peak Season' 2026-05-15..2026-09-17 STANDARD NONELECTRIC $34, STANDARD NONELECTRIC- Other $36, GROUP STANDARD NONELECTRIC $110; 'First-come, First-served Season' 2026-09-18..2026-10-15 same rates; 2027 peak 2027-05-14..2027-09-16, walk-in 2027-09-17..2027-10-14",
+  "recreation.gov campsite catalog (tools/catx.py 232200, read 2026-12-01): 153 sites, all STANDARD/GROUP NONELECTRIC permitting RV/Tent/Trailer; 88 reservable / 65 non-reservable (loops RAIN 125, PTHR 24, QUAD 4); per-site max vehicle length 30-99 ft (8 sites at 30 ft, the rest 35 ft+); no electric/water/sewer attributes; site centroid 33.8755,-109.4022",
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/alerts and /alerts/amended-temporary-emergency-closure (read 2026-12-01): Order 03-01-26-004 (Nov 24 2026 - Dec 31 2027) closes FSR 276 campgrounds (Diamond Rock, Aspen, Deer Creek, Racoon, Horse Springs, West Fork, Buffalo Crossing), parts of FSR 116/504/75/22/140 and Ice Cave TH - not Big Lake or AZ 273; '14 Day Camping Limit Order' (no more than 14 consecutive days within any 30 day period)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 34, "nightly_high": 36, "currency": "USD", "checked": "2026", "note": "Recreation.gov rates; group and double sites $110 a night. Extra vehicles are paid to the host on arrival."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232200/rates (2026 Peak Season: STANDARD NONELECTRIC $34, STANDARD NONELECTRIC- Other $36, GROUP STANDARD NONELECTRIC $110) + campground notice ('Extra Vehicles: Cannot be paid for in advance - upon arrival coordinate with the host'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}], "max_stay_nights": 14, "note": "Loop F (sites 130-152) and the other non-reservable sites are first-come and must be claimed in person on site. Reservations run with the peak season (2026: May 15 - Sept 17); recreation.gov then lists a first-come season to mid-October (2026: Sept 18 - Oct 15). Opening and closing dates are weather permitting."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232200 (rules minWeekendStay 2, minHolidayWeekendStay 3; 'FIRST COME FIRST SERVE sites must be booked in person'; 'Opening and closing dates are weather permitting') + /rates (Peak Season 2026-05-15..09-17, 'First-come, First-served Season' 2026-09-18..10-15) + catalog (88 reservable, 65 non-reservable) + FS page ('Campsites 130 thru 152 (loop F) are available on a first come first serve bases') + forest order 03-01-26-002 (14 days in 30), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 165, "pull_through": true},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/rainbow-campground ('165 campsites organized into six loops', same in the recreation.gov description) + recreation.gov catalog (loop PTHR, 24 sites; 153 sites listed in all), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/rainbow-campground ('Electric hookups are not available') + recreation.gov notice ('No hookups available'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true, "potable_water": null},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/rainbow-campground ('Dump station', 'Showers', amenity 'Flush Toilets'; water: the amenity box says 'Potable water is not available at this site' while the page lists showers and a dump station - conflicting, so unknown), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Largest of the Big Lake Recreation Area campgrounds in the White Mountains (Apache-Sitgreaves NF), in shaded pine, fir, spruce and aspen beside 450-acre Big Lake, a trout lake. Six loops on paved roads, including a pull-through loop and double/quad group units. A nearby store sells gas, food, boat rentals and firewood. Bears frequent the area; expect cold nights and heavy July-August rain. Drinking water is listed inconsistently - call the campground to confirm. --Claude",
+ "summary": "FS page + rec.gov: open (seasonal), 165 sites/6 loops, rec.gov $34-36 (FS fee box older $26-28), reservable with loop F and 65 catalog sites first-come, 2-night weekend / 3-night holiday minimums, 14-day limit, no hookups, flush toilets/showers/dump; potable water conflicting (cleared); not in the Nov 24 flood closure order.",
+ "flags": [
+  "WATER CONFLICT: FS amenity box 'Potable water is not available at this site.' against the same page's showers and dump station (stored potable_water true was note-derived). Cleared to null (unknown) with a call-to-confirm line in the note; call 928-537-8888.",
+  "FEES: FS fee box ('Single Site: $26-$28 per night', 'Double Site: $90', 'Standard Family Sites per night $20 - $22', 'Reservation Fee $10.00') disagrees with the rec.gov rate table ($34 / $36 standard, $110 group). Wrote rec.gov per the trust-rec.gov rule.",
+  "SEASON: stored opens 05-15 (manual, not touched); no close date stored. rec.gov rate seasons run to 2026-10-15 / 2027-10-14 as a first-come season; a rate season is not a campground season, so it is in booking.note only.",
+  "STATUS: 'Site Open'; the Apache-Sitgreaves amended flood closure (03-01-26-004, Nov 24 2026 - Dec 31 2027) does not name Big Lake or AZ 273.",
+  "SITES: FS and rec.gov description say 165; the rec.gov catalog lists 153. Kept 165.",
+  "PIN: stored 33.87500,-109.40350 vs rec.gov site centroid 33.8755,-109.4022 (~130 m) - no move. PHONE 928-537-8888 matches rec.gov. WEBSITE unchanged.",
+  "WATERFRONT: not waterfront kept (stored evidence: loops set back behind a treeline band, shore 300 m+ NW); not re-measured."
+ ]
+}

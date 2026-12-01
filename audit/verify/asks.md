@@ -899,3 +899,8 @@ FS page and rec.gov both say "This campground is best suited for small vehicles 
 - **11427 Margies Cove West (BLM)** (p3-755): dropped on 'A high-clearance, two-wheel-drive vehicle is suitable for this road' (Kofa precedent). Reversible.
 - **11417 Oak Flat** (p3-755): kept, but switched federal -> private (Resolution Copper owns it since the 2026-03-16 land exchange; free, contractor-run). Say if you'd rather drop it given the mine.
 - **11437 Peppersauce** (p3-755): kept with the same 22-ft caveat as Arcadia/Cunningham.
+- **Swift Trail (Mount Graham)** (p3-756): dropped 11424 Soldier Creek AND re-dropped 11438 Cunningham (which p3-753 had kept) on the FS guide's 'High-clearance recommended on dirt' past mile 22, matching Riggs Flat 11400. Arcadia 11428 (paved section) stays with the 22-ft caveat. One ruling restores all three dirt-road entries.
+- **11423 Rustler Park (Chiricahuas)** (p3-756): dropped on 'suitable for two-wheel drive passenger vehicles, though high-clearance vehicles ... are recommended' - the softest form of the wording so far. Reversible.
+- **11425 Stockton Pass** (p3-756): 'Trailers must be under 22 feet' - kept with the 22-ft caveat (strictly ≤21 ft).
+- **11600 Wheatfields Lake (Navajo Nation)** (p3-756): kept, but no current official page names camping (Navajo Parks page gone since 2025). Drop under ruling 4 if you prefer.
+- **14838 Sunsites Trailer Park** (p3-756): dropped as a mobile-home / long-stay park despite a posted $35 nightly rate. Reversible.
