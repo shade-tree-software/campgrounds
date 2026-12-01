@@ -1,0 +1,51 @@
+{
+ "id": 11464,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://parks.mohave.gov/fee-schedule/ (200, 2026-12-01), FAIRGROUNDS block: '2600 Fairgrounds Blvd., Kingman, Arizona 86401 Fairgrounds@mohave.gov (928) 753-8620'; 'RV Space (Water & Electric) $40/night $200/week (2-week max)'; 'Camping per unit (No Hook Ups) $20/night'; 'Overnight Horse Stall $20/night'; 'Buildings/RV sites and a $200 refundable security deposit must be reserved with a valid credit card'; 'A 14-day cancellation policy applies or $100 cancellation fee.'; page-wide 'A $6 non-refundable reservation fee is also charged'",
+  "https://parks.mohave.gov/fairgrounds/ (200, 2026-12-01): 'This year's Mohave County Fair is scheduled for September 17th -20th 2026!'; events calendar mostly 'No events currently scheduled'",
+  "CampLife booking API for https://www.camplife.com/1175/reservation/step1 via camplife_api.py (driver browser, 2026-12-01): site types 'RV Site' (amenities '30-Amp', 'Water'; equipment travel trailer/5th wheel/motorhome) and 'Horse Stall'; siteMap RV - 1 to RV - 8; all 8 RV sites OPEN for one night on 2026-12-08 (Tue), 2026-12-12 (Sat), 2027-01-26, 2027-03-16, 2027-06-08 and 2027-06-12; one night quoted $40.00 (no extra items) on RV - 1, RV - 4 and RV - 8 each date; RV site record maxLength 100, width 50; description 'we offer numerous dry camping as well as RV water and electrical hook-up spaces. Please note, there are no sewer dumps available at this location.'",
+  "Google Maps (headless, 2026-12-01): 'Mohave County Fairgrounds' 4.1 (738 reviews), +1 928-753-8620, site https://parks.mohave.gov/parks/fairgrounds/, 2600 Fairgrounds Blvd, point 35.2103701,-114.0287421"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 40, "currency": "USD", "checked": "2026", "note": "$40 a night for an RV space with water and electric ($200 a week, two weeks at most); $20 for camping without hookups. $200 refundable deposit on a credit card."},
+   "source": "https://parks.mohave.gov/fee-schedule/ ('RV Space (Water & Electric) $40/night $200/week (2-week max)'; 'Camping per unit (No Hook Ups) $20/night'; '$200 refundable security deposit') + CampLife 1175 one-night quotes $40.00 on RV - 1/4/8, December 2026 to June 2027, read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30, "water": true, "sewer": false},
+   "source": "CampLife 1175 RV Site amenities '30-Amp', 'Water'; fee schedule 'RV Space (Water & Electric)', read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 8},
+   "source": "CampLife 1175 siteMap: RV - 1 to RV - 8 (the hookup spaces; dry camping is extra and uncounted), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"dump": false},
+   "source": "CampLife 1175 description ('Please note, there are no sewer dumps available at this location.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "CampLife 1175: all 8 RV sites open on sampled nights in December 2026, January, March and June 2027, read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://www.camplife.com/1175/reservation/step1", "max_stay_nights": 14, "note": "The 8 water/electric spaces are booked online through CampLife; dry camping by calling the fairgrounds."},
+   "source": "CampLife 1175 (8 RV sites sold online) + fee schedule ('2-week max'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Mohave County fairgrounds in Kingman beside I-40 and historic Route 66, with water/electric RV spaces, dry camping, overnight livestock pens and a show arena; RV spaces may be busy during the September county fair and other events. --Claude",
+ "summary": "County fee schedule + CampLife re-read: 8 water/30-A spaces at $40 ($200/week, 2-week max), dry camping $20, no dump. ORDINARY NIGHTS SHOWN: all 8 RV sites open on six sampled nights (Tue+Sat, Dec 2026, Jan/Mar/Jun 2027), each quoted $40. Google 4.1/738. Kept.",
+ "flags": [
+  "FAIRGROUNDS TEST: passes - CampLife sells the 8 RV spaces on ordinary nights outside events: open on 2026-12-08, 2026-12-12, 2027-01-26, 2027-03-16, 2027-06-08 and 2027-06-12, $40.00 each (RV - 1, RV - 4, RV - 8). County fair 2026-09-17..20.",
+  "GOOGLE: 4.1 / 738.",
+  "CampLife's own record carries lat/lon 35.188453,-114.064748 (~4 km SW) - wrong; Google 35.2103701,-114.0287421 matches the stored pin 35.21039,-114.02904 (~25 m). PIN OK.",
+  "WEBSITE: stored https://parks.mohave.gov/ + camplife.com/campground/Mohave+County+Fairgrounds; Google lists https://parks.mohave.gov/parks/fairgrounds/ (the live page fetched was https://parks.mohave.gov/fairgrounds/). Proposed: https://parks.mohave.gov/fairgrounds/ + https://www.camplife.com/1175/reservation/step1. Phone 928-753-8620 confirmed.",
+  "Not waterfront; no OHV."
+ ]
+}

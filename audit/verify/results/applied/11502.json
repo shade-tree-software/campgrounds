@@ -1,0 +1,43 @@
+{
+ "id": 11502,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.lifestylervresortaz.com/ (200, 2026-12-01): 'Lifestyle RV Resort & Fitness Center Willcox, AZ'; 'Join us for a nightly or a monthly stay by clicking \"Reserve now!\" and select your site'; 'Enjoy the convenience of our full hook-up sites, ensuring a comfortable stay for your RV or trailer. Take a refreshing dip in our pool, unwind in the soothing spa, or maintain your fitness routine at our well-equipped Fitness Center ... complimentary Wi-Fi throughout the resort'; '622 N Haskell Ave Willcox, AZ 85643 520-384-3303'; Reserve Now -> app.fireflyreservations.com/reserve/property/LifestyleRVResortandFitnessCenter1; no rate and no age rule anywhere on the site (its /amenities and /units-for-rent paths 404)",
+  "https://app.fireflyreservations.com/reserve/property/LifestyleRVResortandFitnessCenter1 (200, 2026-12-01, plain curl + headless browser with a full Chrome UA): unit types Lodging / RV Site / Storage; Nightly or Ongoing (pay monthly); equipment list includes Motorhome Class C; amenity filters '30 amp', '50 amp', 'Cement slab', 'Full hook up (water and sewer)', 'Pull through', 'Wifi'. Availability calendar (23-ft Class C, 2 adults): '10+' Standard RV sites open every night of January 2027 and July 2027. A priced search answered 'ErrorCode: Recaptcha' - no rate read",
+  "Google Maps (headless, 2026-12-01): 'Lifestyle RV Resort and Fitness Center' 4.2 (209 reviews), +1 520-384-3303, 622 N Haskell Ave, point 32.260155,-109.828087",
+  "audit/price_research/private_2026-10-16/pages_AZ.jsonl + browser_AZ.jsonl (read 2026-10-16): home page only, no rate",
+  "audit/price_research/gateways.py 32.26045,-109.82754: none within 40 km (Saguaro NP 86 km)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://app.fireflyreservations.com/reserve/property/LifestyleRVResortandFitnessCenter1 (amenity filters '50 amp', 'Full hook up (water and sewer)') + https://www.lifestylervresortaz.com/ ('our full hook-up sites'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": null, "pull_through": true},
+   "source": "Firefly engine amenity filter 'Pull through', read 2026-12-01; the stored 59-site count came from note prose and no operator page states a count - cleared",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "Firefly availability calendar: RV sites sold nightly through January and July 2027 ('10+' open every night), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://app.fireflyreservations.com/reserve/property/LifestyleRVResortandFitnessCenter1", "note": "Nightly or monthly stays booked online through Firefly."},
+   "source": "https://www.lifestylervresortaz.com/ ('Join us for a nightly or a monthly stay by clicking \"Reserve now!\"') + Firefly property page, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "RV park in Willcox off I-10, with a pool, spa, sauna and fitness center, an on-site drive-through coffee shop and lodging units; takes nightly and monthly stays. --Claude",
+ "summary": "Operator site + Firefly engine read: full hookups to 50 A, pull-throughs, nightly or monthly stays on Firefly; 10+ RV sites open every night in January and July 2027; no posted rate (Firefly's priced search is behind reCAPTCHA). Google 4.2/209, RV Life 4*/$$. No age rule. Keep.",
+ "flags": [
+  "PRICE: no posted nightly rate on the operator site, and the Firefly priced search returned 'ErrorCode: Recaptcha' - rate unread. Passes the private price indicator on the working booking engine (Firefly behind its captcha counts, curation doc) plus RV Life $$. No gateway within 40 km (Saguaro NP 86 km). Reviewer may want a dated rate before trusting the $$ tier.",
+  "GOOGLE: 4.2 / 209. Not under 4.0.",
+  "LONG STAY / SNOWBIRD: 'nightly or a monthly stay'; nothing discourages nightly guests; the Firefly calendar shows 10+ RV sites available for single nights every night of January and July 2027, so nightly guests are taken in winter and summer. No 55+/adult rule anywhere on the site. Not long-stay in character.",
+  "SITES: stored count 59 (derived from note prose) has no operator source - cleared. Stored laundry true (derived) has no operator source either (the site lists pool, spa, sauna, fitness center, lounge, Wi-Fi, coffee shop) - left alone; call the park to confirm.",
+  "DISCOUNTS: home page 'We extend special discounts to members of the military, law enforcement, EMT, nurses, teachers, and seniors' sits in the Fitness Center paragraph, so it may be for gym memberships; stored military true (Good Sam directory) left as is.",
+  "WEBSITE https://www.lifestylervresortaz.com/ and phone 520-384-3303 confirmed. PIN: stored 32.26045,-109.82754 ~60 m from Google's point - OK. Not waterfront."
+ ]
+}

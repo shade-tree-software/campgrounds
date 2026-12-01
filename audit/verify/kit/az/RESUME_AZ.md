@@ -26,7 +26,7 @@ Apply its hand-back:
 6. `git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/ut` (never batches/*.json, gitignored), commit on master with the session trailers, `rm -rf $S/p3-NNN $S/p3-NNN_* $S/post_p3-NNN.py`. Push/deploy (`./deploy-to-pa.sh`) only when AWH asks.
 
 ## RESUME HERE
-Next id 15817. NEXT: batch p3-746.
+Next id 15817. NEXT: batch p3-747.
 Batches applied:
 - p3-728 (2026-11-30, first AZ batch): 9 applied, 2 drops (11403 Bartlett Flat open-beach sand camping; 11579 Cedar Creek Horse Camp no live presence + pens among rigs); 11577 renamed Dreamers RV Park (ATV caveat); 11471 Buckeye Equestrian kept (barns separate, ask logged); pins 11409 (290 m), 11330 (360 m), 11471 (640 m); phones 11398/11365; AZ lead 1 Arivaca RV Retreat.
 - p3-729 (2026-11-30): 9 applied, 2 drops (11581 La-Z-Daze Google 3.8/114 + no presence; 11344 Kofa Palm Canyon Road high-clearance on refuge map); 11578 lakefront->lakeview; 11462 Estrella temporarily_closed (new campground ~March 2027); dispersed 11342/11407 confirmed on MVUMs, 11347 Dome Rock on BLM La Posa maps; phones 11347/11385/11407/11462; websites 11347/11407/11342/11578; AZ lead 2 Wickenburg Community Center RV.
@@ -46,3 +46,4 @@ Batches applied:
 - p3-743 (2026-12-01): 7 applied, 4 drops (11488 Campbell Cove 3.9/235; 11564 Coach Stop adults-only; 14852 Desert Palms over-55; 14850 Desert Pueblo 55+); 11545 renamed + phone; phone 11319; pin 11389 280 m; lead 8.
 - p3-744 (2026-12-01): 1 applied (11373 Dogtown, pin 360 m), 10 drops (age: 14833 40+, 14857, 14822, 14859, 14842, 14843, 14844; price: 14866, 14841 peak, 11455 private ATI); asks logged for 14833/14841.
 - p3-745 (2026-12-01): 9 applied, 2 drops (14834 Diamond J adults-only; 11514 Hidden Oasis long-stay no rate); 11526 lakefront->lakeview, 11456 riverfront->riverview; 11340 reopened; 11486 renamed; phones 11402/11500; websites 11402/11526/11456.
+- p3-746 (2026-12-01): 9 applied, 2 drops (14827 OG RV 55+ / site dead, no result file; 11527 Norma's long-stay no website); 11414 + 11399 view -> not waterfront; 11378 moved to Apache-Sitgreaves + rec.gov; phones 11414/11378/11399; websites 11378/11464.

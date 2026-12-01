@@ -1,0 +1,53 @@
+{
+ "id": 11378,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/256350 (2026-12-01): 'MOGOLLON CAMPGROUND', parent 'Apache-Sitgreaves National Forest' (search API), reservable; 'Mogollon Campground has 26 sites (of which sites 14 through 26 are available for advanced reservation). All sites are parallel parking and approximately 40 feet. Sites can accommodate tents, pop-up campers, trailers, and motorhomes. ... accessible vault toilets, drinking water and trash service. A camp host is available'; 'The road to Mogollon is a sandy road off of Road 300. The campground itself is also sandy and gravel.'; notices 'There are no parking spurs at this campground ... All parking is parallel to the campsite, so RV's with slideouts on the left side of the rig are not recommended' and 'A fee for extra vehicles will be collected at the facility. Fee is $10.00'; 'For facility specific information, please call (928) 535-0181'",
+  "https://www.recreation.gov/api/camps/campgrounds/256350/rates (2026-12-01): PeakSTANDARD NONELECTRIC $18 for Peak 2026-05-08..2026-10-11 and 2027-05-07..2027-10-10; Walk-In $18 first-come seasons 2027-04-23..05-06 and 2027-10-11..10-30",
+  "recreation.gov campsite catalog 256350 via catx.py (2026-12-01): 26 STANDARD NONELECTRIC sites (13 reservable, 13 not), equipment RV/Tent/Trailer, max length 32 ft on all 26, no electric",
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/mogollon-campground (200, 2026-12-01): 'Site Closed' (off season); 'This campground is generally open May 1 -Columbus Day weekend annually (conditions permitting)'; 'Seasons of Use May 1 – Columbus Day annually'; 'Open daily May - October'; 'Single Site: $18 per night Additional Vehicle Fee: $12 per vehicle'; 'includes eight people and one vehicle'; 'Sites can accommodate tents as well as pop-up campers and small trailers or motorhomes'; 'Contact Name: Advenco LLC area manager (May - October) Contact Phone: (928)535-0181'; 'Black Mesa Ranger Districts ... Phone: (928) 535-7300'; 'Latitude: 34.32143056 Longitude: -110.957175'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 18, "nightly_high": 18, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "note": "Up to 8 people per site."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/256350/rates (PeakSTANDARD NONELECTRIC $18, 2026 and 2027 seasons) + notice 'A fee for extra vehicles will be collected at the facility. Fee is $10.00'; FS page 'includes eight people and one vehicle', read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov catalog 256350 (all 26 sites STANDARD NONELECTRIC) + FS page ('Single site non-electric'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 26, "max_rig_ft": 32},
+   "source": "FS page + recreation.gov ('26 sites'); recreation.gov catalog 256350 (max length 32 ft on all 26 sites), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/mogollon-campground ('accessible vault toilets, drinking water and trash service'; 'Potable water is available at this site'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "10-12", "note": "May 1 to Columbus Day weekend, conditions permitting; recreation.gov also lists first-come weeks from late April to October 30."},
+   "source": "FS page ('generally open May 1 -Columbus Day weekend annually (conditions permitting)'; 'Seasons of Use May 1 – Columbus Day annually') + recreation.gov rate seasons (Walk In 2027-04-23..05-06 and 2027-10-11..10-30), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/256350", "fcfs": "some_sites", "note": "Sites 14-26 reservable; sites 1-13 first-come."},
+   "source": "recreation.gov 256350 ('26 sites (of which sites 14 through 26 are available for advanced reservation)'; catalog 13 reservable / 13 not) + FS page ('Recreation.gov Reservations'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Apache-Sitgreaves NF campground in ponderosa pine off FR 300 (Rim Road), about 5 miles from SR 260, near the Mogollon Rim edge and 2 miles from Woods Canyon Lake. The road in and the loop are sandy gravel; every site is parallel parking beside the loop road (about 40 ft, no spurs), so slide-outs on the driver's side are not recommended. --Claude",
+ "summary": "rec.gov 256350 EXISTS (Apache-Sitgreaves NF, not Tonto): 26 non-electric sites, 14-26 reservable, 1-13 first-come; $18 (2026/2027), extra vehicle $10 (rec.gov) vs $12 (FS); max 32 ft on all sites; vault toilets + drinking water; season May 1 - Columbus Day. Booking corrected from reservable false/fcfs always to rec.gov some_sites. Forest corrected in note.",
+ "flags": [
+  "BOOKING: stored reservable false / fcfs always is WRONG - recreation.gov 256350 lists the campground ('sites 14 through 26 are available for advanced reservation'; catalog 13 reservable + 13 first-come). Set reservable true, recreation.gov, fcfs some_sites.",
+  "FOREST / WEBSITE: stored website https://www.fs.usda.gov/r03/tonto/recreation/payson-ranger-district (Tonto NF) is the wrong forest - recreation.gov parent 'Apache-Sitgreaves National Forest' and the FS page is Black Mesa RD. Proposed website: https://www.recreation.gov/camping/campgrounds/256350 + https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/mogollon-campground (apply.py does not write it). Note corrected (old note said 'Tonto NF ... Payson RD').",
+  "PHONE: stored empty -> (928) 535-0181 (Advenco concessionaire, May-October; rec.gov 'For facility specific information, please call (928) 535-0181'); district (928) 535-7300.",
+  "FEES: rec.gov extra-vehicle notice $10 vs FS page '$12 per vehicle' - rec.gov used. Nightly $18 matches.",
+  "ACCESS: rec.gov 'The road to Mogollon is a sandy road off of Road 300'; 'no parking spurs ... RV's with slideouts on the left side of the rig are not recommended' - a 23-ft rig fits (32 ft catalog, ~40 ft parallel space); no 4WD/high-clearance wording. Kept.",
+  "SEASON: FS 'May 1 - Columbus Day' (also 'Open daily May - October'); rec.gov rate table carries first-come walk-in seasons 04-23..05-06 and 10-11..10-30 - FS dates used, rec.gov weeks in season.note. STATUS: FS page shows 'Site Closed' (seasonal, December) - not temporary.",
+  "PIN: stored 34.32160,-110.95560 ~145 m from FS 34.32143,-110.95717 - OK. Not waterfront (Woods Canyon Lake 2 miles)."
+ ]
+}

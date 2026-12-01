@@ -1,0 +1,12 @@
+# p3-746 notes
+- 11414 done: lakeview->not wf recommended; rec.gov $32; phone->928-774-9671
+- 11502 done: no rate (Firefly recaptcha), G 4.2/209, count cleared
+- 11518 done: $45 GS10%, G 4.4/45, long-stay unmeasured keep
+- 15524 done: KOA 54.50-89.50, gateway Mesa 28km, G 4.1/952
+- 11378 done: rec.gov 256350 exists (ASNF not Tonto), booking fixed, phone 928-535-0181
+- 11464 done: CampLife 8 RV sites open all sampled nights $40; G 4.1/738
+- 11560 done: $40, G 4.6/38, long-stay unmeasured keep, back-in
+- 11507 done: Newbook 38-53, G 4.2/120, count 83, 15-yr rule
+- 11527 done: reported $35-40, G 4.1/92, phone -> 928-386-1500
+- 14827 NO RESULT: ogrvresort.com refuses (HTTP2 protocol error / empty reply; rentmanager portal = login). Wayback 2024-12-22 home: 'pet-free, 55+ community', title 'Ages 55+'. Drop candidate.
+- 11399 done: high-clearance byway flag, riverview -> not waterfront rec, phone 928-348-4400

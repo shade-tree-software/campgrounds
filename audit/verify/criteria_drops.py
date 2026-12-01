@@ -821,6 +821,8 @@ DROPS = {
     11455: ("2026-12-01", "over the price gate; privately operated (ATI), not the fairgrounds", "p3-744, read 2026-12-01: $65 a night, $60 with Good Sam/FMCA, no gateway within 40 km (Sedona 53 km); fair's site never mentions it, footer 'Also from ATI' (private RV resorts), email atiaz.com"),
     14834: ("2026-12-01", "adults-only park by its own description (adults-only parks take the 55+ rule)", "p3-745, read 2026-12-01: home page 'Adult RV Park-Call for Reservations'; $50/$54 incl. taxes, cash or check, phone booking; Google 4.0 from 218"),
     11514: ("2026-12-01", "residential long-stay park with no published nightly rate (long-stay test 2; an RV Life tier does not stand in)", "p3-745, read 2026-12-01: 'Daily, Monthly, and Yearly rates apply. Call us'; 'Many of our residents ... live here on a weekly or monthly basis. Quite a few guests become permanent residents.'; old domain hiddenoasisrv.com now a hosting placeholder"),
+    14827: ("2026-12-01", "age-restricted 55+ park; operator site unreachable", "p3-746, read 2026-12-01: Wayback 2024-12-22 title 'Top-Rated RV Park in Yuma, AZ | Ages 55+', 'Join our pet-free, 55+ community', 'Ideal for people over 55'; ogrvresort.com fails (HTTP2 protocol error / empty reply), portal is a tenant login, no capture since 2024"),
+    11527: ("2026-12-01", "mostly full-timer park with no operator website or booking channel (long-stay test 2 fails)", "p3-746, read 2026-12-01: no operator site (stored link was rvparky, an aggregator); rates only from camper reports ($35 Aug 2025, $40 May 2026); mostly full-timers with a centre row of overnight pull-throughs; Google 4.1 from 92"),
 }
 
 if __name__ == "__main__":
