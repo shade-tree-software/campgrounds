@@ -1,0 +1,53 @@
+{
+ "id": 8064,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.trailervillagervpark.com/rate-page (plain curl, read 2026-12-01): '3% CASH DISCOUNT Prices listed for card and cash include tax.'; 'NIGHTLY RATE: WITH A RESERVATION CARD: $49.26 Nightly Rate CASH: $47.83 Nightly Rate (includes tax)'; 'WITHOUT A RESERVATION CARD: $54.73 Nightly Rate CASH: $53.14 Nightly Rate (includes tax)'; 'Additional Discounts Offered (10% for: Campers Card, Harvest Host, U.S. Military, First Responders, applied to remaining balance on arrival.)'; '(Rate is for 3-Person Occupancy - $3.00 additional/night/person)'; 'Full Hook-up Sites Pull Thru ... Bathhouse Laundry Dog Park Clubhouse WiFi Propane sold on site'; 'MONTHLY- 10 Years or Newer Back-in Rate $581.95 (CARD PRICE) $565.00 (CASH PRICE)'; 'NO ACCESS TO BATHHOUSE- You must be a self contained unit.' (monthly); 'A NON-REFUNDABLE Deposit of $10.00 per day is required at the time of booking.'; 'You may cancel your reservation at any time prior to 5:00pm MST the day before your date of arrival'; '-U.S. Military (10%) -U.S. Veteran (10%)'; 'Check in: 12:00PM MST- Check out: 11:00AM MST'",
+  "https://www.trailervillagervpark.com/reservationinquiry (plain curl, 2026-12-01): the 'BOOK ONLINE' page is a request form: 'If we have a site available for your request, we will send you a deposit invoice (via text/email). Once the deposit is paid, your reservation is confirmed.'; '*All Sites are Pull throughs with FHU. (30/50Amp, Water, Sewer)'; 'This request form is not for monthly sites.'",
+  "https://www.trailervillagervpark.com/park-rules (plain curl, 2026-12-01): 'NIGHTLY SITES ONLY Sites 3-13 Sites 46-53 MONTHLY SITES Sites 15-43 Sites 54-66'; 'Monthly RV's: Must be 10 years or newer.'; 'No wood burning fires are permitted. Propane fire pits are welcome.'",
+  "https://www.trailervillagervpark.com/amenities (plain curl, 2026-12-01): 'Pool Closed for the season 10/1- opens early May depending on weather.'; 'Free WiFi; at your site, clubhouse, dog park, laundry room, and pool'",
+  "Google Maps (headless browser, 2026-12-01): Trailer Village RV Park 4.7 stars, 784 reviews, 1706 E 2nd St, Roswell, 575-623-6040, point 33.39394,-104.49851",
+  "trip_data/goodsam_parks.json: Trailer Village RV Park, Roswell: gs false, military true"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 47.83, "nightly_high": 54.73, "currency": "USD", "tax": {"included": true}, "extra_person": {"included": 3, "amount": 3, "per": "night"}, "note": "Full-hookup pull-through, taxes included: with a reservation $47.83 cash or $49.26 by card; without one $53.14 cash or $54.73 by card. Monthly back-ins $565 cash."},
+   "source": "https://www.trailervillagervpark.com/rate-page ('Prices listed for card and cash include tax.'; 'WITH A RESERVATION CARD: $49.26 ... CASH: $47.83'; 'WITHOUT A RESERVATION CARD: $54.73 ... CASH: $53.14'; 'Rate is for 3-Person Occupancy - $3.00 additional/night/person'), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"military": true},
+   "source": "https://www.trailervillagervpark.com/rate-page ('-U.S. Military (10%) -U.S. Veteran (10%)'; 'Discounts are for qualifying nightly stays only'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.trailervillagervpark.com/reservationinquiry ('All Sites are Pull throughs with FHU. (30/50Amp, Water, Sewer)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://www.trailervillagervpark.com/reservationinquiry ('All Sites are Pull throughs with FHU'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "https://www.trailervillagervpark.com/rate-page ('Bathhouse', 'Laundry', 'WiFi') + /amenities ('Free WiFi; at your site ...'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone", "note": "The site's 'Book Online' page is a request form: the park answers with a deposit invoice ($10 a night, non-refundable) and the stay is confirmed once it is paid. Cancel before 5 p.m. the day before arrival. Monthly sites by phone."},
+   "source": "https://www.trailervillagervpark.com/reservationinquiry ('If we have a site available for your request, we will send you a deposit invoice') + /rate-page (deposit, cancellation), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Mostly long-stay: about 19 of its ~66 numbered sites (3-13 and 46-53) are kept for nightly guests; the rest are monthly. RV park on E 2nd St about 1.4 mi from downtown Roswell with a clubhouse, dog park, pool (early May to October 1) and the Alien Depot gift shop; no wood fires (propane pits only). --Claude",
+ "summary": "operator pages (rates, rules, request form, amenities) + Google: rates now tax-included 47.83-54.73 (cash w/ reservation to card walk-up; was 50-50 'plus tax'), extra_person 3 + $3, 50 A FHU all pull-through, showers/laundry/wifi, military 10% confirmed; booking is a request form -> platform phone; nightly share measured 19 of ~66 sites (29%) -> 'Mostly long-stay' note line; Google 4.7/784; gate passes.",
+ "flags": [
+  "LONG-STAY (10-50% band, keep with the note line): park rules: 'NIGHTLY SITES ONLY Sites 3-13 Sites 46-53 MONTHLY SITES Sites 15-43 Sites 54-66' -> 19 nightly of ~66 numbered sites (~29%). Test 2 passes (nightly rate posted on its own site); 'Monthly RV's: Must be 10 years or newer' applies to monthly guests only. No lots for sale, no age rule, no seasonal-preferred wording, open daily. Google 4.7 stars, 784 reviews.",
+  "PRICE GATE passes: cheapest RV night $47.83 cash / $49.26 card WITH taxes (with a reservation); walk-up $53.14-54.73 with tax (~$49-51 before tax). Not a Good Sam Park (directory gs false); 10% military/veteran/first-responder/Campers Card/Harvest Hosts discounts on nightly stays.",
+  "SITES: stored count 65 has no source on the operator's pages (site numbers run to 66) - left; reviewer may clear it.",
+  "BOOKING: the 'BOOK ONLINE' button opens a request form answered by a deposit invoice - recorded as phone booking (README lesson), not an engine.",
+  "PIN 33.39403,-104.49844 matches Google (33.39394,-104.49851). WEBSITE and PHONE 575-623-6040 confirmed."
+ ]
+}

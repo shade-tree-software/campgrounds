@@ -1,0 +1,12 @@
+# p3-767 notes
+- 8063 Sunny Acres: done (55-66 tax incl, GS park passes, 50+ note, phone booking)
+- 7951 Sunset Reef: done (confirmed free FCFS 5 nights, season added, pin ok, BLM coord 750 m off)
+- 8066 Town & Country: done (40+tax, 119 sites, discounts false on 'No discounts', Arzada engine)
+- 8064 Trailer Village: done (47.83-54.73 tax incl, 19/66 nightly mostly long-stay line, phone booking)
+- 8074 Travelers World: done (47 desktop vs 44 mobile, GS+military manual, RVBT engine)
+- 8135 Tulie Pines: done (FB only, G 4.7/26, phone ''->575-585-2788, 'Tiny Homes, Lots' flag, no fees)
+- 8121 Twin Rivers: done (season Apr15-Oct31, 50 sites, phone booking, creekside lead no change)
+- 8097 Twin Spruce: done (no rate, phone booking, upper level closed winter, 101 vs 111 sites)
+- 8058 USA RV Park: done (base 45.95-47.95 + tax, gate passes, parkwith.us engine)
+- 8051 Veterans Park: done (no city page; RV LIFE $0 Nov 2026 reported; archway tip)
+- 7954 Villanueva: done (high 35, hookups, El Cerro winter closure, riverview->not lead)

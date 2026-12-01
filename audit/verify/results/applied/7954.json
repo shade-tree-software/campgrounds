@@ -1,0 +1,53 @@
+{
+ "id": 7954,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/villanueva-state-park/ (plain curl, 2026-12-01): 'This park offers electricity, a dump station, and popular developed campsites along the Pecos River. The park can host RVs up to 40 feet. First come, first serve sites are available year-round. Spaces 26c-36c in the El Cerro campground are offered April through October, and sites 20-25 are available November through March.'; gates locked 7 PM Oct-Mar, 9 PM Apr-Sep; 'A Camp Host is also available on-site year-round.'; '36 Developed Campsites: 12 Electric Sites', 'Water in Campground', 'RV Dump Station' 'Limited hours are as follows: 9 am to 2 pm daily ... Contact park staff for access ... $10.00 fee (cash or check) will be assessed.'; 'Restrooms with water', 'Showers', 'Vault Toilets'; 'Equestrian Camping: Campsite 3'; 'Tubing on the Pecos River is a popular activity'; 575-421-2957",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Closure (plain curl, 2026-12-01): Villanueva 'El Cerro Campground Winter Closure' posted 11/1/2026 - 3/31/2027",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Announcement (plain curl, 2026-12-01): Villanueva 'Dump Station is open.' posted 11/25/2026",
+  "https://newmexicostateparks.reserveamerica.com/camping/villanueva/r/campgroundDetails.do?contractCode=NM&parkId=430034 (curl with cookie jar, 2026-12-01): loops MAIN, VILLANUEVA ELECTRIC, VILLANUEVA NON ELECTRIC, VILLANUEVA GROUP SHELTER1; '25 site(s) found' = 24 campsites (01-14 and 16-25) + the group shelter; equipment lengths 20 ft (05) to 70 ft (12), site 01 '60 Pull-Through'; alert 'Villanueva State Park RV Dump Station will be reopened on a limited basis'; Stage II fire restrictions",
+  "audit/state_park_fees/nm_booking_rates_2026-10-12.jsonl (ReserveAmerica per-site quotes for 2027-06-15, read 2026-10-12): non-electric MAIN 03/16-25 and 19/22 'Residents of NM / $15.00 ... Non-Residents / $20.00'; water-only 05/21 $20/$25; electric MAIN 01/04/08/10-13 (20/30/50) $25/$30; water+electric 02 and VILLANUEVA ELECTRIC 06/07/09 '$30.00 ... Non-Residents / $35.00'; no sewer hookups",
+  "Esri World_Imagery (sat.py 35.2637,-105.3341 at 450 m and 35.2648,-105.3346 at 130 m half-width, 2026-12-01): lower campground and visitor center on the flat inside the Pecos bend; the channel is ~20-25 m bank to bank with a narrower running channel; the nearest RV pads/shelters sit ~30-45 m from the water behind a belt of cottonwoods and brush; the El Cerro loop is on the hill to the NW, set well back"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 35, "currency": "USD", "note": "Developed sites $15; water-only $20; electric $25; water and electric (sites 02, 06, 07, 09) $30. Non-residents pay $5 more. The dump station costs $10."},
+   "source": "ReserveAmerica parkId 430034 per-site quotes for 2027-06-15 (non-electric 'Residents of NM / $15.00 ... Non-Residents / $20.00'; water+electric '$30.00 ... Non-Residents / $35.00'), read 2026-10-12, + emnrd.nm.gov park page (dump '$10.00 fee (cash or check)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": false},
+   "source": "ReserveAmerica parkId 430034 site details (Electricity Hookup '20/30/50' on 12 sites; Water Hookup 'Y' on 02, 05, 06, 07, 09, 14, 21; no sewer), read 2026-10-12 and site list re-read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 36, "max_rig_ft": 40, "pull_through": true},
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/villanueva-state-park/ ('36 Developed Campsites', 'The park can host RVs up to 40 feet') + ReserveAmerica site 01 '60 Pull-Through', read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "vault_toilets": true, "potable_water": true, "dump": true},
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/villanueva-state-park/ ('Restrooms with water', 'Showers', 'Vault Toilets', 'Water in Campground', 'RV Dump Station'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "El Cerro's sites 26c-36c open April through October; sites 20-25 are used November through March."},
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/villanueva-state-park/ ('First come, first serve sites are available year-round. Spaces 26c-36c in the El Cerro campground are offered April through October, and sites 20-25 are available November through March.') + Closure page ('El Cerro Campground Winter Closure' 11/1/2026-3/31/2027), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "fcfs": "some_sites"},
+   "source": "ReserveAmerica parkId 430034 (24 campsites bookable online) + emnrd.nm.gov park page ('First come, first serve sites are available year-round'; El Cerro 26c-36c not on ReserveAmerica), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "State park in a sandstone canyon on the Pecos River, under big cottonwoods; tubing, fishing, trails along the canyon walls. The lower campground by the river holds the electric sites; the upper El Cerro loop is first come, first served and closes in winter. The dump station keeps limited hours (9 a.m.-2 p.m.; ask staff). Gates lock at 7 p.m. October-March and 9 p.m. April-September. --Claude",
+ "summary": "EMNRD page + closures/announcements + ReserveAmerica (cookie jar) + imagery: high $15 -> $35 (non-resident water+electric); hookups 50 A/water/no sewer added; sites 36 / 40 ft / pull-through, showers/flush/vault/water/dump, year-round with El Cerro Apr-Oct, booking some FCFS now manual; note rewritten (gate hours, dump hours, El Cerro); WATERFRONT LEAD riverview -> not waterfront (Pecos ~20-25 m = creek size, pads 30-45 m back behind a cottonwood belt; stored evidence wrong).",
+ "flags": [
+  "WATERFRONT LEAD - riverview looks too high: imagery shows the Pecos here ~20-25 m bank to bank (creek size on the ~30 m rule) and the stored evidence ('pads sit on a bench ~60-90m above the Pecos River') does not match - the lower campground is on the flat inside the bend at river level. The nearest pads/shelters (~35.2646,-105.3336 and ~35.2638,-105.3337) are ~30-45 m from the water behind a continuous cottonwood/brush belt - no open apron, so not creekside; and riverview presumes a river-size stream. Default-down call: not waterfront. If the reviewer finds RA site photos showing open water from the river-side sites (VILLANUEVA ELECTRIC 06/07/09?), creekside would be the on-water value. Kayak test: tubing/canoe listed; low summer flows.",
+  "FEES: stored nightly_high 15 was the resident developed rate; per the brief, high = non-resident price of the best RV type = $35 (water + electric). Stored surcharges/nonresident/reservation_fee untouched.",
+  "SITES: 24 campsites book on ReserveAmerica (01-14, 16-25); the rest (El Cerro 26c-36c) are FCFS Apr-Oct. Shortest bookable: site 05 (20 ft) and 20 (25 ft) - a 23-ft rig avoids 05. Site 03 is the equestrian site.",
+  "STATUS: open; El Cerro winter closure 11/1/2026-3/31/2027 (season note). Dump station reopened on a limited basis (Announcement 11/25/2026; RA alert). Stage II fire restrictions on RA.",
+  "PIN 35.26490,-105.33470 sits at the visitor center in the lower campground - fine. WEBSITE lines (EMNRD + RA) both live; PHONE 575-421-2957 confirmed."
+ ]
+}

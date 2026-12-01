@@ -1,0 +1,48 @@
+{
+ "id": 8121,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://twinriversrv.org/rates-reservations/ (plain curl answers Mod_Security 406; read in the headless browser with a desktop Chrome UA, 2026-12-01): 'Open from April 15 to October 31, weather permitting.'; 'We offer daily and monthly rates with full hookups'; 'Reservations can be made by email or by phone'; 'overnight rate $40 Rate is based on 2 guests. Additional guests are $3.00 per person.'; 'Monthly Rate $575 Monthly sites are available.'; 575-756-2218",
+  "https://twinriversrv.org/about/ (headless browser, 2026-12-01): 'Nestled along the river'; 'Clean Showers & Restrooms', 'On-Site Laundromat', 'Propane Available', '50 Full Hook-Up Sites', 'All Pull-Through Sites', 'Campsites with Tables & Shelters for Tent Campers', 'Next to Chevron Gas Station'; 'Junction of US Highway 64/84'",
+  "https://twinriversrv.org/ (headless browser, 2026-12-01): 'Located right along the beautiful Rio Chamita and near the Rio Chama'; 'spacious RV sites with full hookups, clean restrooms, hot showers, laundry facilities, and free Wi-Fi'; 'Call or email us now to secure your relaxing getaway'",
+  "Google Maps (headless browser, 2026-12-01): 'Twin Rivers Campground & RV Park' 4.3 stars, 21 reviews, 272 US-84 #64, Chama, 575-756-2218, point 36.88277,-106.58649",
+  "Esri World_Imagery (sat.py 36.88232,-106.58649, 250 m half-width, 2026-12-01): the park's loops sit S of US 64/84 west of the Chevron; the Rio Chamita, a channel a few metres wide inside a willow/cottonwood belt, runs ~35-50 m W of the westernmost sites"
+ ],
+ "groups": {
+  "season": {
+   "values": {"year_round": null, "opens": "04-15", "closes": "10-31", "note": "Weather permitting."},
+   "source": "https://twinriversrv.org/rates-reservations/ ('Open from April 15 to October 31, weather permitting.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 40, "nightly_high": 40, "currency": "USD", "extra_person": {"included": 2, "amount": 3, "per": "night"}, "note": "Full-hookup overnight $40 for 2 guests; monthly $575."},
+   "source": "https://twinriversrv.org/rates-reservations/ ('overnight rate $40 Rate is based on 2 guests. Additional guests are $3.00 per person.'; 'Monthly Rate $575'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 50, "pull_through": true},
+   "source": "https://twinriversrv.org/about/ ('50 Full Hook-Up Sites', 'All Pull-Through Sites'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": true},
+   "source": "https://twinriversrv.org/about/ ('Clean Showers & Restrooms', 'On-Site Laundromat') + https://twinriversrv.org/ ('free Wi-Fi'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone", "note": "Reservations by phone or email; booking ahead is advised in peak season."},
+   "source": "https://twinriversrv.org/rates-reservations/ ('Reservations can be made by email or by phone, and we recommend booking in advance, especially during peak seasons.'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Commercial RV park at the US-84/US-64 junction in Chama beside the Chevron, along the Rio Chamita near the Rio Chama, within walking distance of a supermarket; tent sites with shelters too; near the Cumbres & Toltec railroad. --Claude",
+ "summary": "operator pages (Mod_Security 406 to curl; headless browser) + Google + imagery: season year_round -> Apr 15-Oct 31; sites 30 -> 50, all pull-through; $40 for 2 + $3 extra person confirmed; showers/restrooms/laundry/wifi; booking phone/email; note trimmed; creekside lead (Rio Chamita ~35-50 m behind a willow belt) - not waterfront kept.",
+ "flags": [
+  "SEASON: stored year_round (derived from note prose) is wrong - the operator says 'Open from April 15 to October 31, weather permitting.'",
+  "SITES: stored 30 (note prose) -> '50 Full Hook-Up Sites', 'All Pull-Through Sites'. Electric amperage (stored 50) is not stated on the operator's pages - left as is.",
+  "WATERFRONT LEAD (no change): the operator says 'Located right along the beautiful Rio Chamita' and 'Nestled along the river'. Imagery: the Rio Chamita is a few-metre channel (creek size) ~35-50 m W of the westernmost RV sites (~36.8819,-106.5875), inside a continuous willow/cottonwood belt - no open apron, so not creekside on the curation rule; not waterfront kept. A reviewer with site photos could revisit.",
+  "PRIVATE GATES: $40 for 2 passes the price gate. Presence: working website with phone (Google 4.3 stars, 21 reviews - under 25, but the website carries presence). Long-stay: monthly $575 offered beside the nightly rate; the operator leads with daily stays. No age rule or lots. Closed in winter (Nov-mid-April).",
+  "NAME: Google lists 'Twin Rivers Campground & RV Park'; the operator's site says 'Twin Rivers RV Park'. Stored 'Twin Rivers RV Park and Campground' - fine either way.",
+  "WEBSITE https://twinriversrv.org/ (Mod_Security 406 to plain curl; live in a browser) and PHONE 575-756-2218 confirmed. PIN matches Google (~50 m)."
+ ]
+}

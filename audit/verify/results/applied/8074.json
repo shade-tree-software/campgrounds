@@ -1,0 +1,56 @@
+{
+ "id": 8074,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://travelersworldcampground.com/rates/ (plain curl + headless browser at desktop width, read 2026-12-01): desktop and tablet layouts 'NIGHTLY $47.00 / PER NIGHT', 'WEEKLY $255.00', 'MONTHLY $400.00 / PER MONTH + ELECTRIC ... CALL FOR AVAILABILITY'; the mobile-only layout (elementor-hidden-desktop/tablet) still shows 'NIGHTLY $44.00', 'Weekly $235.00', 'Monthly $375.00'; 'We offer discounts for Good Sam members and Military/Veterans.'; 'we offer a welcoming stay for travelers year-round'; 'Check-In 1:00 PM Check-Out: Noon'; 575-763-8153, 1361 US Route 60, Clovis",
+  "https://travelersworldcampground.com/park-details/ (plain curl, 2026-12-01): amenities 'Shower', '30 & 50 Amp', 'Water', 'Sewer', 'Propane', 'Laundry Room', 'Snack Store', 'RV Supply store', 'playground', 'rv dump station', 'fiber wifi', 'good sam park'",
+  "https://travelersworldcampground.com/reservations/ (plain curl, 2026-12-01): RV Business Tech (rvbtsystem) booking search - check-in/check-out dates, guests, 'Category Any Pull-through site', equipment type, site length",
+  "https://travelersworldcampground.com/park-rules/ (plain curl, 2026-12-01): no age, rig-age or long-stay rule",
+  "Google Maps (headless browser, 2026-12-01): Travelers World Campground 4.6 stars, 216 reviews, 1361 Highway 60-84, Clovis, 575-763-8153, point 34.40385,-103.26053"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 47, "nightly_high": 47, "currency": "USD", "note": "Full hookup $47 a night (the site's mobile layout still shows an older $44); weekly $255, monthly $400 plus electric."},
+   "source": "https://travelersworldcampground.com/rates/ (desktop/tablet 'NIGHTLY $47.00 / PER NIGHT'; mobile layout 'NIGHTLY $44.00'), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"good_sam": true, "military": true},
+   "source": "https://travelersworldcampground.com/rates/ ('We offer discounts for Good Sam members and Military/Veterans.') + /park-details/ ('good sam park'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://travelersworldcampground.com/park-details/ ('30 & 50 Amp', 'Water', 'Sewer'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "camp_store": true, "dump": true, "wifi": true},
+   "source": "https://travelersworldcampground.com/park-details/ ('Shower', 'Laundry Room', 'Snack Store', 'RV Supply store', 'rv dump station', 'fiber wifi'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://travelersworldcampground.com/reservations/ (site category 'Pull-through site'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://travelersworldcampground.com/rates/ ('we offer a welcoming stay for travelers year-round'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://travelersworldcampground.com/reservations/", "note": "Nights and weeks book online; monthly stays by phone. Check-in 1 p.m., check-out noon."},
+   "source": "https://travelersworldcampground.com/reservations/ (RV Business Tech booking search) + /rates/ ('Book now' on nightly and weekly; monthly 'Call for availability'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Family-owned RV park on US 60/84 just outside Clovis, near Route 66 and Cannon AFB; playground, propane and an on-site RV repair shop; big-rig friendly. --Claude",
+ "summary": "operator pages + RV Business Tech engine + Google: nightly now $47 (desktop/tablet; mobile layout still $44), 50 A FHU, showers/laundry/store/dump/wifi, Good Sam + military discounts and year-round now manual; booking platform operator (url); note trimmed; Google 4.6/216; gate passes.",
+ "flags": [
+  "FEES: the rates page carries two versions - desktop/tablet '$47.00 / PER NIGHT' (weekly $255, monthly $400) and an older mobile-only block '$44.00' (weekly $235, monthly $375). Result writes 47 and names the $44 in fees.note; the engine was not quoted (Vue widget, no plain-HTTP quote).",
+  "PRICE GATE passes ($47 a night; Good Sam Park, operator says 'good sam park'). Google 4.6 stars, 216 reviews.",
+  "LONG-STAY: monthly $400 plus electric 'Call for availability'; the operator leads with nightly and weekly booking online. No age rule, no lots for sale, year-round. Nightly share unmeasured (engine not quoted).",
+  "SITES: stored count 65 rests on note prose; the operator's pages give no count - left. PIN matches Google (34.40385,-103.26053). WEBSITE and PHONE 575-763-8153 confirmed."
+ ]
+}

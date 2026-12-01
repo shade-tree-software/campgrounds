@@ -1,0 +1,53 @@
+{
+ "id": 8066,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.townandcountryrvpark.com/rv-sites-pricing/ (plain curl, read 2026-12-01): '119 spaces (pull-through and back-in)'; 'Daily: $40 plus tax*'; 'Weekly: $275 plus tax*'; 'Monthly: $540 (30amp) plus tax* $540 (50amp) plus tax*'; 'No discounts.'; 'Please call for monthly reservations.'; 'Check-in is noon. Check-out is 11am.'; 'Rates are based on 2 adults and 2 children under 12 per site occupancy. There will be a $2.50 fee per day for any additional occupants.'; 'All prices include full hook-ups, free Wi-fi, free Direct TV.'; 'Cancellation Policy: 48 hours prior to visit'; 'Swimming Pool (Open from Memorial Day to Labor Day)', 'Laundry Room', 'Immaculate bathrooms with showers', 'Multiple dog parks', 'Gym', 'Plenty Of Room For Even The Biggest Rigs', 'Full Hookups (Water, Sewer, Electric)', '30 & 50 Amp', 'Paved Streets', 'Clubhouse', 'Shade Trees'; 575-624-1833, 331 W Brasher Rd",
+  "https://www.townandcountryrvpark.com/ (plain curl, 2026-12-01): 'Book Now' -> https://secure.rzda.net/azbook/manager.cfm?Key=215|1|730|Clear (Arzada engine, 'Town & Country RV'; tabs 'RVS', 'MOBILE HOMES'); 'PLEASE CALL FOR WEEKLY AND MONTHLY RESERVATIONS: 575-624-1833'",
+  "https://secure.rzda.net/azbook/manager.cfm?Key=215|1|730|Clear (curl and headless browser, 2026-12-01): the availability calendar for 12/02-12/08 rendered with no site-type rows (nightly share not measurable)",
+  "Google Maps (headless browser, 2026-12-01): Town & Country RV Park 4.4 stars, 400 reviews, 331 W Brasher Rd, Roswell, 575-624-1833, point 33.35257,-104.52566",
+  "trip_data/goodsam_parks.json: Town & Country RV Park, Roswell: gs true, military true"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 40, "nightly_high": 40, "currency": "USD", "tax": {"included": false}, "extra_person": {"included": 2, "included_children": 2, "amount": 2.5, "per": "night"}, "note": "Full hookup $40 a night plus tax; weekly $275, monthly $540 (30 or 50 amp), plus tax. Rate covers 2 adults and 2 children under 12."},
+   "source": "https://www.townandcountryrvpark.com/rv-sites-pricing/ ('Daily: $40 plus tax*'; 'Rates are based on 2 adults and 2 children under 12 per site occupancy. There will be a $2.50 fee per day for any additional occupants.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"good_sam": false, "military": false},
+   "source": "https://www.townandcountryrvpark.com/rv-sites-pricing/ ('No discounts.'), read 2026-12-01 - contradicts the Good Sam directory's derived gs/military true",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.townandcountryrvpark.com/rv-sites-pricing/ ('Full Hookups (Water, Sewer, Electric)', '30 & 50 Amp'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 119, "pull_through": true},
+   "source": "https://www.townandcountryrvpark.com/rv-sites-pricing/ ('119 spaces (pull-through and back-in)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": true},
+   "source": "https://www.townandcountryrvpark.com/rv-sites-pricing/ ('Immaculate bathrooms with showers', 'Laundry Room', 'free Wi-fi'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://secure.rzda.net/azbook/manager.cfm?Key=215|1|730|Clear", "note": "Nightly stays book online; weekly and monthly stays by phone. Check-in noon, check-out 11 a.m.; cancel 48 hours ahead or pay one night."},
+   "source": "https://www.townandcountryrvpark.com/ ('Book Now' -> secure.rzda.net Arzada engine; 'PLEASE CALL FOR WEEKLY AND MONTHLY RESERVATIONS') + /rv-sites-pricing/ (check-in/out, cancellation), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Large RV park on W Brasher Rd in south Roswell with paved streets, shade trees, clubhouse, gym, multiple dog parks and a pool open Memorial Day to Labor Day; room for the biggest rigs. The same operator also runs mobile homes beside the RV sites. --Claude",
+ "summary": "operator pages + Arzada engine + Google: $40 plus tax confirmed (tax + extra_person 2 adults/2 children, $2.50 added), 119 spaces (was 122), 50 A FHU, showers/laundry/wifi, booking platform operator (Arzada url); discounts good_sam/military true -> false on 'No discounts.'; note trimmed (fields, 'Good Sam park' claim); Google 4.4/400.",
+ "flags": [
+  "DISCOUNTS: the operator page says 'No discounts.' The Good Sam directory cache lists it as a Good Sam Park (gs true, military true); result writes good_sam false and military false from the operator's statement. Reviewer may prefer to clear rather than set false.",
+  "LONG-STAY: monthly $540 plus tax and weekly $275 are posted, but the operator leads with the daily $40 rate and sells nights on its own engine - test 2 passes. The engine's 7-day calendar rendered no site rows on curl or in the browser, so the nightly share is unmeasured. The booking site has a 'MOBILE HOMES' tab (the operator also has mobile homes); no lots for sale, no age rule, no seasonal-preferred wording. Google 4.4 stars, 400 reviews. Price $40 plus tax passes the gate.",
+  "SITES: stored count 122 had no source; the operator posts '119 spaces'.",
+  "SEASON: the old note's 'Year-round' is not stated by the operator (only the pool's Memorial-Labor Day season) - season left unset.",
+  "PIN: stored 33.35111,-104.52503 vs Google 33.35257,-104.52566 (~170 m) - left.",
+  "WEBSITE https://www.townandcountryrvpark.com/ and PHONE 575-624-1833 confirmed."
+ ]
+}

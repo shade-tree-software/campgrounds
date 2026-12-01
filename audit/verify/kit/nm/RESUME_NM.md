@@ -27,7 +27,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15831. NEXT: p3-767.
+Next id 15831. NEXT: p3-768.
 
 Batches applied:
 - p3-757 (2026-12-01, first NM batch): 9 applied, 2 drops (7975 Dog Canyon no agency camping area; 8144 Angel Peak 'daily visitors as availability allows' at $50); 7976 riverfront->riverview; pins 8131 (760 m)/7996 (960 m)/8008; phones 8002/8008/7976/7996/7955; websites 8021/8139; lead 1 Golden Eagle RV.
@@ -40,3 +40,4 @@ Batches applied:
 - p3-764 (2026-12-01): 10 applied, 1 drop (8111 Moonflower Meadow - no live presence, Google temporarily closed); 7941 Leasburg Dam reservation-only; 7959 Manzano Mtns season Apr 1 - Nov 30; phones 8053/7941/8065/7959/8000; 8120 pin.
 - p3-765 (2026-12-01): 11 applied, 0 drops; 7980 Mora temporarily closed to summer 2027 + riverfront->creekside; 7988 pin; phones 7934/7980/8001/7988/8072; 8151 potable water false.
 - p3-766 (2026-12-01): 11 applied, 0 drops (adults-only 8125/8092 kept as note lines); 8114 -> pond; 8006 riverview -> not waterfront; phones 8006/8125/8105; websites 8083/8092; lead 11 (Soda Pocket split).
+- p3-767 (2026-12-01): 11 applied, 0 drops; 7954 riverview -> not waterfront; 8121 season fixed; 8066 discounts false (operator); phones 8135/8051; 8135 Facebook URL.

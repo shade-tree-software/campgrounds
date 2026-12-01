@@ -1,0 +1,52 @@
+{
+ "id": 8058,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.usarvpark.com/rv-park-rates (plain curl, 2026-12-01): 'DAILY RATES: TENT SITE $25.00 + tax = $30.77; RV - WATER/ELECTRIC $45.95 + tax = $54.45; RV - WATER/ELECTRIC/SEWER $47.95 + tax = $56.72; CAMPING CABIN $35.00 + tax = $42.07'; 'We proudly honor Good Sam, AAA, AARP, FMCA, Veteran, and Escapees RV club discounts.' ('RV - WATER/ELECTRIC $45.95 - discount = $41.35 + tax = $49.25'); 'Stay for 6 nights and receive your 7th night FREE.'; 'Monthly RV sites are available for extended stays. Space is limited, so please call'; 'EXTRA PERSONS (Rates include 2 people) $2.00 + tax'; 'CABLE $2.00 + tax'; '50 AMP $2.00 + tax'",
+  "https://www.usarvpark.com/reservations (plain curl + headless browser, 2026-12-01): 'Use the secure booking form below to check availability and reserve your stay online' - embedded widget links https://parkwith.us/camps/usa-rv-park; 'For same-day reservations, extended stays, or cabin availability, we recommend calling'",
+  "https://www.usarvpark.com/rv-park-amenities (plain curl, 2026-12-01): 'Spacious pull-through sites', 'Full hookups: 30/50 amp, water, sewer, cable', 'Big-rig friendly', 'Free high-speed WiFi', 'Hot showers included', 'Modern laundry facility', 'Heated outdoor swimming pool (Memorial Day through Labor Day)', 'Cowboy Cookout / Texas-Style BBQ Mid-May to early October', 'Convenience store', 'Propane tank refills', 'Dump station'",
+  "Google Maps (headless browser, 2026-12-01): USA RV Park 4.5 stars, 1,833 reviews, 2925 W Historic Hwy 66, Gallup, 505-863-5021, point 35.50742,-108.81174",
+  "trip_data/goodsam_parks.json (Good Sam directory cache): USA RV Park, Gallup NM - gs true, military true"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 45.95, "nightly_high": 47.95, "currency": "USD", "tax": {"included": false}, "extra_person": {"included": 2, "amount": 2, "per": "night"}, "note": "Water and electric $45.95, full hookup $47.95 a night for 2, plus tax; 50 amp and cable $2 each; seventh night free on a weekly stay. Good Sam, AAA, AARP, FMCA, veteran and Escapees members get 10% off."},
+   "source": "https://www.usarvpark.com/rv-park-rates ('RV - WATER/ELECTRIC $45.95 + tax = $54.45'; 'RV - WATER/ELECTRIC/SEWER $47.95 + tax = $56.72'; 'EXTRA PERSONS (Rates include 2 people) $2.00 + tax'), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"good_sam": true, "military": true},
+   "source": "https://www.usarvpark.com/rv-park-rates ('We proudly honor Good Sam, AAA, AARP, FMCA, Veteran, and Escapees RV club discounts.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.usarvpark.com/rv-park-amenities ('Full hookups: 30/50 amp, water, sewer, cable'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://www.usarvpark.com/rv-park-amenities ('Spacious pull-through sites', 'Big-rig friendly'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true, "camp_store": true, "dump": true, "wifi": true},
+   "source": "https://www.usarvpark.com/rv-park-amenities ('Sparkling clean restrooms', 'Hot showers included', 'Modern laundry facility', 'Convenience store', 'Dump station', 'Free high-speed WiFi'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://parkwith.us/camps/usa-rv-park", "note": "Same-day, extended-stay and cabin bookings by phone."},
+   "source": "https://www.usarvpark.com/reservations (embedded booking form -> parkwith.us/camps/usa-rv-park; 'For same-day reservations, extended stays, or cabin availability, we recommend calling directly'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Commercial RV park on Historic Route 66 just off I-40 west of Gallup; big-rig-friendly pull-throughs on paved roads, heated pool Memorial Day to Labor Day, playground, putting green, propane, Native American gift shop and a cowboy cookout mid-May to early October; cabins and tent sites too. --Claude",
+ "summary": "operator rates/amenities/reservations + Google + GS cache: stored with-tax $54.45-56.60 -> base $45.95-47.95 plus tax (gate passes before tax and before the 10% club discount); extra person $2 past 2; GS + military now manual; 50 A FHU, pull-through, showers/laundry/store/dump/wifi; booking operator via parkwith.us; note trimmed; Google 4.5/1,833.",
+ "flags": [
+  "PRICE GATE passes: the stored $54.45 was the with-tax figure; the base is $45.95 (water/electric) / $47.95 (full hookup) before tax, $41.35 / $43.15 with the 10% club discount (Good Sam Park per the directory and the operator). 50 amp is $2 more ($49.95 FHU+50 A, still under). gateways.py not needed.",
+  "TAX: the page's tax-inclusive figures imply ~18.5% on RV sites ($45.95 -> $54.45) and ~23% on tents - more than Gallup's gross-receipts rate, probably including a lodgers' tax; tax.percent not written.",
+  "LONG-STAY: 'Monthly RV sites are available for extended stays. Space is limited'; the operator leads with nightly and weekly; online booking for nights. Not long-stay in character. Google 4.5 / 1,833 reviews.",
+  "SEASON: no season stated (pool is Memorial Day-Labor Day; office hours year-round implied); season left unset.",
+  "WEBSITE: stored two lines (home + /reservations) both live; PHONE 505-863-5021 confirmed. PIN 35.50867,-108.81185 is ~140 m N of Google's point (35.50742,-108.81174) - left."
+ ]
+}

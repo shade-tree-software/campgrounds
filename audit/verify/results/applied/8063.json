@@ -1,0 +1,50 @@
+{
+ "id": 8063,
+ "checked": "2026-12-01",
+ "sources": [
+  "http://lascrucesrvpark.com/daily-weekly-and-monthly-rates/ (plain curl answers Mod_Security 406 'Not Acceptable'; read in the headless browser with a desktop Chrome UA, 2026-12-01): 'PRICES ARE INCLUDING TAXES AND DISCOUNTS. All sites are FHU (Water, electric, cable TV and Wi Fi equipped)'; 'Daily Rates With Discount $60.00 Large DAILY PULL-THRU W/DISC $55.00 Small (standard) DAILY PULL-THRU W/DISC $55.00 Large DAILY BACK IN W/DISC $50.00 Small (standard) DAILY BACK IN W/DISC'; 'Daily Rates Without Discount $66.00 Large DAILY PULL THRU W/O DISC $60.00 Small (standard) DAILY PULL THRU W/O DISC $55.00 Small (standard) NIGHTLY BACK IN W/O DISC'; weekly $300-360; 'Monthly Rates Large $600 Small $575 with Carpet $625 Plus electric'; 'RATES ARE FOR TWO ADULTS. ADD $3.40 PER ADDITIONAL ADULT. MAXIMUM FOUR ADULTS PER SITE.'; 'ALL UNITS MUST BE SELF-CONTAINED'; 'NO TENTS'; 'PULL THRUS ARE NOT RENTED ON A MONTHLY BASIS.'",
+  "http://lascrucesrvpark.com/ (headless browser, 2026-12-01): 'Sunny Acres RV park is an adult park for 50 and older.'; 'Call us today 1-877-800-1716 • 575-524-1716'",
+  "http://lascrucesrvpark.com/amenities/ (headless browser, 2026-12-01): 'Large \"40 foot wide\" sites', 'Some spaces with patio and carport', 'Full hookups, 30 or 50 amp service', 'Cable TV', 'Daily, weekly, and monthly rates with club discounts on daily rates', 'Private Restroom and Showers', 'Laundry Facilities', 'Free High Speed Internet', 'Meeting room and kitchen facilities', 'Easy In & Out access for large class A RVs', 'Visiting Children & Grandchildren welcome!'",
+  "http://lascrucesrvpark.com/reservations-2/ (headless browser, 2026-12-01): reservations through an embedded Google Forms request form (no booking engine)",
+  "http://lascrucesrvpark.com/about-us/ (headless browser, 2026-12-01): 'semi secluded 12 Acre Sunny Acres Adult RV Park'; 'Give us a call, put in a reservation request'",
+  "Google Maps (headless browser, 2026-12-01): Sunny Acres RV Park 4.3 stars, 395 reviews, 595 N Valley Dr, Las Cruces, 575-524-1716, point 32.3108,-106.798",
+  "trip_data/goodsam_parks.json (Good Sam directory cache): Sunny Acres RV Park, Las Cruces: gs true, military true",
+  "audit/price_research/gateways.py 32.31025,-106.79632: none within 40 km; nearest White Sands NP 78 km"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 55, "nightly_high": 66, "currency": "USD", "tax": {"included": true}, "extra_person": {"included": 2, "amount": 3.4, "per": "night"}, "note": "Small back-ins $55, small pull-throughs $60, large pull-throughs $66, taxes included; with a club discount $50-60. Weekly $300-360; monthly $575-625 plus electric (back-ins only). Four adults at most a site."},
+   "source": "http://lascrucesrvpark.com/daily-weekly-and-monthly-rates/ ('PRICES ARE INCLUDING TAXES AND DISCOUNTS'; '$55.00 Small (standard) NIGHTLY BACK IN W/O DISC'; '$66.00 Large DAILY PULL THRU W/O DISC'; 'RATES ARE FOR TWO ADULTS. ADD $3.40 PER ADDITIONAL ADULT'), read 2026-12-01 in the headless browser",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "http://lascrucesrvpark.com/amenities/ ('Full hookups, 30 or 50 amp service'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "http://lascrucesrvpark.com/amenities/ ('Private Restroom and Showers', 'Laundry Facilities', 'Free High Speed Internet'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "http://lascrucesrvpark.com/daily-weekly-and-monthly-rates/ ('DAILY PULL-THRU' and 'DAILY BACK IN' site types), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone", "note": "Reservation request form on the park's site, or by phone."},
+   "source": "http://lascrucesrvpark.com/reservations-2/ (embedded Google Forms request form) + http://lascrucesrvpark.com/about-us/ ('Give us a call, put in a reservation request'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "AGE-RESTRICTED: 50 and older (visiting children and grandchildren welcome). Shady 12-acre adult RV park at the end of a long drive off N Valley Dr in central Las Cruces, away from interstate noise, with Organ Mountains views; 40-ft-wide sites, some with patios and carports, meeting room with kitchen, pickleball and a dog run. Self-contained units only, no tents. Takes nightly guests beside weekly and monthly stays; pull-throughs are not rented monthly. --Claude",
+ "summary": "operator pages (Mod_Security 406 to curl; read in the headless browser) + Google + GS directory: fees 55-66 confirmed (taxes INCLUDED; tax.included + extra_person $3.40 over 2 adults added), 50 A FHU, showers/laundry/wifi, pull-through confirmed; booking platform phone (Google Forms request); 50+ age rule leads the note; price gate passes as a Good Sam Park; Google 4.3/395.",
+ "flags": [
+  "PRICE GATE (private): cheapest RV night is a small back-in at $55.00 a night WITH taxes ('PRICES ARE INCLUDING TAXES'; '$55.00 Small (standard) NIGHTLY BACK IN W/O DISC'), about $50.70 before tax at the ~8.3% Las Cruces gross receipts rate (the page does not state the tax rate) - right at the US$50 line. The same site with the park's club discount is '$50.00 Small (standard) DAILY BACK IN W/DISC' (~$46 before tax). The Good Sam directory marks it a Good Sam Park (gs true), so it PASSES on the GS rule. No gateway: White Sands NP 78 km. Summer/peak: rates are not seasonal; large pull-through $66 (with tax).",
+  "AGE RULE (kept as a note line per the NM ruling, AWH 2026-11-12 caveat band): 'Sunny Acres RV park is an adult park for 50 and older.' Long-stay tests: test 2 PASSES (nightly rates posted on its own site; reservation request form); monthly $575-625 plus electric is offered on back-ins only ('PULL THRUS ARE NOT RENTED ON A MONTHLY BASIS'), so the pull-through rows are nightly/weekly by rule; site count not stated anywhere on its site, nightly share unmeasured (no engine). No lots for sale, no seasonal-preferred wording, no winter closure stated. Google 4.3 stars, 395 reviews.",
+  "PIN: stored 32.31025,-106.79632 vs Google's 32.3108,-106.798 (~170 m) - under 250 m, left.",
+  "WEBSITE http://lascrucesrvpark.com/ and PHONE 575-524-1716 confirmed (toll-free 1-877-800-1716 also posted). The site refuses plain curl (Mod_Security 406); it is live in a browser.",
+  "Stored inclusion_evidence says 'published nightly transient rates' - still true."
+ ]
+}
