@@ -1,0 +1,11 @@
+- 11377 Hilltop: done; 8/6 double, 37 sites, 40 ft, season 04-23..10-31, rec.gov to Labor Day, phone ''->928-443-8000
+- 11583 Homolovi: done; 53 sites, fees 25-40 seasonal, same-day booking contradicts reserve_until
+- 11360 Indian Bread Rocks: DROP CANDIDATE ruling 4 (BLM page = picnic area, camping removed since 2020); phone ''->928-348-4400
+- 11324 Jacob Lake: done; flush_toilets cleared, max_rig 45, fcfs some_sites
+- 11333 Kaibab Lake: lakeview kept (pads 80-140 m, rec.gov 'Lakefront' tags on 7 sites); pin 394 m report; min_stay holiday 3
+- 11586 Kartchner: done; military true->false; upper loop summer closure; 62 sites
+- 14848 Kofa Mountain: DROP CANDIDATE 55+ (operator amenity '55-plus'); $37 nightly; Google 4.7/66
+- 11485 Krazy K: $80 over gate, PASSES via Sedona gateway 32 km; Google 4.1/174; adults-only
+- 11325 La Posa LTVA: season -> year_round; booking no reservations; note cleaned
+- 11561 La Siesta: pond -> not waterfront recommended (unconfirmed water, no sites at it); presence borderline (directory listing unchanged since 2019); Google 4.8/96
+- 11591 Lake Havasu: lakefront kept (real campground); PIN wrong 1.28 km (day-use boat lot) -> 34.4815,-114.3560; waterfront_evidence needs rewrite
