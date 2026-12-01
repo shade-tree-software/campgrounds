@@ -790,6 +790,9 @@ DROPS = {
     11360: ("2026-12-01", "agency no longer names camping (default ruling 4): BLM now lists it as a picnic area only", "p3-736, read 2026-12-01: BLM page and RIDB record (updated 2026-03-05) 'Indian Bread Rocks Picnic Area', activities 'ACCESSIBLE FACILITY OR ACTIVITY, PICNICKING, HIKING, WILDLIFE VIEWING'; a 2020-12-29 Wayback capture still listed CAMPING"),
     14848: ("2026-12-01", "age-restricted 55+ park", "p3-736, read 2026-12-01: operator amenities list '55-plus'; winter snowbird park (monthly peaks $525 in January, 'pool and poker nights in season')"),
     14855: ("2026-12-01", "age-restricted 55+ gated community, mostly long-stay", "p3-737, read 2026-12-01: operator 'Mission View RV Park & Estates a 55+ Gated Community'; 'Welcome to our vibrant 55+ gated community in Tucson, Arizona!'; annual rate $4,950"),
+    11368: ("2026-12-01", "no agency names this camping area (default ruling 4)", "p3-738, read 2026-12-01: BLM Kingman Field Office page lists only Burro Creek and Wild Cow Springs; the Route 66 byway page tags 'DISPERSED CAMPING' for the whole byway and names no site, its only dispersed text being Warm Springs Wilderness 'Four-wheel drive is required'; imagery shows RVs on a gravel pull-off at 34.9536,-114.4100 but nothing designates it"),
+    14825: ("2026-12-01", "age-restricted 55+ park, mostly long-stay", "p3-738, read 2026-12-01: page title '55+ RV Park in Wellton, Arizona', 'An Active 55+ Community'; nightly only on first-come 'Yellow sites', 'Most of the park: Monthly, seasonal and annual stays.'"),
+    14836: ("2026-12-01", "age-restricted 55+ community", "p3-738, read 2026-12-01: leases page 'We are a 55+ community.'; about page 'Our full-time 55+ community'; home page 'NO RV DUMP STATION AVAILABLE'"),
 }
 
 if __name__ == "__main__":

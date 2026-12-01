@@ -1,0 +1,50 @@
+{
+ "id": 11334,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/coconino/recreation/pine-grove-campground (curl, full Chrome UA, 200, 2026-12-01): 'Access to the campground is via a short spur off Lake Mary Road ... Flagstaff, about 20 miles away'; 'Though not located next to these lakes'; 'Reservations accepted for 24 of the 46 single unit sites'; 'Early May to mid-October.'; 'Trailers over 33 feet and motor homes over 45 feet are not permitted.'; 'Single Site: $34 per night (includes 1 vehicle) / Additional Vehicle Fee: $10 / Dump Station: $0 per use (registered guests); $14 per use (non-registered guests)'; '24 sites are reservable/22 sites are first come, first served basis'; 'Contact Name: Coconino Hospitality / Contact Phone: 928-774-9671'; 'Location : 17 miles south of Flagstaff, all on paved roads. GPS 35 01'41.2\"N 111 27'43.4\"W'; 'Potable water is available at this site. Water is only available for registered campers.'; 'Pine Grove features coin-operated showers and an RV dump station. There are no utility hookups at sites.' Forest alerts list Red Rock RD flooding closures and West Fork - none for Flagstaff RD / Lake Mary Road",
+  "https://www.recreation.gov/api/camps/campgrounds/232147 (+ /rates, plain HTTP, 2026-12-01): 'PINEGROVE' 35.03,-111.46333; notices 'Dump station use is free for campers and $14 for day visitors. ALERT: Dump station is closed for the remainder of the 2026 season.', 'Fee for shower usage is $7.00. ALERT: showers are closed for the remainder of the 2026 season.', 'No hookups available', 'This is a high elevation facility'; description '46 spacious individual sites ... coin-operated showers, picnic tables, campfire rings, cooking grills, drinking water and accessible flush toilets'; phone (928) 774-9671; rates STANDARD NONELECTRIC $34, 2026 season 2026-05-01 to 2026-10-11 (2025: 05-02 to 10-12)",
+  "RIDB campsite catalog 232147 (catx.py, 2026-12-01): 46 sites, all STANDARD NONELECTRIC, 45 with max length 42 ft, 1 at 32 ft, one tent-only; no electric; site coordinates 35.0265-35.0305, -111.4634 to -111.4611, centroid 35.02854,-111.46232"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 34, "nightly_high": 34, "currency": "USD", "checked": "2026"},
+   "source": "Forest Service page 'Single Site: $34 per night'; recreation.gov 232147 rates 2026 season $34, read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 46, "max_rig_ft": 42, "note": "Recreation.gov lists 42 ft for 45 of the 46 sites; the Forest Service caps trailers at 33 ft and motorhomes at 45 ft."},
+   "source": "RIDB catalog 232147 (45 sites max 42 ft) + Forest Service page 'Trailers over 33 feet and motor homes over 45 feet are not permitted', read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "Forest Service page 'There are no utility hookups at sites'; recreation.gov notice 'No hookups available', read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "potable_water": true, "dump": true, "flush_toilets": true, "note": "Coin-operated showers ($7) and a dump station (free for campers); drinking water for registered campers only. Showers and dump closed for the rest of the 2026 season."},
+   "source": "Forest Service page + recreation.gov 232147 description and notices, read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "10-11", "note": "Early May to mid-October; the dates shift a day or two each year."},
+   "source": "Forest Service page 'Early May to mid-October.'; recreation.gov 232147 2026 season 2026-05-01 to 2026-10-11, read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "note": "24 of the 46 sites are reservable; the other 22 are first-come."},
+   "source": "Forest Service page '24 sites are reservable/22 sites are first come, first served basis'; recreation.gov 232147, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Coconino National Forest campground (Flagstaff Ranger District) in tall ponderosa pines bordered by meadows, on a short paved spur off Lake Mary Road about 17 miles south-east of Flagstaff; not on a lake, but near Upper and Lower Lake Mary, Ashurst, Marshall and Kinnikinick lakes. 16 accessible sites. High elevation. --Claude",
+ "summary": "FS r03 page + rec.gov 232147 + catalog: $34, 46 sites (24 reservable / 22 first-come), 42-ft pads, no hookups, coin showers + dump + water, early May to mid-October. Pin ~560 m east of the sites; phone was empty.",
+ "flags": [
+  "PIN MOVE ~560 m: stored 35.02840,-111.45620 is east of the campground; the 46 RIDB site points centre on 35.02854,-111.46232 (FS GPS 35.02811,-111.46206; rec.gov 35.03,-111.46333). Target 35.0285,-111.4623. Canopy hides the loops on imagery; not waterfront unchanged (the FS page: 'not located next to these lakes').",
+  "PHONE: '' -> 928-774-9671 (Coconino Hospitality, the concessionaire, on both the FS page and recreation.gov). Not written by apply.py.",
+  "STATUS: off-season now (2026 season ended 2026-10-11); rec.gov alerts 'Dump station is closed for the remainder of the 2026 season' and 'showers are closed for the remainder of the 2026 season' - an end-of-season matter, no status written.",
+  "RIG LENGTH: FS 'Trailers over 33 feet and motor homes over 45 feet are not permitted' - a 23-ft motorhome passes.",
+  "Website lines (FS r03 page + rec.gov) are current. No Forest alert for Lake Mary Road."
+ ]
+}

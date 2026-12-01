@@ -1,0 +1,12 @@
+# p3-738 notes
+- 11368 Oatman Dispersed North: DROP CANDIDATE (no BLM page names it; byway-wide 'dispersed camping' tag only); imagery shows gravel pull-off with RVs; phone ''->928-718-3700, website -> byway page
+- 11562 Old Desert Bull: done; $40, 10 sites, G4.9/27, PIN 4.5 km -> 32.6256,-114.1603
+- 11329 Painted Rock: done; $8 Scan&Pay FCFS rec.gov 10041410, 59+2 sites, phone 623-580-5500 -> (602) 867-5400
+- 11604 Park Place: done; $45/$65 Jan (2025 card), 88 sites, G4.1/116, RV age 10 yr
+- 11592 Patagonia Lake: done; $50 all yr, 105 sites, lakefront kept (E NE loop 20-35 m; site # via review only), military->false
+- 15401 Picacho KOA: done; $44 May/$54 Jan cheapest W/E, closed 5/31-8/31, G4.4/476, no gateway
+- 11588 Picacho Peak: done; $50, 78 sites, PIN MOVE 1.8 km to 32.6540,-111.4195, military->false
+- 11334 Pine Grove: done; $34, 46 sites 24 res/22 FCFS, May1-Oct11, PIN MOVE 560 m to 35.0285,-111.4623, phone ''->928-774-9671
+- 14825 Pioneer RV Park: DROP CANDIDATE 55+ ('An Active 55+ Community'); $45 confirmed; no groups
+- 11367 Plomosa Road: done; designated by 62 FR 60915 (1997) + 2024 BLM plan; free/14d; website->YFO, phone ''->928-317-3200
+- 14836 Quail Ridge: DROP CANDIDATE 55+ ('We are a 55+ community'); $25 undated; no dump; no groups
