@@ -1768,3 +1768,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - (p3-730, AZ 2026-11-30) 11371 Lakeview lakeview confirmed (~150-160 m); 11401 Oxbow riverfront kept (west bank, 10-15 m); 11412 Rose Canyon not waterfront (~455 m).
 - (p3-731, AZ 2026-11-30) 11376 Sunny Flat creekside -> not waterfront (Cave Creek 40-60 m under canopy, unnumbered first-come loop).
 - (p3-732, AZ 2026-11-30) 11597 Alamo Lake lakeview kept (open bench 366-375 m, water 338 m ~500 m N; no site within 50 m); 11320/11370/11328 not waterfront confirmed.
+- (p3-733, AZ 2026-12-01) 11594 Buckskin riverfront kept on the 16 riverfront sites (10-20 m, low bank); 11327 Burro Creek / 11326 Bonita Canyon not waterfront.

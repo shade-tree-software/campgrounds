@@ -1,0 +1,63 @@
+{
+ "id": 11327,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.blm.gov/visit/burro-creek-campground (2026-12-01): 'The Burro Creek Campground (1,960' elevation) is situated along the 57 mile Burro Creek ... deep pools of water just adjacent to the campground'; 'The campground accepts reservations for the group site, sites 7 & 9, and 10-17. Reservations must be made at least 7 days in advance of your arrival at the site. Sites 1-6, 8, and 18-23 are available on a first-come first-serve basis.'; 'Access ... via a 1.25 mile paved road from U.S. Highway 93 at mile post 140.2'; '23 individual campsites, 1 group site, and 2 day-use sites'; 'Flush toilet facilities are provided at 2 different locations in the campground as well as 1 dump station. Although water hookups are not available at campsites, drinking water is provided'; 'sites 1, 2, and 10 through 17 are best for larger RVs (Class A) and trailers (fifth wheels)'; FCFS fees 'only accepts exact cash or check in the iron ranger'; accessibility text uploaded June 2026; (928)718-3700; coordinates 34.53605,-113.45188",
+  "https://www.recreation.gov/api/camps/campgrounds/10000305 (2026-12-01): same description and fee text; notices '14 Days in any 28 day period'; 'Electrical or water hook-ups are not available at this location'; 'The dump station may be used free of charge with any reservation'; 'If there is not an overnight camping reservation, then the dump station may be used by paying a $10.00 fee'; 'Only Sprint/T-Mobile customers have cell service at the site'",
+  "https://www.recreation.gov/api/camps/campgrounds/10000305/rates (2026-12-01): individual site $14 in every 2026-2028 season - 'Peak Season' Jan 1-Apr 30 and Oct 1-Dec 31, 'First-come, First-served Season' May 1-Sep 30 (WalkIn individual $14, group $50)",
+  "recreation.gov availability API (2026-12-01): 24 sites; Dec 2026 and Apr 2027 reservable sites Available/Reserved; May and Jun 2027 every site 'Not Reservable'",
+  "recreation.gov campsite catalog (api/search/campsites, 2026-12-01): 23 individual 'STANDARD NONELECTRIC' sites (10 reservable, 13 FCFS) + group site; driveway lengths 20-120 ft, all but sites 8 (20 ft), 9 and 23 (28 ft) 34 ft+; gravel (site 12 paved); site centroid ~34.53775,-113.45013",
+  "Esri World Imagery (2026-12-01): loops on a desert bench; Burro Creek pools ~100 m NW of the nearest sites (7-9) below a slope of dense riparian brush; no site at the water"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 14, "nightly_high": 14, "currency": "USD", "checked": "2026-11"},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10000305/rates (individual site $14 all seasons), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "opens": null, "closes": null},
+   "source": "recreation.gov rate table ('First-come, First-served Season' May 1-Sep 30 at $14 between the Oct-Apr reservation seasons) + BLM page (no closure stated), read 2026-12-01; the derived Oct-Apr season was the reservation calendar, not a closure",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 23, "pull_through": true,
+              "note": "Sites 1, 2 and 10-17 suit large rigs best; sites 8, 9 and 23 are short (20-28 ft)."},
+   "source": "BLM page + recreation.gov catalog and photo captions ('Site 13 - RV Pull Through', sites 2, 7, 10, 15, 19, 22), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov notice 'Electrical or water hook-ups are not available at this location', read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": true, "dump": true, "showers": false},
+   "source": "BLM page ('Flush toilet facilities ... 1 dump station ... drinking water is provided'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/10000305", "fcfs": "some_sites", "max_stay_nights": 14,
+              "reserve_until": {"relative_to": "arrival", "offset_hours": -168},
+              "note": "Sites 7, 9, 10-17 and the group site book on recreation.gov October through April, at least 7 days ahead; sites 1-6, 8 and 18-23 are always first come, first served, and from May through September every site is. First-come sites pay exact cash or check at the iron ranger. 14 days in any 28."},
+   "source": "BLM page + recreation.gov description, notices, rates and availability, read 2026-12-01",
+   "method": "manual"
+  },
+  "status": {
+   "values": {"operating": "open"},
+   "source": "BLM page + recreation.gov (no closure notice), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "BLM Kingman Field Office campground on a Sonoran desert bench above Burro Creek, 1.25 miles of paved road off US-93 about 60 miles northwest of Wickenburg. Trails lead down to the creek's pools for wading and birding (sites 7-9 are closest). Hot and quiet in summer. The dump station is free with a reservation and $10 otherwise. Cell service is unreliable. --Claude",
+ "summary": "BLM page, recreation.gov facility/rates/availability/catalog and imagery read 2026-12-01: $14 (unchanged), 23 sites + group, no hookups, flush toilets, water, dump; 10 sites reservable Oct-Apr (7 days ahead), the rest FCFS, all FCFS May-Sep - season derived Oct-Apr -> year round; pull-through sites; not waterfront confirmed (creek ~100 m below brush). Note rewritten.",
+ "flags": [
+  "SEASON: stored derived opens 10-01 / closes 04-30 came from the recreation.gov calendar, which goes 'Not Reservable' May-Sep; the rate table prices that period as the 'First-come, First-served Season' ($14), so the campground stays open year round. Written year_round true.",
+  "BOOKING: rec.gov facility rule shows reservationCutOff 3, but BLM and rec.gov text both say 'Reservations must be made at least 7 days in advance' - wrote reserve_until -168 h.",
+  "WATERFRONT: not waterfront kept - nearest sites (7, 8, 9) ~100 m from the creek pools, downslope through dense riparian brush.",
+  "PIN: stored 34.53620,-113.45169 is at the group site/day-use end, ~224 m from the site centroid (~34.53775,-113.45013) and ~75 m from site 1; under 250 m, no move needed (centroid given if wanted).",
+  "FIT: 20 of 23 sites have 34-ft+ driveways; 'sites 1, 2, and 10 through 17 are best for larger RVs'. A 23-ft rig passes.",
+  "PHONE (928) 718-3700 and both website lines unchanged.",
+  "POLICY ROW federal:blm: nothing contradicted."
+ ]
+}

@@ -780,6 +780,8 @@ DROPS = {
     11543: ("2026-11-30", "no presence indicator: Facebook only (unreadable) and 17 Google reviews (under 25); no operator rate", "p3-731, read 2026-11-30: Facebook page logged out 'This page isn't available right now'; only other site an unclaimed auto-generated amp.pr page; Google Maps 4.5 from 17 reviews"),
     14839: ("2026-11-30", "age-restricted 55+ park", "p3-732, read 2026-11-30: operator site 'ADOBE RV PARK is a 55+ park located in the desert setting of Golden Valley, Arizona'; header 'Adobe RV Park ~ 928-565-3010 ~ 55+'"),
     11468: ("2026-11-30", "no current presence for RV camping: no county, city or fair page mentions RV sites, the stored phone matches no source, and ordinary nights rest on one camper review", "p3-732, read 2026-11-30: apachecountyfair.com covers only the Aug 26-29 fair, no RV camping; stjohnsaz.gov and apachecountyaz.gov search find nothing; RV Life's listed sjaz.us/parks-rec is suspended; stored (928) 245-6803 matches no source (RV Life 928-245-1400, fair association (928) 551-4037); only evidence of nightly stays one RV Life review of a July 2025 stay at $25"),
+    14835: ("2026-12-01", "age-restricted 55+ park", "p3-733, read 2026-11-30: bensonrvestates.com 'Your ideal 55+ RV park in Tucson's stunning desert landscape.'; stored note already led 'AGE-RESTRICTED: 55+'"),
+    11487: ("2026-12-01", "borderline price and quality (standing call AWH 2026-10-31): $50.00 on every site type, at the gate with no discount or gateway, and a mediocre Google rating", "p3-733, read 2026-11-30: operator rates $50 every site type; no Good Sam / Passport discount named; gateways.py none within 40 km (Saguaro NP 46 km); Google Maps 4.1 from 230 reviews"),
 }
 
 if __name__ == "__main__":
