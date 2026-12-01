@@ -1,0 +1,13 @@
+# p3-759 NM notes
+- 8017 Paliza: written. $15, rec.gov all 30 reservable, 18 fit 25-50, Fri-Sun only per FS. phone 575-829-3535, website FS page.
+- 8153 Pinon Hills: DROP CANDIDATE permanently closed (Google 'Permanently closed', RV Life closed=1, domain NXDOMAIN). written.
+- 8162 Recreation Village: written. $35+tax (rates page LM 2026-05-11), phone, 101 mixed, Google 4.4/60; nightly share unmeasured.
+- 8070 Red Barn: written. $40/4 people, phone booking, Google 4.8/527.
+- 8018 Red Cloud: written. year-round, FCFS, phone 505-847-2990.
+- 8019 Rio de las Vacas: done; creekside kept borderline (only RV site 004 on creek, 6 m bank); fcfs cleared; $20; season 05-08..11-15
+- 8027 Rio de los Pinos: done; FR 284 washed out (Oct 30 2026) -> temporarily_closed; riverfront->creekside; phone -> 575-758-6200
+- 7933 Rockhound SP: done; reservation-only -> fcfs never; high 35
+- 8010 Sapillo: done; free yr-round; OHV flag; group-name flag; phone (575) 536-2250
+- 8020 Silver Overflow: done; $28; May22-Sep6; pin move ~280 m to lot; leads Silver 10212175 + Saddle 10212165
+- 8137 Temperate Zone: done; $30/$100wk/$300mo; Google 4.9/30; long-stay unmeasured caveat; wifi false
+- apply.py dry run on all 11: clean, no '!!' (2026-12-01). No background jobs left.

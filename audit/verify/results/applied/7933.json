@@ -1,0 +1,46 @@
+{
+ "id": 7933,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/rockhound-state-park/ (200, dateModified 2026-08-25, read 2026-12-01): 'The rugged slopes of the Little Florida Mountains are the setting for this park, which boasts trails, unique geology, wildflower displays, and a peaceful campground.'; 'Park Elevation 4,520 - 5,400 ft'; Campground Facilities: '29 Developed Campsites', '23 Electric Sites', 'Water in Campground', 'RV Dump Station', 'Group Campsites'; Restrooms: 'Restrooms with water', 'Showers', 'Vault Toilets'; 'Visitor Center', 'Gift Shop'; '9880 Stirrup Road SE Deming, NM 88030 575-546-6182'; public notice that water-system deficiencies 'have been corrected ... You do not have to boil water'",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Announcement/Index (read 2026-12-01): 'Rockhound (575) 546-6182 Camping is available by reservation only. Posting Dates: 2/24/2021 - ongoing'; Restriction/Index: Stage II fire restrictions (no campfires or charcoal) 4/6/2026 - 12/31/2026; Closure/Index and Opening/Index: nothing for Rockhound",
+  "https://newmexicostateparks.reserveamerica.com/camping/rockhound/r/campgroundDetails.do?contractCode=NM&parkId=430026 (curl with cookie jar, 2026-12-01): '28 site(s) found'; loops MAIN CAMPGROUND and NON-ELEC CAMPGROUND; booking window 'up to 6 Month(s) in advance'; 'Project Office: 575- 546-6182'; RA's GPS 32.26861,-107.75861 is a placeholder near Deming",
+  "audit/state_park_fees/nm_sites_2026-10-12.json + nm_booking_rates_2026-10-12.jsonl (ReserveAmerica per-site reads, 2026-10-12): 22 MAIN CAMPGROUND sites (Electricity Hookup 30, Water Hookup Y, max vehicle 30-45 ft, site 27 45 ft) and 6 NON-ELEC sites 00-05 (20-40 ft); 'Residents of NM / $30.00 Per Night ... Non-Residents / $35.00 Per Night' (site 22, 2027-06-15) and 'Residents of NM / $15.00 Per Night ... Non-Residents / $20.00 Per Night' (non-elec site 01)",
+  "Esri World Imagery (tools/sat.py, 2026-12-01): pin 32.18620,-107.61220 sits in the middle of the campground loops (shelters and pads all around); desert hillside, no water"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "reserveamerica", "url": "https://newmexicostateparks.reserveamerica.com/camping/rockhound/r/campgroundDetails.do?contractCode=NM&parkId=430026", "fcfs": "never"},
+   "source": "NM State Parks announcement 'Camping is available by reservation only.' (2/24/2021 - ongoing) + ReserveAmerica parkId 430026 ('28 site(s) found'), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 35, "currency": "USD", "checked": "2026", "note": "Six non-electric sites; the other 22 bookable sites have water and 30-amp electric and carry those fees."},
+   "source": "ReserveAmerica per-site quotes for 2027-06-15 (non-electric 'Residents of NM / $15.00 ... Non-Residents / $20.00'; electric/water 'Residents of NM / $30.00 ... Non-Residents / $35.00'), read 2026-10-12, with the 2026-12-01 site list",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 29, "max_rig_ft": 45},
+   "source": "park page ('29 Developed Campsites', '23 Electric Sites') + ReserveAmerica per-site max vehicle length 20-45 ft (site 27 45 ft), read 2026-10-12 / 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30, "water": true, "sewer": false},
+   "source": "ReserveAmerica per-site 'Electricity Hookup: 30', 'Water Hookup: Y', no sewer on any site (2026-10-12) + park page '23 Electric Sites', read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "vault_toilets": true, "potable_water": true, "dump": true},
+   "source": "park page ('Restrooms with water', 'Showers', 'Vault Toilets', 'Water in Campground', 'RV Dump Station'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "State park campground on the western slope of the Little Florida Mountains south-east of Deming, known for rockhounding, trails and spring wildflowers; large gravel pads with sheltered tables and wide desert views. Visitor center and gift shop; the Spring Canyon unit nearby is day-use. --Claude",
+ "summary": "NM State Parks page (Aug 2026) + announcements + ReserveAmerica: 29 sites (23 electric), 28 on RA; 'Camping is available by reservation only' -> fcfs some_sites -> never; 30A + water, no sewer; $15 non-elec resident to $35 non-resident electric (high was 15); showers, flush + vault toilets, dump; max rig 45 ft. Pin confirmed in the loops.",
+ "flags": [
+  "BOOKING: the stored note's 'A handful of electric sites reservable via ReserveAmerica, remainder first-come' is contradicted by the park's standing announcement 'Camping is available by reservation only.' (posted 2/24/2021, ongoing) and by 28 bookable sites on ReserveAmerica - fcfs set to never.",
+  "FEES: nightly_high 15 -> 35 (non-resident water/electric site); low stays $15 (resident non-electric).",
+  "Stage II fire restrictions (no campfires/charcoal) posted 4/6/2026 - 12/31/2026 - not written (temporary).",
+  "Phone 575-546-6182 and website confirmed. ReserveAmerica's GPS (32.26861,-107.75861) is a placeholder ~17 km off; the stored pin is correct."
+ ]
+}
