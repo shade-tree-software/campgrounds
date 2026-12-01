@@ -873,3 +873,4 @@ FS page and rec.gov both say "This campground is best suited for small vehicles 
 ## Arizona phase 7 (2026-11-30)
 - **11471 Buckeye Equestrian & Events Center** (p3-728): kept - stalls are in 9 barns sold separately, the RV park is its own lot, Campspot sells nights to anyone ($35-50). Reversible: the reservations page speaks to guests "with you and your equine partner". Keep?
 - **11403 Bartlett Flat** (p3-728): dropped under the open-beach sand rule (no pads; rigs park on the bare lakeshore flat). Same pattern likely for Roosevelt Lake's Bermuda Flat / Crabtree Wash shoreline areas in later batches.
+- **11344 Kofa NWR Palm Canyon Road** (p3-729): dropped - refuge map marks Palm Canyon Road 'Any High-Clearance Vehicle' (newest map 2021). Reversible if you know the road is fine for a 2WD motorhome.
