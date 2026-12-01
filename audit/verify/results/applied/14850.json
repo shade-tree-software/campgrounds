@@ -1,0 +1,51 @@
+{
+ "id": 14850,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.desertpueblorv.com/our-rates/ (headless Chrome, 2026-12-01; curl failed on the site's incomplete TLS chain): 'Desert Pueblo RV Resort Season Rate Schedule / Age 55+ Community • Open Oct. 1st through April 15th.'; 'These rates are based on 2-person occupancy. $3.00/day per person for additional people.'; 'Daily: Standard $35 plus $2.31 tax / Military Discounts $31.50 plus $2.08 tax (available for up to 6 nights)'; weekly $200, monthly $350, Jan-Feb $430/460, seasonal $1455, yearly $1770, all plus electricity; 'Reservations are being accepted now! Overnighters Welcome!'; 'Call us for space availability: 928-851-2206'",
+  "https://www.desertpueblorv.com/ (headless Chrome, 2026-12-01): 'Desert Pueblo RV Resort'; '2026-27 Season Opens October 1! Make Reservations TODAY! Call 928-851-2206'; 'Limited Availability! ... We fill up FAST!'; 'The park now has 3 levels of sites available for monthly, seasonal or yearly rates'; 'Full Hookups', 'Newly renovated restrooms and showers', 'Newly renovated laundry room', 'ATV Trails', 'Free WiFi', 'Pull Throughs', 'ATV/UTV Group Rides'",
+  "Google Maps (headless, 2026-12-01): 'Desert Pueblo RV Resort' 4.7 (122 reviews), +1 928-851-2206, 28726 AZ-72, Bouse, point 33.9175071,-113.9967117",
+  "audit/price_research/gateways.py 33.9175071,-113.9967117 (2026-12-01): 'none within 40 km'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "extra_person": {"included": 2, "amount": 3, "per": "night"}, "note": "Plus tax. Military $31.50 for up to 6 nights."},
+   "source": "https://www.desertpueblorv.com/our-rates/ ('Daily: Standard $35 plus $2.31 tax'; 'Military Discounts $31.50 ... (available for up to 6 nights)'; '$3.00/day per person for additional people'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "10-01", "closes": "04-15"},
+   "source": "https://www.desertpueblorv.com/our-rates/ ('Open Oct. 1st through April 15th.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"water": true, "sewer": true},
+   "source": "https://www.desertpueblorv.com/ ('Full Hookups'), read 2026-12-01; amperage not stated",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://www.desertpueblorv.com/ ('Pull Throughs'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true, "flush_toilets": true},
+   "source": "https://www.desertpueblorv.com/ ('Newly renovated restrooms and showers', 'Newly renovated laundry room', 'Free WiFi'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone"},
+   "source": "https://www.desertpueblorv.com/our-rates/ ('Call us for space availability: 928-851-2206'; 'Reservations are being accepted now! Overnighters Welcome!'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "AGE-RESTRICTED: 55+. A winter-season park on the east edge of Bouse, between Parker and Quartzsite, selling mostly monthly and seasonal stays, though overnighters are welcome. ATV/UTV group rides and trails from the park. --Claude",
+ "summary": "Operator site read (headless): 'Age 55+ Community', open Oct 1-Apr 15, $35 + tax nightly (military $31.50 up to 6 nights), $3 extra person over 2, monthly/seasonal/yearly tiers, phone booking, full hookups, showers/laundry/wifi, ATV group rides. Google 4.7/122. DROP CANDIDATE (55+), mostly seasonal.",
+ "flags": [
+  "DROP CANDIDATE (55+): rates page 'Age 55+ Community • Open Oct. 1st through April 15th.' The note already led with AGE-RESTRICTED: 55+, so the entry was kept with that caveat before; it remains a 55+ drop candidate under the brief.",
+  "MOSTLY SEASONAL: 'The park now has 3 levels of sites available for monthly, seasonal or yearly rates'; daily rate offered for Standard sites only; 'Overnighters Welcome!'. Price passes ($35); no gateway within 40 km (not needed).",
+  "OHV-MARKETED (flag): 'ATV Trails', 'ATV/UTV Group Rides', 'Off Road Fun & Trail Maps' - general RV park, noise caveat in the note.",
+  "DISCOUNTS: stored fees note said 'Good Sam/military $31.50' - the operator page names only the military discount (up to 6 nights); fees note corrected. discounts.good_sam true (Good Sam directory, derived) and military true left as stored.",
+  "NAME: operator and Google both say 'Desert Pueblo RV Resort' (stored 'Desert Pueblo RV Park') - suggest renaming. Season confirmed (manual now). Phone 928-851-2206 current; pin OK (= Google point). Site has an incomplete TLS chain (curl fails; browsers load it). Website http:// redirects to https:// - could be stored as https://www.desertpueblorv.com/."
+ ]
+}

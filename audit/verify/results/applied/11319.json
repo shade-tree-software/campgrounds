@@ -1,0 +1,52 @@
+{
+ "id": 11319,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://navajonationparks.org/navajo-tribal-parks/tseyi-dine-heritage-area/ (curl, full Chrome UA, 200, 2026-12-01): 'Tseyi' Dine' Heritage Area - Cottonwood Campground (TDHA) is located near the entrance of Canyon de Chelly National Monument'; 'offers camping for anyone desiring to pitch a tent or park your RV'; 'TDHA is managed by Navajo Parks and Recreation through a cooperative management agreement with the National Park Service'; 'GPS Coordinates: 36.14913351115427, -109.54004368835632'; 'Campground is open year-round (minimum sites available October-March)'; 'Restroom Facilities / NO Showers / NO RV Hookups'; 'Camping: $30.00/per night (up to 7 people) FIRST COME, FIRST SERVED.'; 'Group Camping: $60.00/per night (14-30 people) BY RESERVATION ONLY'; 'Day Use/Water/Dump Station: $5.00 per day'; '***National Park Passes or Discount cards are not accepted.'; 'Questions? Phone: (928) 674-2106'",
+  "https://www.nps.gov/cach/planyourvisit/outdooractivities.htm (200, last updated April 29, 2025, read 2026-12-01): 'The Navajo Parks and Recreation Department (NPRD) manages the Cottonwood Campground and collects fees for camping.'; 'There are about 90 individual campsites available and 2 group tent sites.'; '3 restroom facilities that include sinks and flushable toilets, but no showers. No hookups are available, but a dumpstation is located in Loop 1. Limited services are available during winter months.'; 'GROUP SITES: Reservations for group campsites are required. Sites are for tent camping only. No reservations are accepted for RVs.'; 'RVs: Sites cannot accommodate vehicles more than 40 feet, including vehicles-in-tow.'; 'For camping rates and information, contact NPRD at (928)674-2106.'",
+  "recreation.gov search 'canyon de chelly' (2026-12-01): only recarea 2605 (not reservable); no campground listing - consistent with first-come",
+  "https://www.nps.gov/cach/planyourvisit/camping.htm: 404 (no separate camping page)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 90, "max_rig_ft": 40},
+   "source": "https://www.nps.gov/cach/planyourvisit/outdooractivities.htm ('about 90 individual campsites available and 2 group tent sites'; 'Sites cannot accommodate vehicles more than 40 feet, including vehicles-in-tow'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": true, "dump": true, "showers": false},
+   "source": "https://www.nps.gov/cach/planyourvisit/outdooractivities.htm ('flushable toilets, but no showers'; 'a dumpstation is located in Loop 1') + https://navajonationparks.org/navajo-tribal-parks/tseyi-dine-heritage-area/ ('NO Showers'; 'Day Use/Water/Dump Station'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "opens": null, "closes": null, "note": "Open all year; only a few sites are open October-March."},
+   "source": "https://navajonationparks.org/navajo-tribal-parks/tseyi-dine-heritage-area/ ('Campground is open year-round (minimum sites available October-March)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "platform": "none", "window_opens_days": null, "note": "Individual sites first-come, first-served; only the two tent-only group sites take reservations (by phone)."},
+   "source": "https://navajonationparks.org/navajo-tribal-parks/tseyi-dine-heritage-area/ ('FIRST COME, FIRST SERVED'; group 'BY RESERVATION ONLY') + nps.gov/cach outdooractivities ('No reservations are accepted for RVs'), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "note": "Covers up to 7 people. Tent-only group sites $60. Paid to the Navajo Nation; federal passes not accepted."},
+   "source": "https://navajonationparks.org/navajo-tribal-parks/tseyi-dine-heritage-area/ ('Camping: $30.00/per night (up to 7 people)'; 'National Park Passes or Discount cards are not accepted'), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": false, "note": "The Navajo Nation operator does not accept National Park passes or discount cards."},
+   "source": "https://navajonationparks.org/navajo-tribal-parks/tseyi-dine-heritage-area/ ('***National Park Passes or Discount cards are not accepted.'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Run by Navajo Parks and Recreation under an agreement with the NPS, half a mile south of the Canyon de Chelly welcome center in Chinle, under big cottonwoods. Winter services are limited. Canyon floor entry is by guided tour only. --Claude",
+ "summary": "Navajo Nation + NPS pages read: open year-round (minimal sites Oct-Mar), $30/night up to 7 people, first-come for individual sites (group tent sites reservable), ~90 individual sites, 40-ft limit incl. tow, flush toilets, no showers, no hookups, dump in Loop 1. Federal passes NOT accepted. Season corrected from Apr-Oct to year-round.",
+ "flags": [
+  "POLICY CONTRADICTION (federal:nps): the federal:nps row passes interagency_senior_access true; the Navajo operator says '***National Park Passes or Discount cards are not accepted.' Written discounts.interagency_senior_access false locally. Booking: the inherited NPS platform (recreation.gov) and window are wrong here - written platform none, reservable false, fcfs always, window null. The NPS entrance-fee add-on note does not apply either (Canyon de Chelly charges no entrance fee).",
+  "SEASON CHANGED: stored derived 04-01/10-31 ('Approximate') contradicts the operator: 'Campground is open year-round (minimum sites available October-March)'; NPS 'Limited services are available during winter months.' Written year_round true with a note.",
+  "PHONE: stored 928-674-5500 is the NPS monument visitor center line; the campground operator number on both pages is (928) 674-2106 (NPS: 'For camping rates and information, contact NPRD at (928)674-2106'). Suggest 928-674-5500 -> 928-674-2106.",
+  "SITES: count 93 (derived) -> 90 (NPS 'about 90 individual campsites' + 2 group tent sites); max_rig_ft 40 written (NPS, including tow) - passes.",
+  "PIN OK: stored 36.14798,-109.53814 vs operator GPS 36.149134,-109.540044 = ~213 m (under 250 m, not moved). Not waterfront stands (no water body; Chinle Wash is a dry wash). Websites both live.",
+  "Note: dropped the site-count, dump, booking and fee text the fields now hold."
+ ]
+}

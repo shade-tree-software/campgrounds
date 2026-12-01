@@ -1,0 +1,49 @@
+{
+ "id": 11567,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.cottonwoodspringsrv.com/rates.html (curl, full Chrome UA, 200, 2026-12-01): rate sheet image cws-2025-dt 001.jpg (viewed): 'Rates Effective October 1, 2024 / Standard FHU RV Site: 3 Month Rate $499.00 + electric, Monthly Rate $625.00 + electric, Weekly Rate $275.00 electric included, Daily Rate $55.00 electric included / Premium FHU RV Site: ... Daily Rate $70.00 electric included / Electric .145 per KWH'; image 002: 'RV Park Amenities: 200 RV Sites (phase 1)', 'Dog Runs', 'Contact the office for Pricing and for our Current SPECIALS'",
+  "https://www.cottonwoodspringsrv.com/assets/cws-info-2025.pdf (200, PDF modified 2025-10-06; page images viewed 2026-12-01): the same 'Rates Effective October 1, 2024' sheet and amenity page - still the current packet",
+  "https://www.cottonwoodspringsrv.com/terms.html (200, 2026-12-01): 'If the RV is over ten years old, the Management must approve prior to moving in'; 'Pop-up trailers, pick-up campers, horse trailers, and tents are not permitted.'; 'Check-in is 1:00 pm'; 'up to two (2) vehicles'; 'Children - Minors and children must always be supervised'; WiFi 'Plan C is a short-term Basic WiFi ... $15.00 for the day or $30 for a week'",
+  "https://www.cottonwoodspringsrv.com/contact.html (200, 2026-12-01): 'click or tap the contact form image ... it will open a PDF file of our contact form'; 'If you are requesting information on RV sites, please include the RV type, length and year of manufacture ... dates of arrival and departure'; 'You may also call us at 928-649-1878.'; no online booking engine",
+  "https://www.cottonwoodspringsrv.com/amenities.html (200, 2026-12-01): 'WiFi Service is available'; 'ON-SITE ENCLOSED DOG RUN'; '2 Ramadas with picnic tables and ... propane gas grill' - no pool, laundry or showers listed",
+  "Google Maps (headless, 2026-12-01): 'Cottonwood Springs RV Resort & Storage' 4.2 (74 reviews), +1 928-649-1878, 580 Happy Jack Way, Cottonwood, point 34.7318571,-112.0399767, website cottonwoodspringsrv.com",
+  "audit/price_research/gateways.py 34.7318571,-112.0399767 (2026-12-01): 'Sedona (attraction, 30 km)'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 55, "nightly_high": 70, "currency": "USD", "note": "Standard full-hookup site $55, premium $70, electric included; weekly and monthly rates posted."},
+   "source": "https://www.cottonwoodspringsrv.com/rates.html rate sheet ('Rates Effective October 1, 2024'; 'Daily Rate $55.00 electric included'; premium 'Daily Rate $70.00 electric included'), re-published in cws-info-2025.pdf (modified 2025-10-06), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": null, "water": true, "sewer": true},
+   "source": "https://www.cottonwoodspringsrv.com/rates.html ('Standard FHU RV Site', 'Premium FHU RV Site') + terms.html ('RVs are to be lined up next to the water/sewer/electrical panel'), read 2026-12-01; no amperage on any operator page - the stored 50 A came from sweep note prose and is cleared",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 200},
+   "source": "https://www.cottonwoodspringsrv.com/rates.html rate-sheet image 002 ('200 RV Sites (phase 1)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone"},
+   "source": "https://www.cottonwoodspringsrv.com/contact.html (PDF contact form asking for 'dates of arrival and departure'; 'You may also call us at 928-649-1878'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"wifi": true},
+   "source": "https://www.cottonwoodspringsrv.com/amenities.html ('WiFi Service is available'; day and week plans on terms.html - paid), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Newer gravel full-hookup park on the edge of Cottonwood, 30 km from Sedona, with Mingus Mountain views and on-site RV storage. Mixes overnight guests with long-term leases. RVs over ten years old need management approval; tents, pop-ups and truck campers are not allowed. Wi-Fi is extra. --Claude",
+ "summary": "Operator site read: $55 standard / $70 premium nightly, electric included (rates effective Oct 1 2024, still in the Oct 2025 packet); 200 sites (phase 1); full hookups (amps unstated); booking by phone/contact form; Google 4.2/74. Over the $50 gate but Sedona gateway 30 km applies. Sites 100 -> 200; 50A cleared.",
+ "flags": [
+  "PRICE GATE: daily $55 (standard) / $70 (premium) exceeds US$50, but gateways.py finds Sedona 30 km away (within 40 km) - exception applies, keep. Rates are dated 'Effective October 1, 2024' and re-issued unchanged in the 2025 packet (PDF modified 2025-10-06); the sheet says 'Contact the office for Pricing and for our Current SPECIALS'. good_sam false (derived) - operator silent.",
+  "RIG AGE: 'If the RV is over ten years old, the Management must approve' - a 2023 rig passes until 2033. Tents/pop-ups/pick-up campers barred (not relevant).",
+  "Google 4.2 (74) - passes. All ages (children allowed under supervision). Mixed nightly + 3-month/monthly leases (lease agreement PDF on the home page); nightly rate posted and weekly Wi-Fi plans for short stays - not judged mostly seasonal.",
+  "SITES 100 -> 200 ('200 RV Sites (phase 1)'). HOOKUPS: electric 50 cleared to unknown (no amperage on operator pages); water/sewer true from 'FHU'. Stored derived booking reservable true -> manual with platform phone.",
+  "PIN OK: stored 34.73026,-112.04056 vs Google 34.7318571,-112.0399767 ~185 m (under 250). Address on the rate sheet '420 Happy Jack Way', Google '580 Happy Jack Way'. Phone 928-649-1878 current. Not waterfront stands (Verde River ~2 km away). Note rewritten: dropped the hookup, site-count, rate and booking text the fields now hold."
+ ]
+}

@@ -26,7 +26,7 @@ Apply its hand-back:
 6. `git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/ut` (never batches/*.json, gitignored), commit on master with the session trailers, `rm -rf $S/p3-NNN $S/p3-NNN_* $S/post_p3-NNN.py`. Push/deploy (`./deploy-to-pa.sh`) only when AWH asks.
 
 ## RESUME HERE
-Next id 15817. NEXT: batch p3-743.
+Next id 15817. NEXT: batch p3-744.
 Batches applied:
 - p3-728 (2026-11-30, first AZ batch): 9 applied, 2 drops (11403 Bartlett Flat open-beach sand camping; 11579 Cedar Creek Horse Camp no live presence + pens among rigs); 11577 renamed Dreamers RV Park (ATV caveat); 11471 Buckeye Equestrian kept (barns separate, ask logged); pins 11409 (290 m), 11330 (360 m), 11471 (640 m); phones 11398/11365; AZ lead 1 Arivaca RV Retreat.
 - p3-729 (2026-11-30): 9 applied, 2 drops (11581 La-Z-Daze Google 3.8/114 + no presence; 11344 Kofa Palm Canyon Road high-clearance on refuge map); 11578 lakefront->lakeview; 11462 Estrella temporarily_closed (new campground ~March 2027); dispersed 11342/11407 confirmed on MVUMs, 11347 Dome Rock on BLM La Posa maps; phones 11347/11385/11407/11462; websites 11347/11407/11342/11578; AZ lead 2 Wickenburg Community Center RV.
@@ -43,3 +43,4 @@ Batches applied:
 - p3-740 (2026-12-01): 7 applied, 4 drops (11482 Sun Valley 3.9/189; 14856 Sunrise 55+; 11557 Gateway/Avery's 3.8/27; 11525 Split Rail $50 + under-55 approval rule); 11369 pin 459 m.
 - p3-741 (2026-12-01): 10 applied, 1 drop (14849 Villa Alameda 55+); 11331 riverview->not; 11481 temporarily closed (flood); pins 11395/11357/11467; phones 11457/11395/11335/11454/11357; websites 11454/11357/11481; ask logged on ML2 'high clearance' road class (11357 kept).
 - p3-742 (2026-12-01): 6 applied, 5 drops (14820 Arizona West 55+; 14862 Bear Paw adults-only; 14818 Blue Sky 55+/3.9/seasonal; 11563 Box 8 parked domain; 11383 Bermuda Flat sand, ask logged); 11544 renamed + phone/website; phone 11345; lead 7.
+- p3-743 (2026-12-01): 7 applied, 4 drops (11488 Campbell Cove 3.9/235; 11564 Coach Stop adults-only; 14852 Desert Palms over-55; 14850 Desert Pueblo 55+); 11545 renamed + phone; phone 11319; pin 11389 280 m; lead 8.

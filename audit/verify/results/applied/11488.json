@@ -1,0 +1,48 @@
+{
+ "id": 11488,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.campbellcovervresort.com/lake-havasu-rv-park-rates.html (curl, full Chrome UA, 200, 2026-12-01): 'RV Site Winter Rates - Beginning October 1st 2025 - April 30th 2026 / Daily & Weekly Rates Include Water, Sewer & Electric for 2 Adults'; winter daily +tax: '40' RV Site $60.00', 'RV Site Deluxe $70.00', 'Extra People $4.00', '50 Amp + $5.00'; 'RV Site Summer Rates - Beginning May 1st 2025' (May 1 - Sep 30): '40' RV Site $55.00', 'RV Site Deluxe $65.00'; monthly $545-745 + electric; 'Extra Vehicles + $5.00'; 'Good Sam members enjoy 10% off of our Daily Rates'; 'United States Military Personnel - Come stay with us for 10% Off of our daily rate.'; Passport America 'Stay for up to three nights at just $35.00 + Tax <32 Feet per night ... Excluding December - March', 'We do NOT accept reservations with Passport America'; summer boaters special $480/month",
+  "https://www.campbellcovervresort.com/reservation.html (200, 2026-12-01): 'Make Your Reservation by Phone: Call us at (928) 854-7200'; 'Request a Reservation Online ... We will get back to you regarding availability.'; 'Your reservation is for your RV ... and includes a parking space alongside for your tow/towed car or truck'",
+  "https://www.campbellcovervresort.com/about-us.html + /lake-havasu-rv-park-amenities.html + /lake-havasu-rv-park-policies.html (200, 2026-12-01): 'perched on top of a hill just across the street from the lake and Windsor Beach Wildlife Refuge'; 'Deluxe Lake View RV Sites: (limited availability) These sites provide guests with birds eye views of the lake'; 'Standard RV Sites ... may or may not provide a \"partial lake view\"'; 'Full Hookups: All sites have water, sewer & electric'; 'large, clean handicap accessible restrooms with hot showers'; 'On Site Laundromat'; 'free WiFi available in the clubhouse'; 'Daily, Weekly or Monthly Rates'; 'All RV's must be RVIA approved, self contained units'; no age restriction anywhere on the site",
+  "Google Maps (headless, 2026-12-01): 'Campbell Cove RV Resort' 3.9 (235 reviews), +1 928-854-7200, campbellcovervresort.com, 1523 Industrial Blvd, point 34.49514,-114.35716 (= stored pin)",
+  "python3 audit/price_research/gateways.py 34.49526,-114.35709 (2026-12-01): 'none within 40 km; nearest: Joshua Tree NP 159 km'",
+  "Esri World Imagery z16 at the pin (rendered and viewed 2026-12-01): RV rows on a lot in the industrial district; Lake Havasu's shore ~430 m west beyond boat-storage buildings and London Bridge Rd"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 55, "nightly_high": 70, "currency": "USD", "extra_person": {"included": 2, "amount": 4, "per": "night"}, "extra_vehicle": {"amount": 5, "per": "night"}, "note": "Standard 40-ft sites $55 in summer (May-Sep) and $60 in winter (Oct-Apr); deluxe lake-view sites $65/$70; 50-amp $5 more; tax extra. The rate covers the RV and one tow or towed car. Passport America $35 a night for up to 3 nights, walk-in only, not December-March."},
+   "source": "https://www.campbellcovervresort.com/lake-havasu-rv-park-rates.html (winter 2025-26 and summer 2025 tables), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"good_sam": true, "military": true, "passport_america": true},
+   "source": "https://www.campbellcovervresort.com/lake-havasu-rv-park-rates.html ('Good Sam members enjoy 10% off of our Daily Rates'; 'United States Military Personnel ... 10% Off of our daily rate'; Passport America $35 up to three nights), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.campbellcovervresort.com/lake-havasu-rv-park-amenities.html ('All sites have water, sewer & electric') + rates page ('50 Amp + $5.00'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"wifi": true, "laundry": true, "showers": true, "flush_toilets": true},
+   "source": "https://www.campbellcovervresort.com/lake-havasu-rv-park-amenities.html ('restrooms with hot showers'; 'On Site Laundromat'; 'free WiFi available in the clubhouse'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone", "url": "https://www.campbellcovervresort.com/reservation.html"},
+   "source": "https://www.campbellcovervresort.com/reservation.html ('Make Your Reservation by Phone'; the online form is a request: 'We will get back to you regarding availability'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Hilltop RV park in Lake Havasu City's industrial district, beside a gas station and deli and across the road from the Windsor Beach wildlife refuge and public boat launches; a gazebo looks out over the lake. RVs must be self-contained. Sells daily, weekly and monthly stays. --Claude",
+ "summary": "Operator pages read: 2025-26 rates $55 (summer standard) to $70 (winter deluxe), Good Sam 10% -> $49.50 summer, Passport America $35 (no reservations), phone/request booking, no age rule; Google 3.9/235 -> AUTOMATIC DROP CANDIDATE (private, under 4.0 with 25+ reviews). Fees/discounts/hookups/facilities/booking written.",
+ "flags": [
+  "DROP CANDIDATE (automatic, Google rule AWH 2026-11-02): Google Maps 3.9 from 235 reviews - under 4.0 with 25+ reviews for a private park. RV Life stored 4 stars.",
+  "PRICE GATE: cheapest RV night for a 23-ft rig is the '40' RV Site' at $55 + tax (summer May-Sep 2025 table; $60 winter); peak $70 deluxe winter. No gateway within 40 km (gateways.py: Joshua Tree 159 km). Passes ONLY via the operator's Good Sam 10% ($55 -> $49.50; winter $54 still over) or Passport America ($35, up to 3 nights, walk-in, not Dec-Mar). Good Sam directory flag (good_sam true) and the operator's own 'Good Sam members enjoy 10% off' agree. With the 3.9 rating this is also the p3-622 pattern (GS pass with weak reviews).",
+  "LONG STAY (unmeasured): posts daily, weekly and monthly rates and a $480/month summer boaters special; no booking engine to measure nightly share (phone/request form only). No 55+ rule or 'seasonal preferred' wording found. Open in summer (summer rates posted).",
+  "WATERFRONT lead (contrary operator claim): the operator sells 'Deluxe Lake View RV Sites ... birds eye views of the lake' (limited) and says standard sites 'may or may not provide a partial lake view'. Imagery: the lake is ~430 m west, across boat-storage buildings and London Bridge Rd, from a hilltop - a lakeview for the deluxe row is plausible but unverified (site numbers not published). Stored 'not waterfront' left alone.",
+  "NOTE: rewritten - dropped the site count (~121-124, unsourced on the current pages), hookups, wifi, pool, laundry and 'no age restriction' line (repeats fields / not a field claim). Pin OK (Google point 13 m away). Phone 928-854-7200 and website current."
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": 14852,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.desertpalmsrv.com/about (curl, full Chrome UA, 200, 2026-12-01): 'We are an “over-55” resort.'; 'We require that at least one of the renters for an intermediate or long term stay be over 55. Short term pull-through rentals may be approved for guests who are under 55.'; 'an environment that is relaxing and calm for our valued residents'",
+  "https://www.desertpalmsrv.com/sites-rates (200, 2026-12-01): '270 graveled 40' x 55' back-in sites / 36 graveled 48' x 55' back-in sites / 14 pull-through sites to accommodate rigs up to 60' / each site has 50A electrical service'; 'Annual Rates (effective July 2026 - June 2027) Standard Sites | $2,700'; rate table image 'DP Rates 26-27.png' (viewed): Daily Rate July-Aug 24, Sept 27, Oct 50, Nov-Feb 53, Mar-Apr 50, May-Jun 24; Weekly 114-298; Monthly 238-566; Premium (Wall, Wide, Golf) +23 to +50",
+  "https://www.desertpalmsrv.com/amenities (200, 2026-12-01): 'Complimentary Water, Sewer, Trash & Recycling ... included in your space rent'; 'Restroom, Shower & Laundry Facilities ... coin-operated laundry room'; 'Pet Owner Sites & Dog Run'",
+  "https://www.desertpalmsrv.com/reserve-now (200, 2026-12-01): 'Please submit this form and we'll be back in touch shortly to get your space reserved. Please call us at 928-859-2000 for more immediate booking.'",
+  "Google Maps (headless, 2026-12-01): 'Desert Palms Golf & RV Resort' 4.3 (162 reviews), +1 928-859-2000, 39258 Harquahala Rd, Salome, point 33.7620544,-113.6131591",
+  "audit/price_research/gateways.py 33.7620544,-113.6131591 (2026-12-01): 'none within 40 km; nearest: Phoenix 147 km'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 24, "nightly_high": 53, "currency": "USD", "note": "Seasonal daily rate: $24 in summer, $50 in October, March and April, $53 November through February; wall, wide and golf sites cost more."},
+   "source": "https://www.desertpalmsrv.com/sites-rates rate table 'DP Rates 26-27.png' (Daily Rate 24-53 by month, 2026-27), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 320, "pull_through": true, "max_rig_ft": 60},
+   "source": "https://www.desertpalmsrv.com/sites-rates ('270 ... back-in sites / 36 ... back-in sites / 14 pull-through sites to accommodate rigs up to 60''), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.desertpalmsrv.com/sites-rates ('each site has 50A electrical service') + amenities ('Complimentary Water, Sewer, Trash & Recycling'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "flush_toilets": true},
+   "source": "https://www.desertpalmsrv.com/amenities ('Restroom, Shower & Laundry Facilities ... coin-operated laundry room'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone"},
+   "source": "https://www.desertpalmsrv.com/reserve-now (request form; 'Please call us at 928-859-2000 for more immediate booking'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "OVER-55 RESORT: longer stays need a renter over 55, and under-55 guests may be approved for short pull-through stays only. Mostly annual sites in a golf-course community in Salome; daily rates run highest November-February. --Claude",
+ "summary": "Operator site read: 'over-55' resort (under-55 only for approved short pull-through stays), 320 sites (14 pull-through to 60 ft), 50A full hookups, daily $24 summer to $53 Nov-Feb, annual $2,700, booking by form/phone. Google 4.3/162. DROP CANDIDATE: 55+ and over the $50 gate in winter with no gateway.",
+ "flags": [
+  "DROP CANDIDATE (55+): about page 'We are an “over-55” resort.' 'We require that at least one of the renters for an intermediate or long term stay be over 55. Short term pull-through rentals may be approved for guests who are under 55.' Only 14 of 320 sites are pull-throughs.",
+  "DROP CANDIDATE (price): daily rate $53 November-February and $50 in October/March/April (2026-27 table) - over US$50 in winter; good_sam false (derived), no operator member discount, gateways.py finds none within 40 km (Phoenix 147 km). Summer $24-27 passes.",
+  "MOSTLY ANNUAL: annual rates lead the page ('effective July 2026 - June 2027'); the stored note already said mostly annual sites. Google 4.3 (162) passes. Phone 928-859-2000 current; pin OK (stored 33.7621,-113.6132 = Google point). Sites 300 (derived) -> 320 from the operator's list. Note rewritten to lead with the age rule."
+ ]
+}

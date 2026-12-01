@@ -1,0 +1,58 @@
+{
+ "id": 11489,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://crazyhorservcampgrounds.com/rates/ (curl, full Chrome UA, 200, 2026-12-01): 'All rates are based on 1 RV + 1 vehicle and up to 2 guests per site'; 'DAILY RATES Uncovered Sites : $46 + tax / Covered Sites : $56 + tax'; '10% Discount for Good Sams, AAA, Military ID Card Holder.'; weekly $276/$336, monthly $655/$855 + metered electric, snowbird special; 'Each additional guest over 7 years old is $4/day, $20/week, or $40/Month.'; 'Extra fees will apply for large or additional vehicles'; 'No Charge for pets. (max 3 pets per site)' with breed restrictions",
+  "https://crazyhorservcampgrounds.com/ (200, 2026-12-01): 'Open year-round!'; 'Good Sam Rated 9.5/9*/9'; 'family-oriented, pet-friendly RV campground'; 'Special Offer : 10% Discount for Good Sams Members, AAA Members and Military.'; 'Phone: 1-800-279-6279 / Local Phone: 520-574-0157'; BOOK NOW -> app.fireflyreservations.com",
+  "https://crazyhorservcampgrounds.com/amenities/ (200, 2026-12-01): 'Full Hookups (City Water, Sewer, and 30- & 50-AMP Electric)'; 'Over 100 Pull-Through Sites'; 'Complimentary Wireless Internet (Wi-Fi)'; 'Clean Restrooms with Free Hot Showers'; 'Laundry Facilities'; 'Heated Swimming Pool'; 'Recreation Hall with Activities (Dec-Mar)'",
+  "https://crazyhorservcampgrounds.com/general-information-and-policies/ (200, 2026-12-01): 'Reservations are recommended but not required.'; 'Rents include 1-2 persons per site'; 'Recreational vehicles over 20 years old must meet certain requirements'; 'Generators may not be used'; 'Campfires are PROHIBITED at sites'; 'Monthly guests are required to check-out in the office'",
+  "https://app.fireflyreservations.com/reserve/property/CrazyHorseRVCampgrounds (200, 2026-12-01): 'For Online reservations, Max reservation is 27 days.'; 'If you have a unit larger than 36 feet and sites do not show as available for online booking, please call us'; Nightly duration offered",
+  "Google Maps (headless, 2026-12-01): 'Crazy Horse RV Park' 4.2 (574 reviews), +1 800-279-6279, 6660 S Craycroft Rd, Tucson, point 32.1307934,-110.8753507",
+  "audit/price_research/gateways.py 32.1307934,-110.8753507 (2026-12-01): 'Tucson (metro, 14 km); Saguaro NP (national park, 14 km)'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 46, "nightly_high": 56, "currency": "USD", "extra_person": {"included": 2, "amount": 4, "per": "night", "child": 0, "child_max_age": 7}, "note": "Plus tax: uncovered $46, covered $56, electric included."},
+   "source": "https://crazyhorservcampgrounds.com/rates/ ('Uncovered Sites : $46 + tax / Covered Sites : $56 + tax'; 'Each additional guest over 7 years old is $4/day'), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"good_sam": true, "military": true, "note": "10% off for Good Sam, AAA and military ID holders."},
+   "source": "https://crazyhorservcampgrounds.com/rates/ ('10% Discount for Good Sams, AAA, Military ID Card Holder.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://crazyhorservcampgrounds.com/amenities/ ('Full Hookups (City Water, Sewer, and 30- & 50-AMP Electric)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": null, "pull_through": true},
+   "source": "https://crazyhorservcampgrounds.com/amenities/ ('Over 100 Pull-Through Sites'), read 2026-12-01; no total site count on any operator page - the stored 154 came from sweep note prose and is cleared",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "flush_toilets": true, "wifi": true},
+   "source": "https://crazyhorservcampgrounds.com/amenities/ ('Clean Restrooms with Free Hot Showers', 'Laundry Facilities', 'Complimentary Wireless Internet (Wi-Fi)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://crazyhorservcampgrounds.com/ ('Open year-round!'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "note": "Online stays up to 27 nights; rigs over 36 ft call if nothing shows online. Reservations recommended, not required."},
+   "source": "https://app.fireflyreservations.com/reserve/property/CrazyHorseRVCampgrounds ('Max reservation is 27 days'; 'unit larger than 36 feet ... please call us') + general-information page ('Reservations are recommended but not required'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Family-oriented park on Tucson's southeast side just off I-10 at Craycroft Road, 14 km from Saguaro National Park, with a heated pool and a winter activity program. Covered sites cost more. No generators or campfires; breed limits on dogs. Reviews mention highway and train noise. --Claude",
+ "summary": "Operator site + Firefly read: $46 uncovered / $56 covered + tax nightly (electric included), 10% Good Sam/AAA/military, $4 extra guest over 2 (7+), open year-round, full hookups 30/50A, 100+ pull-throughs, showers/laundry/wifi/pool, online booking via Firefly. Google 4.2/574. Passes the gate. Site count 154 cleared (unsourced).",
+ "flags": [
+  "PRICE GATE: passes - uncovered $46 + tax (covered $56; $50.40 with 10% Good Sam; Tucson / Saguaro NP gateways 14 km anyway). No date on the rates page; Firefly's quote needs dates (not run).",
+  "Google 4.2 (574) - passes. All ages ('family-oriented'). Snowbird special and monthly rates sit beside daily rates and online nightly booking - not mostly seasonal. RV over 20 years old needs approval (passes).",
+  "SITES: stored count 154 (note prose) not on any operator page - cleared; pull_through true from 'Over 100 Pull-Through Sites'. Site plan is an image link (not read).",
+  "PHONE: stored 520-574-0157 is the operator's 'Local Phone' - kept; the operator also lists toll-free 1-800-279-6279, which Google shows. Booking platform 'operator' (Firefly Reservations; not in the platform list). Pin OK: stored 32.13148,-110.87614 vs Google 32.1307934,-110.8753507 ~105 m. Note rewritten (dropped hookup/site/booking/age text the fields hold; kept the noise caveat)."
+ ]
+}
