@@ -1,0 +1,12 @@
+# p3-737 notes
+- 11451 Lake Pleasant: done; lakefront kept (Bajada tip 134-140 ~25-30 m to full pool 518.8 m); low 40->25 semi-dev; 145 sites; phone 928-501-1710 -> 602-506-2930 x2
+- 11322 Lees Ferry: done; riverview kept (~220 m bench, NPS 'views'); upper loop closed since 2026-06-22; $26; max_rig cleared
+- 11587 Lost Dutchman: done; $35-50 ($40 summer elec), 134, pin move ~630 m to 33.4550,-111.4818; dump 'not open to the public'; military false
+- 11350 Luna Lake: done; $26, 50 sites/32 ft, pin move ~720 m to 33.8355,-109.0810; water conflict FS vs rec.gov
+- 11595 Lyman Lake: done; lakeview kept (~90 m to 1822.7 m full pool); no drinking water banner; sewer true; $25-50
+- 11353 Lynx: done; $18, 35 sites 20-35 ft, Apr-Oct, phone '' -> (928) 443-8000
+- 11318 Mather: done; $30, 327, 30 ft (134 sites at 21 ft), reservable year-round; water restrictions flag
+- 14855 Mission View: DROP candidate 55+ ('a 55+ Gated Community'); rates $36-50
+- 14823 Morenga Palms: done; $40-45, Sep-May, mostly seasonal (borderline), ATV noise caveat
+- 11332 Navajo NM Sunset View: done; free FCFS 31/28 ft; pin move ~465 m to 36.6757,-110.5426; phone '' -> 928-672-2700
+- 275 North Rim: done; $45, 87 sites, season 05-15..10-15 (tent. 2027 May 15), post-fire no water/dump; stale note replaced; phone -> (928) 638-7888

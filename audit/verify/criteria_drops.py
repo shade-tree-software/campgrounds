@@ -789,6 +789,7 @@ DROPS = {
     11380: ("2026-12-01", "duplicate of 11347 Dome Rock Mountain BLM Camping Area (same BLM Dome Rock area; its pin moved to 11347)", "p3-735, read 2026-12-01: BLM La Posa access guide map shows one Dome Rock area; the two pins 2.8 km apart inside it; 11347 verified p3-729"),
     11360: ("2026-12-01", "agency no longer names camping (default ruling 4): BLM now lists it as a picnic area only", "p3-736, read 2026-12-01: BLM page and RIDB record (updated 2026-03-05) 'Indian Bread Rocks Picnic Area', activities 'ACCESSIBLE FACILITY OR ACTIVITY, PICNICKING, HIKING, WILDLIFE VIEWING'; a 2020-12-29 Wayback capture still listed CAMPING"),
     14848: ("2026-12-01", "age-restricted 55+ park", "p3-736, read 2026-12-01: operator amenities list '55-plus'; winter snowbird park (monthly peaks $525 in January, 'pool and poker nights in season')"),
+    14855: ("2026-12-01", "age-restricted 55+ gated community, mostly long-stay", "p3-737, read 2026-12-01: operator 'Mission View RV Park & Estates a 55+ Gated Community'; 'Welcome to our vibrant 55+ gated community in Tucson, Arizona!'; annual rate $4,950"),
 }
 
 if __name__ == "__main__":

@@ -1,0 +1,58 @@
+{
+ "id": 11587,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://azstateparks.com/lost-dutchman/camping-and-cabins/rv-and-tent-camping (curl, full Chrome UA, 200, 2026-12-01): banner 'Due to safety concerns, walk-in entry and hiker drop-off/pick-up is not permitted.' and 'Dump station is not open to the public.'; 'The campground has 135 sites and three group camping areas: 68 sites with electric (50/30/20 amp service) and water and the remainder non-hookup sites on paved roads for tents or RVs. Every site has a picnic table and a fire pit with an adjustable grill gate. There are no size restrictions on RVs.'; 'Park is open year-round'; phone (480) 982-4485",
+  "https://azstateparks.com/lost-dutchman/camping-and-cabins/rv-tent-camping (200, 2026-12-01): the generic statewide camping page, nothing park-specific",
+  "https://azstateparks.com/fee-schedule (200, 2026-12-01): Lost Dutchman 'Camping: Rustic, Hike-In 25.00 / Camping: Non-Electric 35.00 / Camping: Electric 50.00 / Cabins: Standard Rate 99.00'",
+  "AZ State Parks booking engine azrdr.usedirect.com (plain HTTP, 2026-12-01): place 13 'The campground offers 134 campsites. Half of the sites provide electric (50/30/20 amp service) and water ... There are no size restrictions on RVs'; facilities 64 Main Campground (68 units), 67 Sites 75-104 (29), 66 Sites 105-134 (29); bookable units 62 'Electric (20/30/50 amp) & Water' + 64 'Rustic', pad lengths 30-126 ft, paved driveways; unit details: Rustic #01 $35 on 2027-01-12 and 2027-07-13; Electric & Water #16 $50 on 2027-01-12, $40 on 2027-07-13; booking window 2026-12-01 to 2027-11-30, max stay 14",
+  "Esri World Imagery (700 m half-width around 33.4565,-111.4810, 2026-12-01): the campground loops lie south of the stored pin, centred near 33.4550,-111.4818; the stored pin sits on the open desert/service road north of the main loops"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 35, "nightly_high": 50, "currency": "USD", "reservation_fee": null, "surcharges": null, "checked": "2026-12", "note": "Non-electric sites $35 all year; water-and-electric sites $50 in winter, $40 in summer (booking engine, January vs July 2027). Rustic hike-in sites $25 (not usable by an RV)."},
+   "source": "https://azstateparks.com/fee-schedule + AZ State Parks booking engine unit rates for January and July 2027, read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 134, "max_rig_ft": null, "note": "126 sites bookable online (62 water/electric, 64 non-electric), pads 30-126 ft; no RV size restriction. The camping page says 135 sites, the booking engine 134."},
+   "source": "AZ State Parks booking engine place 13 + unit grid, read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": false},
+   "source": "Camping page '68 sites with electric (50/30/20 amp service) and water'; booking units 'Electric (20/30/50 amp) & Water', read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"dump": true, "note": "The dump station is not open to the public (non-campers)."},
+   "source": "Camping page banner 'Dump station is not open to the public.', read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "Camping page 'Park is open year-round'; booking engine in season January and July 2027, read 2026-12-01",
+   "method": "manual"
+  },
+  "status": {
+   "values": {"operating": "open"},
+   "source": "Camping page and booking engine (sites bookable), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"military": false},
+   "source": "state:AZ policy row: the Arizona State Parks veterans discount excludes camping (precedent 11586)",
+   "method": "manual"
+  }
+ },
+ "note": "Arizona State Parks campground in Sonoran Desert at the base of the Superstition Mountains near Apache Junction, with trailheads into the Superstition Wilderness. Paved loops; every site has a table and a fire pit with grill. Walk-in entry and hiker drop-off are not permitted. --Claude",
+ "summary": "AZ State Parks pages + fee schedule + booking engine: $35 non-electric / $50 electric ($40 in summer), 134 sites (126 online: 62 W/E 50/30/20 A, 64 non-electric), no RV size limit, year-round, open. Military set false (state:AZ). Reservation fee and surcharges cleared to the policy row. Pin ~630 m north of the campground.",
+ "flags": [
+  "PIN MOVE ~630 m: stored 33.46050,-111.48000 sits north of the campground on open desert; target 33.4550,-111.4818 (centre of the main loops; booking-engine facility points Main 33.454515,-111.482089, Sites 75-104 33.458376,-111.483284, Sites 105-134 33.452654,-111.479805).",
+  "DUMP: banner 'Dump station is not open to the public.' Read as closed to non-campers; dump left true with a facilities note. Confirm if it means closed to campers too.",
+  "SITE COUNT: camping page says 135 sites and 68 electric; booking engine says 134 and lists 62 electric + 64 rustic units online. 134 kept.",
+  "Military discount true -> false per the state:AZ row (veterans discount excludes camping).",
+  "Website line 2 (rv-and-tent-camping) is live and park-specific; the brief's 'rv-tent-camping' URL is the generic statewide page. Phone (480) 982-4485 matches. No change.",
+  "Note stripped of booking/size/count facts the fields show."
+ ]
+}

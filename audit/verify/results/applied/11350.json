@@ -1,0 +1,95 @@
+{
+ "id": 11350,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/231884 (plain HTTP, 2026-12-01): 'The rustic campground is located a short distance from Luna Lake. Three group campsites ... Vault toilets and drinking water are provided.'; 'within walking distance of Luna Lake'; notices 'FIRST COME FIRST SERVE sites must be booked in person', 'Opening and closing dates are weather permitting, please call 928-537-8888', 'Extra Vehicles: Cannot be paid for in advance'; rules minWeekendStay 2, minHolidayWeekendStay 3, reservationCutOff 4; directions 'Follow the gravel road one mile to the campground'",
+  "https://www.recreation.gov/api/camps/campgrounds/231884/rates (2026-12-01): STANDARD NONELECTRIC $26 in Peak Season (2027-05-21 to 2027-09-16) and in the First-come, First-served shoulder seasons (2026-05-15 to 05-21; 2024-09-13 to 10-15; 2028-09-18 to 10-31); group sites $75/$90/$200",
+  "recreation.gov public campsite search, asset 231884 (2026-12-01): 32 sites - 29 STANDARD NONELECTRIC + 3 GROUP, all reservable, RV/Trailer/Tent; site max vehicle lengths 27 ft (one) to 192 ft, mostly 35-100 ft; site points around 33.8350,-109.0810",
+  "https://www.fs.usda.gov/r03/apache-sitgreaves/recreation/luna-lake-campground (curl, full Chrome UA, 200, 2026-12-01; last updated May 13, 2026): 'Site Open'; '50 Single unit sites / Trailers and motorhomes up to 32 feet length / Utility hookups are not available / Only two motorized vehicles per site / Operated by a concessionaire'; 'Seasons of Use May 15'; 'Single Site: $20 per night'; 'Restrooms Vault Toilet, Pit Toilet'; 'Potable water is not available at this site.'; 'graveled all-weather road'; Latitude 33.83533611 Longitude -109.0821056",
+  "Esri World Imagery (700 m half-width around 33.8330,-109.0790, 2026-12-01): the campground sits in the pines north of an open meadow; the (drawn-down) lake lies ~250 m+ south-west across the meadow; the stored pin is in the meadow/creek inlet south-east of the sites"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 26,
+    "nightly_high": 26,
+    "currency": "USD",
+    "checked": "2026-12"
+   },
+   "source": "recreation.gov 231884 rate table (STANDARD NONELECTRIC $26 peak and first-come seasons), read 2026-12-01; the FS page's $20 is older",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 50,
+    "max_rig_ft": 32,
+    "note": "29 single sites and 3 group sites are on recreation.gov; the rest are first-come."
+   },
+   "source": "FS page '50 Single unit sites / Trailers and motorhomes up to 32 feet length'; recreation.gov catalog 29 single + 3 group, read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/231884",
+    "fcfs": "some_sites",
+    "min_stay": [
+     {
+      "nights": 2,
+      "applies": "weekend"
+     },
+     {
+      "nights": 3,
+      "applies": "holiday"
+     }
+    ],
+    "note": "Reservations cover the peak season (late May to mid-September); in the opening and closing weeks the whole campground is first-come, booked in person on site. Reservations close 4 days before arrival."
+   },
+   "source": "recreation.gov 231884 rules (minWeekendStay 2, minHolidayWeekendStay 3, reservationCutOff 4), rate seasons and notices, read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": true
+   },
+   "source": "recreation.gov 231884 'Vault toilets and drinking water are provided' (trusted over the FS page's 'Potable water is not available'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "FS page 'Utility hookups are not available'; recreation.gov all STANDARD NONELECTRIC, read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "opens": "05-15",
+    "closes": "10-15",
+    "note": "Opening and closing dates are weather permitting."
+   },
+   "source": "FS page 'Seasons of Use May 15'; recreation.gov rate seasons from May 15 to mid-October (first-come shoulders) and notice 'Opening and closing dates are weather permitting', read 2026-12-01",
+   "method": "manual"
+  },
+  "status": {
+   "values": {
+    "operating": "open"
+   },
+   "source": "FS page 'Site Open' (updated May 13, 2026); recreation.gov rate seasons through 2028, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Concessionaire-run Apache-Sitgreaves National Forest campground in an open stand of ponderosa pines within walking distance of Luna Lake, about 5 miles east of Alpine at about 7,960 ft, reached by a mile of graveled all-weather road. The lake is stocked with trout and is drawn down for irrigation in summer; the day-use area has a boat ramp, fishing pier, bait shop and boat rentals. Bears frequent the area. --Claude",
+ "summary": "rec.gov 231884 (catalog, rates, rules) + FS page: $26, 50 single sites (29 + 3 group on rec.gov), 32-ft limit, no hookups, vault toilets, drinking water per rec.gov, May 15 - mid-October, reservable in peak with first-come shoulders. Pin ~720 m off the sites.",
+ "flags": [
+  "PIN MOVE ~720 m: stored 33.83050,-109.07600 sits in the meadow/creek inlet south-east of the campground; target 33.8355,-109.0810 (centre of the rec.gov site points 33.8347-33.8366, -109.0776 to -109.0834; FS page lists 33.83533611,-109.0821056).",
+  "WATER CONFLICT: FS page 'Potable water is not available at this site.' vs recreation.gov 'Vault toilets and drinking water are provided.' rec.gov trusted; potable_water left true.",
+  "FEE: FS page says $20/night; rec.gov rate table $26. rec.gov trusted.",
+  "WATERFRONT: not waterfront confirmed; sites are in the pines ~250 m+ from the lake across an open meadow.",
+  "Phone 928-537-8888 is the concessionaire number on rec.gov; websites live. No change."
+ ]
+}

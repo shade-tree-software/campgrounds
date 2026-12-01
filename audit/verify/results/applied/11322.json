@@ -1,0 +1,53 @@
+{
+ "id": 11322,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.nps.gov/glca/planyourvisit/lees-ferry.htm (headless browser under the lock, full Chrome UA, 2026-12-01; the campground panel is filled by script, plain curl got only headings): banner 'Upper Loop of Lees Ferry Campground Closed - The upper loop of the Lees Ferry campground will be closed to all visitors for renovations.'; 'Lees Ferry Campground - BASIC INFORMATION: No reservations. $26 per site/per night. 54 designated sites. No hookups. RV dump station. Grills provided, no open fires. Quiet time 10pm-6am. Modern bathroom/comfort station, potable water available, launch ramp 2 miles. Gas and supply store at Marble Canyon, about 5 miles away. Wow, views of Colorado River and Vermillion Cliffs.'; 'TOTAL SITES: 54 ... Group: 2'; 'campground is flat and mostly paved'; 'RVs and trailers are permitted in the campground. No hookups.'; 'A paved road leads 5 miles (8 km) to the Ferry area'; no length limit posted; phone 928 608-6200",
+  "https://www.nps.gov/glca/park-alerts-glca.json (loaded by the same page, 2026-12-01): 'The upper loop of the Lees Ferry Campground is closed for renovations. Large equipment will be paving at the Lees Ferry campground. Do not enter construction area.' start date June 22, 2026, no end date",
+  "recreation.gov search 'lees ferry' (plain HTTP, 2026-12-01): only 'Lees Ferry Campground' 258806, reservable False; /api/camps/campgrounds/258806 404 and the public campsite search returns 0 sites - an information-only listing",
+  "developer.nps.gov campgrounds API with DEMO_KEY: OVER_RATE_LIMIT (unread)",
+  "Esri World Imagery at the pin (400 m half-width, 2026-12-01): the single campground loop on an open sage bench; nearest pads ~220 m from the Colorado's bank, which is ~100 m+ wide here; pin at the loop's entrance road"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 26, "nightly_high": 26, "currency": "USD", "checked": "2026-12"},
+   "source": "https://www.nps.gov/glca/planyourvisit/lees-ferry.htm '$26 per site/per night', read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always"},
+   "source": "NPS page 'No reservations.'; recreation.gov 258806 is an information-only listing with no campsites, read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 54, "max_rig_ft": null, "note": "Includes two group sites."},
+   "source": "NPS page 'TOTAL SITES: 54 ... Group: 2'; no length limit on any NPS or rec.gov page (stored 38 ft came from note prose), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": true, "dump": true},
+   "source": "NPS page 'RV dump station ... Modern bathroom/comfort station, potable water available', read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "NPS page 'No hookups', read 2026-12-01",
+   "method": "manual"
+  },
+  "status": {
+   "values": {"operating": "open"},
+   "source": "NPS page and alerts: only the upper loop closed for renovation since 2026-06-22, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "NPS campground on a sage-covered bench above the Colorado River at Lees Ferry, at the head of the Grand Canyon, with views of the river and the Vermilion Cliffs. Each site has a shade shelter, table and grill; no open fires. The campground is flat and mostly paved; the launch ramp is about 2 miles away and gas and a store are at Marble Canyon, about 5 miles. The upper loop has been closed for renovation and paving since June 2026 (no end date posted). --Claude",
+ "summary": "NPS Lees Ferry page (rendered) and alerts: $26, 54 sites (2 group), no reservations, no hookups, flush toilets, potable water, dump; upper loop closed for renovation since 2026-06-22. rec.gov listing is information-only. Riverview kept. max_rig_ft 38 (note prose) cleared. Note rewritten.",
+ "flags": [
+  "WATERFRONT: riverview KEPT. The one loop sits on an open bench; nearest pads ~220 m from the river bank (Esri), and the NPS page itself says 'views of Colorado River and Vermillion Cliffs'. Too far for riverfront; no lake/full-pool question here (the river below Glen Canyon Dam).",
+  "PARTIAL CLOSURE: upper loop closed for renovations since 2026-06-22 (NPS alert, no end date; 'Large equipment will be paving'). Status left open, the closure in the note.",
+  "SITES: stored max_rig_ft 38 came from note prose ('listed to ~30 ft, some to 38 ft'); neither NPS nor rec.gov posts a length - cleared. NPS: 'RVs and trailers are permitted in the campground', 'flat and mostly paved'.",
+  "BOOKING: first-come only ('No reservations'); rec.gov 258806 is an information-only listing (no campsites, campground API 404). No rec.gov window applies.",
+  "Season unread: the NPS 'Operating Hours & Seasons' panel did not render its text and the NPS API was rate-limited; season left unset.",
+  "Phone 928-608-6200 is the number on the NPS page; websites live (the rec.gov line is the info-only POI page)."
+ ]
+}

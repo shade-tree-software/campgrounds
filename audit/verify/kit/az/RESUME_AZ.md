@@ -26,7 +26,7 @@ Apply its hand-back:
 6. `git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/ut` (never batches/*.json, gitignored), commit on master with the session trailers, `rm -rf $S/p3-NNN $S/p3-NNN_* $S/post_p3-NNN.py`. Push/deploy (`./deploy-to-pa.sh`) only when AWH asks.
 
 ## RESUME HERE
-Next id 15817. NEXT: batch p3-737.
+Next id 15817. NEXT: batch p3-738.
 Batches applied:
 - p3-728 (2026-11-30, first AZ batch): 9 applied, 2 drops (11403 Bartlett Flat open-beach sand camping; 11579 Cedar Creek Horse Camp no live presence + pens among rigs); 11577 renamed Dreamers RV Park (ATV caveat); 11471 Buckeye Equestrian kept (barns separate, ask logged); pins 11409 (290 m), 11330 (360 m), 11471 (640 m); phones 11398/11365; AZ lead 1 Arivaca RV Retreat.
 - p3-729 (2026-11-30): 9 applied, 2 drops (11581 La-Z-Daze Google 3.8/114 + no presence; 11344 Kofa Palm Canyon Road high-clearance on refuge map); 11578 lakefront->lakeview; 11462 Estrella temporarily_closed (new campground ~March 2027); dispersed 11342/11407 confirmed on MVUMs, 11347 Dome Rock on BLM La Posa maps; phones 11347/11385/11407/11462; websites 11347/11407/11342/11578; AZ lead 2 Wickenburg Community Center RV.
@@ -37,3 +37,4 @@ Batches applied:
 - p3-734 (2026-12-01): 9 applied, 2 drops (14846 Copper Mountain 55+; 11536 Coronado Trail '55+ Mountain Retreat' heading at $50); 11508 riverfront->riverview; pins 11336/11348/11379; phones 11336/11387/11452/11348/11379; website 11452; leads 3-4.
 - p3-735 (2026-12-01): 8 applied, 3 drops (14819 Friendly Acres 55+; 11566 Garden Grove Google 3.9/95; 11380 Dome Rock duplicate of 11347, pin moved to 11347); pins 11339/11341/11448 (5.1 km, off the CAP canal); websites 11341/11480; phone 11480.
 - p3-736 (2026-12-01): 9 applied, 2 drops (11360 Indian Bread Rocks now picnic-only; 14848 Kofa Mountain 55+); 11561 pond->not + call caveat; 11591 pin 1.3 km + evidence corrected; 11333 pin 394 m; phone 11377.
+- p3-737 (2026-12-01): 10 applied, 1 drop (14855 Mission View 55+); pins 11587/11350/11332; phones 11451/11353/11332/275; website 11451; 275 stale status note cleared by hand.

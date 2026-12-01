@@ -1,0 +1,55 @@
+{
+ "id": 11353,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/234762 (plain HTTP, 2026-12-01): 'Each of the 35 campsites ... Campsite driveways are either parallel, pull-through, or back-in and all have asphalt surfacing ... A few campsites are a short walk-in. Four vault toilets, two flush toilets, six trash dumpsters, and eight water faucets ... There are no RV hook-ups or dump station'; 'Within 1/4 mile of the popular Lynx Lake'; 'For general campground questions contact the Bradshaw Ranger District at 1 (928) 443-8000'; notice 'Not all sites can accommodate all vehicle/trailer lengths'; rules maxStay 14 in rolling 30 days, reservationCutOff 0",
+  "https://www.recreation.gov/api/camps/campgrounds/234762/rates (2026-12-01): Peak Season April 1 - October 31 each year 2025-2028, STANDARD NONELECTRIC $18, double sites $36",
+  "recreation.gov public campsite search, asset 234762 (2026-12-01): 35 STANDARD NONELECTRIC sites, all reservable; max vehicle lengths 20 ft (2), 22 (2), 24 (3), 26 (2), 30 (4), 32 (1), 35 (21); site points 34.5142-34.5196, -112.3908 to -112.3876",
+  "https://www.fs.usda.gov/r03/prescott/recreation/lynx-campground (curl, full Chrome UA, 200, 2026-12-01): '35 campsites ... 4 double campsites ... 4 vault toilets / 2 flush toilets / Drinking water / Garbage service'; 'Maximum vehicle length varies by site from 22-35 feet / No RV hook-ups / Filling RV water tanks is not permitted.'; 'Seasons of Use April 1 - Oct 31'; 'Single Site: $18 per night / Double Site: $36 per night / Additional Vehicle Fee: $5'; 'Campground road and spurs are paved.'",
+  "Esri World Imagery (450 m half-width around 34.5166,-112.3860, 2026-12-01): the loops sit in ponderosa forest west of Lynx Lake; the easternmost site point (-112.38758) is ~100 m+ of forest from the lake's high-water ring"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 18, "nightly_high": 18, "currency": "USD", "extra_vehicle": {"amount": 5, "per": "night"}, "checked": "2026-12", "note": "Double sites $36."},
+   "source": "recreation.gov 234762 rate table + FS page fee list, read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 35, "max_rig_ft": 35, "note": "Site limits run 20-35 ft; 21 sites take 35 ft. Paved spurs; a few sites are a short walk-in."},
+   "source": "recreation.gov catalog (35 sites, max vehicle length 20-35 ft) + FS page 'varies by site from 22-35 feet', read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "flush_toilets": true, "potable_water": true, "dump": false, "note": "Filling RV water tanks is not permitted."},
+   "source": "FS page + recreation.gov description ('no RV hook-ups or dump station'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "FS page 'No RV hook-ups'; recreation.gov all STANDARD NONELECTRIC, read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/234762", "max_stay_nights": 14},
+   "source": "recreation.gov 234762 (all 35 sites reservable; maxStay 14 in rolling 30 days), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "04-01", "closes": "10-31"},
+   "source": "FS page 'Seasons of Use April 1 - Oct 31'; recreation.gov Peak Season April 1 - October 31, read 2026-12-01",
+   "method": "manual"
+  },
+  "status": {
+   "values": {"operating": "open"},
+   "source": "FS page and recreation.gov rate seasons through 2028, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Prescott National Forest campground in ponderosa pine and juniper within 1/4 mile of 55-acre Lynx Lake, about 7 miles southeast of Prescott at 5,600 ft, off paved Walker Road. Loops are small and paved; check each site's length when booking. The lake allows boats of 10 hp or less and has trails around it. --Claude",
+ "summary": "rec.gov 234762 (catalog, rates, rules) + FS page: $18 (doubles $36), 35 sites, 20-35 ft by site (21 at 35 ft), no hookups/dump, flush + vault toilets, drinking water (no RV tank filling), April 1 - Oct 31, all reservable. Not waterfront confirmed. Phone added.",
+ "flags": [
+  "PHONE: '' -> (928) 443-8000 (Bradshaw Ranger District, named on recreation.gov for campground questions). Not written by apply.py.",
+  "WATERFRONT: not waterfront confirmed - sites are ~100 m+ through forest from the lake's high-water ring ('Within 1/4 mile of the popular Lynx Lake').",
+  "Pin 34.51750,-112.38990 is within the site cluster (FS lists 34.51664559,-112.3880009) - fine. Websites live."
+ ]
+}
