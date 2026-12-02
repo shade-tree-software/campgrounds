@@ -915,6 +915,7 @@ DROPS = {
     7515: ("2026-12-02", "website dead and hijacked; resident park with no nightly rate", "p3-803, 2026-12-02: endoftheroadrvpark.com now redirects to a spam shop (Wayback 'Website Disabled' 2025-06-13..2026-06-10); last real capture (2024) pitches the park 'for residents', '10 to 12 miles from the Port Arthur and Beaumont refineries'; no nightly rate or booking anywhere; Google 4.2 / 81"),
     7569: ("2026-12-02", "over the US$50 price gate", "p3-806, Good Sam booking engine for a 23-ft Class C on 2026-12-15, 2026-12-29, 2027-01-12, 2027-03-09: $75.00 a night on every available site; GS 10% = $67.50; no gateway (Big Bend 139 km); Google 4.6 / 702"),
     7572: ("2026-12-02", "mostly long-term and iffy", "p3-806, 2026-12-02: operator FAQ 'Yes, the majority of our residents are long-term.'; RMS 2027-01-12 '2 Available, Only 1 left', 2027-05-11 'Sold out ... contact us ... to see if we can't squeeze you in'; Google exactly 4.0 / 82; $45 ($75 game weekends) (AWH 2026-11-11 mostly-long-term-and-iffy rule)"),
+    7599: ("2026-12-02", "long-stay park with a small nightly share", "p3-807, read kchall.com RV page 2026-12-02: $400/month with all utilities; the only sites singled out for overnight guests are '9 - Sites behind the hall for overnighters' of 178 (~5%, under the 1-in-10 test); $30 nightly; Google rating is the KC hall's"),
 }
 
 if __name__ == "__main__":
