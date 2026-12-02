@@ -1,0 +1,47 @@
+{
+  "id": 7483,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://dadsrvpark.com/rates/ (operator, read 2026-12-02): 'Dad's RV Park has more than 120 sites at 203 Hopkins St in Victoria. Stay a night for $50, a week for $200, or a month starting at $375. Every rate includes water, sewer and Wi-Fi. You can pick a site with 30 or 50 amp electric, or a non-electric site.'; 'Daily Starting at $50 Per day Electric or Non-electric'; 'In Town for Work? Go Weekly Contractors and traveling crews often book by the week.'; 'Staying the Season? Go Monthly Winter Texans fill the park from October through March, and many families make Dad's their home. Monthly sites start at $375 plus metered electric. You can also pay $550 with electric bundled in.'; 'Book Now (361) 266-7644'; 'Reserve Now' buttons -> https://www.roverpass.com/c/dad-s-r-v-park-victoria-tx/booking/?slug=dad-s-r-v-park-victoria-tx",
+    "https://dadsrvpark.com/rates/overnight-rv-park/ (read 2026-12-02): 'daily rates starting at $50, with full hookups including electric (30 or 50 amp), water, sewer, and Wi-Fi'; 'Pull-thru sites are on hand'; 'access to all our amenities, including the clubhouse, coin-operated laundry, men's and women's showers including handicap-accessible stalls, the dog park, BBQ pits, and the outdoor fire pit gathering area'; 'Non-electric sites are also an option'; 'Call us at 361-573-1231 or reserve online. Walk-ins are welcome when sites are available'; contact 203 Hopkins St, Victoria, TX 77901, phone 361-573-1231",
+    "https://dadsrvpark.com/park-map/ (read 2026-12-02): 'more than 120 numbered sites'; 'The majority of sites at Dad's are back-in sites, laid out in angled rows ... Pull-through sites are also available ... Both configurations come with full hookups'; clubhouse with 'showers, a commercial kitchen, big screen TV'",
+    "https://www.roverpass.com/c/dad-s-r-v-park-victoria-tx/ (the operator's booking channel, read 2026-12-02): 'Booking Requires Approval'; 'Request to Book'; 'Full Hookup RV Sites $50.00 $200.00 $550.00'; '30 Amps 50 Amps'",
+    "Google Maps panel (headless browser, read 2026-12-02): 'Dad's RV Park', 4.6 (179 reviews), 203 Hopkins St, Victoria, TX 77901, phone +1 361-266-7491, website dadsrvpark.com; point 28.78889,-96.99217",
+    "python3 audit/price_research/gateways.py 28.78880,-96.99295 (2026-12-02): none within 40 km"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 50, "nightly_high": 50, "currency": "USD", "checked": "2026", "note": "Full-hookup sites $50 a night and $200 a week; monthly $375 plus metered electric, or $550 with electric included; non-electric sites also offered. Water, sewer and Wi-Fi included."},
+      "source": "https://dadsrvpark.com/rates/ and /rates/overnight-rv-park/ ('Stay a night for $50, a week for $200, or a month starting at $375'; '$550 with electric bundled in') and the operator's RoverPass booking page ('Full Hookup RV Sites $50.00'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "roverpass", "url": "https://www.roverpass.com/c/dad-s-r-v-park-victoria-tx/booking/?slug=dad-s-r-v-park-victoria-tx", "note": "Online through the park's RoverPass page (the park approves each request) or by phone; walk-ins when sites are open. Winter Texans fill the park October-March, so call ahead then."},
+      "source": "https://dadsrvpark.com/rates/ ('Reserve Now' -> RoverPass booking) and /rates/overnight-rv-park/ ('Call us ... or reserve online. Walk-ins are welcome when sites are available'), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://dadsrvpark.com/rates/overnight-rv-park/ ('full hookups including electric (30 or 50 amp), water, sewer'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"pull_through": true},
+      "source": "https://dadsrvpark.com/park-map/ ('Pull-through sites are also available'), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "wifi": true},
+      "source": "https://dadsrvpark.com/rates/overnight-rv-park/ ('coin-operated laundry, men's and women's showers'; Wi-Fi included), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "In-town Victoria park at 203 Hopkins St, where US-77, US-87 and US-59 meet: 120-plus sites, mostly angled back-in rows plus pull-throughs and some non-electric sites, a clubhouse with a commercial kitchen and porches, BBQ pits, a fire-pit area and a fenced dog park. Winter Texans fill the park from October through March and many sites are long-term homes. --Claude",
+  "summary": "Operator pages + its RoverPass booking page read: full hookups $50 nightly / $200 weekly / $375-550 monthly, 30/50 A, 120+ sites (mostly back-in, some pull-through), showers/laundry/WiFi, RoverPass request booking or phone. All groups manual (booking platform roverpass new). At the $50 line - passes. Google 4.6 (179). Winter Texan / long-term park: nightly share unmeasured.",
+  "flags": [
+    "PRICE GATE (private): cheapest full-hookup night $50 (operator rates pages and its RoverPass page, read 2026-12-02) - not over the US$50 line, so it passes, at the line. Not a Good Sam Park (stored false). Gateway: none within 40 km. Google 4.6 (179 reviews) - a solid rating, so not a borderline-price drop.",
+    "LONG-STAY (report): operator wording 'Winter Texans fill the park from October through March, and many families make Dad's their home'; weekly sales aimed at contractors and crews. Nightly guests are sought (a dedicated overnight page, $50 posted, RoverPass request booking, walk-ins) - tests 1-3 pass; no lot sales or memberships (test 5); test 4 nightly share UNMEASURED (no occupancy shown). No age rule. Keep; the note says it fills with Winter Texans and long-term residents.",
+    "PHONES: stored (361) 573-1231 is the number on the operator's contact block and overnight page - keep. The rates page's 'Book Now' button dials (361) 266-7644 and Google lists +1 361-266-7491 - alternates, no change proposed.",
+    "NOTE: the old note's 'large level concrete pull-through pads' conflicts with the park map ('The majority of sites ... are back-in sites, laid out in angled rows') and the 'RV Life 8.1/10' line repeats the rating group - both dropped. PIN fine (Google 28.78889,-96.99217, ~75 m). WEBSITE https://dadsrvpark.com/ confirmed."
+  ]
+}

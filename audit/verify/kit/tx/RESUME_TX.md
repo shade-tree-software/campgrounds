@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-803.
+Next id 15850. NEXT: p3-804.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -47,3 +47,4 @@ Batches applied:
 - p3-797 (2026-12-02): 9 applied, drops 7015 Bolivar Flats (beach sand) + 7393 Bennett's (price); 7400 ->lakeview; pin 7016; phones x3; websites 7400/7409; rename Shiner Boggy Creek; river-authority ownership fix (7343 back to state).
 - p3-798 (2026-12-02): 11 applied, no drops; 7104 ->lakeview, 15503 pond->not, 7107 ->lakeview; pins 7017/7104/7019; phones 7104/7105; website 7022.
 - p3-800 (2026-12-02): 9 applied, drops 7454 Coffee Creek (price) + 7457 Columbus RV (long-stay/no restrooms); pins x4; phones x4; websites 7451/7217; Cooper State Park renames.
+- p3-801 (2026-12-02): 9 applied, drops 7481 Cut N Shoot (Google 3.8) + 7220 Cross S (long-term/iffy); pin 7498 (6.2 km); websites 7476/7479; rename 7478.

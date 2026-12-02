@@ -1,0 +1,37 @@
+{
+  "id": 7498,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.dwdcampground.com/ (operator Squarespace site, '© 2025', read 2026-12-02): 'Halfway between Houston and Dallas, tucked beneath the trees in Centerville, Texas'; 'Whether you're staying for a night, a week, or a month'; 'Current Pricing Call today for pricing ... (346) 438-3672'; '$35 a night $175 a week $500 a month'; 'Full RV hookups (water, electric, and sewer) Daily, weekly, and monthly rentals available Spacious shaded sites under beautiful Texas trees Private lake for fishing, kayaking, and swimming Friendly animals ... Fire pits and picnic tables Pet-friendly campground'; '8775 IH 45 South, Leona, TX 75850'; 'a welcoming campground for travelers, snowbirds, and full-time RVers'; no booking engine (cart link only)",
+    "Google Maps panel (headless browser, read 2026-12-02): 'DWD RV Park & Campground', Campground, 8775 45 S, Leona, TX 75850, dwdcampground.com, (346) 438-3672, plus code 52X3+9X; no rating or reviews shown; point 31.19841,-95.99502",
+    "RV LIFE Algolia park index (aggregator, read 2026-12-02): 'DWD RV & Campground', Centerville, commercial, price_level 2, avg_rate 34, 21 sites, 4 ratings, point 31.1962,-95.99496",
+    "Esri World_Imagery frames (read 2026-12-02): stored pin 31.14370,-95.98370 is a gravel yard with pads beside I-45 ~6.2 km south of the Google/RV LIFE location; at 31.196-31.201,-95.995..-96.000 a ranch property west of I-45 with two connected ponds (the larger ~200 m x ~60 m, roughly 1.1 ha; the pair under ~2 ha / 5 acres) among scattered trees - no RV pads distinguishable in the imagery",
+    "python3 audit/price_research/gateways.py 31.14370,-95.98370 (2026-12-02): none within 40 km"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "checked": "2026", "note": "$35 a night, $175 a week, $500 a month (the page also says to call for current pricing)."},
+      "source": "https://www.dwdcampground.com/ ('$35 a night $175 a week $500 a month'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "phone", "note": "Book by phone; the website has no booking engine."},
+      "source": "https://www.dwdcampground.com/ ('Call today for pricing ... (346) 438-3672'; no reservation form or engine), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"water": true, "sewer": true},
+      "source": "https://www.dwdcampground.com/ ('Full RV hookups (water, electric, and sewer)'), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Small shaded RV campground on a ranch beside the I-45 frontage between Leona and Centerville, midway between Houston and Dallas, for travelers, snowbirds and full-timers: a private pond for fishing, kayaking and swimming, fire pits and picnic tables, and farm animals (goats, llamas, Highland cattle, ostriches) to visit. --Claude",
+  "summary": "Operator page read: $35 nightly / $175 weekly / $500 monthly, full hookups, shaded sites, private pond, phone booking (no engine). Fees/hookups manual; booking platform phone (the note's 'reservable online' was wrong). PIN is ~6.2 km off - Google and RV LIFE both place the park near 31.197,-95.995. Pond under 5 acres: not waterfront stays. Google listing has no reviews.",
+  "flags": [
+    "PIN MOVE (~6.2 km): stored 31.14370,-95.98370 (a gravel yard beside I-45 south of Leona) is not the park. Google's listing for 'DWD RV Park & Campground' at the operator's address (8775 IH-45 S) is at 31.19841,-95.99502 and RV LIFE at 31.1962,-95.99496. Esri imagery there shows the ranch and ponds but no distinguishable pads (likely older imagery), so the exact site rows can't be placed - suggest 31.19841,-95.99502 (Google's point at the gate on the frontage road) as the target. Elevation should be re-derived after the move.",
+    "WATERFRONT (stays not waterfront; operator claim noted): the operator advertises a 'Private lake for fishing, kayaking, and swimming'. On imagery the two connected ponds at the ranch are about 1.1 ha and ~0.5 ha (together under ~2 ha / 5 acres) - a pond, and there is no pond value; no RV pads can be tied to the shore. No upgrade.",
+    "PRICE GATE (private): $35 a night (operator page, read 2026-12-02) -> passes. Presence: working operator website with phone; Google Maps lists the park (open, phone, website) but shows no rating or reviews; RV LIFE 4.5 on 4 ratings, 21 sites. Not long-stay in character beyond ordinary weekly/monthly sales ('travelers, snowbirds, and full-time RVers'); nightly share unmeasured.",
+    "WEBSITE text: the site's FAQ ('virtual tour before visiting the lot ... A product specialist will guide you') and 'learn how our campers and RVs can elevate your travel experience' are leftover Squarespace template copy for an RV dealer - template noise, not a different business. PHONE (346) 438-3672 and WEBSITE https://www.dwdcampground.com/ confirmed.",
+    "NOTE: the old note's 'reservable online' was wrong (phone only) and is dropped; RV LIFE's Centerville listing name kept out of the note."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": 7473,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.cowboytrailsrv.com/ (operator, read 2026-12-02): 'Cowboy Trails RV Village in Stamford, Texas is the perfect destination for weekend travelers, area work crews, or full-time RVers'; 'Rates Nightly $35 Weekly $225 Monthly $750'; '*Credit card transactions are subject to a ~3.5% convenience fee.'; 'Rates include water, electricity, sewer, cable, and internet.'; 'Cowboy Trails RV Village has an updated laundry facility with 3 washers, 3 dryers'; 'our park has 2 well-maintained and clean shower facilities'; 'Cowboy Trails RV park hosts a high-speed internet network.'; 'Quiet hours are from 10pm to 6am'; 414 W Winburn Street, Stamford, Tx 79553; 'Call or Text - (325) 773-3777'; 'Call to make a reservation'",
+    "https://www.roverpass.com/c/cowboy-trails-rv-village-stamford-texas/ (RoverPass, read 2026-12-02): 'Booking Requires Approval'; 'Request to Book'; 'Conveniently located off highway 277 frontage road with pull through sites and 30-50 amp hook-ups. All utilities are included (electricity, water, sewer, cable) and WiFi is available'; site type '30/50 Amp Rv sites'; 'All of our sites are pull through with both 30 and 50 amp, full-service hook-ups.'",
+    "Google Maps panel (headless browser, read 2026-12-02): 'Cowboy Trails RV', 4.4 (41 reviews), 414 Windburn St, Stamford, TX 79553, phone +1 325-773-3777, website cowboytrailsrv.com; point 32.95509,-99.80821",
+    "python3 audit/price_research/gateways.py 32.95472,-99.80795 (2026-12-02): none within 40 km"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "checked": "2026", "note": "$35 a night, $225 a week, $750 a month, with water, electricity, sewer, cable and internet included. Cards add about 3.5%; booking through RoverPass adds its own $3.50 platform fee (read 2026-10-14)."},
+      "source": "https://www.cowboytrailsrv.com/ ('Nightly $35 Weekly $225 Monthly $750'; '~3.5% convenience fee'; 'Rates include water, electricity, sewer, cable, and internet'), read 2026-12-02; RoverPass platform fee from the 2026-10-14 read",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "roverpass", "url": "https://www.roverpass.com/c/cowboy-trails-rv-village-stamford-texas/", "note": "Book by phone or text, or request a site on RoverPass (the park approves each request)."},
+      "source": "https://www.cowboytrailsrv.com/ ('Call to make a reservation'; 'Call or Text') and https://www.roverpass.com/c/cowboy-trails-rv-village-stamford-texas/ ('Booking Requires Approval', 'Request to Book'), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.cowboytrailsrv.com/ ('Rates include water, electricity, sewer') and the operator's RoverPass listing ('All of our sites are pull through with both 30 and 50 amp, full-service hook-ups'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"pull_through": true},
+      "source": "operator's RoverPass listing https://www.roverpass.com/c/cowboy-trails-rv-village-stamford-texas/ ('All of our sites are pull through'), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"laundry": true, "showers": true, "wifi": true},
+      "source": "https://www.cowboytrailsrv.com/ (laundry with 3 washers and 3 dryers; 2 shower facilities; high-speed internet network), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Locally owned RV park at 414 W Winburn St, Stamford, off the US-277 frontage road, serving travelers, work crews and full-timers alike; cable TV is included and there is a playground. Guests pick an open site and check themselves in at the office. --Claude",
+  "summary": "Operator page + its RoverPass listing read: $35 nightly / $225 weekly / $750 monthly with utilities, cable and internet included, all pull-through 30/50 A full hookups, laundry, showers, WiFi; phone/text or RoverPass request booking. All groups confirmed manual; note trimmed of hookup/facility repeats. Google 4.4 (41). Under the gate.",
+  "flags": [
+    "PRICE GATE (private): $35 a night (operator page, read 2026-12-02) -> passes. Google 4.4 (41 reviews). RoverPass listing is claimed (request-to-book), so it is a real booking channel.",
+    "LONG-STAY: marketed to 'weekend travelers, area work crews, or full-time RVers'; nightly rate posted and RoverPass sells single nights, so tests 1-3 pass; no lot sales or memberships; nightly share unmeasured (no live occupancy). No age rule. Ordinary park.",
+    "PIN fine (Google 32.95509,-99.80821, ~45 m). PHONE (325) 773-3777 and WEBSITE lines confirmed."
+  ]
+}

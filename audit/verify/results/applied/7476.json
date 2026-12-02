@@ -1,0 +1,47 @@
+{
+  "id": 7476,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/234726 (read 2026-12-02): 'CRANES MILL PARK'; 'Cranes Mill Park hosts 30 RV sites, 34 tent sites, water and electrical at most sites, a dump station, restrooms with hot and cold showers, boat ramp in the park with restroom facilities, two fishing piers, adjacent marina'; 'located on a long peninsula on the southwestern shore of Canyon Lake'; notice 'Cranes Mill Park is a Class A style RV and TENT CAMPING park ... Standard Park Season and Hours - Open 7 days a week, 365 days a year'; 'Check in time: 3pm ... Check out time: 2pm'; gate hours 9am-9pm (Fri/Sat to 10pm April-September), 'You can not check in or drive in after the gates are locked each night'; rules maxStay 14 nights (rolling 30 days), maxConsecutiveStay 14; phone 830-964-3341; address 4698 Cranes Mill Road, Canyon Lake TX 78133",
+    "https://www.recreation.gov/api/camps/campgrounds/234726/campsites + /api/search/campsites catalog (read 2026-12-02): 63 sites - 29 'RV ELECTRIC' (sites 02-30, loop 1; RV/Trailer/Fifth Wheel permitted, max lengths 50-80 ft; electric 50 amp on 26, 30 amp on site 21, 20/30/50 on 16, 30/50 on 23; water 'Yes' on all; sewer only stated 'No' on site 16), 29 TENT ONLY ELECTRIC, 5 TENT ONLY NONELECTRIC, 1 management; every site tagged proximity 'Lakefront'",
+    "https://www.recreation.gov/api/camps/campgrounds/234726/rates (read 2026-12-02): RV ELECTRIC $35 in every season listed; latest rows 2025-04-01..09-30 Peak and 2025-10-01..12-31 Off Peak; TENT ONLY $26; no 2026 row in the table",
+    "Esri World_Imagery 900 m and 240 m frames with the rec.gov site points plotted (read 2026-12-02): RV loop at 29.8905-29.8916, -98.2919..-98.2945 at the south end of the peninsula; imagery shows a drawn-down lake (pale exposed rock band); open grass/scrub with scattered trees and a footpath west of sites 14/15/17 down to the shore",
+    "USGS 3DEP EPQS (read 2026-12-02): from site 15 (29.89100,-98.29453) bearing 290: 282.06 m, 281.62 (10 m), 280.87 (20), 280.41 (30), 278.73 (40), lidar water 277.30 m from 50 m; from site 17 (29.89122,-98.29434) bearing 300: 281.59, 281.01, 280.59, 279.35, 277.72 (40 m), water 277.30 m from 50 m. Canyon Lake conservation pool 909 ft msl (277.06 m, USACE Fort Worth District)",
+    "https://canyonlaketexas.org/cranes-mill-park/ (local tourism page, read 2026-12-02): 'features 30 RV sites and 34 tent campsites'; 'Cranes Mill is for overnight camping only (no day-use)'; 'amazing views of the crystal-clear waters of Canyon Lake, visible throughout the campground'"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {"electric": 50, "water": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/234726/campsites (per-site Electric Hookup 50 on 26 of 29 RV sites; Water Hookup 'Yes' on every RV site), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 63, "max_rig_ft": 80},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/234726/campsites (63 sites: 29 RV ELECTRIC, 34 tent-only; RV max lengths 50-80 ft, site 19 80 ft), read 2026-12-02; facility description '30 RV sites, 34 tent sites'",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "dump": true, "flush_toilets": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/234726 ('a dump station, restrooms with hot and cold showers'; amenities 'Flush Toilets', 'Dump Station', 'Showers'), read 2026-12-02",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/234726 (notice 'Standard Park Season and Hours - Open 7 days a week, 365 days a year'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/234726", "max_stay_nights": 14, "note": "Gate-controlled: entry only with a reservation, check-in 3 pm, and no vehicle entry after the gate locks (9 pm, 10 pm on Friday and Saturday nights April-September)."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/234726 (site-specific reservations; maxStay 14 nights rolling 30 days; gate notice), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "USACE (Fort Worth District) campground at the tip of a peninsula on the southwest shore of Canyon Lake, where the Guadalupe River enters; boat ramp, two fishing piers and an adjacent marina. The RV sites sit in one loop at the south end, with the tent sites farther up the peninsula. --Claude",
+  "summary": "rec.gov facility, catalog and rates read: 29 RV electric sites (50 A, water) + 34 tent, max 50-80 ft, showers, dump, flush toilets, open 365 days, reservable (14-night max), $35 RV in the rate table (latest season 2025). Hookups/facilities/season/booking derived -> manual; sites count 63 + max 80 written. Lakeview confirmed on 3DEP (pads ~4.5-5 m above the 909 ft pool, ~40-50 m off). Note cleaned of booking/season/site-count/ownership-history text.",
+  "flags": [
+    "WATERFRONT (confirm lakeview; no --AWH value): the RV loop's west-edge sites 14, 15, 17 and 19 (around 29.8910,-98.2945 / 29.8913,-98.2943) look across open grass and scrub to Canyon Lake. On 3DEP the pads stand at 281.6-282.1 m, 4.5-5 m above the 909 ft (277.06 m) conservation pool, which the lidar puts ~40-50 m off (steepest 10 m stretch ~16-17%). Under the KY rule (pads 4-6 m above the water at 17-50 m are a view) and at the outer edge of the ~50 m bound, that is lakeview, not lakefront. Current imagery shows the lake drawn down, with the water ~110 m off. rec.gov tags every site 'Lakefront', tent sites included - a loose tag. The east-side sites (28-30) are ~250 m+ from the marina-side shore. Replacement evidence: 'rec.gov site points + Esri + 3DEP 2026-12-02: west-edge RV sites 14/15/17/19 at 281.6-282.1 m, 4.5-5 m above Canyon Lake's 909 ft (277.06 m) pool ~40-50 m away over open grass/scrub -> lakeview (too high for on-water; drawdown water ~110 m off)'.",
+    "FEES: rec.gov's rate table lists RV ELECTRIC $35 in every season but its latest rows end 2025-12-31 (no 2026 row), so the stored $35 is not re-dated. Left alone.",
+    "WEBSITE: the second line https://canyonlaketexas.org/cranes-mill-park/ is a local tourism page, not the Corps. Suggest dropping it (the rec.gov link is the agency's own booking page). PHONE 830-964-3341 matches rec.gov.",
+    "OWNERSHIP federal (USACE, Corps-operated per the rec.gov mailing address 'US Army Corps of Engineers, Attention Cranes Mill Park') is right. PIN 29.89105,-98.29325 is in the RV loop, so no move (the rec.gov facility point 29.88889,-98.29278 is ~240 m south)."
+  ]
+}

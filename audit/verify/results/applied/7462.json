@@ -1,0 +1,55 @@
+{
+  "id": 7462,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://corralrvresort.com/rates/ (operator, read 2026-12-02): 'Daily - Full Hookup $48.00 Back-In Site Utilities Included $55.00 Pull-Thru Site Utilities Included'; 'Weekly - Full Hookup $245.00 Back-In ... $265.00 Pull-Thru'; 'Monthly - Full Hookup $100 Off First Month Of Stay $625.00 Back-In Site Electric: $0.13 / kwh $675.00 Pull-Through Site'; 'Referral Program $50 Off One Month's Rent'; contact 281-351-2761, 1402 South Cherry St Tomball, TX 77375; 'Resident Log in' link to resident.colerealty.com",
+    "https://corralrvresort.com/ (read 2026-12-02): 'travelers often choose it for extended stays'; '210 RV Spaces with cement pads'; '2 Recreation Rooms'; 'Year Round Park'; 'Dog Park'; 'RV sites with pull-through available'; blog 'If you are a long-term renter of an...'",
+    "https://corralrvresort.com/amenities/ (read 2026-12-02): '210 Large Sites Concrete Pads ... full hookups ... 30/50/110 Amp New and Improved Free WiFi Laundry Facility and Showers Two Recreation Rooms ... On-site propane sales Rallies welcome'",
+    "https://corralrvresort.com/policies/ (read 2026-12-02): 'Guests and Pets: 2 adults, 2 kids, 2 pets - 3 adults are allowed if no children or pets'; 'Extra Persons: Daily $5.00 per day per person, Weekly $30.00 ... Monthly $70.00 per month per person aged 6 and above'; 'Check in time is 1:00 and check out time is 12:00 Noon'; 'Discounts are granted to daily guests only'; 'We do not make reservation more than 45 days in advance'; 'NO pop-up campers, travel trailers with expandable ends or non-hard-sided walls ... converted buses ... horse trailers'; 'Tents are not allowed'; 'Showers are available but require quarters'; '24/7 Washateria'; 'A non-refundable $47.00 (one-night fee) is required to hold a reservation'; 'RV's: Nothing older than 2000. Any RV 10 years or older are required to send photos'; 'Credit/debit cards will be charged a 3% processing fee'",
+    "https://corralrvresort.com/make-a-reservation/ (read 2026-12-02): a 'Reservation Form' (name, phone, RV type and length, dates, 'How would you prefer to get your reservation approval? Phone Email', 'Request Reservation') - no booking engine",
+    "Google Maps panel + reviews (headless browser, read 2026-12-02): 'Corral RV Park', 4.1 (214 reviews), 1402 S Cherry St, Tomball, TX 77375, phone +1 281-351-2761, website corralrvresort.com; reviews read: 'I have proudly called Corral RV Park home for the past four years ... Full-time RV living'; owner reply 'continuing to choose us to call us home'; 'I have been living here for a few years'; 'Great place to stop for a weekend or a full timers dream'; 'Very well maintained 200 site park with spacious sites'",
+    "python3 audit/price_research/gateways.py 30.0845,-95.6138 (2026-12-02): none within 40 km (Houston 43 km)",
+    "Esri World_Imagery 600 m frame (read 2026-12-02): stored pin on an interior RV row of the park; Google point (30.08310,-95.61175) at the office building on S Cherry St, ~250 m SE - both inside the park"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 48, "nightly_high": 55, "currency": "USD", "checked": "2026", "extra_person": {"amount": 5, "per": "night", "child": 0, "child_max_age": 5}, "note": "Back-in sites $48 a night, pull-throughs $55, utilities included; weekly $245 / $265; monthly $625 / $675 plus metered electric ($0.13/kWh). A one-night ($47) non-refundable deposit holds a reservation; cards add 3%. Occupancy capped at 2 adults and 2 children (or 3 adults); extra people aged 6 and up $5 a day."},
+      "source": "https://corralrvresort.com/rates/ and https://corralrvresort.com/policies/ (rates, extra persons, deposit, card fee), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "phone", "window_opens_days": 45, "note": "Reservation requests go through the park's web form or by phone and are approved by phone or email. RVs older than 2000 are refused and rigs 10+ years old must send photos first; no tents, pop-ups, soft-sided or converted units. Check-in 1 pm, check-out noon."},
+      "source": "https://corralrvresort.com/make-a-reservation/ ('Request Reservation'; approval by phone or email) and https://corralrvresort.com/policies/ ('We do not make reservation more than 45 days in advance'; rig rules; check-in/out), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://corralrvresort.com/amenities/ ('RV park with full hookups', '30/50/110 Amp'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 210, "pull_through": true},
+      "source": "https://corralrvresort.com/ ('210 RV Spaces with cement pads'; 'RV sites with pull-through available'), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"laundry": true, "showers": true, "wifi": true},
+      "source": "https://corralrvresort.com/amenities/ ('Free WiFi', 'Laundry Facility and Showers') and /policies/ ('24/7 Washateria'; 'Showers are available but require quarters'), read 2026-12-02",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://corralrvresort.com/ ('Year Round Park'), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Large in-town park on S Cherry St in Tomball, northwest of Houston: concrete pads, two rec rooms, a small fishing pond, propane sales. Many sites are long-term residents' (the park markets monthly stays and reviewers describe living there for years). --Claude",
+  "summary": "Operator pages read: back-in $48 / pull-thru $55 nightly (utilities included), weekly/monthly, 210 concrete sites, 30/50 A full hookups, laundry/showers/WiFi, year-round, request-form booking with a 45-day window. Fees high corrected (the $55 is the pull-through rate, not 'with utilities'); all groups manual. Under the gate at $48. Google 4.1 (214). Long-stay character: nightly share unmeasured.",
+  "flags": [
+    "PRICE GATE (private): cheapest RV night $48 (back-in, utilities included; pull-through $55), operator rates page read 2026-12-02 -> passes. Not a Good Sam Park (stored false). Gateway: none within 40 km (Houston 43 km). Google 4.1 (214 reviews).",
+    "LONG-STAY (report): the park markets monthly stays ($100 off the first month, a referral program, a 'Resident Log in' portal, metered electric), and Google reviewers describe full-time living there ('called Corral RV Park home for the past four years', 'living here for a few years'). Nightly guests are taken: a daily rate is posted ($48/$55) and a request form plus phone take bookings, so tests 1-3 pass and no lot sales or memberships appear (test 5). Test 4 (nightly share) is UNMEASURED - no engine shows occupancy. Wording: nothing discourages nightly guests; 'Discounts are granted to daily guests only' favours them. Read as an ordinary in-town park with a large resident share: keep, with the note line (written).",
+    "RIG RULES: 'RV's: Nothing older than 2000. Any RV 10 years or older are required to send photos' - a 2023 rig passes. Truck campers limited to 5 daily stays; no pop-ups or soft-sided units.",
+    "NOTE: the old fees note '$48 ($55 with utilities included)' misread the table - both rates include utilities; $55 is the pull-through price. 'on-site fishing pond' kept as 'a small fishing pond' (policies mention the pond).",
+    "PIN fine: 30.0845,-95.6138 sits on an interior RV row (Google's point is the office ~250 m SE, same park). PHONE 281-351-2761 and WEBSITE https://corralrvresort.com/ confirmed."
+  ]
+}

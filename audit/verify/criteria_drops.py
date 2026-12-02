@@ -899,6 +899,8 @@ DROPS = {
     7393: ("2026-12-02", "over the US$50 price gate (card rate), mediocre reviews break the tie", "p3-797, read bennettsrv.com/rv-ranch 2026-12-02: $51.75 a night for two by card (cash ~3.5% less, ~$49.94) + $3.11 per extra person; no gateway (Fort Worth 51 km), not a GS Park; Google 4.3 / 111 - borderline price, not strong reviews (tiebreaker rule)"),
     7454: ("2026-12-02", "over the US$50 price gate", "p3-800, Newbook engine 2026-12-02: cheapest bookable RV night $60 pull-through for two (engine Good Sam rate $55; 10% off = $54); back-ins not priced online; no gateway (Fort Worth 74 km)"),
     7457: ("2026-12-02", "long-stay in character + no posted nightly rate + no restrooms (standing call)", "p3-800, read Columbus RV Park site 2026-12-02: daily/weekly/monthly rates by phone only, monthly 'long-term camping options' marketed, operator's own page quotes a guest 'The park is mostly residential it seems'; since a fire 'no restrooms or laundry facilities'; Google 4.3 / 188"),
+    7481: ("2026-12-02", "Google reviews under 4.0 (private)", "p3-801, 2026-12-02: Google 3.8 / 122 (automatic private drop, no --AWH note); operator 'NEW MOVE IN SPECIAL', 'a safe environment to live for short and long term rentals alike'"),
+    7220: ("2026-12-02", "mostly long-term and iffy (no rate anywhere, workforce belt)", "p3-801, 2026-12-02: no posted rate on the 2018 Wix site, in Google's 10 reviews or the 2026-10-16 capture (only RV Life $$ on 2 ratings); Crystal City Eagle Ford workforce belt; imagery ~60 pads nearly all holding trailers/fifth wheels; '24 Hour Self-Serve Check-In' the only transient sign (AWH 2026-11-11 mostly-long-term-and-iffy rule)"),
 }
 
 if __name__ == "__main__":
