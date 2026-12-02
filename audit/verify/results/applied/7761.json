@@ -1,0 +1,43 @@
+{
+  "id": 7761,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://rustedrailrv.com/ (operator, read 2026-12-02): 'We are a unique and upscale RV community with three locations in the DFW area ... Kaufman, Forney and Ennis'; 'Live life free from lawn care and HOAs'; 'You can travel and work from any destination'; 'WIFI to Purchase 50/30/20 Amp Hookup Large Pad sites Online Booking'; 'Kaufman, TX Location PER NIGHT $45 PER WEEK $225 PER MONTH $550 + Electric'; FAQ 'Yes, all pad sites have 50/30/20 amp electrical connections.'; 'Do you allow tent camping? No'; 'We do not offer wifi through the park directly'; 'You can make your reservation online up to 24 hours before you arrive. Any further advanced booking requires you to call'; 'What school district is the park in? Our Kaufman location is located in Crandall ISD'; 'When will a spot become available? All our reservations are made and updated automatically online. When one becomes open it will show in the interactive booking map'; 'Cedar Creek Lake only 20 minutes away'; 'Address: 1240 CR 268, Kaufman, TX 75142 Phone: 469.319.9708'; Kaufman booking link https://booking.staylist.app/rustedrail",
+    "https://booking.staylist.app/rustedrail (Staylist guest portal, read 2026-12-02 by curl): 'For reservation over 7 days please call or text Rusted Rail Reservations at 469.319.9708'; the only site category offered is 'Long Term Guest'; Class C Motorhome is a rig type",
+    "https://booking.staylist.app/rustedrail/booking/units (Staylist search, read 2026-12-02) for 2 adults, nights 2026-12-15, 2027-01-12 and 2027-03-09 (weeknights): the same five sites each time - 'Long Term Guest 34 40 ft Max Length 0.00 /night', and sites 37, 47, 48, 64 alike",
+    "https://booking.staylist.app/rustedrail/booking/map (Staylist site map, read 2026-12-02): RV sites numbered 1-86 (no 29) = 85 sites, plus the office",
+    "Google Maps panel (headless browser, read 2026-12-02): 'Rusted Rail RV Park' 4.5 (62 reviews), 1240 Co Rd 268, Kaufman, TX 75142, phone +1 469-319-9708, website rustedrailrv.com; point 32.60737,-96.38728",
+    "audit/price_research/gateways.py 32.6074,-96.3873 (run 2026-12-02): 'none within 40 km; nearest: Dallas 43 km'"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 45, "nightly_high": 45, "currency": "USD", "checked": "2026", "note": "Kaufman park: $45 a night, $225 a week, $550 a month plus electric. Read on the operator's pricing table 2026-12-02 (the online engine shows the sites at 0.00 under a 'Long Term Guest' category)."},
+      "source": "https://rustedrailrv.com/ ('Kaufman, TX Location PER NIGHT $45 PER WEEK $225 PER MONTH $550 + Electric'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://booking.staylist.app/rustedrail", "note": "Online booking on the park's Staylist portal for stays up to 7 nights; longer stays, and per the FAQ any booking more than 24 hours ahead, by phone or text."},
+      "source": "https://booking.staylist.app/rustedrail ('For reservation over 7 days please call or text Rusted Rail Reservations at 469.319.9708') + https://rustedrailrv.com/ FAQ ('You can make your reservation online up to 24 hours before you arrive. Any further advanced booking requires you to call'), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50},
+      "source": "https://rustedrailrv.com/ FAQ ('Yes, all pad sites have 50/30/20 amp electrical connections.'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 85, "max_rig_ft": 40},
+      "source": "https://booking.staylist.app/rustedrail/booking/map (sites numbered 1-86, no 29) + /booking/units ('40 ft Max Length' on every site offered), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Kaufman park of a three-park DFW-area RV community (with Forney and Ennis), marketed to long-term residents as well as travellers; most sites are taken by long-term guests, so call ahead. No tents. Wi-Fi only through a third-party provider. Cedar Creek Lake is about 20 minutes away. --Claude",
+  "summary": "Operator: $45/night, $225/week, $550/month + electric (confirmed, dated 2026); 50/30/20 A; Staylist portal for stays up to 7 nights (call for longer). Staylist map: 85 sites; three weeknight searches each showed only 5 open sites, all in the sole 'Long Term Guest' category, 40 ft max. Fees, booking, hookups, sites written manual; note cleaned. Google 4.5 (62). Passes the gate at $45; long-stay character - reviewer check.",
+  "flags": [
+    "PRICE GATE: $45 a night (operator pricing table, read 2026-12-02) - passes, narrowly. Google 4.5 (62 reviews). No gateway within 40 km (Dallas 43 km). No Good Sam/member discount posted.",
+    "LONG-STAY (borderline, reviewer): the operator markets residence ('Live life free from lawn care and HOAs', a school-district FAQ, 'When will a spot become available? ... When one becomes open it will show in the interactive booking map'); the Staylist engine's ONLY category is 'Long Term Guest'; on three weeknights (2026-12-15, 2027-01-12, 2027-03-09) the same 5 of 85 sites (34, 37, 47, 48, 64) were open, i.e. ~94% occupied by standing stays. Tests: 1 pass (one night bookable online), 2 pass ($45 nightly posted + engine), 3 none (no age rule; 'community and family-oriented'), 4 unmeasured/doubtful (no nightly category; ~6% of sites open), 5 none (no lots sold). Not iffy (posted rate, 62 reviews at 4.5), so not an automatic drop; kept with a 'most sites are taken by long-term guests' note line - AWH may prefer a drop.",
+    "BOOKING: Staylist (operator platform). The FAQ ('online up to 24 hours before you arrive. Any further advanced booking requires you to call') and the portal ('For reservation over 7 days please call or text') read differently - both in booking.note.",
+    "SITES: 85 on the Staylist map (stored none); every site offered posts '40 ft Max Length'. Stored pull_through true (note-derived) not on any page - left alone. Stored laundry (note-derived) not on the operator page - left alone. Wi-Fi is third-party only ('We do not offer wifi through the park directly').",
+    "WATERFRONT not waterfront confirmed (inland; Cedar Creek Lake 20 minutes). LEAD-ish: the site also links https://booking.staylist.app/Lakesiderv (another Staylist property, not checked). PIN 32.60756,-96.38677 within ~25 m of Google's point - no move. PHONE 469-319-9708 and WEBSITE confirmed."
+  ]
+}

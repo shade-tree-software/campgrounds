@@ -1,0 +1,11 @@
+# p3-790 notes
+- 7298 River Ranch: DONE. county site Cloudflare; Wayback fee PDF rev 2024-03-19 W/E $24, WES $30; pin 2.1km off -> 30.6359,-97.9228 (ArcGIS sites 1-24).
+- 7743 River Rock: DONE. no rate; phone booking; count cleared; lakeview kept (N units 20-30m lead).
+- 7299 Riverside Bay City: DONE. fees confirmed; phone 979-245-0340; riverview -> not waterfront lead.
+- 7747 Road Life: DONE. $45 confirmed; Firefly; count cleared.
+- 7751 Rockport Oaks: DONE. DROP CANDIDATE deeded-lot HOA; pin wrong park ~450m -> 28.0178,-97.0785; pond->not wf; site spam.
+- 7752 Rockport Ranch I: DONE. $45; pond lead down (no site numbers); note borrowed RR II.
+- 7761 Rusted Rail: DONE. $45; Staylist only 'Long Term Guest' category, 5/85 open -> borderline long-stay flag.
+- 7760 Royal Oaks: DONE. $40 undated (site 2022); 36 FHU; long-stay unmeasured.
+- 7762 Rusty Armadillo: DONE. shell site, no Google reviews -> drop candidate presence. 7775 Sandy Pines: DONE. workforce monthly no rate -> drop candidate test 2.
+- 7776 Sargent Shores: DONE. rates undated (2012 footer); riverfront kept w/ canal vocab question; sites 7-8.

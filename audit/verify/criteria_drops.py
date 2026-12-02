@@ -881,6 +881,9 @@ DROPS = {
     7680: ("2026-12-02", "Google reviews under 4.0 (private)", "p3-788, 2026-12-02: Google 3.9 / 30 ('Oasis RV Park' at the pin); operator posts only weekly $159 / monthly $499; Campspot returned no site types for Jan or Apr 2027"),
     7688: ("2026-12-02", "Google reviews under 4.0 (private)", "p3-788, 2026-12-02: Google 3.9 / 31 at the pin; Facebook only, no posted rate"),
     7722: ("2026-12-02", "long-stay park (test 2: month-to-month, no nightly rate)", "p3-789, read quailcrossingwaco.com/about 2026-12-02: 'dedicated to providing a peaceful haven for those seeking a longer stay with month to month terms'; 'Residents Only' login, 'Meet some of our residents'; no nightly rate or engine (only rates page in Wayback is 2021); RoverPass unclaimed; Google 4.1 / 77"),
+    7751: ("2026-12-02", "long-stay park (tests 2 and 5: deeded-lot community, HOA rentals only)", "p3-790, read rockportoaksrv site 2026-12-02: 'the first Community-owned Deeded Luxury RV Park ... custom design your own deeded RV lot', 25 'Lots for Sale Or Rent', Phase V pre-sales; rentals only via the RV HOA email; no nightly rate or engine; site footer compromised (slot spam); Google 4.1 / 53"),
+    7775: ("2026-12-02", "long-stay park (test 2: work crews, monthly payments, no rate)", "p3-790, read Sandy Pines site 2026-12-02: 'a favorite stop for pipeline crews, construction teams, linemen', rules 'Payments are due on the first of each month', no rate anywhere, 'Call to Book'; Google 5.0 / 6"),
+    7762: ("2026-12-02", "no live web presence (private)", "p3-790, 2026-12-02: site is a placeholder ('Camping More later.', Reservation buttons link to '#'), no rate anywhere; Google listing has no rating, reviews or phone; only a phone and an RV Life $$ tier"),
 }
 
 if __name__ == "__main__":
