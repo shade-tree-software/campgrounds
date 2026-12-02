@@ -1,0 +1,61 @@
+{
+  "id": 7107,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.fs.usda.gov/r08/texas/recreation/cagle-recreation-area (FS page, last updated 2025-10-14, read 2026-12-02): 'Site Open'; 'two camping loops with 47 full-service RV sites nestled among the pines'; 'Reservations for all sites must be made at least 48 hours in advance online at www.recreation.gov or by calling 877-444-6777. All sites are walk-up capable but may only be occupied on a day-to-day basis until the next reservation arrives for that particular site.'; 'All 47 sites offer full service which includes water, electricity, sewer hookups, tent pad, lantern post and fire ring.'; 'Single Site with electric, water and sewer hook-ups: $30 per night'; 'With Senior or Access Pass - $20'; 'Day-Use Fee - $5.00 per day'; 'Phone: (936) 344-6205'; 'Restrooms Yes, Flush toilet(s)'; 'Potable water is available at this site.'; 'Latitude: 30.5221 Longitude: -95.5902'; page banner 'Fire Danger Status Extreme'",
+    "https://www.recreation.gov/api/camps/campgrounds/234004 (read 2026-12-02): 'sites with full-service hookups organized into two loops. Each loop has sites overlooking Lake Conroe and restrooms with flush toilets, sinks and hot showers.'; 'Swimming is not allowed'; notices 'No horses allowed', 'One camping unit plus one vehicle per site', 'Additional vehicles $5 fee per day; extra vehicles must use overflow parking lot at day use area', 'Only two tents and up to eight people are allowed at a campsite'; rules maxConsecutiveStay 14, reservationCutOff 2 (2007-10-02..2050-12-31); facility_phone 936-344-6205",
+    "https://www.recreation.gov/api/camps/campgrounds/234004/rates (read 2026-12-02): Peak Season 2026-01-01..12-31 and 2027-01-01..12-31: 'PeakSTANDARD ELECTRIC' $30",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:234004 (catalog, read 2026-12-02): 47 STANDARD ELECTRIC sites (RV/Tent/Trailer), loops SWGU (001-019) and SYME (020-047); 41 reservable, 5 'non-reservable host site' (001, 011, 013, 039, 045) and 020; Electricity Hookup '50/30', Water Y, Sewer Y on all 47; Max Vehicle Length 40-60 ft; site notices: 'Fires, campfires or charcoal fires continue to be prohibited on the Sam Houston NF. This includes Cagle Recreation Area. Visitors may use gas and propane grills, lanterns and stoves'; on 020: 'Sites 12, 18, 20, 27, 28, 29,30,31, 32, 33, 34, 41, 43, 44, 45 and 46 are Closed ... due to Hazards of dying trees starting from Sunday, Nov. 13, 2011 to further notice.' (January 2027 calendar sells 012, 018, 027, 033, 044, 046 - stale)",
+    "rec.gov per-site preview photos (cdn.recreation.gov, read 2026-12-02): site 034 (57785_4027754c...) and 035 (57091_73531fba...) show Lake Conroe through the pines beyond the pad; 032 (57579_9495a729...) shows open water between trunks at the edge",
+    "Esri World_Imagery 520 m frame with the catalog points plotted + USGS 3DEP EPQS (read 2026-12-02): the SYME west-edge sites 032/034/035 sit ~46-58 m from Lake Conroe under continuous pine canopy at 65.6-65.9 m, ~4.3-4.6 m above the 201-ft (61.26 m) conservation pool (lidar water 60.88 m); catalog centroid 30.5222,-95.5899"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 30,
+        "nightly_high": 30,
+        "currency": "USD",
+        "checked": "2026",
+        "extra_vehicle": {"included": 1, "amount": 5, "per": "night"},
+        "note": "Every site is a full-hookup site at $30 a night ($20 with a Senior or Access pass). One camping unit plus one vehicle a site; extra vehicles $5 a day in the day-use overflow lot. Day use $5. Read 2026-12-02."
+      },
+      "source": "https://www.fs.usda.gov/r08/texas/recreation/cagle-recreation-area ('$30 per night'; 'With Senior or Access Pass - $20'; 'Day-Use Fee - $5.00 per day') + https://www.recreation.gov/api/camps/campgrounds/234004 (rates $30 2026-2027; 'One camping unit plus one vehicle per site'; 'Additional vehicles $5 fee per day'), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:234004 (Electricity Hookup 50/30, Water and Sewer Y on all 47 sites) + FS page ('water, electricity, sewer hookups'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 47, "max_rig_ft": 60},
+      "source": "https://www.fs.usda.gov/r08/texas/recreation/cagle-recreation-area ('47 full-service RV sites') + rec.gov catalog (Max Vehicle Length 40-60 ft), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "potable_water": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/234004 ('restrooms with flush toilets, sinks and hot showers') + FS page ('Flush toilet(s)'; 'Potable water is available'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "recreation.gov",
+        "fcfs": "after_cutoff",
+        "reserve_until": {"relative_to": "arrival", "offset_hours": -48},
+        "max_stay_nights": 14,
+        "note": "Reservations close 48 hours before arrival; any unreserved site can then be taken walk-up, day to day, until the next reservation for it arrives. The five host sites are not sold."
+      },
+      "source": "https://www.fs.usda.gov/r08/texas/recreation/cagle-recreation-area ('must be made at least 48 hours in advance ... All sites are walk-up capable but may only be occupied on a day-to-day basis until the next reservation arrives') + rec.gov rules (reservationCutOff 2, maxConsecutiveStay 14), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "USFS campground on the east shore of Lake Conroe in the Sam Houston National Forest, off FM 1375 west of New Waverly. Two pine-shaded loops, SWGU (001-019) to the north and SYME (020-047) to the south; the SYME sites along the west edge (032, 034, 035) look through the trees to the lake. Boat ramp, picnic area and the 2-mile Cagle Trail; no swimming. A campfire ban covered the Sam Houston NF in late 2026 (gas grills and stoves allowed). --Claude",
+  "summary": "FS page + rec.gov 234004: 47 full-hookup 50/30 A sites in two loops, $30 ($20 Senior/Access) 2026-2027, flush toilets, hot showers, water; reservations close 48 h out, then walk-up day-to-day; 14 nights; extra vehicle $5. Fees confirmed + extra_vehicle, hookups/sites (max 60)/facilities written manual, booking fcfs some_sites -> after_cutoff with reserve_until -48 h; note rewritten. Waterfront lead: lakeview for 032/034/035.",
+  "flags": [
+    "WATERFRONT (re-audit lead, upgrade not waterfront -> lakeview): rec.gov's own per-site photos for SYME sites 034 and 035 (and the edge of 032) show Lake Conroe through the pines beyond the pad - the filtered-view rule (official campsite photos from even a few RV sites) earns lakeview. These are ordinary reservable STANDARD ELECTRIC sites sold nightly. Not on-water: on Esri + 3DEP the pads are ~46-58 m from the shore under continuous pine canopy and 4.3-4.6 m above the 201-ft (61.26 m) Lake Conroe conservation pool. The stored evidence said Proximity-to-Water was blank for all 47 sites (still true) and called 'sites overlooking the lake' prose only - the photos now support it. Replacement evidence: 'rec.gov site photos 034/035 (and 032) show Lake Conroe through the pines; pads 46-58 m from shore under canopy, 4.3-4.6 m above the 201-ft pool (3DEP 2026-12-02) -> lakeview'.",
+    "BOOKING: stored fcfs 'some_sites' came from note prose; the FS page says every site is walk-up capable after the 48-hour reservation cutoff, day to day - after_cutoff with reserve_until -48 h. The six non-reservable catalog sites are host sites (001, 011, 013, 039, 045) plus 020.",
+    "STALE NOTICE: rec.gov site 020 still carries a 2011 notice closing 16 sites 'due to Hazards of dying trees ... to further notice'; the January 2027 calendar sells those sites (012, 018, 027, 033, 044, 046 checked), so it is stale - no status written. Campfire ban notice on several sites (Sam Houston NF), FS Fire Danger 'Extreme' on 2026-12-02 - in the note.",
+    "PIN 30.52400,-95.58850 is ~240 m NE of the catalog centroid 30.5222,-95.5899 (FS lat/long 30.5221,-95.5902), at the SWGU loop's east edge - just under the 250 m threshold; optional move to 30.5222,-95.5899. PHONE 936-344-6205 confirmed (FS district office + rec.gov). WEBSITES both live. OWNERSHIP federal (USFS) correct."
+  ]
+}

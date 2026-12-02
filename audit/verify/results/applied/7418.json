@@ -1,0 +1,57 @@
+{
+  "id": 7418,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://buenavistawildlifesafari.com/buena-vista-rv-park/ (operator RV park page, plain curl, read 2026-12-02): 'Paved Pads Clean Showers Guest Laundry Petting Zoo Dog Park Wildlife Park'; 'RV Park Hours Check-In Time: 3 pm; Check-Out Time 2 pm Site Is Accessible 24/7'; 'Pricing Back-In: $40 Pull-Through: $50 Safari Tickets Sold Separately Monthly Rentals Require A Contract'; 'Park Amenities Free Wifi Full Hook-ups 30/50 Amp Electrical Concrete Patios'; FAQ 'Are You Open Every Day? Yes, with the exceptions of Christmas Day and Thanksgiving.'; 'Book Now' -> https://resnexus.com/resnexus/reservations/book/1814E9D5-6025-4E15-A280-B1A460AE0AEA",
+    "https://buenavistawildlifesafari.com/ (home page, read 2026-12-02): 'Buena Vista Wildlife Safari & RV Park Located In Evant, Texas'; drive-thru safari, RV park, cabins and a bunkhouse",
+    "Google Maps (gm.py under the shared lock, 2026-12-02): 'Buena Vista Wildlife Safari and RV Park' 4.7 (289 reviews; the listing covers the safari attraction too), phone +1 254-791-5441, 1830 S, S Hwy 281, Evant, TX 76525",
+    "python3 audit/price_research/gateways.py 31.46187,-98.16353 (2026-12-02): 'none within 40 km; nearest: Austin 139 km'",
+    "Esri World_Imagery 400 m frame at the stored pin (read 2026-12-02): the pin sits at the entrance on US-281; the RV park is two long gravel loops of pads ~130 m north-west (~31.4630,-98.1639), about 20 rigs on 60+ pads; the safari office and cabins between; a stock pond ~150 m west of the pads"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 40,
+        "nightly_high": 50,
+        "currency": "USD",
+        "checked": "2026",
+        "note": "Back-in sites $40 a night, pull-through $50; safari tickets are sold separately. Monthly rentals require a contract. Read 2026-12-02."
+      },
+      "source": "https://buenavistawildlifesafari.com/buena-vista-rv-park/ ('Back-In: $40 Pull-Through: $50'), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://buenavistawildlifesafari.com/buena-vista-rv-park/ ('Full Hook-ups 30/50 Amp Electrical'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"pull_through": true},
+      "source": "https://buenavistawildlifesafari.com/buena-vista-rv-park/ ('Pull-Through: $50'), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "wifi": true},
+      "source": "https://buenavistawildlifesafari.com/buena-vista-rv-park/ ('Clean Showers Guest Laundry'; 'Free Wifi'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://resnexus.com/resnexus/reservations/book/1814E9D5-6025-4E15-A280-B1A460AE0AEA"},
+      "source": "https://buenavistawildlifesafari.com/buena-vista-rv-park/ ('Reserve Your Spot Online Book Now!' -> ResNexus booking page; not opened - ResNexus is Incapsula-walled), read 2026-12-02",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true, "note": "Open every day except Christmas Day and Thanksgiving; RV sites accessible 24/7."},
+      "source": "https://buenavistawildlifesafari.com/buena-vista-rv-park/ ('Site Is Accessible 24/7'; 'Are You Open Every Day? Yes, with the exceptions of Christmas Day and Thanksgiving.'), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "RV park at a drive-thru wildlife safari on US-281 just south of Evant: paved pads with concrete patios in two gravel loops behind the safari office, plus cabins and a bunkhouse. Petting zoo, dog park, play areas and a splash pool in season; most RVs up to 42 ft can drive the safari loop. --Claude",
+  "summary": "Operator page: full hookups 30/50 A, back-in $40 / pull-through $50, monthly by contract, showers, laundry, wifi, open daily except Christmas/Thanksgiving, books on ResNexus; Google 4.7 (289, shared with the safari). Fees (none -> 40/50), hookups electric 50, sites, facilities, booking, season written manual; note cleaned. Not waterfront confirmed.",
+  "flags": [
+    "PRICE GATE (private): passes - back-in $40 a night (pull-through $50), operator page read 2026-12-02 (the page carries no year); no gateway within 40 km (Austin 139 km). Google Maps 4.7 from 289 reviews, but the listing is the safari attraction's as well as the RV park's. RV Life 4.5 stars, $$.",
+    "LONG-STAY: not long-stay in character - nightly rates posted and an online engine (test 2 passes); 'Monthly Rentals Require A Contract' is the only long-stay wording; imagery shows about 20 rigs on 60+ pads, so no sign of a mostly-resident park. Nightly share not measured (ResNexus not opened). No age rule, no closure season.",
+    "WATERFRONT: not waterfront confirmed - the nearest water is a stock pond ~150 m west of the pads across open ground.",
+    "PIN 31.46187,-98.16353 sits at the entrance on US-281, ~130 m from the RV loops (31.4630,-98.1639) - under the 250 m threshold, optional move. PHONE (254) 791-5441 matches Google. WEBSITE live. discounts (good_sam false, military true) are derived from the Good Sam directory and the operator page is silent - left alone."
+  ]
+}

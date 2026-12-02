@@ -1,0 +1,52 @@
+{
+  "id": 7427,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://campcaravanwaco.com/ (operator home page; plain curl answered Mod_Security '406 Not Acceptable', read through the headless browser with a full desktop Chrome UA under the shared lock, 2026-12-02): 'Most RV sites are large enough to accommodate all size rigs. Plus, there is coin laundry and free Wi-Fi throughout the park.'; 'Park Features Dog Park WiFi Back-in & Pull Through Sites Coin Laundry'; 'Address: 11900 Chapel Rd, Lorena, TX 76655 DO NOT FOLLOW GOOGLE AROUND TO LEUTWYLER RD'; 'PHONE: (254) 214-8850'; 'all of the sites are full-hookup'; 'Many of our campers are full-timers'; 'For a monthly site, email or call 254-214-8850.'",
+    "https://campcaravanwaco.com/reservations/ (same route, read 2026-12-02): 'Class A Motorhomes are no longer allowed at Camp Caravan Waco'; 'The \"long\" pull-thru sites (23 – 27, 29-30 & 33) will accommodate any size rigs and include 30/50 amp power, water, sewer, and WiFi. The \"short\" pull-thru sites (28, 31 – 37) will accommodate rigs under 30 feet'; 'No tents or pop-ups are allowed. All rigs must be self-contained.'; 'Do not book a same-day reservation unless you will arrive before 6 p.m.'; 'Daily: $40 Weekly: $280 Monthly: Please call for more information'; 'Most of the back-in full hookup RV sites are monthly guests but occasionally they have openings.' (back-in also 'Daily: $40'); an on-page availability calendar ('Check the availability calendar for an RV Site Reservation')",
+    "Google Maps (gm.py under the shared lock, 2026-12-02): 'Camp Caravan RV Park Waco' 4.7 (56 reviews), phone +1 254-214-8850, 11900 Chapel Rd, Lorena, TX 76655",
+    "python3 audit/price_research/gateways.py 31.46258,-97.24725 (2026-12-02): 'none within 40 km; nearest: Austin 141 km'",
+    "Esri World_Imagery 320 m and USGS NAIP 700 m frames (read 2026-12-02): the stored pin (= Google's point) sits where the park drive leaves Chapel Rd; Esri predates the park; NAIP shows gravel strips among trees north-west of the pin beside a large pipe/lumber yard, not clear enough to count sites; no water"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 40,
+        "nightly_high": 40,
+        "currency": "USD",
+        "checked": "2026",
+        "note": "Every RV site $40 a night or $280 a week; monthly by arrangement. Read 2026-12-02."
+      },
+      "source": "https://campcaravanwaco.com/reservations/ ('Daily: $40 Weekly: $280'), read 2026-12-02 (browser)",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://campcaravanwaco.com/reservations/ ('30/50 amp power, water, sewer, and WiFi'), read 2026-12-02 (browser)",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"pull_through": true},
+      "source": "https://campcaravanwaco.com/reservations/ (pull-thru sites 23-37), read 2026-12-02 (browser)",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"laundry": true, "wifi": true},
+      "source": "https://campcaravanwaco.com/ ('Coin Laundry'; 'free Wi-Fi throughout the park'), read 2026-12-02 (browser)",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://campcaravanwaco.com/reservations/", "note": "Same-day bookings only when arriving before 6 p.m."},
+      "source": "https://campcaravanwaco.com/reservations/ (on-page availability calendar; 'Do not book a same-day reservation unless you will arrive before 6 p.m.'), read 2026-12-02 (browser)",
+      "method": "manual"
+    }
+  },
+  "note": "Wooded RV park off Chapel Rd near Lorena, about 11 miles south of downtown Waco; enter from Chapel Rd (there is no way in from Leutwyler Rd). Mostly long-term: most back-in sites hold monthly guests and many campers are full-timers; the pull-through sites 23-37 are the ones sold by the night (28 and 31-37 take rigs under 30 ft). Class A motorhomes are not allowed; no tents or pop-ups, self-contained rigs only. Dog park. --Claude",
+  "summary": "Operator site (browser; curl 406): full hookups 30/50 A, $40/night or $280/week, monthly by call, pull-throughs 23-37 nightly, back-ins mostly monthly, Class A banned, coin laundry, wifi; Google 4.7 (56). Fees confirmed (note cleaned), hookups/sites/facilities/booking written manual; note rewritten with the long-stay line.",
+  "flags": [
+    "PRICE GATE (private): passes - $40 a night, operator page read 2026-12-02 (page undated, footer 'Copyright 2026'); no gateway within 40 km (Austin 141 km). Google Maps 4.7 from 56 reviews; RV Life 4.5 stars, $$.",
+    "LONG-STAY (caveat band, keep): the operator says 'Many of our campers are full-timers' and 'Most of the back-in full hookup RV sites are monthly guests but occasionally they have openings'; the nightly product is the pull-through row, sites 23-37 (15 sites), with back-ins sold nightly when open. Site numbers run to at least 37, so the nightly share is roughly 15 of ~37 (~40%) - in the 10-50% band; the total site count is not posted and imagery could not count it. Test 2 passes (posted $40 nightly rate + on-page booking calendar); no age rule, no owner-lot/membership wording, no 'monthly preferred' or 'call for room' wording, no seasonal closure. Note now says it is mostly long-term.",
+    "RIG RULE: 'Class A Motorhomes are no longer allowed' - a Class C (EKKO) is not excluded; the 'short' pull-throughs take rigs under 30 ft, the 'long' ones any size.",
+    "BOT WALL: campcaravanwaco.com answers plain curl with Mod_Security 406; read via the headless browser (full Chrome UA, flock). PHONE (254) 214-8850 confirmed. WEBSITE live. PIN 31.46258,-97.24725 = Google's point at the park drive off Chapel Rd; the site rows are not identifiable on imagery, so no move proposed."
+  ]
+}

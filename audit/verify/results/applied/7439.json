@@ -1,0 +1,48 @@
+{
+  "id": 7439,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.cascadecaverns.com/campground/ (operator page; plain curl answered Cloudflare 'Attention Required!' 403, read through the headless browser with a full desktop Chrome UA under the shared lock, 2026-12-02): 'Explore our 103 acres of native Texas habitat in a unique campground-park in the heart of the Texas Hill Country ... just 2.5 miles from the Interstate.'; 'REQUEST RESERVATIONS CAMPING RATES Camping Rules & Restrictions Full RV Hookups Laundry Center Nature Trails Dog Run Bathrooms & Bath House Covered Pavilion Camper Storage'; 'Tent Camping Available'; '226 Cascade Caverns Rd Boerne, TX 78015'; 'OPEN 7 Days A WEEK'",
+    "https://fareharbor.com/embeds/book/cascadecaverns/items/?flow=987930&full-items=yes and items 473297 / 473294 / 473260 (the campground's FareHarbor booking, same browser route, read 2026-12-02): 'Full Hookup Camp Site ... 1 Night- 1 Month Stays ... From $50 – 600' ($50 One Night Stay); 'Power & Water Site ... 1 Night- 1 Month Stays ... From $45' ($45 one night); 'Power Only Sites ... 1 Night- 2 Week Stays ... From $40' ('$40 One Night Stay ... Prices for Wednesday, December 2, 2026'); 'Tent Camp Sites ... 1 Night- 7 Night Stays ... From $35'; What to Know: '\"Large Rigs\" (over 35-feet long) are NOT permitted in the park. There is also a 6-Month long term stay limit.'; 'RVs manufactured before the Year 2000 or \"derelict\" (poorly maintained) RVs are NOT permitted'; 'No Class A or C in Section E. No 5th Wheel\\Travel Trailers over 27 feet.'; 'No Class A or C in Sections F-I. No 5th Wheel\\Travel Trailers over 20 feet.'; 'Airstream and Mercedes Sprinter RV owners get a 20% discount on daily/nightly rates.'; 'Coin operated laundry facility.'; 'Complimentary Internet/WiFi is provided to all campers/RV-ers.'; 'Showers and restrooms provided at the upper and lower areas of the park.'",
+    "https://www.cascadecaverns.com/wp-content/uploads/2023/09/Camping-Rates-Flyer-Jul-2021.docx.pdf (operator rate sheet 'As of July 1, 2021', linked from the live campground page, read 2026-12-02): note (2) 'No Class A or C in Section E' is attached to 'Electric and Water $45', note (3) 'No Class A or C in Sections F-I' to 'Electric Only $40'; 'Full Hookup (2 People) $50'; 'Extra Person $5 (Over 6 Years)'",
+    "Google Maps (gm.py under the shared lock, 2026-12-02): 'Cascade Caverns' 4.7 (1,350 reviews) - the cavern attraction's listing, not the campground's alone; phone +1 830-755-8080",
+    "python3 audit/price_research/gateways.py 29.762,-98.6815 (2026-12-02): 'none within 40 km; nearest: San Antonio 42 km'"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 50,
+        "nightly_high": 50,
+        "currency": "USD",
+        "checked": "2026",
+        "note": "Full-hookup sites $50 a night. Power-and-water ($45) and power-only ($40) sites are in Sections E-I, which bar Class A and Class C motorhomes, so a motorhome books a full-hookup site; tent sites $35. Read on the park's FareHarbor booking 2026-12-02."
+      },
+      "source": "https://fareharbor.com/embeds/book/cascadecaverns/items/?flow=987930&full-items=yes ('Full Hookup Camp Site ... $50 One Night Stay'; 'No Class A or C in Section E'; 'No Class A or C in Sections F-I') + rate sheet Camping-Rates-Flyer-Jul-2021 (Section notes tied to the Electric and Water / Electric Only rows), read 2026-12-02 (browser)",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"max_rig_ft": 35},
+      "source": "https://fareharbor.com/embeds/book/cascadecaverns/items/473297/ ('\"Large Rigs\" (over 35-feet long) are NOT permitted in the park.'), read 2026-12-02 (browser)",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "wifi": true},
+      "source": "https://fareharbor.com/embeds/book/cascadecaverns/items/473297/ ('Showers and restrooms provided at the upper and lower areas of the park'; 'Coin operated laundry facility'; 'Complimentary Internet/WiFi') + campground page ('Laundry Center'), read 2026-12-02 (browser)",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://fareharbor.com/embeds/book/cascadecaverns/items/?flow=987930&full-items=yes", "note": "Stays of one night to a month (power-only sites up to two weeks, tent sites up to a week); a 6-month long-term limit."},
+      "source": "https://fareharbor.com/embeds/book/cascadecaverns/items/?flow=987930&full-items=yes ('1 Night- 1 Month Stays'; '1 Night- 2 Week Stays'; '6-Month long term stay limit'; per-date calendar), read 2026-12-02 (browser)",
+      "method": "manual"
+    }
+  },
+  "note": "Campground on a 103-acre Hill Country property at Cascade Caverns, 2.5 miles off I-10 at Boerne, with daily cave tours. No RV over 35 ft or built before 2000; Class A and C motorhomes are kept out of Sections E-I (the power-and-water and power-only sections), so a motorhome books a full-hookup site. Nature trails, dog run, covered pavilion. --Claude",
+  "summary": "Operator page + FareHarbor (browser; Cloudflare 403 to curl): full hookup $50, power & water $45, power only $40, tent $35; no rigs over 35 ft, none pre-2000, no Class A/C in Sections E-I (the $45/$40 sections); showers, laundry, wifi; 1 night-1 month. Fees 40/50 -> 50/50 (the motorhome-bookable type), max_rig_ft 60 -> 35, facilities + wifi, booking platform/url/note written manual; note rewritten.",
+  "flags": [
+    "PRICE GATE (private): passes at exactly the line - the cheapest night a 23-ft Class C may book is the $50 full-hookup site (FareHarbor 2026-12-02; 2 people per the operator's rate sheet), because 'No Class A or C in Section E' and 'No Class A or C in Sections F-I' cover the $45 power-and-water and $40 power-only sites (the live FareHarbor notes don't name which sections are which; the operator's July 2021 rate sheet ties them to those two rows). Not over $50, no Good Sam Park figure needed; the stored good_sam true (derived, Good Sam directory) would bring it to $45 if it holds. Nearest gateway San Antonio 42 km - just outside 40 km. The Airstream/Mercedes Sprinter 20% discount does not apply to a Ford Transit rig. Google Maps 4.7 from 1,350 reviews, but that is the cavern attraction's listing; RV Life 4.5 stars, $$. Narrow pass with strong reviews - not a drop candidate in my reading.",
+    "FIT: 'Large Rigs (over 35-feet long) are NOT permitted' and 'RVs manufactured before the Year 2000 ... are NOT permitted' - a 23-ft 2023 rig passes. The stored note and max_rig_ft ('big-rig access to 60 ft') contradicted the operator; max_rig_ft -> 35.",
+    "LONG-STAY: not long-stay in character - nightly online booking on FareHarbor; stays capped at a month (a '6-Month long term stay limit' overall); monthly rates on the 2021 sheet only. No age rule, no closure season.",
+    "UNVERIFIED stored values: sites.count 95, pull_through true and hookups electric 50 (derived from note prose) - no operator page read today states them (the 2016 map handout is image-only); left alone. Stored note lines about '46 full-hookup' and '20 pull-throughs' dropped as unsourced.",
+    "BOT WALL: cascadecaverns.com answers plain curl with Cloudflare 'Attention Required!' (403); read via the headless browser (full Chrome UA, flock). PHONE 830-755-8080 matches Google. WEBSITE live. WATERFRONT not waterfront - no water named or seen (stored evidence: wooded property, no frontage); not re-imaged. PIN 29.76200,-98.68150 vs Google 29.7637,-98.6803 (~220 m) - no move."
+  ]
+}

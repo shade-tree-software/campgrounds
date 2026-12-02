@@ -1,0 +1,52 @@
+{
+  "id": 15503,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://koa.com/campgrounds/hubbardlake/ (KOA campground page; plain curl 403 Cloudflare, read through the headless browser driver under the shared lock, 2026-12-02): 'Reserve: 1-254-559-3000'; 'RV Sites: Enjoy Back-In and Pull-Thru RV Sites with full hookup options.'; 'Tent Sites: Choose from basic Tent Sites or those with water and electricity'; 'Arch Cabins:: Looking for a cute, clean and decorated cabin over looking the pond?'; 'Enjoy leisurely picnics at the fishing pond, or take short drives to explore Hubbard Creek Lake and Possum Kingdom Lake'; 'hot shower'; 'on-site laundry facilities'; 'well-stocked KOA store'; 'free WI-FI'; '50 Max Amp'; '100' Max Length'; camper reviews dated 2026-09-28..11-22, one: 'I have been there for 4 years amazing place to live.'",
+    "https://koa.com/campgrounds/hubbardlake/reserve/ via audit/private_gap_browser/koa.py (RV, 2 adults, no pets, a 23-ft motorhome, no slide-outs; read 2026-12-02): 2027-01-12, one night: 'Pull Thru, 50/30/20 Amps, Full Hookups' $39.89 avg/night, 'Back In, 50/30/20 Amps, Full Hookups' $39.89; 2027-06-12 (Saturday), one night: both $47.89",
+    "Google Maps (gm.py under the shared lock, 2026-12-02): 'Breckenridge / Hubbard Creek Lake KOA Journey' 4.6 (29 reviews), phone +1 254-559-3000, 2833 W Walker St, Breckenridge, TX 76424, website koa.com/campgrounds/hubbardlake/",
+    "python3 audit/price_research/gateways.py 32.75474,-98.93647 (2026-12-02): 'none within 40 km; nearest: Fort Worth 150 km'",
+    "Esri World_Imagery 500 m frame at the stored pin 32.75474,-98.93647 (read 2026-12-02): gravel RV rows (about six rows) between a truck-stop lot to the north and a pond of roughly 105 x 50 m (~0.4 ha); the bottom RV row is ~15-30 m from the pond's north edge over open gravel; cabins on the pond's south side; more open gravel sites south of the pond"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 39.89,
+        "nightly_high": 47.89,
+        "currency": "USD",
+        "checked": "2026",
+        "note": "Read on koa.com for a 23-ft motorhome, 2 adults, one night, before tax: pull-through and back-in full-hookup sites both $39.89 on a January 2027 Tuesday and $47.89 on a June 2027 Saturday. Read 2026-12-02."
+      },
+      "source": "https://koa.com/campgrounds/hubbardlake/reserve/ (koa.py, 2027-01-12 and 2027-06-12, one night), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://koa.com/campgrounds/hubbardlake/reserve/ ('Pull Thru, 50/30/20 Amps, Full Hookups'; 'Back In, 50/30/20 Amps, Full Hookups'); campground page '50 Max Amp', read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"max_rig_ft": 100, "pull_through": true},
+      "source": "https://koa.com/campgrounds/hubbardlake/ ('100' Max Length'; 'Back-In and Pull-Thru RV Sites'), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "camp_store": true, "wifi": true},
+      "source": "https://koa.com/campgrounds/hubbardlake/ ('hot shower'; 'on-site laundry facilities'; 'well-stocked KOA store'; 'free WI-FI'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://koa.com/campgrounds/hubbardlake/reserve/"},
+      "source": "https://koa.com/campgrounds/hubbardlake/reserve/ (KOA's own online booking quoted RV sites for 2027-01-12 and 2027-06-12), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "KOA Journey on W. Walker St (US-180) at the west edge of Breckenridge, beside a truck stop; despite the name it is not on Hubbard Creek Lake, which is a short drive west. Gravel RV rows beside a small fishing pond, tent sites and cabins; little shade. Some guests stay long-term. --Claude",
+  "summary": "koa.com (browser): full-hookup pull-through and back-in sites $39.89 (Jan 2027 weeknight) to $47.89 (June 2027 Saturday) for a 23-ft motorhome - under the gate in every sample; 50 A, 100 ft max, showers, laundry, store, wifi; Google 4.6 (29). Fees 45.89/45.89 -> 39.89/47.89; electric 50, sites, facilities, booking written manual; note cleaned. Pond value: recommend down (no site numbers).",
+  "flags": [
+    "WATERFRONT (recommend downgrade pond -> not waterfront, lead attached): the pond is ~105 x 50 m (~0.4 ha) on Esri imagery, not the '~200 m pond' the stored evidence gives - well under the 2-ha line, so 'pond' is the only possible on-water value and there is no pond-view. The bottom RV row sits ~15-30 m from its north edge over open gravel, which could earn 'pond' for that row, but no KOA site map or page ties site numbers to those pads (KOA only sells 'Pull Thru'/'Back In' types and markets the pond view from the Arch Cabins), so by the pond rule (pads tied to site numbers, otherwise default down) it goes down. If a reviewer reads the KOA site map and finds the pond-row numbers (sold nightly), pond can stay for those sites.",
+    "PRICE GATE (private): passes. Cheapest RV night $39.89 (2027-01-12, full hookup, 23-ft motorhome) and $47.89 on a June 2027 Saturday, before tax; no gateway within 40 km (Fort Worth 150 km). Google Maps 4.6 from 29 reviews; RV Life 4.5 stars, stored price_tier 3 ($$$) although the posted rate is under $50.",
+    "LONG-STAY: not long-stay in character - a KOA Journey selling every RV type nightly on koa.com (test 2 passes). One dated koa.com review (2026-11-16): 'I have been there for 4 years amazing place to live', so some sites hold long-term guests; nightly share not measured (no site map read). No age rule, no seasonal/monthly-preferred wording, no closure seen.",
+    "PHONE 254-559-3000 matches koa.com ('Reserve: 1-254-559-3000') and Google. WEBSITE koa.com/campgrounds/hubbardlake/ live (Cloudflare-blocks plain curl). PIN 32.75474,-98.93647 sits in the RV rows by the pond (Google's point is ~110 m north) - no move."
+  ]
+}
