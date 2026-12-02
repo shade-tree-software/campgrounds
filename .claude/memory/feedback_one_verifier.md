@@ -1,11 +1,13 @@
 ---
 name: feedback_one_verifier
-description: ONE phase-7 agent at a time (AWH 2026-11-11; re-said 2026-11-29 for the CA leads, ending the CA-only parallel exception)
+description: ONE phase-7 agent at a time (AWH 2026-11-11/11-29) EXCEPT the rest of Texas - AWH 2026-12-02 'You may use multiple threads for the remainder of Texas'
 metadata:
   type: feedback
 ---
 
-**CURRENT (AWH 2026-11-29, CA leads): "one thread at a time, please"** — said when I started four lead vetters at once; I stopped three. The CA parallel exception below is OVER: leads and every later state run one agent at a time.
+**CURRENT EXCEPTION (AWH 2026-12-02, at p3-791): "You may use multiple threads for the remainder of Texas"** - scoped to the rest of TX phase 7 (queue + leads); running 4 at once. Same mechanics as the CA exception: build every batch with queue.py first, apply one at a time in the main thread, shared headless-browser flock. When TX is done, back to ONE at a time for OK onward unless AWH says otherwise.
+
+**DEFAULT OUTSIDE TX (AWH 2026-11-29, CA leads): "one thread at a time, please"** — said when I started four lead vetters at once; I stopped three. The CA parallel exception below is OVER: leads and every later state run one agent at a time.
 
 Ended exception (AWH 2026-11-29): "You may use as many threads as necessary to finish California."** Scoped to the rest of CA phase 7 (queue + leads). Ran 8 at once. Build every batch with queue.py first (batch files keep ids out of later ones), apply one at a time in the main thread, shared headless-browser flock. When CA is done, revert to one at a time for UT onward unless AWH says otherwise.
 
