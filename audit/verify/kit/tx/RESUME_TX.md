@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-808.
+Next id 15850. NEXT: p3-809.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -55,3 +55,4 @@ Batches applied:
 - p3-803 (2026-12-02): 3 applied, 8 drops: six 55+ Encore RGV resorts over the gate even with GS (14733-14739), 7513 Encino Grande (no presence), 7515 End Of The Road (hijacked domain, resident park); phone 7034; 7516 unsourced sites cleared. Parallel run over; one verifier at a time from p3-806.
 - p3-806 (2026-12-02): 9 applied, drops 7569 Hilltop ($75) + 7572 Holiday RV (long-term/iffy); 7127 lakeview->lakefront (087-089); pins 7046/7129/7127; phones 7127/7246.
 - p3-807 (2026-12-02): 10 applied, drop 7599 Knights of Columbus (9/178 overnight); 7132/7133 lakeview->lakefront on named sites; 7591 riverfront->not; pin 7133; phones x4; Inks Lake RA link fixed.
+- p3-808 (2026-12-02): 11 applied, no drops; 7050 lakefront->lakeview; pins 7053/7261/7262/7055; phones x3; LCRA booking links.

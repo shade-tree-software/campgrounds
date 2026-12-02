@@ -1,0 +1,61 @@
+{
+ "id": 7612,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.lmrvresort.com/rates-policies (operator, rendered in the headless browser under the shared lock with a desktop Chrome UA, 2026-12-02; the rate tables are Wix 'visual data' iframes that plain curl does not carry): 'April 1 - Sept 30 / Oct 1 - March 31 ... Nightly Week Nightly Week / Deluxe Pull Thru $55 $252 $53 $246 / Deluxe Back In $54 $250 $52 $241 / Standard Pull Thru $53 $243 $51 $235 / Standard Back In $52 $238 $50 $230 / Basic (No Sewer) $48 $228 $46 $214 / Guests Per person/day (4+) $6 per day/$12 overnight'; plain-curl text of the same page: 'Call for monthly rate availabilty!'; 'Deluxe sites are full hookup (50,30,20 Amp electricity, water, sewer) and may have one of the following: fire ring, tree shade, lakeside, concrete patio'; 'Basic sites include 50,30,20 Amp electricity and water, with no sewer service provided.'; 'RV site rates include 2 adults/2 children under the age of 18 IN YOUR IMMEDIATE HOUSEHOLD. All others will be guests and subject to a $6 per person/per day $12 overnight fee for all guests over the age of 4. *** MAXIMUM OF 10 people/site.'; 'ACTIVE Military Discounts: 10% off Daily Winter Rates'; 'DEPOSITS- 1 day for daily rate, $100 for weekly/extended stay/rally'; 'RATES SUBJECT TO CHANGE'",
+  "https://www.lmrvresort.com/reservations (read 2026-12-02): 'Whether you're passing through, planning a weekend getaway, or looking for an extended stay'; 'our spacious pull-through RV sites and shaded campsites'; 'Submit the reservation request form below and a member of our team will personally contact you'; 'CALL US AT 830-751-2640'; 'This is a reservation request only. Reservations are not final until confirmed by an LMRV Resort Staff member and guaranteed by deposit.'; 'Please email a current picture of your rig if over 10 years old'",
+  "https://www.lmrvresort.com/amenities (read 2026-12-02): 'Water activities, dependent on lake level'; 'Laundry facilities'; 'Guest bathrooms & showers open 24 hours'; 'High-speed fiber / WiFi'; 'Mini-store'; 'Boat ramp'; 'Lakeside Picnic/ swim/ fish areas'; 'River Access'",
+  "Google Maps place panel (headless browser under the shared lock, 2026-12-02): 'Lake Medina RV Resort' 4.4 (267), +1 830-751-2640, 1218 Leibolds Point, Lakehills, TX 78063, at 29.626148,-98.976604",
+  "python3 -I audit/price_research/gateways.py 29.62576,-98.97708 (2026-12-02): 'none within 40 km; nearest: San Antonio 52 km'",
+  "https://www.waterdatafortexas.org/reservoirs/individual/medina (read 2026-12-02): conservation pool elevation 1,064.20 ft; level 1,020.07 ft (-44.13 ft), 28.1% full on 2026-12-02",
+  "Esri World_Imagery 1000 m frame + USGS 3DEP (epqs, 2026-12-02): the RV loops fill a wooded point between the Medina River arm and a drained bay; the lakebed is grass on the imagery; on the west side 3DEP gives 326.5 m at ~29.6270,-98.9800 and 326.0 m at -98.9804 falling to 323.3 m at -98.98075 - the 1,064.2-ft pool line (324.4 m) ~55 m west of that point, under tree cover; the north edge drops ~9.6 m (327.8 -> 318.2 m) to the river arm"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 46, "nightly_high": 55, "currency": "USD",
+              "extra_person": {"included": 2, "included_children": 2, "amount": 12, "per": "night", "child": 0, "child_max_age": 4, "max_people": 10},
+              "checked": "2026",
+              "note": "October-March: Basic (50-amp electric and water, no sewer) $46 a night, full-hookup standard back-in $50 to deluxe pull-through $53. April-September: $48 to $55. Weekly rates $214-252; monthly on request. Rates cover 2 adults and 2 children of one household; other guests over 4 pay $12 a night ($6 a day). One night's deposit."},
+   "source": "https://www.lmrvresort.com/rates-policies (rate tables 'Basic (No Sewer) $48 ... $46', 'Deluxe Pull Thru $55 ... $53'; guest-fee text), rendered 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone", "url": "https://www.lmrvresort.com/reservations",
+              "note": "Booked by phone or through a request form that staff confirm by call; not final until a deposit is paid. Rigs over 10 years old need a current photo emailed first."},
+   "source": "https://www.lmrvresort.com/reservations ('This is a reservation request only. Reservations are not final until confirmed by an LMRV Resort Staff member and guaranteed by deposit.', 'CALL US AT 830-751-2640'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.lmrvresort.com/rates-policies ('Deluxe sites are full hookup (50,30,20 Amp electricity, water, sewer)'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://www.lmrvresort.com/rates-policies ('Deluxe Pull Thru', 'Standard Pull Thru'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "camp_store": true, "wifi": true},
+   "source": "https://www.lmrvresort.com/amenities ('Guest bathrooms & showers open 24 hours', 'Laundry facilities', 'Mini-store', 'High-speed fiber / WiFi'), read 2026-12-02",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"military": true},
+   "source": "https://www.lmrvresort.com/rates-policies ('ACTIVE Military Discounts: 10% off Daily Winter Rates' - standard sites only), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Gated, family-run RV resort on a 700-acre historic ranch on a wooded point of Medina Lake, about 40 minutes from San Antonio; shaded sites set among the trees, some deluxe sites lakeside. Medina Lake swings widely and stood about 44 ft below full (28% full) in December 2026, leaving the water far from the sites; lake activities depend on the level. Pool, hot tub, pickleball, trails, river access, ranch tours and cottages. --Claude",
+ "summary": "Operator rates (rendered Wix tables) + reservations/amenities + Google + gateways + waterdatafortexas + Esri/3DEP: fees added $46 (winter Basic, 50 A/water) to $55 (summer deluxe pull-through) with extra-person rule; booking by phone/request form; hookups/pull-through/facilities/military manual; price gate passes ($46-50 Oct-Mar, $48 Apr-Sep); Google 4.4 (267); lakeview kept (pool line ~55 m from west loops under trees; lake 44 ft down); note cleaned.",
+ "flags": [
+  "PRICE GATE (private): PASSES. Cheapest RV night a 23-ft rig can book: Basic (50-amp electric + water, no sewer) $46 October-March, $48 April-September; full hookups from $50 (standard back-in, winter). Summer peak $55 (deluxe pull-through). No gateway within 40 km (San Antonio 52 km); not a Good Sam Park (stored good_sam false). Source: operator rate tables, rendered 2026-12-02 (no year printed; 'RATES SUBJECT TO CHANGE').",
+  "GOOGLE: 4.4 (267 reviews), phone +1 830-751-2640, Google site lmrvresort.com. RV Life 4.5 / $$ (stored).",
+  "LONG-STAY (five tests): (1) nightly guests marketed ('passing through, planning a weekend getaway, or looking for an extended stay'); (2) nightly rates posted on its own site - pass; (3) no owner-lot, membership or sales wording found; (4) nightly share not measurable (no online availability engine - request form); (5) no lot sales. Monthly is 'Call for monthly rate availabilty!' only. Not long-stay in character on the pages read. No age restriction. Rig-age rule: photo required for rigs over 10 years old (a 2023 rig passes).",
+  "WATERFRONT: lakeview KEPT (with doubt). Medina Lake's conservation pool is 1,064.20 ft (324.4 m); on 2026-12-02 it stood 44.13 ft below (waterdatafortexas) and the imagery shows a grassed, drained lakebed. Measured to the pool line, the west loops' edge (~29.6270,-98.9800, 3DEP 326.5 m) is ~55 m from it under continuous tree cover, ~2 m above; the north edge sits on a ~9.6 m bluff over the river arm. The operator says some deluxe sites are 'lakeside' and a review mentions lake views from the cabins - consistent with a filtered view at full pool, not lakefront. If the reviewer reads the drought (water absent for long spells) as decisive, the value goes to not waterfront. Evidence text: 'waterdatafortexas 2026-12-02: pool 1,064.2 ft, level -44 ft; Esri + 3DEP: west loops ~55 m from the pool line under trees, ~2 m above; operator: some deluxe sites lakeside -> lakeview at full pool.'",
+  "BOOKING: no online engine - a request form staff confirm by phone, so platform 'phone' (lesson: a booking button that opens a contact form is phone booking).",
+  "PHONE: 830-751-2640 confirmed (site + Google). WEBSITE: https://www.lmrvresort.com/ confirmed.",
+  "PIN: stored 29.62576,-98.97708 sits at the office/clubhouse in the middle of the RV loops (Google 29.626148,-98.976604) - fine.",
+  "ROUTE USED: the rate tables load from wix-visual-data.appspot.com iframes that plain curl does not return; read with the headless browser (desktop Chrome UA) under the shared lock."
+ ]
+}
