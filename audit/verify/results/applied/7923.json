@@ -1,0 +1,40 @@
+{
+  "id": 7923,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://thewinstop.com/rv-park/ (operator; Cloudflare refuses plain curl - read in the headless browser with a desktop Chrome UA, 2026-12-02; footer '© 2026 WinStop'): 'Stay 3, Get the 4th Free! Applies to nightly, weekly and monthly stays.'; 'Nightly Rates: $30 back-in $35 pull-through'; 'Weekly Rates: $145 back-in $170 pull-through'; 'Monthly Rates: $300 back-in, plus electric usage $340 pull-through, plus electric usage'; 'WinRV Park offers full RV hookups, spacious sites and fast WiFi. Pull-through and Back-in sites are available, and every site can accommodate 20-Amp, 30-Amp or 50-Amp.'; 'RV Park Address: 402 W Hwy 84, Evant, TX 76525'; 'call 254-218-3841'; 'Book Now' -> https://www.campspot.com/book/winrv-evant",
+    "https://www.campspot.com/park/winrv-park-evant-tx (headless browser, read 2026-12-02): 'RV Sites 42'; '20-Amp 42 30-Amp 42 50-Amp 42 ... Sewer Hook-Up 42 Water Hook-Up 42'; 'Back-In 28'; 'Max Price Up to $40/night $35 $40'; '3.3 3 verified ratings'",
+    "audit/price_research/campspot_tier_2026-10-13.jsonl (Campspot engine read 2026-10-13): types Back-in Site (22), Back-in Site with Picnic Table (6), Pull-Through Site with Picnic Table (14), max_len 45, Motorhome Class C allowed; one-night quotes $35 base / $41 with fees, park 'Booking Fee' $3",
+    "Google Maps panel + reviews (headless browser, read 2026-12-02): 'WinRV Park' 5.0 (4 reviews), 402 US-84, Evant, phone +1 254-218-3841, website thewinstop.com/rv-park, point 31.48159,-98.15442; reviews 'a year ago' ('We have a 41 ft 5er and we fit in a pull thru site'; 'The dump station is at the gas station'; 'have been here for about a month now')",
+    "audit/price_research/gateways.py 31.4816,-98.1544 (run 2026-12-02): 'none within 40 km; nearest: Austin 141 km'"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://thewinstop.com/rv-park/ ('full RV hookups ... every site can accommodate 20-Amp, 30-Amp or 50-Amp'); https://www.campspot.com/park/winrv-park-evant-tx ('50-Amp 42 ... Sewer Hook-Up 42 Water Hook-Up 42'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 42, "pull_through": true},
+      "source": "https://www.campspot.com/park/winrv-park-evant-tx ('RV Sites 42'; 'Back-In 28' - the other 14 pull-through); https://thewinstop.com/rv-park/ ('Pull-through and Back-in sites are available'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/book/winrv-evant"},
+      "source": "https://thewinstop.com/rv-park/ ('Book Now' -> https://www.campspot.com/book/winrv-evant), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"wifi": true},
+      "source": "https://thewinstop.com/rv-park/ ('fast WiFi'), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "summary": "Operator page (© 2026, browser) + Campspot: 42 FHU sites (28 back-in, 14 pull-through), 20/30/50 A, nightly $30 back-in / $35 pull-through on the operator page, Campspot $35-40; weekly/monthly too; books on Campspot. Hookups, sites, booking, facilities written manual; fees unchanged (stored 30-40 still matches). Google 5.0 (4), Campspot 3.3 (3). Phone missing - give 254-218-3841.",
+  "flags": [
+    "PRICE GATE: passes - operator page 'Nightly Rates: $30 back-in $35 pull-through' (© 2026); Campspot 'Up to $40/night' ($35-40), park $3 booking fee once per stay. No gateway (Austin 141 km). RV Life $$ stored. Google 5.0 from 4 reviews; Campspot 3.3 from 3 verified ratings (one complains of rough gravel pads and no confirmation email) - both under 25 reviews, no automatic drop. Presence: working operator page with phone + Campspot engine.",
+    "LONG-STAY: nightly, weekly ($145/$170) and monthly ($300/$340 + electric) all posted; 'Stay 3, Get the 4th Free' on every stay length; one reviewer had been there 'about a month'. No age rule, no lots, no seasonal-preferred wording; nightly sold on Campspot (test 2 passes); nightly share not measured this round. Not long-stay in character.",
+    "PHONE: stored empty -> 254-218-3841 (operator page and Google). WEBSITE thewinstop.com/rv-park/ live (Cloudflare refuses plain curl, opens in a browser); Campspot link live.",
+    "PIN 31.48160,-98.15530 is ~90 m west of Google's point 31.48159,-98.15442 at 402 US-84 - within tolerance, no move. Dump station is at the WinStop gas station per a review (not on the operator page; facilities.dump not written)."
+  ]
+}

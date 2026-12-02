@@ -1,0 +1,48 @@
+{
+  "id": 7903,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://wardscreekranchandrv.com/about/ (operator, read 2026-12-02; page modified 2026-11-03): 'We offer ten (10) spacious RV sites with full hookups - electric, water, and sewer - designed for both short-term and long-term stays'; 'Our concrete pad sites are approximately 15ft. wide by 40ft. long.'; 'Tent camping sites available for weekend getaways also booked through Airbnb.'; 'on-site laundry facility'; 'Reserve your RV space or camping site ... through our Airbnb booking page: RV reservations link: https://www.airbnb.com/rooms/1748642599054336931'",
+    "https://wardscreekranchandrv.com/faq/ (operator, read 2026-12-02): 'Every RV site includes full hookups with water, sewer, and 30/50-amp electrical service.'; 'welcomes extended stays for travelers and seasonal guests ... intended for temporary RV stays, not permanent housing'; 'Guests may extend their stay on a month-to-month basis'; 'complimentary Wi-Fi'; 'on-site laundry, bathroom and shower facility'; 'about 2 miles north of Interstate Highway 80'",
+    "https://www.airbnb.com/rooms/1748642599054336931?check_in=2027-01-12&check_out=2027-01-13&adults=2 (operator's linked booking page, headless browser with desktop Chrome UA, read 2026-12-02): 'Full-hookup RV site on 18 acres'; 'With only 10 full-hookup sites'; 'perfect for overnight, extended, or working stays'; '1 night in Hallsville $36 for 1 night', 2 guests; 2 reviews, both 5 stars",
+    "Google Maps panel (headless browser, read 2026-12-02): 'Ward's Creek Ranch & RV' 5.0 (6 reviews), 1168 Young Rd, Hallsville, TX 75650, phone +1 903-720-7144, website wardscreekranchandrv.com, point 32.51641,-94.55895",
+    "RV Life Algolia park index (read 2026-12-02): Ward's Creek Ranch & RV, Hallsville, point 32.51669,-94.5528, price_level 2",
+    "Esri World_Imagery at 32.51641,-94.55895 (read 2026-12-02): imagery predates the park - a fresh clearing with tracks cut into woodland south of a pasture on Young Rd; no water near; stored pin 32.51513,-94.57888 is ~1.9 km west",
+    "audit/price_research/gateways.py 32.51641,-94.55895 (run 2026-12-02): 'none within 40 km; nearest: Dallas 212 km'"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://wardscreekranchandrv.com/faq/ ('Every RV site includes full hookups with water, sewer, and 30/50-amp electrical service.'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 10, "max_rig_ft": 40},
+      "source": "https://wardscreekranchandrv.com/about/ ('ten (10) spacious RV sites with full hookups'; 'concrete pad sites are approximately 15ft. wide by 40ft. long'), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "wifi": true},
+      "source": "https://wardscreekranchandrv.com/faq/ ('on-site laundry, bathroom and shower facility'; 'complimentary Wi-Fi is available for all guests'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://www.airbnb.com/rooms/1748642599054336931", "note": "The park books RV sites through its own Airbnb listing (linked from its About page); extended stays month to month with management approval."},
+      "source": "https://wardscreekranchandrv.com/about/ ('Reserve your RV space or camping site ... through our Airbnb booking page: RV reservations link'); https://wardscreekranchandrv.com/faq/ ('Guests may extend their stay on a month-to-month basis'), read 2026-12-02",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 36, "nightly_high": 36, "currency": "USD", "checked": "2026", "note": "Airbnb's displayed price for one night, 2 guests, Tuesday 2027-01-12: '$36 for 1 night' (Airbnb's shown total; the operator's own pages post no rate). Read 2026-12-02."},
+      "source": "https://www.airbnb.com/rooms/1748642599054336931?check_in=2027-01-12&check_out=2027-01-13&adults=2 ('1 night in Hallsville $36 for 1 night'), headless browser, read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Small new (2025) RV park on 18 wooded acres on Young Rd in Hallsville, between Marshall and Longview just off US 80, with concrete pads (2 covered), a nature trail and tent sites; takes overnight, weekend and month-to-month guests. --Claude",
+  "summary": "Operator pages (Nov 2026) + its Airbnb listing: 10 FHU 30/50 A sites, concrete pads ~15x40 ft, showers/laundry/Wi-Fi, booked via Airbnb ($36 for one night Jan 2027, 2 guests). Hookups, sites, facilities, booking, fees written manual; note cleaned (pad size '60x15' was wrong). Google 5.0 (6). Pin ~1.9 km off - move to Google's point.",
+  "flags": [
+    "PRICE GATE: passes - $36 for one night (Airbnb, Tue 2027-01-12, 2 guests; Airbnb's shown total); operator pages post no rate; RV Life $$ stored. No gateway (Dallas 212 km). Google 5.0 from only 6 reviews (Airbnb 2 reviews, 5 stars). Presence: working website with phone (903) 720-7144 + Google listing open - passes.",
+    "LONG-STAY: not long-stay in character by its own wording - 'short-term and long-term stays', 'perfect for overnight, extended, or working stays', month-to-month extensions 'subject to ... continued approval by management', 'intended for temporary RV stays, not permanent housing'. No age rule, no lots sold, nightly sold on Airbnb (test 2 passes). Nightly share unmeasured (Airbnb listing books one site type).",
+    "PIN: stored 32.51513,-94.57888 is ~1.9 km west of the park. Move to 32.51641,-94.55895 (Google listing for 1168 Young Rd; RV Life puts it at 32.51669,-94.5528, ~570 m further east). Current Esri imagery predates the park (a fresh clearing at Google's point), so the pads themselves can't be seen; waterfront stays not waterfront (no water near either point).",
+    "BOOKING PLATFORM: booking is through an Airbnb listing - written platform 'operator' with the Airbnb URL in booking.url (Airbnb is not in the platform vocabulary). WEBSITE and PHONE confirmed (wardscreekranchandrv.com; 903-720-7144)."
+  ]
+}

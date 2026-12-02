@@ -893,6 +893,7 @@ DROPS = {
     7865: ("2026-12-02", "borderline price + iffy (standing call)", "p3-793, read The Two RV Park pages 2026-12-02: rules page 'Daily (1-4 Days) $55.00 per day electric included' (+$10 for 50 A) vs an undated '$25 + metered electric, Starting June 1st, Limited Time Offer!'; Google 5.0 / 2; courts long-term workers; rules page carries another business's template text; no gateway"),
     7890: ("2026-12-02", "operator does not offer camping (swimming hole only)", "p3-793, read Unk's Lake Facebook 2026-12-02: 'man-made swimming lake dedicated for human recreation only', Fri-Sun $12 a person, last post Aug 2025, nothing about RV camping; only Google's 'RV park' category and an undated Campendium $20"),
     7858: ("2026-12-02", "no live web presence (private)", "p3-792, 2026-12-02: theoakmott.com (both hosts) answers 404 'ConnectYourDomain Error | Wix.com'; Google 5.0 / 10 with no website; the WebRezPro page shows no units or prices; no rate anywhere"),
+    7337: ("2026-12-02", "RV camping not named by any agency (default ruling 4)", "p3-794, 2026-12-02: Kermit's facility page gives only 'S. East Avenue' and a calendar, Winkler County's site lists no park; only RV Life (2 ratings, 'full hookup: no, sewer: no'); Google's listing (pinned on the courthouse) reviews the pool, ballfields and disc golf, never RV camping"),
 }
 
 if __name__ == "__main__":
