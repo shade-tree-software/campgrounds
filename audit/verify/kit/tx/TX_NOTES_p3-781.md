@@ -1,0 +1,13 @@
+# p3-781 TX notes
+- Tools: fetch.sh (curl+h2t), gs.py (Good Sam cache near point), gm.py batch for all Google ratings (gm1.txt).
+- 14743 Breeze Lake: DROP CANDIDATE 55+ community selling mobile homes, map Permanent vs Open (~58/42 by area), $45-55+electric; G 4.6/178.
+- 7206 Bronte: city page names 'Coke Co. RV Park' phone 325-242-6462 (stored = Bronte Park); no rate; pads not located; keep w/ call note.
+- 7420 Buffalo Grass: DROP CAND presence (FB only, G 4.0/8, monthly/workforce reviews, no rate).
+- 7421 Bugout: keep $40 all-incl, 2015+ RV rule, phone ''->936-414-5562, G 5.0/31.
+- 7431 Camp Stryker: keep $40 2025, 58 sites, workforce.
+- 7428 Camp Jason: keep no rate (RV Life $$, G 4.7/101), pond->not waterfront lead.
+- 7438 Casa: keep $45 undated, long-stay caveat.
+- 7440 Casitas del Lago: renamed Fox Hollow RV Park & Cottages (foxhollowrvtexas.com), $45-50 nightly new, rules say 2-month min; borderline drop.
+- 7441 Cave Without A Name: curl 406 -> browser full UA; $32, 34 sites (2024 map), FareHarbor.
+- 7443 Cedar Bliss: DROP CAND presence (no website, G 4.5/12).
+- 7446 Cicada Springs: keep $40-50, 175 sites/50 ft, electric-on-daily ambiguous.
