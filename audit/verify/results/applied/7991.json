@@ -1,0 +1,25 @@
+{
+ "id": 7991,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/santafe/recreation/jemez-falls-campground (plain curl, 2026-12-01; 'Last updated November 16, 2026'; off-season 'Site Closed' banner): 'Campground has 52 camp sites with picnic table and fire ring. Paved access which allows trailers and RV's up to 40 feet. Vault toilets, no dump station available. Drinking water, via spigot, is available at the campground.' (the same page's amenity block also says 'Potable water is not available at this site'); 'Seasons of Use May - November'; '14 day stay maximum'; 'Starting May 9th, 2025 ... $20 per vehicle per night for single unit. Only two (2) vehicles are permitted at a camp site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/274315 (2026-12-01): 'JEMEZ FALLS CAMPGROUND', phone (575) 829-3535; 'There are no RV/trailer hook-ups at the campground. Drinking water is provided from spigots conveniently located throughout the campground. Vault toilets'; amenities 'Drinking Water (peak season)', 'Paved Roads'; 'Loop 4 sites are non-generator use areas'; 'Bears frequent the area'; 'Online reservations are payment for two vehicles MAXIMUM'",
+  "https://www.recreation.gov/api/camps/campgrounds/274315/rates (2026-12-01): Peak STANDARD NONELECTRIC $20 2026-05-08..2026-10-14 and 2027-05-07..2027-10-14; Walk In $20 2026-10-15..2026-11-15 and 2027-10-15..2027-11-15",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:274315 (catalog, 2026-12-01): 50 sites, all reservable STANDARD NONELECTRIC; 47 permit RV/Trailer, 3 tent-only; Max Vehicle Length 22 (2), 28 (1), 37 (32), 40 (1), 42 (5), 47 (9); site-point centroid 35.82435,-106.60738 (~125 m from the stored pin)"
+ ],
+ "groups": {
+  "hookups": {"values": {"electric": 0, "water": false, "sewer": false}, "source": "https://www.recreation.gov/api/camps/campgrounds/274315 ('There are no RV/trailer hook-ups at the campground'), read 2026-12-01", "method": "manual"},
+  "sites": {"values": {"count": 50, "max_rig_ft": 40}, "source": "recreation.gov catalog for 274315 (50 sites, 47 RV/trailer) + FS page ('Paved access which allows trailers and RV's up to 40 feet'), read 2026-12-01", "method": "manual"},
+  "facilities": {"values": {"vault_toilets": true, "potable_water": true, "dump": false}, "source": "https://www.recreation.gov/api/camps/campgrounds/274315 ('Drinking water is provided from spigots', 'Vault toilets') + FS page ('Vault toilets, no dump station available'), read 2026-12-01", "method": "manual"},
+  "booking": {"values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14, "note": "Reservable on recreation.gov in the peak season (2026: May 8 - Oct 14); from mid-October to mid-November the remaining season is walk-in only at the same rate. Two vehicles a site at most."}, "source": "recreation.gov 274315 rates (Peak vs 'Walk In' seasons) + FS page ('14 day stay maximum', 'Only two (2) vehicles are permitted at a camp site'), read 2026-12-01", "method": "manual"},
+  "fees": {"values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD"}, "source": "https://www.recreation.gov/api/camps/campgrounds/274315/rates (STANDARD NONELECTRIC $20, 2026 and 2027) + FS page ('$20 per vehicle per night for single unit'), read 2026-12-01", "method": "manual"}
+ },
+ "note": "Ponderosa pine and meadow campground in the Jemez Mountains near the East Fork Jemez River, a half-mile walk from Jemez Falls, on a paved road with paved loops. Driveways are mostly 37 ft, a few 42-47 ft and two only 22 ft: check the site's length when booking. Loop 4 is generator-free. Bears frequent the area. --Claude",
+ "summary": "FS page + rec.gov: $20 confirmed; 50 sites (catalog; FS says 52), RV/trailer to 40 ft on paved access, no hookups, spigot water, vault toilets, no dump; reservable May-Oct, walk-in to mid-Nov; 14-night max; phone added.",
+ "flags": [
+  "PHONE: '' -> 575-829-3535 (Jemez Ranger District, recreation.gov facility phone).",
+  "SEASON (manual, not overwritten): stored 05-01..11-30 rests on the FS 'May - November'; recreation.gov runs 2026-05-08..2026-11-15 (peak reservable to Oct 14, walk-in Oct 15-Nov 15) and 2027-05-07..2027-11-15. Consider closes 11-15.",
+  "WATER CONFLICT: the FS page says both 'Drinking water, via spigot, is available' and 'Potable water is not available at this site'; recreation.gov says spigot water (amenity 'Drinking Water (peak season)') - wrote potable_water true.",
+  "Pin fine: rec.gov site centroid 35.82435,-106.60738 is ~125 m from the stored pin. Status open (the FS 'Site Closed' banner is the off-season). Waterfront 'not waterfront' kept: the East Fork 'runs close' but the loops sit on rolling pine terrain above it; no site is described on the water."
+ ]
+}

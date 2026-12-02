@@ -1,0 +1,28 @@
+{
+ "id": 8078,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://mountainroadrvpark.com/ (plain curl 406 Mod_Security; read in the headless browser, full Chrome UA, 2026-12-01): '1701 S Mountain Rd Tucumcari'; '575-461-9628'; 'WE ARE A GOOD SAM AFFILIATED PARK'; 'BOOK NOW' -> /reservation-request/; footer '(c)2026'",
+  "https://mountainroadrvpark.com/amenities/ (browser, 2026-12-01): 'NEW LAUNDRY'; 'FREE WIRELESS INTERNET'; 'Our sites are all Pull-Throughs'; '30-50 AMP ELECTRICAL HOOKUPS'; 'HOT SHOWERS'; 'All of our sites are pull-through and can accommodate almost any size of rig, and our park has full electric, water, and sewer hookups'",
+  "https://mountainroadrvpark.com/info/ (browser, 2026-12-01): 'PARK RATES Our current rates are: Full Parking: $38.00 per night + tax'; 'AARP, AAA, Military, Cash Parking: $34.00 per night + tax'; 'Good Sam Parking: $33.00 per night + tax'; '50 Amp or 2 AC Units: Extra $3.00 per night'; 'Extra Persons (each): Extra $3.00 per night'; 'Weekly and monthly rates are available.'; 'Self Check-in available after hours.'; 'Fires: No fires allowed in campground.'",
+  "https://mountainroadrvpark.com/reservation-request/ (browser, 2026-12-01): the page shows only an unrendered shortcode '[CONTACT_FORM_TO_EMAIL id=\"1\"]' - no working online booking",
+  "trip_data/goodsam_parks.json (fetched 2026-10-02): 'Mountain Road RV Park' gs true, military true",
+  "Google Maps place card via gm.py (2026-12-01): 'Mountain Road RV Park' 4.3 stars, 335 reviews, +1 575-461-9628, 1701 S Mountain Rd, Tucumcari; pin 35.16222,-103.70287 (~45 m from stored)"
+ ],
+ "groups": {
+  "hookups": {"values": {"electric": 50, "water": true, "sewer": true}, "source": "https://mountainroadrvpark.com/amenities/ ('30-50 AMP ELECTRICAL HOOKUPS'; 'full electric, water, and sewer hookups'), read 2026-12-01", "method": "manual"},
+  "sites": {"values": {"pull_through": true}, "source": "https://mountainroadrvpark.com/amenities/ ('Our sites are all Pull-Throughs'), read 2026-12-01", "method": "manual"},
+  "facilities": {"values": {"showers": true, "laundry": true, "wifi": true}, "source": "https://mountainroadrvpark.com/amenities/ ('HOT SHOWERS'; 'NEW LAUNDRY'; 'FREE WIRELESS INTERNET'), read 2026-12-01", "method": "manual"},
+  "booking": {"values": {"reservable": true, "platform": "phone", "note": "The site's reservation-request form does not work (it shows a bare placeholder); reserve by phone. Self check-in after office hours."}, "source": "https://mountainroadrvpark.com/reservation-request/ (unrendered '[CONTACT_FORM_TO_EMAIL id=\"1\"]') + /info/ ('Self Check-in available after hours'), read 2026-12-01", "method": "manual"},
+  "fees": {"values": {"nightly_low": 38, "nightly_high": 41, "currency": "USD", "tax": {"included": false}, "extra_person": {"amount": 3, "per": "night"}, "note": "$38 a night for a full-hookup site, $3 more for 50-amp or a second AC unit. Weekly and monthly rates available."}, "source": "https://mountainroadrvpark.com/info/ ('Full Parking: $38.00 per night + tax'; '50 Amp or 2 AC Units: Extra $3.00 per night'; 'Extra Persons (each): Extra $3.00 per night'), read 2026-12-01", "method": "manual"},
+  "discounts": {"values": {"good_sam": true, "military": true}, "source": "https://mountainroadrvpark.com/info/ ('Good Sam Parking: $33.00 per night + tax'; 'AARP, AAA, Military, Cash Parking: $34.00 per night + tax'), read 2026-12-01", "method": "manual"}
+ },
+ "note": "All-pull-through overnight park off I-40 exit 333 in Tucumcari, an easy walk to Route 66 restaurants, the Blue Swallow Motel and the town's murals. AARP, AAA and cash also get the reduced rate. No campfires. --Claude",
+ "summary": "Operator site read in the browser (curl 406): FHU 30/50 all pull-through, $38 (+$3 for 50 A) + tax, GS $33 / military $34, showers/laundry/wifi; booking form broken -> phone; Google 4.3/335.",
+ "flags": [
+  "BOOKING: stored 'Reservable online' is wrong - the reservation-request page shows only an unrendered contact-form shortcode; platform set to phone. The note's 'Reservable online' line removed.",
+  "RATE DATE: the rates page carries no date beyond the (c)2026 footer; read 2026-12-01. Passes the price gate easily ($38).",
+  "SEASON not stated on any page (an interstate stop, likely year-round) - left unset.",
+  "Phone and website confirmed (575-461-9628; mountainroadrvpark.com, which refuses plain curl with a Mod_Security 406). Pin fine (~45 m)."
+ ]
+}

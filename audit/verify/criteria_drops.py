@@ -842,6 +842,8 @@ DROPS = {
     8157: ("2026-12-01", "Google reviews under 4.0 (private)", "p3-769, read Google 2026-12-01: 3.8 stars / 54 reviews; also sells weekly/monthly and long-term tiny-home parking"),
     8159: ("2026-12-01", "long-stay park (test 2: no nightly rate, no booking site)", "p3-769, read clovisrvranch site 2026-12-01: 'serene environment for long-term RV enthusiasts', '$100 deposit for monthly guests', 'inquire about spaces available please send us an email'; no rate on any page, no engine"),
     8077: ("2026-12-01", "Google reviews under 4.0 (private)", "p3-770, read Google 2026-12-01: 'Isleta Lakes & RV Park' 3.8 stars / 806 reviews (the park's own listing at 4051 NM-327, shared with the day-use fishing lakes); December 2026 rates $55-75, passing the price gate only as a Good Sam Park"),
+    8099: ("2026-12-01", "over the US$50 price gate with no exception", "p3-771, read the operator booking engine 2026-12-01: cheapest RV night $60.00 (30 A FHU) on all 8 one-night quotes 2026-12..2027-11, plus a $3 reservation fee; 50 A / buddy $65; rates page 'Nightly $50 - $65' but no site type sells at $50; no Good Sam Park, no member discount, no gateway within 40 km (Santa Fe 99 km)"),
+    8152: ("2026-12-01", "no managing agency names camping here (default ruling 4)", "p3-771, read 2026-12-01: no county, village or community page for Lester Jackson Park (Pie Town); sources disagree on county/city/volunteer operation; only an unclaimed RoverPass listing and camper reports (free, 7-day limit, water off since 2021); Google 3.0 from 2"),
 }
 
 if __name__ == "__main__":

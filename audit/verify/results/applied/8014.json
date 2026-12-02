@@ -1,0 +1,25 @@
+{
+ "id": 8014,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/cibola/recreation/mcgaffey-campground (plain curl, 2026-12-01; banner 'Site Open'; 'Current Conditions: no water'): 'Sites: * 29 campsites, 21 picnic sites, 3 group sites.'; 'Seasons of Use May 15 - October 15'; 'There is a 14-day stay limit for this campground; Trailers limited to less than 22 feet in length.'; 'Single Site: $10-$15 per night ... Camping - $10.00/vehicle'; 'Vault Toilet'; 'Potable water is not available at this site.'; 'Follow the road past the entrance, staying to the right to access the Oso and Page overnight sites.'; 'Mt. Taylor Ranger District ... Phone: 505-287-8833'; Lat/Long 35.37057969,-108.52325881",
+  "https://www.recreation.gov/api/search?fq=entity_id:253529 + /api/camps/campgrounds/253529 ({\"error\":\"not found\"}) + catalog (0 campsites), 2026-12-01: 'McGaffey Campground', reservable false - an information-only listing with no bookable sites"
+ ],
+ "groups": {
+  "booking": {"values": {"reservable": false, "platform": "none", "fcfs": "always", "max_stay_nights": 14}, "source": "recreation.gov 253529 is information-only (reservable false, 0 campsites) -> first-come (README rule: no bookable rec.gov listing = first-come only) + FS page ('14-day stay limit'), read 2026-12-01", "method": "manual"},
+  "season": {"values": {"year_round": false, "opens": "05-15", "closes": "10-15", "note": null}, "source": "https://www.fs.usda.gov/r03/cibola/recreation/mcgaffey-campground ('Seasons of Use May 15 - October 15'), read 2026-12-01", "method": "manual"},
+  "sites": {"values": {"count": 29}, "source": "https://www.fs.usda.gov/r03/cibola/recreation/mcgaffey-campground ('29 campsites, 21 picnic sites, 3 group sites'), read 2026-12-01", "method": "manual"},
+  "facilities": {"values": {"vault_toilets": true, "potable_water": false}, "source": "https://www.fs.usda.gov/r03/cibola/recreation/mcgaffey-campground ('Vault Toilet'; 'Potable water is not available at this site'; 'Current Conditions: no water'), read 2026-12-01", "method": "manual"},
+  "hookups": {"values": {"electric": 0, "water": false, "sewer": false}, "source": "https://www.fs.usda.gov/r03/cibola/recreation/mcgaffey-campground (no hookups listed; no water at the site), read 2026-12-01", "method": "manual"},
+  "fees": {"values": {"nightly_low": 10, "nightly_high": 15, "currency": "USD"}, "source": "https://www.fs.usda.gov/r03/cibola/recreation/mcgaffey-campground ('Single Site: $10-$15 per night'), read 2026-12-01", "method": "manual"}
+ },
+ "note": "Ponderosa pine campground built in 1937 on the site of the old McGaffey sawmill town in the Zuni Mountains, ~8 mi south of Fort Wingate on SR-400 (I-40 exit 33); the overnight Oso and Page loops are to the right past the entrance. McGaffey Lake is a separate day-use area about half a mile off. The Forest Service limits trailers to under 22 ft: call the Mt. Taylor Ranger District to confirm a 23-ft motorhome fits. --Claude",
+ "summary": "FS page read: 29 sites, $10-15, May 15-Oct 15, no water, vault toilets, 14-day limit; rec.gov info-only -> first-come; phone added; DROP CANDIDATE on the FS 'Trailers limited to less than 22 feet'.",
+ "flags": [
+  "DROP CANDIDATE (rig length): the FS page states 'Trailers limited to less than 22 feet in length.' A posted trailer limit applies to EKKO (AWH 2026-10-20), and 'less than 22 ft' is under both the 22-ft pass line and the 23-ft rig. The stored note called it a conservative turnaround caveat on the strength of Campendium reviewers (40-ft rig) - aggregator corroboration cannot outrank the agency's posted limit; that sentence is removed from the note. If AWH prefers the AZ 'FS 22-ft RV wording = keep with a caveat' reading, the proposed note already carries the call-the-district line.",
+  "PHONE: '' -> 505-287-8833 (Mt. Taylor Ranger District, on the FS page).",
+  "BOOKING: rec.gov 253529 is information-only (no campsites; the camps API answers 'not found') -> reservable false, platform none, fcfs always (the stored 'Group sites reservable' line dropped - no group site is bookable on rec.gov either).",
+  "SEASON: derived 05-15..09-30 'Approximate' -> FS 'May 15 - October 15'. Status open ('Site Open'); current condition 'no water'.",
+  "Pin fine: FS point 35.37058,-108.52326 is ~45 m from the stored pin."
+ ]
+}
