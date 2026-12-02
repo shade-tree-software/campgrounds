@@ -27,7 +27,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15831. NEXT: p3-775.
+Next id 15831. NEXT: p3-776.
 
 Batches applied:
 - p3-757 (2026-12-01, first NM batch): 9 applied, 2 drops (7975 Dog Canyon no agency camping area; 8144 Angel Peak 'daily visitors as availability allows' at $50); 7976 riverfront->riverview; pins 8131 (760 m)/7996 (960 m)/8008; phones 8002/8008/7976/7996/7955; websites 8021/8139; lead 1 Golden Eagle RV.
@@ -48,5 +48,6 @@ Batches applied:
 - p3-772 (2026-12-01): 11 applied, 0 drops; 7974 riverview->not waterfront; 8145 riverfront->riverview; 7967 Rob Jaggers kept under Wildcat (corrals in the loop); phones 7967/7984; pin 7971; lead 15 Pine RV Park.
 - p3-773 (2026-12-01): 9 applied, drops 8138 Taylor RV (long-stay test 2) + 8090 Turquoise Trail (Campspot $51 + fee); 7943 Juniper FCFS; pins 7943/7939; phones 7943/7939/8067; websites 8102/8106 removed, 8067 deep link; 7943 season ask; lead 16 Sumner East Side split.
 - p3-774 (2026-12-01): 10 applied, 0 drops; 8094 Valley View unread (site 403) - RETRY as u- at the end of NM (still in batches/p3-774.json, so queue.py skips it); 7945 lakefront->lakeview; 7990 Gallo temporarily_closed (north road); pins 7945/8098; phones 7945/7960/7990; leads 17-18.
+- p3-775 (2026-12-01): 11 applied, 0 drops; 7982 season -> not year-round (EMNRD closure list) + pin; 8029 max_rig 45 (rec.gov); pins 7983/8029/7982; phones 8022/7983/8015/8024/7982; websites 8015/7983.
 
 **SESSION STOP 2026-12-01 (AWH: "stop after the current batch")** - p3-771 was the last batch run; everything committed, pushed and deployed. Pick up with p3-772 (queue.py --batch p3-772 --state NM --limit 11; the recipe above). NM queue remaining: 69 of 234 (queue.py --report --state NM). Then NM leads 1-14 (nm_leads.txt), one agent each. Open asks for AWH are in audit/verify/asks.md (p3-766..771 lines; nothing blocking).

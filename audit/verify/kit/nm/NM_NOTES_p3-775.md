@@ -1,0 +1,12 @@
+# NM_NOTES p3-775
+- 8022 Aspen Basin: done (10 units, no rec.gov, phone 505-753-7331, fee unposted)
+- 8023 Bighorn: done (free yr-round, no rec.gov, count 12 unsupported)
+- 7983 Bill Evans: done (lakefront kept NE flat 0-0.3m, stay 9->14, rig cleared, pin 300m, phone)
+- 8015 Mills Rim: done (8 S&P $10, horse 2/4/8 caveat, web+phone)
+- 8012 Pinon: done ($15, 8 RV of 23, rig 35->30, senior tent-only, season 05-15..09-30)
+- 8026 Juniper: done (36 sites, $15-25, lakeview kept site 10 photo, season unset stale 2023)
+- 8024 Upper Gallinas: done (free yr-round, phone 575-388-8201, horse corral caveat)
+- 7982 Crusher Hole: done (20 sites 24ft, 15/20, seasonal closure conflict, GIS vs loops, phone)
+- 8029 Redondo: done (62 sites, rig 30->45, season, pin 310m)
+- 8055 Sandoval Fairgrounds: done ($20/day, 25 sites, phone)
+- 8039 Armijo Springs: done (free yr-round, count/rig unsourced, pin not visible)

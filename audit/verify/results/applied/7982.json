@@ -1,0 +1,47 @@
+{
+ "id": 7982,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/navajo-lake-state-park/ (plain curl, 2026-12-01): '6 Campgrounds 244 Developed Campsites'; 'Water in Campground (All except for Crusher Hole)'; 'Vault Toilets'; 'ADDRESS & PHONE 36 Road 4110 #1 Navajo Dam, NM 87419 505-632-2278'; boil-water advisory for the Cottonwood water system",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Closure/Index (2026-12-01): Navajo Lake (505) 632-2278 'This park has a seasonal closure of the Cottonwood, Crusher Hole, Juniper, Cedar, and Sims Upper Loop campgrounds. The Pine Main and Sims Main camp loops are still available for camping by reservation only.' Posting Dates 11/18/2026 - 1/31/2027; 'Highway 539 from mile marker 0 to mile marker 5 is closed due to severe damage from recent floods. Traffic attempting to gain access to Navajo Lake State Park should use Highway 511 near Blanco or Highway 173 in Aztec. NM DOT does not have a timeframe for reopening this road.' Posting Dates 10/25/2026 - ongoing",
+  "newmexicostateparks.reserveamerica.com parkId 430020 campsiteSearch/campsitePaging (audit/state_park_fees/ra_list.py, plain urllib with cookie jar, 2026-12-01): loop CRUSHER HOLE = 20 site-specific Camping sites CH 1-CH 20 (CH 6, 9, 17 ADA), Max Vehicle Length 24 on all 20, 'Electric Hookup - no', 'Full Hookup - no', 'Near Water - no' on all",
+  "newmexicostateparks.reserveamerica.com campsiteDetails.do for CH 1, 6, 10, 15, 20 (2026-12-01): 'Status: Open year round.'; 'Checkin Time: 4:00 pm'; 'Max Vehicle Length: 24'; 'Site Length: 26'; GIS points 36.8145-36.8153, -107.6697 to -107.6705",
+  "audit/state_park_fees/nm_booking_rates_2026-10-12.jsonl (RA one-night quotes for 6/15/2027, read 2026-10-12): CH sites 'Residents of NM / $15.00 Per Night ... Non-Residents / $20.00 Per Night'",
+  "https://www.emnrd.nm.gov/spd/wp-content/uploads/sites/7/NLtrailmap4guide.pdf (San Juan River Trails map, undated): 'Crusher Hole Day Use Area' (pay station, restroom, boat ramp) by the ponds next to NM-511",
+  "Esri World_Imagery 900 m / 240 m / 320 m frames with the RA GIS points + USGS 3DEP (epqs), 2026-12-01: a looped campground with ~20 ramada sites, vault toilets and parked RVs centred ~36.8133,-107.6668 between NM-511 and the San Juan River; its north edge ~120 m from the river over sage shrubland at 1735.9 m vs ~1733.6 m at the water. The RA GIS points sit ~300 m NW on an open gravel flat in the river bend (36.8150,-107.6702) where no pads, ramadas or vehicles show; Cottonwood Campground is separate, ~800 m W (36.8119,-107.6757)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 20, "currency": "USD", "checked": "2026", "note": null},
+   "source": "ReserveAmerica 430020 quotes for CH sites (6/15/2027: 'Residents of NM / $15.00 Per Night ... Non-Residents / $20.00 Per Night', nm_booking_rates_2026-10-12.jsonl) + site list (no hookups at any CH site); state:NM schedule developed $15/$20",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 20, "max_rig_ft": 24},
+   "source": "ReserveAmerica 430020 site list (loop CRUSHER HOLE: CH 1-20, Max Vehicle Length 24 on every site) + campsiteDetails ('Site Length: 26'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "ReserveAmerica 430020 site list ('Electric Hookup - no', 'Full Hookup - no' on all 20 CH sites) + EMNRD park page ('Water in Campground (All except for Crusher Hole)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/navajo-lake-state-park/ ('Water in Campground (All except for Crusher Hole)'; 'Vault Toilets'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Navajo Lake State Park's dry campground on the San Juan River below Navajo Dam, off NM-511 beside the Crusher Hole day-use area (boat ramp, ponds): about 20 ramada sites on open sage ground set back from the river, no shade trees and no drinking water. The quality-water fly-fishing reaches of the San Juan and the river trail are a short walk. NM-539 is closed by flood damage (October 2026); reach the park on NM-511 from Blanco or NM-173 from Aztec. --Claude",
+ "summary": "EMNRD + RA 430020: 20 sites CH 1-20, all 24 ft, no hookups, no water, vault toilets; fees 15/15 -> 15/20 (non-resident developed). Seasonal winter closure posted (11/18/2026-1/31/2027) vs RA 'Open year round' - flagged. Not waterfront kept (~120 m, Near Water no). RA GIS points disagree with the ramada loops on imagery.",
+ "flags": [
+  "FEES: nightly_high 15 -> 20 (the non-resident developed-site price; RA quote $20 for non-residents). Stored fees.note (state boilerplate) cleared.",
+  "SEASON CONFLICT (stored year_round true is derived; not changed): EMNRD closure list 'This park has a seasonal closure of the Cottonwood, Crusher Hole, Juniper, Cedar, and Sims Upper Loop campgrounds' (posted 11/18/2026 - 1/31/2027), while RA campsiteDetails for every CH site says 'Status: Open year round.' No opening/closing dates are posted for Crusher Hole (the RA alert for Cedar/Juniper gives October 1 - May 15). A human may set year_round false; Crusher Hole is closed now for the winter.",
+  "ACCESS: NM-539 miles 0-5 closed by flood damage (posted 10/25/2026, no reopening timeframe) - use NM-511 from Blanco or NM-173 from Aztec; now in the note.",
+  "WATERFRONT: not waterfront kept. RA tags all 20 CH sites 'Near Water - no'. On imagery the ramada loops' north edge is ~120 m from the San Juan over sage shrubland, about 2 m above the water - beyond the ~50 m rule, and no site photos show the river; the gravel-flat location of the RA GIS points would be ~30-60 m from the river but shows no pads (see PIN). Below-the-dam rule: judged on the river, not the lake.",
+  "PIN / GIS: stored 36.81153,-107.66732 is at the NM-511 entrance, ~200 m S of the ramada loops' centre (36.81330,-107.66680) - optional move there. RA's GIS points for CH 1/6/10/15/20 (36.8145-36.8153, -107.6697 to -107.6705) sit ~300 m NW of the loops on a bare gravel flat in the river bend with no visible pads or ramadas; the loops with ~20 ramadas, vault toilets and parked RVs match the campground's description and are the only campground between Cottonwood (800 m W) and the dam. Suggest the loops' centre as the pin; a human may want to confirm against the park map.",
+  "PHONE: stored empty -> 505-632-2278 (Navajo Lake State Park, EMNRD park page and closure list).",
+  "SITES: max_rig_ft 24 is uniform on all 20 sites (Site Length 26) - a real-looking figure (other Navajo loops vary 25-50 ft), passes a 23-ft rig.",
+  "Name/ownership fine (state). No split: Crusher Hole is one loop."
+ ]
+}

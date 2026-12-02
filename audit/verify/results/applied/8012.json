@@ -1,0 +1,53 @@
+{
+ "id": 8012,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/gila/recreation/pinon-campground (plain curl, 200, last updated October 23, 2026, read 2026-12-01): 'Site Closed' / 'Campground closed for the 2026 season.'; 'Water is typically turned off October 1 for the season.'; 'The camp sites are nestled among mature piñon and juniper trees. It is tranquil and undiscovered with a few sites having a view of Quemado Lake. The campground is comprised of a family camping loop (east side) and a group camping loop (west side). The dump station is open when the campground is open and the fee for use of the dump station is $15 per use.'; 'Seasons of Use Generally mid-May through September 30.'; 'There is a 14 day stay limit for all campgrounds on the Gila National Forest.'; 'Horses and horse camping are prohibited in the campground'; '\"America the Beautiful\" Interagency Senior and Access Passes are honored for the tent site area only for 50% discount.'; 'Single Site: $15 per night Dump Fee: $15 per use'; 'Quemado Ranger District ... Phone: (575) 773-4678'; 'Limit of two vehicles per campsite'; 'Vault toilet(s)'; 'Potable water is available at this site. The seasonally operable water system is generally available from mid-May through September 30.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10049273 'Pinon Campground (Quemado Lake)' (read 2026-12-01): 'a mix of first come, first served campsites and reservable group sites ... located across from Juniper Campground and is less than 2 miles from Quemado Lake'; rules reservationCutOff 'Not Reservable'; maxConsecutiveStay 14; notice 'A dump station is available at Pinon Campground (Quemado Lake) for a $15 fee.'; rates 2026/2027 single $15, a $50 type, group site $125",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10049273 (catalog, 2026-12-01): 25 units = 2 reservable GROUP SHELTER sites + 23 first-come individual sites; 8 RV NONELECTRIC (38, 40, 42, 44, 46, 52, 54, 56; permitted RV 30 ft, trailer/fifth wheel 25 ft) and 15 TENT ONLY; no electric, Water Hookup No",
+  "rec.gov site photos for the 8 RV sites (2020-10/11, read 2026-12-01): pinon/ponderosa woodland, no lake in frame",
+  "Esri World_Imagery 900 m frame with the catalog site points (2026-12-01): family loop north of FR 13, its sites ~300-400 m from Quemado Lake behind the road and Juniper Campground"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "checked": "2026", "note": "Dump station $15 a use. Group sites $125 a night on recreation.gov."},
+   "source": "https://www.fs.usda.gov/r03/gila/recreation/pinon-campground ('Single Site: $15 per night Dump Fee: $15 per use') + recreation.gov rates 10049273 (group site $125), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": false, "note": "Senior and Access passes give 50% off only in the tent-site area, not at the RV sites."},
+   "source": "https://www.fs.usda.gov/r03/gila/recreation/pinon-campground ('\"America the Beautiful\" Interagency Senior and Access Passes are honored for the tent site area only for 50% discount.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always", "max_stay_nights": 14, "note": "Individual sites are first-come, paid by fee envelope or to the host; only the two group sites book on recreation.gov."},
+   "source": "recreation.gov 10049273 (individual sites not reservable; 'a mix of first come, first served campsites and reservable group sites'; maxConsecutiveStay 14) + FS page ('Fee payment by self-service fee envelope or visit campground host'; '14 day stay limit'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 23, "max_rig_ft": 30},
+   "source": "recreation.gov catalog 10049273 (23 individual sites; the 8 RV sites 38-56 permit an RV to 30 ft, trailers 25 ft), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true, "dump": true},
+   "source": "https://www.fs.usda.gov/r03/gila/recreation/pinon-campground ('Vault toilet(s)'; 'Potable water is available at this site.'; 'The dump station is open when the campground is open'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-15", "closes": "09-30", "note": "The Forest Service says 'generally mid-May through September 30'; water is turned off October 1."},
+   "source": "https://www.fs.usda.gov/r03/gila/recreation/pinon-campground ('Seasons of Use Generally mid-May through September 30.'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Gila NF campground in mature pinon and juniper across FR 13 from Juniper Campground, about 1.4 mi from Quemado Lake (Quemado RD): a family loop on the east side and a group loop on the west. Only 8 of the 23 family sites take an RV or trailer (38, 40, 42, 44, 46, 52, 54, 56); the rest are tent-only. A few sites have a view of the lake. Two vehicles per site; no horses or OHVs. The Forest Service advises leaving before a winter storm or risking getting stuck. --Claude",
+ "summary": "FS page + rec.gov 10049273: $15 single, dump $15, 23 FCFS sites (8 RV to 30 ft, 15 tent-only), group sites reservable, potable water seasonal, vault toilets, season mid-May-Sep 30 (closed for 2026). max_rig 35 -> 30; senior pass tent area only. Not waterfront kept.",
+ "flags": [
+  "SITES: max_rig_ft 35 -> 30 (rec.gov catalog: RV 30 ft, trailer/fifth wheel 25 ft at the 8 RV sites; the 35 came from note prose). Only 8 of 23 individual sites take an RV - now in the note.",
+  "DISCOUNTS: interagency_senior_access (inherited true) -> false with a note: the FS page honours Senior/Access passes 'for the tent site area only'.",
+  "WATERFRONT: not waterfront kept. FS page: 'a few sites having a view of Quemado Lake' (sites not named); the RV sites are 300-400 m from the lake behind FR 13 and Juniper Campground, and the official photos of all 8 RV sites show no lake - no view value for the RV sites. Lead only if a site photo of a view turns up.",
+  "STATUS: closed for the 2026 season (seasonal banner, not a closure). The Quemado Lake Recreation Area page carries a Harmful Algal Bloom Danger Advisory dated November 7, 2025 (no swimming/wading; non-contact boating OK).",
+  "PHONE 575-773-4678 confirmed (Quemado RD). PIN = rec.gov facility point, ~30 m from the site centroid - no move.",
+  "WEBSITE: stored FS + rec.gov links are current - no change."
+ ]
+}
