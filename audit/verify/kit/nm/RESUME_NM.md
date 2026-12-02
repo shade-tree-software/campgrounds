@@ -27,7 +27,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15831. NEXT: p3-770.
+Next id 15831. NEXT: p3-771.
 
 Batches applied:
 - p3-757 (2026-12-01, first NM batch): 9 applied, 2 drops (7975 Dog Canyon no agency camping area; 8144 Angel Peak 'daily visitors as availability allows' at $50); 7976 riverfront->riverview; pins 8131 (760 m)/7996 (960 m)/8008; phones 8002/8008/7976/7996/7955; websites 8021/8139; lead 1 Golden Eagle RV.
@@ -43,3 +43,4 @@ Batches applied:
 - p3-767 (2026-12-01): 11 applied, 0 drops; 7954 riverview -> not waterfront; 8121 season fixed; 8066 discounts false (operator); phones 8135/8051; 8135 Facebook URL.
 - p3-768 (2026-12-01): 10 applied, drop 8104 Cielo Vista (Google 3.7); 8089 hijacked website cleared; 7942 phone; 8133 good_sam; Bluewater Northpoint lakefront lead held.
 - p3-769 (2026-12-01): 9 applied, drops 8157 (Google 3.8) + 8159 (long-stay); 8127 kept mostly-long-term; pins 7962 (2.2 km) + 8086; 7998 now FCFS; phone 7987; websites 8110/7998.
+- p3-770 (2026-12-01): 10 applied, drop 8077 Isleta (Google 3.8); 8124 -> not waterfront; 8096 pin 420 m; phone 8124; websites 8161/8149; leads 12-13 (Heron Lake split).

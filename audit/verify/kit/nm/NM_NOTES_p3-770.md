@@ -1,0 +1,12 @@
+# p3-770 notes
+- 8095 El Paso West: done ($47.62 incl tax, GS/military, 97 sites, request form=phone, G 4.4/221)
+- 8161 El Vado RV: done ($32/40, 75 sites, website FB->elvadogroup.com, shooting range caveat, G 4.5/17)
+- 7969 Quail Run: done (25 sites 50A W+E, sewer cleared, high 35, showers/dump)
+- 8124 Escondida: done (FHU 22/dry 14, 16+4 sites, WF lakeview->not (2.8ac pond), phone ->575-835-2029)
+- 8149 Four Winds: done ($35+tax, web -> stayfourwinds.com, Google 4.6/382 shared)
+- 8126 Gila Hot Springs: done ($35.50-41, NM-35 route for >20 ft, no dump, Google 4.4/56)
+- 8050 McAdams: done (no city RV info; FY27 budget confirms RV campground; note $18 removed)
+- 7947 Heron: done (high 40, elec 50/sewer, max 65, split rec: south shore lakefront at full pool 7186.1 ft; boat ramps closed)
+- 8096 Hidden Valley: done (55+ note line, five tests pass, discounts, pin move 420 m)
+- 8025 Holy Ghost: done (FCFS none, closes 11-20, max_rig cleared, RV-wording drop candidate, creekside kept)
+- 8077 Isleta: done (Google 3.8/806 drop candidate; $55-75 GS passes; lakeview kept; fishing permit separate)

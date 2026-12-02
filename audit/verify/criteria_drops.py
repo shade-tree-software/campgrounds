@@ -841,6 +841,7 @@ DROPS = {
     8104: ("2026-12-01", "Google reviews under 4.0 (private)", "p3-768, read Google 2026-12-01: 3.7 stars / 117 reviews; operator site also says no tents, no wifi, markets to long-term residents"),
     8157: ("2026-12-01", "Google reviews under 4.0 (private)", "p3-769, read Google 2026-12-01: 3.8 stars / 54 reviews; also sells weekly/monthly and long-term tiny-home parking"),
     8159: ("2026-12-01", "long-stay park (test 2: no nightly rate, no booking site)", "p3-769, read clovisrvranch site 2026-12-01: 'serene environment for long-term RV enthusiasts', '$100 deposit for monthly guests', 'inquire about spaces available please send us an email'; no rate on any page, no engine"),
+    8077: ("2026-12-01", "Google reviews under 4.0 (private)", "p3-770, read Google 2026-12-01: 'Isleta Lakes & RV Park' 3.8 stars / 806 reviews (the park's own listing at 4051 NM-327, shared with the day-use fishing lakes); December 2026 rates $55-75, passing the price gate only as a Good Sam Park"),
 }
 
 if __name__ == "__main__":

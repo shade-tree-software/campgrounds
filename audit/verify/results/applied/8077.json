@@ -1,0 +1,53 @@
+{
+ "id": 8077,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.isleta.com/leisure/lakes-rv-park/ (Cloudflare 403 to curl; read in the headless browser with the full Chrome UA, 2026-12-01): 'LAKES AND RV PARK AT ISLETA RESORT & CASINO'; 'Call 505-244-8102'; 'Stays Starting at $40/ Night'; 'Good Sam RV Members Enjoy Exclusive 10% Off'; 'Check Out Time 11am'; '100 premium RV sites equipped with water, sewer, 30/50 amp electricity, Wi-Fi, and Direct TV'; 'Convenient Laundromat'; '24-hour on-site, uniformed security'; 'Modern Showers'; 'Convenience Store'; 'Fish in our two lakes, stocked with rainbow trout and channel catfish, using a tribal permit'; fishing admission 'Adults (12+)$20 Plus Tax Children(11 and Under)$13 Plus Tax Seniors (60+)$18 Plus Tax Adult Visitor (12+)$3 Plus Tax'; 'Book an RV Stay' -> book.onagilysys.com/onecart/unit/offers/1241/IsletaBook",
+  "https://www.isleta.com/wp-content/uploads/2024/11/Isleta-RV-Map.png (2026-12-01): 'Assigned Spaces' map, sites 1-100 in rows, Isleta Lakes Office & Store, Laundry & Restrooms, Picnic Area",
+  "https://book.onagilysys.com/onecart/unit/rooms/1241/IsletaBook/RVBAR/1/1?view=list (headless browser, 2026-12-01; no login, nothing booked): offers RV BEST AVAILABLE RATE, GOOD SAM OFFER, RV AAA RATE, RV AARP SENIOR DISCOUNT; 'All RV Sites (101)'; December 2026 nightly calendars on the best-available rate: '15 NORTH SIDE PULL THROUGH' $55.00 / $60.00 (Fri-Sat), '28 NORTH SIDE BACK UP' $55.00 / $60.00, '1 PULL THROUGH RV SPOT GRAVEL' $55.00 / $60.00, '38 PREMIER PULL THROUGH' $65.00 / $70.00, '95 SOUTH SIDE PULL THROUGH' $70.00 / $75.00; each site '5 Person(s)'; 101 is the Governors Pavilion (no RV price)",
+  "Google Maps (headless browser, 2026-12-01): 'Isleta Lakes & RV Park' 3.8 (806 reviews), 4051 NM-327, +1 505-244-8102, pin 34.94536,-106.67431 - the listing covers the RV park and the day-use fishing lakes together (not the casino)",
+  "trip_data/goodsam_parks.json: 'Isleta Lakes & RV Park' gs true (Good Sam Park), military true, GS_ELITE, phone 5052448102, 34.94548,-106.67424",
+  "Esri World Imagery (tools/sat.py 34.9450,-106.6745 hw 350, 2026-12-01): RV rows east of the two stocked lakes, the perimeter road between the west ends of the rows and the shore"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 55,
+    "nightly_high": 75,
+    "currency": "USD",
+    "extra_person": {"max_people": 5},
+    "checked": "2026-12",
+    "note": "Best-available rate for December 2026: north-side pull-through and back-in sites $55 ($60 Friday-Saturday), premier pull-throughs $65-70, south-side pull-throughs $70-75; the website still says stays start at $40. Good Sam 10% off; AAA and AARP rates offered. Fishing in the lakes is a separate daily tribal permit ($20 adults, $18 seniors, $13 children, plus tax)."
+   },
+   "source": "book.onagilysys.com/onecart/unit/.../IsletaBook RV BEST AVAILABLE RATE calendars (sites 15, 28, 1, 38, 95; '5 Person(s)'), read 2026-12-01 + https://www.isleta.com/leisure/lakes-rv-park/ fishing admission table",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 100, "pull_through": true},
+   "source": "https://www.isleta.com/leisure/lakes-rv-park/ ('100 premium RV sites') + booking engine site types (NORTH SIDE PULL THROUGH, NORTH SIDE BACK UP, PREMIER PULL THROUGH, SOUTH SIDE PULL THROUGH), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"camp_store": true, "showers": true, "laundry": true, "wifi": true},
+   "source": "https://www.isleta.com/leisure/lakes-rv-park/ ('Convenience Store', 'Modern Showers', 'Convenient Laundromat', sites with 'Wi-Fi'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://book.onagilysys.com/onecart/unit/offers/1241/IsletaBook", "note": "Assigned sites booked online on the resort's own booking engine or by phone to the lakes office; tell the office by 11 a.m. to extend a stay."},
+   "source": "https://www.isleta.com/leisure/lakes-rv-park/ ('Book an RV Stay'; 'Please inform the office by 11am if you plan to extend your stay') + the Agilysys booking engine, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Pueblo of Isleta RV park beside Isleta Resort & Casino just south of Albuquerque, with rows of assigned full-hookup sites (water, sewer, 30/50 amp, Wi-Fi, DirecTV) next to two stocked fishing lakes; 24-hour security, playground and walking paths. The west ends of the rows look across the perimeter road to the lakes. Fishing needs a separate daily tribal permit sold at the lakes store. --Claude",
+ "summary": "Operator page (headless) + Agilysys calendars: $55-75 for Dec 2026 (site says 'from $40'); Good Sam Park 10% -> $49.50 passes the gate; Google 3.8/806 on the park's own listing (shared with day-use fishing) = DROP CANDIDATE; lakeview kept (lakes ~10+ acres, road between); Pueblo-run, fishing permit separate.",
+ "flags": [
+  "DROP CANDIDATE (Google): 'Isleta Lakes & RV Park' 3.8 stars, 806 reviews - under 4.0 with 25+ reviews. The listing is the RV park's own (address 4051 NM-327, the lakes office phone), not the casino's, but it also carries the day-use fishing lakes, whose visitors write many of the reviews. Stored RV Life rating 4 stars (count not read). No --AWH note.",
+  "PRICE GATE: cheapest RV night on the best-available rate is $55 (north-side pull-through/back-in, Sun-Thu, December 2026), over $50; it passes as a directory Good Sam Park at 10% off ($49.50), and the operator posts 'Good Sam RV Members Enjoy Exclusive 10% Off'. Website 'Stays Starting at $40' is out of date against the engine. fees low 40 -> 55, high 40 -> 75.",
+  "TRIBAL: run by the Pueblo of Isleta (isleta.com, Isleta Resort & Casino). Camping needs no tribal permit; fishing the two lakes needs the daily 'Isleta tribal permit' admission ($20 adults 12+, $18 seniors 60+, $13 children 11 and under, plus tax; $3 non-fishing adult visitor) - optional, not part of the site price. Real nightly RV sites: 100 assigned full-hookup sites with 11 a.m. checkout, sold per night online.",
+  "LONG-STAY: five tests pass - (1) $49.50 with Good Sam; (2) nights sold on its own booking engine; (3) no minimum shown; (4) December calendars show open nights on every site type checked; (5) not a home community. No monthly or seasonal marketing on the page.",
+  "WATERFRONT lakeview (stored, not --AWH) KEPT: two stocked lakes around an island west of the RV rows, together well over 5 acres (the water west of the rows is ~180 m wide and 500+ m long on imagery) - a lake, not a pond. The west ends of the rows (operator map's top-end sites, e.g. 1, 11, 19, 27, 35, 43 in the north block and 51, 63, 74, 84, 93 in the south block; ~34.9455,-106.6763 to 34.9440,-106.6762) sit ~15-30 m from the shore but behind the paved perimeter road that rings the lakes, a used strip, so no site earns lakefront; open view across it holds.",
+  "PIN: stored 34.94470,-106.67520 is at the office/store between the two RV blocks, ~110 m from Google's pin; fine.",
+  "PLATFORM: booking.platform operator (Agilysys engine), url https://book.onagilysys.com/onecart/unit/offers/1241/IsletaBook (the site's button wraps it in an Outlook safelink; the clean URL is given).",
+  "Phone 505-244-8102 confirmed (operator page, Google, Good Sam). Website https://www.isleta.com/leisure/lakes-rv-park/ confirmed."
+ ]
+}
