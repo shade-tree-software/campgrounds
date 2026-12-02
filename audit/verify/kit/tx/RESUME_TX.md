@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-798.
+Next id 15850. NEXT: p3-799.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -42,3 +42,4 @@ Batches applied:
 - p3-793 (2026-12-02): 6 applied, drops 7883 Turtle Creek + 7894 Vibe + 14748 Val's (long-stay) + 7865 The Two (price/iffy) + 7890 Unk's Lake (no camping); 7896 ->lakeview + rename; pin 7321; phones 7321/7896.
 - p3-792 (2026-12-02): 10 applied, drop 7858 Oak Mott (presence); pins 7851/7857 + evidence re-read; phones 7825/7316/7857; website 7857; leads 7-8.
 - p3-794 (2026-12-02): 10 applied, drop 7337 Winkler County Park (ruling 4); 7189 ->lakeview; pins 7903/7922; phones x4; website 7904; 7343 ownership ->local; lead 9.
+- p3-796 (2026-12-02): 11 applied, no drops; 7364 pond->not; pins 7093/7010; websites 7093/7096/7377; 7199 ->private; lead 10 (Atlanta SP split).

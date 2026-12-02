@@ -1,0 +1,12 @@
+# p3-796 notes
+- 7093 277 North: NPS API; 17 FCFS + group (rec.gov 10182621 group only); max 36 cleared; pin 540 m -> 29.5112,-100.9074; not wf (brushy drainage at pool 25-40 m, 1-2 m relief); website -> 277-north-campground.htm.
+- 7094 Governors Landing: lakeview confirmed at pool (pads 346 m, pool 340.5 m edge 30-50 m, 5-6 m down); 28 ft; potable water.
+- 7096 San Pedro: 34 + tent; count 41 (NPS table); not wf; website -> san-pedro-campground.htm.
+- 7199 Andrews: free, FCFS, 3 nights, 30/50, dump; ownership flag (chamber nonprofit); Legacy Park ambiguity.
+- 7365 Apache: RoverPass $40 claimed; G 4.6/11; Hipcamp 89%/27; 'overpriced, barren' review; pin fine.
+- 7364 Antique Capital: $50 std nightly (at gate, pass); G 4.6/286; long-term heavy, nightly cat on Newbook; pond->not (pond ringed by monthly sites).
+- 7010 Atlanta: 58 sites, $14-16, $3; split cand Knights Bluff vs east (1.8 km); pin at HQ; hunt closures; Wayback 429.
+- 7374 Ballpark: ResNexus (not opened), no nightly price; RV Life $$; G 5.0/32; workforce-leaning but nightly marketed; pull_through unsupported.
+- 7011 Balmorhea: 34 sites $20/$30, 50A (was 30), max 77 cleared, reserve_until 16:30, 2027 pool closure; canal lead.
+- 7377 Bar J: no rate; request form -> phone; 50 sites 75ft; G 4.3/240; GS stored; 20-lb pet limit.
+- 7012 Bastrop: $20-25, 76 sites (54 RV); surcharge cleared; not wf; parkId 1200008 vs cache 1200052.
