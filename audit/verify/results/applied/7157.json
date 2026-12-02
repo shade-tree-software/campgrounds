@@ -1,0 +1,55 @@
+{
+  "id": 7157,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/234094 (read 2026-12-02): 'PECAN POINT PARK (Navarro Mills Lake)', not deactivated; 'There are 35 campsites, and five offer electric and water hookups ... a high water boat launch ramp, flush toilets, picnic tables, grills, drinking water'; 'Pecan Point Park is located on the northern shore of Navarro Mills Lake'; notice 'This facility is open April 1 - September 30 from Friday - Sunday, 6 a.m. to 10 p.m.'; amenities 'Boat Ramp, Dump Station, Entrance Station, Flush Toilets'; phone 254-578-1431; rules maxStay 14 nights; facility point 31.96609,-96.74151",
+    "https://www.recreation.gov/api/camps/campgrounds/234094/rates (read 2026-12-02): 2026-04-01..2026-09-30 and 2027-04-01..2027-09-30 'STANDARD ELECTRIC' $30, 'STANDARD NONELECTRIC' $18",
+    "recreation.gov campsite search API asset_id 234094 (catx.py, read 2026-12-02): 35 sites; 5 'STANDARD ELECTRIC' (012-016, 50 A, water Y, RV/Trailer/Tent, 35-55 ft); 001-002 Car/Tent parallel; 003-021 reservable RV/Trailer sites 30-65 ft, pull-throughs 004, 007, 008, 017, 020, 021; sites 022-035 'reservable: false'",
+    "https://www.recreation.gov/api/camps/availability/campground/234094/month (2026-09 and 2027-04, read 2026-12-02): every site 'Closed' Monday-Thursday and 'Available' Friday-Sunday in April 2027; Sept 2026 shows only weekend reservations; sites 022-035 carry no availability",
+    "https://www.swf-wc.usace.army.mil/navarro/Recreation/Parks/ (USACE Fort Worth District, read 2026-12-02): 'four campgrounds ... all of which are operated and maintained by the U.S. Army Corps of Engineers ... Camping is permitted at designated sites and is by reservation only. Reservations can be made at Recreation.gov.'; https://www.swf-wc.usace.army.mil/navarro/ park status table: 'PECAN POINT PARK ... CLOSED FOR SEASON'",
+    "https://www.waterdatafortexas.org/reservoirs/individual/navarro-mills (read 2026-12-02): 'Conservation pool elevation 424.50 ft above NGVD29' (= 129.4 m); 76.4% full 2026-12-02",
+    "USGS 3DEP EPQS (read 2026-12-02): pads 003 130.82, 005 131.38, 008 130.53, 010 132.09, 012 132.20, 013 132.04, 016 131.72, 019 131.55, 020 131.65, 021 134.28 m; transects: 008 west 15/30/50 m = 129.82/129.30/128.80 (pool line ~25 m W), 013 east 15/30/50 m = 130.93/129.76/128.80 (pool line ~35 m E), 019 east 15/30 m = 130.32/128.80 (pool line ~22 m E), 005 east/west 50 m = 129.78/129.68",
+    "Esri World_Imagery (2026-12-02; a high-water capture, lake above conservation pool) 900 m and 320 m frames with the rec.gov site points: sites 001-011 run down a narrow point into the lake (003-009 flooded in this capture), 012-020 on the mown open point above it, 021-035 on loops further north; the stored pin 31.9648,-96.7392 is on the park road ~360 m NW of the site centroid 31.9633,-96.7358"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 18, "nightly_high": 30, "currency": "USD", "checked": "2027"},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/234094/rates (2027-04-01..2027-09-30: STANDARD NONELECTRIC $18, STANDARD ELECTRIC $30), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true},
+      "source": "recreation.gov campsite catalog 234094 (sites 012-016 'Electricity Hookup 50', 'Water Hookup Y') + facility description ('five offer electric and water hookups'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 35, "pull_through": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/234094 ('There are 35 campsites') + catalog (Pull-Through 004, 007, 008, 017, 020, 021), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/234094 (amenities 'Dump Station', 'Flush Toilets'), read 2026-12-02",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "04-01", "closes": "09-30"},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/234094 (notice 'This facility is open April 1 - September 30 from Friday - Sunday') + USACE status table 'CLOSED FOR SEASON', read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "fcfs": "never", "note": "Open only Friday, Saturday and Sunday nights from April 1 to September 30; the recreation.gov calendar shows every site closed Monday-Thursday. Sites 022-035 are not offered for reservation."},
+      "source": "https://www.swf-wc.usace.army.mil/navarro/Recreation/Parks/ ('Camping is permitted at designated sites and is by reservation only. Reservations can be made at Recreation.gov.') + recreation.gov notice and availability calendar 234094, read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Corps of Engineers park on the north shore of Navarro Mills Lake. Sites 001-011 run down a low point into the lake and flood when the lake is high; the five electric sites (012-016) are on the open point above it. Open weekends only (Friday-Sunday nights) in season. High-water boat ramp. --Claude",
+  "summary": "rec.gov: 35 sites (5 electric 50 A + water, 012-016), $18 / $30 (2027 confirmed), flush toilets + dump; open Apr 1 - Sep 30, FRIDAY-SUNDAY nights only (calendar closed Mon-Thu); USACE: reservation only. Fees/hookups/sites/facilities/season/booking written manual; note rewritten. Pin 360 m off -> site centroid. WATERFRONT LEAD lakeview -> lakefront (sites 008/013/016/019/020 within ~22-35 m of the 424.5 ft pool over open ground, 1-2.6 m above it). Phone '' -> 254-578-1431.",
+  "flags": [
+    "WATERFRONT LEAD (up): lakeview -> lakefront for the reviewer. Navarro Mills conservation pool 424.50 ft NGVD29 = 129.4 m (waterdatafortexas.org). 3DEP: site 008 pad 130.53 m, pool line ~25 m west (W15 129.82, W30 129.30); site 013 (electric) pad 132.04 m, pool line ~35 m east (E30 129.76, E50 128.80); site 019 pad 131.55 m, pool line ~22 m east (E15 130.32, E30 128.80); site 016 (electric) on the same east bank as 013; 003-009 sit on a narrow point with water both sides at pool (005 E/W 50 m = 129.78/129.68). Ground is open mown grass with a few tree clumps (013/016 under one); banks 1.1-2.6 m over 22-35 m (~7-10%) pass the kayak test. All of 003-021 are reservable by the night on recreation.gov. Esri's capture is at high water (003-009 flooded), so the open-ground read between the mown edge and the pool line is from the slope, not visible bare shore - reviewer decides. rec.gov itself says only 'Visitors can enjoy a view of the lake from the facility'. Proposed evidence if raised: 'rec.gov sites 003-011 on the point and 013/016/019/020 on the open east bank within ~22-35 m of the 424.5 ft conservation pool (3DEP pads 130.5-132.0 m vs pool 129.4 m), mown open ground; read 2026-12-02.'",
+    "PIN: stored 31.9648,-96.7392 is on the park road ~360 m NW of the campsites. Move to the rec.gov site centroid 31.9633,-96.7358 (35 rec.gov site points; electric loop 012-016 centred ~31.9622,-96.7351).",
+    "STATUS/SEASON: open April 1 - September 30, Friday-Sunday only (rec.gov notice; April 2027 calendar 'Closed' every Mon-Thu, 'Available' Fri-Sun). Currently 'CLOSED FOR SEASON' (USACE status table) - ordinary seasonal close, no status change. Weekend-only operation is in booking.note and the note.",
+    "SITES 022-035 (14 sites, 30-150 ft) are 'reservable: false' on rec.gov and carry no availability; with camping 'by reservation only' (USACE), they look out of service - not a status for the entry (21 sites still sell).",
+    "PHONE: stored '' -> '254-578-1431' (rec.gov facility phone; also the lake office number on the rec.gov notices and Google). WEBSITE confirmed (rec.gov 234094 + the USACE Navarro parks page; the per-park PecanPoint.asp page is a blank 'Website Updates Coming Soon' template). OWNERSHIP federal (USACE-operated) correct. Google 4.2 (64)."
+  ]
+}

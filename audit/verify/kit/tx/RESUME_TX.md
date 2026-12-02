@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-789.
+Next id 15850. NEXT: p3-790.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -36,3 +36,4 @@ Batches applied:
 - p3-786 (2026-12-02): 9 applied, drops 7602 L&J (presence) + 7608 Lake Falling Star (price); 7631 pond->not; 7610 ->lakeview; pin 7051; phones 7258/7265/7137; websites 7265/7607.
 - p3-787 (2026-12-02): 10 applied, drop 7622 Lazy Bottom (presence); 7623 bayfront->pond; 7274 lakeview->not; 7141 lakefront re-evidenced + pin; pin 7274; phones x5; websites 7663/7628; rename 7270; lead 3.
 - p3-788 (2026-12-02): 6 applied, drops 14749 Mesquite RV + 7679 Oakridge (long-stay) + 7282 Muleshoe Bend (tent-only) + 7680 Oasis + 7688 Outback (Google 3.9); 7664 lakefront->lakeview; pin 7071.
+- p3-789 (2026-12-02): 10 applied, drop 7722 Quail Crossing (monthly); 7157 lakeview->lakefront; pins 7157/7080; phones 7157/7080; website 7692; lead 4 (Isle du Bois split).

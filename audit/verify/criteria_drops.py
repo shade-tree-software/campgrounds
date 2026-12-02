@@ -880,6 +880,7 @@ DROPS = {
     7679: ("2026-12-02", "no live web presence + long-stay (private)", "p3-788, 2026-12-02: oakridgervresort.com has no DNS (Wayback 2019 only); stored link is an UNCLAIMED RoverPass listing (rate table doesn't count); reviews 'long-term stay', 'Been here for a few months', 'full time for almost a year and a half'; Google 4.7 / 46"),
     7680: ("2026-12-02", "Google reviews under 4.0 (private)", "p3-788, 2026-12-02: Google 3.9 / 30 ('Oasis RV Park' at the pin); operator posts only weekly $159 / monthly $499; Campspot returned no site types for Jan or Apr 2027"),
     7688: ("2026-12-02", "Google reviews under 4.0 (private)", "p3-788, 2026-12-02: Google 3.9 / 31 at the pin; Facebook only, no posted rate"),
+    7722: ("2026-12-02", "long-stay park (test 2: month-to-month, no nightly rate)", "p3-789, read quailcrossingwaco.com/about 2026-12-02: 'dedicated to providing a peaceful haven for those seeking a longer stay with month to month terms'; 'Residents Only' login, 'Meet some of our residents'; no nightly rate or engine (only rates page in Wayback is 2021); RoverPass unclaimed; Google 4.1 / 77"),
 }
 
 if __name__ == "__main__":
