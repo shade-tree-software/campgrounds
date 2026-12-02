@@ -1,0 +1,43 @@
+{
+ "id": 7526,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.fortstocktonrvpark.com/ (operator, plain curl, read 2026-12-02): 'Monthly Rates Affordable Rates for Workers assigned to the area Book Now'; 'Pull-Through Sites Full Hook-up Sites with 30amp and 50amp Service Book Now'; 'Hiking Trail ... Laundry Room Swimming Pool Dog Park Private Showers Air Fill Station 24/7 Laundry'; 'Amenities Dog Park Free Wi-Fi Pool 24 Hour Laundry Private Showers Dump Station Walking Trail'; 'Fort Stockton RV Park 3604 KOA Road Fort Stockton, TX 79735 432-305-4364'; Book Online -> https://app.fireflyreservations.com/reserve/property/FortStocktonRVPark",
+  "https://www.fortstocktonrvpark.com/rates.html (read 2026-12-02): 'Monthly Rates Price Monthly Rate Starts at $400 Covered Sites $600' - no nightly rate posted (same as the 2026-10-16 read in audit/price_research/private_2026-10-16/pages_TX.jsonl)",
+  "https://app.fireflyreservations.com/reserve/property/FortStocktonRVPark (Firefly engine; plain curl and headless browser, read 2026-12-02): 'Welcome to Fort Stockton RV Park 3604 KOA Road ... When you arrive, call the park at (432) 305-4364 to check in.'; Reservation Duration Type 'Nightly Day Use Hourly'; Reservation Type 'Standard Pay for entire stay / Ongoing Pay monthly'; classes 'Cabin Rental Covered RV Site Park Model RV Site RV Site (N-Section) Tent Site'. A search for 1 night (2027-01-12, 2027-03-16; 23-ft Class C) returned 'ErrorCode: Recaptcha' with a 'Please verify you're human' checkbox - not clicked, so no nightly quote.",
+  "Google Maps panel (headless browser, read 2026-12-02): 'Fort Stockton RV Park', 4.3 (1,204 reviews), 3604 KOA Rd, Fort Stockton, TX 79735, phone +1 432-305-4364, website fortstocktonrvpark.com; point 30.89463,-102.79480",
+  "python3 audit/price_research/gateways.py 30.89400,-102.79510 (2026-12-02): none within 40 km; nearest Big Bend NP 142 km"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://app.fireflyreservations.com/reserve/property/FortStocktonRVPark"},
+   "source": "https://www.fortstocktonrvpark.com/ ('Book Online' -> Firefly Reservations, which offers 'Nightly' stays of RV Site / Covered RV Site), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.fortstocktonrvpark.com/ ('Full Hook-up Sites with 30amp and 50amp Service'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://www.fortstocktonrvpark.com/ ('Pull-Through Sites Full Hook-up Sites'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true, "dump": true},
+   "source": "https://www.fortstocktonrvpark.com/ ('Private Showers', '24 Hour Laundry', 'Free Wi-Fi', 'Dump Station'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Former KOA on KOA Road just off I-10 exit 261 east of Fort Stockton, a popular West Texas overnight stop, with pull-through and back-in sites (some covered), a swimming pool, dog park, walking trail and air-fill station. It also courts monthly work crews. Reviewers note it gets windy. --Claude",
+ "summary": "Operator site + Firefly engine + Google read: FHU 30/50 A, pull-throughs, pool, showers, 24-h laundry, WiFi, dump; books on Firefly (nightly offered) but the search hit a reCAPTCHA, and the site posts only monthly rates ($400, covered $600) - no nightly rate found. Booking (Firefly, operator) / hookups / sites / facilities written manual. Phone empty -> 432-305-4364. Google 4.3 (1,204). Passes presence + RV Life $$ tier.",
+ "flags": [
+  "PRICE (private): no nightly rate posted - the rates page shows only 'Monthly Rate Starts at $400 / Covered Sites $600', and the Firefly nightly search answered 'ErrorCode: Recaptcha' (not clicked). The park passes on presence (website with phone; Google 4.3 from 1,204 reviews) and price (RV Life $$ tier stored; a Firefly engine selling 'Nightly' RV Site stays). Price gate UNMEASURED; gateway none within 40 km (Big Bend NP 142 km). Not a Good Sam Park (stored false).",
+  "LONG-STAY (report): the home page leads with 'Monthly Rates Affordable Rates for Workers assigned to the area', so it courts work crews; but nightly stays are sold on its Firefly engine ('Nightly' duration, RV Site classes) and the 1,204 Google reviews point to a busy transient stop - test 2 passes via the booking site; no lot sales or memberships (test 5); nightly share UNMEASURED (engine behind reCAPTCHA). No age rule, no seasonal closure stated. Keep.",
+  "PHONE: empty -> 432-305-4364 (operator page, Firefly page and Google all give it).",
+  "NOTE: the old note's 'on-site Roadrunner Cafe' is not on the operator site read - dropped (unverified, not contradicted). 'book online' is now the booking group.",
+  "WEBSITE https://www.fortstocktonrvpark.com/ confirmed. PIN fine (Google 30.89463,-102.79480, ~70 m). discounts.military true (derived, presumably the Good Sam directory) left as is; the operator site is silent.",
+  "UNREAD: Firefly nightly quote (reCAPTCHA)."
+ ]
+}

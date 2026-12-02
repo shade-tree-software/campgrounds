@@ -1,0 +1,56 @@
+{
+ "id": 7528,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.franklinoasisrvpark.com/ (operator site hosted by RoverPass, plain curl, read 2026-12-02): 'Franklin Oasis RV Park is a family owned and operated business. We welcome short term and long term quests. We are located on U.S. highway 79 along the city limits of Franklin, TX. We offer onsite Laundry, Restrooms with showers, Vending Machines, STARLINK WiFi ... If you are in town for a sporting event or work, or if you just want a great place to call home we welcome you to stay with us.'; 'Onsite cabin rentals also available. Please call 979-828-5377 with any questions or reservations.'; amenities '30 Amps 50 Amps ... Back-in RV Sites ... Extended Stay ... Gravel Roads Laundry Facilities ... Military Discount ... Pull-Thru RV Sites ... Sewer Hookups Shower ... Water Hookups WiFi'; 'The Rates are based on 2 adults and 2 vehicles'; 'The monthly rate includes 500 kilowatts ... If you are a weekly renter and use over 100 KW then fees will apply'; '1698 W Hwy 79, Franklin, Texas, 77856'",
+  "https://www.franklinoasisrvpark.com/rates (read 2026-12-02): 'Full Hookups (30/50 Amps) - Back In Daily $50 Weekly $250 Monthly $500'; 'Full Hookups (30/50 Amps) - Pull Through Daily $50 Weekly $250 Monthly $550'; 'Spaces 24, 25, 26 Daily $50 Weekly $250 Monthly $550'",
+  "https://www.roverpass.com/c/franklin-oasis-rv-park-franklin-tx/ (the operator's booking channel, read 2026-12-02): 'Instant Book Available Franklin Oasis RV Park has sites available for Instant Book ... Any non-Instant Book sites will still require campground approval.'; 'Full Hookups (30/50 Amps) - Back In $50.00 $250.00 $500.00'",
+  "Google Maps panel (headless browser, read 2026-12-02): 'Franklin Oasis RV Park', 4.3 (59 reviews), 1698 W Hwy 79, Franklin, TX 77856, phone +1 979-828-5377, website franklinoasisrvpark.com; point 31.01297,-96.50766",
+  "python3 audit/price_research/gateways.py 31.01250,-96.50800 (2026-12-02): none within 40 km; nearest Austin 144 km"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 50,
+    "nightly_high": 50,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Full-hookup back-in and pull-through sites $50 a night, $250 a week; monthly $500 (back-in) or $550 (pull-through), with 500 kWh included. Rates cover 2 adults and 2 vehicles."
+   },
+   "source": "https://www.franklinoasisrvpark.com/rates ('Daily $50 Weekly $250 Monthly $500'/'$550') and the RoverPass booking page ('$50.00'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "roverpass", "url": "https://www.roverpass.com/c/franklin-oasis-rv-park-franklin-tx/booking/", "note": "Online through the park's RoverPass page (some sites instant-book, the rest need the park's approval) or by phone."},
+   "source": "https://www.franklinoasisrvpark.com/ (search box -> roverpass.com/c/franklin-oasis-rv-park-franklin-tx/booking/; 'Please call 979-828-5377 with any questions or reservations') and the RoverPass page ('Instant Book Available ... Any non-Instant Book sites will still require campground approval'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.franklinoasisrvpark.com/rates ('Full Hookups (30/50 Amps)'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://www.franklinoasisrvpark.com/rates ('Full Hookups (30/50 Amps) - Pull Through'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"laundry": true, "showers": true, "wifi": true},
+   "source": "https://www.franklinoasisrvpark.com/ ('onsite Laundry, Restrooms with showers ... STARLINK WiFi'), read 2026-12-02",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"military": true},
+   "source": "https://www.franklinoasisrvpark.com/ (amenity list 'Military Discount'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Family-run park on US-79 at the Franklin city limit with back-in and pull-through sites on gravel roads, a pavilion, a dog-walking area and a few cabins. It takes short and long stays, including work crews, and many guests stay by the week or month. --Claude",
+ "summary": "Operator (RoverPass-hosted) site + RoverPass booking page + Google read: FHU 30/50 A $50 nightly / $250 weekly / $500-550 monthly, back-in + pull-through, laundry/showers/Starlink WiFi, RoverPass instant/request booking, military discount listed. Fees (none -> 50), booking (roverpass), hookups/sites/facilities/discounts written manual; note rewritten. AT the $50 line with Google 4.3 (59) - borderline for the reviewer.",
+ "flags": [
+  "PRICE GATE (private, borderline): cheapest RV night $50 (operator rates page and RoverPass, read 2026-12-02) - at, not over, the US$50 line, so it passes. Not a Good Sam Park (stored false); the listed 'Military Discount' gives no amount and is not a membership discount for the gate. Gateway: none within 40 km (Austin 144 km). Google 4.3 (59 reviews) - under ~4.5 with no margin on price: a REVIEWER DROP CANDIDATE under the narrow-pass/mediocre-reviews rule, not an automatic drop.",
+  "LONG-STAY (report): operator wording 'We welcome short term and long term quests ... in town for a sporting event or work, or if you just want a great place to call home'; weekly and monthly rates and kWh allowances posted. Tests 1-3 pass (nightly $50 posted, RoverPass sells single nights, some instant-book); no lot sales/memberships (test 5); nightly share UNMEASURED (no dates searched - RoverPass shows no occupancy without a search). No age rule; no closure stated. Site count not posted.",
+  "PHONE 979-828-5377 and WEBSITE https://www.franklinoasisrvpark.com/ confirmed. PIN fine (Google 31.01297,-96.50766, ~60 m)."
+ ]
+}

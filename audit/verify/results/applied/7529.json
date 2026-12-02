@@ -1,0 +1,53 @@
+{
+ "id": 7529,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.frankstonrvresort.com/ (operator; plain curl gets a 403 'Checking Your Request' bot wall, so read in the headless browser with a desktop Chrome UA, 2026-12-02): 'Located in the Frankston city limits of East Texas Gated community Free Wifi ADA compliant restrooms and showers On-site laundromat Big-Rig friendly with pull-through spots available Large sites (30/75ft) with full hookups (30 or 50amp) 20ft wide paved roads ... Under 10 minutes from Lake Palestine Only 20 miles south of Tyler'; 'Book Now' -> campspot.com/park/frankston-rv-resort; '©2023'",
+  "https://www.frankstonrvresort.com/copy-of-about (Pricing page, same browser read 2026-12-02): 'All Utilities Included + Free WiFi Nightly $40 Weekly $175 Monthly $400 + Electric' (no year on the page)",
+  "https://www.campspot.com/park/frankston-rv-resort?checkin=2027-01-12&checkout=2027-01-13&guests=2,0,0 and ?checkin=2027-03-13&checkout=2027-03-14 (Campspot marketplace, headless browser, read 2026-12-02; plain curl 403): site types 'RV Sites Tent Sites 20-Amp 30-Amp 50-Amp Back-In Pull-Through'; '30/50 Amp Full Hookup Sight Gravel Lot Approximately 30ft x 60ft with Water Sewer Electric hookups. All sights come with access to our laundry and shower facilities. Free Wi-Fi ... $43 night' on both a Tuesday (Jan 12) and a Saturday (Mar 13); '37 Available Locations' (Jan) / '40 Available Locations' (Mar); 'Monthly rates available ... Prices start at $400/ puls the cost of electric @0.13 a kwh'; Campspot rating '4.3 19 verified ratings'",
+  "Google Maps panel (headless browser, read 2026-12-02): 'Frankston RV Resort', 4.8 (28 reviews), 530 East Pine St, Frankston, TX 75763, phone +1 903-218-7880, website frankstonrvresort.com; point 32.04998,-95.49995",
+  "python3 audit/price_research/gateways.py 32.05020,-95.50040 (2026-12-02): none within 40 km; nearest Dallas 146 km"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 40,
+    "nightly_high": 40,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Full-hookup sites $40 a night, $175 a week, all utilities and Wi-Fi included; monthly from $400 plus metered electric. Campspot showed $43 a night for both a January Tuesday and a March Saturday 2027, which is the $40 rate plus its booking fee."
+   },
+   "source": "https://www.frankstonrvresort.com/copy-of-about ('Nightly $40 Weekly $175 Monthly $400 + Electric') and the Campspot park page for 2027-01-12 and 2027-03-13 ('$43 night'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/park/frankston-rv-resort"},
+   "source": "https://www.frankstonrvresort.com/ ('Book Now' -> campspot.com/park/frankston-rv-resort) and the Campspot page selling single nights, read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.frankstonrvresort.com/ ('full hookups (30 or 50amp)'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true, "max_rig_ft": null},
+   "source": "https://www.frankstonrvresort.com/ ('pull-through spots available'; 'Large sites (30/75ft)' is a site size, not a rig limit) and Campspot ('Approximately 30ft x 60ft'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"laundry": true, "showers": true, "wifi": true},
+   "source": "https://www.frankstonrvresort.com/ ('restrooms and showers', 'On-site laundromat', 'Free Wifi'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Gated park in Frankston on 20-ft paved roads behind a grocery and convenience store, about 10 minutes from Lake Palestine and 20 miles from Tyler; gravel sites, some pull-through. --Claude",
+ "summary": "Operator site (bot wall; browser read) + Campspot (Jan/Mar 2027) + Google read: $40 nightly ($43 on Campspot incl. fee), $175 weekly, $400+ monthly; FHU 30/50 A, pull-throughs, laundry/showers/WiFi; books on Campspot. Fees 40 confirmed, booking/hookups/facilities manual, max_rig_ft 75 (derived, a site dimension) cleared. Google 4.8 (28), Campspot 4.3 (19). Passes price gate; 37-40 sites free on sample nights.",
+ "flags": [
+  "PRICE GATE (private): $40 a night (operator pricing page; Campspot $43 incl. its booking fee, Tuesday 2027-01-12 and Saturday 2027-03-13) - under US$50, passes. Gateway none within 40 km (Dallas 146 km). Google 4.8 (28 reviews); Campspot 4.3 (19 verified ratings, under 25).",
+  "LONG-STAY (report): weekly $175 and monthly $400+electric are posted, but nightly sells openly on Campspot with 37-40 sites free on the sample nights - an ordinary transient park; no age rule, no lots/memberships, no closure.",
+  "SITES: stored max_rig_ft 75 (derived) came from 'Large sites (30/75ft)' - a site dimension (Campspot: 'Approximately 30ft x 60ft'), not a posted rig limit - cleared. Site count not posted.",
+  "WEBSITE: https://www.frankstonrvresort.com/ is live but refuses plain curl (403 bot check) - keep; Campspot link confirmed. PHONE 903-218-7880 confirmed (Google). PIN fine (Google 32.04998,-95.49995, ~50 m).",
+  "WATERFRONT: not waterfront kept (in town; Lake Palestine ~10 minutes' drive)."
+ ]
+}

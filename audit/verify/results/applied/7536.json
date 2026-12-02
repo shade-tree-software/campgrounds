@@ -1,0 +1,56 @@
+{
+ "id": 7536,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.gatewayrvpark.com/rates.aspx (operator's current rates page, plain curl, read 2026-12-02): 'Length of Stay Standard Site Premium Site Platinum Site Daily–Overnight N/A $40.00 per night N/A Weekly $150.00 Plus electric with $50.00 deposit ... Monthly $375.00 / $400.00 / $450.00 per month plus electric with $100.00 Deposit'; 'For short term stays, the cost of electricity is included ... for weekly and monthly stays, we do have a charge .14 per kilowatt hour'; 'Please call us at (361) 570-7080'. No year on the page; Wayback's 2023-12-08 capture of the same URL showed 'Daily - $30.00 Weekly - $130.00 Monthly - $350 - $400', so the $40 figure post-dates December 2023.",
+  "https://www.gatewayrvpark.com/RatesandRule.html (old page still served, read 2026-12-02): 'Nightly: $30.00 Electricity Included ... Extra Persons: $3.00/Night ... Rates include two (2) adults and (1) child under 1 year old ... *Updated September 01, 2015' - stale",
+  "https://www.gatewayrvpark.com/amenities.aspx (read 2026-12-02): '118 sites with full hookups 30 / 50 / 100 amp electric Pull through and double slide outs Concrete Roads and Sites RV storage ... Free high speed Wi-Fi Showers and restroom facility ... Laundry Swimming pool'; 'Contact us at (361) 570-7080 or fill our online reservation request form now.'",
+  "https://www.gatewayrvpark.com/Reservation.aspx (read 2026-12-02): a request form (name, phone, RV type, dates) - 'Thank You! We will contact you shortly.'",
+  "https://www.gatewayrvpark.com/ (read 2026-12-02): 'Whether you're a family, couple, retiree, or Winter Texan'; 'our swimming pool ... our Gazing Pond, and our 23 acres'; '9809 U.S. 59, Victoria, TX 77905 Phone: (361) 570-7080'",
+  "Google Maps panel (headless browser, read 2026-12-02): 'Gateway to the Gulf RV Park', 4.2 (162 reviews), 9809 US-59, Victoria, TX 77905, phone +1 361-570-7080, website gatewayrvpark.com; point 28.82441,-96.92128",
+  "python3 audit/price_research/gateways.py 28.82380,-96.92080 (2026-12-02): none within 40 km; nearest San Antonio 167 km"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 40,
+    "nightly_high": 40,
+    "currency": "USD",
+    "checked": "2026",
+    "extra_person": null,
+    "note": "Nightly $40 with electricity included; weekly $150 and monthly $375-450 (standard, premium and platinum sites) plus metered electric and a deposit."
+   },
+   "source": "https://www.gatewayrvpark.com/rates.aspx ('Daily–Overnight ... $40.00 per night'; weekly '$150.00 Plus electric'; monthly '$375.00' / '$400.00' / '$450.00'), read 2026-12-02; the $3 extra-person charge appears only on the 2015 RatesandRule.html page, so it is cleared",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone", "note": "By phone, or through the website's reservation request form (the park calls back)."},
+   "source": "https://www.gatewayrvpark.com/amenities.aspx ('Contact us at (361) 570-7080 or fill our online reservation request form') and Reservation.aspx ('We will contact you shortly'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.gatewayrvpark.com/amenities.aspx ('118 sites with full hookups 30 / 50 / 100 amp electric'; 100 amp snaps to the field's 50), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 118, "pull_through": true},
+   "source": "https://www.gatewayrvpark.com/amenities.aspx ('118 sites with full hookups'; 'Pull through and double slide outs'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "https://www.gatewayrvpark.com/amenities.aspx ('Showers and restroom facility', 'Laundry', 'Free high speed Wi-Fi'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "RV park on 23 acres along US-59 on the north side of Victoria, with concrete roads and sites, pull-throughs, a swimming pool, recreation hall, exercise room, camp store, RV storage and a small pond. It markets to Winter Texans, and many sites go by the week or month. --Claude",
+ "summary": "Operator rates/amenities/reservation pages + Google read: $40 nightly (electric incl.; post-Dec-2023 figure), weekly $150, monthly $375-450 + electric; 118 FHU sites 30/50/100 A, pull-throughs, showers/laundry/WiFi; phone/request-form booking. Fees 30 -> 40 (the $30 + $3 extra person were the 2015 page; extra_person cleared), booking (phone), hookups/sites (118)/facilities manual; note rewritten. Google 4.2 (162). Passes the gate. Not waterfront (inland Victoria).",
+ "flags": [
+  "PRICE GATE (private): cheapest RV night $40 (rates.aspx, read 2026-12-02; no year on the page, but Wayback's 2023-12-08 capture showed $30, so $40 is a 2024+ figure) - under US$50, passes. The stored $30 / '$3 per extra person' came from RatesandRule.html, which says '*Updated September 01, 2015' (the old fees note's 'The page gives no year' was wrong). Not a Good Sam Park (stored false). Gateway none within 40 km. Google 4.2 (162 reviews).",
+  "LONG-STAY (report): home page names 'retiree, or Winter Texan' guests; weekly and three monthly tiers posted. Tests 1-3 pass (posted 'Daily–Overnight $40.00 per night', request-form booking); no lots/memberships (test 5); nightly share UNMEASURED (no engine). No age rule, no seasonal closure stated.",
+  "COASTAL: inland Victoria, ~50 km from San Antonio/Matagorda bays - not waterfront kept; the on-site 'Gazing Pond' is a small pond (no value). No hurricane closure found; the park's pages read normally.",
+  "PHONE 361-570-7080 and WEBSITE https://www.gatewayrvpark.com/ confirmed (the site mixes a 2015 HTML set and a newer .aspx set - rates.aspx is the current one). PIN fine (Google 28.82441,-96.92128, ~80 m).",
+  "UNREAD: Wayback's 2025-10-10 capture of rates.aspx (429 rate limit)."
+ ]
+}

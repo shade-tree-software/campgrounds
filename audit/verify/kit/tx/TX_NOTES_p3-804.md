@@ -1,0 +1,10 @@
+- 7037 DONE: fees 20-25 confirmed, count 41, North Park single-axle only.
+- 7532 DONE: drop candidate presence (FB only, Google 4.5/19).
+- 7525 DONE: fees 35->45-60 (new from 12-01), phone booking, Google 4.2/248.
+- 7526 DONE: Firefly recaptcha, no nightly rate; phone set.
+- 7528 DONE: $50 at line, Google 4.3/59 borderline reviewer.
+- 7529 DONE: $40 confirmed, Campspot $43, max_rig cleared.
+- 7536 DONE: fees 30->40, count 118, phone booking.
+- 7039 DONE: split candidate beach/bay, coastal shore confirmed, pin -> beach loop.
+- 7040 DONE: fees 22-35, count 347, pin -> Rio Frio.
+- 7041 DONE; 7042 DONE: bayfront confirmed, pin in bay -> East Bayfront.
