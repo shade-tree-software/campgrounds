@@ -27,7 +27,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15831. NEXT: p3-778.
+Next id 15831. NEXT: NM queue DONE (p3-757..778). Retry 8094 Valley View as u-14, then NM leads 1-19, one agent each.
 
 Batches applied:
 - p3-757 (2026-12-01, first NM batch): 9 applied, 2 drops (7975 Dog Canyon no agency camping area; 8144 Angel Peak 'daily visitors as availability allows' at $50); 7976 riverfront->riverview; pins 8131 (760 m)/7996 (960 m)/8008; phones 8002/8008/7976/7996/7955; websites 8021/8139; lead 1 Golden Eagle RV.
@@ -51,5 +51,6 @@ Batches applied:
 - p3-775 (2026-12-01): 11 applied, 0 drops; 7982 season -> not year-round (EMNRD closure list) + pin; 8029 max_rig 45 (rec.gov); pins 7983/8029/7982; phones 8022/7983/8015/8024/7982; websites 8015/7983.
 - p3-776 (2026-12-01): 8 applied, drops 8038 Calaveras + 8045 Grapevine (ruling 4) + 8043 El Caso V (horse camp); 8046 riverfront->not waterfront; phones 8040/8041/8044/8046; lead 19 El Caso I-IV.
 - p3-777 (2026-12-01): 10 applied, drop 7985 Mesa de Cuba (ruling 4); 13260 Hopewell Lake temporarily closed to 2027-08-16; 8030 McCrystal kept with horse-site caveat; 7986 Terrero inclusion_evidence corrected; pins 8030/8032/7986; phones 13260/8030/8031/8032.
+- p3-778 (2026-12-01, LAST NM QUEUE BATCH): 3 applied, 0 drops; pin 8035; phones 8035/8036. NM QUEUE DONE. Remaining: 8094 Valley View retry (u-), then NM leads 1-19 (nm_leads.txt).
 
 **SESSION STOP 2026-12-01 (AWH: "stop after the current batch")** - p3-771 was the last batch run; everything committed, pushed and deployed. Pick up with p3-772 (queue.py --batch p3-772 --state NM --limit 11; the recipe above). NM queue remaining: 69 of 234 (queue.py --report --state NM). Then NM leads 1-14 (nm_leads.txt), one agent each. Open asks for AWH are in audit/verify/asks.md (p3-766..771 lines; nothing blocking).
