@@ -922,7 +922,6 @@ DROPS = {
     7647: ("2026-12-02", "no operator web presence; long-stay in character with no posted nightly rate; water outages (standing call)", "p3-811, 2026-12-02: lostcreekrvpark.net parked ('This domain may be for sale'), stored link an unclaimed RoverPass listing; Google exactly 4.0 / 67 with 'we would be without water for hours at a time with no warning nor explanation'; residents and monthly cabin renters, weekly/monthly rates, no operator nightly rate"),
     7662: ("2026-12-02", "Google reviews under 4.0 (private)", "p3-812, 2026-12-02: Google 3.9 / 171 (automatic private drop, no --AWH note); $45 nightly on the rates page modified 2026-09-23"),
     7674: ("2026-12-02", "operator site suspended; mobile-home community with no nightly rate", "p3-812, 2026-12-02: newlifervpark.com 'Account Suspended' (also 2026-10-16); only an unclaimed RoverPass page leading with monthly pricing; MHBO lists the address as a mobile-home park ($475-725 lot rent), The Dyrt 'New Life R V Community'; only nightly figure a camper-reported $75 (2025-12-31), no gateway (Austin 47 km); Google 4.0 / 101"),
-    7670: ("2026-12-02", "long-stay park with a small nightly share", "p3-812, operator site 2026-12-02: '135+ Monthly Guests' ('A trusted long-term home for RVers, workers, and travelers') vs '15-18 Daily Overnighters' on 205 sites (~8% nightly, under the 1-in-10 test; same reading as 7599 KC at 9/178); $45 posted 2026-10-16; Google 4.4 / 518"),
 }
 
 if __name__ == "__main__":

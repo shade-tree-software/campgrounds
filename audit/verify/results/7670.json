@@ -1,0 +1,39 @@
+{
+ "id": 7670,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.mtnviewrv.com/ (operator, plain curl 2026-12-02): a JavaScript single-page app titled 'Mountain View RV Park | RV Park in Van Horn, TX off I-10'; its bundle https://www.mtnviewrv.com/assets/index-tslRoEGy.js carries the page text: '135+ Monthly Guests' / 'A trusted long-term home for RVers, workers, and travelers.'; '15–18 Daily Overnighters' / 'A reliable overnight RV stop for I-10 travelers.'; 'I-10 Exit 140B'; 'After-Hours Check-In'; 'Pull-Through RV Sites' / 'Big-rig friendly with full hookups (30/50 amp).'; 'Mountain View RV Park is your easy I-10 overnight RV stop and home for monthly RV sites in Van Horn, TX. Whether you need a quick pull-through site or a long-term spot'; site setting totalSites '205' shown as '${totalSites} Full-Service RV Sites'",
+  "https://www.mtnviewrv.com/assets/RatesPage-D0nnuWmI.js (the /rates page bundle, 2026-12-02): spot map 'Full Hookup Water • Sewer • 50/30 Amp Electric'; 'Pull-Through 80×25'; 'Request a Booking ... Select your dates and fill in your details. We'll get back to you within 24 hours.'; 'Submit Booking Request'; 'Standalone stall booking — $15/stall/night'; 'Please call (432) 283-0005 if this persists.'; the nightly/weekly/monthly figures load from the park's database at run time and are not in the page source (not read 2026-12-02)",
+  "Earlier dated operator read (entry provenance): https://www.mtnviewrv.com/rates ('$45 | /night', read 2026-10-16)",
+  "Google Maps (headless browser under the shared lock, 2026-12-02): 'Mt View RV Park' 810 Frontage Rd, Van Horn, TX 79855 - 4.4 stars from 518 reviews; phone +1 432-283-0005; site mtnviewrv.com; point 31.03806,-104.81694 (~135 m from the stored pin)",
+  "audit/price_research/gateways.py 31.03927,-104.81701 (2026-12-02): 'none within 40 km; nearest: Guadalupe Mountains NP 95 km'"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://www.mtnviewrv.com/ page bundle ('Big-rig friendly with full hookups (30/50 amp).'; rates-page spot map 'Full Hookup Water • Sewer • 50/30 Amp Electric'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 205,
+    "pull_through": true
+   },
+   "source": "https://www.mtnviewrv.com/ page bundle (totalSites '205' rendered as '205 Full-Service RV Sites'; 'Pull-Through RV Sites'; 'Pull-Through 80×25'), read 2026-12-02; replaces the note-derived 100",
+   "method": "manual"
+  }
+ },
+ "note": "Mostly long-term: the operator counts 135+ monthly guests (RVers and workers) against 15-18 overnighters a day. On the I-10 frontage road at exit 140B in Van Horn, it also serves as an overnight stop, with after-hours check-in. --Claude",
+ "summary": "Operator SPA (2026-12-02): hookups 50/water/sewer and pull-through confirmed, count 100 -> 205; $45 rests on the 2026-10-16 operator read (live rates load from the park's database, not read); Google 4.4/518; long-stay borderline: 135+ monthly vs 15-18 nightly a day (~8% of 205 sites).",
+ "flags": [
+  "LONG-STAY / TEST 4 (reviewer): the operator's own figures are '135+ Monthly Guests' and '15–18 Daily Overnighters' on 205 sites - ~7-9% of the sites, ~11% of the occupied ones; it leads with 'home for monthly RV sites' and 'workers'. Under 1 site in 10 nightly is a test-4 failure (Knights of Columbus 7599 was dropped at 9/178). Against: it markets itself as 'your easy I-10 overnight RV stop' with after-hours check-in and pull-throughs, ~50 sites stand unoccupied by its own numbers, a nightly rate is posted ($45, 2026-10-16), and Google is 4.4 from 518. Borderline: if kept, the proposed note leads with 'Mostly long-term'. Drop candidate for the reviewer only on test 4.",
+  "PRICE: $45 a night (operator rates page read 2026-10-16) - under the US$50 gate; no gateway within 40 km (Guadalupe Mountains NP 95 km). The live /rates figures are fetched from the park's backend at run time; a direct query of that backend was refused by the permission system on 2026-12-02 and was not retried, so today's rate is unread (fees left as stored).",
+  "BOOKING: the site's 'Request a Booking' form says 'We'll get back to you within 24 hours' - a request, not instant online booking; booking group not written.",
+  "HORSES: the park rents horse stalls ($15/stall/night) as an add-on - an amenity, not a horse camp; keep.",
+  "PHONE 432-283-0005 and website mtnviewrv.com confirmed (Google; the operator's error text). Pin ~135 m from the Google point - fine. Stored note's '~100 gravel ... sites', 'cable', 'showers, laundry, WiFi' were not re-read on a page (the SPA text read gives no amenity list beyond hookups/WiFi/cable spot fields); facilities left as stored."
+ ]
+}
