@@ -64,3 +64,4 @@ Batches applied:
 - NM lead 7 (2026-12-01): bottomless-lakes-lower-lakes ADDED 15834 (state, 10 FCFS sites, $15-20, no hookups; fit unconfirmed - call caveat; 7931 note trimmed). Next id 15835.
 - NM lead 8 (2026-12-01): cimarron-canyon-tolby ADDED 15835 (state, 19 sites to 33 ft, $15-20, creekside on 003/005/008/011, half closed + water off during construction - caveat). 7965 set temporarily_closed (EMNRD board: Maverick to 2027-03-01, Ponderosa until construction ends; p3-761 had missed it). Next id 15836.
 - NM lead 9 (2026-12-01): lavaland-rv-grants SKIPPED (Google 3.6/240; GS Park, $45-50). Next id 15836.
+- NM lead 10 (2026-12-01): blue-spruce-rv-grants SKIPPED (Google 3.9/218, RV Life 3/73; GS Park, $38.50-43.50). Next id 15836.
