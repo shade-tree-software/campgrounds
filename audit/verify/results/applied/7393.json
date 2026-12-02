@@ -1,0 +1,47 @@
+{
+  "id": 7393,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.bennettsrv.com/rates (operator, '© 2026 Bennett's Camping Center & RV Park', read 2026-12-02): 'Nightly Full Hookups $51.75 for 2 people, $3.11 per person for each additional person.*'; 'Weekly Full Hookups $258.75 for 2 people'; 'Monthly Includes Water, Sewer and Internet $517.50 for 2 people ... Monthly renters must pay electric bill'; '*In January 2025, Bennett's Camping Center and RV Ranch began dual-pricing. The above prices are for credit card or debit card. Save 3.5% by paying with cash, check, or ACH.'; 'No Refunds Are Made If You Leave Early'",
+    "https://www.bennettsrv.com/rv-ranch (operator, read 2026-12-02): 'Whether you are staying with us for a few nights, a few weeks, or months at a time'; 'If you arrive after hours or on Sunday, go directly to the RV park and choose a pull-thru site'; 'Wi-Fi'; 'Bathhouse'; 'Laundry room with 6 washers and 6 dryers'; '100 amp service available'; '50 amp service at all campsites'; 'City water and sewer'; 'Paved, Level Sites'; 'Call and make your reservations ... Since we are a smaller park with only 44 sites total, we have set aside 11-15 sites for groups'; campground entrance 3101 Old Granbury Road, office 2708 E. Hwy. 377, 817-279-7500. No rig-length figure anywhere on the operator pages",
+    "http://www.bennettsrvranch.com/ (the domain Google lists, read 2026-12-02): 403 Forbidden (openresty) to plain HTTP - unread",
+    "Google Maps panel (headless browser, read 2026-12-02): 'Bennett's RV Ranch', 4.3 (111 reviews), RV park, 3101 Old Granbury Rd, Granbury, TX 76049, phone +1 817-279-7500, point 32.45018,-97.73988; review text hidden without sign-in (unread)",
+    "python3 audit/price_research/gateways.py 32.45170,-97.74040 (2026-12-02): 'none within 40 km; nearest: Fort Worth 51 km'"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 51.75, "nightly_high": 51.75, "currency": "USD", "checked": "2026", "extra_person": {"included": 2, "amount": 3.11, "per": "night"}, "note": "Full hookups $51.75 a night for two by card; 3.5% less by cash, check or ACH (about $49.94). Weekly $258.75; monthly $517.50 for two plus metered electric, $258.75 deposit. No refunds for leaving early."},
+      "source": "https://www.bennettsrv.com/rates ('$51.75 for 2 people, $3.11 per person for each additional person'; dual pricing since January 2025, 'Save 3.5% by paying with cash, check, or ACH'), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.bennettsrv.com/rv-ranch ('50 amp service at all campsites', '100 amp service available', 'City water and sewer'; rates page 'Full Hookups'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 44, "pull_through": true, "max_rig_ft": null},
+      "source": "https://www.bennettsrv.com/rv-ranch ('only 44 sites total'; 'choose a pull-thru site'); no rig length stated on any operator page, so the note-derived 68 ft is cleared, read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "wifi": true},
+      "source": "https://www.bennettsrv.com/rv-ranch ('Bathhouse', 'two full bathrooms with showers as well as four bathrooms in the bath house', 'Laundry room with 6 washers and 6 dryers', 'Wi-Fi'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "phone", "note": "Reservations by phone. Register at the dealership's RV park office (2708 E. Hwy 377) Monday-Saturday 9-5; after hours or Sunday, take a pull-through site and settle up in the morning."},
+      "source": "https://www.bennettsrv.com/rv-ranch ('Call and make your reservations'; arrival instructions), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "RV park behind Bennett's Camping Center (an RV dealership) on Old Granbury Road, about 2 miles from Lake Granbury and 3 from downtown Granbury. Paved, level, mostly shaded sites; 100-amp service is available, and the dealership's service department does many RV repairs at the site. --Claude",
+  "summary": "Operator pages (2026): full hookups $51.75/night for two by card (3.5% less cash), +$3.11/extra person, weekly/monthly too; 44 sites, 50-amp at all, pull-throughs, bathhouse/laundry/Wi-Fi; phone booking. Fees, hookups, sites (68-ft max cleared - unsourced), facilities, booking written manual. Price over $50 by card with Google 4.3 - drop candidate for the reviewer.",
+  "flags": [
+    "PRICE GATE (private) - DROP CANDIDATE for the reviewer: the posted nightly rate is $51.75 for two (card/debit price, rates page 2026), over US$50; the operator's dual-pricing note says 'Save 3.5% by paying with cash, check, or ACH' = about $49.94, just under. No weekday/season discount posted. Good Sam Park: no (stored good_sam false); the stored military discount is the Good Sam directory's, not on the operator page. Gateway: none within 40 km (Fort Worth 51 km). Google 4.3 (111 reviews), RV Life 4.5 / $$. Passes only on the cash price, narrowly, with mediocre Google reviews (under 4.5) - reviewer decides.",
+    "LONG-STAY: posts nightly, weekly and monthly rates (monthly renters on metered electric; storage buildings for rent); markets 'a few nights, a few weeks, or months at a time' and sets aside 11-15 of 44 sites for camper-club groups, with after-hours self-park on pull-throughs - reads as an ordinary transient park with long-stay guests. Nightly share not measurable (no engine, Google review text unread). No age rule.",
+    "SITES: stored max_rig_ft 68 came from note prose and no operator page gives a length - cleared to unknown.",
+    "WEBSITE: stored https://www.bennettsrv.com/ is the dealership home page - suggest https://www.bennettsrv.com/rv-ranch (with /rates). Google lists http://www.bennettsrvranch.com/, which returned 403 to plain HTTP (unread). PHONE 817-279-7500 confirmed.",
+    "PIN 32.45170,-97.74040 is ~175 m from Google's point for the 3101 Old Granbury Rd entrance - under 250 m, no move. Not waterfront (2 miles from Lake Granbury) confirmed by the operator's own wording."
+  ]
+}

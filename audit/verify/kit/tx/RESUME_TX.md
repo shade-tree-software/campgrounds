@@ -2,7 +2,7 @@
 
 Queued 2026-12-02: 906 entries (549 private, 160 local, 104 federal, 93 state). Order and go-ahead (AWH 2026-11-29): after UT, AZ, NM (COMPLETE 2026-12-02), TX, OK, AR, then every remaining state in succession, no per-state ask, ONE agent at a time, until AWH says stop.
 
-Kit (built 2026-12-02 from kit/nm/): tx_head.txt (state brief: TPWD park pages by curl, the reservation system's maintenance page with Wayback / repo-cache fallback, USACE via rec.gov + per-site points, NPS length limits, LCRA/river authorities = local, military FamCamps, gateways = DFW/Houston/San Antonio/Austin metros + Big Bend/Guadalupe Mtns, Winter Texan and workforce parks, Gulf coastal values + open-beach-sand drop, fluctuating reservoirs, Hill Country rivers mostly creekside), mkpara_tx.py, agent_prompt_template.txt, lessons.txt (NM's + an NM-rulings line), lead_build.sh / lead_apply.sh / lead_template.txt, leads in audit/verify/leads/tx_leads.txt. lead_apply.sh adds a Claude-Session trailer when CLAUDE_SESSION_URL is set. Split leads: the agent writes one result file per campground (SLUG.json + SLUG-<name>.json; git add the extras yourself) and reports the parent's exact edits; apply those before lead_apply.
+Kit (built 2026-12-02 from kit/nm/): tx_head.txt (state brief: TPWD park pages by curl, the reservation system's maintenance page with Wayback / repo-cache fallback, USACE via rec.gov + per-site points, NPS length limits, LCRA/river authorities = state (TX sweep rule; water/navigation districts = local), military FamCamps, gateways = DFW/Houston/San Antonio/Austin metros + Big Bend/Guadalupe Mtns, Winter Texan and workforce parks, Gulf coastal values + open-beach-sand drop, fluctuating reservoirs, Hill Country rivers mostly creekside), mkpara_tx.py, agent_prompt_template.txt, lessons.txt (NM's + an NM-rulings line), lead_build.sh / lead_apply.sh / lead_template.txt, leads in audit/verify/leads/tx_leads.txt. lead_apply.sh adds a Claude-Session trailer when CLAUDE_SESSION_URL is set. Split leads: the agent writes one result file per campground (SLUG.json + SLUG-<name>.json; git add the extras yourself) and reports the parent's exact edits; apply those before lead_apply.
 
 To restart in a new session (repo root; S = the session scratchpad dir; ONE agent at a time; AWH says when to stop):
 
@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-800.
+Next id 15850. NEXT: p3-801.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -44,3 +44,4 @@ Batches applied:
 - p3-794 (2026-12-02): 10 applied, drop 7337 Winkler County Park (ruling 4); 7189 ->lakeview; pins 7903/7922; phones x4; website 7904; 7343 ownership ->local; lead 9.
 - p3-796 (2026-12-02): 11 applied, no drops; 7364 pond->not; pins 7093/7010; websites 7093/7096/7377; 7199 ->private; lead 10 (Atlanta SP split).
 - p3-795 (2026-12-02): 10 applied, drop 7352 ABC RV (presence); pins 7092/7091; phones x6; websites 7197/7357.
+- p3-797 (2026-12-02): 9 applied, drops 7015 Bolivar Flats (beach sand) + 7393 Bennett's (price); 7400 ->lakeview; pin 7016; phones x3; websites 7400/7409; rename Shiner Boggy Creek; river-authority ownership fix (7343 back to state).

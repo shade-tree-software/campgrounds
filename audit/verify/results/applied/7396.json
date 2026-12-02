@@ -1,0 +1,39 @@
+{
+  "id": 7396,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://brvparkpropane.com/ (operator, '© 2026', read 2026-12-02): 'Each RV space is equipped with full hookups, including electric, water, and sewer services'; 'restrooms and showers, which are accessible 24/7'; 'a laundry room, free Wi-Fi, and a dedicated pet area'; 'Whether you're passing through or looking for a long-term stay'; 'Owner-Managers On Site'; office hours 'Monday – Friday: 8:00 a.m. to 6:00 p.m. | Saturday: 8:00 a.m. to 1:00 p.m. | Closed : Sunday'; phone (979) 245-2840; 1120 State Hwy 35 South, Bay City, TX 77414. No rate on any page",
+    "https://brvparkpropane.com/rv-lots-rentals/ (operator, read 2026-12-02): 'we cater to RVers ... whether for a season, a week, or just a couple of nights'; 'Our accommodating spaces are designed to suit any size of RV'; 'Ready to book your spot? Call us today at (979) 245-2840'. No rate, no booking engine",
+    "https://www.roverpass.com/c/bert-s-rv-park-and-propane-bay-city-tx/ (read 2026-12-02): unclaimed directory listing - 'Claim my Campground', 'Last Updated: 11/15/2024', no rates; amenity list '30/50 amp sites'",
+    "audit/price_research/private_2026-10-16/pages_TX.jsonl (2026-10-16 read of the same four operator pages): no rate lines",
+    "Google Maps panel (headless browser, read 2026-12-02): 'Bert's RV Park & Propane', 4.5 (53 reviews), RV park, 1120 TX-35, Bay City, TX 77414, (979) 245-2840, brvparkpropane.com, point 28.98409,-96.01559; review text hidden without sign-in (unread)",
+    "Esri World_Imagery 300 m frame at 28.98410,-96.01590 (read 2026-12-02): about 20 RVs on gravel and grass spaces between TX-35 and an irrigation canal; pin on the park",
+    "python3 audit/price_research/gateways.py 28.98410,-96.01590 (2026-12-02): 'none within 40 km; nearest: Houston 107 km'"
+  ],
+  "groups": {
+    "booking": {
+      "values": {"reservable": true, "platform": "phone", "note": "Reservations by phone with the on-site owner-managers (office Monday-Friday 8-6, Saturday 8-1). The RoverPass listing is unclaimed and is not a booking channel."},
+      "source": "https://brvparkpropane.com/rv-lots-rentals/ ('Ready to book your spot? Call us today at (979) 245-2840'); RoverPass page shows 'Claim my Campground' (unclaimed), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"water": true, "sewer": true},
+      "source": "https://brvparkpropane.com/ ('Each RV space is equipped with full hookups, including electric, water, and sewer services'), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "wifi": true},
+      "source": "https://brvparkpropane.com/ ('restrooms and showers, which are accessible 24/7'; 'a laundry room, free Wi-Fi'), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Small RV park on TX-35 South in Bay City beside a nature preserve, with on-site propane refills, a pet area, picnic tables and grills. The operator markets nightly, weekly and seasonal stays but posts no rate: call for a price. --Claude",
+  "summary": "Operator site (2026): full hookups, 24/7 restrooms/showers, laundry, Wi-Fi, booking by phone; no rate posted anywhere (operator, 2026-10-16 capture, RoverPass unclaimed). Booking roverpass -> phone; hookups water/sewer, facilities written manual. Passes as an ordinary private park on presence + RV Life $$; long-stay leaning flagged.",
+  "flags": [
+    "PRICE/PRESENCE (private): no posted nightly rate on the operator site (2026-12-02 and the 2026-10-16 capture) and no booking engine; the only RoverPass page is an unclaimed directory listing ('Claim my Campground', 'Last Updated: 11/15/2024'). Price stands on the RV Life $$ tier (4.5, 2026-07). Presence: working operator site with phone; Google 4.5 (53 reviews). No gateway within 40 km (Houston 107 km).",
+    "LONG-STAY (borderline character): the operator markets 'a season, a week, or just a couple of nights' and 'passing through or looking for a long-term stay', with laundry pitched for 'longer stays'; Bay City is an industrial/workforce town. No monthly-only or seasonal-preferred wording and no age rule. Nightly share unmeasurable (no engine, Google review text unread). If the reviewer reads it as long-stay in character, test 2 fails (no posted nightly rate, no engine) - otherwise it passes as an ordinary private park.",
+    "BOOKING: stored platform 'roverpass' (from note prose) -> 'phone'; the RoverPass listing is unclaimed, not a booking channel.",
+    "HOOKUPS: stored electric 50 is note-derived; the operator says only 'full hookups'; the 30/50-amp figure appears on the unclaimed RoverPass listing - left alone, unconfirmed.",
+    "WEBSITE https://www.brvparkpropane.com/ live (redirects to brvparkpropane.com); PHONE 979-245-2840 confirmed. PIN on the park (~30 m from Google's point). Not waterfront confirmed (an irrigation canal borders the north side)."
+  ]
+}

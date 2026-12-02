@@ -895,6 +895,8 @@ DROPS = {
     7858: ("2026-12-02", "no live web presence (private)", "p3-792, 2026-12-02: theoakmott.com (both hosts) answers 404 'ConnectYourDomain Error | Wix.com'; Google 5.0 / 10 with no website; the WebRezPro page shows no units or prices; no rate anywhere"),
     7337: ("2026-12-02", "RV camping not named by any agency (default ruling 4)", "p3-794, 2026-12-02: Kermit's facility page gives only 'S. East Avenue' and a calendar, Winkler County's site lists no park; only RV Life (2 ratings, 'full hookup: no, sewer: no'); Google's listing (pinned on the courthouse) reviews the pool, ballfields and disc golf, never RV camping"),
     7352: ("2026-12-02", "no live web presence (private)", "p3-795, 2026-12-02: rvparkabc.com redirects to a game ad (wherewindsmeetgame.com); Google 4.4 / 13 (under 25) - neither presence route"),
+    7015: ("2026-12-02", "open-beach sand camping (no pads or sites)", "p3-797, Galveston County beach FAQ (Wayback 2026-06-11): visitors may 'Drive along the beach ... Set up camp' with a Bolivar Beach Parking Permit; pin in the 'Western Free Area: Retillion Rd. east to the first washout'; no pads or designated sites (AWH: bare open-beach camping = drop)"),
+    7393: ("2026-12-02", "over the US$50 price gate (card rate), mediocre reviews break the tie", "p3-797, read bennettsrv.com/rv-ranch 2026-12-02: $51.75 a night for two by card (cash ~3.5% less, ~$49.94) + $3.11 per extra person; no gateway (Fort Worth 51 km), not a GS Park; Google 4.3 / 111 - borderline price, not strong reviews (tiebreaker rule)"),
 }
 
 if __name__ == "__main__":

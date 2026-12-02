@@ -1,0 +1,53 @@
+{
+  "id": 7398,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://pittsburgrvparkresort.com/ (operator, '© 2026 Big Cypress RV Park', read 2026-12-02): 'Whether you are looking for overnight or long-term'; 'Large shower and bathroom facilities'; 'Free Wi-Fi'; 'Water, sewer, and electric (30 & 50 amp)'; 'Pull-through and back-in sites'; '39 well-kept sites'; 'Laundry room with 24-hour access'; 'Big rig friendly'; 'admission open 7 days a week 24 hours'; phone 903-204-4145; Book Now -> https://www.campspot.com/book/bigcypressrvpark",
+    "https://pittsburgrvparkresort.com/pricing/ (operator, read 2026-12-02): 'Nightly $35 / Per Night 30/50 amp power Full Hookup Includes Electric, water, sewer, trash'; 'Weekly $180'; 'Monthly $375 / Per Month ... Includes water, sewer, trash'; 'Prices vary depending on whether you choose a concrete pad, a covered pad, or both.'",
+    "https://pittsburgrvparkresort.com/to-live/ (operator, read 2026-12-02): 'We welcome long term residents'; 'Big Cypress RV Park Long-Term Living'; lists nearby industrial employers ('Diamond C Trailers (12 min away)', 'Pilgrim's Pride')",
+    "Campspot engine https://www.campspot.com/book/pittsburgrvpark (headless browser, full Chrome UA; plain HTTP answers CloudFront 403), read 2026-12-02: park 'Pittsburg RV Park & Resort - Pittsburg, TX' (id 2917), legal name 'JC TX 1 LLC ... d/b/a Pittsburgh rv park and resort'; package discounts 'Veterans Discount - 10% ... valid for two nights', 'Campers Card Discount - 10%', 'Monthly Rates ... start at $350/month including utilities'; availability 2026-12-08/09, 2 adults: '30/50 Amp - Pull Thru' sites 04, 08, 11, 13, 15, 17 and '30/50 Amp - Back-In' site 40 AVAILABLE, averagePricePerNight 40.0, rvTypes Motorhome/Travel Trailer/Fifth-Wheel, rvLengthMax 43; 2027-01-12 returns no inventory (not yet on sale); Campspot rating 4.8 (4)",
+    "Google Maps panel (headless browser, read 2026-12-02): 'Big Cypress RV Park', 4.3 (42 reviews), 3190 FM 1520, Pittsburg, TX 75686, phone +1 903-204-4145, pittsburgrvparkresort.com, point 33.04113,-94.99185; review text hidden without sign-in (unread)",
+    "python3 audit/price_research/gateways.py 33.04130,-94.99170 (2026-12-02): 'none within 40 km; nearest: Dallas 171 km'"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 40, "nightly_high": 40, "currency": "USD", "checked": "2026", "note": "Campspot quoted $40 a night for a 30/50-amp full-hookup site (December 2026); the operator's pricing page posts $35 nightly, $180 weekly and $375 monthly, varying with concrete and covered pads."},
+      "source": "Campspot availability for park 2917, 2026-12-08/09 (averagePricePerNight 40.0, both RV types), read 2026-12-02; https://pittsburgrvparkresort.com/pricing/ ('$35 / Per Night'), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://pittsburgrvparkresort.com/ ('Water, sewer, and electric (30 & 50 amp)') and Campspot site amenities ('50-Amp', 'Sewer Hook-Up', 'Water Hook-Up'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 39, "pull_through": true, "max_rig_ft": 43},
+      "source": "https://pittsburgrvparkresort.com/ ('39 well-kept sites', 'Pull-through and back-in sites'); Campspot rvLengthMax 43 on the sites offered 2026-12-08, read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "wifi": true},
+      "source": "https://pittsburgrvparkresort.com/ ('Large shower and bathroom facilities', 'Laundry room with 24-hour access', 'Free Wi-Fi'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/book/pittsburgrvpark"},
+      "source": "https://pittsburgrvparkresort.com/ (Book Now -> campspot.com/book/bigcypressrvpark, which resolves to park slug pittsburgrvpark), read 2026-12-02",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {"military": true},
+      "source": "Campspot package discount 'Veterans Discount - 10% ... Veterans must show military ID at check in. Veterans Discount is valid for two nights.', read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Wooded RV park on FM 1520 about four miles from Pittsburg and two from Lake Bob Sandlin. Mostly long-term: the park markets itself to residents and nearby industrial workers, and on a December weeknight only 7 of its 39 sites were open to book. Covered and concrete pads are available. --Claude",
+  "summary": "Operator site (2026) + Campspot: $40/night engine quote (page $35), weekly/monthly, 39 sites 30/50-amp full hookups, pull-throughs, rigs to 43 ft, showers/laundry/Wi-Fi, 10% veterans discount. All groups written manual; phone empty -> 903-204-4145. Mostly long-term (7 of 39 open), markets 'Long-Term Living' to workers - kept in the 10-50% band with a note line.",
+  "flags": [
+    "LONG-STAY (mostly long-term; 10-50% band, keep with caveat): the operator has a 'To Live' page ('We welcome long term residents', 'Long-Term Living', nearby employers listed) and posts $375/month; the Campspot engine offered only 7 of 39 sites (pull-throughs 04, 08, 11, 13, 15, 17 and back-in 40) for Tue 2026-12-08 - about 18% open to nightly guests that night. It still sells single nights online at a posted rate (tests 1-3, 5 pass; test 4 ~18%, over 1 in 10). No age rule; no seasonal-preferred wording. Note carries the 'Mostly long-term' line.",
+    "PRICE GATE (private): cheapest RV night $40 (Campspot, December 2026; operator page $35) - passes. No gateway within 40 km. Google 4.3 (42 reviews) - under 4.5 but well clear of the gate; Campspot 4.8 (4); RV Life 4.5 / $$.",
+    "PHONE: empty -> 903-204-4145 (operator site, Campspot, Google).",
+    "NAME: Campspot lists it as 'Pittsburg RV Park & Resort' (domain pittsburgrvparkresort.com); the site itself brands 'Big Cypress RV Park', which Google also uses - name left. Booking URL: the site's link (book/bigcypressrvpark) redirects to book/pittsburgrvpark.",
+    "SITES: stored count 35 (note-derived) -> 39 per the operator's home page. PIN ~25 m from Google's and Campspot's point - no move. Not waterfront confirmed."
+  ]
+}
