@@ -55,3 +55,4 @@ Batches applied:
 - u-14 (2026-12-01, retry): 8094 Valley View read from the repo's 2026-10-17 operator capture, applied, kept (mixed MH/RV caveat).
 
 **SESSION STOP 2026-12-01 (AWH: "stop after the current batch")** - p3-771 was the last batch run; everything committed, pushed and deployed. Pick up with p3-772 (queue.py --batch p3-772 --state NM --limit 11; the recipe above). NM queue remaining: 69 of 234 (queue.py --report --state NM). Then NM leads 1-14 (nm_leads.txt), one agent each. Open asks for AWH are in audit/verify/asks.md (p3-766..771 lines; nothing blocking).
+- NM lead 1 (2026-12-01): golden-eagle-rv-eagle-nest SKIPPED (price gate: $52.95 + tax, only nightly rate; no GS Park, no gateway; website now parked). Next id 15831.
