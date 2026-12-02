@@ -1,0 +1,52 @@
+{
+ "id": 7070,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://tpwd.texas.gov/state-parks/monahans-sandhills (TPWD park page, plain curl 2026-12-02): 'Bring your horse and explore our 800-acre equestrian area, which has no marked trails.'; 'Hours Open daily. Gate open: 7 a.m. - 10 p.m.'; the only alert link is the statewide screwworm notice; the /alert URL answers 400",
+  "https://tpwd.texas.gov/state-parks/monahans-sandhills/fees-facilities/campsites (+ /campsites-with-electric-and-water, 2026-12-02): 'Campsites with Electricity Number of Sites: 25 People per Site: 8 Some sites share a shade shelter. Picnic table Fire ring Water hookup Electric hookup Waist-high grill Restrooms with showers nearby $15 Nightly' (same as audit/state_park_fees/tx_park_pages_2026-10-12.json)",
+  "https://tpwd.texas.gov/state-parks/monahans-sandhills/fees-facilities/horse-sites (2026-12-02): 'Campsites with Water (Equestrian) Number of Sites: 3 ... All sites are next to each other in the same parking area designed for large vehicles and trailers to back in, only. Tents are not allowed in this area. We charge $2 per horse per day ... Shaded horse pens ... $15 Nightly'",
+  "https://tpwd.texas.gov/state-parks/monahans-sandhills/fees-facilities/entrance-fees (2026-12-02): 'Adult Per person 13 years and older. $4 Daily Child 12 Years and Under Free'; 'Call the park at (432) 943-2092'",
+  "https://tpwd.texas.gov/publications/pwdpubs/media/park_maps/pwd_mp_p4501_006a.pdf (TPWD park map PWD MP P4501-006A (5/26), read 2026-12-02): 'Willow Draw Camping Area' sites 1-25 at the far end of Park Road 41, ~1.5 mi in, with restrooms/showers and a dump station beside it; equestrian sites 1, 2, 3 by the entrance near the Dunagan Visitor Center and Headquarters; 'GRAY WATER AND BLACK WATER MUST BE DISCHARGED ONLY AT DUMP STATION'; 'ALL VEHICLES MUST STAY ON PAVEMENT. OHV USE PROHIBITED.'; '(432) 943-2092'",
+  "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/Texas_State_Parks_Public_Areas/FeatureServer/2 (TPWD 'Campground Area' polygon, read 2026-12-02): 'Willow Draw Camping Area' centred 31.63673,-102.81657 (~1.98 km from the stored pin)",
+  "https://web.archive.org/web/20241008105338/https://texasstateparks.reserveamerica.com/camping/monahans-sandhills-state-park/r/campgroundDetails.do?contractCode=TX&parkId=1200025 (Wayback 2024-10-08 capture; the live system shows a maintenance page): loops 'EQUESTRIAN SITES ... WILLOW DRAW'; Willow Draw electric sites 001-024 at 25-60 ft, back-in and pull-through; EQ001-EQ003 'Campsite Equestrian with Water' 55 ft back-in; 'Gate locks at 10pm nightly. No afterhours access is available.'",
+  "Esri World_Imagery at 31.63673,-102.81657 (500 m frame, 2026-12-02): a paved loop with paved spurs and shade shelters set in open dunes; the stored pin is at the I-20 entrance/headquarters"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "checked": "2026",
+              "note": "Water and electric sites $15. The three equestrian sites (water only, shaded horse pens) are $15 plus $2 a horse a day."},
+   "source": "https://tpwd.texas.gov/state-parks/monahans-sandhills/fees-facilities/campsites ('$15 Nightly') + /horse-sites ('We charge $2 per horse per day ... $15 Nightly'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"water": true},
+   "source": "https://tpwd.texas.gov/state-parks/monahans-sandhills/fees-facilities/campsites ('Water hookup Electric hookup'; no amperage stated), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 25, "pull_through": true},
+   "source": "https://tpwd.texas.gov/state-parks/monahans-sandhills/fees-facilities/campsites ('Campsites with Electricity Number of Sites: 25'; the 3 equestrian sites are a separate lot) + Wayback 2024-10-08 RA capture (sites 001-004, 008-013 'Pull-Through'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true},
+   "source": "https://tpwd.texas.gov/state-parks/monahans-sandhills/fees-facilities/campsites ('Restrooms with showers nearby') + park map PWD MP P4501-006A (dump station; 'GRAY WATER AND BLACK WATER MUST BE DISCHARGED ONLY AT DUMP STATION'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true},
+   "source": "https://tpwd.texas.gov/state-parks/monahans-sandhills/fees-facilities/campsites ('Check campsite availability and make reservations online.'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "West Texas sand-dune park just off I-20. The Willow Draw camping area sits among open dunes about 1.5 miles into the park, on paved pull-ins and loops; vehicles must stay on the pavement. The three equestrian sites are a separate back-in lot near the headquarters. No lake or river in the park. The front gate locks at 10 p.m. with no after-hours entry. --Claude",
+ "summary": "TPWD park/campsite/horse/entrance pages + park map + TPWD GIS + 2024 Wayback RA capture: fees $15 confirmed (+$2/horse equestrian note); water, 25 sites, reservable confirmed; pull-through, showers, dump added; not waterfront confirmed; pin ~1.98 km off (HQ); RA link has the wrong parkId; note cleaned.",
+ "flags": [
+  "PIN: stored 31.6193,-102.8123 is at the I-20 entrance / headquarters; TPWD's GIS 'Willow Draw Camping Area' polygon centres at 31.63673,-102.81657 (~1.98 km NNW), where Esri imagery shows the paved loop and spurs. Move suggested to 31.6367,-102.8166.",
+  "WEBSITE: the stored ReserveAmerica link carries parkId=1200107, but Monahans Sandhills is parkId=1200025 on the TPWD reservation system (Wayback capture https://web.archive.org/web/20241008105338/https://texasstateparks.reserveamerica.com/camping/monahans-sandhills-state-park/r/campgroundDetails.do?contractCode=TX&parkId=1200025). Replace the second website line with https://texasstateparks.reserveamerica.com/camping/monahans-sandhills-state-park/r/campgroundDetails.do?contractCode=TX&parkId=1200025.",
+  "SAND: the camping area is in open dunes but on paved spurs reached by the paved park road, and the park map says 'ALL VEHICLES MUST STAY ON PAVEMENT' - not open-beach sand camping; keep.",
+  "HORSES: 3 equestrian sites (water only, horse pens) in their own back-in lot by the headquarters, ~1.5 mi from Willow Draw - explicitly separate; keep.",
+  "HOOKUPS: TPWD gives no amperage; electric left absent (unknown). FIT: 2024 capture shows Willow Draw sites at 25-60 ft (max_rig_ft not written - capture lengths).",
+  "STATUS: open. Entrance $4 per person 13+ confirmed. Phone (432) 943-2092 confirmed. Gate hours differ: park page 'Gate open: 7 a.m. - 10 p.m.', park map 'Front gate hours: 6 a.m. to 10 p.m.' (note says only the 10 p.m. lock)."
+ ]
+}

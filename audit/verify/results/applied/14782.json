@@ -1,0 +1,46 @@
+{
+ "id": 14782,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.northpointrvpark.org/ (operator, a JavaScript site: plain curl returns an empty shell, read in the headless browser with a full Chrome UA under the shared lock, 2026-12-02): 'North Point RV Park ... located in the beautiful town of Longview, Texas'; 'LAUNDRY FACILITIES PET FRIENDLY WIFI SHOWER TOILET'; 'Laundry room — 4 washers and 4 dryers'; 'Showers — 3 large shower/bathrooms'; 'Nestled in the heart of East Texas piney woods'; 'Looking for a weekend stay or a new place to call home? Book your perfect campsite today. BOOK NOW'; 'Contact 903.663.6400 northpointrvpark@gmail.com 7552 Hwy 259 N Longview, TX'; '© 2026 North Point RV Park'; 'Website powered by RoverPass'",
+  "https://www.northpointrvpark.org/rates (browser, 2026-12-02): 'Rates & Pricing ... RV Sites Most Popular Standard Sites Daily $40 Weekly $200 Monthly $400 Choose your site Premier Sites Daily $50 Weekly $250 Monthly $475'",
+  "https://www.northpointrvpark.org/amenities (browser, 2026-12-02): '30 Amps 30-amp service 50 Amps 50-amp service Back-in RV Sites ... Pull-Thru RV Sites No backing up 30/50 Amps Power Service Cable Hookups ... Sewer Hookups Hookup Available Water Hookups Hookup Available'",
+  "Google Maps (headless browser under the shared lock, 2026-12-02): 'North Point RV Park' 7552 US-259, Longview, TX 75605 - 4.0 stars from 68 reviews; phone +1 903-663-6400; site northpointrvpark.org; point 32.61281,-94.75449 (the stored pin)",
+  "audit/price_research/gateways.py 32.6128,-94.7545 (2026-12-02)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 40, "nightly_high": 50, "currency": "USD", "checked": "2026",
+              "note": "Standard sites $40 a night ($200 a week, $400 a month); premier sites $50 ($250 / $475)."},
+   "source": "https://www.northpointrvpark.org/rates ('Standard Sites Daily $40 Weekly $200 Monthly $400 ... Premier Sites Daily $50 Weekly $250 Monthly $475'; site © 2026), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.northpointrvpark.org/amenities ('50 Amps 50-amp service'; 'Sewer Hookups Hookup Available'; 'Water Hookups Hookup Available'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://www.northpointrvpark.org/amenities ('Pull-Thru RV Sites No backing up'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "https://www.northpointrvpark.org/ ('Laundry room — 4 washers and 4 dryers'; 'Showers — 3 large shower/bathrooms'; 'WIFI'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "roverpass"},
+   "source": "https://www.northpointrvpark.org/ ('Book your perfect campsite today. BOOK NOW'; 'Website powered by RoverPass' - the park's own RoverPass booking site), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "RV park in the East Texas piney woods on US-259 north of Longview, with a clubhouse (TV lounge, pool and foosball tables), a pavilion and a dog run. Monthly stays are offered beside nightly and weekly ones. --Claude",
+ "summary": "Operator site (browser, 2026-12-02): fees $40-50 added (standard/premier); hookups 50/water/sewer, pull-through, showers/laundry/wifi, RoverPass booking added; Google 4.0/68; pin on the Google point; note written.",
+ "flags": [
+  "PRICE: standard sites $40 a night (operator rates page, site © 2026) - under the US$50 gate; premier $50. Google 4.0 from 68 reviews (not under 4.0); RV Life 4.5/$$ stored. No gateway needed.",
+  "LONG-STAY: weekly ($200) and monthly ($400-475) posted beside the nightly rate; the home page says 'Looking for a weekend stay or a new place to call home?'. Nightly share NOT measured - the RoverPass engine's occupancy was not queried (left to avoid the backend-API route refused for another park this batch). Not long-stay-only in character: a nightly rate is posted and the park books online.",
+  "WEBSITE http://northpointrvpark.org/ redirects to https://www.northpointrvpark.org/ - suggest the https www form. Phone 903-663-6400 confirmed (operator + Google). Park rules page /park-rules is a 404 (unread)."
+ ]
+}

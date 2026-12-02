@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-812.
+Next id 15850. NEXT: p3-813.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -59,3 +59,4 @@ Batches applied:
 - p3-809 (2026-12-02): 9 applied, drops 7626 Lazy L&L ($64.80) + 7618 Lakeridge (long-term, broken sewer); 7139 -> lakeview on named sites; phones 7139/7619; rename 7619; links trimmed; lead 14.
 - p3-810 (2026-12-02): 10 applied, drop 7645 Loop 289 (long-stay, no rate); 7140 lakefront->lakeview; 7640 pond->not (no site names); pins 7062/7140; phones 7638/7646; websites 7638/7643/7062.
 - p3-811 (2026-12-02): 10 applied, drop 7647 Lost Creek (no presence, long-stay); pins 7063/7276/7144; phones x4; LCRA/Loyd links; lead 15.
+- p3-812 (2026-12-02): 8 applied, drops 7662 Mesa Verde (Google 3.9), 7674 New Life (suspended, MH community), 7670 Mountain View (~8% nightly); pins x4; RA parkIds fixed 7069/7070; websites; kit lessons (TPWD GIS layer; no lifted API keys).
