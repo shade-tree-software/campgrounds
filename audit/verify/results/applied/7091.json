@@ -1,0 +1,54 @@
+{
+  "id": 7091,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232511 (read 2026-12-02): 'AIRPORT PARK'; 'Airport Park has 46 sites with 50-amp electric and water hookups, and 22 of these also have sewer hookups. There are 8 screen shelters with electrical outlets and water. Fourteen tent-only campsites without electric are also available.'; 'Airport Park is on the northern banks of Waco Lake, near the dam.'; 'The year-round campground at Airport Park is perfectly located between Waco Lake and the Waco Airport.'; phone '(254) 756-5359'; amenities 'Accessible Flush Toilets', 'Accessible Showers', 'Boat Ramp', 'Dump Station', 'Paved Sites'; notices 'Park gates are locked at 10 pm and do not reopen until 6am. There is a night exit'; 'Maximum stay at Waco Lake Project is 14 days in any 30 consecutive day period, regardless of campground.'; 'Campsites are limited to 10 people per campsite, including visitors. No more than 4 vehicles per site.'; rules maxStay 14 'Rolling 30 Days', reservationCutOff 0",
+    "https://www.recreation.gov/api/camps/campgrounds/232511/rates (read 2026-12-02): 2026 and 2027 seasons 'PeakRV ELECTRIC 32', 'PeakRV ELECTRICu28-00... 36' (the u28 fee template is carried by exactly the 22 sewer sites 009-015, 023, 028, 030, 055, 058, 059, 061, 062, 064, 075-080 per /api/camps/campsites/<id> fee_templates), 'OVERNIGHT SHELTER ELECTRIC 36', 'TENT ONLY NONELECTRIC 20'",
+    "https://www.recreation.gov/api/camps/campgrounds/232511/campsites + /api/camps/campsites/<id> for all 46 RV ELECTRIC sites (read 2026-12-02): 46 RV ELECTRIC (all 'Open', 'Site-Specific', 20/30/50 amp; Max Vehicle Length 40-100 ft, sites 021/022 '100', pull-throughs 009, 010, 012, 014, 021, 022, 057, 064), 8 OVERNIGHT SHELTER ELECTRIC, 14 TENT ONLY NONELECTRIC, 1 group site, 6 MANAGEMENT; 'Proximity to Water: Lakefront' tagged on 009, 010, 012, 014, 016-018, 020-022, 024, 025, 057, 060, 063 among RV sites; per-site points span 31.5922-31.6038, -97.2286 to -97.2481",
+    "https://www.swf-wc.usace.army.mil/waco/ and /waco/Recreation/Camping/ (USACE Fort Worth District, read 2026-12-02): 'Waco Lake has 4 campgrounds: Airport Park ...'; 'Phone: (254) 756-5359'; 'Waco Lake no longer accepts cash payments for any USACE operated campground or boat ramp.'; park closures moved to the Corps Gateway (none named on the page)",
+    "https://www.waterdatafortexas.org/reservoirs/individual/waco (TWDB, read 2026-12-02): conservation pool elevation 462.22 ft (140.9 m); level 2026-12-02 07:15 458.71 ft (3.51 ft below)",
+    "USGS 3DEP EPQS (1 m lidar, read 2026-12-02): lidar water surface 140.0 m; RV pads 016 145.7, 017 145.1, 018 145.6, 020 145.5, 021 145.6, 009 145.4, 010 144.6, 012 145.2 m (3.8-4.9 m above full pool) with the ground falling 144.0 -> 140.0 m in ~10 m at the bank west of 017/018; site 060 143.2 m (2.4 m above full pool, ~42 m to the full-pool line); site 063 142.7 m, flat to 142.9 m ~19 m south, then 142.9 -> 140.6 m over ~7 m to the water",
+    "Esri World_Imagery 360 m / 320 m / 280 m frames with the rec.gov site points plotted (2026-12-02): loop 1-27's west-shore pads (016-022) sit ~18-28 m back on a mowed bench above a steep sand/rock bank; 009-012 behind a riprap point; loop 46-66's south-shore sites 060 and 063 face an open sandy beach (063 ~20-25 m from the water over open sand/grass; 060 partly screened by shrubs)"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 32, "nightly_high": 36, "currency": "USD", "checked": "2026", "note": "Water and 50-amp electric sites $32 a night; the 22 that also have sewer $36. Screened shelters $36, tent-only sites $20. Read on recreation.gov's 2026-2027 rate table 2026-12-02."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232511/rates ('PeakRV ELECTRIC 32'; 'PeakRV ELECTRICu28-00... 36' - the fee template of the 22 sewer sites), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232511 ('46 sites with 50-amp electric and water hookups, and 22 of these also have sewer hookups'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 68, "max_rig_ft": 100, "pull_through": true, "note": "46 RV sites with water and 50-amp electric (22 also sewer), 8 screened shelters and 14 tent-only sites, plus a group area; paved pads 40-100 ft, eight of them pull-through."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232511 (46 + 8 + 14) + per-site /api/camps/campsites/<id> ('Max Vehicle Length' 40-100; 'Pull-Through' on 009, 010, 012, 014, 021, 022, 057, 064), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "showers": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232511 amenities ('Accessible Flush Toilets', 'Accessible Showers', 'Dump Station'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14, "note": "No more than 14 nights in any 30 days anywhere on Waco Lake. Gates are locked 10 pm to 6 am (night exit only). Cash is no longer accepted."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232511 (notices 'Maximum stay at Waco Lake Project is 14 days in any 30 consecutive day period, regardless of campground.'; 'Park gates are locked at 10 pm and do not reopen until 6am') + https://www.swf-wc.usace.army.mil/waco/ ('no longer accepts cash payments'), read 2026-12-02",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232511 ('The year-round campground at Airport Park'), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "USACE park on the north shore of Waco Lake near the dam, between the lake and the Waco airport, with a two-lane boat ramp and dock. Most lakeside pads stand 4-5 m above the water on a steep bank; the south-shore loop's site 63 sits just above a sandy beach. --Claude",
+  "summary": "rec.gov: 46 W/E 50A RV sites (22 sewer), 8 shelters, 14 tent; $32 W/E / $36 FHU; 40-100 ft paved, 8 pull-through; year-round; 14 nights in 30. Fees (high 32->36), hookups, sites, facilities, booking, season written manual; note cleaned. Lakefront kept narrowly on site 063 (+060 borderline); most 'Lakefront'-tagged pads fail the kayak test. Phone empty -> 254-756-5359.",
+  "flags": [
+    "WATERFRONT (lakefront kept, narrowly, with caveat): measured to Waco Lake's conservation pool 462.22 ft = 140.9 m (TWDB; level 458.71 ft on 2026-12-02). rec.gov tags 15 RV sites 'Lakefront', but loop 1-27's west-shore pads 016-022 (e.g. 017 145.1 m, 018 145.6 m) and the point sites 009-012 (144.6-145.4 m) stand 3.8-4.9 m above full pool over a bank dropping ~4 m in ~10 m (3DEP) - a view by the kayak test. Site 063 (31.59303,-97.23138; RV ELECTRIC $32, 65 ft back-in, nightly-bookable) is 1.9 m above full pool, flat for ~19 m then a ~2.1 m sandy bank over ~7 m to the water (~20-25 m total, open sand/grass on Esri) - passes; 060 (31.59347,-97.23252) 2.4 m up but ~42 m to the full-pool line through scattered shrubs - borderline. Recommend keep lakefront on 063 with the note naming it (written), or lakeview if one site is too thin. Suggested evidence: 'p3-795 2026-12-02: rec.gov site 063 (31.59303,-97.23138) pad 142.7 m vs full pool 140.9 m (TWDB 462.22 ft), ~20-25 m over open sand to the water; west-shore Lakefront tags 016-022/009-012 sit 3.8-4.9 m up a steep bank (view).'",
+    "PHONE: stored empty -> 254-756-5359 (rec.gov facility phone and the Waco Lake Office).",
+    "PIN: stored 31.6018,-97.2431 sits in loop 1-27's north end (sites 009-015 ~60 m off), but the campground's RV sites run ~1.3 km along the shore; RV-site centroid ~31.5969,-97.2374 (~750 m SE). The rec.gov facility point 31.6102,-97.2366 is ~1 km off in the airport direction - don't use it. Optional move to the centroid; not required (pin is on a loop).",
+    "FEES: stored high 32 -> 36 (the 22 sewer sites carry the $36 u28 template). Rate table 2026-2027 same.",
+    "CLOSURES: Waco Lake page moves park closures to the Corps Gateway (not read); rec.gov shows every RV site 'Open' and no closure notice."
+  ]
+}

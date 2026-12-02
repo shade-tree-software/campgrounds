@@ -1,0 +1,49 @@
+{
+  "id": 7357,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.amazingacresrv.com/ (operator, plain curl, read 2026-12-02; footer '© 2026'): 'We are a quiet, friendly park perfect for anyone passing through or staying a while.'; 'Clean, 24-hour Facilities Pavilion Fire Pit & Grills 24-hour Laundry Wifi Lots of Shade All Sites Have 30/50 Full Hook-ups'; 'RESERVE NOW' -> https://www.campspot.com/book/amazingacresrvpark; phone (903) 650-2127; 'Office On Call and Check In Time 24 hours'",
+    "https://www.amazingacresrv.com/park-info (read 2026-12-02): 'All sites 30/50 Full Hook-Ups 24-Hour Laundry and Shower ... Sites for all Size Rigs and Pull-Throughs WiFi Dog Run'; 'Rates Starting at $35 Per Night Starting at $185 Per Week Starting at $475 Per Month'",
+    "audit/price_research/campspot_tier_2026-10-13.jsonl (Campspot engine read 2026-10-13; www.campspot.com answers 403 to plain curl on 2026-12-02): types '30/50 Deluxe RV' 4 sites max 50 ft, '30/50 Pull Through Deluxe RV' 2 sites, '30/50 Standard RV' 1 site 35 ft, plus 2 tent sites; Motorhome Class C allowed; quotes for 2026-10-17 and 2026-10-20 one night, 2 adults: Deluxe base $35, Pull Through $42, plus 'Booking Fee' $3; 2027-01-26 and 2027-06-08 not open",
+    "Google Maps panel + reviews tab (headless browser, read 2026-12-02): 'Amazing Acres RV Park' 4.6 (96 reviews), 405 S Boggie St, Atlanta, TX 75551, phone +1 903-650-2127; recent reviews are overnight stops ('a month ago' 'needed a pull thru campsite for the following night'; '7 months ago' 'We made an overnight stop here on the way to Austin'; '11 months ago' overnight stop, December 2025)",
+    "RV LIFE Algolia park index (aggregator, read 2026-12-02): commercial, price_level 2, avg_rate 35, 30 sites, 44 ratings",
+    "python3 audit/price_research/gateways.py 33.1065,-94.15721 (2026-12-02): no gateway within 40 km",
+    "Esri World_Imagery 240 m frame (2026-12-02): pin on the front lawn by the US-59 entrance; RV pads on gravel loops 60-150 m east/southeast"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 35, "nightly_high": 42, "currency": "USD", "reservation_fee": 3, "checked": "2026", "note": "From $35 a night ($185 a week, $475 a month) on the operator's site; on Campspot (2026-10-13, one night, 2 adults) the deluxe back-in sites were $35 and the pull-throughs $42, plus a $3 booking fee once per stay. Read 2026-12-02."},
+      "source": "https://www.amazingacresrv.com/park-info ('Starting at $35 Per Night Starting at $185 Per Week Starting at $475 Per Month'), read 2026-12-02 + Campspot quotes 2026-10-13 (audit/price_research/campspot_tier_2026-10-13.jsonl: base 35 / 42, 'Booking Fee' 3)",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/book/amazingacresrvpark"},
+      "source": "https://www.amazingacresrv.com/ ('RESERVE NOW' -> https://www.campspot.com/book/amazingacresrvpark), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.amazingacresrv.com/park-info ('All sites 30/50 Full Hook-Ups'; 'All site 30 & 50 AMP, water and sewer'), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"laundry": true, "showers": true, "wifi": true},
+      "source": "https://www.amazingacresrv.com/park-info ('24-Hour Laundry and Shower'; 'WiFi'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"pull_through": true},
+      "source": "https://www.amazingacresrv.com/park-info ('Sites for all Size Rigs and Pull-Throughs') + Campspot '30/50 Pull Through Deluxe RV' (2026-10-13), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Small, shaded in-town RV park in Atlanta, in northeast Texas near US 59, with a pavilion, a fire pit, grills and a dog run; check-in is available around the clock. Leans to weekly and monthly stays: only about 7 of its roughly 30 sites are offered for online booking. --Claude",
+  "summary": "Operator site + Campspot (2026-10-13 quotes): from $35 nightly (deluxe $35, pull-through $42, $3 booking fee), weekly $185, monthly $475; 30/50 FHU, laundry/showers/wifi, pull-throughs. Fees confirmed (now manual), booking/hookups/facilities/sites written; note cleaned + long-stay lean line. Google 4.6 (96). Passes price/presence; nightly share ~7/30 (caveat band).",
+  "flags": [
+    "PRICE/PRESENCE: $35 base (operator 'Starting at $35 Per Night'; Campspot $35-42 on 2026-10-17/20) - under the gate; no gateway within 40 km. Website with phone, Campspot booking, Google 4.6 (96 reviews). Not a Good Sam Park (stored good_sam false left).",
+    "LONG-STAY (10-50% band, keep with the note line): weekly $185 and monthly $475 posted; Campspot offers 7 RV sites (4 deluxe back-in, 2 pull-through, 1 standard) against RV LIFE's 30-site count, so roughly a quarter are sold online by the night; recent Google reviews are overnight stops, and an older RV LIFE review quoted on the operator's page says 'Am now staying long-term'. Occupancy not re-measured (Campspot 403s plain curl; no browser run). Note line written: 'only about 7 of its roughly 30 sites are offered for online booking' - the 30 is RV LIFE's count.",
+    "WEBSITE: stored second line https://www.campspot.com/park/amazing-acres-rv-park-atlanta-tx is the Campspot marketplace page; the operator's own button goes to https://www.campspot.com/book/amazingacresrvpark (suggest that URL instead, or keep both).",
+    "PIN: stored 33.10650,-94.15721 on the front lawn at the US-59 entrance, ~60-150 m from the RV loops - under 250 m, no move. Phone (903) 650-2127 confirmed.",
+    "WATERFRONT: not waterfront kept (in-town, no water)."
+  ]
+}

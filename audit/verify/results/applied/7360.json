@@ -1,0 +1,45 @@
+{
+  "id": 7360,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://americanarvresort.com/ (operator; plain curl gets a Cloudflare 'Attention Required! ... Sorry, you have been blocked' 403, so read with the headless browser under the lock, full Chrome UA, 2026-12-02): '(956) 432-3964 1840 S. BENTSEN PALM DR, PALMVIEW, TX 78572'; 'a premier destination for both short- and long-term RV stays. This secure, gated resort features level pads, paved roads, full-hookup RV sites, spacious pull-throughs, and shaded areas. Guests enjoy ... a heated saltwater pool, hot tub, clubhouse with a kitchen, library, meeting room, free Wi-Fi, clean restrooms, free showers, laundry facilities, mail service, and a secure dog park.'; accommodation types 'Back In', 'Tent', 'Apartments', 'Cottage', 'Mobile Home', 'Park Model', 'Storage Site w/ RV', 'Clubroom'; amenities 'Full Hookup RV Sites 20/30/50 Amp'; a guest quote 'mostly permanent or long term guests'",
+    "https://americanarvresort.com/rates-final/ (browser, read 2026-12-02; rate images uploaded 2026-09): 'Back-in RV Sites Daily: $48/night Weekly: $34.29/night ($240/week) Monthly: $13.34/night plus electric per kWh ($400/month)'; 'Primitive Camping Tent Sites $26/night'; 'Barndominium and Park Model Cottages $950/month'",
+    "https://americanarvresort.com/about/faqs/ (browser, read 2026-12-02): 'You can make a reservation anytime, online. ... Call (956) 581-1705'; 'Rates starting at $36/night or $235/week.' (older than the rates page and the engine); 'To stay long term (30 days or more), give our team a call at (956) 581-1705'; 'Rates starting at $530/month.'; 'RV check-in time is 1 PM and check-out time is noon.'",
+    "https://americanarvresort.com/park-rules/ (browser, read 2026-12-02): 'All rates are based on 2-person occupancy, 20/30/50/100 amp service.'; 'Two (2) people per unit are allowed. A daily fee of $3.00 will be charged for each additional guest.'; 'We have a 2-week cancellation policy before your arrival date.'; 'Full time residents and storage RVs are required to be washed a minimum of once per year.'; '**LONG TERM RESIDENTS: Additional guidelines apply.'",
+    "https://americanarvresort.com/book-online/ (Newbook engine, browser, read 2026-12-02; one-night searches attempted for 2027-01-13 and 2027-06-09 with a 23-ft motorhome, 2 adults - the result looked identical both times, so the dates may not have applied): 'Back In ... From $48.00 / night Standard $48.00 / night Book now Weekly $34.29 / night 7 Night min ... Monthly Monthly Stay plus Electric per kWh $13.34 / night 30 Night min'",
+    "Google Maps panel (headless browser, read 2026-12-02): 'AmeriCana The Birding Center RV Resort' 4.6 (128 reviews), 1840 S Bentsen Palm Dr, Palmview, TX 78572, phone +1 956-432-3964",
+    "RV LIFE Algolia park index (aggregator, read 2026-12-02): commercial, price_level 2, avg_rate 27, 154 sites, 21 ratings",
+    "python3 audit/price_research/gateways.py 26.21728,-98.37424 (2026-12-02): none within 40 km"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 48, "nightly_high": 48, "currency": "USD", "checked": "2026", "extra_person": {"included": 2, "amount": 3, "per": "night"}, "note": "Back-in RV sites $48 a night, $240 a week, $400 a month plus metered electricity; tent sites $26. Rates cover two people; each extra guest is $3 a day. Operator's rates page and Newbook engine, read 2026-12-02 (the FAQ's 'starting at $36/night' is older)."},
+      "source": "https://americanarvresort.com/rates-final/ ('Back-in RV Sites Daily: $48/night Weekly ... ($240/week) Monthly ... ($400/month)') + Newbook engine ('Standard $48.00 / night') + /park-rules/ ('A daily fee of $3.00 will be charged for each additional guest'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://americanarvresort.com/book-online/", "note": "Nightly and weekly stays book online (Newbook); stays of 30 days or more are booked by phone. Check-in 1 PM, check-out noon. Deposits are refundable up to 14 days before arrival."},
+      "source": "https://americanarvresort.com/about/faqs/ ('You can make a reservation anytime, online.'; 'To stay long term (30 days or more), give our team a call'; 'RV check-in time is 1 PM and check-out time is noon.') + /park-rules/ ('2-week cancellation policy') + /book-online/ (Newbook), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://americanarvresort.com/ ('full-hookup RV sites'; 'Full Hookup RV Sites 20/30/50 Amp'), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "wifi": true},
+      "source": "https://americanarvresort.com/ ('free Wi-Fi, clean restrooms, free showers, laundry facilities'), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Gated Rio Grande Valley RV resort at 1840 S Bentsen Palm Dr, Palmview, beside Bentsen-Rio Grande Valley State Park / World Birding Center, with a bird sanctuary and walking trail, a heated saltwater pool, hot tub, clubhouse and dog park. Winter-Texan oriented, with many long-term residents, mobile homes and park models; RV nights and weeks book online. --Claude",
+  "summary": "Operator site (Cloudflare-blocked to curl; read in the browser) + Newbook engine: back-in RV $48/night ($240/week, $400/month + electric), 2 people included, $3 extra guest; 20/30/50 FHU, showers, laundry, wifi; nightly online, 30+ days by phone. Fees/booking/hookups/facilities written; note cleaned. Google 4.6 (128). Price passes ($48; GS Park stored). Long-stay lean, nightly share unmeasured.",
+  "flags": [
+    "PRICE/PRESENCE: $48 a night on the Newbook engine and the rates page (2026) - under the gate on its own; Good Sam Park per the stored directory value (10% off -> $43.20); no gateway within 40 km. The FAQ's 'Rates starting at $36/night' is stale. Website with phone, online engine, Google 4.6 (128 reviews).",
+    "LONG-STAY (passes test 2 - nightly rate and online booking; share unmeasured): Winter Texan resort with mobile homes, park models, apartments and storage sites; rules address 'Full time residents' and 'LONG TERM RESIDENTS'; a guest quote on the home page: 'mostly permanent or long term guests'. The engine sells only one RV type ('Back In') nightly; its availability count could not be read reliably (two searches returned the same display). Not age-restricted (no age rule found). Kept; the note says it is Winter-Texan oriented with many long-term residents.",
+    "PHONE: stored (956) 581-1705 is the operator's reservations line (FAQ: 'Call (956) 581-1705'); the site header and Google give (956) 432-3964. Suggest (956) 581-1705 -> (956) 432-3964 (main line), or keep - both are the operator's.",
+    "SITES: stored count 154 (note prose; RV LIFE 154) not stated on the operator's pages - left. Amperage: rules say '20/30/50/100 amp service' - 50 written (vocab max).",
+    "PIN: stored 26.21728,-98.37424 vs Google 26.21746,-98.37368 (~60 m) - no move. Waterfront not waterfront kept."
+  ]
+}

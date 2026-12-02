@@ -1,0 +1,55 @@
+{
+  "id": 7092,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232512 (read 2026-12-02): 'ALLEY CREEK CAMP'; 'Alley Creek features 49 RV campsites with water and electric hookups. There are also 30 tent campsites ... A group camping area ... 12 RV sites with water and electric hookups. Restrooms with showers are located in each section of the park. ... A boat ramp, playground, swimming beach, and sewer dump station are also provided.'; 'Gate House Hours: 10am-6pm Monday through Saturday, 12pm-6pm Sunday'; phone '903-755-2637'; rules maxStay 14 'Rolling 30 Days' (2018-10-01 to 2028-09-30), minConsecutiveStay 1, reservationCutOff 0",
+    "https://www.recreation.gov/api/camps/campgrounds/232512/rates (read 2026-12-02): seasons 2026-03-01..2026-09-30, 2027-03-01..2027-09-30, 2028-03-01..2028-09-30 only (no winter season): 'PeakRV ELECTRIC 28', 'PeakRV ELECTRICu32... 32', 'PeakSTANDARD ELECTRIC 32', 'PeakSTANDARD ELECTRICu44... 44' (site E201 only), 'PeakTENT ONLY NONELECTRIC 18'",
+    "https://www.recreation.gov/api/camps/availability/campground/232512/month (read 2026-12-02): December 2026 and October 2026 return no campsites at all; March 2027 and May 2027 return the full inventory (Available/Reserved); September 2026 sites all through 09-30 only - the calendar carries inventory March through September",
+    "https://www.recreation.gov/api/camps/campgrounds/232512/campsites + /api/camps/campsites/<id> for the 49 RV sites (read 2026-12-02): R1 E101-E119 and R2 E201-E230, all 'Open', 'Site-Specific', Max Vehicle Length 50-80 ft, one pull-through (E113), no 'Proximity to Water' tag on any RV site; 50-amp; R1 sites carry no coordinates; R2 centroid ~32.7951,-94.5964",
+    "https://www.swf-wc.usace.army.mil/lakeopines/Recreation/Parks/Corpsparks.shtml (USACE Fort Worth District, read 2026-12-02): 'Alley Creek Campground is a highly developed multi-use park located on the north shore of Lake O' The Pines, just off FM 729 ... 49 RV campsites with hard surfaced pads ... water hydrant, and electrical connections. 30 tent campsites ... Two restroom facilities ... each restroom has flush toilets, showers, and lavatories. The group camping area has 12 developed campsites ... a sewage dump station.' (no season stated; Fees page defers to recreation.gov)",
+    "https://www.waterdatafortexas.org/reservoirs/individual/lake-o-the-pines (TWDB, read 2026-12-02): conservation pool elevation 228.50 ft (69.65 m); level 226.67 ft on 2026-12-02",
+    "USGS 3DEP EPQS (read 2026-12-02): R2 south-row pads E214 73.5, E215 73.5, E220 74.1, E222 74.0, E223 74.2 m (3.9-4.5 m above full pool); south of E220 the ground runs 71.4 m at ~17 m and 69.66 m (water) at ~28 m",
+    "Esri World_Imagery 900 m and 600 m frames with the rec.gov points (2026-12-02): R2 loop on a pine-wooded point, south-row pads ~20-25 m from the shore under canopy; T1 tent area and group site on the east point; the stored pin is on an open lawn between the two, ~620 m ENE of R2"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 28, "nightly_high": 32, "currency": "USD", "checked": "2026", "note": "Water and 50-amp electric RV sites $28-32 a night (site E201 $44); tent sites $18. Read on recreation.gov's 2026-2028 rate table 2026-12-02."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232512/rates ('PeakRV ELECTRIC 28'; 'PeakRV ELECTRICu32... 32'; 'PeakSTANDARD ELECTRIC 32'; 'PeakSTANDARD ELECTRICu44... 44'), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232512 ('49 RV campsites with water and electric hookups') + per-site catalog (electric '50' on the RV sites), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 79, "max_rig_ft": 80, "pull_through": true, "note": "49 RV sites with water and electric in two loops (R1 and R2), 50-80 ft hard-surfaced back-in pads (E113 pull-through), plus 30 tent sites and a 12-site group area."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232512 ('49 RV campsites ... 30 tent campsites') + per-site 'Max Vehicle Length' 50-80 and 'Pull-Through' on E113, read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "showers": true, "dump": true},
+      "source": "https://www.swf-wc.usace.army.mil/lakeopines/Recreation/Parks/Corpsparks.shtml ('each restroom has flush toilets, showers, and lavatories'; 'a sewage dump station'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14, "note": "No more than 14 nights in any 30 days. Gate house open 10 am-6 pm Monday to Saturday, noon-6 pm Sunday."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232512 (rules maxStay 14 'Rolling 30 Days'; 'Gate House Hours: 10am-6pm Monday through Saturday, 12pm-6pm Sunday'), read 2026-12-02",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"opens": "03-01", "closes": "09-30"},
+      "source": "recreation.gov facility 232512 availability calendar read 2026-12-02 (inventory March-September only; October and December 2026 return no campsites) + rate seasons 03-01..09-30 for 2026, 2027 and 2028",
+      "method": "manual"
+    }
+  },
+  "note": "USACE park on the north shore of Lake O' the Pines, off FM 729, in the East Texas Pineywoods, with a boat ramp, a swimming beach and a playground. The R2 loop sits on a pine-wooded point; its south-row pads look at the lake through the trees from several metres up. --Claude",
+  "summary": "rec.gov + Corps page: 49 W/E 50A RV sites (R1/R2, 50-80 ft), 30 tent, group area; $28-32 (E201 $44); flush/showers/dump; 14 nights in 30; calendar and rates run Mar 1-Sep 30. Fees, hookups, sites (count 79), facilities, booking, season written manual; note cleaned. Lakeview confirmed (pads 3.9-4.5 m above full pool under pines). Phone empty -> 903-755-2637. Pin ~620 m from R2.",
+  "flags": [
+    "WATERFRONT: lakeview CONFIRMED. Measured to Lake O' the Pines conservation pool 228.50 ft = 69.65 m (TWDB; 226.67 ft on 2026-12-02). R2 south-row pads E214/E215/E220/E222/E223 (~32.7946,-94.5960 to -94.5972) stand 73.5-74.2 m, 3.9-4.5 m above full pool, ~20-28 m from the water under pine canopy - view by the kayak test (KY 4-6 m rule); no RV site carries a rec.gov 'Lakefront' tag. R1 (E101-E119) has no coordinates and could not be measured. Suggested evidence: 'p3-795 2026-12-02: R2 south-row pads 73.5-74.2 m vs full pool 69.65 m (TWDB 228.5 ft), 20-28 m from the shore under pines; lakeview.'",
+    "SEASON (new): rec.gov calendar has inventory only March-September (October/December 2026 return no sites) and every rate season runs 03-01..09-30 (2026-2028); written as opens 03-01 / closes 09-30 from the calendar. No Corps page states the season - reversible if the district says winter walk-in camping is open.",
+    "PHONE: stored empty -> 903-755-2637 (rec.gov facility phone).",
+    "PIN: stored 32.7970,-94.5900 is on an open lawn between the R2 loop (centroid ~32.7951,-94.5964, ~620 m WSW) and the T1 tent area; R1's position is unknown (no rec.gov coordinates). The rec.gov facility point 32.79944,-94.59194 is at the entrance road. Suggest moving the pin to the R2 centroid 32.7951,-94.5964 unless R1 is found nearer the stored point.",
+    "FEES: E201 carries a $44 template (likely a double/premium); high left at 32 per the type rate, $44 in the note."
+  ]
+}

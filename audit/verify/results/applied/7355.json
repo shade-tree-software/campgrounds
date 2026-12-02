@@ -1,0 +1,41 @@
+{
+  "id": 7355,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://alswaterfrontrvresort.com/ (operator, plain curl, read 2026-12-02): 'Al's Waterfront RV Resort in Hemphill, Texas has completed the first phase of renovations. We are now accepting reservations for new guests.'; 'RV Camping Full hookups Spacious Sites Lakefront property ... Overnight, weekly, and monthly'; 'The Marina boat ramp and docks are being re-worked, as well.'; Sportsman's Cafe and Sporty's Bar on site; cabin and motel rooms",
+    "https://alswaterfrontrvresort.com/pricing/ (read 2026-12-02; page metadata modified 2024-04-19; footer 'Copyright 2023'): 'RV Campsites Nightly $ 35 Includes all utilities Weekly $ 140 Plus electric (metered) Regular Monthly $ 275 Plus electric (metered) Premium Monthly $ 375 Plus electric (metered)' (the home page's copy of the table says 'Weekly Starting at $80')",
+    "https://alswaterfrontrvresort.com/park-rules/ (read 2026-12-02): 'Treat the park and other residents as you would want to be treated.'; 'Check in-time is 8am-6pm'; 'Pro-rated first month and all deposits are due prior to hook up.'; 'Check out time is 12pm.'; 'All new residents must register'; 'The park reserves the right to refuse service based upon RV appearance and/or condition.'",
+    "https://alswaterfrontrvresort.com/contact/ (read 2026-12-02): '9848 Highway 87 S, Hemphill, TX 75948 (409) 698-6014 info@...' with a message form (no booking engine)",
+    "https://alswaterfrontrvresort.com/rv-park-pictures/ (read 2026-12-02): image alts 'Toledo Bend Lake frontage', 'Toledo Bend Reservoir water frontage', 'fish cleaning station', 'RV park road'",
+    "Google Maps panel + reviews tab (headless browser, read 2026-12-02): \"Al's Waterfront RV Resort, LLC\" 4.6 (9 reviews), 9920 TX-87, Hemphill, TX 75948, phone +1 409-698-6014, website alswaterfrontrvresort.com; point 31.24562,-93.77054; newest review '6 months ago': 'I was there 6 weeks ... Internet says monthly pricing $275.00 plus metered electric. I didn't have a premium spot and was charged $325.00 plus electric.'",
+    "RV LIFE Algolia park index (aggregator, read 2026-12-02): commercial, price_level 2, avg_rate 28, 30 sites, 2 ratings",
+    "python3 audit/price_research/gateways.py 31.24585,-93.77038 (2026-12-02): no gateway within 40 km",
+    "Esri World_Imagery 500 m and 400 m frames (2026-12-02): pin on the commercial cluster (cafe/store buildings) on TX-87; Toledo Bend's shore with private-looking houses and docks lies ~250-300 m SE; rows of RV/mobile-home units north of the highway (~31.2465,-93.7690) and southwest of the pin - the resort's own pads could not be told apart from neighbours"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "checked": "2024", "note": "RV sites $35 a night including all utilities; $140 a week, $275 a month (premium $375), weekly and monthly plus metered electric. Operator's pricing page (last updated 2024-04-19), read 2026-12-02."},
+      "source": "https://alswaterfrontrvresort.com/pricing/ ('RV Campsites Nightly $ 35 Includes all utilities Weekly $ 140 ... Regular Monthly $ 275 ... Premium Monthly $ 375 Plus electric (metered)'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "phone", "note": "Reserve by phone, email or the contact form; no online booking engine. Check-in 8 am-6 pm, check-out noon."},
+      "source": "https://alswaterfrontrvresort.com/ ('We are now accepting reservations for new guests.') + /contact/ (phone, email, message form) + /park-rules/ ('Check in-time is 8am-6pm'; 'Check out time is 12pm.'), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"water": true, "sewer": true},
+      "source": "https://alswaterfrontrvresort.com/ ('RV Camping Full hookups') + /park-rules/ ('Certified collar required for all sewer and grey water connections.'), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "RV park at 9848 Hwy 87 S, Hemphill, on the Texas side of Toledo Bend Reservoir, under renovation (new utilities, roads and level sites; the marina boat ramp and docks were being reworked), with a cafe and bar on site and a cabin and motel rooms. Leans to weekly and monthly stays. --Claude",
+  "summary": "Operator site: $35 nightly incl. utilities (pricing page updated 2024-04-19), weekly $140, monthly $275/$375 + electric; phone/email booking; full hookups. Fees/booking/hookups written; note cleaned. Google 4.6 (9). Long-stay lean but nightly posted. Waterfront re-audit lead (operator 'Lakefront property' vs stored not waterfront; RV pads not located on imagery).",
+  "flags": [
+    "PRICE/PRESENCE: $35 a night including utilities (operator pricing page, modified 2024-04-19) - under the gate, no gateway needed (none within 40 km). Working website with phone 409-698-6014. Google Maps 4.6 from only 9 reviews (website carries presence). Not a Good Sam Park.",
+    "LONG-STAY (passes on the posted nightly rate; nightly share unmeasured): rules address 'residents' and 'Pro-rated first month and all deposits are due prior to hook up'; monthly $275/$375 posted; the newest Google review (6 months ago) is a 6-week stay charged $325/month + electric and complains ('Then it goes south'). The home page offers 'Overnight, weekly, and monthly' and a nightly rate, so test 2 passes; no engine to measure occupancy. Note says it leans weekly/monthly.",
+    "WATERFRONT LEAD: stored not waterfront; operator says 'Lakefront property' and posts 'Toledo Bend Lake frontage' photos. On Esri the pin is on the TX-87 commercial cluster ~250-300 m from Toledo Bend's shore, with houses and private docks between; the resort's own RV pads could not be located (rows of RV/mobile-home units N and SW of the pin). Unsure -> stays not waterfront; reversible if a site map shows lakeside pads. Toledo Bend conservation pool 172 ft (not used - no pads to measure).",
+    "PIN: stored 31.24585,-93.77038 is ~30 m from Google's point (9920 TX-87) on the commercial cluster; can't confirm it's on the RV loop. No move.",
+    "ADDRESS: operator says 9848 Highway 87 S; Google lists 9920 TX-87. Phone matches (409-698-6014). Website fine."
+  ]
+}

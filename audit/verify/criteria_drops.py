@@ -894,6 +894,7 @@ DROPS = {
     7890: ("2026-12-02", "operator does not offer camping (swimming hole only)", "p3-793, read Unk's Lake Facebook 2026-12-02: 'man-made swimming lake dedicated for human recreation only', Fri-Sun $12 a person, last post Aug 2025, nothing about RV camping; only Google's 'RV park' category and an undated Campendium $20"),
     7858: ("2026-12-02", "no live web presence (private)", "p3-792, 2026-12-02: theoakmott.com (both hosts) answers 404 'ConnectYourDomain Error | Wix.com'; Google 5.0 / 10 with no website; the WebRezPro page shows no units or prices; no rate anywhere"),
     7337: ("2026-12-02", "RV camping not named by any agency (default ruling 4)", "p3-794, 2026-12-02: Kermit's facility page gives only 'S. East Avenue' and a calendar, Winkler County's site lists no park; only RV Life (2 ratings, 'full hookup: no, sewer: no'); Google's listing (pinned on the courthouse) reviews the pool, ballfields and disc golf, never RV camping"),
+    7352: ("2026-12-02", "no live web presence (private)", "p3-795, 2026-12-02: rvparkabc.com redirects to a game ad (wherewindsmeetgame.com); Google 4.4 / 13 (under 25) - neither presence route"),
 }
 
 if __name__ == "__main__":

@@ -1,0 +1,55 @@
+{
+  "id": 7361,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://amigoinn-rvpark.com/ (operator, plain curl, read 2026-12-02): '209 Lake Shore Dr, Zapata, TX 78076 956-765-3095'; 'Open Year-Round 65 RV Sites Full Hookups 30 & 50 Amp Service Near Falcon Lake'; 'Weekend trips, winter seasons and long stays — we never close.'; 'Minutes from Falcon Lake ... with public boat access nearby.'; 'Extended and Corporate Stays Flexible options for snowbirds, work crews, energy workers, groups, and seasonal guests.'; amenities 'Wi-Fi Cable TV Onsite Laundry Off-Leash Pet Area Clubhouse'; 'Check Availability' -> https://amigo.bookmysites.com/reservations/checkout-availability",
+    "https://amigoinn-rvpark.com/rooms-and-parks/ (read 2026-12-02): '65 RV Sites 30 & 50 Amp Electrical Service Full Hookups Water, Sewer and Electric Open Year-Round Short and Extended Stays'; 'Spacious pull-through and back-in sites with full hookups'; RV types 'Covered 50-Amp Back-In, 50-Amp Back-In, 50-Amp Pull-Through, 30-Amp Back-In, 30-Amp Pull-Through'; 'Exact rates and availability should always be confirmed through the online reservation system'; 'RV sites and furnished accommodations may be available for weekly, monthly, or seasonal stays.'",
+    "https://amigo.bookmysites.com/reservations/checkout-availability (Bookmysites engine, headless browser under the lock, read 2026-12-02 for 2026-12-02 to 12-03, one night): 'Covered 50 AMP Back In ... AVERAGE NIGHTLY RATE $ 100.00 ... WEEKLY RATE $ 300.00 MONTHLY RATE $ 550.00 No Site Available'; '50 AMP Back In ... $ 70.00 per night WEEKLY RATE $ 225.00 MONTHLY RATE $ 450.00 STAY TOTAL $ 70.00'; '30 AMP Back In level grassy gravel site with concrete patio, cable tv, basic wifi, water, sewer, electric and trash ... $ 45.00 per night WEEKLY RATE $ 315.00 MONTHLY RATE $ 350.00 STAY TOTAL $ 45.00'; '50 AMP Pull Thru ... $ 70.00 ... STAY TOTAL $ 70.00'; '30 AMP Pull Thru ... $ 70.00 ... No Site Available'; 'Tents Shaded tent site with water & electric ... $ 35.00'; amenities include 'Showers-cg'",
+    "Google Maps panel + reviews tab (headless browser, read 2026-12-02): 'Amigo Inn & RV Park' 4.6 (52 reviews), 209 Lake Shore Dr, Zapata, TX 78076, phone +1 956-765-3095, website amigoinn-rvpark.com; point 26.87148,-99.29052",
+    "RV LIFE Algolia park index (aggregator, read 2026-12-02): commercial, price_level 2, avg_rate 24, 80 sites, affiliations Happy Camper, Passport America, SKP",
+    "python3 audit/price_research/gateways.py 26.871,-99.2916 (2026-12-02): none within 40 km",
+    "Esri World_Imagery 600 m frame (2026-12-02): RV rows on gravel south of the long motel building at the pin, in town; no lake water within ~300 m (Falcon Lake lies farther west)"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 45, "nightly_high": 100, "currency": "USD", "checked": "2026", "note": "30-amp back-in sites $45 a night; 50-amp back-in and pull-through sites $70; covered 50-amp back-in $100. Weekly $225-315 and monthly $350-550 by site type. Tents $35. Bookmysites quote for one night 2026-12-02, read 2026-12-02."},
+      "source": "https://amigo.bookmysites.com/reservations/checkout-availability ('30 AMP Back In ... $ 45.00 per night'; '50 AMP Back In ... $ 70.00'; 'Covered 50 AMP Back In ... $ 100.00'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://amigo.bookmysites.com/reservations/checkout-availability", "note": "Nightly, weekly and monthly stays book online on Bookmysites; longer and seasonal stays by phone."},
+      "source": "https://amigoinn-rvpark.com/ ('Check Availability' -> Bookmysites) + /rooms-and-parks/ ('Guests interested in longer stays should contact the park'), read 2026-12-02",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://amigoinn-rvpark.com/ ('Open Year-Round'; 'Weekend trips, winter seasons and long stays — we never close.'), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://amigoinn-rvpark.com/rooms-and-parks/ ('30 & 50 Amp Electrical Service Full Hookups Water, Sewer and Electric'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 65, "pull_through": true},
+      "source": "https://amigoinn-rvpark.com/rooms-and-parks/ ('65 RV Sites'; 'Spacious pull-through and back-in sites'), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"laundry": true, "wifi": true, "showers": true},
+      "source": "https://amigoinn-rvpark.com/ ('Onsite Laundry'; 'Wi-Fi') + Bookmysites site amenities ('Showers-cg'), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Motel and RV park at 209 Lake Shore Dr in Zapata, off US 83, a few minutes from Falcon Lake's public boat access, with cabins, park models, motel rooms and tent sites; clubhouse with games, covered picnic area, barbecue pits and an off-leash dog area. Caters to snowbirds, anglers and work crews as well as overnight guests. --Claude",
+  "summary": "Operator site + Bookmysites engine: 65 FHU sites (30/50 A, pull-through and back-in), $45 (30A back-in) to $100 (covered 50A) a night, weekly/monthly too; open year-round. Fees, booking, season, hookups, sites, facilities written manual; note cleaned. Google 4.6 (52). Price passes at $45. Phone empty -> 956-765-3095.",
+  "flags": [
+    "PRICE/PRESENCE: cheapest RV night $45 (30-amp back-in, engine quote for 2026-12-02); 50-amp sites $70, covered $100 - the 30-amp type a 23-ft rig can book passes the gate; no gateway within 40 km; not a Good Sam Park. Website with phone, Bookmysites engine, Google 4.6 (52 reviews).",
+    "LONG-STAY (passes test 2; share unmeasured): markets 'snowbirds, work crews, energy workers ... seasonal guests' and monthly rates, but sells single nights online with most RV types available tonight (covered 50A and 30A pull-through full). Not age-restricted.",
+    "PHONE: stored empty -> 956-765-3095 (operator site, engine, Google).",
+    "WATERFRONT: not waterfront confirmed (in town; no lake water within ~300 m of the RV rows on Esri). Falcon conservation pool not needed.",
+    "PIN: stored 26.87100,-99.29160 sits on the RV rows south of the motel building (Google's point is the office ~110 m NE). No move.",
+    "SITES: RV LIFE says 80 sites; the operator says 65 RV sites - 65 written."
+  ]
+}
