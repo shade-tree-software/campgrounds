@@ -1,0 +1,82 @@
+{
+ "id": 7940,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/ute-lake-state-park/ (plain curl, 2026-12-01): 'Online Reservation Sites : Reservation Sites with Water and Electric Hook-ups: Yucca-11- 50 Amp Yucca- 34- 30 Amp Zia- 4- 50 Amp Zia- 20- 30 Amp Roadrunner- 20 sites -no electric, water is nearby New Cottonwood Campground- 7 primitive sites- no water or electric Logan Park 2 sites- 50 Amp 21 sites- 30 AMP All sites have water and electric Eagle Point Campground- 5 sites no electric- water nearby'; 'Non- Reservation Sites Include: Old Cottonwood Campground: 10 sites ... Ute Creek Overlook Campground 2 sites ... Oldham Overlook Campground- 4 sites ... Oldham Circle Campground- 10 sites ... Beaver Cove Campground 5 sites'; 'RV Dump Station'; 'Restrooms with water Showers Vault Toilets'; 'Park Elevation 3,762 ft'; '575-487-2284'",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Closure/Index (2026-12-01): Ute Lake (575) 487-2284 'Windy Point remains closed.' (4/15/2021 - ongoing); BoatingCondition/Index: 'Good - Elevation 3,785.780; Surface Acres 7,119.000' (Last Updated 11/23/2026); Announcement/Restriction: nothing for Ute Lake",
+  "https://newmexicostateparks.reserveamerica.com/camping/ute-lake/r/campgroundDetails.do?contractCode=NM&parkId=430032 + campsiteSearch/campsitePaging + campsiteDetails for all 131 listed units, arvdate 5/18/2027 (curl with a cookie jar, 2026-12-01): 'Status: Open year round.'; 'Reservations can be made for today and can be made up to 6 Month(s) in advance.'; Yucca Y01-Y46 (CAMP HOST excluded) Electricity 30/50/'20/30', 'Water Hookup: Y'; Zia 001-024 (Camp Host excluded) 30/50 + water; Logan Park 23 public (Camp Host excluded) 30/50 + water, Max Vehicle Length 25-70; Roadrunner 001-020, New Cottonwood 001-007, Eagle Point 001-005 no hookups; no site carries a sewer hookup; quotes Residents $15/Non-Residents $20 (no hookups), $30/$35 (water+electric); Yucca Y01-Y15 description 'Approximate asphalt pad dimensions 12X140 ... Lake 75 yards. High Traffic Area, Lakeview. This is a PULL-T[HROUGH]'; site alert 'Seasonal closure of Zia and Roadrunner Campgrounds and North Area Comfort Station from October 1, 2026, through March 30, 2027.' and 'Seasonal closure of Ute Creek Overlook, Eagle Point Campgrounds and Logan Park Comfort Station from October 1, 2026, through March 30, 2027.'",
+  "Esri World Imagery with the RA GIS points plotted (tools/satpts.py, 450 m half-width at 35.3555,-103.4505 and 350 m at Logan Park) + 3DEP EPQS (2026-12-01): Yucca south row (Y15 35.35467,-103.44651, 1158.3 m) ~120-150 m N of the lake across the loop road and open brushy ground; lidar water 1153.9 m (= 3,785.8 ft, the 11/23/2026 lake level); New Cottonwood C1-C7 sit in a tree belt with a reed marsh between them and the water; Logan Park loops ~300 m+ from the water behind trees"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "reserveamerica",
+    "fcfs": "some_sites"
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/ute-lake/r/campgroundDetails.do?contractCode=NM&parkId=430032 (124 public sites quote a price for 5/18/2027) + EMNRD park page ('Non- Reservation Sites Include: Old Cottonwood ... Beaver Cove'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": false
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/ute-lake/r/campgroundDetails.do?contractCode=NM&parkId=430032 campsiteDetails (Yucca/Zia/Logan Park 'Electricity Hookup' 30 or 50 with 'Water Hookup: Y'; no site lists a sewer hookup) + EMNRD ('Yucca-11- 50 Amp', 'All sites have water and electric'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 155,
+    "max_rig_ft": 70,
+    "pull_through": true
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/ute-lake/r/campgroundDetails.do?contractCode=NM&parkId=430032 campsiteDetails (124 public reservable sites, host sites excluded; Logan Park Max Vehicle Length up to 70; Yucca 'This is a PULL-THROUGH') + EMNRD (31 non-reservation sites), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "dump": true,
+    "vault_toilets": true,
+    "potable_water": true
+   },
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/ute-lake-state-park/ ('RV Dump Station', 'Showers', 'Vault Toilets', 'water nearby'), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 15,
+    "nightly_high": 35,
+    "currency": "USD",
+    "nonresident": {
+     "type": "surcharge",
+     "amount": 5,
+     "per": "night",
+     "applies_to": "base"
+    },
+    "surcharges": {
+     "weekend": 0,
+     "electric": 10,
+     "water": 5
+    },
+    "checked": "2026",
+    "note": "For New Mexico residents: Roadrunner, New Cottonwood and Eagle Point sites without hookups $15 a night; water and electric (Yucca, Zia, Logan Park) $30; non-residents pay $5 more. The primitive shore areas (South Side, Mine Canyon, Rogers Park) are $10."
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/ute-lake/r/campgroundDetails.do?contractCode=NM&parkId=430032 quotes for 5/18/2027 (Roadrunner/New Cottonwood/Eagle Point $15/$20; Yucca/Zia/Logan Park $30/$35; primitive areas $10/$15) + state:NM schedule, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "State park on Ute Lake, the Canadian River reservoir at Logan. The pin is the main area: Yucca's long paved pull-through rows (electric) and Zia (electric), with Roadrunner and New Cottonwood (no hookups) beside them; Yucca's south row looks across the loop road and open ground to the lake. Logan Park (electric) and Eagle Point are about 3.5 km northwest near the Logan marina, and smaller first-come areas (Old Cottonwood, Oldham, Beaver Cove, Ute Creek Overlook) are spread around the shore. Windy Point has been closed since 2021. Zia, Roadrunner, Eagle Point and Ute Creek Overlook close for the winter (October 1, 2026 - March 30, 2027); Yucca stays open. --Claude",
+ "summary": "EMNRD page + alerts + all 131 RA units read: 124 public reservable sites + 31 first-come = 155 (was 146); 30/50 A + water, no sewer; $15-$35 (high was 15); pull-through Yucca; lakeview KEPT with new evidence (Yucca Y01-Y15 'Lakeview', ~120-150 m across a road); pin OK; Logan Park/Eagle Point split candidate 3.5 km NW.",
+ "flags": [
+  "WATERFRONT: stored 'lakeview' KEPT; evidence should be replaced (the stored line names a 'main developed loop ~140m N of a Ute Lake cove' without sites). Proposed: 'RA site descriptions Y01-Y15 \"Lake 75 yards ... Lakeview\" + Esri/RA GIS + 3DEP 2026-12-01: Yucca south row (Y15 35.35467,-103.44651, 1158.3 m) ~120-150 m from the lake (lidar water 1153.9 m = 3,785.8 ft, near full: EMNRD boating board 3,785.78 ft on 11/23/2026) across the loop road and open brush -> lakeview; New Cottonwood behind a tree/reed belt, Logan Park 300 m+ from water'. RA tags every Zia, Roadrunner, Logan Park and Eagle Point site 'Lakefront' (Proximity to Water) - loose: Zia and Roadrunner are 250-450 m from the water on imagery. No published full-pool elevation found; I used the lidar water surface and the current near-full level.",
+  "SPLIT CANDIDATE: Logan Park (23 public W+E sites + host, 30/50 A, Max Vehicle Length 25-70, centroid 35.36624,-103.48753) and Eagle Point (5 dry sites, centroid 35.36700,-103.49070) sit ~3.5 km NW of the pin's main area (Yucca 45 public / Zia 24 / Roadrunner 20 / New Cottonwood 7, centroid ~35.3555,-103.4505), on their own road off NM-540 by the Logan marina; same RA parkId 430032 (no separate facility). Under the 'separate when the agency treats them as separate' ruling they share one EMNRD page and one RA park, so I kept one entry; report for the reviewer.",
+  "SITES: count 146 -> 155 (124 public reservable: Yucca 45, Zia 24, Logan Park 23, Roadrunner 20, New Cottonwood 7, Eagle Point 5; plus 31 first-come: Old Cottonwood 10, Oldham Circle 10, Beaver Cove 5, Oldham Overlook 4, Ute Creek Overlook 2). max_rig_ft 70 kept (Logan Park's posted 70); Yucca's catalog lengths 155-181 ft are pad dimensions ('12X140'), left out.",
+  "FEES: nightly_high 15 -> 35 (non-resident water + electric). Stored per-entry reservation_fee 3.5 duplicates the state:NM row (not touched).",
+  "SEASON (manual year_round, not touched): RA 'Status: Open year round.' confirms it for Yucca; Zia, Roadrunner, Eagle Point and Ute Creek Overlook have a posted winter closure Oct 1 2026 - Mar 30 2027 (now in the note). The stored season.note ('Reservable May 15 - Sep 15; first-come (walk-in) the rest of the year') follows RA's season schedule, but RA quotes reservable prices outside that span (6-month window) - reviewer may want to revisit.",
+  "STATUS: Windy Point (named in the old note) closed since 4/15/2021 per the EMNRD closure board; not a site area this entry counts.",
+  "Phone 575-487-2284 confirmed (EMNRD page and alerts board)."
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": 7945,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/storrie-lake-state-park/ (plain curl, 2026-12-01): 'Park Elevation 6,607 ft'; 'October 1 – March 31: Gate 7 AM-5 PM'; 'Campground Facilities: 4 Developed Campgrounds 35 Developed Campsites: 23 W/ E Sites (30 amp) Water in Campground Primitive Camping: Beach Camping Boat-in Camping Comfort Stations (6:30 am- 9:00 pm): Showers (Seasonally closed from Oct 1 – Mar 31) Vault Toilets ... RV Dump Station'; 'Highway 518, Mile Marker 3.5 Las Vegas, NM 87701 505-525-4151'",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Closure/Index, Announcement/Index, Restriction/Index, BoatingCondition/Index (2026-12-01): Storrie Lake (505) 425-7278 'Dump Station closed for repairs from 9/28/26' (9/28/2026 - ongoing); 'Water lines throughout the park will be shut down to prevent freezing; One hydrant near the comfort station will remain open' (9/18/2026 - 4/1/2027); 'Camping is available by reservation. Primitive Camping is available on a first come first serve basis' (1/22/2024 - ongoing); Stage II fire restrictions (3/17/2026 - ongoing); 'Excellent - Elevation 6,599.000; Surface Acres 1,077.700; Volume 21,610.000 Last Updated 11/23/2026'",
+  "https://newmexicostateparks.reserveamerica.com/camping/storrie-lake/r/campgroundDetails.do?contractCode=NM&parkId=430030 + campsiteDetails for all 28 listed units, arvdate 5/18/2027 (curl with a cookie jar, 2026-12-01): 'Status: Open year round.'; South Loop electric 1-S..15-S (odd) 'Electricity Hookup: 30', water, 'Max Vehicle Length: 40', 'LEVEL GRAVEL PAD 16X100 ... 30 AMP ELECTRICAL SERVICE, WATER AND ELECTRICAL HOOK-[UP]', $30/$35; South Loop non-electric 1-S/17-S/19-S and 2S..14S water at site, $20/$25 (2 of the even sites 30 A, $30/$35); West Loop 41W-45W no hookups, 30-40 ft, $15/$20, 'Site View Type: Lake'; River sites 46R-49R 30 A + water, 'Maximum Equipment Length: 26 ft trailer limit', $30/$35; no site lists sewer; 'One camper unit per site only.'",
+  "Esri World Imagery with the RA GIS points plotted (tools/satpts.py, 500 m half-width at 35.6555,-105.2355) + 3DEP EPQS transects (2026-12-01): lidar water 2007.7 m (6,587 ft, a low stage); at the 11/23/2026 'Excellent' level of 6,599.0 ft (2011.4 m) the shoreline falls ~x 2011.2-2012.3 m on the open flat; West Loop 44W 2013.3 m / 45W 2014.1 m sit ~100-110 m east of that line across the open shore flat (vehicle tracks, primitive beach camping); South Loop (12S 2013.7 m) ~165 m from it behind the park road; River sites ~250 m+ south of the water"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "reserveamerica",
+    "fcfs": "some_sites"
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/storrie-lake/r/campgroundDetails.do?contractCode=NM&parkId=430030 (25 campsites quote for 5/18/2027) + https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Announcement/Index ('Camping is available by reservation. Primitive Camping is available on a first come first serve basis'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": true,
+    "sewer": false
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/storrie-lake/r/campgroundDetails.do?contractCode=NM&parkId=430030 campsiteDetails ('Electricity Hookup: 30', 'WATER AND ELECTRICAL HOOK-UP'; no site lists sewer) + https://www.emnrd.nm.gov/spd/find-a-park/storrie-lake-state-park/ ('23 W/ E Sites (30 amp)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 35,
+    "max_rig_ft": 40
+   },
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/storrie-lake-state-park/ ('35 Developed Campsites') + https://newmexicostateparks.reserveamerica.com/camping/storrie-lake/r/campgroundDetails.do?contractCode=NM&parkId=430030 (South Loop and West Loop 'Max Vehicle Length: 40'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "vault_toilets": true,
+    "dump": true,
+    "potable_water": true
+   },
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/storrie-lake-state-park/ ('Showers (Seasonally closed from Oct 1 – Mar 31)', 'Vault Toilets', 'RV Dump Station', 'Water in Campground'), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 15,
+    "nightly_high": 35,
+    "currency": "USD",
+    "nonresident": {
+     "type": "surcharge",
+     "amount": 5,
+     "per": "night",
+     "applies_to": "base"
+    },
+    "surcharges": {
+     "weekend": 0,
+     "electric": 10,
+     "water": 5
+    },
+    "checked": "2026",
+    "note": "For New Mexico residents: West Loop sites without hookups $15 a night, water-only South Loop sites $20, water and electric $30; non-residents pay $5 more."
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/storrie-lake/r/campgroundDetails.do?contractCode=NM&parkId=430030 quotes for 5/18/2027 (41W-45W $15/$20; 2S, 17-S $20/$25; 5-S, 47R $30/$35), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "State park on the west shore of Storrie Lake, an irrigation reservoir just north of Las Vegas. The developed sites are long gravel pads in the South Loop (most with water and electric), the small West Loop (no hookups) and four electric River sites by the Gallinas River at the south end (26-ft trailer limit); between the loops and the water lies the open shore flat used for first-come primitive beach camping. From October 1 to March 31 the gate is open only 7 a.m. to 5 p.m., the water lines are shut off except one hydrant by the comfort station, and the showers close; the dump station has been closed for repairs since September 28, 2026. --Claude",
+ "summary": "EMNRD page + alerts + all 28 RA units read: 35 sites (was 45), 30 A + water, max 40 ft, $15-$35 (was 20-20); lakefront -> lakeview RECOMMENDED (developed pads 100-165 m from the 6,599-ft shoreline across the beach-camping flat); pin on the shore flat ~290 m from South Loop; phone empty -> 505-425-7278.",
+ "flags": [
+  "WATERFRONT DOWNGRADE RECOMMENDED: stored 'lakefront' rests on 'multiple RVs parked directly at the waterline on open dirt/grass shore apron (primitive west-shore beach camping)' - the first-come primitive area on the reservoir flat, not a developed pad. Measured from the RA site points (Esri + 3DEP, 2026-12-01) against the EMNRD boating board's 6,599.0 ft (2011.4 m, 'Excellent', 11/23/2026 - the highest stage I could source; no published full-pool figure found): West Loop 41W-45W (e.g. 44W 35.65840,-105.23309, 2013.3 m) ~100-110 m from the shoreline across the open flat that the primitive campers use; South Loop (12S 35.65541,-105.23183, 2013.7 m) ~165 m behind the park road; River sites 250 m+ away. RA tags West Loop, South loop and River sites 'Site View Type: Lake'. Per 'measure from the developed pads to the high-water line' (p3-643) and default-down -> lakeview. Proposed evidence: 'RA GIS + Esri + 3DEP 2026-12-01: West Loop 41W-45W ~100-110 m and South Loop ~165 m from the 6,599-ft shoreline (EMNRD 11/23/2026) across the open primitive beach-camping flat (a used strip) -> lakeview; RA View Type Lake'. If the reviewer counts the agency's designated primitive 'Beach Camping' on the flat as RV sites, lakefront could stand on that area alone (dirt/grass, not loose sand).",
+  "PIN: stored 35.65650,-105.23400 sits on the open shore flat (3DEP ~2012 m, about 1 m above the 6,599-ft level), ~120 m W of the West Loop and ~290 m NW of the South Loop. Move to the South Loop centroid 35.65480,-105.23160 (16 of the 25 RA sites), or the South+West centroid 35.6561,-105.2320 if preferred.",
+  "PHONE: empty -> 505-425-7278 (EMNRD alerts boards). The park page's 'ADDRESS & PHONE' shows 505-525-4151 - looks like a typo (no other source uses it); call to confirm.",
+  "SITES: count 45 -> 35 (EMNRD '35 Developed Campsites'; RA lists 25 now: South Loop 16, West Loop 5, River 4 - the 9 'North Campground' sites in the 2026-10-12 read are no longer listed). EMNRD says 23 W/E sites; RA shows 13 with electric (South 9, River 4). River sites carry 'Maximum Equipment Length: 26 ft trailer limit' (a 23-ft rig fits).",
+  "FEES: low 20 -> 15 (West Loop no-hookup sites, 30-40 ft); high 20 -> 35 (non-resident W+E). Stored per-entry reservation_fee 3.5 duplicates the state:NM row (not touched).",
+  "STATUS: open; dump station closed for repairs since 9/28/2026 (temporary, in the note); winter water shut-off and showers closed Oct 1 - Mar 31; Stage II fire restrictions. Season year_round (manual) consistent with RA 'Status: Open year round.'"
+ ]
+}

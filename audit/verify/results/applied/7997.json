@@ -1,0 +1,68 @@
+{
+ "id": 7997,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233649 (2026-12-01): 'TETILLA PEAK'; phone 505-465-0274; 'The campground consists of two loops. Cholla Loop includes 36 individual campsites, each with an electric hookup, table and grill. All electric campsites have shelters, and water spigots are located throughout the campground. This loop also provides a dump station and large restroom and shower building . A partially paved road winds through Coyote Loop, which has 10 sites ... There are no electric hookups'; 'Cochiti Lake sits at 5,343ft in elevation'; 'within the boundaries of the Pueblo de Cochiti Indian Reservation'; 'follow the paved road into the recreation area'; notice 'A campground attendant may not be available. Please contact a Park Ranger @ 505-465-0307'; rule maxStay 14 nights 'Rolling 30 Days'",
+  "https://www.recreation.gov/api/camps/campgrounds/233649/rates (2026-12-01): Peak Season 2027-04-15 to 2027-10-14 'COYO-STANDARD NONELECTRIC': 15, 'STANDARD ELECTRIC': 20 (same 2026 and 2028)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A233649 (tools/catx.py, 2026-12-01): 45 sites; CHOL 1-39: 32 STANDARD ELECTRIC permitting RV/Tent/Trailer + 37/38/39 tent-only, 'Electricity Hookup' 30 or 50 (50 on 11), 'Water Hookup: Y' on 26, Max Vehicle Length 24-50; COYO 040-051: 9 tent-only + 048 RV/Trailer 25 ft; no sewer; availability (tools/rgmon.py): no inventory for Dec 2026 or Mar 2027, 'Available' from 2027-04-15, October 2027 NYR",
+  "Esri World Imagery with the rec.gov site points (tools/satpts.py, 600 m half-width) + 3DEP EPQS profile (2026-12-01): Cholla west edge (site 37 35.64687,-106.30926, 1693 m) on a juniper bench; ground falls steadily 1693 -> 1676 -> 1655 -> 1640 m to the lake (1629.0 m = 5,344 ft, the 5,343-ft pool rec.gov states) ~250-300 m west, no rise between; site centroid 35.64611,-106.30811 (~60 m from the pin)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "max_stay_nights": 14
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233649 (45 reservable sites; maxStay 14 nights in a rolling 30 days), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": false
+   },
+   "source": "rec.gov campsite catalog 233649 ('Electricity Hookup: 50' on 11 Cholla sites; 'Water Hookup: Y' on 26; no sewer), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 45,
+    "max_rig_ft": 50
+   },
+   "source": "rec.gov campsite catalog 233649 (45 sites: Cholla 35, Coyote 10; Max Vehicle Length to 50), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "dump": true,
+    "potable_water": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233649 ('a dump station and large restroom and shower building'; 'water spigots are located throughout'), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 15,
+    "nightly_high": 20,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Electric sites $20 a night; Coyote Loop sites without hookups $15 (only site 048 takes an RV, 25 ft)."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233649/rates (Peak Season 2026-04-15 to 2026-10-14 and 2027-04-15 to 2027-10-14: COYO-STANDARD NONELECTRIC 15, STANDARD ELECTRIC 20), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers campground on the east side of Cochiti Lake, on Pueblo de Cochiti land, on a juniper bench about 60 m above the water. Cholla Loop holds the electric sites with shelters; its west-edge sites (13, 15, 16, 34, 35) look down an open slope to the lake about 250-300 m away. Coyote Loop's sites are nearly all tent-only. Campers have reported the paved access road off NM-16 as potholed. --Claude",
+ "summary": "rec.gov campground + rates + 45-site catalog read: 45 sites (was 46), 50 A + water, no sewer, max 50 ft, $15-$20 confirmed, 14-night max; lakeview KEPT with named sites (Cholla 13/15/16/34/35 ~250-300 m, ~60 m above the 5,343-ft pool); pin OK; season not written (calendar only from 04-15).",
+ "flags": [
+  "WATERFRONT: stored 'lakeview' KEPT; evidence should be replaced (the stored line gives no sites). Proposed: 'rec.gov site points + Esri + 3DEP 2026-12-01: Cholla west-edge RV sites 13, 15, 16, 34, 35 (e.g. 35 at ~1693 m) look down a steady open juniper slope (1693 -> 1640 m, no rise) to Cochiti Lake (1629 m = the 5,343-ft pool rec.gov gives) ~250-300 m W -> lakeview; no site on the water'. Tent-only 37-39 are on the same edge.",
+  "SEASON (not written): rec.gov shows no inventory for December 2026 or March 2027 and 'Available' from 2027-04-15; rate seasons run 04-15 to 10-14 every year. No statement says when the campground itself closes; the Albuquerque District's Cochiti Lake page (spa.usace.army.mil) answered 403 and the Wayback Machine was 'Temporarily Offline', so it stayed unread. Reviewer may want season 04-15..10-14 once a USACE page confirms.",
+  "FEES: only one non-electric site (COYO 048, 25 ft) permits an RV; the other Coyote sites are tent-only - so $15 rests on that one site, $20 is the electric rate for the rest.",
+  "SITES: count 46 -> 45 (catalog: Cholla 35 with electric, 3 of them tent-only; Coyote 10, 9 tent-only); rec.gov's own description still says 36 + 10.",
+  "OWNERSHIP: federal:usace confirmed (recreation.gov Corps facility); the recreation area lies within the Pueblo de Cochiti reservation per rec.gov - no tribal permit is mentioned.",
+  "Phone 505-465-0274 confirmed (rec.gov); rec.gov also gives a Park Ranger line 505-465-0307 for when no attendant is on site. The pothole remark in the note is from earlier camper reports, not an official page - kept as a camper report."
+ ]
+}

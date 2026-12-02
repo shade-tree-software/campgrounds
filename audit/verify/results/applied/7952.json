@@ -1,0 +1,67 @@
+{
+ "id": 7952,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/pancho-villa-state-park/ (plain curl, 2026-12-01): 'a large campground with RV utility hookups, primitive tent camping'; 'We offer seven sites for first-come first-serve at the South Loop of the park.'; 'Developed Campsites: (Reservation Only) 30 Electric Campsites (30 amp) 5 Electric Campsites (50 amp) 6 Non-Electric Campsites Water in Campground RV Dump Station First Come, First Serve (South Loop) 19 Electrical Sites o No Primitive Camping Available'; 'Restrooms: Comfort Stations Showers Flush Toilets'; 'CAMPGROUNDS North and South Campground Loop Open Year Round'; '400 West Highway 9 Columbus, NM 88029 575-531-2711'; 'Park Elevation 4,073 ft'",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Closure/Index (2026-12-01): Pancho Villa (575) 531-2711 'Both comfort stations and the park dump station are CLOSED until further notice due to a septic issue;' (12/6/2022 - ongoing); 'Playground is closed until further notice' (2/24/2021 - ongoing); https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Announcement/Index: 'Starting January 1st, 2025, all campsites in the park will be available on a “first come, first served” basis due to ongoing construction. Reservations WILL NOT be accepted starting January 1st, 2025.' (10/11/2024 - ongoing)",
+  "https://newmexicostateparks.reserveamerica.com/camping/pancho-villa/r/campgroundDetails.do?contractCode=NM&parkId=430022 + campsiteDetails for all 63 listed sites, arvdate 5/18/2027 (curl with a cookie jar, 2026-12-01): 'Status: Open year round.'; North Loop NL-01..NL-25 'Electricity Hookup: 30', 'Water Hookup: Y', Max Vehicle Length 20-50 (50 on five, NL-05 20); South Loop SL-26..SL-65: 28 at 30 A, SL-31/32/51/64/65 at 50 A, SL-58..SL-62 water only (20-30 ft), all 'Water Hookup: Y'; 'Sewer Hookup: Y' only on NL-24, NL-25, SL-57 (none priced); quotes Residents $30 / Non-Residents $35 (water + electric, 18 North + 14 South sites), $20/$25 (SL-58..62 water only); NL-01..05, NL-24/25 and 19 South Loop sites 'No pricing information available'"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "reserveamerica",
+    "fcfs": "some_sites"
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/pancho-villa/r/campgroundDetails.do?contractCode=NM&parkId=430022 (37 sites quote a price for 5/18/2027) + https://www.emnrd.nm.gov/spd/find-a-park/pancho-villa-state-park/ ('Developed Campsites: (Reservation Only)'; 'First Come, First Serve (South Loop) 19 Electrical Sites'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/pancho-villa/r/campgroundDetails.do?contractCode=NM&parkId=430022 campsiteDetails (SL-31/32/51/64/65 'Electricity Hookup: 50'; 'Water Hookup: Y' on all 63) + EMNRD ('5 Electric Campsites (50 amp)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 63,
+    "max_rig_ft": 50
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/pancho-villa/r/campgroundDetails.do?contractCode=NM&parkId=430022 campsiteDetails (North Loop 25 + South Loop 38; Max Vehicle Length up to 50), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 20,
+    "nightly_high": 35,
+    "currency": "USD",
+    "nonresident": {
+     "type": "surcharge",
+     "amount": 5,
+     "per": "night",
+     "applies_to": "base"
+    },
+    "surcharges": {
+     "weekend": 0,
+     "electric": 10
+    },
+    "checked": "2026",
+    "note": "For New Mexico residents: water-only sites (South Loop 58-62) $20 a night, water and electric $30; non-residents pay $5 more. Every site has water."
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/pancho-villa/r/campgroundDetails.do?contractCode=NM&parkId=430022 quotes for 5/18/2027 (SL-58 $20/$25; NL and SL electric $30/$35), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Historical state park at Columbus, about 3 miles north of the Palomas border crossing, on the site of the 1916 raid and Camp Furlong. Two loops of level gravel pads, most with shelters, water and electric. EMNRD's closure board has listed both comfort stations and the dump station as closed for a septic problem since December 2022, and an October 2024 notice says all sites became first-come from January 2025, though ReserveAmerica still sold sites in both loops on 2026-12-01; call the park to confirm what is open and how to book. --Claude",
+ "summary": "EMNRD page + alerts + all 63 RA sites read: 63 sites (was 79), 30/50 A + water everywhere, no public sewer; $20-$35 (was 20-20; sewer surcharge dropped); reservable (37 priced) + 19 FCFS; comfort stations/dump closed since 2022 and a 2025 'all first-come' notice conflict - in the note and flags.",
+ "flags": [
+  "BOOKING CONFLICT: EMNRD Announcement board (posted 10/11/2024, still 'ongoing'): 'Starting January 1st, 2025, all campsites in the park will be available on a “first come, first served” basis due to ongoing construction. Reservations WILL NOT be accepted starting January 1st, 2025.' But the park page says 'Developed Campsites: (Reservation Only)' with 19 first-come South Loop sites, and RA quotes 37 sites for 5/18/2027. Wrote reservable/some_sites (RA live); note tells the reader to call 575-531-2711.",
+  "FACILITIES CONFLICT (not changed): the park page lists 'Comfort Stations Showers Flush Toilets' and 'RV Dump Station', but the closure board has said since 12/6/2022: 'Both comfort stations and the park dump station are CLOSED until further notice due to a septic issue'. Stored showers/dump true left in place; the closure is in the note. Reviewer may prefer to clear them.",
+  "SITES: count 79 -> 63 (RA lists NL-01..25 and SL-26..65; EMNRD's own split 30 + 5 + 6 reserved + 19 first-come = 60). max_rig_ft 50 confirmed; NL-05 and SL-59..61 are 20 ft.",
+  "FEES: low 20 kept (cheapest a 23-ft rig fits = SL-58/62 water-only, 30 ft, $20; SL-59..61 are 20 ft); high 20 -> 35 (non-resident water + electric). Stored surcharge sewer 5 dropped: only NL-24/25 and SL-57 list sewer and none is sold (likely host/staff sites); 'full hookups $35' removed from fees.note. Stored per-entry reservation_fee 3.5 duplicates the state:NM row (not touched).",
+  "Season year_round (manual) confirmed: EMNRD 'North and South Campground Loop Open Year Round', RA 'Status: Open year round.'",
+  "Phone 575-531-2711 confirmed. Pin 31.82400,-107.64100 is within ~70 m of the two loops' centroid (31.8236,-107.6406) - OK."
+ ]
+}

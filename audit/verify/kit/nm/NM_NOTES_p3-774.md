@@ -1,0 +1,12 @@
+# NM_NOTES p3-774
+- 7940 Ute Lake: done (155 sites, 5-35, lakeview kept Yucca Y01-15, Logan Park split cand)
+- 7966 Coyote Creek: done (38 sites, only 4 online, creekside kept North Meadow, sewer false, dump cleared)
+- 7960 Hyde: done (50 sites, 7 E 30A, 5-30, season yr-round+note, phone)
+- 7952 Pancho Villa: done (63 sites, 20-35, booking conflict 2025 FCFS notice, comfort/dump closed since 2022)
+- 7945 Storrie: done (35 sites, 15-35, lakefront->lakeview rec, pin 290 m, phone 505-425-7278)
+- 7997 Tetilla: done (45 sites, 15-20, lakeview kept 13/15/16/34/35, season unread)
+- 7990 Gallo: done (26 sites, 35 ft, status temp closed north road, phone)
+- 8119 White Rock: done (Wayback, 16 sites 0, lead Main Gate Park RV Park)
+- 8098 Willow Springs: done (40-45, cleared 65ft/pt/yr, pin ~240m, G 4.4/249)
+- 8123 Weathers: done (no rate, long-stay borderline, not waterfront kept ~600m, G 4.8/44)
+- 8094 Valley View: NO RESULT (operator site 403/timeouts curl+headless; Wayback 2021 stale). apply dry run clean.

@@ -1,0 +1,80 @@
+{
+ "id": 7966,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/coyote-creek-state-park/ (plain curl, 2026-12-01): 'nestled in the Sangre de Cristo Mountains along a meandering stream'; 'Park Elevation 7,667 ft'; 'Online Reservation Sites : 11 W + E Sites (30 amp) 5 W+ E Sites with lean to shelter (50 amp) 1 W+ E sites with lean to shelter (50 amp) ADA Site 3 W+ E sites with lean to shelter (30 amp) 1 W+E Sites with lean to shelter (30 amp) ADA Site 4 developed non-electric sites with water nearby and a lean to shelter 9 developed non-electric sites with water nearby 4 Cabins 1 ADA Cabin River Group Shelter with 4 Electric RV sites'; 'Non-Reservation Sites: 5 Developed Sites with Water nearby'; 'Restrooms with water Showers' (no dump station listed)",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Announcement/Index (2026-12-01): Coyote Creek 575-387-2328 'Water System Transition. Coyote Creek may experience times without potable water ...' (2/27/2024 - ongoing); 'Construction ongoing throughout Coyote Creek State Park to create new camping areas and renovate existing campsites and facilities.' (12/8/2023 - ongoing); Restriction/Index: Stage I fire restrictions (10/5/2026 - ongoing); Closure/Index: nothing for Coyote Creek",
+  "https://newmexicostateparks.reserveamerica.com/camping/coyote-creek/r/campgroundDetails.do?contractCode=NM&parkId=430009 + campsiteDetails for all 44 listed units, arvdate 5/18/2027 (curl with a cookie jar, 2026-12-01): 'Status: Open year round.'; Aserradero Sawmill Loop 01 ADA/02/04/07 'Electricity Hookup: 20/30/50', 'Water Hookup: Y', 'Max Vehicle Length: 40', 'Lean To/Shelter: Y', Residents $30 / Non-Residents $35; NORTH MEADOW ELECTRIC LOOP 1E-10E 'Electricity Hookup: 30', water, length 35, '30 AMP ELECTRICAL SERVICE ... SITE IS LEVEL WITH GRASS AND GRAVEL SURFACE'; North End 11-20, T-3, T-4 (5 with 30 A); South End 21, 22, 24, O1-O6 'RV Site, Trailer Site', E1-E5 'This site is tent only', 21 length 18; every site except the four Aserradero ones 'No pricing information available' (the 2026-10-12 read: 'Not available online.'); no site lists a sewer hookup; alert 'Seasonal closure of Main Comfort Station and water lines from October 31, 2026, through March 15, 2027.'; cabins $150",
+  "Esri World Imagery with the RA GIS points plotted (tools/satpts.py at 330, 120 and 110 m half-widths, 2026-12-01): North Meadow 1E-10E (1E 36.1782,-105.2331) in a line on open meadow grass ~40-50 m west of the creek channel, nothing between, a footbridge to the group shelter at 5E; South End O1-O6 ~40-50 m from the creek but with the campground road and brush between; Aserradero loop in the trees ~250 m west; creek a few metres wide; site centroid 36.17557,-105.23305 (~130 m from the pin)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "reserveamerica",
+    "fcfs": "some_sites"
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/coyote-creek/r/campgroundDetails.do?contractCode=NM&parkId=430009 (Aserradero 01/02/04/07 quote a price for 5/18/2027; the other 34 campsites 'No pricing information available' / 'Not available online'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": false
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/coyote-creek/r/campgroundDetails.do?contractCode=NM&parkId=430009 campsiteDetails (Aserradero 'Electricity Hookup: 20/30/50' + 'Water Hookup: Y'; North Meadow 30 A + water; no site lists sewer) + https://www.emnrd.nm.gov/spd/find-a-park/coyote-creek-state-park/ ('W+ E Sites with lean to shelter (50 amp)'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 38,
+    "max_rig_ft": 40
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/coyote-creek/r/campgroundDetails.do?contractCode=NM&parkId=430009 campsiteDetails (38 campsites: Aserradero 4, North Meadow 10, North End 10, South End 14 incl. 5 tent-only; cabins and group shelter excluded; Max Vehicle Length 40 Aserradero, 35 North Meadow), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "dump": null
+   },
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/coyote-creek-state-park/ ('Restrooms with water', 'Showers'; no dump station in the amenity list, where other NM park pages list 'RV Dump Station'), read 2026-12-01",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 15,
+    "nightly_high": 35,
+    "currency": "USD",
+    "nonresident": {
+     "type": "surcharge",
+     "amount": 5,
+     "per": "night",
+     "applies_to": "base"
+    },
+    "surcharges": {
+     "weekend": 0,
+     "electric": 10,
+     "water": 5
+    },
+    "checked": "2026",
+    "note": "For New Mexico residents: developed sites without hookups $15 a night (first-come), water and electric $30 (the Aserradero lean-to sites quote this online); non-residents pay $5 more. Cabins are $150."
+   },
+   "source": "https://newmexicostateparks.reserveamerica.com/camping/coyote-creek/r/campgroundDetails.do?contractCode=NM&parkId=430009 quotes for 5/18/2027 (Aserradero $30/$35, cabins $150) + state:NM schedule for the first-come developed sites, read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "State park in a narrow meadow valley along Coyote Creek in the Sangre de Cristos. The North Meadow electric sites (1E-10E) sit in a row on open grass about 40-50 m from the creek; the new Aserradero Sawmill loop of lean-to sites and cabins is up in the trees to the west. Only the four Aserradero lean-to sites were bookable online on 2026-12-01; the other campsites were first-come. Construction to add and renovate campsites has been under way since December 2023, and the park warns that a water-system changeover may leave it without potable water at times (posted since February 2024). The main comfort station and water lines close for the winter (October 31, 2026 - March 15, 2027). --Claude",
+ "summary": "EMNRD page + alerts + all 44 RA units read: 38 campsites, only 4 (Aserradero W+E lean-tos) online, rest FCFS; 50 A + water, sewer true->false; max 40 ft; $15-$35 (high was 15); creekside KEPT (North Meadow 1E-10E ~40-50 m over open meadow); dump cleared (not listed); pin OK (~130 m).",
+ "flags": [
+  "WATERFRONT: stored 'creekside' KEPT; evidence should be replaced (the stored 'pads/shelters within ~10-25m of Coyote Creek along the road' is not what the site points show). Proposed: 'RA GIS + Esri 2026-12-01: North Meadow electric sites 1E-10E (1E 36.1782,-105.2331) in a row on open meadow ~40-50 m W of Coyote Creek (a few m wide), nothing between, footbridge at 5E -> creekside; South End O1-O6 ~40-50 m but behind the campground road; RA Riverfront tags on 21 and tent-only E1-E5'.",
+  "HOOKUPS: sewer true -> false: no RA site lists a sewer hookup and EMNRD gives every hookup site as 'W + E'. The stored note's '5 new full-hookup lean-to sites' is not supported.",
+  "FACILITIES: dump true (derived from note prose) -> cleared: EMNRD's amenity list names restrooms and showers but no dump station. Reviewer may restore it if another source shows one.",
+  "SITES: count 38 confirmed from RA (Aserradero 4 W+E lean-to, North Meadow 10 E, North End 10, South End 14 incl. 5 tent-only). EMNRD's list (10 W+E lean-to, 4 non-electric lean-to, 9 developed, 11 W+E, 5 first-come = 39) runs ahead of RA, which still shows only 4 lean-to sites - construction since 12/2023. max_rig_ft 40 (Aserradero); South End 21 is listed 18 ft, the others have no length.",
+  "BOOKING: on RA only Aserradero 01 ADA, 02, 04, 07 are bookable; North Meadow, North End and South End all read 'No pricing information available' ('Not available online' on 2026-10-12), so most RV sites are first-come although EMNRD calls 11 W+E sites 'Online Reservation Sites'. Policy-row default (reservable, some sites FCFS) still fits.",
+  "STATUS: open; Stage I fire restrictions (10/5/2026 - ongoing); water-system transition and construction notices (posted 2024 and 2023, ongoing) put in the note. Season year_round (manual) consistent with RA 'Status: Open year round.'",
+  "FEES: nightly_high 15 -> 35 (non-resident water + electric). Stored per-entry reservation_fee 3.5 duplicates the state:NM row (not touched).",
+  "Phone 575-387-2328 confirmed (EMNRD alerts board)."
+ ]
+}
