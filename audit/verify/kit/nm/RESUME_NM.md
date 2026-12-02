@@ -27,7 +27,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15840. NEXT: NM queue DONE (p3-757..778). u-14 (8094) DONE. NEXT: NM lead 1, then 2..19, one agent each.
+Next id 15843. NEXT: NM queue DONE (p3-757..778). u-14 (8094) DONE. NEXT: NM lead 1, then 2..19, one agent each.
 
 Batches applied:
 - p3-757 (2026-12-01, first NM batch): 9 applied, 2 drops (7975 Dog Canyon no agency camping area; 8144 Angel Peak 'daily visitors as availability allows' at $50); 7976 riverfront->riverview; pins 8131 (760 m)/7996 (960 m)/8008; phones 8002/8008/7976/7996/7955; websites 8021/8139; lead 1 Golden Eagle RV.
@@ -67,3 +67,4 @@ Batches applied:
 - NM lead 10 (2026-12-01): blue-spruce-rv-grants SKIPPED (Google 3.9/218, RV Life 3/73; GS Park, $38.50-43.50). Next id 15836.
 - NM lead 11 (2026-12-01): sugarite-soda-pocket ADDED 15836 (state, 21 dry sites to 70 ft, $15-20, season 04-16..09-30). 7950 renamed (Lake Alice Campground), sites 14/40 ft, fees $25-35, temporarily_closed (restroom construction, no date). Next id 15837.
 - NM lead 12 (2026-12-02): heron-lake-south-shore ADDED 3 (Island View, Salmon Run, Brushy Point; state, $15-20, May-Sep, lakefront at full pool; 7947 sites 192->98, note trimmed; Island View + Salmon Run share an entrance - merge is a reversible call). Next id 15840.
+- NM lead 13 (2026-12-02): heron-lake-west-end ADDED 15840 La Laja (lakeview; one site on the water - reversible), 15841 Ponderosa (lakefront, May-Sep), 15842 Ridge Rock (lakefront, year-round); Piedra Cove skipped (1 site, 15 ft). 7947 renamed (Willow Creek and Blanco Campgrounds), 57 sites, season year-round with Blanco's closure noted. Next id 15843.
