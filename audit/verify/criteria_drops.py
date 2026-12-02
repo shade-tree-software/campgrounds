@@ -884,6 +884,9 @@ DROPS = {
     7751: ("2026-12-02", "long-stay park (tests 2 and 5: deeded-lot community, HOA rentals only)", "p3-790, read rockportoaksrv site 2026-12-02: 'the first Community-owned Deeded Luxury RV Park ... custom design your own deeded RV lot', 25 'Lots for Sale Or Rent', Phase V pre-sales; rentals only via the RV HOA email; no nightly rate or engine; site footer compromised (slot spam); Google 4.1 / 53"),
     7775: ("2026-12-02", "long-stay park (test 2: work crews, monthly payments, no rate)", "p3-790, read Sandy Pines site 2026-12-02: 'a favorite stop for pipeline crews, construction teams, linemen', rules 'Payments are due on the first of each month', no rate anywhere, 'Call to Book'; Google 5.0 / 6"),
     7762: ("2026-12-02", "no live web presence (private)", "p3-790, 2026-12-02: site is a placeholder ('Camping More later.', Reservation buttons link to '#'), no rate anywhere; Google listing has no rating, reviews or phone; only a phone and an RV Life $$ tier"),
+    7789: ("2026-12-02", "long-stay park (test 2: no rate, no booking; long-term reviews)", "p3-791, read shadyoaksshores.com 2026-12-02: no rate, site count or booking ('Contact us to schedule a time for a visit'); reviews 'not just visit but live!!', 'Best long term camp site on Toledo Bend!!', 'The owners of the camp do not let miss fits in'; Google 4.5 / 36"),
+    7805: ("2026-12-02", "no live web presence (private)", "p3-791, 2026-12-02: now 'Serenity Hills RV' (formerly Soliel du'Coeur); no operator site, the stored Passport America link redirects to PA's dashboard, Google lists it with no reviews; only RV Life's last $35"),
+    7818: ("2026-12-02", "no live web presence + long-stay (private)", "p3-791, 2026-12-02: Facebook page only (157 followers), no domain resolves; Google 4.2 / 12 with no phone or website; review 'the people that live here, like a community'"),
 }
 
 if __name__ == "__main__":
