@@ -872,6 +872,8 @@ DROPS = {
     7595: ("2026-12-02", "long-stay park (test 4: 3 of 108 sites short-stay)", "p3-785, read parkwith.us engine data 2026-12-02: only Sites 800, 802, 803 of 108 bookable short-stay; operator 'designed for safe, longer stays', 'long to mid-term RV living', 'Month-to-Month RV Spaces $650-$775/month + electricity'"),
     7598: ("2026-12-02", "long-stay park (test 2: monthly/seasonal contract only)", "p3-785, read kenedytxrvpark.com 2026-12-02: only rate is lease.pdf 'SEASONAL/MONTHLY SITE CONTRACT ... $450 for 30 amp/$500 for 50 amp'; rules 'RV Sites ... are for residential use only'; stored ~$25 nightly was Campendium's; payment page compromised (casino spam)"),
     7600: ("2026-12-02", "Google reviews under 4.0 (private)", "p3-785, 2026-12-02: Google 3.9 / 123 reviews (automatic private drop, no --AWH note); operator leads 'Long-Term & Contractor RV Park ... extended-stay community built for plant contractors'"),
+    7602: ("2026-12-02", "no live web presence (private)", "p3-786, 2026-12-02: Facebook page only ('newly built ... reservations please call'), Google 5.0 / 1 review, no website, no rate anywhere; a 4-5 pad lot"),
+    7608: ("2026-12-02", "over the US$50 price gate", "p3-786, Campspot capture 2026-10-13: cheapest RV type $55 (never available), then $58, cheapest bookable $60, plus a 3% convenience fee; operator 'Average Pricing: Daily $50-75'; no GS Park or member discount; nearest gateway Austin 51 km; Google 4.2 / 72 (no tiebreaker)"),
 }
 
 if __name__ == "__main__":

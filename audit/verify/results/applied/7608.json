@@ -1,0 +1,36 @@
+{
+  "id": 7608,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://lakefallingstarrvresort.com/ (operator, plain curl, read 2026-12-02): 'Lakeside Views Enjoy the beautiful views of Tinney Lake from anywhere in the park.'; 'Whether you're a snowbird escaping winter, a full-time Rver, or are just looking to get away for the weekend'; 'Swim in our heated pool, fish (catch and release) in our private lake, stroll on our walking path, and enjoy free laundry facilities, and wi-fi.'; 'a gated RV resort with a private fishing lake, swimming pool, hot tub, and large RV sites'; 7355 FM 713, Dale",
+    "https://lakefallingstarrvresort.com/ways-to-stay/ (operator, read 2026-12-02): 'All our RV Sites are pet-friendly and include both 30 & 50 amp hookups, water connection, and sewer hookups.'; 'Average Pricing: Daily $50-75 Weekly $249-311 Monthly $500-900 (plus Electric). Click the Check Availability buttons below to see pricing for your stay.'; 'Standard Site Fits vehicles up to 92' long'; 'Deluxe Site Fits vehicles up to 55' long'; 'Premium Site ... 87''; 'Luxury Site ... 91''",
+    "audit/price_research/campspot_tier_2026-10-13.jsonl (Campspot engine 'lakefallingstarrvpark', park_id 2750, read 2026-10-13; www.campspot.com refuses automated reads, so not re-read): one night, 2 adults, Oct 2026 / Jan 2027 / Jun 2027, Tuesday and Saturday alike - cheapest type 26945 base $55 (UNAVAILABLE every date), 32266 $58 (unavailable every date), cheapest AVAILABLE type 26942 $60; dearest $80; every quote adds 'Reservation Surcharge' $2 per stay and a 3% 'Convenience' surcharge (e.g. $55 -> $58.65)",
+    "python3 audit/price_research/gateways.py 29.856,-97.5049 (2026-12-02): 'none within 40 km; nearest: Austin 51 km; San Antonio 107 km'",
+    "Google Maps panel (headless browser, read 2026-12-02): 'Lake Falling Star RV Resort' 4.2 (72 reviews), 7355 FM713, Dale, phone +1 512-398-7827",
+    "Esri World_Imagery (2026-12-02) 600 m frame at 29.8560,-97.5045: two RV loops beside the office/pool; Tinney Lake lies north-west, drawn down with an exposed pale band; the nearest (west-loop) pads are ~110-150 m from the lake's grassy high-water edge across open pasture - no shoreline pads"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://lakefallingstarrvresort.com/ways-to-stay/ ('All our RV Sites ... include both 30 & 50 amp hookups, water connection, and sewer hookups.'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"max_rig_ft": 92},
+      "source": "https://lakefallingstarrvresort.com/ways-to-stay/ ('Standard Site Fits vehicles up to 92' long'), read 2026-12-02 - the stored 70 came from note prose; count 72 not on the operator page, left",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"laundry": true, "wifi": true},
+      "source": "https://lakefallingstarrvresort.com/ ('enjoy free laundry facilities, and wi-fi'), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "summary": "DROP CANDIDATE (price gate): Campspot (2026-10-13 read) cheapest RV type $55 + 3% convenience fee (never available; cheapest available $60), every season; operator 'Average Pricing: Daily $50-75'; no Good Sam, no gateway (Austin 51 km); Google 4.2/72. Hookups 50A FHU confirmed, max_rig 70 -> 92, laundry/wifi. Lakeview confirmed (lake ~110-150 m across open field). Fees left as stored.",
+  "flags": [
+    "DROP CANDIDATE - price gate: the cheapest RV night on the park's Campspot engine (read 2026-10-13, Oct 2026, Jan 2027 and Jun 2027, weekday and Saturday) is $55 base (type 26945 - unavailable on every date tested), then $58 (also never available), with the cheapest bookable type at $60; Campspot adds a mandatory 3% 'Convenience' fee per night ($55 -> $56.65 before the $2 per-stay surcharge). The operator's own page gives only 'Average Pricing: Daily $50-75'. Not a Good Sam Park (good_sam false), no operator member discount (the stored military flag is not a membership discount), gateways.py: none within 40 km (Austin 51 km). Google 4.2 (72) - mediocre, so no review tiebreaker. Fees left as stored (low 50 = the operator's average figure); if kept, nightly_low should be 55 per the engine.",
+    "LONG-STAY: the operator leads with 'a snowbird escaping winter, a full-time Rver, or ... the weekend'; weekly $249-311 and monthly $500-900 plus electric are posted. Campspot showed only 1-9 sites available per type even 7-8 months out (the two cheapest types never), which points to a large monthly/full-time share; not measured exactly. Test 2 passes (nightly engine).",
+    "WATERFRONT: lakeview confirmed - Tinney Lake (well over 5 acres) is in sight across open pasture ~110-150 m from the west-loop pads, measured to the grassy high-water edge, not the drawn-down water; operator 'views of Tinney Lake from anywhere in the park'. No shoreline pads.",
+    "BOOKING: Campspot engine slug is 'lakefallingstarrvpark' (https://www.campspot.com/book/lakefallingstarrvpark); stored platform campspot stands. PIN 29.85600,-97.50490 at the office between the two loops - no move. PHONE 512-398-7827 confirmed."
+  ]
+}
