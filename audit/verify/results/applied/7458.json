@@ -1,0 +1,52 @@
+{
+ "id": 7458,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.comanchecampground.com/ (operator, plain curl, read 2026-12-02): 'We have a 50/30/20 amp located at each site, extra parking storage for excess vehicles/utility trailers, and even offer free Wi-Fi throughout the campground.'; amenities 'Dump Station Full Hook-Ups ... Laundry Facilities ... Pull-Through Sites & RV Storage ... Water & Sewer Hookups Free Wi-FI'; 'Our Rates Daily : $40 Weekly : $150 Monthly : $330 (Metered electricity reading at registration with $100 deposit refunded upon checkout date). Passport America Members: $20 per night *Maximum of 3 nights for Passport America members.'; 'Located 12 Miles from Phillips/Conoco Plant in Borger, TX and 28 miles from Valero in Dumas, TX'; 'it’s truly the perfect place to spend a few days or a few months ... Call us today to check availability and to reserve your spot.'; 'located across the street from a grade school and a high school'",
+  "https://www.comanchecampground.com/reserve-your-spot (read 2026-12-02): a contact form only - no booking engine",
+  "Google Maps panel (headless browser, read 2026-12-02): 'Comanche Campground RV Park' 4.3 (63 reviews), 1 Dawson Dr, Stinnett, TX 79083, phone +1 806-570-9376, point 35.81823,-101.44915",
+  "RV LIFE Algolia park index (aggregator, read 2026-12-02): commercial, star 4, price_level 2, avg_rate 21",
+  "Esri World_Imagery 400 m frame centred 35.8187,-101.4500 (2026-12-02): one gravel lot of about 25 angled pull-through sites in four rows south of the school stadium, nearly all occupied; the stored pin is at the lot's entrance off the county road ~100 m west of its centre; in town, no lake or creek near (Lake Meredith lies well to the south-west)",
+  "python3 audit/price_research/gateways.py 35.8187,-101.4500 (2026-12-02): none within 40 km"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 40, "nightly_high": 40, "currency": "USD", "checked": "2026", "note": "$40 a night; weekly $150, monthly $330 plus metered electric ($100 deposit). Passport America $20 a night, three nights at most."},
+   "source": "https://www.comanchecampground.com/ ('Daily : $40 Weekly : $150 Monthly : $330 ...'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone"},
+   "source": "https://www.comanchecampground.com/ ('Call us today to check availability and to reserve your spot.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.comanchecampground.com/ ('20/30/50 AMP at Every Site', 'Full Hook-Ups', 'Water & Sewer Hookups'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": null, "max_rig_ft": null, "pull_through": true},
+   "source": "https://www.comanchecampground.com/ ('Pull-Through Sites & RV Storage'), read 2026-12-02; the derived count 40 and 60-ft length came from note prose (directory listings), the operator states neither and imagery shows about 25 sites - cleared",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"wifi": true, "laundry": true, "dump": true},
+   "source": "https://www.comanchecampground.com/ ('Free Wi-FI', 'Laundry Facilities', 'Dump Station'), read 2026-12-02",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"passport_america": true},
+   "source": "https://www.comanchecampground.com/ ('Passport America Members: $20 per night *Maximum of 3 nights'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Gravel RV lot of about 25 pull-through sites in Stinnett, across from the schools, 12 miles from the Borger refinery; it serves plant workers on weekly and monthly stays as well as overnight travellers, with RV storage on site. Lake Meredith National Recreation Area and Alibates Flint Quarries are nearby. --Claude",
+ "summary": "Operator site read: $40 daily / $150 weekly / $330 monthly, Passport America $20 (3 nights max); 20/30/50 A FHU, pull-through, WiFi, laundry, dump; phone booking (contact form, no engine). Google 4.3 (63). Fees reconfirmed; booking phone, hookups, facilities, discounts.passport_america written manual; derived sites count 40 / max 60 ft cleared (imagery ~25 sites); note rewritten. Not waterfront (in town).",
+ "flags": [
+  "LONG-STAY / WORKFORCE (passes, report): the operator leads with the refineries ('12 Miles from Phillips/Conoco Plant ... 28 miles from Valero') and prices to favour long stays (weekly $150 is about $21 a night against $40 daily; monthly $330), and imagery shows nearly every site occupied - but a nightly rate is posted and Passport America one-to-three-night stays are sold, so test 2 passes; nightly share unmeasured (no engine). No age rule. Google 4.3 from 63 reviews. Price gate passes ($40).",
+  "SITES: stored count 40 and max_rig_ft 60 (derived from note prose) have no operator source and imagery shows about 25 pull-through sites - cleared.",
+  "WATERFRONT: not waterfront confirmed - the park is in Stinnett town; Lake Meredith is not near, so no pool-elevation measurement applies.",
+  "PIN: stored 35.81870,-101.44999 is at the lot entrance ~100 m from the site rows - no move. Phone 806-570-9376 and website match."
+ ]
+}

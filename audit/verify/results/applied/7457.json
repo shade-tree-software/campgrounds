@@ -1,0 +1,44 @@
+{
+ "id": 7457,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.columbustxrvpark.com/ (operator, plain curl, read 2026-12-02): 'Our pull-through sites offer 50 and 30 amps hookups, fresh water, and sewage hookups. Whether you're an overnight guest, or staying for a week or month, our rates include electric, Spectrum cable TV, and fast, fiber optic 5G WI-FI.'; 'Contact us at (979) 732-6455 to inquire about rates and availability.'; 'Situated on more than 12 acres'; amenities 'Pull-Tru Sites Leveled, gravel Covered Lots ... Swimming Pool 30/50 Amp Electric ... One Mile From Colorado River Playground Pet Friendly Additional Vehicle Parking Water/Sewer Dump Station'; a testimonial on the page: 'The park is mostly residential it seems but had lots of spaces'",
+  "https://www.columbustxrvpark.com/our-rates (read 2026-12-02): 'we encourage you to give us a call at (979) 732-6455 so we can provide you with up-to-date pricing information. We offer daily, weekly, and monthly rates'; 'we have special monthly rates just for you ... we offer long-term camping options'; 'special discounts for Good Sam’s, first responders and veterans' - no figure posted",
+  "https://www.columbustxrvpark.com/faqs (read 2026-12-02): 'The discounts we offer are for our daily rates. We give a discount for Good Sam’s, first responders, and veterans'; 'There are no penalties for changing or canceling reservations since we take no money. You pay upon arrival.'; 'All rigs have to look nice and be self-contained (must have black and gray water tanks).'; 'As of now, there are no restrooms or laundry facilities due to a fire. We are in the process of building a new building.'",
+  "Google Maps panel (headless browser, read 2026-12-02): 'Columbus RV Park' 4.3 (188 reviews), 1011 New World Dr, Columbus, TX 78934, phone +1 979-732-6455, website columbustxrvpark.com",
+  "RV LIFE Algolia park index (aggregator, read 2026-12-02): commercial, star 4, price_level 2, avg_rate 27",
+  "Esri World_Imagery 400 m frame centred on the stored pin 29.68684,-96.53906 (2026-12-02): pin at the office/pool building; roughly 100 gravel sites in loops and pull-through rows, most occupied (several pull-through rows on the north-east side empty); no water near the sites",
+  "python3 audit/price_research/gateways.py 29.6868,-96.5390 (2026-12-02): none within 40 km (Houston 113 km)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "phone", "note": "Reservations by phone; nothing is taken up front, pay on arrival."},
+   "source": "https://www.columbustxrvpark.com/faqs ('There are no penalties for changing or canceling reservations since we take no money. You pay upon arrival.') + /our-rates ('give us a call'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.columbustxrvpark.com/ ('Our pull-through sites offer 50 and 30 amps hookups, fresh water, and sewage hookups'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://www.columbustxrvpark.com/ ('Pull-Tru Sites'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"wifi": true, "dump": true, "laundry": false, "showers": false, "flush_toilets": false,
+              "note": "No restrooms, showers or laundry since a fire; a new building is being built (FAQ read 2026-12-02)."},
+   "source": "https://www.columbustxrvpark.com/faqs ('As of now, there are no restrooms or laundry facilities due to a fire. We are in the process of building a new building.') + home page ('5G WiFi', 'Dump Station'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Former KOA on 12 acres just off I-10 in Columbus, with gravel pull-through and covered lots under pecan, peach and fig trees, a pool and playground, within walking distance of Walmart and H-E-B; the Colorado River is about a mile away. Many sites are long-stay. Rigs must be self-contained. No rates are posted; call for a nightly rate. --Claude",
+ "summary": "Operator site read: pull-through FHU 30/50 A, WiFi, dump; daily/weekly/monthly rates by phone only (none posted), pay on arrival; restrooms/laundry gone after a fire. Google 4.3 (188), RV LIFE 4 / $$. Booking phone, hookups, sites, facilities written manual (laundry derived true -> false; showers/toilets false with the fire note); note rewritten ('Reservable online' was wrong).",
+ "flags": [
+  "LONG-STAY (borderline, lean keep - reviewer decides): monthly 'long-term camping options' are marketed and the operator's own page quotes a guest: 'The park is mostly residential it seems but had lots of spaces'; imagery shows most of ~100 sites occupied. But the operator explicitly takes nightly guests ('Whether you're an overnight guest, or staying for a week or month'; daily-rate discounts in the FAQ) and RV LIFE gives $$ (avg $27). No nightly rate is posted and there is no booking engine (rates by phone only), so if the reviewer reads it as long-stay in character it fails test 2. Nightly share unmeasured (no engine). No age rule. Google 4.3 from 188 reviews.",
+  "FACILITIES: 'As of now, there are no restrooms or laundry facilities due to a fire' - campers need a self-contained rig ('must have black and gray water tanks'); laundry changed true -> false, showers/flush toilets false with the note.",
+  "DISCOUNTS: the operator gives a Good Sam discount on daily rates (amount not stated) - not written to discounts.good_sam (it is not a listed Good Sam Park in the directory cache; reviewer may add good_sam true).",
+  "PIN: stored 29.68684,-96.53906 is on the office/pool building in the middle of the loops - fine. Phone (979) 732-6455 and website match."
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "id": 7451,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://coastalbendseadrift.com/ (operator site, found via the Google listing; plain curl, content decoded from the page's embedded Zyro HTML, read 2026-12-02): 'Comfortable rooms and cabins near San Antonio Bay and major refineries—ideal for work crews, fishermen, and extended stays.'; 'Ideal for work crews, travelers, and long stays.'; '© 2025 Coastal Bend at Seadrift Motel & RV Park'",
+  "https://coastalbendseadrift.com/rates (read 2026-12-02): 'Daily, weekly, and contractor rates available. For exact pricing, check availability or call us.'; 'RV Sites From $45/day Full hookups Call for weekly rates'; '*Rates vary by availability, length of stay, and season. Taxes not included.'",
+  "https://coastalbendseadrift.com/amenities (read 2026-12-02): 'RV Site Amenities 30–50 amp electric hookups Full water & sewer connections Cable TV hookup Back-in sites WiFi access Monthly rates available Pet-friendly*'",
+  "https://coastalbendseadrift.com/contractor-rates (read 2026-12-02): 'Phone 361-785-3322'",
+  "https://live.ipms247.com/booking/book-rooms-coastalbendatseadriftmotelrvpark -> letsbook.me (headless browser under the lock, read 2026-12-02 for 12-02..12-03): sells only motel rooms and kitchenette cabins ($78-88) - no RV site type, so RV sites are booked by phone",
+  "Google Maps panel (headless browser, read 2026-12-02): 'Coastal Bend at Seadrift, Motel & RV Park' 4.5 (147 reviews), 201 TX-185, Seadrift, TX 77983, phone +1 361-785-3322, website coastalbendseadrift.com, point 28.41712,-96.71760",
+  "RV LIFE Algolia park index (aggregator, read 2026-12-02): commercial, star 4.5, price_level 1, avg_rate 12",
+  "Esri World_Imagery 300 m and 2.4 km frames centred 28.4174,-96.7176 (2026-12-02): one row of about a dozen back-in RV sites (rigs parked) along the north edge of the motel lot, pool in the courtyard; San Antonio Bay shore ~950 m south with the town's houses and streets between - no view, not an easy coastal walk",
+  "python3 audit/price_research/gateways.py 28.4171,-96.7176 (2026-12-02): none within 40 km"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 45, "currency": "USD", "checked": "2026", "note": "RV sites (full hookups) from $45 a day before tax; weekly and contractor rates by phone, monthly rates offered."},
+   "source": "https://coastalbendseadrift.com/rates ('RV Sites From $45/day Full hookups Call for weekly rates'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone", "note": "The online engine sells motel rooms and cabins only; RV sites are booked by calling the office."},
+   "source": "https://coastalbendseadrift.com/rates ('For exact pricing, check availability or call us.') + the letsbook.me engine (rooms and cabins only), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://coastalbendseadrift.com/amenities ('30–50 amp electric hookups Full water & sewer connections'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": false},
+   "source": "https://coastalbendseadrift.com/amenities ('Back-in sites'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"wifi": true},
+   "source": "https://coastalbendseadrift.com/amenities ('WiFi access' under RV Site Amenities), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Motel, kitchenette cabins and one row of about a dozen back-in RV sites on TX-185 in Seadrift, a fishing town on San Antonio Bay, with an outdoor pool and room for trucks and boats. It caters to refinery work crews and long stays as well as overnight travellers. The bay shore is about a kilometre south, through town. --Claude",
+ "summary": "Operator site found (coastalbendseadrift.com, replaces the Facebook link): RV sites from $45/day, full hookups 30-50 A, back-in, WiFi, monthly/weekly/contractor rates; engine sells rooms only, RV by phone. Google 4.5 (147), phone 361-785-3322. Fees 45, booking phone, hookups/sites/facilities written manual; note rewritten. Not waterfront confirmed (bay ~950 m through town). Open (site and engine live).",
+ "flags": [
+  "WEBSITE: https://www.facebook.com/Coastalbendseadrift/ -> https://coastalbendseadrift.com/ (operator site, linked from the Google listing).",
+  "PHONE: empty -> 361-785-3322 (operator site and Google).",
+  "LONG-STAY / WORKFORCE (passes, report): the operator leads with contractors ('near San Antonio Bay and major refineries—ideal for work crews, fishermen, and extended stays'; a 'Contractor Rates' page) and offers weekly and monthly RV rates, but POSTS a nightly RV rate ('RV Sites From $45/day') - test 2 passes. Nightly share unmeasured: RV sites are not in the online engine (rooms only) and imagery shows about 12 RV sites, all occupied in the frame. No age rule, no owner-lot or seasonal-preferred wording. Google 4.5 from 147 reviews (shared with the motel). Price gate passes ($45).",
+  "WATERFRONT (no change): not waterfront stays. San Antonio Bay is ~950 m south with Seadrift's streets and houses between - no bay view from the sites, and a town between rules out coastal inland. Not open-beach camping.",
+  "STATUS: open - 2025 operator site and a live room engine (2026-12-02); no hurricane-damage notice found.",
+  "PIN: stored 28.41780,-96.71760 sits in the motel courtyard ~50 m from the RV row - no move."
+ ]
+}

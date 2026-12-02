@@ -1,0 +1,38 @@
+{
+ "id": 7461,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://cornudastexas.com/rv (operator; plain curl gets a Cloudflare 'Just a moment...' 403, so read with the headless browser under the lock, full Chrome UA, 2026-12-02): 'Cornudas RV Parking'; 'for rv BOOKING information call the cafe @ 915-964-2508'; 'Rv park is 30 & 50 Amp compatible with water and sewer hookups'; 'Pricing: -50 amp w/ water & setpic hookups - $50/night -30 amp, no water or septic hookup (Includes water fill-up)- $40/night -boondocking (includes water fill-up) - $30/night'; '8271 US HWY 62/180 Salt Flat, TX 79847'; 'The Website and its Content is owned by Jaz Cornudas LLC'",
+  "https://cornudastexas.com/ (same route, read 2026-12-02): cafe hours 'Monday: 9am to 6pm MST' ... 'Sunday: 9am to 6pm MST' (Thursday from 8am); '915-964-2508'; 'Copyrights 2025 | Jaz Cornudas, LLC'",
+  "Google Maps panel (headless browser, read 2026-12-02): 'Cornudas Cafe' 4.5 (517 reviews), 8271 US-62 #180, Salt Flat, TX 79847, phone +1 915-964-2508, website cornudastexas.com - the cafe's listing, not the RV park's alone",
+  "RV LIFE Algolia park index (aggregator, read 2026-12-02): 'Cornudas Cafe RV Park', commercial, star 4.5, price_level 2, avg_rate 32",
+  "python3 audit/price_research/gateways.py 31.7797,-105.4717 (2026-12-02): none within 40 km; nearest Guadalupe Mountains NP 59 km",
+  "Esri World_Imagery 240 m frame on the stored pin (2026-12-02): the pin is on the US-62/180 frontage at the cafe building; the cafe compound and lots lie just north - no RVs identifiable in the frame"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 40, "nightly_high": 50, "currency": "USD", "checked": "2026", "note": "30-amp electric only (water fill-up included) $40 a night; 50-amp with water and septic hookups $50; boondocking $30."},
+   "source": "https://cornudastexas.com/rv ('50 amp w/ water & setpic hookups - $50/night'; '30 amp, no water or septic hookup ... $40/night'), headless browser read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone"},
+   "source": "https://cornudastexas.com/rv ('rv BOOKING call 915-964-2508'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://cornudastexas.com/rv ('Rv park is 30 & 50 Amp compatible with water and sewer hookups'; '50 amp w/ water & setpic hookups'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "A few RV sites beside the historic Cornudas Cafe on US-62/180 in remote Hudspeth County, with motel rooms on site; the 50-amp sites have water and septic hookups, the 30-amp sites electric only with a water fill-up. Book by calling the cafe, which keeps daytime hours. Very remote desert stop. --Claude",
+ "summary": "Operator RV page read via headless browser (Cloudflare on curl): 50 A with water/septic $50, 30 A electric-only $40, boondocking $30; phone booking via the cafe. Fees reconfirmed manual; booking phone; hookups electric 30 -> 50 (30 A sites have no water/sewer, 50 A sites do); note rewritten. Google 4.5 (517, cafe listing). Price gate passes ($40).",
+ "flags": [
+  "HOOKUPS: stored electric 30 (derived) -> 50; the operator's 30-amp sites have 'no water or septic hookup' - water/sewer true rest on the 50-amp sites only.",
+  "SITE COUNT: the old note's 'Five to six back-in full-hookup sites' has no operator source (the RV page gives no count) - the new note says 'A few'.",
+  "GOOGLE: 4.5 (517) is the cafe's listing, not the RV park's alone. RV LIFE 4.5 / $$.",
+  "LONG-STAY: none - nightly roadside stop; no age rule. Gateway: none within 40 km (Guadalupe Mountains 59 km), not needed at $40.",
+  "PIN: stored 31.77968,-105.47167 is at the cafe on the highway frontage - fine. Phone 915-964-2508 and website match (the site answers Cloudflare to plain curl but is live)."
+ ]
+}

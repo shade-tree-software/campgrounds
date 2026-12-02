@@ -1,0 +1,49 @@
+{
+ "id": 7454,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.coffeecreek-rvresort.com/ (operator, plain curl, read 2026-12-02): 'We have 97 large pull-thru, 18 back-in sites. Each site has full hook-ups and includes 20/30/50 amp service.'; 'Coffee Creek RV Resort & Cabins welcomes nightly, weekly and monthly guests.'; 'Laundry and shower facilities are available on-site for our guests.'; 'Free dedicated hard-wired internet option available at every site.'; 'You can book online through our website or call the Coffee Creek office at 940-769-2277.'",
+  "https://www.coffeecreek-rvresort.com/rates (operator, read 2026-12-02): 'Daily ... PRICES ARE FOR TWO PEOPLE'; 'Weekly ... PRICES ARE FOR 2 PEOPLE'; 'Monthly ...'; cabins $80/$115/$145 + tax; 'A High Limit Property'; BOOK NOW -> https://bookingsus.newbook.cloud/online/high_limit_properties_coffee_creek_rv_park",
+  "https://bookingsus.newbook.cloud/online/high_limit_properties_coffee_creek_rv_park (Newbook engine, headless browser under the lock, full Chrome UA, read 2026-12-02 with the default date and again with period_from=2027-07-14 in the URL - same rates both times, so the date may not have applied): 'Pull-Thru Site ... 70' long pull thru sites ... full hook-ups (water & sewer) with 30/50/110 electric capability ... From $55.00 / night Daily $60.00 / night Good Sam $55.00 / night Weekly $42.00 / night ... Monthly ... $16.50 / night'; 'Premium Pull-Thru Site ... Daily $60.00 / night Good Sam $55.00 / night ... Monthly $18.17 / night'; 'Back In Site ... Back in sites accommodate up to a 30' RV ... Please contact our friendly staff on 940-769-2277 to check for additional availability'",
+  "Google Maps panel (headless browser, read 2026-12-02): 'Coffee Creek RV Resort and Cabins' 4.6 (377 reviews), 13429 Hwy 281, Santo, TX 76472, phone +1 940-769-2277",
+  "RV LIFE Algolia park index (aggregator, read 2026-12-02): commercial, star 4.5, price_level 2, avg_rate 36",
+  "Good Sam directory cache trip_data/goodsam_parks.json: 'Coffee Creek RV Resort & Cabins', gs: true",
+  "python3 audit/price_research/gateways.py 32.6215,-98.1064 (2026-12-02): none within 40 km; nearest Fort Worth 74 km"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 60, "nightly_high": 60, "currency": "USD", "checked": "2026",
+              "note": "Pull-through sites $60 a night for two people ($55 at the posted Good Sam rate); weekly $42 a night, monthly about $16.50-18.17 a night. Back-in sites are priced by phone."},
+   "source": "https://bookingsus.newbook.cloud/online/high_limit_properties_coffee_creek_rv_park ('Daily $60.00 / night Good Sam $55.00 / night'), read 2026-12-02; https://www.coffeecreek-rvresort.com/rates ('PRICES ARE FOR TWO PEOPLE')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://bookingsus.newbook.cloud/online/high_limit_properties_coffee_creek_rv_park"},
+   "source": "https://www.coffeecreek-rvresort.com/ ('You can book online through our website or call the Coffee Creek office'), Newbook engine read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.coffeecreek-rvresort.com/ ('Each site has full hook-ups and includes 20/30/50 amp service.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 115, "pull_through": true, "note": "97 pull-through (70 ft) and 18 back-in sites; the back-in sites take RVs up to 30 ft."},
+   "source": "https://www.coffeecreek-rvresort.com/ ('97 large pull-thru, 18 back-in sites') + Newbook engine ('Back in sites accommodate up to a 30' RV'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "https://www.coffeecreek-rvresort.com/ ('Laundry and shower facilities are available on-site'; 'Free dedicated hard-wired internet option available at every site'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Private RV resort and cabins (a High Limit Properties park) off US-281 in Santo, among oaks along Coffee Creek, with a pool and hot tub, fitness center, recreation halls for rallies and reunions, and a fishing pond. --Claude",
+ "summary": "Operator site + Newbook engine read: 115 FHU sites (97 pull-through, 18 back-in to 30 ft), 20/30/50 A; pull-through $60 daily / $55 Good Sam / weekly $42 / monthly ~$16.50 a night; Google 4.6 (377). Fees 60/60, booking operator (Newbook), hookups/sites/facilities written manual; note cleaned. PRICE GATE: over $50 even at the posted Good Sam rate, no gateway within 40 km - drop candidate.",
+ "flags": [
+  "DROP CANDIDATE (price gate): cheapest bookable RV night is $60 (pull-through, two people, Newbook engine read 2026-12-02); the engine's own Good Sam rate is $55 (10% off $60 would be $54), still over US$50; gateways.py finds none within 40 km (Fort Worth 74 km). Google 4.6 from 377 reviews; RV LIFE 4.5 / $$. Back-in sites (18, up to 30 ft) are not priced online ('Please contact our friendly staff'), so a cheaper back-in rate is possible but unposted. Only one date's rates could be read (a summer date passed in the URL gave the same figures).",
+  "LONG-STAY: nightly, weekly and monthly all sold ('welcomes nightly, weekly and monthly guests'); the engine sells nightly pull-through sites ('ONLY 10 SITES AVAILABLE!' on the standard pull-through type) - not long-stay in character; no age rule found.",
+  "PIN: stored 32.62150,-98.10640 vs Google 32.62099,-98.10389 (~240 m) - no move.",
+  "WEBSITE: the stored second line .../rates is the same site; the booking engine is https://bookingsus.newbook.cloud/online/high_limit_properties_coffee_creek_rv_park (in booking.url). Phone 940-769-2277 matches."
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": 7118,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232557 (rec.gov facility record, read 2026-12-02): 'COPPERAS CREEK', phone 254-879-2498, not deactivated; 'located on the southwestern side of Proctor Lake'; 'Copperas Creek provides 67 campsites and two group shelters during the summer (April - September); and 30 campsites and one group shelter during the winter (October - March). Campsites are equipped with electric hookups ranging from 50 amp, 30 amp, and 20 amp; water hookups; sewer; and a covered picnic table. Amenities include flush and pit toilets, showers, drinking water and a dump station'; 'Some campsites have shade and the lake views are plentiful.'; notices 'The park gate closes at night for security. Entrance into the park is not allowed between the hours of 10 p.m. and 6 a.m.', 'Campsites are allowed 2 extra vehicle permits at a cost of $4 per permit'; rule maxStay 14 nights",
+  "https://www.recreation.gov/api/camps/campgrounds/232557/rates (read 2026-12-02): 2026-2028 seasons all 'SNGL 30 AMP - NO SEWER' $24, 'SNGL 50 AMP - NO SEWER' $26, 'SNGL 50 AMP - FULL' $30, 'DBL 30 AMP - NO SEWER' $34, 'DBL 50 AMP - NO SEWER' $38, 'DBL 50 AMP - FULL' $44, group shelters $100/$130",
+  "rec.gov campsite search API for asset 232557 (catx.py, read 2026-12-02): 69 sites - 67 'STANDARD ELECTRIC' (RV, Tent, Trailer; all reservable) + 2 group; electric 50 A at 46, 30 A at 23; water at all, sewer at 24; Max Vehicle Length 30-150 ft; per-site points in loops L#1-L#6",
+  "TWDB https://www.waterdatafortexas.org/reservoirs/individual/proctor (read 2026-12-02): 'Conservation pool elevation 1,162.00 ft above NGVD29'; proctor-30day.csv 2026-12-02 level 1155.63 ft (6.4 ft low)",
+  "USGS 3DEP EPQS (2026-12-02): site pads 52 1166.8 ft, 55 1166.6, 56 1166.3, 50 1166.5, 20 1167.0, 21 1166.5, 22 1166.3, 19 1168.2, 13 1172.7, 12 1173.0, 36 1167.8; transects east from site 52: 10 m 1165.5, 20 m 1159.7 (lidar water); from site 20: 10 m 1165.0, 20 m 1162.9, 30 m 1159.7; from site 13: 10 m 1169.0, 20 m 1162.2 - the 1162-ft conservation-pool line is ~12-23 m from those pads, 1.3-2.0 m below them",
+  "Esri World_Imagery frames with the rec.gov site points plotted (2026-12-02): L#5 sites 52-56 on open mown grass at the east edge of the loop with an open bank down to the lake; L#2 sites 19-21 on the open peninsula lawn above the east shore; L#1 sites 11-13 on the east shore among scattered trees; no loop road between those pads and the water"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 24, "nightly_high": 30, "currency": "USD", "checked": "2026", "note": "Single sites: 30-amp water and electric $24, 50-amp water and electric $26, 50-amp full hookup $30. Double sites $34-44. Up to two extra vehicles a site at $4 each."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232557/rates (2026-2028 seasons), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232557 (all 67 family sites reservable; rule maxStay 14 nights, rolling 30 days), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "rec.gov campsite catalog 232557 (electric 50 A at 46 sites, water at all, sewer at 24), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 67, "note": "67 family sites April-September; 30 stay open October-March."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232557 ('67 campsites ... during the summer (April - September); and 30 campsites ... during the winter (October - March)'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "vault_toilets": true, "potable_water": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232557 ('flush and pit toilets, showers, drinking water and a dump station'), read 2026-12-02",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "Only 30 of the 67 sites stay open October-March."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232557 ('67 campsites ... during the summer (April - September); and 30 campsites ... during the winter (October - March)'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers park on the south-west shore of Proctor Lake near Comanche, with grassy loops on a peninsula and along the east shore, covered picnic tables, swim beaches, three boat ramps and two fishing docks. The lakefront sites include 52-56 (loop 5), 19-21 (loop 2) and 11-13 (loop 1). The gate is locked 10 p.m. to 6 a.m. --Claude",
+ "summary": "rec.gov record + rates + catalog + TWDB pool + 3DEP read: 67 reservable W/E sites (46 at 50 A, 24 with sewer), $24-30 singles, doubles $34-44; 30 sites open in winter. Fees 26-30 -> 24-30; booking/hookups/sites/facilities/season written manual; note rewritten. LAKEFRONT CONFIRMED on measured sites: pads 1.3-2.0 m above the 1162-ft conservation pool, ~12-23 m from it, over open grass (52-56, 19-21, 11-13).",
+ "flags": [
+  "WATERFRONT (confirmed, replace evidence): the stored waterfront_evidence ('pads within ~50m of open sand/grass shoreline apron (drawdown beach)') measured to drawn-down water. Replacement: 'rec.gov site points + 3DEP + TWDB conservation pool 1,162.00 ft NGVD29 (lake 1155.6 ft on 2026-12-02): L#5 sites 52-56 (pads 1166.3-1166.8 ft) reach the 1162-ft line ~12-15 m east over open mown grass and an open bank; L#2 sites 19-21 (1166.5-1168.2 ft) ~20-23 m east on the open peninsula lawn; L#1 sites 11-13 ~20 m east among scattered trees; no road between; all sold nightly on recreation.gov. Pads 1.3-2.0 m above full pool over ~7-10% ground pass the kayak test -> lakefront.'",
+  "PIN: stored 31.96834,-98.49893 sits in loop 1 at the east end of a campground whose six loops spread ~900 m west to loop 6 (31.9718,-98.5073) - within the camping area; a centroid of all sites would be ~31.9705,-98.5025 (~400 m west). Optional move.",
+  "SEASON: rec.gov says only 30 sites (and one group shelter) stay open October-March - written as a season note under year_round.",
+  "PHONE: stored 254-879-2498 matches rec.gov; Google's listing gives 254-879-2424 (likely the Proctor Lake office) - no change.",
+  "UNREAD: the USACE swf-wc.usace.army.mil Proctor camping page (not tried; Akamai-blocked in earlier rounds). Not coastal - hurricane check not applicable (inland reservoir)."
+ ]
+}

@@ -1,0 +1,13 @@
+# p3-800 notes (TX, 11 entries)
+- Coordinator 2026-12-02: river authorities are state, not local.
+- 7454 DONE: $60 daily / GS $55 Newbook; price-gate drop candidate; Google 4.6/377
+- 7450 DONE: truck-stop RV lot, no rate; facilities; borderline flag
+- 7451 DONE: website+phone found; $45; workforce lean passes; not waterfront
+- 7217 DONE: domain dead; Wayback 2024 layout; county contact 806-664-1202; fees unwritten (stale)
+- 7457 DONE: phone-only rates; long-stay borderline; no restrooms (fire)
+- 7458 DONE: $40 reconfirmed; workforce lean; count cleared
+- 7027/7028 DONE: pins 1.1 km -> GIS loops; phones; name Cooper State Park
+- 7029 DONE: 24 W/E $20; pin 830 m -> Comanche; full-hookup claim dropped
+- 7461 DONE: browser read; 30A no W/S; electric 50
+- 7118 DONE: lakefront confirmed 52-56/19-21/11-13 via 3DEP + CP 1162
+- apply.py dry run 2026-12-02: 11 results ready, 11 note rewrites, no '!!'.
