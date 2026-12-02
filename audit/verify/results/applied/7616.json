@@ -1,0 +1,53 @@
+{
+ "id": 7616,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://lakelandrvranch.com/daily-rv-site-rates (operator, plain curl, read 2026-12-02; page footer 'Copyright © 2026', no rate year): 'Lakeland RV Ranch-Daily Rates ... Standard- $45.00 Per Night Deluxe- $60.00 Per Night Premium $75.00 Per Night'; '4609 CR 551 and 13893 CR 550 and 4587 CR 551 Farmersville, Texas 75442-7061 ... 682.551.5211 or 469.790.1066'",
+  "https://lakelandrvranch.com/weekly-rv-site-rates and /monthly-rv-site-rates (read 2026-12-02): 'Standard- $250.00 Per Week Deluxe- $300.00 Per Week Premium $350.00 Per Week'; 'Lakeland RV Ranch-Extended Stay Rates Standard- $399.00 Per Month* Deluxe- $450.00 Per Month* Premium $650.00 Per Month* * Electricity is billed separately on Monthly/Extended Stays Each site is sub-metered.'",
+  "https://lakelandrvranch.com/ (read 2026-12-02): 'AFFORDABLE RATES & LOCKED IN PRICING *12 MONTHS*'; 'WALKING DISTANCE TO LAKE LAVON'; 'Club House, Pool Table & Ping Pong Fun Laundromat, Fishing Pond Dog Parks, Pet Wash Station'; '30-50 and 100 amp sites Available'; 'monthly RATES START AT $399 PER MONTH!'; 'Family Owned & Operated-2011'",
+  "https://lakelandrvranch.com/amenities (read 2026-12-02): 'Living at Lakeland RV Ranch'; 'Sites Features RV Sites Park Model/Tiny Home Sites All sites are full hook up Every site is equipped with 30/50 amp electricity 25 sites with 100 amp service Each site is sub-metered ... Standard Sites (most) are 30' by 60' Largest sites are 120' by 40' Smallest sites are 35' by 35''; 'Financial Benefits of RV Living at Lakeland RV Ranch Locked In-Rate for 12 months from the date of arrival'; 'Camping Agreement is required for ALL that choose Lakeland.'; 'Pull Thru Sites'; 'Free Wifi'; 'Whether you're staying for a night or an extended visit'",
+  "https://app.fireflyreservations.com/Reserve/Property/LakelandRVRanch (Firefly, plain curl 2026-12-02): 'Reservation Deposits for Daily Rates: A daily reservation will be assessed as a reservation deposit equal to your first daily rate.'; 'Weekly deposit is $60.00. Monthly and Ongoing deposit is $200.00.'; duration types 'Nightly', reservation types 'Standard Pay for entire stay / Ongoing Pay monthly'; equipment list includes 'Motorhome Class C' and 'Park Model-Tiny Home with VIN #'. A headless search (shared lock, desktop Chrome UA) for 2027-01-13 and 2027-04-14 returned '\"ErrorCode\":\"Recaptcha\"' - no quote or occupancy read",
+  "Google Maps place panel (headless browser under the shared lock, 2026-12-02): 4.5 (184), +1 682-551-5211, 4609 County Rd 551, Farmersville, TX 75442, at 33.1048795,-96.4335819; website lakelandrvranch.com",
+  "python3 -I audit/price_research/gateways.py 33.1049,-96.4336 (2026-12-02): 'none within 40 km; nearest: Dallas 50 km'",
+  "Esri World_Imagery 700 m frame (2026-12-02): the east park's pull-through loops ring a pond at the stored pin; a second rectangular RV lot (west park) ~400 m west; Lake Lavon's shore ~500 m south-west across the county road and fields"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 45, "nightly_high": 75, "currency": "USD", "checked": "2026",
+              "note": "Nightly: standard site $45, deluxe $60, premium $75. Weekly $250-350; monthly $399-650 plus metered electric. A daily booking's deposit is the first night. The rate page gives no year (its footer reads 2026)."},
+   "source": "https://lakelandrvranch.com/daily-rv-site-rates ('Standard- $45.00 Per Night', 'Premium $75.00 Per Night'), /weekly-rv-site-rates, /monthly-rv-site-rates and the Firefly page (deposit), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://lakelandrvranch.com/amenities ('All sites are full hook up', 'Every site is equipped with 30/50 amp electricity', '25 sites with 100 amp service'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true, "count": null},
+   "source": "https://lakelandrvranch.com/amenities ('Pull Thru Sites'; no site count stated - the stored ~85 rested on note prose), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"laundry": true, "wifi": true},
+   "source": "https://lakelandrvranch.com/ ('Laundromat') and /amenities ('Free Wifi'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://app.fireflyreservations.com/Reserve/Property/LakelandRVRanch"},
+   "source": "https://lakelandrvranch.com/reservations ('Click Here to make a reservation on-line' -> app.fireflyreservations.com/Kiosk/Property/LakelandRVRanch, whose reserve page offers 'Nightly'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Long-stay-leaning RV ranch near Farmersville, a walk from Lake Lavon (across the road, not on it). It markets RV living by the month with 12-month locked rates and also has park-model/tiny-home sites; nightly sites are sold online, but how many sites go to nightly guests could not be measured. Two areas a few hundred metres apart, the east one around a stocked fishing pond; clubhouse, dog yards. A camping agreement and ID upload are required of every guest. --Claude",
+ "summary": "Operator rate/amenity pages + Firefly page + Google 4.5/184 + gateways + Esri: fees $45-75 confirmed (undated page, 2026 footer); electric 50/water/sewer confirmed; pull_through confirmed, unsourced count ~85 cleared; laundry + wifi added; booking operator/Firefly url; price gate passes ($45 standard); long-stay character in note (nightly share unmeasured - reCAPTCHA); not waterfront confirmed; note cleaned.",
+ "flags": [
+  "PRICE GATE (private): passes - standard site $45.00 a night (operator daily-rates page, no year; footer 'Copyright © 2026'; same figures read 2026-10-14). Premium $75. Not a Good Sam Park (stored good_sam absent); gateways.py: none within 40 km (Dallas 50 km). Google Maps 4.5 (184 reviews). RV Life 4.5 / $$ stored.",
+  "LONG-STAY (five tests): (1) nightly stays offered - yes, Firefly 'Nightly' / 'Standard Pay for entire stay'; (2) posted nightly rate - yes, $45/$60/$75; (3) presence - operator site + Firefly engine + Google 184 reviews, phone; (4) nightly share - UNMEASURED: the Firefly search answers 'ErrorCode: Recaptcha' to the headless browser (not clicked through); (5) lot sales - none seen, though 'Park Model/Tiny Home Sites' are rented. Lead wording: 'Living at Lakeland RV Ranch', 'Financial Benefits of RV Living', 'Locked In-Rate for 12 months from the date of arrival', 'monthly RATES START AT $399'. Read as long-stay-leaning with nightly guests taken - keep with the caveat in the note; no 'seasonal preferred' or 'nightly by approval' wording found.",
+  "WATERFRONT: not waterfront CONFIRMED - Lake Lavon ~500 m SW across the county road ('WALKING DISTANCE TO LAKE LAVON'); the on-site water is a stocked fishing pond (no pond-view value).",
+  "SPLIT: two areas (East 4609 CR 551 at the pin, West 13893 CR 550 ~400 m west) - under 1 km and one operator/engine, so one entry.",
+  "SITES: the stored ~85 count rested on note prose; no operator page states a count - cleared.",
+  "PHONE: (682) 551-5211 confirmed (also 469-790-1066 posted).",
+  "UNREAD: Firefly quote and occupancy (reCAPTCHA)."
+ ]
+}

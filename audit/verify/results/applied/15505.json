@@ -1,0 +1,42 @@
+{
+ "id": 15505,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://koa.com/campgrounds/leander/reserve/ (KOA booking form, headless browser under the shared lock with a desktop Chrome UA, 2026-12-02): step 1 loaded ('Step 1 - Leander / NW Austin KOA Holiday Campground Reservations'), then step 2 and a second load answered Cloudflare's 'Just a moment...' / 'This website uses a security service to protect against malicious bots' - not retried by any other route (koa.com is a listed refuser)",
+  "audit/koa_backlog_2026-10-19/dumps/leander_05.txt (the same KOA form read 2026-10-19 for 2027-05-18, 1 night, RV, 2 adults, a 23-ft motorhome): 'Your search returned 5 out of 5 site types'; 'Pull Thru, 50/30/20 Amps, Full Hookups, Patio Big Rig Friendly ... $85.59 avg/night ... Super long level 100 feet paved pull-thru's with a patio. Near, the Pool, Clubhouse, Showers. Wi-Fi'; 'Pull Thru, 50/30/20 Amps, Full Hookups, Patio Premium End Sites ... $95.50 avg/night ... Close to pool, clubhouse and Laundry/Bathhouse!'; 'Back In, 50/30 Amps, Full Hookups, Patio ... $89.50'; 'Back In, 50/30 Amps, Full Hookups Close to everything ... $69.00'; 'Back In, 50/30/20 Amps, Full Hookups Nice Paved Site with Trees ... $59.00 avg/night ... Value Back In, 50/30/20 Amps, Full Hookups *Discount Site Along the main road*'; each type 'Save 10% at check out with KOA Rewards.'",
+  "Google Maps place panel (headless browser under the shared lock, 2026-12-02): 'KOA Holiday' 4.2 (330), +1 512-939-5022, 2689 Hero Way, Leander, TX 78641, at 30.5885784,-97.8338751, website koa.com/campgrounds/leander/",
+  "python3 -I audit/price_research/gateways.py 30.58768,-97.83401 (2026-12-02): 'Austin (metro, 37 km)'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 59, "nightly_high": 95.5, "currency": "USD", "checked": "2026",
+              "note": "One May 2027 weeknight, 2 adults: value back-in full hookup $59, back-ins $69-89.50, pull-throughs $85.59-95.50, before tax. KOA Rewards members save 10%."},
+   "source": "koa.com/campgrounds/leander/reserve/ step 2, 2027-05-18, 1 night, 23-ft motorhome, read 2026-10-19 (audit/koa_backlog_2026-10-19/dumps/leander_05.txt; re-read refused by Cloudflare 2026-12-02)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "koa.com/campgrounds/leander/reserve/ step 2 site types ('50/30/20 Amps, Full Hookups'), read 2026-10-19 (audit/koa_backlog_2026-10-19/dumps/leander_05.txt)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "koa.com/campgrounds/leander/reserve/ step 2 ('Pull Thru, 50/30/20 Amps, Full Hookups, Patio Big Rig Friendly ... 100 feet paved pull-thru's'), read 2026-10-19 (audit/koa_backlog_2026-10-19/dumps/leander_05.txt)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "koa.com/campgrounds/leander/reserve/ step 2 descriptions ('Near, the Pool, Clubhouse, Showers. Wi-Fi', 'Laundry/Bathhouse'), read 2026-10-19 (audit/koa_backlog_2026-10-19/dumps/leander_05.txt)",
+   "method": "manual"
+  }
+ },
+ "note": "KOA Holiday on the north-west edge of Austin, with paved sites, a pool and a clubhouse; the cheapest 'value' back-ins sit along the main road. --Claude",
+ "summary": "koa.com re-read refused by Cloudflare (step 2); the 2026-10-19 KOA form dump confirms $59-95.50 (2027-05-18), electric 50/water/sewer, pull-throughs, showers/laundry/wifi; price gate lifted by the Austin gateway (37 km); Google 4.2/330; note cleaned.",
+ "flags": [
+  "PRICE GATE (private): over US$50 - cheapest RV night $59.00 (value back-in, KOA form 2027-05-18, read 2026-10-19); KOA Rewards 10% gives $53.10, still over. PASSES on the gateway rule: gateways.py 'Austin (metro, 37 km)'. Google Maps 4.2 (330). RV Life 4.5 / $$$ stored. Not a Good Sam Park (stored false).",
+  "UNREAD 2026-12-02: koa.com step 2 (Cloudflare challenge) - no fresh quote or winter rate; the dated 2026-10-19 read stands.",
+  "PHONE: stored 512-259-7200; Google Maps lists +1 512-939-5022 - koa.com (the operator page) unreadable today, so no change proposed; reviewer may check which is the park's own line.",
+  "LONG-STAY: an ordinary transient KOA - no monthly-preferred wording read.",
+  "WATERFRONT: not waterfront stands (suburban park; no water in the descriptions)."
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "id": 7626,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://lazylandl.com/rv-tent-camping/ (operator, plain curl, read 2026-12-02): '3/4 mile of prime river frontage, 170+ RV sites with 30/50 amp full hookups'; 'Our full-hookup RV sites feature 30/50-amp electric service, water, and sewer connections.'; '34 tent sites with water & electric and river access (river access is not riverfront) / 46 RV sites with 30/50 amp electrical service; full hook-ups & river frontage / 133 RV sites with 30/50 amp electrical service; full hook-ups with river access / 5 RV sites with 30/50 amp electrical service; full hook-ups and adjacent to a pavilion for small group tent camping'; 'Restroom facilities with Showers . Showers are token-operated'; 'We also welcome extended stays with affordable monthly rates.'",
+  "https://lazylandl.com/faq/ (read 2026-12-02): 'Our RV sites vary in size. The larger RV sites are our full hook-up sites which can easily accommodate big rigs; some of our river front sites will also accommodate RVs 25′ or less.'; 'All of our sites vary in price based on size and location. Please click Book Now'; 'No pets allowed May – September. Non-aggressive dogs are only allowed in RVs to monthly guests from October through April. Absolutely no dogs in tents or in RVs paying a daily rate.'; 'Reservations for any time during a calendar year cannot be made before January 1st of the calendar year.'; 'All reservations must be paid for at the time of reservation.'; cancellation '30+ days before arrival: Refund less a 15% cancellation fee ... 48 hours or less before arrival: Reservations are non-refundable.'",
+  "https://lazylandl.com/winter-texans/ (read 2026-12-02): 'Monthly and Extended RV Stays for Winter Texans'; 'Whether you're planning to stay for a month or settle in for the season'",
+  "https://www.campspot.com/book/lazylandlcampground (Campspot engine, headless browser under the shared lock with a desktop Chrome UA, 2026-12-02; availability API parks/1891, 2 adults, 2026-12-09 to 2026-12-10): 'Back-In Riverfront RV/Tent Site' $64.80 (20 sites, all available), 'Back-In Riverside RV Site' $64.80 (26), 'Standard Back-in RV/Tent' $64.80 (31), 'Off-River Back-In RV Site' $64.80 (21); tent types $33.90; '(4) Person Cabins' $195.18; page filter 'RV Sites 98 ... 30-Amp 98 50-Amp 98 Back-In 98'",
+  "Google Maps place panel (headless browser under the shared lock, 2026-12-02): 'Lazy L&L Campground' 4.4 (1,320), +1 830-964-3455, 11699 River Rd, New Braunfels, TX 78132, at 29.818321,-98.1729545",
+  "python3 -I audit/price_research/gateways.py 29.81822,-98.17278 (2026-12-02): 'none within 40 km; nearest: San Antonio 54 km; Austin 65 km'",
+  "Esri World_Imagery 350 m frame (2026-12-02): the Guadalupe runs along the north edge of the campground ~30-45 m wide; the riverbank row sits 20-40 m from the water under a continuous pecan/cypress belt; the pin is at the store/office cluster"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 64.8,
+    "nightly_high": 64.8,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Every RV site type (riverfront, riverside, standard and off-river back-ins) quoted $64.80 for a December 2026 weeknight on Campspot; summer 2027 rates can't be quoted before January 1. Tent sites $33.90. Paid in full at booking."
+   },
+   "source": "https://www.campspot.com/book/lazylandlcampground (availability API, 2 adults, 2026-12-09/10: RV types $64.80), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://lazylandl.com/rv-tent-camping/ ('full-hookup RV sites feature 30/50-amp electric service, water, and sewer connections'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 184,
+    "pull_through": true,
+    "note": "184 full-hookup RV sites: 46 on the river frontage, 133 with river access and 5 by the group pavilion; plus 34 tent sites with water and electric. Some riverfront sites take RVs of 25 ft or less."
+   },
+   "source": "https://lazylandl.com/rv-tent-camping/ (46 + 133 + 5 RV sites, 34 tent sites) and /faq/ ('some of our river front sites will also accommodate RVs 25′ or less'; 'The pull-throughs are in the sunbathed area.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true
+   },
+   "source": "https://lazylandl.com/rv-tent-camping/ ('Restroom facilities with Showers . Showers are token-operated'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "campspot",
+    "url": "https://www.campspot.com/book/lazylandlcampground",
+    "note": "Bookings for a calendar year open on January 1 of that year; paid in full when booked; cancellation 15% (30+ days) to non-refundable (under 48 hours)."
+   },
+   "source": "https://lazylandl.com/faq/ ('Reservations for any time during a calendar year cannot be made before January 1st', 'All reservations must be paid for at the time of reservation', cancellation tiers) and the site's 'BOOK NOW' link to campspot.com/book/lazylandlcampground, read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Long-running Guadalupe River tubing campground on River Road, with three-quarters of a mile of river frontage under pecans and an on-site tube, raft and kayak outfitter; cabins too. Pets are not allowed May through September, and never with a daily-rate RV or tent (October-April only for monthly RV guests). Winter monthly stays are marketed. --Claude",
+ "summary": "Operator pages + Campspot engine quote + Google 4.4/1,320 + gateways + Esri: fees added $64.80 (every RV type, Dec 2026 weeknight) - PRICE GATE FAIL, no gateway (San Antonio 54 km); electric 50/water/sewer confirmed; sites 179 -> 184 with breakdown, pull_through confirmed (FAQ); showers added; booking campspot + Jan-1 calendar-year window; pet rule in note; riverfront re-audit lead (46 river-frontage sites).",
+ "flags": [
+  "DROP CANDIDATE (price): the cheapest RV night is $64.80 - every RV site type on the Campspot engine for 2026-12-09/10 (a December weeknight, the off-season), 2 adults, before tax. Not a Good Sam Park (stored good_sam false); no operator member discount; gateways.py: none within 40 km (San Antonio 54 km, Austin 65 km). Summer 2027 rates cannot be quoted yet ('cannot be made before January 1st'). Google Maps 4.4 (1,320) - not strong enough to carry $15 over. Family has not stayed here (trips.campground_references = []).",
+  "WATERFRONT LEAD (riverfront, contrary operator claim): stored not waterfront; the operator sells '46 RV sites ... full hook-ups & river frontage' and a 'Back-In Riverfront RV/Tent Site' type (20 sites on Campspot). Imagery: the Guadalupe is ~30-45 m wide here (at the riverfront/creekside line) and the bank row sits 20-40 m from the water under a continuous pecan/cypress belt - a re-audit candidate (riverfront or creekside) if the entry is kept; not changed (price drop candidate).",
+  "PETS: 'No pets allowed May – September ... Absolutely no dogs in tents or in RVs paying a daily rate' - in the note.",
+  "FIT: 'some of our river front sites will also accommodate RVs 25′ or less'; the big full-hookup sites 'easily accommodate big rigs' - a 23-ft rig fits.",
+  "LONG-STAY: a transient tubing campground (98 RV sites all open for a December night); winter monthly stays marketed - not long-stay in character.",
+  "SITES: stored 179 -> 184 (46 + 133 + 5 per the operator); pull_through confirmed by the FAQ ('The pull-throughs are in the sunbathed area'), though Campspot offered only back-in types for the December date.",
+  "PHONE: 830-964-3455 confirmed. WEBSITE: lazylandl.com confirmed."
+ ]
+}

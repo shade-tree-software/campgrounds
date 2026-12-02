@@ -1,0 +1,55 @@
+{
+ "id": 7139,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232622 (read 2026-12-02): 'LIBERTY HILL (Navarro Mills Lake)', facility_phone '254-578-1431', is_deactivated false; notices 'This facility is open year-round 6 a.m. to 10 p.m.', 'Gatehouse is open from 10 am to 6 pm; a night exit is available for campers who leave after 10 p.m.', 'Off-road vehicles: ATV's, UTV's and golf carts are not permitted.', 'Day Use Fee: There is a $5 CARD ONLY day use fee per vehicle for fishing, swimming, and using the boat ramp or dump station ... for day users that are not registered campers'; Facilities: 'Liberty Hill has just over 100 campsites, most of which have electric and water hookups and several have sewer hookups. Five sites have screened in shelters ... Two multi-lane boat ramps, a fishing pier, swim beach, playground, group shelter and dump stations'; Overview: 'Visitors can enjoy a view of the lake from the facility'; amenities 'Showers', 'Dump Station', 'Accessible Flush Toilets'; rules 'maxStay 14 nights Rolling 30 Days', 'reservationCutOff 0'",
+  "https://www.recreation.gov/api/camps/campgrounds/232622/rates (read 2026-12-02): seasons 2026-03-01..10-31 Peak and 2026-11-01..2027-02-28 Off Peak at the same prices - 'STANDARD ELECTRIC 30', the sewer-site template ('...u20...') 35, three sites' template ('...u32...') 40, 'OVERNIGHT SHELTER ELECTRIC 35', 'STANDARD NONELECTRIC 18', 'TENT ONLY NONELECTRIC 18', group 95",
+  "https://www.recreation.gov/api/camps/campgrounds/232622/campsites (read 2026-12-02): 101 sites - 89 STANDARD ELECTRIC (60 at 50 amp, 29 at 30 amp; 12 with 'Sewer Hookup', 7 of them 'Full Hookup'; sites 009, 029, 045 on the $40 template; 87 of 89 permit RV/Trailer 23 ft or longer), 5 OVERNIGHT SHELTER ELECTRIC, 2 STANDARD NONELECTRIC (equipment Tent/Car only), 1 TENT ONLY NONELECTRIC, 1 GROUP STANDARD ELECTRIC, 3 MANAGEMENT; 'Proximity to Water: Lakefront' on 045 and the group site; per-site points span 31.9450-31.9516, -96.7214 to -96.7035",
+  "https://www.waterdatafortexas.org/reservoirs/individual/navarro-mills (read 2026-12-02): conservation pool elevation 424.50 ft (129.4 m); 76.4% full on 2026-12-02",
+  "Esri World_Imagery 1000 m and 220 m frames with the rec.gov site points + USGS 3DEP (epqs, 2026-12-02): the NE loop's shore sites sit on open grass behind a thin shrub/tree fringe - 005 (31.949245,-96.703723) 133.4 m, ground 12 m north 132.7 m, water 23 m north 128.8 m; 015 (31.94894,-96.70585) 135.8 m with the water line (129.0 m) 19 m north; 014/012/006/007 134.3-135.2 m; the west point's 093-102 at ~134.6 m with the shore 15-60 m off; south row 038 133.0 m with 131.0 m 17 m north - pads 4-6.5 m above the 424.5-ft pool on a short steep bank"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 40, "currency": "USD", "checked": "2026",
+              "note": "Water and electric sites $30 a night, sewer sites $35, three premium sites $40, the same all year. Screened shelters $35; the two non-electric sites (tents and cars only) $18; group site $95."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232622/rates (2026 Peak and Off Peak seasons: STANDARD ELECTRIC 30 / 35 / 40), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232622/campsites (60 sites 'Electric Hookup 50'; 12 public sites 'Sewer Hookup'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 98,
+              "note": "89 water/electric sites (12 with sewer), 5 screened shelters, 2 non-electric and 1 tent site, and a group site; 87 of the electric sites take an RV of 23 ft or more."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232622/campsites (101 sites less 3 MANAGEMENT), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232622 (amenities 'Showers', 'Accessible Flush Toilets', 'Dump Station'), read 2026-12-02",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232622 (notice 'This facility is open year-round 6 a.m. to 10 p.m.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232622 (site-specific reservable sites; rules 'maxStay 14 nights Rolling 30 Days', 'reservationCutOff 0'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers park on the south shore of Navarro Mills Lake. Several loops sit along the shore on open grass above a short, steep bank, with the lake in view - the north-east loop (sites 1-16), the west point (93-102) and the south row (35-38). Boat ramps, a fishing pier and a swim beach. The gatehouse is staffed 10 a.m.-6 p.m.; ATVs, UTVs and golf carts are not allowed. --Claude",
+ "summary": "rec.gov facility/rates/campsites + waterdatafortexas + Esri/3DEP: fees 18-30 -> 30-40 (the $18 sites are tents/cars only); electric 50/water/sewer confirmed; sites 100 -> 98 with breakdown; showers/flush toilets added, dump confirmed; season year_round now from the rec.gov notice; max_stay_nights 14; phone '' -> 254-578-1431; waterfront lead not waterfront -> lakeview (named shore sites, pads 4-6.5 m above pool); note cleaned.",
+ "flags": [
+  "WATERFRONT LEAD (upgrade to a view, named sites): stored not waterfront; rec.gov: 'Visitors can enjoy a view of the lake from the facility'. The rec.gov site points put the north-east loop's 005, 006, 007, 012, 014, 015 and 016 10-25 m from the lake over open grass with only a thin shrub fringe, the west point's 093-102 15-60 m from the water, and the south row 035-038 ~17-30 m off. 3DEP: 005 at 133.4 m drops to 132.7 m at 12 m and the water (128.8 m) at 23 m; 015 at 135.8 m has the water line 19 m north - pads 4-6.5 m above the 424.50-ft conservation pool (129.4 m, waterdatafortexas) on a short steep bank, so the kayak test fails: lakeview, not lakefront. All are reservable public electric sites sold by the night. Evidence text: 'rec.gov site points + Esri/3DEP 2026-12-02: Liberty Hill shore sites 005-016, 093-102, 035-038 sit 10-30 m from Navarro Mills Lake over open grass, 4-6.5 m above the 424.5-ft pool on a short steep bank -> lakeview.' rec.gov's 'Lakefront' tag on 045 (31.947489,-96.714636) sits ~40 m from a cove - not tested further.",
+  "FEES: stored low $18 was the STANDARD NONELECTRIC rate - those two sites permit only Tent/Large Tent/Car, so the base for a 23-ft rig is $30 (water/electric).",
+  "PHONE: '' -> 254-578-1431 (rec.gov facility phone; the Navarro Mills lake office number in the bounce-house notice '(254) 578-1431').",
+  "PIN: stored 31.9476,-96.7207 sits on the west loop (sites 081-092) - a real loop; the site centroid is 31.9481,-96.7138 (650 m E, mostly water/day-use between), so no move needed.",
+  "STATUS: open year-round per rec.gov; no closure notice. Not coastal (inland reservoir); no hurricane issue.",
+  "OWNERSHIP: federal (USACE Fort Worth District), rec.gov-booked - confirmed."
+ ]
+}
