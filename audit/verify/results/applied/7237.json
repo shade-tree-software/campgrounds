@@ -1,0 +1,75 @@
+{
+ "id": 7237,
+ "checked": "2026-12-02",
+ "sources": [
+  "ROUTE: https://www.johnsoncountytx.org/departments/hamm-creek-park and .../fees-and-reservations answer plain curl AND the headless browser (full Chrome UA, under the shared lock) with Akamai 'Access Denied' (2026-12-02); read from web.archive.org captures instead (fallback 2 of the bot-wall rule)",
+  "https://web.archive.org/web/20261110222025/https://www.johnsoncountytx.org/departments/hamm-creek-park (Wayback capture 2026-11-10 of the Johnson County park page): 'Hamm Creek Park is located approximately 8 miles west of Rio Vista, Texas. The Park is the only public access to the beautiful Brazos River in Johnson County.'; 'Hamm Creek Park has 10 primitive camping sites and 30 camping sites with water and electricity, five of those with a sewer. There are also 10 camping sites with water and electricity specifically for those with horses. For boating and water skiing enthusiasts, a boat ramp leading to the Brazos River is available'; 'There are 23 day-use picnic shelters ... Bathroom facilities, some with showers, across the park.'; 'Admission for day use is $3 per person and $10 per carload up to six people. There are additional fees for campsites'",
+  "https://web.archive.org/web/20260814165848/https://www.johnsoncountytx.org/departments/hamm-creek-park/fees-and-reservations (Wayback capture 2026-08-14): 'Reservations are required for campsites and event pavilions. Please call 817-556-9311 between the hours of 8:00 AM and 4:30 PM. We apologize for the inconvenience, but we are unable to receive online reservations or payments by personal check until further notice. Payment by cash is accepted or credit card with a $2.00 or 2.4% fee'; 'Reservations can be made up to 6 months in advance.'; 'Sites will be held until 5 p.m. of the date of reservation unless you contact Park personnel.'; 'Entrance and other applicable fees will be calculated at the time of arrival at Park.'; Day Use/Entry 'Per Person $3.00 Carload (up to 6) $10.00 Children Under 13 $0.00 ... Dump Station $10.00 Shower Facilities $5.00 Excess Vehicle $4.00'; Camp Sites 'Non-Electric/No Water $14.00 RV Sites (All 30, 50 & 110 Amp) Water, Electric $25.00 Full Hookup $28.00' - matches the repo's 2026-10-16 browser read (audit/price_research/local_browser_2026-10-16/browser.jsonl)",
+  "Google Maps panel (headless browser under the shared lock, read 2026-12-02): 'Hamm Creek Park' 4.5 (296 reviews), 6957 FM 916, Rio Vista, TX 76093, +1 817-556-9311, point 32.17374,-97.48345",
+  "Esri World_Imagery 900 m frame at the stored pin (2026-12-02): a row of angled pull-in sites along the upper park road on the hillside (~32.1745-32.1765, -97.4845 to -97.4805), 120-250 m from the Brazos; the riverside road below carries the picnic shelters and day-use lots; the pin is on a parking lot by the entrance"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 25,
+    "nightly_high": 28,
+    "currency": "USD",
+    "entrance": {
+     "resident": 3,
+     "nonresident": 3,
+     "per": "person_day",
+     "min_age": 13
+    },
+    "checked": "2026",
+    "note": "Water and electric $25, full hookup $28 (30, 50 and 110 amp); no-hookup sites $14. Plus the park entry fee, $3 a person (children under 13 free) or $10 a carload up to six; showers $5. Card payments carry a $2 or 2.4% fee."
+   },
+   "source": "https://web.archive.org/web/20260814165848/https://www.johnsoncountytx.org/departments/hamm-creek-park/fees-and-reservations (Camp Sites and Day Use/Entry tables; 'Entrance and other applicable fees will be calculated at the time of arrival'), capture 2026-08-14",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "phone",
+    "window_opens_days": 180,
+    "note": "Reservations are required and taken by phone, 8 am-4:30 pm; no online booking for now. Sites are held until 5 pm on the arrival date unless the park is told of a late arrival."
+   },
+   "source": "https://web.archive.org/web/20260814165848/https://www.johnsoncountytx.org/departments/hamm-creek-park/fees-and-reservations ('Reservations are required for campsites ... Please call 817-556-9311'; 'unable to receive online reservations'; 'up to 6 months in advance'; 'held until 5 p.m.'), capture 2026-08-14",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://web.archive.org/web/20260814165848/https://www.johnsoncountytx.org/departments/hamm-creek-park/fees-and-reservations ('RV Sites (All 30, 50 & 110 Amp)'; 'Full Hookup') + park page capture 2026-11-10 ('five of those with a sewer')",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 30,
+    "note": "30 water/electric RV sites, five with sewer; also 10 water/electric sites for campers with horses and 10 primitive sites."
+   },
+   "source": "https://web.archive.org/web/20261110222025/https://www.johnsoncountytx.org/departments/hamm-creek-park ('10 primitive camping sites and 30 camping sites with water and electricity, five of those with a sewer. There are also 10 camping sites ... specifically for those with horses'), capture 2026-11-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "dump": true
+   },
+   "source": "https://web.archive.org/web/20261110222025/https://www.johnsoncountytx.org/departments/hamm-creek-park ('Bathroom facilities, some with showers') + fees capture 2026-08-14 ('Dump Station $10.00'; 'Shower Facilities $5.00')",
+   "method": "manual"
+  }
+ },
+ "note": "Johnson County park on the Brazos River ~8 mi west of Rio Vista, the county's only public river access, below wooded hills and cliffs; boat ramp, 23 picnic shelters. The RV sites line the upper park road on the hillside; the riverside road is day use. Ten water/electric sites are set aside for campers with horses; where they sit relative to the RV sites is not shown on the county pages - call the park to confirm. --Claude",
+ "summary": "Johnson County pages read via Wayback (2026-08-14 fees, 2026-11-10 park page; live site and headless browser both Akamai 403): 30 W/E sites (5 FHU) $25-28, 30/50 A, plus 10 horse W/E and 10 primitive; $3/person entry; phone reservations required, 6 months out. Fees confirmed + entrance added, booking operator -> phone (+ window 180, note), hookups (electric 50 added), sites (30 + note), facilities written manual; note rewritten. Not waterfront kept.",
+ "flags": [
+  "ROUTE: live county pages refused plain curl and the headless browser (Akamai 'Access Denied'); everything read from Wayback captures dated 2026-08-14 (fees) and 2026-11-10 (park page), which agree with the repo's 2026-10-16 browser read.",
+  "HORSE SITES (Wildcat-type, reviewer's call): 'There are also 10 camping sites with water and electricity specifically for those with horses' beside the 30 general W/E sites. The county pages give no site map, so whether the horse sites are a separate area or interleaved with the RV row is unknown. If interleaved, the mixed-loop horse rule makes this a drop candidate; if separate, keep. Caveat written into the note.",
+  "PIN: stored 32.17364,-97.48508 sits on the entrance parking lot; the angled site row on the upper road centres ~32.1751,-97.4828 (imagery estimate, ~275 m north-east). Move to 32.1751,-97.4828 if the reviewer accepts that row as the RV sites (not labelled on any county page).",
+  "WATERFRONT (not waterfront kept, default down): the Brazos here is wide (well over 30 m), but the RV row on the hillside is ~120-250 m from it with the riverside road and day-use shelters between; no site map ties any RV site to the riverbank.",
+  "PHONE/WEBSITE: (817) 556-9311 and the county page match (the county site refuses bots but is live).",
+  "BOOKING window: 'up to 6 months in advance' written as 180 days."
+ ]
+}

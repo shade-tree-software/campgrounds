@@ -1,0 +1,57 @@
+{
+ "id": 7555,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://hawleywoodrvpark.com/ (operator one-page site, plain curl 200, read 2026-12-02): 'Call [owner] at 325-320-6067'; 'Minutes from the AI Data center and Hospitals. Solar farms are 10-30 miles away.'; 'We are located across from the Dollar General in Hawley, TX 79525'; 'Our roads are all weather, our spaces are 25' wide, pads are 14' wide and 60' long. We have a laundry room with two washers and two dryers, and a full bathroom.'; 'Our trees are 4 years old and taller than the RV's. We provide water, community WI-FI, and two kennels for approved animals. We have a trash dumpster at the entrance'; no rates, no site count, no booking engine",
+  "audit/price_research/private_2026-10-16/pages_TX.jsonl + browser_TX.jsonl (read 2026-10-16): the same site, no rate lines found",
+  "Google Maps panel (headless browser under the shared lock, read 2026-12-02): 'Hawleywood RV Park' 5.0 (7 reviews), 261 Avenue E, Hawley, TX 79525, +1 325-320-6067, website hawleywoodrvpark.com, point 32.60997,-99.81754",
+  "RV LIFE Algolia park index (aggregator, read 2026-12-02): 'Hawleywood RV Park', price_level 2, avg_rate 35, not closed"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {
+    "electric": null,
+    "water": true,
+    "sewer": null
+   },
+   "source": "https://hawleywoodrvpark.com/ ('We provide water'; silent on electric amperage and sewer - the stored 50 amp and sewer came from sweep note prose and are cleared), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": null,
+    "note": "Spaces 25 ft wide with gravel pads 14 ft wide and 60 ft long."
+   },
+   "source": "https://hawleywoodrvpark.com/ ('our spaces are 25' wide, pads are 14' wide and 60' long'; no site count - the stored 30 came from note prose), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "laundry": true,
+    "wifi": true,
+    "showers": true,
+    "flush_toilets": true
+   },
+   "source": "https://hawleywoodrvpark.com/ ('a laundry room with two washers and two dryers, and a full bathroom'; 'community WI-FI'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "phone"
+   },
+   "source": "https://hawleywoodrvpark.com/ ('Call ... at 325-320-6067'; no online booking), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Small RV park in Hawley, about 12 miles north of Abilene, across from the Dollar General; gravel all-weather roads and young trees. The operator markets it to workers at the nearby AI data center, hospitals and solar farms, and posts no rates. --Claude",
+ "summary": "Operator one-pager + Google + RV Life read: pads 14x60 ft on 25-ft spaces, water, laundry, full bathroom, WiFi; call to book; NO rate and no site count anywhere on its pages. Hookups electric 50/sewer (note prose) cleared, sites.count 30 cleared (+ pad-size note), facilities written, booking operator -> phone; note rewritten (the old 'nightly from $35 ... Reserve via operator site' isn't on the pages). DROP CANDIDATE (workforce park, no posted rate, 7 Google reviews).",
+ "flags": [
+  "DROP CANDIDATE (long-stay test 2 / 'mostly long-stay and iffy', reviewer's call): the operator's only page leads with 'Minutes from the AI Data center and Hospitals. Solar farms are 10-30 miles away.' - workforce marketing - and posts no nightly (or any) rate, no site count, and no booking engine (phone only). Google 5.0 from just 7 reviews. RV LIFE shows $$ (avg_rate 35), but for a park long-stay in character an RV Life tier does not stand in for a posted nightly rate. Price gate itself can't be run (no rate); gateways.py: none within 40 km.",
+  "PRESENCE: working website with phone (325-320-6067), Google open with 7 reviews - passes the website route only.",
+  "HOOKUPS: the page says only 'We provide water'; the stored electric 50 and sewer true (sweep note prose) are cleared to unknown. Call to confirm.",
+  "WATERFRONT: in Hawley town, well away from Fort Phantom Hill Lake (the old note's 'near Fort Phantom Hill Lake' dropped) - not waterfront confirmed; no reservoir measurement needed.",
+  "PIN: stored 32.6106,-99.8169 is ~90 m from Google's point 32.60997,-99.81754 - fine.",
+  "PHONE/WEBSITE: 325-320-6067 and https://hawleywoodrvpark.com/ match."
+ ]
+}

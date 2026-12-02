@@ -1,0 +1,72 @@
+{
+ "id": 7545,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.gulfcoastrvresort.com/rates (operator, '© 2026', plain curl 200, read 2026-12-02): 'Rates Daily Starting at $55.00 Weekly Starting at $300.00 Monthly Starting at $625.00 +Electric Group Starting at $45.00'; 'Rates are based on two adults.'; 'TACO, Good Sam, AAA, FMCA and AARP are honored on Regular Daily Rates only (10% discount).'; 'Groups consist of six or more sites reserved at the same time, A Maximum of 12 Sites.'; 'There will be a 3.5% charge for Credit Cards.'; 'Monthly Special Book a monthly site from now until the end of January ... $590+electric'",
+  "https://www.gulfcoastrvresort.com/about-us (read 2026-12-02): 'Easy Access from IH 10'; '125 Large Concrete Pull-Thru Sites w/ Picnic Tables'; 'Wi-Fi, Cable TV'; 'Private A/C Restrooms / Showers'; 'Swimming Pool w/ Sun Deck'; 'FHU's. 20/30/50 Amps'; 'Big Rig Friendly'; 'Laundry'; 'Meeting Room'; 'Store / RV Supplies / Texas Souvenirs'; 'Rallies Welcome'; 'Located Within Ford Park Address: 5175 Brooks Road, Beaumont, TX 77705'",
+  "https://www.gulfcoastrvresort.com/ (read 2026-12-02): 'level Pull-Thru Big Rig friendly sites including all 30/50 amp electrical service'; 'located within 10 minutes are Comprehensive Medical Services, Refineries ...'; (409) 842-2285",
+  "https://www.gulfcoastrvresort.com/make-reservation (read 2026-12-02): a request form (arrival date, children by age, RV type, length of unit, message) - no online engine",
+  "Google Maps panel (headless browser under the shared lock, read 2026-12-02): 'Gulf Coast RV Resort' 4.3 (511 reviews), 5175 Brooks Rd, Beaumont, TX 77705, +1 409-842-2285, point 30.01714,-94.17192",
+  "trip_data/goodsam_parks.json (Good Sam directory cache): 'Gulf Coast RV Resort', Beaumont, gs true, military true, 30.0172,-94.17232",
+  "python3 audit/price_research/gateways.py 30.01800,-94.17180 (2026-12-02): none within 40 km; nearest Houston 119 km"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 55,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Daily from $55 for two adults; Good Sam, AAA, FMCA, AARP and TACO members get 10% off the regular daily rate. Weekly from $300, monthly from $625 plus electric. Paying by credit card adds 3.5%."
+   },
+   "source": "https://www.gulfcoastrvresort.com/rates ('Daily Starting at $55.00'; 'Rates are based on two adults'; 10% member discount; 3.5% card charge), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "phone",
+    "note": "Reservations by phone, email or the park's request form; no online booking engine."
+   },
+   "source": "https://www.gulfcoastrvresort.com/make-reservation (request form only) + home page phone/email, read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://www.gulfcoastrvresort.com/about-us ('FHU's. 20/30/50 Amps'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 125,
+    "pull_through": true
+   },
+   "source": "https://www.gulfcoastrvresort.com/about-us ('125 Large Concrete Pull-Thru Sites'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "laundry": true,
+    "wifi": true,
+    "camp_store": true
+   },
+   "source": "https://www.gulfcoastrvresort.com/about-us ('Private A/C Restrooms / Showers'; 'Laundry'; 'Wi-Fi'; 'Store / RV Supplies'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Big-rig RV park inside the Ford Park complex on Beaumont's west side, off I-10, with concrete pull-throughs, a pool, a meeting room and a small store; welcomes rallies. It also markets monthly stays (refineries are within 10 minutes). --Claude",
+ "summary": "Operator rates/about/reservation pages + Google + GS cache + gateways read: $55 daily (2 adults), GS/AAA/FMCA/AARP/TACO 10% -> $49.50; 125 concrete FHU 20/30/50 pull-throughs; request-form booking. Fees confirmed $55 (note refreshed), booking operator -> phone, hookups/sites (125, pull-through)/facilities written manual; note rewritten (location was wrong: it is off I-10 in Ford Park, not US 69/96/287; breakfast not on the pages). Google 4.3 (511). Not waterfront confirmed.",
+ "flags": [
+  "PRICE GATE (passes narrowly, reviewer's call): regular daily $55 for two adults (rates page, '© 2026'); Good Sam Park (Good Sam directory gs true) and the operator honors Good Sam/AAA/FMCA/AARP/TACO at 10% off the regular daily rate -> $49.50, under US$50. No gateway within 40 km (Houston 119 km). Credit-card payment adds 3.5% ($51.23 at the member rate) - a payment-method charge, not a mandatory fee. Google 4.3 (511 reviews), under ~4.5 - a narrow pass with mediocre reviews is a reviewer's drop candidate, not an automatic drop.",
+  "LONG-STAY: daily, weekly and monthly rates all posted; the home and rates pages lead with a monthly special ($590 + electric to end of January) and mention nearby refineries (workforce market). No age rule, no lot sales or membership wording. Nightly share unmeasured (no online engine; request form only). Reads as an ordinary transient/long-stay mix with posted nightly rates - tests 1, 2 and 5 pass; 4 unmeasured.",
+  "COASTAL/WATERFRONT: inland Beaumont (operator: 'Gulf Coast Fishing is only 45 minutes away') - not waterfront confirmed; no coastal value applies. No hurricane-damage notice; site live with current specials.",
+  "NOTE: the stored note's 'off US 69/96/287' and 'free continental breakfast' are not supported by the current pages (the park is 'Located Within Ford Park', 'Easy Access from IH 10'); replaced.",
+  "PIN: stored 30.01800,-94.17180 is ~95 m from Google's point 30.01714,-94.17192 - fine.",
+  "PHONE/WEBSITE: (409) 842-2285 and https://www.gulfcoastrvresort.com/ match."
+ ]
+}

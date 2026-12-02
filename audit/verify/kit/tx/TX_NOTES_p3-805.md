@@ -1,0 +1,12 @@
+# p3-805 notes
+- 7235 done: fees 25-35, roverpass, phone->361-594-3362, pin ~240m
+- 7044 done: Cedar Sage 20ft trailer max -> low 24; pin 360m -> 29.8684,-98.4852
+- 7545 done: $55, GS 10% -> 49.50 passes narrowly; Google 4.3/511
+- 7238 done
+- 7551 done: DROP cand Google 3.9/43
+- 7554 done: fee 25->30 conflict
+- 7555 done: DROP cand workforce/no rate
+- 7557 done
+- 7240 done
+- 7237 done via Wayback
+- 7236 done (reported fees)

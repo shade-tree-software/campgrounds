@@ -903,6 +903,8 @@ DROPS = {
     7220: ("2026-12-02", "mostly long-term and iffy (no rate anywhere, workforce belt)", "p3-801, 2026-12-02: no posted rate on the 2018 Wix site, in Google's 10 reviews or the 2026-10-16 capture (only RV Life $$ on 2 ratings); Crystal City Eagle Ford workforce belt; imagery ~60 pads nearly all holding trailers/fifth wheels; '24 Hour Self-Serve Check-In' the only transient sign (AWH 2026-11-11 mostly-long-term-and-iffy rule)"),
     7501: ("2026-12-02", "mostly long-term with no posted nightly rate or booking site", "p3-802, read Eagle Nest Hidden Lake site 2026-12-02: 'The first 15 sites that you'll see, are our Long Term sites. The sites to the right of those are our weekend sites' (~33-44% short-stay); no RV rate anywhere, 'BOOK NOW! - CALL'; Google 4.7 / 93"),
     7532: ("2026-12-02", "no live web presence or posted rate", "p3-804, 2026-12-02: only presence a Facebook page (public text 'Concrete pull through stalls, close to Lake Timpson and Lake Murvall'); no website, booking engine or rate anywhere; Google 4.5 on 19 reviews (under the 25-review presence bar), RV Life 6 ratings"),
+    7551: ("2026-12-02", "Google reviews under 4.0 (private)", "p3-805, 2026-12-02: Google 3.9 / 43 (automatic private drop, no --AWH note); \$30 nightly confirmed on the 2026 page"),
+    7555: ("2026-12-02", "mostly long-term and iffy (workforce-marketed, no posted rate)", "p3-805, read Hawleywood RV Park one-page site 2026-12-02: 'Minutes from the AI Data center and Hospitals. Solar farms are 10-30 miles away.'; no rate or site count anywhere, phone-only booking; Google 5.0 on 7 reviews; RV Life \$\$ only (AWH 2026-11-11 mostly-long-term-and-iffy rule)"),
 }
 
 if __name__ == "__main__":
