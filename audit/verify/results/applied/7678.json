@@ -1,0 +1,45 @@
+{
+ "id": 7678,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://oakdalepark.com/ (operator; plain curl answers a Cloudflare 'Just a moment...' 403, read in the headless browser with a full Chrome UA under the shared lock, 2026-12-02): '100th Anniversary', 'Oldest RV Park in Texas | Largest Swimming Pool | Located across from the Big Rocks and River', 'RESERVATIONS CALL: (254) 897-2321', '120 RV Spaces with full hook-ups', '20 spaces for tent camping with electricity', '20 Cabins', 'Two bunkhouses', 'Two bath houses', 'Laundromat', 'Park store', 'Free Wifi'; BOOK NOW links to https://reserve5.resnexus.com/resnexus/reservations/lodging/C2FE9E7E-9C13-4DC0-9E00-4D795B9DA54F?&tabID=1",
+  "https://oakdalepark.com/policies-and-regulations/ (headless browser, 2026-12-02): 'RVs must be 20 years of age or newer.'; 'All sites are FULL hookups.'; 'One vehicle is included with your reservation, there is a $5 fee per day for any other vehicles, golf carts, or motorcycles and $10 fee for overnight guests.'; 'EVENT WEEKENDS ALL GUEST WILL BE REQUIRED PAY A $10 RESORT FEE.'; 'MONTHLY RV SITE INFORMATION: Guest will be allowed to stay for 6 months at a time. ... For Long Term availability, please call.'; 'Check-in time is 1:00 PM Check-out time is 11:00 AM'",
+  "https://oakdalepark.com/about/ (headless browser, 2026-12-02): answered Cloudflare 'Performing security verification' - UNREAD, not retried",
+  "ResNexus booking engine (https://resnexus.com/resnexus/reservations/book/C2FE9E7E-9C13-4DC0-9E00-4D795B9DA54F): plain curl answers an Incapsula page (2026-12-02); not opened in the browser (standing rule). The stored fees rest on the read of that engine dated 2026-10-14 ('Standard 30 Pull Thru'; 'Standard Rate'; '$45.00 / night'; 50-amp back-in and pull-through standard sites $45, deluxe $55, tent $30, Oct 15-17 2026)",
+  "Google Maps (headless browser under the shared lock, 2026-12-02): 'Oakdale Park' 1019 NE Barnard St, Glen Rose, TX 76043 - 4.3 stars from 461 reviews; phone +1 254-897-2321; site oakdalepark.com; point 32.23951,-97.74525 (~110 m from the stored pin)",
+  "audit/price_research/gateways.py 32.24010,-97.74430 (2026-12-02): 'none within 40 km; nearest: Fort Worth 69 km'"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://oakdalepark.com/policies-and-regulations/ ('All sites are FULL hookups.') and oakdalepark.com ('120 RV Spaces with full hook-ups'), read 2026-12-02; 50 A from the ResNexus site types read 2026-10-14 (50-amp back-in and pull-through)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"laundry": true, "camp_store": true, "wifi": true},
+   "source": "https://oakdalepark.com/ ('Laundromat', 'Park store', 'Free Wifi'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://reserve5.resnexus.com/resnexus/reservations/lodging/C2FE9E7E-9C13-4DC0-9E00-4D795B9DA54F?&tabID=1"},
+   "source": "https://oakdalepark.com/ (BOOK NOW -> ResNexus; 'RESERVATIONS CALL: (254) 897-2321'), read 2026-12-02",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"extra_vehicle": {"included": 1, "amount": 5, "per": "night"},
+              "note": "Standard RV sites $45 a night (30-amp pull-through, 50-amp back-in and pull-through), deluxe $55, tent sites $30, on a 2-night search for October 15-17, 2026 (read 2026-10-14). Event weekends add a $10 resort fee for every guest. One vehicle is included; others $5 a day."},
+   "source": "https://oakdalepark.com/policies-and-regulations/ ('One vehicle is included with your reservation, there is a $5 fee per day for any other vehicles'; 'EVENT WEEKENDS ALL GUEST WILL BE REQUIRED PAY A $10 RESORT FEE.'), read 2026-12-02; rates from the ResNexus read of 2026-10-14 (engine unreadable 2026-12-02)",
+   "method": "manual"
+  }
+ },
+ "note": "Historic 1925 park at 1019 NE Barnard St in Glen Rose (National Register), billed as the oldest RV park in Texas, across from the Big Rocks on the Paluxy River; RV spaces plus electric tent sites, cabins and casitas, a large swimming pool and an event hall that hosts bluegrass festivals. RVs must be 20 years old or newer. Near Dinosaur Valley SP. --Claude",
+ "summary": "Operator site (browser; Cloudflare to curl): 120 full-hookup RV + 20 electric tent sites, laundry/store/WiFi, books on ResNexus; policies: RVs 20 years or newer, 1 vehicle included (+$5/day), $10 resort fee on event weekends, monthly stays capped at 6 months; ResNexus unreadable (Incapsula) so the $45-55 rate rests on the 2026-10-14 read; Google 4.3/461; note cleaned.",
+ "flags": [
+  "PRICE: base $45 (standard 30/50-amp sites) from the ResNexus read of 2026-10-14 - under the US$50 gate (no gateway: Fort Worth 69 km). Could not be re-read 2026-12-02 (ResNexus Incapsula; not opened in the browser). Event weekends add a mandatory $10 resort fee per the policies page - $55 on those weekends, still $45 on ordinary nights. Google Maps 4.3 from 461 reviews; RV Life 4.5/$$ stored; good_sam true (directory, derived) left alone.",
+  "LONG-STAY: passes - a family/event park selling nightly sites online; monthly guests are capped at 6 months at a time and must leave a week before returning ('For Long Term availability, please call').",
+  "CRITERIA (rig age): 'RVs must be 20 years of age or newer.' - a 2023 rig passes; kept as a note line.",
+  "UNREAD: oakdalepark.com/about/ (Cloudflare verification on the second page load, not retried) and the ResNexus engine (rates, site lengths, current availability).",
+  "WEBSITE: stored second line https://resnexus.com/resnexus/reservations/book/C2FE9E7E-... is the old engine path; the site's BOOK NOW now points to https://reserve5.resnexus.com/resnexus/reservations/lodging/C2FE9E7E-9C13-4DC0-9E00-4D795B9DA54F?&tabID=1 (written to booking.url) - suggest website 'https://oakdalepark.com/' alone. Phone 254-897-2321 confirmed.",
+  "PIN: stored 32.24010,-97.74430 vs Google 32.23951,-97.74525 (~110 m) - within the park; fine."
+ ]
+}

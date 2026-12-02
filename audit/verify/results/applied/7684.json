@@ -1,0 +1,55 @@
+{
+ "id": 7684,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://oleanderacres.com/rv-rates/ (operator; plain curl answers 'Not Acceptable ... Mod_Security' 406, read in the headless browser with a full Chrome UA under the shared lock, 2026-12-02): 'Daily (includes electricity) $45 $55 $65' (Regular / Large / Extra Large Lot); 'Weekly (includes electricity) $250 $260 $300'; '1 Month + Electricity $425 $435 $465' ... '5 Month + Electricity $2,125 $2,175 $2,325'; 'Year - Park Model $2,545'; 'All rates include sewer / water and are based on one or two (1 or 2) people in an RV. Extra Person Rate is $4.00 per person, per day.'; 'for those Winter Texans who enjoy spending their time in South Texas'",
+  "https://oleanderacres.com/ (headless browser, 2026-12-02): 'PERFECT FOR WINTER TEXANS – PERFECT FOR VACATIONERS'; 'We are opened year round and offer Winter Texans the most affordable full-service RV campground'; 'Our 300 full service hookups and 10 park model rentals'; 'Vacationers and full-time RVers alike'; 'Lifetime friendships have been developed by our visitors during their winter stays ... many come back year after year'; RESERVATIONS -> https://app.fireflyreservations.com/Reserve/Property/OleanderAcresRVResort",
+  "https://oleanderacres.com/amenities/ (headless browser, 2026-12-02): 'Daily/weekly/monthly rates', '300 large tree-lined sites', 'Large full-service pull thrus accommodate ANY size rig', 'Wi-Fi access', 'Clean restrooms/showers', 'Premium tent sites', 'Laundromat and dump station'",
+  "https://oleanderacres.com/mobile-home-rates/ (headless browser, 2026-12-02): 'Mobile Home $400 ($4,800 per year) ... 6x6 $2,175 Yearly $2,345'; mobile-home gas rates; ten lots listed ('Lot 21', 'Lot 72', ... 'Lot 232')",
+  "https://app.fireflyreservations.com/Reserve/Property/OleanderAcresRVResort (Firefly engine, headless browser, 2026-12-02): unit types Lodging / Mobile Home Site / RV Site / Storage / Tent Site; Nightly and 'ONGOING Pay monthly' reservation types; a nightly RV Site search for 2027-01-12 returned no unit list (page carries a reCAPTCHA key) - nightly share UNMEASURED",
+  "Google Maps (headless browser under the shared lock, 2026-12-02): 'Oleander Acres RV Resort' 2421 S Conway Ave, Mission, TX 78572 - 4.4 stars from 102 reviews; phone +1 956-585-9093; site oleanderacres.com; point 26.18289,-98.33052 (~70 m from the stored pin)",
+  "audit/price_research/gateways.py 26.18294,-98.33124 (2026-12-02): 'none within 40 km; nearest: San Antonio 361 km'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 45, "nightly_high": 65, "currency": "USD", "checked": "2026",
+              "extra_person": {"included": 2, "amount": 4, "per": "night"},
+              "note": "Daily rates including electricity, by lot size: $45, $55 and $65 (extra-large); weekly $250-300; monthly $425-465 plus electricity. Rates cover 1 or 2 people. The page gives no year. Read 2026-12-02."},
+   "source": "https://oleanderacres.com/rv-rates/ ('Daily (includes electricity) $45 $55 $65'; 'based on one or two (1 or 2) people in an RV. Extra Person Rate is $4.00 per person, per day.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://app.fireflyreservations.com/Reserve/Property/OleanderAcresRVResort"},
+   "source": "https://oleanderacres.com/ (RESERVATIONS / BOOK NOW -> Firefly Reservations engine with nightly RV Site bookings), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 300, "pull_through": true},
+   "source": "https://oleanderacres.com/amenities/ ('300 large tree-lined sites'; 'Large full-service pull thrus accommodate ANY size rig'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"water": true, "sewer": true},
+   "source": "https://oleanderacres.com/ ('Our 300 full service hookups') + /rv-rates/ ('All rates include sewer / water'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "dump": true, "wifi": true},
+   "source": "https://oleanderacres.com/amenities/ ('Clean restrooms/showers', 'Laundromat and dump station', 'Wi-Fi access'), read 2026-12-02",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://oleanderacres.com/ ('We are opened year round'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Mostly long-stay: a Winter Texan park in the Rio Grande Valley (Mission, 2421 S Conway Ave), sold mostly by the month and season, with tree-lined sites, 10 park-model rentals and a section of owner-placed mobile homes on rented lots. Takes daily and weekly stays; all ages. --Claude",
+ "summary": "Operator pages (browser; Mod_Security to curl): $45-65 daily by lot size confirmed (+$4 a person over 2), 300 full-service sites with pull-throughs, showers/laundry/dump/WiFi, open year-round, Firefly booking; Winter Texan park with mobile-home lot rent; Google 4.4/102; nightly share unmeasured (Firefly search returned nothing); note cleaned.",
+ "flags": [
+  "PRICE: $45 a night for a regular lot (includes electricity; no year on the page, read 2026-12-02) - under the US$50 gate; no gateway (San Antonio 361 km). Google Maps 4.4 from 102 reviews; RV Life 4.5/$$ stored.",
+  "LONG-STAY (Winter Texan park; read as passing, borderline): test 2 passes (daily $45 posted, Firefly engine sells nightly RV sites); test 4 UNMEASURED - a nightly Firefly search for 2027-01-12 returned no unit list (reCAPTCHA-guarded engine; not pushed further); test 5: the park also rents lots to mobile homes ('Mobile Home $400 ($4,800 per year)', ten lots listed) beside its 300 RV sites and 10 park-model rentals - a lot-rent section, not lots for sale. The operator leads with 'PERFECT FOR WINTER TEXANS – PERFECT FOR VACATIONERS' and 'Vacationers and full-time RVers alike'. No age rule found ('all ages' kept from the earlier note). The note keeps its 'Mostly long-stay' line.",
+  "HOOKUPS: stored electric 50 (note prose, derived) - the pages say 'full service hookups' with no amperage; left alone, unconfirmed.",
+  "WEBSITE/PHONE: https://oleanderacres.com/ and 956-585-9093 confirmed (site and Google). PIN within ~70 m of Google's point - fine."
+ ]
+}

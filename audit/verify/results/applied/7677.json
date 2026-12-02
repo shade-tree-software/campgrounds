@@ -1,0 +1,50 @@
+{
+ "id": 7677,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.oakhollowrvparktx.com/ (stored website, plain curl 2026-12-02): redirects to https://www.ncodocs.com/physicians, an Indonesian 'TOTO TOGEL' gambling spam page - the domain is hijacked (the same spam title was captured 2026-10-16 in audit/price_research/private_2026-10-16/browser_TX.jsonl)",
+  "https://web.archive.org/web/20260214103109/http://oakhollowrvparktx.com/Rates.php (old operator rates page, capture 2026-02-14): '$52 NIGHTLY---Pull/Thru $56', '$42.50 NIGHTLY-GSR', '$225 WEEKLY', '$595 MONTHLY plus $0.14 KW', 'Come camp with us for five months and your six months is Free'; home page capture 2026-04-20 'Park your RV in one of our comfortable Shaded sites'",
+  "https://oakhollowrvpark.com/ (the operator's current site, linked from the Google Maps listing; same address 16730 County Road 127 Pearland and phone (281)-960-2250; 'Copyright © 2025 Oak Hollow RV Park TX'; plain curl 2026-12-02): 'Oak Hollow offers a welcoming environment for both short-term guests and long-term residents.'; 'We offer competitive nightly, weekly, and monthly rates'; 'Our RV sites include 30 & 50 AMP service with electric, sewer, water, and free WiFi'; 'a laundry area'; FAQ 'How do I make a reservation? Simply give us a call or fill out our contact form'; the Book Now buttons go to /contact",
+  "https://oakhollowrvpark.com/pricing/ (2026-12-02): 'Full Hook-Up RV Sites 30 & 50 AMP RV PADS WITH ELECTRIC, SEWER, WATER, FREE WiFi Laundry Area $60 NIGHTLY—Pull/Thru $65 $245 WEEKLY $650 MONTHLY plus Electricity'",
+  "Google Maps (headless browser under the shared lock, 2026-12-02): 'Oakhollow RV Park' 16730 County Rd 127, Pearland, TX 77581 - 4.3 stars from 87 reviews; phone +1 281-960-2250; site oakhollowrvpark.com; point 29.52697,-95.24840 (~55 m from the stored pin)",
+  "Esri World_Imagery at the pin (400 m frame, 2026-12-02): one wooded loop park of ~100 pads; nearly every pad occupied in the image, many units look settled in",
+  "audit/price_research/gateways.py 29.52738,-95.24803 (2026-12-02): 'Houston (metro, 28 km)'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 60, "nightly_high": 65, "currency": "USD", "checked": "2026",
+              "note": "Back-in sites $60 a night, pull-through $65; $245 a week; $650 a month plus electricity. The page gives no year (site copyright 2025); read 2026-12-02."},
+   "source": "https://oakhollowrvpark.com/pricing/ ('$60 NIGHTLY—Pull/Thru $65 $245 WEEKLY $650 MONTHLY plus Electricity'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://oakhollowrvpark.com/ ('Our RV sites include 30 & 50 AMP service with electric, sewer, water, and free WiFi'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"laundry": true, "wifi": true},
+   "source": "https://oakhollowrvpark.com/pricing/ ('FREE WiFi Laundry Area'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://oakhollowrvpark.com/pricing/ ('$60 NIGHTLY—Pull/Thru $65'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone"},
+   "source": "https://oakhollowrvpark.com/ (FAQ 'How do I make a reservation? Simply give us a call or fill out our contact form'; Book Now opens the contact page), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Small wooded RV park off CR 127 in Pearland, south of Houston, with shaded sites. It takes nightly guests alongside long-term residents, and most pads look occupied in imagery: call the park to confirm a nightly site. --Claude",
+ "summary": "Old domain hijacked (gambling spam); operator's current site oakhollowrvpark.com: $60 back-in / $65 pull-through (was $52/$56), weekly/monthly too; hookups 50/W/S, laundry, WiFi, pull-throughs confirmed; books by phone/contact form; Google 4.3/87; over the gate but Houston gateway 28 km; note cleaned.",
+ "flags": [
+  "PRICE: cheapest RV night $60 (back-in), pull-through $65, on the operator's current pricing page (no year; read 2026-12-02) - over the US$50 gate, but audit/price_research/gateways.py finds the Houston metro 28 km away, so it passes on the gateway rule. The old site's Feb 2026 capture had $52/$56 and a '$42.50 NIGHTLY-GSR' (Good Sam rate) line; the current page shows no Good Sam rate, and the stored good_sam false (Good Sam directory, derived) was left alone. Google Maps 4.3 from 87 reviews.",
+  "LONG-STAY (borderline, read as passing): the operator posts a nightly rate (test 2 passes) and says it serves 'both short-term guests and long-term residents'; monthly $650 + electric; the old site ran a 'camp with us for five months and your six months is Free' long-term special; a testimonial on the site describes a three-month stay; imagery shows nearly every pad occupied. No booking engine, so the nightly share could not be measured. Not dropped: nightly rate posted and the park markets nightly/weekly stays first.",
+  "WEBSITE: stored https://www.oakhollowrvparktx.com/ is hijacked (redirects to a gambling spam page, read 2026-12-02; same on 2026-10-16). Replace with https://oakhollowrvpark.com/ (old -> new: 'https://www.oakhollowrvparktx.com/' -> 'https://oakhollowrvpark.com/'). Phone 281-960-2250 confirmed (site and Google).",
+  "FEES (not written): the old site's rules page (capture 2026-01-22) said 'Two vehicle per site plus your RV. Additional vehicle $15.00 per day.'; the current site's rules page is empty, so extra_vehicle was not written.",
+  "PIN: stored 29.52738,-95.24803 sits on the park loop (Google 29.52697,-95.24840, ~55 m) - fine."
+ ]
+}

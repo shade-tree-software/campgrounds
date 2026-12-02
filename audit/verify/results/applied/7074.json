@@ -1,0 +1,45 @@
+{
+ "id": 7074,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://tpwd.texas.gov/state-parks/palo-duro-canyon/fees-facilities/campsites (TPWD, plain curl 2026-12-02): 'Campsites with Electricity (Juniper) Number of Sites: 18 ... Two vehicles per site are allowed. We charge an excess vehicle fee of $10 per vehicle per night for any vehicles beyond two. ... Water hookup 30 amp hookup 50 amp hookup ... Paved sites Restrooms with showers nearby $26'; 'Campsites with Electricity (Mesquite | Sagebrush) Number of Sites: 47 ... Some sites will hold up to 60-foot RVs. ... 30 amp hookup 50 amp hookup ... $26'; 'Campsites with Electricity (Hackberry) Number of Sites: 32 ... Some sites will hold up to 60-foot RVs. ... 20 amp hookup 30 amp hookup ... $26'; 'Campsites with Water ... Number of Sites: 18 These tent-only campsites are in the Fortress Cliff area. ... Tent camping only. No pop-up campers, travel trailers, or motor homes are allowed in this area. ... $16'; 'Primitive Campsites (Hike-in) ... $12'; 'Group Camp (Wolfberry) ... nine campsites with 30/50-amp electric ... $250'; 'Group Camp (Youth) ... $50' (same types and prices as the repo cache audit/state_park_fees/tx_park_pages_2026-10-12.json)",
+  "https://tpwd.texas.gov/state-parks/palo-duro-canyon (2026-12-02): '(806) 488-2227'; 'Entrance Fees Adult : $8 Daily Child 12 Years and Under: Free'; 'Hours Open daily. Office hours: 7:30 a.m. - 5:30 p.m. Gate hours: 7:30 a.m. - 10 p.m.'; 'Flash flooding is a serious danger.'; separate 'Horse Sites' page ('Park your trailer at the equestrian campground')",
+  "https://tpwd.texas.gov/state-parks/palo-duro-canyon/alert-1 (2026-12-02): 'Closures for Wildlife Management The backcountry and nearby areas (including the equestrian area, sponsored youth group area, and backcountry hiking and camping) will be closed ... 10 p.m. on Dec. 1 to 7:30 a.m. on Dec. 18 The park will be closed beyond the Old West Stables ... 10 p.m. on Dec. 1 to 7:30 a.m. on Dec. 14 Only permitted hunters will be allowed on these dates.'",
+  "TPWD Texas_State_Parks_Public_Areas FeatureServer/2 (2026-12-02): Palo Duro camp-area points - Sagebrush 34.97634,-101.67610; Hackberry 34.96715,-101.67086; Fortress Cliff 34.94364,-101.66076; Juniper 34.93735,-101.64950; Mesquite 34.93516,-101.63637; Equestrian 34.93192,-101.63457; Wolfberry Group 34.93725,-101.64758; Late Arrival 34.98392,-101.70241"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 26, "nightly_high": 26, "currency": "USD", "checked": "2026", "surcharges": null,
+              "extra_vehicle": {"included": 2, "amount": 10, "per": "night"},
+              "note": "Water and electric sites $26 a night in every RV loop (Juniper, Mesquite, Sagebrush, Hackberry); the Fortress Cliff water-only sites ($16) are tent-only; hike-in primitive $12; Wolfberry group camp $250. Two vehicles a site, $10 a night for each extra. Plus the park's daily entrance fee, $8 a person 13 and older (12 and under free). TPWD campsite page, read 2026-12-02."},
+   "source": "https://tpwd.texas.gov/state-parks/palo-duro-canyon/fees-facilities/campsites ('$26 Nightly' x3; 'These tent-only campsites are in the Fortress Cliff area ... No pop-up campers, travel trailers, or motor homes' $16; 'excess vehicle fee of $10 per vehicle per night for any vehicles beyond two'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://tpwd.texas.gov/state-parks/palo-duro-canyon/fees-facilities/campsites (Juniper and Mesquite/Sagebrush: 'Water hookup 30 amp hookup 50 amp hookup'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 115, "max_rig_ft": 60},
+   "source": "https://tpwd.texas.gov/state-parks/palo-duro-canyon/fees-facilities/campsites (Juniper 18 + Mesquite/Sagebrush 47 + Hackberry 32 RV sites + Fortress Cliff 18 tent sites; 'Some sites will hold up to 60-foot RVs'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true},
+   "source": "https://tpwd.texas.gov/state-parks/palo-duro-canyon/fees-facilities/campsites ('Restrooms with showers nearby'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Second-largest canyon in the US; camping is on the canyon floor along Park Road 5, reached by a steep road down from the rim. RV loops: Juniper (paved sites) and Mesquite/Sagebrush with 30/50-amp, Hackberry with 20/30-amp; Fortress Cliff is tent-only, and the equestrian camp, cabins and backpack camping are separate. The Prairie Dog Town Fork of the Red River crosses the canyon floor; the park warns that flash flooding is a serious danger. --Claude",
+ "summary": "TPWD pages: RV loops all $26 (the stored $16 base was the Fortress Cliff tent-only type, and the $10 electric surcharge goes) -> fees 26/26, +$10 a vehicle over 2; electric 50, count 115 (97 RV + 18 tent), max 60, showers; hunt closures Dec 1-18 2026 (flag only); pin sits on the tent-only Fortress Cliff area -> Juniper loop; split candidates; note cleaned.",
+ "flags": [
+  "FEES CORRECTION: the stored base $16 'water only' + electric $10 surcharge priced the Fortress Cliff 'Campsites with Water', which TPWD says are 'tent-only ... No pop-up campers, travel trailers, or motor homes are allowed in this area'. Every RV loop is $26 - written as 26/26 with the surcharge cleared.",
+  "PIN: stored 34.9432,-101.6615 sits ~80 m from TPWD's 'Fortress Cliff Camp Area' point - the tent-only area. Move to an RV loop: suggest Juniper 34.93735,-101.64950 (3DEP ~854 m; stored elevation 863 m), ~1.27 km ESE of the stored pin.",
+  "SPLIT CANDIDATES (TPWD names each area and the points sit 1-6 km apart along Park Road 5, each on its own loop road): Juniper 18 W/E 30/50 A sites (34.93735,-101.64950); Mesquite (34.93516,-101.63637) and Sagebrush (34.97634,-101.67610), 47 W/E 30/50 A sites between them (TPWD gives one combined count; the two points are 5.8 km apart); Hackberry 32 W/E 20/30 A sites (34.96715,-101.67086, ~1.1 km from Sagebrush). All book on the TPWD ReserveAmerica system (https://texasstateparks.reserveamerica.com/camping/palo-duro-canyon-state-park/r/campgroundDetails.do?contractCode=TX&parkId=1200105; per-loop links unread - the system is in maintenance). Reviewer to decide whether to split; reported, not split.",
+  "CLOSURES (dated, short - not written as status): wildlife-management hunts close the backcountry, equestrian area and youth group area 10 p.m. Dec 1 to 7:30 a.m. Dec 18, 2026, and the park beyond the Old West Stables 10 p.m. Dec 1 to 7:30 a.m. Dec 14 ('Only permitted hunters will be allowed on these dates').",
+  "ACCESS: the old note's '~10% grade' figure was a measured grade with no TPWD source; the TPWD pages carry no RV/trailer restriction on Park Road 5 and post 60-ft sites - kept as 'a steep road down from the rim' without the figure.",
+  "HORSES: the equestrian campground is its own area (TPWD 'Horse Sites' page, point 34.93192,-101.63457, ~400 m from Mesquite) - separate, not mixed into the RV loops.",
+  "WATERFRONT: not waterfront stands (the Prairie Dog Town Fork is a shallow, often-dry channel not adjacent to the pads in the stored evidence; nothing read contradicts it). Phone (806) 488-2227 confirmed."
+ ]
+}
