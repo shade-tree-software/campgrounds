@@ -52,3 +52,4 @@ Batches applied:
 - p3-802 (2026-12-02): 10 applied, drop 7501 Eagle Nest Hidden Lake (long-term, no rate); pins 7032/7224/7504; phone 7224; websites 7493/7222; rename 7504. Parallel exception ended (AWH): finishing p3-803..805, then one at a time.
 - p3-804 (2026-12-02): 10 applied, drop 7532 Frontier RV (no presence); pins 7042/7039/7040; phone 7526; RA root links trimmed 7040-7042; rename 7041; split leads 11-12 (Galveston Island, Goose Island).
 - p3-805 (2026-12-02): 9 applied, drops 7551 Harlowe's (Google 3.9) + 7555 Hawleywood (workforce, no rate); pins 7044/7235/7237; phones x3; websites x5; lead 13.
+- p3-803 (2026-12-02): 3 applied, 8 drops: six 55+ Encore RGV resorts over the gate even with GS (14733-14739), 7513 Encino Grande (no presence), 7515 End Of The Road (hijacked domain, resident park); phone 7034; 7516 unsourced sites cleared. Parallel run over; one verifier at a time from p3-806.
