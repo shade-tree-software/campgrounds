@@ -27,7 +27,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15845. NEXT: NM queue DONE (p3-757..778). u-14 (8094) DONE. NEXT: NM lead 1, then 2..19, one agent each.
+Next id 15846. NEXT: NM queue DONE (p3-757..778). u-14 (8094) DONE. NEXT: NM lead 1, then 2..19, one agent each.
 
 Batches applied:
 - p3-757 (2026-12-01, first NM batch): 9 applied, 2 drops (7975 Dog Canyon no agency camping area; 8144 Angel Peak 'daily visitors as availability allows' at $50); 7976 riverfront->riverview; pins 8131 (760 m)/7996 (960 m)/8008; phones 8002/8008/7976/7996/7955; websites 8021/8139; lead 1 Golden Eagle RV.
@@ -70,3 +70,4 @@ Batches applied:
 - NM lead 13 (2026-12-02): heron-lake-west-end ADDED 15840 La Laja (lakeview; one site on the water - reversible), 15841 Ponderosa (lakefront, May-Sep), 15842 Ridge Rock (lakefront, year-round); Piedra Cove skipped (1 site, 15 ft). 7947 renamed (Willow Creek and Blanco Campgrounds), 57 sites, season year-round with Blanco's closure noted. Next id 15843.
 - NM lead 14 (2026-12-02): sims-mesa ADDED 15843 (state, 32 sites 20-50 ft, 30 A on 14, $15-30, year-round via Sims Main; NM 539 closure is the Pine-side road, not Sims' NM 527). Next id 15844.
 - NM lead 15 (2026-12-02): pine-rv-park ADDED 15844 (private, Artesia, 75 pull-throughs, $48 overnight on an unlinked operator page - call caveat; separate_from 8146). Next id 15845.
+- NM lead 16 (2026-12-02): sumner-lake-east-side ADDED 15845 (state, 10 sites W / W+E to 50 A, $20-35, Apr 1-Sep 30, not waterfront - reversible). 7949 renamed (Pecos/Mesquite), 23 sites, electric 30. New unvetted lead 20 (Shady Side / Raccoon below the dam) appended to nm_leads.txt. Next id 15846.
