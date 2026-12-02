@@ -1,0 +1,53 @@
+{
+ "id": 7566,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://rvtexasresort.com/rates-1 (operator, plain curl, read 2026-12-02; '© 2026'): 'All RV Sites are full hook-ups, 20, 30, and 50 amp service, water and sewer, WIFI. 2 pets maximum per RV/Tent. Prices are all inclusive.'; 'RV Sites Daily Rate | $50.00 Minimum: Two or more nights Weekly | $250.00 Monthly | $450.00'; 'Tent Camping $40.00 Includes electric & water'; 'Reservations require a 1 night deposit. Deposits are NON-REFUNDABLE!'; 'We DO NOT give refunds or rain checks.'; 'All prices are subject to change. Please contact the office for verification. 830 589-7475'",
+  "https://rvtexasresort.com/ (read 2026-12-02): 'We offer RV sites for pull campers, 5th wheels, Motorhomes and tent camping. We also have cabins and shelters ... River access (Medina River), Dog Park, A large Event Center ... Rec Center ... a Texas shaped swimming pool ... Nature trails ... a Laundry Room, common shower facilities. Free WiFi.'; 'Everyone from Full Time Campers, to Winter Texans to weekend family camping are welcome at our resort.'; 'Request Reservation' form (name, email, RV or Cabin, phone); 'Check-In: 3 PM ... Check-Out: 12:00 noon'",
+  "https://rvtexasresort.com/rv-directions (read 2026-12-02): 'DO NOT TRAVEL ON 16 S TO MEDINA, THERE IS A LARGE HILL WITH VERY TIGHT TURNS THAT IS NOT SAFE FOR RV TRAVEL. Instead take 173 towards Bandera, then go to FM Road 2828 turn right to State Highway 16 ...'",
+  "https://rvtexasresort.com/park-map (park map image, '© 2022', read 2026-12-02): RV site markers 1-33, 40-45, 46-53 and 66-83 (about 65), cabins 34-41 and 63-65, shelters, '5 Horse Pens' and 'Large Horse Pen' at the north end by the Medina River, 'Hwy. 16 North To Kerrville NOT Recommended For RVs', 'RV Pricing is All Inclusive'",
+  "Google Maps place panel (headless browser under the shared lock, 2026-12-02): 'Hill Country RV Resort and Event Center' 4.4 stars (94 reviews), +1 830-589-7475, 17740 TX-16, Medina, TX 78055, at 29.84058,-99.27884",
+  "python3 audit/price_research/gateways.py 29.84070,-99.28001 (2026-12-02): 'none within 40 km; nearest: San Antonio 89 km'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 50, "nightly_high": 50, "currency": "USD", "checked": "2026",
+              "note": "RV sites (full hookups, 20/30/50 amp, WiFi) $50 a night, $250 a week, $450 a month, all inclusive; tent camping with water and electric $40. The page gives no year (site footer 2026)."},
+   "source": "https://rvtexasresort.com/rates-1 ('Daily Rate | $50.00'; 'Weekly | $250.00'; 'Monthly | $450.00'; 'Prices are all inclusive.'; 'Tent Camping $40.00'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone", "min_stay": [{"nights": 2, "applies": "always"}],
+              "note": "Reserve by phone or the website's request form; a one-night deposit, non-refundable, and no refunds or rain checks. Check-in 3 pm, check-out noon."},
+   "source": "https://rvtexasresort.com/rates-1 ('Minimum: Two or more nights'; 'Reservations require a 1 night deposit. Deposits are NON-REFUNDABLE!') + https://rvtexasresort.com/ ('Request Reservation' form; check-in/out hours), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://rvtexasresort.com/rates-1 ('All RV Sites are full hook-ups, 20, 30, and 50 amp service, water and sewer, WIFI.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"wifi": true, "laundry": true, "showers": true},
+   "source": "https://rvtexasresort.com/ ('a Laundry Room, common shower facilities. Free WiFi.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": null},
+   "source": "stored 52 rested on note prose; no operator page states a count and the 2022 park map shows about 65 RV site markers (1-33, 40-45, 46-53, 66-83) - cleared (https://rvtexasresort.com/park-map, read 2026-12-02)",
+   "method": "manual"
+  }
+ },
+ "note": "Hill Country resort on SH-16 north of Medina with Medina River access, cabins and shelters, a large event center (weddings, rallies), a pool, rec center, dog park, nature trails and horse pens by the river. Welcomes full-timers and Winter Texans as well as weekend campers. The operator says not to come on SH-16 south from Kerrville (a large hill with very tight turns): approach via TX-173 and FM 2828 through Medina, or from Bandera. --Claude",
+ "summary": "Operator rates/home/directions/map pages + Google 4.4/94 + gateway: $50 a night all-inclusive with a standing 2-night minimum, FHU 20/30/50 A, phone/request-form booking. Fees (+note), booking (platform phone, min_stay kept, note), hookups, facilities (+laundry, showers) manual; sites.count 52 cleared (map shows ~65); note rewritten with the operator's route warning.",
+ "flags": [
+  "PRICE GATE: $50 a night 'all inclusive' (operator rates page, no year; footer 2026) - passes at the line (if the all-inclusive figure includes tax, the pre-tax rate is lower). No gateway within 40 km (San Antonio 89 km); stored good_sam false. Google Maps 4.4 stars (94 reviews).",
+  "MINIMUM STAY: 'Minimum: Two or more nights' on RV sites, standing (all year) - 2 nights is under the 3-night drop line; recorded in booking.min_stay.",
+  "LONG-STAY CHARACTER (no drop): monthly $450 / weekly $250 vs $50 nightly; 'Everyone from Full Time Campers, to Winter Texans to weekend family camping are welcome'; community pages (Friendships, HCRV Quilters, Beanbag Baseball, Pickleball). Nightly share unmeasured (no engine; request form/phone). Five tests: (1) $50 passes; (2) nightly rate posted + phone, deposit only (no application/approval); (3) 2-night minimum passes; (4) no count published; (5) RV park with cabins, no homes/lots sold. Reviewer may want a 'many long-stay guests' caveat; none written since no share was measured.",
+  "ACCESS (keep, route in note): operator: 'DO NOT TRAVEL ON 16 S TO MEDINA, THERE IS A LARGE HILL WITH VERY TIGHT TURNS THAT IS NOT SAFE FOR RV TRAVEL' (SH-16 from Kerrville only); the approach from Medina/Bandera via TX-173 and FM 2828 has no warning - the one-direction camper-route precedent.",
+  "HORSES (no drop): park map shows '5 Horse Pens' and a 'Large Horse Pen' in their own area at the north end by the river, separate from the RV loops; 'Motorcycle, Pet and Horse Friendly' - an amenity, not horse sites in the general loops.",
+  "SITES: stored count 52 (note prose) has no source; the 2022 park map's RV markers number about 65 (1-33, 40-45, 46-53, 66-83; shelters 78-87 overlap the numbering) - cleared rather than guessed.",
+  "BOOKING: platform phone (website 'Request Reservation' is a contact form, not an engine).",
+  "WATERFRONT: not waterfront stands (RV loops away from the river; river access by the horse pens at the north end per the map). Phone 830-589-7475 and website confirmed."
+ ]
+}

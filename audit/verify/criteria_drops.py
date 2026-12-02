@@ -913,6 +913,8 @@ DROPS = {
     14733: ("2026-12-02", "over the US$50 price gate (55+ Encore resort)", "p3-803, Encore Tropic Winds NewBook one-night quotes for 2027-01-26 and 2027-06-15: cheapest RV night $62 Jun / $63 Jan; Good Sam 10% = $55.80, still over; no gateway (San Antonio ~365 km); Google 4.5 / 248; 55+ check-in age"),
     7513: ("2026-12-02", "no live web presence", "p3-803, 2026-12-02: only presence a Facebook page (15 followers, 0 reviews; 'Daily rate $40' undated, monthly rates lead); no website; Google 4.2 on 11 reviews (under the 25-review presence bar)"),
     7515: ("2026-12-02", "website dead and hijacked; resident park with no nightly rate", "p3-803, 2026-12-02: endoftheroadrvpark.com now redirects to a spam shop (Wayback 'Website Disabled' 2025-06-13..2026-06-10); last real capture (2024) pitches the park 'for residents', '10 to 12 miles from the Port Arthur and Beaumont refineries'; no nightly rate or booking anywhere; Google 4.2 / 81"),
+    7569: ("2026-12-02", "over the US$50 price gate", "p3-806, Good Sam booking engine for a 23-ft Class C on 2026-12-15, 2026-12-29, 2027-01-12, 2027-03-09: $75.00 a night on every available site; GS 10% = $67.50; no gateway (Big Bend 139 km); Google 4.6 / 702"),
+    7572: ("2026-12-02", "mostly long-term and iffy", "p3-806, 2026-12-02: operator FAQ 'Yes, the majority of our residents are long-term.'; RMS 2027-01-12 '2 Available, Only 1 left', 2027-05-11 'Sold out ... contact us ... to see if we can't squeeze you in'; Google exactly 4.0 / 82; $45 ($75 game weekends) (AWH 2026-11-11 mostly-long-term-and-iffy rule)"),
 }
 
 if __name__ == "__main__":

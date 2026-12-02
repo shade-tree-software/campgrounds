@@ -1,0 +1,59 @@
+{
+ "id": 7127,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232600 (read 2026-12-02): 'Hickory Creek (TX)'; phone '469-645-9100(NOT FOR RESERVATIONS)'; 'The large campground boasts 121 sites with electric hookups. Tent primitive walk-in sites are not available at this time. Park amenities include hot showers, a dump station, and boat ramp.'; notices 'Check in starts at 3:00pm', 'The park gate closes at 10pm and there is no entry/re-entry until 6am', 'Primitive sites are CLOSED at this time.', 'Campers are alloted 14 days in a 30 day period'; rules maxStay 14 nights 'Rolling 30 Days'; amenities 'Dump Station', 'Flush Toilets', 'Showers', 'Water'; physical address 1201 Point Vista Road, Hickory Creek, TX 75065",
+  "https://www.recreation.gov/api/camps/campgrounds/232600/rates (read 2026-12-02): Peak Season 2026-01-01..2026-12-31 and 2027-01-01..2027-12-31: STANDARD ELECTRIC $30, WALK TO $14",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232600 (catalog, read 2026-12-02): 129 sites - 119 STANDARD ELECTRIC (116 reservable, 3 not) permitting RV/Tent/Trailer, 'Electric Hookup' 50 on 118 and 30 on 1, 'Water Hookup' Y on 119, 9 Pull-Through, all paved; 10 WALK TO tent sites P01-P10; per-site lat/lng plotted on Esri",
+  "https://www.recreation.gov/api/camps/availability/campground/232600/month (Dec 2026, Feb 2027, May 2027 read 2026-12-02): electric sites Available/Reserved every month; only the walk-to sites Closed",
+  "https://www.swf-wc.usace.army.mil/lewisville/ (USACE Fort Worth District, read 2026-12-02): 'Reservations for camping at Hickory Creek Campground can be made at www.recreation.gov or by calling 1-877-444-6777.'; 'Phone: (469) 645-9100'",
+  "https://www.waterdatafortexas.org/reservoirs/individual/lewisville (read 2026-12-02): 'Conservation pool elevation 522.00 ft above NGVD29' (= 159.1 m)",
+  "USGS 3DEP via epqs.nationalmap.gov (2026-12-02): site 089 160.9 m, 087 161.3 m, 086 161.2 m; lidar water surface 159.0 m (= conservation pool) ~25-30 m south of 087-089, ground between 159.4-160.5 m",
+  "Esri World_Imagery 650 m and 130 m frames with the rec.gov site points (2026-12-02): east point loop 084-093 on open mown grass with scattered trees; west loop 011-029 under continuous oak woodland 40-60 m back from the shore"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026",
+              "note": "Water and electric sites $30 a night (rec.gov rate table for 2026 and 2027). The ten walk-to tent sites ($14) are closed for now."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232600/rates (STANDARD ELECTRIC 30, WALK TO 14; 2026 and 2027 seasons), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14,
+              "note": "14 nights in any rolling 30 days. Check-in from 3 pm with no early entry; the gate is shut 10 pm to 6 am with no entry."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232600 (rules maxStay 14 nights 'Rolling 30 Days'; notices on check-in and the gate) + https://www.swf-wc.usace.army.mil/lewisville/ ('Reservations ... www.recreation.gov'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:232600 ('Electric Hookup' 50 on 118 sites, 'Water Hookup' Y on 119), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 129, "pull_through": true,
+              "note": "119 paved water/electric sites (9 pull-through) and 10 walk-to tent sites; the walk-to sites are closed for now."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:232600 (129 sites: 119 STANDARD ELECTRIC, 10 WALK TO; 9 Pull-Through), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232600 (amenities 'Dump Station', 'Flush Toilets', 'Showers', 'Water'; 'hot showers, a dump station'), read 2026-12-02",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.recreation.gov/api/camps/availability/campground/232600/month (December 2026, February 2027 and May 2027 all selling the electric sites; rate seasons cover the whole year), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Corps campground on a peninsula on the Hickory Creek arm of Lewisville Lake, on the edge of the Dallas suburbs. The east loop's point sites (084-093) sit on open mown grass above the water; the west loop is under oak woodland set back from the shore. The walk-to tent sites are closed for now. --Claude",
+ "summary": "rec.gov facility/rates/catalog/calendar + USACE district page read: 129 sites (119 W/E 50 A, 10 walk-to closed), $30 for 2026-27, 14 nights/30 days, open all year. Fees confirmed (+note), booking/hookups/sites (count 129)/facilities/season (year_round) manual; note rewritten. WATERFRONT LEAD: lakeview stored, sites 087-089 measure lakefront.",
+ "flags": [
+  "WATERFRONT LEAD (upgrade candidate, stored lakeview, not changed): rec.gov site points plotted on Esri at 130 m - east point loop sites 087 (33.105817,-97.040246), 088 (33.105951,-97.040083) and 089 (33.106046,-97.039845) are ~25-32 m from the Lewisville Lake shore over open mown grass with a few scattered trees, no road or day-use between; 085/086 ~40 m. 3DEP: 089 pad 160.9 m, 087 161.3 m vs lidar water 159.0 m (conservation pool 522.00 ft NGVD29 = 159.1 m, waterdatafortexas.org), i.e. ~2-2.3 m above full pool over ~30 m (~7%) - passes the kayak test. All are reservable STANDARD ELECTRIC sites sold by the night. The stored evidence ('RV sites set back behind treeline/across open grass from coves ... view only') was read at the campground centre; the west loop (015-021, 40-60 m back under continuous oaks) is a view. Reviewer may raise to lakefront with a caveat naming 087-089.",
+  "PHONE: stored empty -> (469) 645-9100 (Lewisville Lake project office; rec.gov 'NOT FOR RESERVATIONS', USACE district page 'Phone: (469) 645-9100').",
+  "SITES: stored note '~111' sites; rec.gov description says '121 sites with electric hookups'; catalog has 119 electric + 10 walk-to = 129 (written).",
+  "PIN: stored 33.10964,-97.04564 is on the park road near the entrance ~245 m NW of the site centroid 33.10804,-97.04392 - under the 250 m line; optional move to the centroid.",
+  "STATUS: open. Walk-to primitive sites closed ('Primitive sites are CLOSED at this time') - in the note, not a status.",
+  "rec.gov militaryDiscount rule present - not written (not a discount claim)."
+ ]
+}

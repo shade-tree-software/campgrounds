@@ -1,0 +1,13 @@
+# p3-806 notes
+- 7127 done: lakefront LEAD 087-089 ~25-32m, 2-2.3m above 159.1 pool; phone 469-645-9100; count 129
+- 7562 done: $50 dated 2025 via Wayback; long-stay caveat; Google 4.5/64
+- 7564 done: $50 confirmed (camplife cap), not wf, Google 4.5/141
+- 7566 done: $50 all-incl, 2-night min, phone booking, count cleared (~65 on map), route warning
+- 7569 done: DROP cand $75 (GS 67.50), Google 4.6/702
+- 7572 done: $45-75, majority long-term (operator), Google 4.0/82 borderline
+- 7574 done: lakefront confirmed east point ~20m 1.8m above 52.4 pool; $45-55 phone
+- 7129 done: lakefront confirmed (pool 579.1, pads 0.4-0.9 m above); pin 373 m -> 31.83846,-99.57586; count 93
+- 7244 done: fees 15-18 -> 10-40 (Feb 2026 pamphlet); water/sewer, max_rig cleared
+- 7246 done: confirmed; phone -> 806-273-0956
+- 7046 done: fees 12-16, pin 850m -> 31.9203,-106.0369, window 90
+- apply.py dry run: 11 ready, no !!

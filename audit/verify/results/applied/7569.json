@@ -1,0 +1,48 @@
+{
+ "id": 7569,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://hilltoprvparkandresort.com/ (operator, plain curl, read 2026-12-02; ftstocktontexasrvpark.com redirects here): '4076 IH-10 West Fort Stockton, TX 79735 (432) 290-1900 or (432) 336-6090'; 'Official Premium Good Sam Park'; 'All PULL THRU Sites with picnic tables'; 'Extra Long Big Rig Spaces'; 'Full-service hookups at all sites'; 'FREE WiFi'; 'Laundry Room Open 24 hrs'; 'Beautiful Pool with Spacious Covered Patio'; 'Private Shower/Bathroom Suites'; 'Monthly/Weekly rates'; 'NO tent camping in the park'; reservation link https://reserve.campgroundbooking.com/hilltop-rv-park",
+  "https://reserve.campgroundreservations.com/search_sites?gs_campground_id=202121922 (Good Sam 'Campground Reservations' engine; page driven in the headless browser under the shared lock with a full Chrome UA, then the same guestReservationSites GraphQL query sent by plain HTTP to https://api.campgroundreservations.com/graphql, 2026-12-02): Class C, 23 ft, 2 adults - one night 2026-12-15, 2026-12-29, 2027-01-12 and 2027-03-09: every available site 'Pull Through Full HookUp' or '-EXTRA LONG' daily_rate $75.00; seven nights from 2027-01-12: $367.50 ($52.50 a night); site records '30A, 50A', water and sewer, pull_through true; site 01 'Daily, 10-25ft Class B&C Motor Homes, Vans, Truck Campers & Travel Trailers'; 2027-06-08: 'This campground's max advance is 180, days after Mon May 31 2027 ... isn't available for now.'; campground record phone +14323366090, instant_booking true",
+  "Google Maps place panel (headless browser under the shared lock, 2026-12-02): 'HILLTOP RV PARK' 4.6 stars (702 reviews), +1 432-336-6090, 4076 I-10, Fort Stockton, TX 79735, at 30.89497,-102.93632",
+  "python3 audit/price_research/gateways.py 30.89492,-102.93659 (2026-12-02): 'none within 40 km; nearest: Big Bend NP 139 km'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 75, "nightly_high": 75, "currency": "USD", "checked": "2026",
+              "note": "$75 a night on every pull-through full-hookup site for a 23-ft Class C, December 2026 to March 2027 alike; a week from 12 January 2027 is $367.50 ($52.50 a night). Monthly and weekly rates by phone."},
+   "source": "https://api.campgroundreservations.com/graphql guestReservationSites (gs_campground_id 202121922; Class C 23 ft, 2 adults; 2026-12-15, 2026-12-29, 2027-01-12, 2027-03-09 one night daily_rate 7500; 2027-01-12 seven nights total 36750), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://reserve.campgroundreservations.com/search_sites?gs_campground_id=202121922", "window_opens_days": 180,
+              "note": "Booked on Good Sam's Campground Reservations engine. Check-in 2 pm with after-hours self check-in (office closes 7 pm); check-out 11 am. No refunds."},
+   "source": "https://hilltoprvparkandresort.com/ ('Check-in time is 2:00 pm', 'Simple After-Hours Self Check-in, Office closes at 7:00 pm') + engine ('max advance is 180'; policy 'Checkout time is 11:00 am'; 'No refunds will be given.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "engine site records ('electrical': ['30A','50A'], water true, sewer true) + https://hilltoprvparkandresort.com/ ('Full-service hookups at all sites'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": null, "pull_through": true},
+   "source": "https://hilltoprvparkandresort.com/ ('All PULL THRU Sites'); stored count 50 rested on note prose and no operator page states it (engine site names run to 53) - cleared, read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"wifi": true, "laundry": true, "showers": true},
+   "source": "https://hilltoprvparkandresort.com/ ('FREE WiFi', 'Laundry Room Open 24 hrs', 'Private Shower/Bathroom Suites'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "I-10 stopover RV park on a hilltop at Fort Stockton's west exit with plateau and valley views; pool, gym, game room, walking trail and two fenced dog areas. No tents. --Claude",
+ "summary": "Operator page + Good Sam engine (browser, then plain GraphQL) + Google 4.6/702 + gateway: $75 a night every date Dec 2026-Mar 2027 for a 23-ft Class C (week $52.50/night), Good Sam Park. Fees 75/75 (new), booking (operator engine, 180 days), hookups, sites (pull_through; count cleared), facilities manual; note rewritten. PRICE-GATE DROP CANDIDATE.",
+ "flags": [
+  "DROP CANDIDATE (price gate): cheapest real RV night $75.00 before tax (Good Sam engine, Class C 23 ft, 2 adults, one night on 2026-12-15, 2026-12-29, 2027-01-12, 2027-03-09 - every available site $75). Good Sam Park 10% -> $67.50, still over US$50. No gateway within 40 km (Big Bend NP 139 km). Only the 7-night rate averages $52.50. Google Maps 4.6 stars (702 reviews) - strong reviews, but the rate is well past the line. The stored note's '~$46-56' was stale.",
+  "PHONE: operator site lists '(432) 290-1900 or (432) 336-6090'; the booking engine and Google carry 432-336-6090 - stored 432-290-1900 is valid; reviewer may switch to 336-6090.",
+  "WEBSITE: hilltoprvparkandresort.com confirmed (Google's ftstocktontexasrvpark.com redirects to it).",
+  "SITES: stored count 50 (note prose) cleared - not on any operator page; engine site numbers run to at least 53.",
+  "Not workforce in character: transient I-10 park, nightly sales, 'Monthly/Weekly rates' only as an extra. Not waterfront stands."
+ ]
+}

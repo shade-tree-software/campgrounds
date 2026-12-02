@@ -1,0 +1,49 @@
+{
+ "id": 7572,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.holidayparkrv.com/ (operator, plain curl, read 2026-12-02): 'Aggieland's Closest Private RV Park to TAMU'; 'Aggie-owned and operated, just 1.6 miles from Kyle Field on FM 2818'; 'Whether you're in town for a football weekend, professional training, family visits, or a quick overnight stop'; '(979) 693-8777'; 'Resident Login' in the menu; Book Now -> bookings.rmscloud.com/Search/Index/CAEB81D60F6EE55E/90",
+  "https://www.holidayparkrv.com/park-info/ (read 2026-12-02): 'Standard Rates $45 / Night $225 / Week $449 / Month + Electricity Game Weekend Rates $75 / Night 2 Night Minimum'; 'Full hookups including water, sewer, and electricity'; 'Free high-speed Wi-Fi included'; 'Pull-thru sites available'; 'Swimming pool access'; 'full hookups, including water, sewer, electricity (30A/50A)'; 'we welcome big rigs up to 45 feet in length'; 'Yes, the majority of our residents are long-term. It is important to note that available long-term occupancy is NOT listed as part of our online booking.'; 'Short-term reservations can be made easily online or by calling the front office.'; 'full refund for cancellations made at least 30 days in advance'; 'tents ... are not permitted'",
+  "https://bookings.rmscloud.com/Rates/Index/CAEB81D60F6EE55E/90 (RMS Cloud, headless browser under the shared lock, full Chrome UA, read 2026-12-02): 2027-01-12 one night, 2 guests: 'Available ... 2 Available Only 1 left', 'RV Site Back-In (Online)' and 'Pull-Through (Online)' each 'Nightly Rate $45.00 USD (Incl of $0.00 Tax)'; 2027-05-11: 'Sold out' on both, 'At this time, our standard short-term sites are showing as full during your requested dates. We occasionally have an extra site or two available which may not be listed online. Please contact us at 979-693-8777 to see if we can't squeeze you in.'",
+  "Google Maps place panel (headless browser under the shared lock, 2026-12-02): 'Holiday RV Park' 4.0 stars (82 reviews), +1 979-693-8777, 1518 Harvey Mitchell Pkwy S, College Station, TX 77840, at 30.58632,-96.33104",
+  "python3 audit/price_research/gateways.py 30.58648,-96.33102 (2026-12-02): 'none within 40 km; nearest: Houston 130 km'",
+  "Esri World_Imagery 160 m frame at the pin (2026-12-02): triangle of gravel pads south of the TX-6/FM 2818 frontage road, roughly 80-100 pads in frame with nearly every one occupied, many rigs with long-stay set-ups; the park continues south out of frame"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 45, "nightly_high": 75, "currency": "USD", "checked": "2026",
+              "note": "Standard $45 a night (RMS engine, tax $0 shown), $225 a week, $449 a month plus electricity; Texas A&M game weekends $75 a night with a two-night minimum."},
+   "source": "https://www.holidayparkrv.com/park-info/ ('$45 / Night', 'Game Weekend Rates $75 / Night 2 Night Minimum') + RMS engine ('Nightly Rate $45.00', 2027-01-12), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://bookings.rmscloud.com/Search/Index/CAEB81D60F6EE55E/90",
+              "note": "Short-term sites book online (RMS) or by phone; long-term sites by phone only. Texas A&M game weekends need two nights. Full refund only 30+ days out."},
+   "source": "https://www.holidayparkrv.com/park-info/ ('Short-term reservations can be made easily online or by calling the front office.'; 'Game Weekend Rates ... 2 Night Minimum'; cancellation FAQ), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.holidayparkrv.com/park-info/ ('full hookups, including water, sewer, electricity (30A/50A)'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true, "max_rig_ft": 45},
+   "source": "https://www.holidayparkrv.com/park-info/ ('Pull-thru sites available'; 'we welcome big rigs up to 45 feet in length'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"wifi": true},
+   "source": "https://www.holidayparkrv.com/park-info/ ('Free high-speed Wi-Fi included'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "In-town RV park on the TX-6 frontage at FM 2818 in College Station, 1.6 miles from Kyle Field, with a pool. Mostly long-term: the park says the majority of its residents are long-term, and only a small pool of short-term sites is sold online (sold out on some weeknights), so call ahead. --Claude",
+ "summary": "Operator home/park-info pages + RMS engine (two dates) + Google 4.0/82 + imagery: $45 a night ($75 game weekends, 2-night min), 30/50 A FHU, pull-throughs, rigs to 45 ft; operator says the majority are long-term residents. Fees 45-75, booking (RMS url), hookups (+50 A), sites (pull_through, max 45), facilities manual; note rewritten with a long-stay caveat. BORDERLINE long-stay (reviewer).",
+ "flags": [
+  "LONG-STAY BORDERLINE (keep with caveat written; reviewer may drop): operator FAQ 'Yes, the majority of our residents are long-term. It is important to note that available long-term occupancy is NOT listed as part of our online booking.' RMS engine: 2027-01-12 '2 Available Only 1 left' across the two online short-term types; 2027-05-11 'Sold out' - 'our standard short-term sites are showing as full ... We occasionally have an extra site or two available which may not be listed online. Please contact us ... to see if we can't squeeze you in.' Imagery: ~80-100 pads nearly all occupied. Five tests: (1) $45 passes; (2) nightly rate posted + engine sells one night - passes; (3) only game weekends need 2 nights - passes; (4) nightly share unmeasured (no site count published; the online short-term pool looks like a handful of sites, so possibly under 1 in 10); (5) RV park, no homes/lots sold. Google Maps 4.0 stars (82 reviews) - not under 4.0, but at the line. The May 'squeeze you in' wording is an engine sold-out message (possibly a Texas A&M commencement week), not the park's standing policy, so not read as the Cavens pattern.",
+  "PRICE GATE: $45 standard night passes; game-weekend $75 is an event rate (cheapest night counts). No gateway (Houston 130 km).",
+  "BOOKING: RMS Cloud engine - platform operator with booking.url.",
+  "PHONE/WEBSITE confirmed: (979) 693-8777, holidayparkrv.com. Pin at the entrance on the frontage road, fine. Not waterfront stands."
+ ]
+}

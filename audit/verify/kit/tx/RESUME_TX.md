@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-806.
+Next id 15850. NEXT: p3-807.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -53,3 +53,4 @@ Batches applied:
 - p3-804 (2026-12-02): 10 applied, drop 7532 Frontier RV (no presence); pins 7042/7039/7040; phone 7526; RA root links trimmed 7040-7042; rename 7041; split leads 11-12 (Galveston Island, Goose Island).
 - p3-805 (2026-12-02): 9 applied, drops 7551 Harlowe's (Google 3.9) + 7555 Hawleywood (workforce, no rate); pins 7044/7235/7237; phones x3; websites x5; lead 13.
 - p3-803 (2026-12-02): 3 applied, 8 drops: six 55+ Encore RGV resorts over the gate even with GS (14733-14739), 7513 Encino Grande (no presence), 7515 End Of The Road (hijacked domain, resident park); phone 7034; 7516 unsourced sites cleared. Parallel run over; one verifier at a time from p3-806.
+- p3-806 (2026-12-02): 9 applied, drops 7569 Hilltop ($75) + 7572 Holiday RV (long-term/iffy); 7127 lakeview->lakefront (087-089); pins 7046/7129/7127; phones 7127/7246.
