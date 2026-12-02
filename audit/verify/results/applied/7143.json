@@ -1,0 +1,55 @@
+{
+ "id": 7143,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232636 (rec.gov, 2026-12-02): 'MAGNOLIA RIDGE'; 'Magnolia Ridge Park is a year-round campground that offers 41 reservable campsites, 39 of which have water and electric hookups ... Flush toilets, showers and a dump station are provided.'; notices 'There are NO sewer hook-ups in the park, only a dump station'; 'Then use of Generators is not permitted in the park'; 'Park entrance gate closes nightly; campers may exit but vehicles cannot be driven into the park until morning without the gate code on Email receipt'; '30 Amp sites are for 30 Amp Campers ONLY! 50 Amp sites are for 30 and 50 Amp campers.'; rules maxStay 14 nights rolling 30 days, reservationCutOff 0; facility point 30.8666667,-94.2375",
+  "https://www.recreation.gov/api/camps/campgrounds/232636/rates (2026-12-02): 2026 and 2027 'Peak Season' Jan 1 - Dec 31: STANDARD ELECTRIC $18 and $20 (two fee templates), STANDARD NONELECTRIC $10, overnight shelter $30, group $30/$45/$250",
+  "https://www.recreation.gov/api/camps/campgrounds/232636/campsites + api/search/campsites catalog (catx.py, 2026-12-02): 27 STANDARD ELECTRIC overnight sites (sites 03, 04, 09, 38 on the $18 template; 08, 14-27, 30-35, 39-41 on the $20 template), 4 TENT ONLY (05, 12, 28, 29), 3 MANAGEMENT (01, 02, 07), 2 GROUP STANDARD ELECTRIC (06, 37), shelters; electric 50 A at most sites, 30 A at 03, 04, 38, 39; per-site field lat/lng",
+  "https://www.swf-wc.usace.army.mil/townbluff/ (USACE Town Bluff Dam / B. A. Steinhagen Lake, plain curl 2026-12-02): park table 'MAGNOLIA RIDGE ... OPEN'; 'Magnolia Ridge Veterans Hall will be available for reservations in 2027.'; 'Phone: (409) 429-3491'",
+  "https://waterdatafortexas.org/reservoirs/individual/b-a-steinhagen (2026-12-02): 'Conservation pool elevation 83.00 ft above NGVD29' (= 25.30 m)",
+  "USGS 3DEP (epqs.nationalmap.gov, 2026-12-02): site 17 (30.880269,-94.231997) 26.24 m, then 25.90 (8 m E), 25.24 (16 m), 23.50 (24 m, lidar water); site 18 (30.88036,-94.23215) 26.44 m, 25.90 (8 m N), 23.50 (16 m)",
+  "Esri World_Imagery with the rec.gov site points plotted (1,300 m and 260 m frames, 2026-12-02): four site clusters along the park road - 01-09 (~30.871), 14-27 on the open point by the boat ramp (~30.8803,-94.2330), 29-36 (~30.886), 37-41 (~30.893); 17 and 18 sit on mown grass at the point's edge with shoreline trees standing in flooded timber"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 18, "nightly_high": 20, "currency": "USD", "checked": "2026",
+              "note": "Water and electric sites $18 (sites 03, 04, 09, 38) or $20 (the rest); tent-only sites $10."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232636/rates (2026 and 2027 'Peak Season': STANDARD ELECTRIC $18 / $20; NONELECTRIC $10) + per-site fee templates from /campsites, read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232636 ('39 of which have water and electric hookups'; notice 'There are NO sewer hook-ups in the park, only a dump station'; '50 Amp sites are for 30 and 50 Amp campers') + catalog (50 A at 23 of 27 standard sites), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 41},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232636 ('offers 41 reservable campsites, 39 of which have water and electric hookups'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232636 ('Flush toilets, showers and a dump station are provided.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232636 ('Magnolia Ridge Park is a year-round campground'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232636 ('41 reservable campsites'; rules maxStay 14 nights 'Rolling 30 Days'; notice 'limited to 14 days within a 30-day period'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "USACE park on the northwest shore of B.A. Steinhagen Lake (Town Bluff Dam project) in the East Texas pineywoods. Sites sit in four clusters along the park road; 17 and 18, on the open point by the boat ramp, are just above the water's edge among flooded timber. Kids' fish pond, playground and quiet park roads for biking. The entrance gate closes nightly (code on the email receipt); no generators. --Claude",
+ "summary": "rec.gov record/rates/catalog + USACE Town Bluff page (OPEN): fees 18 -> 18-20 (two electric tiers); hookups 50/water confirmed, sewer false added; 41 sites, flush/showers/dump, year_round and reservable confirmed (manual), 14-night max; lakefront confirmed on sites 17 and 18 (3DEP); phone '' -> (409) 429-3491; note cleaned.",
+ "flags": [
+  "WATERFRONT: lakefront CONFIRMED narrowly (checked hard), on sites 17 and 18 (both STANDARD ELECTRIC, $20, sold by the night). B.A. Steinhagen conservation pool 83.00 ft NGVD29 = 25.30 m (waterdatafortexas). 3DEP: site 17 (30.880269,-94.231997) pad 26.24 m, the 25.3-m pool line ~16 m east; site 18 (30.88036,-94.23215) pad 26.44 m, pool line ~10 m north - pads about 1 m above the pool over a gentle mown bank (kayak test passes). Imagery shows shoreline trees standing in flooded timber at the edge, not a belt between pad and water. The other clusters (01-09, 29-41) are set back in the woods. Evidence text: 'rec.gov 232636 sites 17/18 on the open point: 3DEP pads 26.2-26.4 m vs the 83-ft (25.3 m) pool, 10-16 m to the pool line over mown grass; Esri 2026-12-02 -> lakefront (narrow; the rest of the park is wooded).'",
+  "PIN: stored 30.8801,-94.2341 is ~100 m from the 14-27 cluster on the point (~30.8803,-94.2330) - fine. The campground spans ~2.6 km of park road (site 03 at 30.8708 to site 41 at 30.8943) in four clusters off one entrance - not a split. rec.gov's facility point (30.8667,-94.2375) is ~500 m south of the southern cluster.",
+  "PHONE: '' -> (409) 429-3491 (USACE Town Bluff project office, swf-wc.usace.army.mil/townbluff/; rec.gov lists only the national 877-444-6777 line).",
+  "STATUS: open ('MAGNOLIA RIDGE ... OPEN' on the USACE park table). Veterans Hall (group shelter) bookable from 2027 - not part of the campsites.",
+  "FIT: catalog lengths 35-99 ft on the electric sites (the shortest RV site 39 at 40 ft); tent-only 12 at 20 ft not counted. A 23-ft rig fits every standard electric site."
+ ]
+}

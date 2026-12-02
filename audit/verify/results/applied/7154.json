@@ -1,0 +1,69 @@
+{
+ "id": 7154,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.nps.gov/pais/planyourvisit/malaquite_campground.htm (2026-12-02): a JavaScript shell (content loads from the NPS API) - body unread; footer 'Phone: (361) 949-8068 Malaquite Visitor Center information line'",
+  "https://developer.nps.gov/api/v1/campgrounds?parkCode=pais (DEMO_KEY, 2026-12-02): 429 OVER_RATE_LIMIT on three tries - campsite counts, RV length limits, operating hours and alerts UNREAD",
+  "https://www.nps.gov/pais/planyourvisit/camping.htm (plain curl 2026-12-02, updated Sept. 4, 2024): 'Camping in the park, including at developed campgrounds, is first come, first served. No reservations are accepted. Park entrance fees are required. A seven-day pass or annual pass are required for overnight stays. The stay limit to camp in the park is a maximun of 14 consecutive nights ... Campers may not stay for more than a total of 28 calendar nights per year'; 'To camp at Malaquite Campground or Bird Island Basin Campground, fill out a camping permit and pay your camping fee at the self-registration kiosk at the entrance to the campground.'; 'No electric or water hook-ups are available in the park. An RV dump station and freshwater filling station is located next to the entrance of Malaquite Campground.'; 'Malaquite Campground Located on the gulf side of the island just north of the visitor center, it is just a short walk from this campground to the beach.'",
+  "https://www.nps.gov/pais/planyourvisit/fees.htm (updated Dec. 13, 2025): 'Private Vehicle $25.00 ... It expires one week from the date of purchase. For private vehicles, this entrance pass is required for overnight camping.'; 'Malaquite Campground ... Regular Site (No hookups) $14.00 per night $7.00 per night for valid Access or Senior Pass Holders'; 'Reservations are not accepted, and sites are available on a first come, first served basis only.'",
+  "https://www.nps.gov/pais/planyourvisit/conditions.htm (updated May 30, 2026): 'Malaquite Campground and Bird Island Basin Campground are open unless otherwise noted in an alert at the top of this page.' (the alert block is JS-loaded and stayed unread)",
+  "recreation.gov search (api/search?q=Malaquite, 2026-12-02): entity 259111 'Malaquite Campground', reservable False: 'open to tents and RVs on a first-come, first-served basis (no reservations). It is between the dunes with beach access. There are designated paved and gravel camp sites, restrooms, cold water showers, and picnic tables. Some sites have grills and shade structures. No hookups but a dump station and potable water are on the road to the campground. Campers with a paid site in the campground can pitch a tent either at the site or on the beach in front of the campground.'; api/camps/campgrounds/259111 404 (information-only listing)",
+  "Esri World_Imagery at the pin, 600 m frame (2026-12-02): a paved road with back-in spurs (RVs parked) runs behind the foredune; a 30-60 m band of the campground's own vegetated dune lies between the spurs and the open Gulf beach, with a boardwalk over it"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 14,
+    "nightly_high": 14,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "$14 a night ($7 with an Access or Senior pass), paid at the self-registration kiosk. Every camper also needs a 7-day ($25 per private vehicle) or annual park entrance pass; 1-day passes are not valid overnight."
+   },
+   "source": "https://www.nps.gov/pais/planyourvisit/fees.htm ('Malaquite Campground ... Regular Site (No hookups) $14.00 per night $7.00 per night for valid Access or Senior Pass Holders'; 'Private Vehicle $25.00 ... this entrance pass is required for overnight camping'), page updated Dec. 13, 2025, read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always",
+    "max_stay_nights": 14,
+    "note": "Self-registration kiosk at the campground entrance. 14 consecutive nights at most, then 14 nights out of the park; 28 nights a year in all."
+   },
+   "source": "https://www.nps.gov/pais/planyourvisit/camping.htm ('first come, first served. No reservations are accepted'; 'maximun of 14 consecutive nights'; '28 calendar nights per year'; 'self-registration kiosk') + rec.gov 259111 (reservable False), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://www.nps.gov/pais/planyourvisit/camping.htm ('No electric or water hook-ups are available in the park') + rec.gov 259111 ('No hookups'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "potable_water": true,
+    "dump": true
+   },
+   "source": "rec.gov 259111 ('restrooms, cold water showers ... No hookups but a dump station and potable water are on the road to the campground') + https://www.nps.gov/pais/planyourvisit/camping.htm ('An RV dump station and freshwater filling station is located next to the entrance of Malaquite Campground'), read 2026-12-02",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {
+    "interagency_senior_access": true
+   },
+   "source": "https://www.nps.gov/pais/planyourvisit/fees.htm ('$7.00 per night for valid Access or Senior Pass Holders'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "NPS developed campground behind the dunes at Malaquite Beach, a short walk over the dune to the Gulf and about half a mile north of the visitor center. Designated paved and gravel sites; some have grills and shade shelters. Showers are cold-water rinse showers. Campers with a paid site may also pitch a tent on the beach in front. Cell service is very limited. --Claude",
+ "summary": "NPS camping/fees/conditions pages + rec.gov POI 259111 (information only): fees $14 written (Access/Senior $7, 7-day $25 vehicle pass required); FCFS kiosk, 14-night max confirmed; no hookups, showers/potable water/dump confirmed; coastal shore confirmed on imagery; NPS API rate-limited so counts, RV length limits and the alert banner stayed unread; note cleaned.",
+ "flags": [
+  "WATERFRONT: coastal shore CONFIRMED (checked hard) - Esri: the spurs sit behind the foredune with 30-60 m of the campground's own vegetated dune between them and the open Gulf beach, crossed by a boardwalk; rec.gov 'It is between the dunes with beach access'. No open-beach driving: 'designated paved and gravel camp sites' - not a sand-rule drop. Camping is not permitted on Malaquite Beach itself (NPS), except tents of paid site holders 'on the beach in front of the campground'.",
+  "UNREAD: the NPS campground page is a JS shell and developer.nps.gov returned 429 (DEMO_KEY rate limit) three times, so the posted RV/combined length limit, site counts (stored 48, derived), operating hours and the conditions-page alert block were not read. The 2026-05-30 conditions page says the campground is 'open unless otherwise noted in an alert'. rec.gov is information-only (no window to give).",
+  "FIT: no length limit read; the stored inclusion evidence says 24 paved + 18 ocean-side sites take RVs. Imagery shows motorhomes and trailers on the spurs.",
+  "ENTRANCE: a 7-day ($25 private vehicle) or annual pass is required for any overnight stay - in fees.note (no structured field for a week pass). Phone (361) 949-8068 (visitor center information line) confirmed."
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": 7649,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.lostmaplesrvandcamping.com/ (operator, plain curl 2026-12-02): 'RV SITES 25 sites, 30/50 Amp service and full sewer hookups $32 / Night Weekdays $36 / Night Weekends'; 'NOTE : We are -not- Lost Maples State Natural Area. They are about 4 miles to the north on FM 187.'; 'RV Sites with 20/30/50 Amp service and full water and sewer hookups, Cabins for rent, and Camping, with Sabinal River access'; 'We offer discounted rates for monthly reservations.'; (830) 966-3912",
+  "https://lostmaplesrvandcamping.com/rv_cabins_camping.html (2026-12-02): 'RV SITES - $32 / Night Weekdays, $36 / Night Weekends ... 25 RV sites with 20/30/50 Amp service and full water and sewer hookups. All sites are level gravel and all are back-in only. Public restrooms and shower facilities are open 24 hours.'; '10 sites for primitive camping ... $15 a night'",
+  "https://lostmaplesrvandcamping.com/rules_cancellations.html (2026-12-02): 'Effective January 1st 2022 , a 4% Non-Cash Charge will be added to any purchase made with a credit or debit card.'; 'Rates Include 4 guests, 1 RV, and 1 vehicle for RV Sites'; 'Generators are not permitted.'; 'CHECK-IN time is 3:00pm and CHECK-OUT time is 12:00pm.'",
+  "https://v2.reservationkey.com/LostMaplesRV/reserve/c (ReservationKey engine, plain curl + its rooms_calsearch.asp POST, 2026-12-02): 'Reservations can be made up to 12 Months in advance.'; RV category: 'We have 25 RV sites ... Base price is for up to 4 guests. $10.00 per additional person per night. ... Minimum of two nights on weekends.'; 'Sites 1 - 6 are available for Passport America members (not exclusively).'; calendar 9 Mar - 7 Apr 2027 and 12 Jan 2027 shows RV Site 01... at $32 Sun-Thu, $36 Fri-Sat",
+  "Google Maps (headless browser under the shared lock, 2026-12-02): 'Lost Maples RV and Camping' 4.8 (167 reviews), 33557 RM 187, Vanderpool, at 29.7593708,-99.5639343, phone +1 830-966-3912, website lostmaplesrvandcamping.com",
+  "Esri World_Imagery crop at the pin, 500 m frame (2026-12-02): the RV loop lies west of FM 187; the Sabinal River runs east of the highway",
+  "python3 -I audit/price_research/gateways.py 29.75890,-99.56311: none within 40 km (San Antonio 110 km)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 32, "nightly_high": 36, "currency": "USD", "checked": "2026",
+              "extra_person": {"included": 4, "amount": 10, "per": "night"},
+              "note": "Full-hookup RV site $32 Sunday-Thursday, $36 Friday-Saturday. A 4% non-cash charge is added to card payments."},
+   "source": "https://v2.reservationkey.com/LostMaplesRV/reserve/c (engine calendar Jan and Mar-Apr 2027: $32 weekdays, $36 Fri-Sat; 'Base price is for up to 4 guests. $10.00 per additional person per night.') + https://lostmaplesrvandcamping.com/rules_cancellations.html ('a 4% Non-Cash Charge will be added to any purchase made with a credit or debit card'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://v2.reservationkey.com/LostMaplesRV/reserve/c", "window_opens_days": 365,
+              "min_stay": [{"nights": 2, "applies": "weekend"}],
+              "note": "Books online on ReservationKey (cabins on Airbnb). Check-in 3-6 pm; later arrivals need approval."},
+   "source": "https://lostmaplesrvandcamping.com/reservations.html ('Click Here to Book an RV Site or Tent Site on ReservationKey') + the engine ('Reservations can be made up to 12 Months in advance.', 'Minimum of two nights on weekends.', 'Check-in time is 3 - 6 P.M. ... Approval required if checking in after 6:00 P.M.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://lostmaplesrvandcamping.com/rv_cabins_camping.html ('25 RV sites with 20/30/50 Amp service and full water and sewer hookups'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 25, "pull_through": false},
+   "source": "https://lostmaplesrvandcamping.com/rv_cabins_camping.html ('25 RV sites ... All sites are level gravel and all are back-in only'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "camp_store": true},
+   "source": "https://www.lostmaplesrvandcamping.com/ ('Public restrooms and shower facilities are open 24 hours'; 'Right next door is the Lost Maples Country Store ... firewood, charcoal, snacks ... fuel'; guests 'register with the Park Host at the country store'), read 2026-12-02",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"passport_america": true},
+   "source": "https://v2.reservationkey.com/LostMaplesRV/reserve/c ('Sites 1 - 6 are available for Passport America members (not exclusively).'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Small Hill Country park at the FM-187 / FM-337 crossroads in Vanderpool, about 4 miles south of Lost Maples State Natural Area (a separate park). Gravel back-in sites on a loop behind the country store; FM-187 runs between the park and the Sabinal River, which guests can reach. Tents may also pitch on RV sites; cabins too. No generators. --Claude",
+ "summary": "Operator site + ReservationKey engine (2027 calendar) + Google 4.8/167: fees 32-36 confirmed with extra-person ($10 over 4) and the 4% card charge; booking now operator/ReservationKey, 12-month window, 2-night weekend minimum; hookups 50/W/S, 25 back-in sites, showers, camp store confirmed; Passport America (sites 1-6) added; note cleaned.",
+ "flags": [
+  "PRICE GATE (private): passes - $32 Sun-Thu / $36 Fri-Sat full hookup, engine calendar Jan and Mar-Apr 2027 (read 2026-12-02). Peak = $36. gateways.py none within 40 km (San Antonio 110 km). Google Maps 4.8 (167 reviews); RV Life 4.5/$$ stored. Stored good_sam true is from the Good Sam directory; the operator page only links a Good Sam membership referral - left as is.",
+  "LONG-STAY: passes - the engine sells all 25 RV sites by the night ('Base price is for up to 4 guests'); monthly is only 'discounted rates for monthly reservations. Please call'. No age rule, no lots, open to nightly guests.",
+  "WATERFRONT: not waterfront confirmed - the operator markets 'Sabinal River access' (and Google review topics include 'sabinal river access'), but on Esri imagery the RV loop is west of FM 187 and the river channel east of the highway, ~100+ m from the nearest pads with the highway between. No re-audit needed.",
+  "PIN: stored 29.75890,-99.56311 sits by the office/store ~90 m east-southeast of the RV loop centre (~29.7593,-99.5640 on imagery) - within 250 m, fine. Website and phone (830) 966-3912 confirmed."
+ ]
+}

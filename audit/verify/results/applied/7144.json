@@ -1,0 +1,55 @@
+{
+ "id": 7144,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233828 (rec.gov, 2026-12-02): 'MALDEN LAKE CAMPGROUND'; 'Malden Lake Campground offers 39 campsites, all with water and electricity. Ten of the sites have 50-amp electric service ... RV campers have the convenience of a dump station. The park also has a boat ramp and courtesy dock.'; 'The campground overlooks the lake and is set among a thick pine forest'; 'For local information, please call (903) 585-2497 or call (903) 838-8781'; facility_phone 903-585-2497; notice 'Gatehouse hours: Monday through Saturday (11 am - 7 pm), and Sunday (1 pm - 7 pm). Park access gates are not operational at this time.'; rules maxConsecutiveStay 14, maxStay 42 nights rolling 60 days, reservationCutOff 0; facility point 33.2747222,-94.3477778",
+  "https://www.recreation.gov/api/camps/campgrounds/233828/rates (2026-12-02): 2026-01-01..05-31, 2026-10-01..12-31 and the 2027/2028 equivalents: STANDARD ELECTRIC $24, $26, $48",
+  "https://www.recreation.gov/api/camps/campgrounds/233828/campsites + catalog (catx.py, 2026-12-02): 38 STANDARD ELECTRIC + 1 MANAGEMENT (H016); $24 template on 27 30-amp sites, $26 on the 10 50-amp sites (H007, H009, H011, H012, H014, H018, H021, P004, P005, P009), $48 on P001 ('capacity_rating Double'); max lengths 30-55 ft",
+  "https://www.swf-wc.usace.army.mil/wrightpatman/Recreation/Parks/Corpsparks.shtml (USACE, plain curl 2026-12-02): 'Malden Lake Campground offers 39 campsites, all with water and electricity. 10 of the sites have 50-amp electric service. Other amenities in the park include one restroom building with showers, boat ramp with courtesy dock, trailer dump station, playgrounds, and a walking trail. Fees: 29 campsites, water and electric $24. 10 sites, water and electric (50-amp ) $26. Open October through May, closed June through September.'",
+  "https://www.swf-wc.usace.army.mil/wrightpatman/ (2026-12-02): 'Advance reservations are now required at all Wright Patman Lake campgrounds. Reservations can no longer be made at the park gatehouses.'",
+  "Esri World_Imagery with the rec.gov site points plotted, 520 m frame (2026-12-02): H and P loops under continuous pine/hardwood canopy on a peninsula; nearest pads (H011/H012, P013-P015) ~60-80 m from open water through forest"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 24, "nightly_high": 26, "currency": "USD", "checked": "2026",
+              "note": "Water and electric $24; 50-amp sites $26. Double site P001 $48."},
+   "source": "https://www.swf-wc.usace.army.mil/wrightpatman/Recreation/Parks/Corpsparks.shtml ('29 campsites, water and electric $24. 10 sites, water and electric (50-amp ) $26.') + https://www.recreation.gov/api/camps/campgrounds/233828/rates ($24/$26/$48; $48 is double site P001), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233828 ('39 campsites, all with water and electricity. Ten of the sites have 50-amp electric service'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 39},
+   "source": "https://www.swf-wc.usace.army.mil/wrightpatman/Recreation/Parks/Corpsparks.shtml ('Malden Lake Campground offers 39 campsites'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true},
+   "source": "https://www.swf-wc.usace.army.mil/wrightpatman/Recreation/Parks/Corpsparks.shtml ('one restroom building with showers ... trailer dump station'), read 2026-12-02",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "10-01", "closes": "05-31"},
+   "source": "https://www.swf-wc.usace.army.mil/wrightpatman/Recreation/Parks/Corpsparks.shtml ('Open October through May, closed June through September.'), read 2026-12-02; matches the rec.gov rate periods (Jan 1-May 31, Oct 1-Dec 31)",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "fcfs": "never", "max_stay_nights": 14,
+              "note": "Advance reservations required at all Wright Patman Lake campgrounds; the gatehouses no longer take bookings."},
+   "source": "https://www.swf-wc.usace.army.mil/wrightpatman/ ('Advance reservations are now required at all Wright Patman Lake campgrounds. Reservations can no longer be made at the park gatehouses.') + rec.gov rules (maxConsecutiveStay 14), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "USACE Wright Patman Lake campground on a wooded peninsula about 6 mi south of Maud, in thick pine forest. Boat ramp with courtesy dock, playgrounds and a walking trail behind the H loop. --Claude",
+ "summary": "USACE Wright Patman parks page + rec.gov record/rates/catalog: fees 24-48 -> 24-26 ($48 is a double site); season set Oct-May (closed Jun-Sep); booking reservations-only, 14-night max; hookups 50/water, 39 sites, showers + dump confirmed; not waterfront confirmed; pin 1.14 km off (rec.gov facility point); phone '' -> (903) 585-2497; note cleaned.",
+ "flags": [
+  "SEASON: 'Open October through May, closed June through September.' (USACE) - written as season 10-01 to 05-31 (December is inside the open season; status open).",
+  "PIN: stored 33.27472,-94.34778 is rec.gov's facility point; the centroid of the 39 rec.gov site points is 33.2815,-94.3385, ~1.14 km NE. Move suggested.",
+  "WATERFRONT: not waterfront confirmed - every loop is under continuous canopy and the nearest pads (H011/H012 north, P013-P015 east) are ~60-80 m from open water through forest. rec.gov says 'The campground overlooks the lake' - a lakeview claim imagery cannot confirm under canopy and no per-site tag supports; left down (re-audit lead only).",
+  "PHONE: '' -> (903) 585-2497 (rec.gov 'For local information, please call (903) 585-2497'; Wright Patman Lake Office (903) 838-8781).",
+  "FEES: stored high $48 was rec.gov's double-site rate (P001, 'capacity_rating Double') - replaced by the single-site high $26 with the double site in fees.note."
+ ]
+}

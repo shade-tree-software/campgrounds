@@ -1,0 +1,57 @@
+{
+ "id": 7276,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.gptx.org/Parks/Loyd-Park (stored city page, plain curl 2026-12-02): 403 Akamai 'Access Denied' - unread",
+  "https://loydpark.com/services/camping/ (City of Grand Prairie 'Grand Fun GP' Loyd Park site, footer 'Grand Fun GP, City of Grand Prairie, Texas © 2026', plain curl 2026-12-02): 'We have 213 concrete pads complete with 30 amp electric and water hookups. Each site also has a picnic pavilion, table, grill, and fire ring.'; 'Campsites have a 14 day use limit and a maximum of 2 vehicles and 8 campers per campsite. There is a limit of no more than 1 wheeled camping unit at each campsite.'; fee table 'Site Type | Electric | Sewer | Price: Basic 30amp No $25; Basic 50amp No $25; Basic 30amp Yes $35; Basic 50amp Yes $35; Lakeview 30amp No $30; Lakeview 50amp No $30; Lakefront 30amp No $40; Group Campsites, per night $275'",
+  "https://loydpark.com/park-information/ (2026-12-02): '221 Large Private Campsites | Water, 30-amp, & 50-amp Service | Full Hook-up Sites Available | Group Campsites | Boat Ramp (4 lanes) | Camp Store'; 'PARK ADMISSION FEES Vehicle Fee, per day (Regular) Up to 6 people. Additional people $2 each. Children 5 and under are free. $20 | Vehicle Fee, per day (*Holidays & Holiday Weekends) ... $40 | Seniors per vehicle ... $5/vehicle'; 'Gate House Hours: 24 hours a day, all year long | Business Office Hours/ Reservations: Monday – Friday, 8:00 am – 4:30 pm'; '3401 Ragland Rd. Grand Prairie, Texas 75052 ... +1 (972) 237-4120'; booking link https://gptx-web.recreation-management.tylerapp.com/GPTXWeb/#!park/1",
+  "City booking engine API (Tyler/US eDirect RDR, https://gptx-rdr.recreation-management.tylerapp.com/GPTXRDR/rdr/search/place PlaceId 1 and search/grid per facility, plain JSON POST, 2026-12-02): 'Loyd Park at Joe Pool Lake'; Loops A (Basic w/ Sewer 30 + group), B (Basic 13, Lake Front 16, Lake View 18), C (Basic 18), D (Basic w/ Sewer 3, Basic 11, Lake View 2), E (Basic 30), F (Basic w/ Sewer 10, Lake View w/ Sewer 9, Lake Front w/ Sewer 1 + group), G (Basic w/ Sewer 23, Lake Front w/ Sewer 4, Lake View w/ Sewer 3) = 191 individual sites + 2 group sites; Lake Front units B 46,48,...,76 (even), F 180, G 208, 211-213; Restrictions 'FutureBookingStarts 2026-12-02 ... FutureBookingEnds 2027-05-01 ... MinimumStay 2, MaximumStay 14'; every slice read (8 Dec 2026, 13 Jan, 10-11 Mar, 20 Apr 2027) MinStay 2; VehicleLength 0 on 188 of 191 units; per-unit lat/lng for all 191",
+  "https://www.joe-pool-lake.org/loyd-park-camping.html (stored second link, 2026-12-02): an unofficial fan site ('Have you written a blog entry ... Here is how you can contact me')",
+  "https://waterdatafortexas.org/reservoirs/individual/joe-pool (2026-12-02): 'Conservation pool elevation 522.00 ft above NGVD29' (= 159.11 m)",
+  "USGS 3DEP via epqs.nationalmap.gov (2026-12-02): transect NE from site 72 (32.605601,-97.063914): 159.92 m at the pad, 159.54 (8 m), 158.98 (16 m), 158.29 (24 m, lidar water surface); transect E from site 62 (32.604703,-97.062662): 161.01 m, 160.57 (10 m), 159.88 (20 m), 159.43 (30 m), 158.29 (40 m)",
+  "Esri World_Imagery with the engine's site points plotted, Loop B, 440 m frame (2026-12-02): the Lake Front pads 60-76 line the shore road on the point's east side with open grass and scattered trees down to the water; 46-58 face a wooded cove edge ~50 m+ away"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 25, "nightly_high": 40, "currency": "USD", "checked": "2026",
+              "entrance": {"resident": 20, "nonresident": 20, "per": "vehicle_day", "name": "vehicle entry fee"},
+              "note": "Basic water/electric $25; with sewer $35; Lake View $30; Lake Front $40. Every vehicle also pays the daily entry fee, $20 for up to 6 people ($2 each extra; children 5 and under free), $40 on holidays and holiday weekends, $5 for a vehicle of seniors only; a $125 annual park pass covers it."},
+   "source": "https://loydpark.com/services/camping/ (fee table, read 2026-12-02) + https://loydpark.com/park-information/ ('Vehicle Fee, per day (Regular) Up to 6 people ... $20'; holidays $40; seniors $5/vehicle; 'Park Pass (Primary) ... $125'), page © 2026",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "usedirect", "url": "https://gptx-web.recreation-management.tylerapp.com/GPTXWeb/#!park/1", "window_opens_days": 150,
+              "min_stay": [{"nights": 2, "applies": "always"}], "max_stay_nights": 14,
+              "note": "Sites book by number on the city's online system (reservations office Mon-Fri 8-4:30). Arrivals before 10 pm can also pick an open site on the map at the gate."},
+   "source": "City booking engine (Tyler RDR search/grid, 2026-12-02: 'FutureBookingEnds 2027-05-01' from today = 150 days, 'MinimumStay 2', 'MaximumStay 14', MinStay 2 on every night sampled) + https://loydpark.com/services/camping/ ('you can make reservations by campsite number. Come out to the park before 10 p.m. and select your specific site on a map and it is yours!'; '14 day use limit') + /park-information/ (office hours), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://loydpark.com/park-information/ ('Water, 30-amp, & 50-amp Service', 'Full Hook-up Sites Available') + /services/camping/ fee table (Basic 50amp, Sewer Yes), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 213, "note": "The city's pages say 213 (camping page) and 221 (park information); the booking system lists 191 individual sites in Loops A-G plus two group pavilions of 10 sites each."},
+   "source": "https://loydpark.com/services/camping/ ('We have 213 concrete pads'), /park-information/ ('221 Large Private Campsites') and the booking engine's unit lists, read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"camp_store": true},
+   "source": "https://loydpark.com/park-information/ ('Camp Store'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "City of Grand Prairie park on the west shore of Joe Pool Lake, under mature trees. The Lake Front sites on Loop B's point (60-76, even numbers) sit on an open grassy bank a few steps from the water; Loops A-E fill the south end of the park and F-G sit about 1.5 km north, all behind one gate. The park closes its gate to day visitors when it reaches capacity on busy days. Cabins, yurts and a lodge too. --Claude",
+ "summary": "City's loydpark.com pages (© 2026) + its Tyler/US eDirect engine: fees $25-40 + $20/vehicle/day entry written; booking usedirect, 150-day window, standing 2-night minimum, 14-night max; hookups 50/W/S (sewer sites exist); 213 sites (191 bookable individual units); camp store; lakefront CONFIRMED on Loop B Lake Front 60-76 (3DEP: pads 0.8-1.9 m above the 522-ft pool, 12-25 m); pin 761 m off; phone '' -> 972-237-4120; fan-site link to drop; note rewritten.",
+ "flags": [
+  "WATERFRONT: lakefront CONFIRMED (checked hard). Engine 'Lake Front' units on Loop B: 46-58 and 60-76 (even); F 180; G 208, 211-213 - all sold by the night. Measured: site 72 (32.605601,-97.063914) pad 159.92 m, conservation pool 522.00 ft NGVD29 = 159.11 m (waterdatafortexas), so the full-pool edge is ~12 m from the pad, over a gentle open grassy bank (lidar water 158.29 m at 24 m); site 62 (32.604703,-97.062662) 161.01 m, pool line ~25 m out, 1.9 m above it - passes the kayak test. Imagery (winter, leaf-off) shows open grass with scattered trees between pads 60-76 and the shore. The south-row 'Lake Front' sites 46-58 face a wooded cove ~50 m+ off and do not earn it on their own. Evidence text: 'Loyd Park engine Lake Front sites B 60-76 (even): 3DEP pads 0.8-1.9 m above Joe Pool's 522-ft conservation pool, 12-25 m from the full-pool edge over open grass (site 72, 62); Esri 2026-12-02 -> lakefront.'",
+  "PIN: stored 32.61463,-97.06409 is the engine's 'Day Use' point (32.614718,-97.063913), ~760 m from the centroid of the 191 site points (32.60792,-97.06563) and ~1.1 km from the Loop B lakefront sites the value rests on. Suggest 32.6047,-97.0635 (Loop B point) or the centroid.",
+  "SPLIT: not a split candidate - Loops A-E (south) and F-G (north) are ~1.5-2 km apart (Loop A 32.60094,-97.070851 to Loop G 32.617352,-97.061657) but are one city campground behind one gate house, sold together on one engine place.",
+  "PHONE: '' -> (972) 237-4120 (loydpark.com footer 'tel:+19722374120').",
+  "WEBSITE: https://www.gptx.org/Parks/Loyd-Park answers 403 Akamai to plain HTTP (kept, unread). https://www.joe-pool-lake.org/loyd-park-camping.html is an unofficial fan site - replace with https://loydpark.com/services/camping/ (the city's Grand Fun GP site).",
+  "MIN STAY: the engine enforces a 2-night minimum on every night sampled (Dec 2026 weekday through Apr 2027) - written as a standing 2-night minimum (not a 3+-night drop). Walk-in arrivals before 10 pm may differ; unconfirmed.",
+  "SEASON: stored year_round (note prose) left alone; the engine sells nights in December and January (141 Loop B slices booked for 8 Dec 2026) and the gate is 'open 24 hours a day, all year long', but no page states the campground's season. A 2023 park newsletter (search snippet, unread) said 'October – February Park Closed' - the current engine contradicts it.",
+  "FIT: no per-site lengths (VehicleLength 0 on 188 of 191 units; three list 57-60 ft); 'concrete pads', 'avg 1000 sq ft' - a 23-ft rig fits. Facilities: showers are claimed only by the fan site - not written."
+ ]
+}

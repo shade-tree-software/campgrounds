@@ -1,0 +1,54 @@
+{
+ "id": 7651,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://lostresortrvranch.com/ and /rates/ (operator, plain curl 2026-12-02, footer '© 2026'): 'an adult-only (21 & up) RV campground'; 'Book your extended or short term stay'; 'Long-Term RVers Settle in with our weekly and monthly rates. Winter Texans Make Lost Resort your seasonal home away from home. Short-Term Stays Stop in, unwind and recharge'; rate table 'Nightly $55 [30-amp] $60 [50-amp] Weekly $250 $275 Monthly $630 $725'; 'Rates include up to 2 people per RV ... Per Additional Person Nightly $5'; 'Tent Camping: Not permitted.'; 'Passport America Discount: Available year-round, subject to site availability. Applies only to daily rates for a maximum of 2 nights.'; 'Military Discount: Applies to the first 5 days of the stay.'; 'Reservations are made by phone.'; 'Every site at Lost Resort is a full hook-up site with electricity, water, sewer and free Wi-Fi, in 30-amp and 50-amp options.'; testimonial 'There isn't an office and the entire place is gated with code access only.'",
+  "https://lostresortrvranch.com/amenities/ (2026-12-02): 'Clean, convenient on-site laundry and bathhouse facilities'; 'walking and hiking trails ... to explore the ranch and the creek'; 'Fishing'",
+  "https://lostresortrvranch.com/about-us/ and /contact/ (2026-12-02): 'Our community is made up of short and long-term guests'; 'Stay Your Way: Nightly, weekly and monthly rates available.'; 'We are gated and do showings by appointment, so please call ahead'; 'Call us at (210) 307-5547 to check availability and reserve your site.'",
+  "Google Maps place panel + reviews (headless browser under the shared lock, 2026-12-02): 'Lost Resort Ranch' 4.3 (67 reviews), 1764 Co Rd 381, San Antonio 78253, at 29.4699611,-98.8269424, phone +1 210-307-5547, website lostresortrvranch.com; reviews read: 'a month ago ... It has been great staying here ... You can hike down to a stream.'; '5 months ago ... my parents who have decided to make this park a temporary home'; 'a year ago ... The prices are very affordable for a full hookup site.'",
+  "python3 -I audit/price_research/gateways.py 29.46994,-98.82618: San Antonio (metro, 33 km)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 55, "nightly_high": 60, "currency": "USD", "checked": "2026",
+              "extra_person": {"included": 2, "amount": 5, "per": "night"},
+              "note": "Full hookups: $55 a night with 30-amp, $60 with 50-amp; weekly $250/$275, monthly $630/$725. $25 handling fee on any cancellation."},
+   "source": "https://lostresortrvranch.com/rates/ ('Nightly $55 $60 Weekly $250 $275 Monthly $630 $725'; 'Rates include up to 2 people per RV ... Nightly $5'; 'Cancellation Fee: $25 handling fee'), read 2026-12-02 (page © 2026)",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone", "note": "Reserve by phone or the contact form; the park is gated with no office, so call ahead."},
+   "source": "https://lostresortrvranch.com/rates/ ('Reservations are made by phone.') + /contact/ ('Call us at (210) 307-5547 to check availability and reserve your site. You can also send an inquiry through the form above.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://lostresortrvranch.com/ ('Every site at Lost Resort is a full hook-up site with electricity, water, sewer and free Wi-Fi, in 30-amp and 50-amp options'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": null},
+   "source": "The operator pages give no site count (read 2026-12-02); the stored 25 rested on note prose from directories (TripAdvisor) - cleared.",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "https://lostresortrvranch.com/amenities/ ('on-site laundry and bathhouse facilities'; 'free Wi-Fi available on every site'), read 2026-12-02",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"passport_america": true, "military": true, "note": "Passport America on daily rates for at most 2 nights; military for the first 5 days; one discount per stay."},
+   "source": "https://lostresortrvranch.com/rates/ ('Passport America Discount: Available year-round ... Applies only to daily rates for a maximum of 2 nights'; 'Military Discount: Applies to the first 5 days of the stay.'; 'Only one discount may be applied per stay.'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "ADULTS ONLY: 21 and older.\nGated ranch-setting RV park off CR 381, about 12 miles west of San Antonio's Loop 1604, with no office on site: call ahead for the gate. Long-term and Winter Texan guests share the park with short stays. Roads are unpaved but maintained; trails lead down to a creek on the ranch. No tents. --Claude",
+ "summary": "Operator site (© 2026) + Google 4.3/67: fees written $55-60 (30/50-amp nightly) with extra person $5 over 2; phone booking; full hookups 50 A confirmed; showers/laundry/wifi; Passport America + military discounts from the operator; unsourced count 25 cleared; note rewritten with the ADULTS ONLY line first. Over US$50 but passes on the San Antonio gateway (33 km).",
+ "flags": [
+  "PRICE GATE (private): $55 a night (30-amp; $60 50-amp), rates page © 2026, read 2026-12-02 - over US$50, but PASSES on the gateway rule: gateways.py San Antonio metro 33 km. Also posts a Passport America discount on up to 2 daily nights (percentage not stated). Google 4.3 (67 reviews); RV Life 4.5/$$ stored. Stored good_sam false (Good Sam directory) left alone; military true confirmed by the operator.",
+  "AGE RULE: 'an adult-only (21 & up) RV campground' - ADULTS ONLY line now leads the note (AWH 2026-12-01: not a drop).",
+  "LONG-STAY: leans long-stay but takes nightly guests. Tests: (1) nightly guests taken - yes ('Short-Term Stays', 'Nightly, weekly and monthly rates available'); (2) posted nightly rate - yes, $55/$60; (3) presence - working site with phone, Google 67 reviews; (4) nightly share - UNMEASURED: phone booking only, no engine, no site count; the operator markets 'Long-Term RVers' and 'Winter Texans' alongside short stays and reviews describe a relative making it 'a temporary home'; (5) no lots or homes sold. 'Showings by appointment' wording reads like residential marketing but no seasonal-preferred or nightly-by-approval wording. Read as a keep with the caveat now in the note; reviewer may want a phone check of the nightly share.",
+  "SITES: stored count 25 had no operator source - cleared. WATERFRONT: not waterfront confirmed - a creek runs through the ranch ('You can hike down to a stream', 'trails ... to explore the ranch and the creek'), not at the sites.",
+  "NAME: Google lists it as 'Lost Resort Ranch'; the operator site uses 'Lost Resort RV Ranch' - stored name fine. PIN: stored 29.46994,-98.82618 ~75 m from Google's point - fine. Website and phone (210) 307-5547 confirmed."
+ ]
+}
