@@ -1,0 +1,12 @@
+# p3-783 TX notes
+- 7489 Dell Creek: $40 daily, 49 sites all nightly on Campspot; pond confirmed on detention pond (sites 23-26, 40-41); G 4.4/64. KEEP.
+- 7487 Dee's: DROP CAND presence (deesrvpark.org shell, .com parked since 2025-01; G 4.4/18; no rate).
+- 7494 Diving Dolphins: website parked (GoDaddy lander) since Oct-Nov 2026; $40 (2026-10-16); G 4.8/25; keep borderline long-stay; pin -> 26.3328,-97.4998.
+- 7496 Double M: site NXDOMAIN, no rate; G 4.8/54; workforce lean, borderline; pin -> 27.8890,-98.6188.
+- 7524 Fork in the Road: DROP CAND (annual-heavy: 'one to two nightly rentals spots', no rate, no restrooms); lakefront->lakeview; pin to east loop 32.8477,-95.5242; G 4.5/24.
+- 7121 Dog Canyon: NPS 23-ft RV spots (RV-A/B/C 23, RV-D 19); $20; year-round; phone 575-981-2418.
+- 7227 Faunt Le Roy: DROP CAND indefinite closure since 2024 flood (city page CLOSED 2024-06..2025-11; Dyrt Apr 2026 'no longer operable').
+- 7225 Falcon County Park: no county page; G 4.3/106 + phone 956-848-5327; free, unmarked clearings, long-term residents; cleared sites; keep.
+- 7228 Florey Park: county $35 FHU / $10 park; cleared 70/75; rename Florey Park; G 4.0/11.
+- 7125 FR 904: FS map Aug 2024 'Dispersed camping allowed year round on LBJ NG', road 904 drawn; 14-day order; cleared 40 ft; keep call-first.
+- 7035 Fort Griffin: THC $15/$22, 33 sites, phone/email + self-pay, admission $5; not waterfront (7-9 m bank on ~15-20 m Clear Fork).

@@ -1,0 +1,52 @@
+{
+  "id": 7121,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://developer.nps.gov/api/v1/campgrounds?parkCode=gumo (NPS API, DEMO_KEY, read 2026-12-02; the nps.gov campground page is a JS shell to curl): reservationInfo 'All campsites in the Dog Canyon Campground are reservable through recreation.gov. Individual campsite cost will be $20 per night, per site; $10.00 for Senior and Access passholders ...'; fees 'RV Sites $20.00 Each RV site will have a parking spot that can accommodate a 23 foot RV.'; 'Horse Corral Fee $15.00 ... per night'; campsites totalSites 15, rvOnly 4, tentOnly 9, group 1, horse 4, electricalHookups 0; numberOfSitesFirstComeFirstServe 0; amenities toilets 'Flush Toilets - year round', potableWater 'Yes - year round', showers 'None', dumpStation 'No'; operatingHours 'The Dog Canyon Campground is open year round, 24 hours a day.'; regulations 'Camping is limited to 14 consecutive nights within a 30-day period'; phone 5759812418; point 31.9948983,-104.8328472",
+    "https://www.recreation.gov/api/camps/campgrounds/258852 (read 2026-12-02): 'Dog Canyon is a 70-mile (113 km) drive from the nearest town of Carlsbad, New Mexico and is 110 miles (177 km) from the Pine Spring Visitor Center & Campground (a 2 hour drive time).'; 'It is located at the end of NM Hwy. 137 (Queen Highway).'; 'The campground is open year-round'; notices 'No open fires (this includes charcoal)', 'Tent campsites are for tent campers only. If you plan to sleep in a vehicle, you must reserve an RV campsite.', 'Group Sites are for tents only, RVs are prohibited', 'Cell phone service is NOT available. Free Wi-Fi may be available at the Dog Canyon ranger station.', 'Visitor horse corrals are available at Dog Canyon campground.'",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:258852 (catalog via catx.py, read 2026-12-02): 14 sites - tent-only 1-9, group site, RV NONELECTRIC RV-A / RV-B / RV-C Max Vehicle Length 23 (gravel), RV-D 19; RV sites permit RV, Trailer, Horse, Pickup Camper, Pop up, Vehicle, Caravan/Camper Van",
+    "https://www.recreation.gov/api/camps/campgrounds/258852/rates (read 2026-12-02): RV Campsites per_night 20, Tent Campsites 20, Group Site 60"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026", "note": "$20 a site per night ($10 with a Senior or Access pass); horse corral $15 a night extra. The park entrance fee is separate."},
+      "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=gumo (read 2026-12-02): 'Individual campsite cost will be $20 per night, per site; $10.00 for Senior and Access passholders'; 'Horse corral fees are $15.00 per night'",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 15, "max_rig_ft": 23},
+      "source": "NPS API (read 2026-12-02): totalSites 15; 'Each RV site will have a parking spot that can accommodate a 23 foot RV.'; rec.gov catalog RV-A/B/C Max Vehicle Length 23, RV-D 19",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "rec.gov catalog 258852 (read 2026-12-02): every site 'RV NONELECTRIC' / 'TENT ONLY NONELECTRIC', Water Hookup 'No'; NPS API electricalHookups 0",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "potable_water": true, "showers": false, "dump": false},
+      "source": "NPS API amenities (read 2026-12-02): toilets 'Flush Toilets - year round', potableWater 'Yes - year round', showers 'None', dumpStation 'No'",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "NPS API operatingHours (read 2026-12-02): 'The Dog Canyon Campground is open year round, 24 hours a day.'",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/258852", "fcfs": "never", "max_stay_nights": 14},
+      "source": "NPS API (read 2026-12-02): 'All campsites in the Dog Canyon Campground are reservable through recreation.gov'; numberOfSitesFirstComeFirstServe 0; 'Camping is limited to 14 consecutive nights within a 30-day period'",
+      "method": "manual"
+    }
+  },
+  "note": "Remote north side of Guadalupe Mountains National Park at the end of NM 137 (Queen Highway): about 70 miles from Carlsbad, NM and a two-hour drive from Pine Springs; a sheltered forested canyon, quiet and cool. Only four gravel RV sites - RV-A, RV-B and RV-C take a 23-ft rig at their posted maximum, RV-D is 19 ft - and they also take horse trailers, with visitor horse corrals at the campground. No fires of any kind (stoves only), no cell service (free WiFi at the ranger station); fuel and buy supplies before the drive. --Claude",
+  "summary": "NPS API + rec.gov: $20 ($10 Senior/Access), 15 sites (4 RV: RV-A/B/C 23 ft, RV-D 19 ft), no hookups, flush toilets + potable water, no showers/dump, year-round, all reservable on rec.gov, 14-night limit. Wrote fees, sites, hookups, facilities, season, booking; note cleaned. Phone missing -> 575-981-2418.",
+  "flags": [
+    "FIT: NPS 'Each RV site will have a parking spot that can accommodate a 23 foot RV'; rec.gov RV-A, RV-B, RV-C Max Vehicle Length 23, RV-D 19. A 23-ft rig fits three sites exactly at the posted maximum - keep (one fitting public site keeps an entry); no access-road length advisory for NM 137 on the NPS or rec.gov pages read.",
+    "HORSES: rec.gov permits 'Horse' on all four RV sites and the park keeps visitor horse corrals at the campground (NPS 'horse': 4) - the corrals are a separate facility; Wildcat-style caveat written into the note.",
+    "PHONE: stored empty -> 575-981-2418 (NPS API contact for Dog Canyon Campground).",
+    "WEBSITE: both stored links fine; the nps.gov page answers curl with a JS shell only (content read via the NPS API).",
+    "PIN: stored 31.9937,-104.8332 vs NPS/rec.gov 31.99490,-104.83285 (~135 m) - no move.",
+    "WINDOW: rec.gov rules carry no window; NPS says the group site is 'reservable up to six months in advance' - the inherited 180 days stands."
+  ]
+}
