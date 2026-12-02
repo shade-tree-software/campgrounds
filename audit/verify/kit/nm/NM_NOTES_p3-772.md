@@ -1,0 +1,12 @@
+# NM_NOTES p3-772
+- 7974 Pilar: done (FCFS $15 RV W+E; count 12; 50A/pull-through cleared; riverview -> not waterfront rec (road + riparian band))
+- 7971 Rio Bravo: done (FCFS $15; count 12; showers; riverview kept w/ new evidence; pin 115 m off)
+- 7957 Percha Dam: done (59 sites, 50A sites1-6, 0-40, RA riverfront tags 16-30 unsupported ~220 m dry channel)
+- 8113 Pie Town: done ($40 tax incl 2024, G 4.3/119, 5 sites, transient)
+- 8146 R&P: done (90 sites, phone, no rate, G 4.1/97, lead Pine RV Park)
+- 8100 RJ: done ($45+tax 2026, G 4.3/158, PA true, snowbird note)
+- 8145 Rio Grande RV: done ($45+, G 4.3/55, riverfront->riverview rec, long-term-leaning borderline)
+- 7967 Rob Jaggers: done (27 FCFS 50A, $25/30, horse layout question, phone -> 575-322-0030)
+- 8049 McGee: done (Wayback 2026-08 live 403; open to public, 574+100, $20-35)
+- 7984 Santa Cruz Overlook: done (FCFS $9, phone 575-271-5634, max_rig cleared, winter access unclear)
+- 8060 Santa Rosa CG: done (92 sites, phone only no rates, G 4.0/1708, GS 10%)
