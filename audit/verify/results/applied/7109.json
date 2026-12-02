@@ -1,0 +1,76 @@
+{
+ "id": 7109,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232544 (read 2026-12-02): 'CEDAR BREAKS PARK'; 'Cedar Breaks Park has 59 reservable campsites, and convenient amenities like flush toilets and electric hookups are provided.'; notices 'Camping by reservation only. Reservations must be made online through Recreation.gov or by calling 1-877-444-6777.', 'Maximum 14 day stay limit enforced. No extensions permitted.'; rules maxStay 14, reservationCutOff 0; amenities 'Dump Station', 'Showers', 'Accessible Flush Toilets', 'Paved Sites'; facility_phone 512-930-5253",
+  "https://www.recreation.gov/api/camps/campgrounds/232544/rates (read 2026-12-02): 'Peak Season' 2026-01-01..2026-12-31 and 2027-01-01..2027-12-31 'PeakSTANDARD ELECTRIC': 30",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232544 (catalog, read 2026-12-02): 64 sites, all 'STANDARD ELECTRIC' (RV/Tent/Trailer), 56 reservable + 8 not reservable (045, 057, 059-064); Electricity Hookup 50 on all 64, Water Hookup Y, no sewer; all back-in, paved, Shade 'Full'; Max Vehicle Length 55 on every site (uniform - read as a placeholder); no Proximity to Water tags",
+  "https://www.swf-wc.usace.army.mil/georgetown/Recreation/Camping/ (plain curl 200, read 2026-12-02): 'Cedar Breaks Park, Jim Hogg Park, Russell Park, and Tejas Camp at Lake Georgetown are open year around from 6:00 am - 10:00 pm seven days a week. Cedar Breaks Park has 64 sites with approximately two-thirds being heavily wooded.'; 'A valid pass, online payment, or camping reservation is required for entry ... Payment is no longer accepted in the gate houses'; 'Lake Georgetown Office ... 512-930-5253'; the Jan 25-Feb 12 maintenance closure names Jim Hogg and Russell only",
+  "https://www.recreation.gov/api/camps/campgrounds/232544/campsites (per-site points, read 2026-12-02): 64 points, centroid 30.67396,-97.73822, plotted on Esri World_Imagery (520 m frame): sites 013-029 line the north edge above the lake, 018/019 on open grass, 025-029 behind a fringe of trees, the rest in juniper woods",
+  "https://www.waterdatafortexas.org/reservoirs/individual/georgetown (read 2026-12-02): 'Conservation Pool Elevation (ft) 791.00' (NGVD29, = 241.1 m); level 785.56 ft on 2026-12-02",
+  "USGS 3DEP via epqs.nationalmap.gov (read 2026-12-02), transects due north of the shore-row sites: 019 pad 246.4 m -> 243.3 m at 20 m -> 241.9 m at 50 m; 025 pad 247.0 m -> 243.9 m at 10 m; 027 pad 250.4 m -> 245.6 m at 10 m; 017 pad 249.3 m -> 244.4 m at 40 m. The nearest pads stand ~5-9 m above the 241.1 m conservation pool, over a 3-5 m drop to a white limestone shore band"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 30,
+    "nightly_high": 30,
+    "currency": "USD",
+    "checked": "2026"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232544/rates ('PeakSTANDARD ELECTRIC': 30 for 2026 and 2027), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "never",
+    "max_stay_nights": 14
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232544 ('Camping by reservation only.'; 'Maximum 14 day stay limit enforced.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true
+   },
+   "source": "recreation.gov campsite catalog for 232544 (Electricity Hookup 50, Water Hookup Y on all 64 sites), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 64,
+    "pull_through": false
+   },
+   "source": "https://www.swf-wc.usace.army.mil/georgetown/Recreation/Camping/ ('Cedar Breaks Park has 64 sites') + rec.gov catalog (all 'Back-In'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "dump": true,
+    "showers": true,
+    "flush_toilets": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232544 (amenities 'Dump Station', 'Showers', 'Accessible Flush Toilets'), read 2026-12-02",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "https://www.swf-wc.usace.army.mil/georgetown/Recreation/Camping/ ('Cedar Breaks Park ... open year around from 6:00 am - 10:00 pm seven days a week'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Corps park on the south shore of Lake Georgetown. About two-thirds of the sites are heavily wooded; sites 13-29 line the point above the lake's limestone shore, 18 and 19 on open grass. Boat ramp, and the San Gabriel River Trail around the lake. Entry needs a reservation, pass or online payment (no payment at the gate house). --Claude",
+ "summary": "rec.gov facility + rates + catalog + per-site points, USACE Lake Georgetown page read: 64 back-in W/E 50 A sites ($30, 2026-27), reservation only, 14-night max, year-round. Fees, booking (fcfs never, max 14), hookups, sites (64), facilities, season written manual; note rewritten. WATERFRONT LEAD: lakefront -> lakeview (pads 5-9 m above the conservation pool over a limestone drop). Phone '' -> 512-930-5253.",
+ "flags": [
+  "WATERFRONT LEAD (downgrade, lakefront -> lakeview): conservation pool 791.00 ft NGVD29 (241.1 m; waterdatafortexas.org). The closest pads, 018/019 on open grass ~30 m from the shore band (30.67501,-97.73632), stand at 246.4 m - 5.3 m above the pool, dropping 3 m in the first 20 m to a bare limestone ledge; 025 (247.0 m), 027 (250.4 m) and 017 (249.3 m) are higher still and 025-029 sit behind a tree fringe. That fails the kayak test (4-6 m over a steep rocky bank = a view, the KY Tailwater/Narrows ruling). The lake is in open sight from 013-021, so lakeview. Stored evidence ('~25-40m of unobstructed grass to Lake Georgetown shore') measured the distance but not the height. Replacement evidence: 'rec.gov per-site points + 3DEP vs the 791-ft (241.1 m) conservation pool, 2026-12-02: shore-row pads 018/019/025/027 are 5-9 m above the pool, over a 3-5 m limestone drop within 10-20 m; open lake view from sites 013-021 -> lakeview'.",
+  "PHONE: stored '' -> 512-930-5253 (Lake Georgetown Office, on both rec.gov and the USACE camping page).",
+  "SITES: rec.gov's description says '59 reservable campsites', the catalog lists 64 (56 reservable, 8 not: 045, 057, 059-064), and the USACE page says 64. Wrote count 64. Max Vehicle Length 55 on every site looks like a placeholder and was not written.",
+  "PIN: stored 30.67300,-97.73600 is ~240 m SE of the per-site centroid 30.67396,-97.73822, at the inner park road - within the bound, optional move to the centroid.",
+  "STATUS: open; the posted Jan 25-Feb 12 maintenance closure is for Jim Hogg and Russell parks, not Cedar Breaks."
+ ]
+}

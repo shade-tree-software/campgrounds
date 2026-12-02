@@ -1,0 +1,12 @@
+# p3-799 notes
+- 7442 Caverns of Sonora: keep, FH $25-35, 48 sites, G 4.7 shared attraction.
+- 7109 Cedar Breaks: lakefront->lakeview lead (pads 5-9 m above 241.1 m pool); phone ''->512-930-5253.
+- 7444 Cedar Oaks: keep $40, mixed monthly; pin ~370 m -> 30.8091,-95.4530; G 4.6/91.
+- 7111 Cedar Ridge: lakeview confirmed (7-9 m above 181.05 m pool); pin ~500 m -> 31.1670,-97.4400; website stillhouse->belton page.
+- 7445 Center RV: keep (borderline rent-park rules, no rate, G 4.1/46).
+- 7211 Childress: keep, $15 fcfs 3 nights (Wayback 2026-08-08); phone ''->940-937-3683.
+- 7114 Chisos Basin: keep, 24-ft motorhome limit passes; 18 fitting sites named.
+- 7112 Cedron Creek: lakefront->lakeview lead (loop road between 01-04 and shore; peninsulas 5-7 m up); season conflict; pin ~550 m.
+- 7025 Choke Canyon: lakeview confirmed (loop ~1 m above 67.2 m pool, edge 60-70 m); pin 435 m -> 28.4893,-98.3432.
+- 7116 Clear Springs: lakefront->lakeview lead (B row 52-60 m from 69.34 m high pool, 4-6 m up); fees 24-28; website add USACE page.
+- 7026 Cleburne: lakeview confirmed (Poplar tip 4.7 m over 4 m drop); fees 20-30; 58 sites.
