@@ -27,7 +27,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15849. NEXT: NM queue DONE (p3-757..778). u-14 (8094) DONE. NEXT: NM lead 1, then 2..19, one agent each.
+Next id 15850. NEXT: NM queue DONE (p3-757..778). u-14 (8094) DONE. NEXT: NM lead 1, then 2..19, one agent each.
 
 Batches applied:
 - p3-757 (2026-12-01, first NM batch): 9 applied, 2 drops (7975 Dog Canyon no agency camping area; 8144 Angel Peak 'daily visitors as availability allows' at $50); 7976 riverfront->riverview; pins 8131 (760 m)/7996 (960 m)/8008; phones 8002/8008/7976/7996/7955; websites 8021/8139; lead 1 Golden Eagle RV.
@@ -73,3 +73,4 @@ Batches applied:
 - NM lead 16 (2026-12-02): sumner-lake-east-side ADDED 15845 (state, 10 sites W / W+E to 50 A, $20-35, Apr 1-Sep 30, not waterfront - reversible). 7949 renamed (Pecos/Mesquite), 23 sites, electric 30. New unvetted lead 20 (Shady Side / Raccoon below the dam) appended to nm_leads.txt. Next id 15846.
 - NM lead 17 (2026-12-02): ute-lake-logan-park ADDED 15846 Eagle Point (5 dry sites, $15-20, lakeview from the bluff - reversible) + 15847 Logan Park (23 W+E sites, $30-35, year-round). 7940 sites 155->127, note/fees trimmed. RA was down for maintenance; site data from the 2026-10-12 repo capture. Next id 15848.
 - NM lead 18 (2026-12-02): main-gate-park-los-alamos ADDED 15848 (local, 10 stalls, $10, Rec1, tight-fit caveat). Next id 15849.
+- NM lead 19 (2026-12-02): el-caso-i-iv ADDED 15849 (federal, free, FCFS, 22 sites per 2025 FS page, no rig length - fit caveat; FS 'Horse/Pack animals are allowed at this site' with no horse facilities = Wildcat keep, same as Armijo Springs 8039 - reversible). Next id 15850.
