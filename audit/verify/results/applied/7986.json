@@ -1,0 +1,54 @@
+{
+ "id": 7986,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.emnrd.nm.gov/spd/find-a-park/pecos-canyon-state-park/ (plain curl, 200, read 2026-12-01): 'this newly created state park is currently under development'; 'Campground Facilities: 33 Primitive Sites 9 First come, First serve Terrero by Reservation Only Mora by Reservation only'; 'Restrooms: Vault Toilets'; '28 Fish Hatchery Road Pecos, NM 87552 505-670-8196'",
+  "https://wwwapps.emnrd.nm.gov/SPD/ParksReportingPublicDisplay/Closure/Index (2026-12-01), Pecos Canyon (505) 670-8196: Green Chili Waters day-use angler site closed 11/1/2026-3/31/2027; 'Periodic operational closures due to construction of new park facilities.' (posting 9/17/2026 - 9/30/2028); 'Mora Campground will be closed to the public starting May 28, 2025, for bridge and campground construction. Expected re-opening will be summer 2027.' - nothing closes Terrero",
+  "newmexicostateparks.reserveamerica.com parkId 431500 campsiteSearch/campsitePaging (audit/state_park_fees/ra_list.py, plain urllib with cookie jar, read-only, 2026-12-01): loop Terrero = sites 01, 05, 06, 07, 08, 10, 11, 12, 13 'Camping' with Max Vehicle Length 32, 48, 40, 24, 19, 32, 28, 26, 26 and site 09 'Tent Only' (23); every site 'Electric Hookup - no', 'Full Hookup - no', 'Near Water - no'",
+  "newmexicostateparks.reserveamerica.com campsiteDetails.do for Terrero 01, 05, 07, 08, 13 and the rest (curl with cookie jar, 2026-12-01): 'Status: Open year round.'; 'Checkin Time: 4:00 pm'; 'Site View Type: Forest'; GIS points 35.7417,-105.6795 (01) and 35.7436-35.7449, -105.6759 to -105.6778 (05-13)",
+  "audit/state_park_fees/nm_booking_rates_2026-10-12.jsonl (RA one-night quote for 6/15/2027, read 2026-10-12): Terrero 01 'Residents of NM / $15.00 Per Night , $105.00 Per Week / Non-Residents / $20.00 Per Night'",
+  "Esri World_Imagery 760 m frame with the RA GIS points (2026-12-01, winter scene): the developed sites lie in the open valley meadow north-east of the NM-63 / creek junction (a small loop at site 01, the main loop around 05/06); the stored pin 35.74266,-105.68179 is on a forested slope ~430 m south-west of the main loop"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 20, "currency": "USD", "checked": "2026"},
+   "source": "ReserveAmerica 431500 quote for Terrero 01 (6/15/2027: 'Residents of NM / $15.00 Per Night ... Non-Residents / $20.00 Per Night', nm_booking_rates_2026-10-12.jsonl) + site list (no hookups at any Terrero site); state:NM schedule developed $15/$20",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 10, "max_rig_ft": 48},
+   "source": "ReserveAmerica 431500 site list, loop Terrero (10 sites, longest Max Vehicle Length 48 at site 05), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "ReserveAmerica 431500 site list ('Electric Hookup - no', 'Full Hookup - no' on every Terrero site) + EMNRD page ('33 Primitive Sites'), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true},
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/pecos-canyon-state-park/ ('Restrooms: Vault Toilets'), read 2026-12-01",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "ReserveAmerica campsiteDetails.do for Terrero sites ('Status: Open year round.') + EMNRD closure list (no Terrero closure), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "reserveamerica", "url": "https://newmexicostateparks.reserveamerica.com/camping/pecos-canyon-state-park/r/campgroundDetails.do?contractCode=NM&parkId=431500", "fcfs": "never"},
+   "source": "https://www.emnrd.nm.gov/spd/find-a-park/pecos-canyon-state-park/ ('Terrero by Reservation Only') + ReserveAmerica 431500 (every Terrero site Site-Specific), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Terrero loop of Pecos Canyon State Park, in the valley meadow off NM-63 north of Pecos. Nine of its sites take vehicles and one (09) is tent-only; eight list 23 ft or more, while site 08 is listed at 19 ft. Each site has a picnic table and fire ring/grill. Formerly a NM Game & Fish area. The park is still under development, with periodic operational closures for construction posted through September 2028. --Claude",
+ "summary": "EMNRD + RA 431500: Terrero 10 sites (9 vehicle 19-48 ft, 1 tent), no hookups, 'Terrero by Reservation Only' (fcfs some_sites inherited -> never), RA 'Open year round', $15 resident / $20 non-resident; vault toilets; pin 430 m to the meadow loop; inclusion_evidence wrong (said full hookups). Note cleaned (counts, booking, season out).",
+ "flags": [
+  "PIN: stored 35.74266,-105.68179 is on a forested slope ~430 m south-west of the sites -> 35.7436,-105.6771 (main loop by sites 05/06 in the valley meadow; RA GIS points span 35.7417-35.7449, -105.6795 to -105.6759).",
+  "INCLUSION_EVIDENCE WRONG: stored text says '6 reservable back-in RV/trailer sites 26-48 ft with full electric/water/sewer hookups'; RA lists no hookups at any Terrero site. Replacement: 'EMNRD Pecos Canyon SP page (Terrero by Reservation Only, 33 primitive sites park-wide) + ReserveAmerica 431500 loop Terrero, read 2026-12-01: 9 drive-in Camping sites 19-48 ft (8 at 23 ft or more) + 1 tent-only, no hookups -> real drive-in RV campground'.",
+  "BOOKING: the state:NM row's fcfs some_sites is wrong here - the park page says 'Terrero by Reservation Only'; wrote fcfs never.",
+  "STATUS: open - the EMNRD closure list names Mora (closed to summer 2027), Green Chili Waters (winter) and periodic construction closures, not Terrero.",
+  "WATERFRONT: not waterfront kept - RA tags every site 'Near Water - no' / 'Site View Type: Forest'; the river runs under a tree belt east of sites 05/06 (~35-40 m on winter imagery, not open ground). Weak lead only if site photos ever show the bank open.",
+  "FEES: the entry's own fees.note and reservation_fee repeat the state:NM row (reservation fee, schedule) - reviewer may clear them; this result writes only low/high."
+ ]
+}

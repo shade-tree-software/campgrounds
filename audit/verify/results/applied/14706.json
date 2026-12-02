@@ -1,0 +1,44 @@
+{
+ "id": 14706,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.horseshoecreekrvpark.com/ (plain curl, 200, read 2026-12-01): '2021 San Jose Blvd, Carlsbad NM, 88220'; '214 pull-through and 51 back in 50-amp RV Spaces with city water and sewer.'; '19 Crew Housing Sites offering 200-amp electrical, city water and sewer.'; 'Self Storage units ...'; 'Onsite Laundry!'; 'High Speed Internet available through PVT!'; 'next to a city park'; 'Making this your home away from home.'; phone 575-361-0976; office Mon-Fri 9-5, weekends by appointment",
+  "https://www.horseshoecreekrvpark.com/pages/rent (Book Online, Storable Easy, plain curl, 200, read 2026-12-01): 'RV Space (27 x 55) 27'x55' RV Space with both 50 and 30 AMP electric, city water, city sewer. Units are also available at $50/night, $220/week. Please call for nightly and weekly booking. 575-361-0976 Please contact us for unit availability. $650 / month'; 'Crew Housing Space (27 x 65) ... Starting at $1400/mo. Please call for availability.'",
+  "Google Maps (gm.py + rev3.py headless, under the lock, 2026-12-01): 'Horseshoe Creek RV Park', 2021 San Jose Blvd, Carlsbad, NM 88220, phone +1 575-361-0976, website horseshoecreekrvpark.com, 4.2 stars (91 reviews). Reviews read: 6 months ago 'I only stayed two weeks. It's obviously a park for workers (me) and not a ...'; 5 years ago 'Great park to stay at while working.'; 7 years ago 'I been here for 3 weeks ... I'm going to be here some years'",
+  "python3 audit/price_research/gateways.py 32.3985,-104.2310 (2026-12-01): 'Carlsbad Caverns NP (national park, 32 km)'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 50, "nightly_high": 50, "currency": "USD", "checked": "2026", "note": "RV space (50/30-amp, water, sewer) $50/night or $220/week by phone; $650/month online. Read 2026-12-01."},
+   "source": "https://www.horseshoecreekrvpark.com/pages/rent ('Units are also available at $50/night, $220/week. Please call for nightly and weekly booking.'; '$650 / month'), read 2026-12-01",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.horseshoecreekrvpark.com/pages/rent ('RV Space with both 50 and 30 AMP electric, city water, city sewer'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 265, "pull_through": true},
+   "source": "https://www.horseshoecreekrvpark.com/ ('214 pull-through and 51 back in 50-amp RV Spaces'; 19 crew-housing sites not counted), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"laundry": true},
+   "source": "https://www.horseshoecreekrvpark.com/ ('Onsite Laundry!'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone", "note": "Nightly and weekly stays are booked by phone; the park's online booking sells monthly spaces only."},
+   "source": "https://www.horseshoecreekrvpark.com/pages/rent ('Please call for nightly and weekly booking. 575-361-0976'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Large workforce RV park at 2021 San Jose Blvd in Carlsbad, next to a city park; besides the RV spaces it has 19 crew-housing sites and storage. Most spaces are rented by the month and nightly stays are booked by phone, so call ahead to confirm a night is available. --Claude",
+ "summary": "Operator site: $50/night, $220/week (phone), $650/month online; 214 PT + 51 back-in 50/30A FHU; laundry; Google 4.2/91; gateway Carlsbad Caverns NP 32 km. Workforce park, nightly share unmeasured (no nightly engine). Fees/hookups/sites/booking confirmed to manual; note rewritten.",
+ "flags": [
+  "PRICE GATE: passes - posted $50/night (at the line, not over) on the operator's own page, and Carlsbad Caverns NP is 32 km away (gateways.py), so the gateway rule passes it anyway. Google 4.2 (91 reviews).",
+  "LONG-STAY (borderline, lean keep - reviewer decides): workforce park. Test 2 passes (the operator posts '$50/night, $220/week'); test 4 (nightly share) UNMEASURED - nightly/weekly stays are by phone only ('Please call for nightly and weekly booking') and the online engine lists only the $650/month space ('Please contact us for unit availability' sits on every unit type, monthly included, so it reads as the park's general wording rather than a nightly-only 'call to see if we have room'). No lots or memberships sold (test 5 passes); no age rule; open year-round per office hours. Review: 'It's obviously a park for workers (me) and not a ...' (Google, ~6 months ago). Kept before under the Dogwood precedent (workforce park that publishes a nightly rate).",
+  "PRESENCE: operator website with phone + Google 4.2/91 with phone -> passes."
+ ]
+}

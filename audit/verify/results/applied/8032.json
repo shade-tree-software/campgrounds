@@ -1,0 +1,47 @@
+{
+ "id": 8032,
+ "checked": "2026-12-01",
+ "sources": [
+  "https://www.fs.usda.gov/r03/carson/recreation/santa-barbara-campground (plain curl, 200, read 2026-12-01): 'Site Closed' (off-season); 'Recreation Region: High Road to Taos'; '29 developed campsites at popular drop-off/pick-up point for Pecos Wilderness hikers and riders'; 'Single Site: $30.00 per night (includes parking for one vehicle) Double Site: $50.00 per night Triple Site: $80.00 per night Group Site: $80.00 per night Additional Vehicle Fee: $15.00 per vehicle per night ... Senior/Access Pass Discount (1 vehicle per night): $15.00'; 'Camino Real Ranger District ... Phone: (575) 587-2255'; 'Santa Barbara Road becomes Forest System Road 116.'; 'Clean Vault Toilet-3'; 'Potable water is available at this site.'; 'Horse/Pack animals are not allowed at this site.'; lat/long 36.08901, -105.61101",
+  "https://www.recreation.gov/api/camps/campgrounds/273360 (2026-12-01): 'The campground has 15 single sites ... two double sites ... one triple site ... and two quad sites ... Vault toilets, drinking water from faucets and trash removal are provided. There are no horse facilites within the campground. First-come, first-served sites are available.'; 'Santa Barbara Road becomes Forest System Road 116 when the pavement ends.'; 'For facility specific information, please call (928) 537-8888.'; rules reservationCutOff 4 (units blank); rate table: Peak Season 2026-05-22 to 2026-09-10 and 2027-05-21 to 2027-09-09 (reservable), walk-in periods 2026-05-08..05-21 and 09-11..09-20; STANDARD NONELECTRIC $30, larger standard sites $50/$80, group RV area $80",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:273360 (2026-12-01): 21 sites (19 STANDARD NONELECTRIC + 2 GROUP RV AREA), all permitting RV; 12 reservable, 9 not; Max Vehicle Length 25-65 ft (every site 25 ft or more; 010 65 ft, 020 48, 021 45); site 005 'Pull-Through'; Water Hookup 'Y' on all 21 (no electricity)",
+  "Esri World_Imagery 560 m frame with the catalog site points (2026-12-01, winter scene with snow): the sites run ~600 m along the valley floor under spruce-fir canopy, centred ~36.0865,-105.6094; the river cannot be seen; the stored pin 36.08984,-105.61127 (= FS point) is at the trailhead/parking end ~400 m north of the site centre"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 15, "per": "night"}, "checked": "2026", "note": "Single sites $30; double sites $50, the triple and group sites $80. Read 2026-12-01."},
+   "source": "https://www.fs.usda.gov/r03/carson/recreation/santa-barbara-campground ('Single Site: $30.00 per night (includes parking for one vehicle)'; 'Additional Vehicle Fee: $15.00 per vehicle per night') + recreation.gov 273360 rates (STANDARD NONELECTRIC $30, 2026 and 2027), read 2026-12-01",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": true},
+   "source": "https://www.fs.usda.gov/r03/carson/recreation/santa-barbara-campground ('Senior/Access Pass Discount (1 vehicle per night): $15.00'), read 2026-12-01",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 21, "max_rig_ft": 65, "pull_through": true},
+   "source": "recreation.gov campsite catalog 273360 (21 sites; Max Vehicle Length 25-65 ft; site 005 Pull-Through), read 2026-12-01",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r03/carson/recreation/santa-barbara-campground ('Clean Vault Toilet-3'; 'Potable water is available at this site.'), read 2026-12-01",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "note": "12 of the 21 sites are reservable during the peak season (2026: May 22 - Sep 10; 2027: May 21 - Sep 9); the rest, and every site in the shoulder weeks, are first-come and must be claimed in person."},
+   "source": "recreation.gov 273360 (catalog 12 reservable / 9 not; rate seasons; notice 'FIRST COME FIRST SERVE sites must be booked in person.'), read 2026-12-01",
+   "method": "manual"
+  }
+ },
+ "note": "Carson NF campground on the Rio Santa Barbara trout stream at the edge of the Pecos Wilderness, at the end of Santa Barbara Road (FR 116, gravel past the pavement) south of Penasco; trailheads for the Middle Fork Santa Barbara, Jicarita Creek and Indian Creek trails. Busy on holiday weekends and July weekends. No horses or pack animals in the campground. --Claude",
+ "summary": "FS page + rec.gov 273360: $30 single (+$15 xveh), Senior $15; 21 catalog sites (every site 25 ft+, max 65, one pull-through), 12 reservable / 9 FCFS; vault + potable water; pin 400 m to the site centre; phone given; note cleaned.",
+ "flags": [
+  "PIN: stored 36.08984,-105.61127 (FS point, trailhead/parking end) -> 36.0865,-105.6094 (centre of the 21 rec.gov site points, ~400 m south).",
+  "PHONE: empty -> 575-587-2255 (Camino Real Ranger District, FS page). rec.gov's facility line is the concessionaire (928) 537-8888.",
+  "SITES: FS page says '29 developed campsites'; rec.gov's description counts 20 (15 single, 2 double, 1 triple, 2 quad) and its catalog 21 (incl. two group RV areas). Wrote the catalog's 21.",
+  "HOOKUPS (left alone): the catalog marks Water Hookup 'Y' on all 21 sites while rec.gov's text says 'drinking water from faucets' - the stored water true (RIDB-derived) may be faucets, not site hookups; reviewer may want it cleared.",
+  "WATERFRONT: not waterfront kept - the Rio Santa Barbara is a creek under continuous spruce-fir canopy beside the sites; winter imagery can't show any site within ~50 m over open ground (default down).",
+  "STATUS: 'Site Closed' on the FS page is the off-season; nothing names a closure."
+ ]
+}
