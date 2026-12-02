@@ -1,0 +1,13 @@
+# p3-782 TX notes
+- Tools: f.sh (curl+h2t), gm.py batch (gm1.txt) and rev3.py (Google reviews) with the full Chrome UA, pw.py for Cloudflare sites, sat.py/satz.py (Esri export 500s at small frames - use satz z18/19 tiles).
+- 7447 Cinco Ranch: keep $35 daily (page Last-Modified 2023, same in 2025-10 Wayback), G 4.1/80, Houston 35 km.
+- 7216 Claiborne West: DROP CAND - county names only 'primitive camping', 2026 map shows only GROUP CAMPSITE; RV site #2 aggregator-only. Cleared max_stay 3.
+- 7449 Clean Living: domain parked; now West Fork RV Park (westforkrvpark.com), monthly-only $450-550 + electric, application/background check, RV Life 'Permanent Only' - DROP CAND test 2. G 4.2/65.
+- 7453 Coastal Palms: DROP CAND monthly-only ($380-395 cards); pond 1/2 acre -> not waterfront lead. G 4.8/93.
+- 7456 Colorado Landing: $55, GS & military $50 (GS Park) - keep; 94 sites; PIN on neighbouring housing park -> 29.8968,-96.8750. Site 403s curl, browser OK.
+- 7716 CC Boardwalk: $40, Campspot; G 3.6/15; bayfront unconfirmed -> coastal shore lead.
+- 7465 Country Livin: workforce-leaning, no rate, request form; G 4.5/73 - keep borderline.
+- 14776 Country View: no site, G 4.9/30 phone, short-stay reviews - keep.
+- 7475 Cozy Acres: $40/$45 operator, RoverPass $35-40; creek-side lots 13-20 under canopy (lead); G 4.7/13.
+- 7477 Crimson Oaks: adults only, no rate, review 'more for permanent residents or ... workers' - DROP CAND borderline; G 4.8/23.
+- 7486 Davis: RoverPass claimed $35; Google website jerichorv.com is a different park (Kenedy); G 4.7/64.
