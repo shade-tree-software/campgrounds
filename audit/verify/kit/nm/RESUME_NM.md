@@ -27,7 +27,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15832. NEXT: NM queue DONE (p3-757..778). u-14 (8094) DONE. NEXT: NM lead 1, then 2..19, one agent each.
+Next id 15833. NEXT: NM queue DONE (p3-757..778). u-14 (8094) DONE. NEXT: NM lead 1, then 2..19, one agent each.
 
 Batches applied:
 - p3-757 (2026-12-01, first NM batch): 9 applied, 2 drops (7975 Dog Canyon no agency camping area; 8144 Angel Peak 'daily visitors as availability allows' at $50); 7976 riverfront->riverview; pins 8131 (760 m)/7996 (960 m)/8008; phones 8002/8008/7976/7996/7955; websites 8021/8139; lead 1 Golden Eagle RV.
@@ -59,3 +59,4 @@ Batches applied:
 - NM lead 2 (2026-12-01): duran-canyon-campground SKIPPED (FS 'Trailer mobility - under 16'', campground-specific). Next id 15831.
 - NM lead 3 (2026-12-01): upper-la-junta-campground SKIPPED (FS 'Trailer mobility - under 16'', campground-specific). Next id 15831.
 - NM lead 4 (2026-12-01): silver-campground-lincoln ADDED 15831 (rec.gov 10212175, $34, 30 sites, 30 ft; separate_from 8020/8002). Next id 15832.
+- NM lead 5 (2026-12-01): saddle-campground-lincoln ADDED 15832 (rec.gov 10212165, $34, 16 sites, 30 ft). Next id 15833.
