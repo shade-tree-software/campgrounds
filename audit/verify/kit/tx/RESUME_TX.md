@@ -1,0 +1,29 @@
+# Phase 7 Texas - resume
+
+Queued 2026-12-02: 906 entries (549 private, 160 local, 104 federal, 93 state). Order and go-ahead (AWH 2026-11-29): after UT, AZ, NM (COMPLETE 2026-12-02), TX, OK, AR, then every remaining state in succession, no per-state ask, ONE agent at a time, until AWH says stop.
+
+Kit (built 2026-12-02 from kit/nm/): tx_head.txt (state brief: TPWD park pages by curl, the reservation system's maintenance page with Wayback / repo-cache fallback, USACE via rec.gov + per-site points, NPS length limits, LCRA/river authorities = local, military FamCamps, gateways = DFW/Houston/San Antonio/Austin metros + Big Bend/Guadalupe Mtns, Winter Texan and workforce parks, Gulf coastal values + open-beach-sand drop, fluctuating reservoirs, Hill Country rivers mostly creekside), mkpara_tx.py, agent_prompt_template.txt, lessons.txt (NM's + an NM-rulings line), lead_build.sh / lead_apply.sh / lead_template.txt, leads in audit/verify/leads/tx_leads.txt. lead_apply.sh adds a Claude-Session trailer when CLAUDE_SESSION_URL is set. Split leads: the agent writes one result file per campground (SLUG.json + SLUG-<name>.json; git add the extras yourself) and reports the parent's exact edits; apply those before lead_apply.
+
+To restart in a new session (repo root; S = the session scratchpad dir; ONE agent at a time; AWH says when to stop):
+
+    N=p3-779; python3 -I audit/verify/queue.py --batch $N --state TX --limit 11 >/dev/null && python3 -I audit/verify/kit/tx/mkpara_tx.py $S $N >/dev/null && python3 -I audit/verify/kit/mkbrief_mo.py $S $N $S/${N}_para.txt >/dev/null && mkdir -p $S/$N && cp -r audit/verify/kit/il/tools $S/$N/tools
+    IDS=$(python3 -I -c "import json;print(', '.join(str(x['entry']['id']) for x in json.load(open('audit/verify/batches/$N.json'))))")
+    sed -e "s#SCRATCH#$S#g" -e "s/p3-NNN/$N/g" -e "s/: IDS\./: $IDS./" audit/verify/kit/tx/agent_prompt_template.txt > $S/${N}_agent.txt
+    printf '\n' >> $S/${N}_agent.txt; cat audit/verify/kit/tx/lessons.txt >> $S/${N}_agent.txt; echo "$IDS"
+
+Launch ONE background general-purpose agent: "Read and follow $S/p3-NNN_agent.txt exactly. It is your complete task (phase-7 verification of eleven Texas campground entries: <ids>) and its hard rules override anything else you read. Working directory: /home/andrew/Dev/campgrounds."
+
+Apply its hand-back:
+1. Drop candidates: `trips.campground_references(id)` must be [] (never drop a stayed-at entry without AWH). Insert `    ID: ("YYYY-MM-DD", "reason", "p3-NNN, read YYYY-MM-DD: evidence"),` lines at the end of DROPS in audit/verify/criteria_drops.py under a "# Texas phase 7" comment, `python3 -I audit/verify/criteria_drops.py --apply`, `mv audit/verify/results/<id>.json audit/verify/results/applied/`.
+2. `python3 -I audit/verify/apply.py <kept ids> --apply` (writes groups + notes; NOT phones/websites/pins/waterfront; never overwrites manual/reported provenance).
+3. `$S/post_p3-NNN.py` starting `exec(open("audit/verify/kit/post_head.py").read())`: ph/web (assert old value; multi-line websites joined with \n), pin (refetches elevation - sanity-check against NED), wf (refuses --AWH), direct `by[id]['waterfront_evidence']` appends for kept calls, `addnote` (strip ' --Claude', append, re-sign), policy_ref 'federal:usfs' where missing; `save()`. Check stored strings first. Run `python3 -I $S/post_p3-NNN.py p3-NNN`.
+4. `timeout 500 ~/.virtualenvs/ekko/bin/python -m unittest tests.test_campground_schema tests.test_closures tests.test_season_filter tests.test_link_labels` -> OK.
+5. Append waterfront_leads.md `- (p3-NNN, TX date) ...`, criteria_followups.md `- **p3-NNN (TX, date):** ...`, questions to asks.md; `cp $S/p3-NNN/TX_NOTES_p3-NNN.md audit/verify/kit/tx/`; add a line under "Batches applied"; new general lessons to lessons.txt.
+6. `git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/nm` (never batches/*.json, gitignored), commit on master with the session trailers, `rm -rf $S/p3-NNN $S/p3-NNN_* $S/post_p3-NNN.py`. Push/deploy (`./deploy-to-pa.sh`) only when AWH asks.
+
+## RESUME HERE
+
+Next id 15850. NEXT: p3-779.
+
+Batches applied:
+
