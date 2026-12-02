@@ -1,0 +1,12 @@
+# p3-784 notes
+- 7530 done: keep, $49-50, Google 4.4/157, workforce
+- 7533 done: borderline drop (mostly long-term), phone -> 903-243-9740
+- 7539 done: keep $50, GS park, max_rig 70->50
+- 7232 done: drop candidate golf club RV row; ownership private
+- 7233 done: weak presence keep call-first
+- 7542 done: keep $50 monthly-leaning
+- 7544 done: drop candidate presence (17 reviews, FB only)
+- 14755 done: pond confirmed 105-129; 43/99 nightly
+- 7241 done; lead Jeter RV Park Refugio
+- 7561 done keep, not waterfront; sites 55
+- 7568 done: wrong website (Hillsboro), drop candidate

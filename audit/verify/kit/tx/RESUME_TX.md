@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-784.
+Next id 15850. NEXT: p3-785.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -31,3 +31,4 @@ Batches applied:
 - p3-781 (2026-12-02): 8 applied, drops 14743 Breeze Lake (55+ home community) + 7420 Buffalo Grass + 7443 Cedar Bliss (presence); 7428 pond->not waterfront; renames 7440 Fox Hollow, 7206 Coke County RV Park; phones 7421/7206; website 7440.
 - p3-782 (2026-12-02): 7 applied, drops 7216 Claiborne West (ruling 4) + 7449 West Fork + 7453 Coastal Palms (monthly) + 7477 Crimson Oaks; 7716 coastal shore; pin 7456; template coastal line fixed.
 - p3-783 (2026-12-02): 8 applied, drops 7487 Dee's (presence) + 7227 Faunt Le Roy (flood closure) + 7524 Fork in the Road (long-stay); pins 7494/7496; phones 7121/7225; websites 7494/7496/7125; rename Florey Park.
+- p3-784 (2026-12-02): 8 applied, drops 7232 Goliad golf-club RV + 7544 Guinea Run (presence) + 7568 Hillside RV (long-stay); 14755 pond confirmed; phone 7533; website 7241; leads 1-2.

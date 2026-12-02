@@ -1,0 +1,45 @@
+{
+  "id": 7530,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://freeportrvpark.com/ (operator, plain curl, read 2026-12-02): 'Daily · Weekly · Monthly Rates'; 'Electricity included in daily & weekly stays. Minutes from Dow, BASF & Freeport LNG.'; 'Daily $50 per night Weekly $200 per week Monthly $450 & up / month'; 'full hookup sites with 30 & 50 amp service, free Wi-Fi, laundry, showers, a dog park, and covered BBQ areas'; 'Ideal for contract workers at Dow, BASF, Freeport LNG, Phillips 66, and the Port of Freeport'; '~10 min to Surfside Beach'; 'Monthly tenants: $100 electric deposit'; 'Book Now on RoverPass'; Google widget 'Based on 157 reviews' with dated Jun-Jul 2026 short-stay reviews ('long weekend')",
+    "https://freeportrvpark.com/rates (read 2026-12-02): 'Daily $50 per night ... No minimum stay'; 'Weekly rate is based on 7 consecutive nights.'; 'Monthly rates vary by site and availability. Call for current pricing.'; 'Check-in after 2:00 PM · Check-out by 11:00 AM'; 'Max 2 pets per site.'",
+    "https://freeportrvpark.com/amenities (read 2026-12-02): 'Every site at Freeport RV Park is a full hook-up lot'; 'On-site coin-operated laundry machines'; 'Clean restrooms and showers available'; 'the top choice for workers on extended assignments at Dow, BASF, Freeport LNG, Fluor'",
+    "RoverPass booking API (www.roverpass.com /c/freeport-rv-park-freeport-tx/booking/, GraphQL, plain HTTP, read 2026-12-02): isBookable true, isRequest true (request-to-book), systemType RRS (no site inventory), advancedMonths 24; one night 2027-01-12, 2027-01-16 and 2027-04-13 each 'RV Sites - Full Hook-up (30/50 Amp)' $49.00, minNightsRequired 1, maxLength 0 (none set); checkInProcedure 'Please call 30 minutes before arrival so that we can prepare to check you in.'; cancellation 'No refunds for cancellations. You may reschedule up to 180 days without a fee.'",
+    "Google Maps panel (headless browser, read 2026-12-02): 'Freeport RV Park', 4.4 (157), 2002 Jones Rd, Freeport, TX 77541, phone +1 979-236-7004, website freeportrvpark.com",
+    "Esri World_Imagery at the pin (2026-12-02): back-in RV rows (roughly 60-70 pads) on gravel lanes at the pin, a separate mobile-home community to the east; the park sits inland behind the Brazos levee system, Old Brazos channel ~600 m south behind the levee, the Gulf ~5 km+ away out of sight",
+    "audit/price_research/gateways.py 28.97910,-95.37930: none within 40 km; nearest Houston 87 km"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 49, "nightly_high": 50, "currency": "USD", "checked": "2026", "note": "Full-hookup RV site $50 a night on the park's own site; RoverPass quotes $49 a night (January and April 2027 nights) before RoverPass's own fees. Weekly $200 (7 consecutive nights); monthly from $450, call for the rate. Electricity included in daily and weekly stays; monthly tenants pay a $100 electric deposit. Read 2026-12-02."},
+      "source": "https://freeportrvpark.com/rates + RoverPass booking API for freeport-rv-park-freeport-tx (read 2026-12-02)",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://freeportrvpark.com/amenities (read 2026-12-02): 'Every site at Freeport RV Park is a full hook-up lot'; '30-amp and 50-amp electric service at every site'",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": true},
+      "source": "https://freeportrvpark.com/ and /amenities (read 2026-12-02): 'free Wi-Fi, laundry, showers'; 'Clean restrooms and showers available'; 'On-site coin-operated laundry machines'",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "roverpass", "url": "https://www.roverpass.com/c/freeport-rv-park-freeport-tx/booking/", "note": "Request-to-book on RoverPass (the park confirms each booking), or call. No minimum stay. Check-in 2-6 pm, check-out 11 am; call 30 minutes before arrival."},
+      "source": "https://freeportrvpark.com/rates ('No minimum stay'; 'Check-in after 2:00 PM · Check-out by 11:00 AM') + RoverPass API (isRequest true, minNightsRequired 1, checkInProcedure), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Workforce-oriented full-hookup RV park at 2002 Jones Rd in Freeport, inland behind the levee about 10 minutes from Surfside Beach. It markets weekly and monthly stays to plant workers (Dow, BASF, Freeport LNG) and has some long-term residents, but sells single nights. A separate mobile-home community adjoins it. --Claude",
+  "summary": "Operator site + claimed RoverPass (request-to-book): $50/night posted, $49 on RoverPass (Jan/Apr 2027), weekly $200, monthly $450+; 30/50 FHU every site; showers/laundry/wifi. Fees, hookups, facilities, booking written; note rewritten. Passes the $50 gate; Google 4.4/157. Not waterfront confirmed (inland behind levee).",
+  "flags": [
+    "PRICE GATE: passes - cheapest RV night $49 (RoverPass, 2027-01-12/16 and 2027-04-13) / $50 posted daily on freeportrvpark.com/rates, read 2026-12-02. No gateway within 40 km (Houston 87 km). Good Sam not stored or stated. Google 4.4 (157 reviews).",
+    "LONG-STAY (workforce): the operator leads with 'Daily · Weekly · Monthly Rates' and plant-worker monthly stays ('the top choice for workers on extended assignments'); weekly $200 is four nights' price. Test 1 (nightly sold) pass: 'Daily $50 per night ... No minimum stay' and RoverPass sells one night. Test 2 pass: posted nightly rate. Test 3: no owner-lot/membership wording. Test 4 (nightly share): UNMEASURED - RoverPass is request-to-book with no site inventory (systemType RRS); dated Jun-Jul 2026 Google reviews describe short stays ('Had a wonderful stay ... for long weekend'). Test 5: no lots sold. No age rule, no seasonal closure. Read as workforce-leaning but transient-capable: keep.",
+    "WATERFRONT: not waterfront confirmed. Inland behind the Freeport levee; the Gulf is ~5 km+ away and not in sight; the Old Brazos channel ~600 m south is behind the levee. No coastal value (neither shore nor inland: Surfside is a drive, not a walk).",
+    "STATUS: operating - Google reviews dated June-July 2026, no storm-damage notice on the operator site.",
+    "PHONE 979-236-7004 and WEBSITE https://freeportrvpark.com/ confirmed (Google panel matches). PIN 28.97910,-95.37930 sits on the RV rows - no move.",
+    "SITE COUNT: not stated by the operator; imagery shows roughly 60-70 back-in pads (estimate only, not written)."
+  ]
+}

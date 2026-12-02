@@ -865,6 +865,9 @@ DROPS = {
     7487: ("2026-12-02", "no live web presence (private)", "p3-783, 2026-12-02: deesrvpark.org is a GoDaddy shell (first capture 2024-12 'Launching Soon'), deesrvpark.com parked since 2025-01-15; Google 4.4 / 18 reviews (under 25); no rate anywhere"),
     7227: ("2026-12-02", "closed indefinitely ~30 months (flood), no reopening date", "p3-783, Wayback of gatesvilletx.com 2024-06-01..2025-11-07: page titled 'RV Camping at Faunt Le Roy Park (CLOSED)', no reopening date; Dyrt review 2026-04-19: Parks & Rec said 'the flood wiped out the park so it is no longer operable'; the FEMA grant is from 2020, an earlier flood"),
     7524: ("2026-12-02", "long-stay park (mostly annual, no posted rate, no public facilities) - standing borderline call", "p3-783, read Fork in the Road site 2026-12-02: 'Most often there is at least one to two nightly rentals spots open according to the management'; 'rented daily, weekly, or annually', no rate, 'Call for Reservations', 'does not have public facility accommodations'; Google 24 reviews"),
+    7232: ("2026-12-02", "no RV-site page or rate; golf-club membership stays (not a public campground)", "p3-784, 2026-12-02: ~10 pads beside the Goliad Golf Club clubhouse (1103 W Fannin); no page for the RV sites, no rate; only account (RV Life 2022) is a monthly stay sold as a 'total package' with 'short term membership'; an association, not local government"),
+    7544: ("2026-12-02", "no live web presence (private)", "p3-784, 2026-12-02: Facebook only (login wall), Google 4.9 / 17 reviews (under 25); rate only from a March 2025 camper review"),
+    7568: ("2026-12-02", "long-stay park (test 2: no posted nightly rate, no booking site)", "p3-784, 2026-12-02: the stored website and $45 rate belonged to a different park (Hill Side RV Park, Hillsboro); with them gone no rate or booking exists; reviews are long work stays ('three years for work', '8 months'); Google 4.6 / 25"),
 }
 
 if __name__ == "__main__":

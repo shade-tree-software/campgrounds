@@ -1,0 +1,54 @@
+{
+  "id": 7539,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.gonefishingrvresort.com/rv-sites/ (operator, plain curl, read 2026-12-02): 'Just 34 widely-spaced RV sites in this shaded campground'; 'Walk directly to the Lake from your campsite. It’s only 1500 feet away.'; 'Access your Back-in or Pull-thru site via smooth gravel roads'; 'Pull-thru sites are up to 70’ long and big enough for 50’ RVs. Back-in sites are up to 30′.'; '30/50 amp electric'; 'Back-In Sites $50 Daily $280 Weekly $500 Monthly'; 'Pull-Thru Sites $55 Daily $310 Weekly $550 Monthly'; 'Premium Pull-Thru Sites $65 Daily $385 Weekly $650 Monthly'; 'An electricity fee of $0.18 per KWH will be charged on any reservation for monthly stays. Card processing fees may apply.'; 'We offer a 10% discount to active military personnel and seniors (65+) on nightly rates only. ID is required.'; 'Laundry facilities on property. Ice, propane and basic necessities are sold in the convenience store located in the office'; 'complimentary passes for boat launch'; Book Now -> https://www.campspot.com/book/gone-fishing-rv-gordonville",
+    "https://www.gonefishingrvresort.com/ (read 2026-12-02): 'we have free WiFi'; office 'Open Monday – Saturday: 10:00 AM – 6:00 PM'",
+    "Campspot API (www.campspot.com/api/gator-core/v2/parks/slug/gone-fishing-rv-gordonville, plain curl with a desktop Chrome UA, 2026-12-02): CloudFront '403 ERROR ... Request blocked' - engine UNREAD; not retried in the browser (the operator's posted rate settles the gate)",
+    "Google Maps panel + reviews (headless browser, read 2026-12-02): 'Gone Fishing Rv Resort', 4.7 (114), 730 Oxford Dr, Gordonville, TX 76245, phone +1 903-523-3474; recent reviews are short stays ('We stayed here in our travel trailer over the July 4 holiday'; 'Stayed for 2 days in Aug 2026'); one 2/5 three weeks ago about loose dogs",
+    "trip_data/goodsam_parks.json (Good Sam directory cache): 'Gone Fishing RV Resort', Gordonville TX, gs: true (a Good Sam Park)",
+    "Esri World_Imagery at the pin (2026-12-02): gravel RV rows under oaks beside US-377 at the pin; Lake Texoma (conservation pool 617 ft NGVD, USACE Tulsa District) is not within 500 m of the rows - the operator's own figure is 1,500 ft",
+    "audit/price_research/gateways.py 33.85510,-96.83136: none within 40 km; nearest Dallas 120 km"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 50, "nightly_high": 65, "currency": "USD", "checked": "2026", "note": "Back-in sites (to 30 ft) $50, pull-through $55, premium pull-through $65 a night; weekly $280/$310/$385, monthly $500/$550/$650 plus electric at $0.18 a kWh. Card processing fees may apply. Read 2026-12-02."},
+      "source": "https://www.gonefishingrvresort.com/rv-sites/ (read 2026-12-02)",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 34, "max_rig_ft": 50, "pull_through": true},
+      "source": "https://www.gonefishingrvresort.com/rv-sites/ (read 2026-12-02): 'Just 34 widely-spaced RV sites'; 'Pull-thru sites are up to 70’ long and big enough for 50’ RVs. Back-in sites are up to 30′.'",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.gonefishingrvresort.com/rv-sites/ (read 2026-12-02): page title 'Full Hookup RV Sites in Gordonville, TX'; '30/50 amp electric'",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"laundry": true, "camp_store": true, "wifi": true},
+      "source": "https://www.gonefishingrvresort.com/rv-sites/ and / (read 2026-12-02): 'Laundry facilities on property. Ice, propane and basic necessities are sold in the convenience store'; 'we have free WiFi'",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/book/gone-fishing-rv-gordonville"},
+      "source": "https://www.gonefishingrvresort.com/rv-sites/ (read 2026-12-02): every 'Book Now' links to https://www.campspot.com/book/gone-fishing-rv-gordonville",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {"military": true},
+      "source": "https://www.gonefishingrvresort.com/rv-sites/ (read 2026-12-02): 'We offer a 10% discount to active military personnel and seniors (65+) on nightly rates only. ID is required.'",
+      "method": "manual"
+    }
+  },
+  "note": "Shaded RV park on gravel roads off US-377 in Gordonville, about 1,500 ft from Lake Texoma with two boat ramps nearby (complimentary launch passes). Seniors 65+ get the same 10% off nightly rates as active military. --Claude",
+  "summary": "Operator rv-sites page: 34 sites, back-in $50 (to 30 ft) / pull-thru $55 / premium $65, 30/50 FHU, rigs to 50 ft, Campspot booking, 10% military/senior. Fees re-dated, max_rig_ft 70->50, hookups/facilities/booking/military written, note trimmed. Passes the gate at $50; Good Sam Park; Google 4.7/114. Not waterfront confirmed (~460 m).",
+  "flags": [
+    "PRICE GATE: passes - cheapest RV night $50 (back-in site up to 30 ft, which a 23-ft rig fits), posted on gonefishingrvresort.com/rv-sites/, read 2026-12-02; summer/peak not priced separately (one rate posted). Good Sam Park (directory gs: true) -> $45 at 10% off; operator 10% military/seniors 65+. No gateway within 40 km (Dallas 120 km). The Campspot engine answered CloudFront 403 to plain HTTP (unread), so any Campspot-added park fee is unverified. Google 4.7 (114 reviews).",
+    "SITES: stored max_rig_ft 70 was the pull-through site LENGTH; the operator says those sites are 'big enough for 50’ RVs' -> 50.",
+    "LONG-STAY: weekly/monthly rates posted beside daily, but reviews are short stays (July 4 holiday, 2 days in Aug 2026); no age rule, no lots or membership, open year-round per stored value (not restated on the pages read). Transient park - pass.",
+    "WATERFRONT: not waterfront confirmed. The operator's own figure is 1,500 ft (~460 m) to Lake Texoma; nothing of the lake inside 500 m of the rows on imagery (Texoma conservation pool 617 ft NGVD, USACE). No value.",
+    "PHONE 903-523-3474 and WEBSITE https://www.gonefishingrvresort.com/ confirmed. PIN 33.85510,-96.83136 sits on the RV rows - no move."
+  ]
+}
