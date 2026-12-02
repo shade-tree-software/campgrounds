@@ -27,7 +27,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15836. NEXT: NM queue DONE (p3-757..778). u-14 (8094) DONE. NEXT: NM lead 1, then 2..19, one agent each.
+Next id 15837. NEXT: NM queue DONE (p3-757..778). u-14 (8094) DONE. NEXT: NM lead 1, then 2..19, one agent each.
 
 Batches applied:
 - p3-757 (2026-12-01, first NM batch): 9 applied, 2 drops (7975 Dog Canyon no agency camping area; 8144 Angel Peak 'daily visitors as availability allows' at $50); 7976 riverfront->riverview; pins 8131 (760 m)/7996 (960 m)/8008; phones 8002/8008/7976/7996/7955; websites 8021/8139; lead 1 Golden Eagle RV.
@@ -65,3 +65,4 @@ Batches applied:
 - NM lead 8 (2026-12-01): cimarron-canyon-tolby ADDED 15835 (state, 19 sites to 33 ft, $15-20, creekside on 003/005/008/011, half closed + water off during construction - caveat). 7965 set temporarily_closed (EMNRD board: Maverick to 2027-03-01, Ponderosa until construction ends; p3-761 had missed it). Next id 15836.
 - NM lead 9 (2026-12-01): lavaland-rv-grants SKIPPED (Google 3.6/240; GS Park, $45-50). Next id 15836.
 - NM lead 10 (2026-12-01): blue-spruce-rv-grants SKIPPED (Google 3.9/218, RV Life 3/73; GS Park, $38.50-43.50). Next id 15836.
+- NM lead 11 (2026-12-01): sugarite-soda-pocket ADDED 15836 (state, 21 dry sites to 70 ft, $15-20, season 04-16..09-30). 7950 renamed (Lake Alice Campground), sites 14/40 ft, fees $25-35, temporarily_closed (restroom construction, no date). Next id 15837.
