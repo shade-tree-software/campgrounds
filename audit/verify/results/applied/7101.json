@@ -1,0 +1,49 @@
+{
+  "id": 7101,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.fs.usda.gov/r08/texas/recreation/boles-field (plain curl, read 2026-12-02; 'Site Open'; last updated February 2, 2026): 'Boles Field is located on the northern Sabine National Forest, about 8 miles east of Shelbyville, Texas. The area centers around a cemetery for fox hounds ... Boles Field offers camping with electric hookups and picnicking. The area is open all year. No reservation is needed for camping and there is a self service fee station at the entrance.'; 'Overnight Use: Single Site: $6 per night Additional Vehicle Fee: $3 per vehicle per night'; 'CAMPING - All year. $6.00 per campsite per night (includes day-use fee for one vehicle).'; 'AMPHITHEATER and SHELTER - $25.00 per day plus service fee'; 'Sabine National Forest ... Phone: (409) 625-1940 or 1-833-546-9563'; 'Latitude: 31.77334 Longitude: -93.958725'; 'Restrooms Flush toilet(s) Water Potable water is available at this site.'; 'Picnic tables, fire rings, and lantern posts at each campsite'",
+    "https://www.recreation.gov/api/camps/campgrounds/233200 (read 2026-12-02): 'BOLES FIELD CAMPGROUND'; 'Campsites: First come, first served; 20 campsites with electric and water; equipped with water and electric hookups. Horses are allowed in the campground.'; 'Camping Fee: $6; 14 days camping limit; up to 2 tents;8 people per site'; 'Both [amphitheater and group shelter] are for day-use only'; notice 'All campsites are on a first-come, first-served basis; fees payable self-pay station on the north side of the recreation area'",
+    "recreation.gov campsite search (catx.py 233200, read 2026-12-02): 22 units - 20 'STANDARD ELECTRIC' sites (1-20, loops 'North Tx FM 2694' and 'South Tx Fm 2694'), all reservable false / Scan & Pay, 'Electric Hookup' 30, 'Water Hookup' Yes, 'Site Access' Drive-In, 'Driveway Entry' Back-In (site 1), no Max Vehicle Length posted, no permitted equipment listed; plus 21 Shelter and 22 Amphitheater (day use, reservable); rate tables $6 a night through 2028; site-point centroid 31.77252,-93.96825"
+  ],
+  "groups": {
+    "booking": {
+      "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/233200 (read 2026-12-02): 'First come, first served; 20 campsites'; '14 days camping limit'; FS page 'No reservation is needed for camping and there is a self service fee station at the entrance'",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 6, "nightly_high": 6, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 3, "per": "night"}, "note": "$6 a site a night at the self-pay station (includes one vehicle); extra vehicles $3 a night. Up to 2 tents and 8 people a site."},
+      "source": "https://www.fs.usda.gov/r08/texas/recreation/boles-field (read 2026-12-02): 'Single Site: $6 per night Additional Vehicle Fee: $3 per vehicle per night'; '$6.00 per campsite per night (includes day-use fee for one vehicle)'",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30, "water": true},
+      "source": "recreation.gov campsite catalog 233200 (read 2026-12-02): all 20 camping sites 'Electric Hookup' 30 and 'Water Hookup' Yes",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 20},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/233200 (read 2026-12-02): '20 campsites with electric and water'; catalog lists sites 1-20",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "potable_water": true},
+      "source": "https://www.fs.usda.gov/r08/texas/recreation/boles-field (read 2026-12-02): 'Restrooms Flush toilet(s) Water Potable water is available at this site.'",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://www.fs.usda.gov/r08/texas/recreation/boles-field (read 2026-12-02): 'CAMPING - All year.'",
+      "method": "manual"
+    }
+  },
+  "note": "USFS Sabine National Forest campground in the northern district, 8 miles east of Shelbyville, beside the historic fox-hound cemetery, in pine and hardwood forest about six miles from Toledo Bend Reservoir. Two loops off FM 2694; amphitheater and group shelter are day-use only. Horses are allowed in the campground (no separate horse area). --Claude",
+  "summary": "FS page + rec.gov read: FCFS all year, $6 (+$3 extra vehicle), 20 back-in sites with 30-amp electric and water, flush toilets, potable water, 14-day limit. Wrote booking, fees, hookups, sites, facilities, season (manual). Pin fine (~90 m from the site centroid). Keep; horse caveat kept.",
+  "flags": [
+    "HORSE: rec.gov 'Horses are allowed in the campground.' with no separate horse loop or equestrian sites in the catalog (an unused 'EQUESTRIAN ELECTRIC' rate template exists, no such sites). Wildcat-type: keep with the caveat already in the note.",
+    "PIN: stored 31.77254,-93.96920 is ~90 m W of the rec.gov site-point centroid 31.77252,-93.96825 - no move. The FS page's own point (31.77334,-93.958725) is ~1 km east of the sites - not used. rec.gov facility point (31.44417,-93.76972) is ~40 km off - ignore.",
+    "RIG FIT: no length posted anywhere (rec.gov catalog has no Max Vehicle Length, no equipment list); back-in drive-in sites with electric in a developed FS campground - no limit to flag.",
+    "WEBSITE/PHONE confirmed: FS r08 page + rec.gov 233200; (409) 625-1940."
+  ]
+}

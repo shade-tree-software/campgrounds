@@ -1,0 +1,12 @@
+# p3-780 notes
+- 7372 Azle: Google 3.8/85 -> auto drop; unclaimed RoverPass only.
+- 7376 Bandera: keep, $40 daily, adults-only >2mo line, horse hotel 3 sites caveat.
+- 7378 Barron's: keep $25 cash.
+- 7388 Be Blessed: borderline drop ($50, G 3.6/11, 1 spot avail).
+- 14783 Bedrock: keep $41 (2024 sheet), 47 sites.
+- 7013 Grassy Banks: riverfront->riverview lead; booking url Barton Warnock 1200012; phone suggest.
+- 7099 Bird Island: bayfront->coastal shore lead (riprap); phone ''->361-949-8068.
+- 7404 Bluebird: keep $40-45.
+- 7406 Bluff Creek: $50 at line (per-person pass); scope flag bike ranch.
+- 7101 Boles Field: confirmed; FCFS $6; 20 sites 30A+water.
+- 7412 Brazos Valley: keep $45; good_sam false->true.

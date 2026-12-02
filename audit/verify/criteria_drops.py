@@ -852,6 +852,9 @@ DROPS = {
     7985: ("2026-12-01", "no managing agency names camping here (default ruling 4)", "p3-777, read 2026-12-01: pin is Santa Fe NF land (Cuba RD), not BLM; West Side MVUM (2026-04-09) allows dispersed camping only along the roads it lists, and FR 88 'CUBA MESA' / FR 544 are not on that list; no FS page, district page or recreation-site layer names the area; FR 88 is ML2 high-clearance; entry rested on Campendium"),
     # Texas phase 7
     7349: ("2026-12-02", "long-stay park (test 2: no nightly rate, no booking site)", "p3-779, read 920rvpark site 2026-12-02 (same 2026-10-16): only rate '$425/MO.+ ELECTRIC' ('CALL TODAY!'); no nightly rate, no engine; Google review 'a great RV park to live in'; the stored ~$33 nightly was RV Life's average"),
+    7372: ("2026-12-02", "Google reviews under 4.0 (private) and no live presence", "p3-780, read 2026-12-02: Google 3.8 / 85 reviews; no operator website, only an unclaimed RoverPass listing (updated 2024-11-15); reviews describe residents"),
+    7388: ("2026-12-02", "borderline price + poor reviews + mostly monthly (AWH 2026-10-31 standing call)", "p3-780, read beblessedrvpark.com 2026-12-02: 'Daily RV rates all inclusive $50.00' (at the gate), banner '1 RV Spot Available', 'Monthly spots are seasonal'; Google 3.6 / 11 ('Full hookups about all you get for $50'); online booking off"),
+    7406: ("2026-12-02", "over the US$50 price gate (camping sold as per-person riding passes) at a mountain-bike ranch", "p3-780, read bcrwarda.com fees page 2026-12-02: camping only with a 'Riding & Camping Pass' $25 per adult ($15 after 6pm) plus electric $20-25 - two adults on an electric site $70-75 (only $50 arriving after 6pm); email-only booking, race-weekend minimums; the venue exists for its own bike trails"),
 }
 
 if __name__ == "__main__":

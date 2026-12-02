@@ -23,7 +23,8 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-780.
+Next id 15850. NEXT: p3-781.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
+- p3-780 (2026-12-02): 8 applied, drops 7372 Azle (Google 3.8) + 7388 Be Blessed (borderline + 3.6) + 7406 Bluff Creek (bike-ranch passes $70); 7013 riverview; 7099 coastal shore; phones 7099/7013; websites 7013/14783.

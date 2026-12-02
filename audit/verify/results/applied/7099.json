@@ -1,0 +1,53 @@
+{
+  "id": 7099,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.nps.gov/pais/planyourvisit/bird-island-basin-campground.htm (plain curl 200, read 2026-12-02): page body is a JS shell - content read from the NPS API record behind it",
+    "NPS API https://developer.nps.gov/api/v1/campgrounds?parkCode=pais (DEMO_KEY, read 2026-12-02), 'Bird Island Basin Campground': 'Bird Island Basin lies along Laguna Madre with easy access for fishing, birding, windsurfing, and kayaking. There are 35 RV and tent sites and 10 additional tent-only sites. All sites are side by side on gravel. The tent-only sites are walk up to a sand flat. This area is also for day use activities. Vault toilets are available at the north and south ends with day use areas in between.'; reservationInfo 'Reservations are not accepted. All sites are first-come, first-served.'; fees '8.00 ... In addition to the park entrance fee, a nightly campground fee is required and is paid in the campground at the kiosk. All sites are limited to 2 vehicles, 2 tents, and 8 people. With a valid ID, holders of a Senior Pass ... and Access Pass ... receive a 50% discount on camping fees.'; campsites totalSites '34', tentOnly '10', electricalHookups '0'; amenities potableWater 'No water', toilets 'Vault Toilets - year round', showers 'None', dumpStation 'No', staffOrVolunteerHostOnsite 'Yes - seasonal'; accessibility rvAllowed 1, rvMaxLength '45', accessRoads 'Unpaved Roads - All vehicles OK in good weather', fireStovePolicy 'Wood burning fires are not allowed', additionalInfo 'There is a fresh water fill station and a dump station on the road to Malaquite Campground', adaInfo 'All sites are flat and gravel covered. Visitors have the choice to pull their vehicle in forward or back in up to a concrete parking stop. On the other side of the parking stop is a picnic table ... It is next to Laguna Madre separated by a line of riprap - rocks with sharp edges and wood that secure the shore. There is no boardwalk or level surface for reaching the water. Access to the water may be reached from the tent camping and day use parking area at the north end of the campground. This requires walking across a packed sand are ...'; operatingHours 'Bird Island Basin Campground is open year-round, first-come, first-served.'; regulations 'No camping is allowed in dunes, grasslands, or mudflats'; contacts phone 3619498068; point 27.466794,-97.313693",
+    "NPS API alerts parkCode=pais (read 2026-12-02): canine distemper caution (2024-07-05); 'Be aware of changing beach conditions' (2023-10-13); '4-wheel drive is recommended if driving on North and South Beach' (2023-08-20 - the beach, not this campground); no closure or hurricane-damage alert",
+    "NPS API feespasses parkCode=pais (read 2026-12-02): 'Entrance - Private Vehicle 25.00 ... It expires one week from the date of purchase. For private vehicles, this entrance pass is required for over[night camping]'",
+    "Esri World_Imagery zoom-17 and zoom-18 tiles at 27.469,-97.3125 and 27.4663,-97.3130 (2026-12-02): a gravel camping strip between the access road and the Laguna Madre shore, vehicles parked nose-to-shore along it with the water's edge ~5-15 m beyond them; the access road runs behind (landward of) the sites, not between them and the water; a sand day-use flat at the north end"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 8, "nightly_high": 8, "currency": "USD", "note": "$8 a night, paid at the campground kiosk; Senior and Access pass holders pay half. Plus the park entrance fee, $25 a private vehicle for 7 days, required for overnight camping. Sites take up to 2 vehicles, 2 tents and 8 people."},
+      "source": "NPS API campgrounds + feespasses records for pais (read 2026-12-02): '8.00 ... In addition to the park entrance fee, a nightly campground fee is required and is paid in the campground at the kiosk'; 'Entrance - Private Vehicle 25.00 ... expires one week from the date of purchase'",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {"interagency_senior_access": true},
+      "source": "NPS API campgrounds record (read 2026-12-02): 'holders of a Senior Pass ... and Access Pass ... receive a 50% discount on camping fees'",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"max_rig_ft": 45},
+      "source": "NPS API campgrounds record (read 2026-12-02): accessibility rvMaxLength '45'",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": false, "showers": false, "dump": false},
+      "source": "NPS API campgrounds record (read 2026-12-02): toilets 'Vault Toilets - year round'; potableWater 'No water'; showers 'None'; dumpStation 'No' (a fill station and dump are on the road to Malaquite)",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": false, "fcfs": "always"},
+      "source": "NPS API campgrounds record (read 2026-12-02): 'Reservations are not accepted. All sites are first-come, first-served.'",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "NPS API campgrounds record (read 2026-12-02): 'Bird Island Basin Campground is open year-round, first-come, first-served.'",
+      "method": "manual"
+    }
+  },
+  "note": "NPS Padre Island National Seashore campground on the Laguna Madre bay side: 35 side-by-side gravel RV/tent sites, pull-in or back-in to a concrete stop with a picnic table on the shore side, plus 10 walk-up tent sites on a sand flat; the area doubles as a windsurfing and kayaking day-use spot. A riprap line of sharp rocks edges the shore in front of the sites; water access is from the packed-sand day-use area at the north end. No wood fires. Fresh water and a dump station are on the road to Malaquite Campground. --Claude",
+  "summary": "NPS API read: $8 FCFS year-round, Senior/Access half price, 45-ft RV max, vault toilets, no water/dump; entrance $25/vehicle/7 days; no hurricane/closure alert. Wrote fees, discounts, sites.max_rig_ft, facilities, booking, season. Stored bayfront recommended to coastal shore: sites sit 5-15 m from the water but behind a riprap line NPS says has 'no ... level surface for reaching the water'. Phone missing -> 361-949-8068.",
+  "flags": [
+    "WATERFRONT (lead, reversible): stored 'bayfront' -> recommend 'coastal shore'. Geometry is on-water (Esri z17/z18: gravel sites nose-to-shore, the water ~5-15 m beyond, the road behind the sites), but NPS states the sites are 'next to Laguna Madre separated by a line of riprap - rocks with sharp edges and wood that secure the shore. There is no boardwalk or level surface for reaching the water. Access to the water may be reached from the tent camping and day use parking area at the north end'. That is the Faria/Rincon revetment case (AWH 2026-11-27: sites above a revetment fail the kayak test, not bayfront) and the Laguna Madre is large water in plain sight, so 'coastal shore' under the 2026-11-28 vocabulary. A reviewer could keep bayfront if the riprap is low enough to step over, or for the north-end sites beside the packed-sand access, but the day-use launch area is used ground. Not --AWH. Replacement evidence: 'NPS API adaInfo 2026-12-02: sites separated from Laguna Madre by a riprap line, no level surface to the water, access from the north-end day-use area; Esri z18: sites 5-15 m from the bay -> large bay in sight, revetment fails the kayak test -> coastal shore.'",
+    "SAND RULE: the stored waterfront_evidence calls this 'primitive drive-on-beach camping on the bay shore'; NPS says the sites are 'flat and gravel covered' with concrete parking stops and 'No camping is allowed in dunes, grasslands, or mudflats' - developed gravel pads, not open-beach camping. No sand-rule problem; the evidence line should be replaced (above).",
+    "PHONE: stored '' (empty) -> 361-949-8068 (NPS campground record contact; Padre Island NS visitor line).",
+    "SITE COUNT: the NPS record gives '35 RV and tent sites and 10 additional tent-only sites' (=45, the stored count) in its description but totalSites '34' and rvInfo '34 primitive designated sites' - left at 45; reviewer may prefer 44.",
+    "STATUS: no closure, hurricane-damage or campground alert in the NPS alerts feed (2026-12-02); open year-round. The '4-wheel drive is recommended if driving on North and South Beach' alert concerns beach driving elsewhere in the park; access here is 'Unpaved Roads - All vehicles OK in good weather'.",
+    "WEBSITE: the stored https://www.recreation.gov/camping/poi/259112 is an information-only point of interest (NPS: no reservations) - harmless; the nps.gov page stays first."
+  ]
+}
