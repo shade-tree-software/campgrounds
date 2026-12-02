@@ -850,6 +850,8 @@ DROPS = {
     8045: ("2026-12-01", "no managing agency names camping here (default ruling 4)", "p3-776, read 2026-12-01: Gila NF Grapevine page gone (last capture Oct 2020, 'Tent camping,Toilets'); on no current FS list or GIS layer; MVUM shows no campground or dispersed symbol on FR 528; the FS Gila River #724 Trailhead page for the spot says 'Please do not camp in trailhead parking areas.'"),
     8043: ("2026-12-01", "horse camp with no separate general camping (default ruling 9 / AWH 2026-11-12)", "p3-776, read FS El Caso V page 2026-12-01: 'This is an equestrian camping area', 'It is primarily for equestrian use' (also 'good for hunters when Juniper and Pinon Campgrounds close'; 2024 page: self-contained RVs to 32 ft); no separate general area. The general El Caso I-IV campground 860 m W is NM lead 19"),
     7985: ("2026-12-01", "no managing agency names camping here (default ruling 4)", "p3-777, read 2026-12-01: pin is Santa Fe NF land (Cuba RD), not BLM; West Side MVUM (2026-04-09) allows dispersed camping only along the roads it lists, and FR 88 'CUBA MESA' / FR 544 are not on that list; no FS page, district page or recreation-site layer names the area; FR 88 is ML2 high-clearance; entry rested on Campendium"),
+    # Texas phase 7
+    7349: ("2026-12-02", "long-stay park (test 2: no nightly rate, no booking site)", "p3-779, read 920rvpark site 2026-12-02 (same 2026-10-16): only rate '$425/MO.+ ELECTRIC' ('CALL TODAY!'); no nightly rate, no engine; Google review 'a great RV park to live in'; the stored ~$33 nightly was RV Life's average"),
 }
 
 if __name__ == "__main__":

@@ -1,0 +1,39 @@
+{
+  "id": 15502,
+  "checked": "2026-12-02",
+  "sources": [
+    "KOA booking form https://koa.com/campgrounds/austin-east/reserve/ via audit/private_gap_browser/koa.py (one persistent headless browser under the lock; koa.com Cloudflare-walls plain curl), RV, 2 adults, 23-ft motorhome, read 2026-12-02: stay 2027-01-12 (Tue), 1 night - 'Your search returned 5 out of 5 site types': '83.00 | Back In, 50/30/20 Amps, Full Hookups, Patio', '91.00 | Pull Thru, 50/30/20 Amps, Full Hookups, Patio', '87.00 | Back In ... Patio Premium, near pool, large grassy sites', '97.00 | Pull Thru ... Patio Premium, Shaded some of the day.', '103.00 | Pull Thru, 50/30/20 Amps, Full Hookups, KOA Patio (R) Deluxe Patio' ('$103.00 avg/night - Only 3 sites left!'); site descriptions 'EV CHARGING IS NOT PERMITTED'",
+    "Same form, stay 2027-07-17 (Sat), 1 night: '84.00 | Back In ... Patio', '93.00 | Pull Thru ... Patio', '89.94 | Back In ... Patio Premium', '98.00 | Pull Thru ... Patio Premium', '104.00 | Pull Thru ... Deluxe Patio'",
+    "Google Maps place 'Austin East KOA Holiday' (headless, 2026-12-02): 4.7 (576 reviews), 6029 Blue Bluff Rd, Austin, TX 78724, phone +1 512-732-2812, website koa.com/campgrounds/austin-east/",
+    "audit/price_research/gateways.py 30.27749,-97.60995: 'Austin (metro, 13 km)'; RV Life Algolia: price_level 4, avg_rate 76, closed 0; Good Sam directory: not listed"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 83, "nightly_high": 104, "currency": "USD", "checked": "2026", "note": "KOA engine, 2 adults, 23-ft motorhome, before tax: back-in patio $83 (Jan 2027 weeknight) to $84 (Jul 2027 Saturday); pull-through patio $91-93; premium patio $87-98; Deluxe Patio pull-through $103-104. Read 2026-12-02."},
+      "source": "https://koa.com/campgrounds/austin-east/reserve/ via koa.py (read 2026-12-02; stays 2027-01-12 and 2027-07-17): '83.00 | Back In, 50/30/20 Amps, Full Hookups, Patio' ... '103.00 | Pull Thru ... Deluxe Patio'; July: '84.00' ... '104.00'",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://koa.com/campgrounds/austin-east/reserve/ via koa.py (read 2026-12-02): every RV type '50/30/20 Amps, Full Hookups'",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"pull_through": true},
+      "source": "https://koa.com/campgrounds/austin-east/reserve/ via koa.py (read 2026-12-02): 'Pull Thru, 50/30/20 Amps, Full Hookups, Patio'",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://koa.com/campgrounds/austin-east/reserve/"},
+      "source": "https://koa.com/campgrounds/austin-east/reserve/ via koa.py (read 2026-12-02): online booking form quoted one-night stays",
+      "method": "manual"
+    }
+  },
+  "note": "KOA Holiday at 6029 Blue Bluff Road on Austin's east side, about 13 km from downtown: patio sites, premium ones by the pool or partly shaded, and Deluxe Patio pull-throughs with furniture and a gas grill. EV charging is not allowed at the sites. --Claude",
+  "summary": "KOA engine via koa.py: 5 RV types, all 20/30/50-amp full hookups, $83 (back-in patio, Jan 2027 weeknight) to $104 (Deluxe Patio, Jul 2027 Saturday) for a 23-ft motorhome. Fees 84-108 -> 83-104, hookups (+electric 50), sites (pull_through), booking (+url) written manual. Over US$50 but within 40 km of a gateway (Austin 13 km) - passes. Google 4.7/576. Not waterfront confirmed.",
+  "flags": [
+    "PRICE GATE: cheapest RV night $83.00 before tax (back-in patio, 2027-01-12; $84.00 on 2027-07-17) - OVER US$50, but audit/price_research/gateways.py puts the Austin metro gateway 13 km away, so the gateway rule passes it (as recorded at its 2026-10-19 add). Not a Good Sam Park. Google Maps 4.7 (576 reviews); RV Life 5* / $$$$ (avg_rate 76).",
+    "LONG-STAY: none - a KOA selling nightly through its own engine; 5 site types, '3 sites left' on the top type for a January weeknight. Not age-restricted.",
+    "PHONE/WEBSITE: 512-732-2812 and https://koa.com/campgrounds/austin-east/ confirmed (Google) - no change. Not waterfront confirmed (stored evidence: loops among fields, no water)."
+  ]
+}

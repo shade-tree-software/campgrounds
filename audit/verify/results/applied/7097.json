@@ -1,0 +1,54 @@
+{
+  "id": 7097,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.nps.gov/amis/planyourvisit/spur-406-campground.htm (read 2026-12-02): JS shell ('Last updated: April 21, 2025'); its content read from the NPS API record behind it",
+    "NPS API https://developer.nps.gov/api/v1/campgrounds?parkCode=amis (DEMO_KEY, read 2026-12-02), 'Spur 406 Campground': description 'Spur 406 Campground is generally open year-round and rarely fills up, except possibly on holiday weekends. It may close on occasion due to high water events. A boat launch ramp off the campground may be available depending on lake levels. This campground offers 6 primitive sites, each with a covered picnic table and a BBQ grill. No ground fires are allowed. The sites are suitable for tents or RVs. Vault toilets are available. No drinking water or hookups are available.'; fees '6.00 ... Sites are available on a first-come, first-served basis; there are no reservations ... self-pay fee station, which accepts credit or debit cards only' and '3.00 ... (with Interagency Sr/Access Pass)'; campsites totalSites 6, electricalHookups 0; amenities toilets 'Vault Toilets - year round', showers 'None', potableWater 'No water', dumpStation 'No', laundry 'No', campStore 'No', trash 'Yes - year round'; accessibility rvAllowed 1, trailerAllowed 1, rvMaxLength '0', trailerMaxLength '0' (no length posted), accessRoads 'Paved Roads - All vehicles OK', 'gravel ground surfaces in individual campsites'; reservationInfo 'First come, first served only. No reservations.'; regulationsOverview 'Visitors can stay in a campground up to 14 consecutive nights with a limit of 60 nights in the park in a calendar year'; phone (830) 775-7491; point 29.55033,-101.01977",
+    "NPS API alerts parkCode=amis (read 2026-12-02): 'Only Box Canyon, DE, and Left Side of Rough Canyon Boat Ramps Are Open | Due to low water levels ... Please use caution with Spur 406 and Spur 454 launches, as the water may be too shallow to launch most boats' (2026-11-13); no campground closure alert",
+    "recreation.gov search 'Spur 406' (read 2026-12-02): entity_type 'facility' 10129235 'Spur 406 Campground', reservable False, type of use 'na' - information-only listing (campground API /api/camps/campgrounds/10129235 answers 404); the only Amistad campgrounds on rec.gov are the San Pedro and 277 North group campgrounds",
+    "https://waterdatafortexas.org/reservoirs/individual/amistad (read 2026-12-02): 'Most recent 2026-12-01 22:15 | Water Level 1,070.73 ft | Conservation Pool Elevation 1,117.00 ft | Height Above Conservation Pool -46.27' (NGVD29)",
+    "Elevations: EPQS (3DEP) answered once - 342.2 m at the site apron (29.5505,-101.0205) - then timed out on every retry; Open-Meteo/Copernicus 90 m DEM rays from the apron: 337-338 m at 100 m N/NE/E, 327 m at 300-400 m E (a drainage), rising to 345-373 m S/SW/W",
+    "Esri World_Imagery 240 m and 800 m frames: a gravel apron on the NE side of Spur 406 with covered shade tables, a paved launch road running NE from it, dense brush between the apron and the dry drainage NE; no water anywhere in the frame at the imagery date"
+  ],
+  "groups": {
+    "booking": {
+      "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14},
+      "source": "NPS API campgrounds record (read 2026-12-02): 'First come, first served only. No reservations.'; 'Visitors can stay in a campground up to 14 consecutive nights with a limit of 60 nights in the park in a calendar year'; recreation.gov holds only an information-only facility (10129235, reservable false)",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 6, "nightly_high": 6, "currency": "USD", "note": "$6 a night ($3 with an Interagency Senior/Access pass), paid within 30 minutes at the self-pay station - credit or debit cards only."},
+      "source": "NPS API campgrounds record (read 2026-12-02): 'Spur 406 Campground Standard Site, Nightly (Regular)' 6.00; '(with Interagency Sr/Access Pass)' 3.00; 'Fee is payable within 30 minutes of occupying a campsite ... self-pay fee station, which accepts credit or debit cards only'",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0, "water": false, "sewer": false},
+      "source": "NPS API campgrounds record (read 2026-12-02): 'No drinking water or hookups are available'; electricalHookups 0",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 6, "max_rig_ft": null},
+      "source": "NPS API campgrounds record (read 2026-12-02): '6 primitive sites ... suitable for tents or RVs'; rvMaxLength/trailerMaxLength '0' (none posted) - the stored 30 ft came from note prose that no current page supports, so it is cleared",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "potable_water": false, "showers": false, "dump": false, "laundry": false, "camp_store": false},
+      "source": "NPS API campgrounds record (read 2026-12-02): toilets 'Vault Toilets - year round'; showers 'None'; potableWater 'No water'; dumpStation 'No'; laundry 'No'; campStore 'No'",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true, "note": "May close on occasion during high-water events."},
+      "source": "NPS API campgrounds record (read 2026-12-02): 'Spur 406 Campground is generally open year-round ... It may close on occasion due to high water events'",
+      "method": "manual"
+    }
+  },
+  "note": "Primitive NPS campground on Spur 406, two miles off US-90 about 13 miles west of the Amistad visitor center: six gravel sites along a paved apron, each with a covered picnic table and grill (no ground fires). Rarely fills except possibly on holiday weekends. A boat ramp runs off the campground, but in late 2026 the lake stood about 46 ft below conservation pool and the NPS warned the Spur 406 launch may be too shallow for most boats. --Claude",
+  "summary": "NPS API (behind the JS-shell park page) read: 6 FCFS primitive sites for tents or RVs, $6 ($3 senior/access), card-only self-pay, vault toilets, no water/hookups/showers/dump, 14-night limit, open year-round (may close for high water). rec.gov has only an information-only facility (10129235) - first-come confirmed. Booking (+max_stay 14), fees, hookups, sites, facilities, season now manual; max_rig_ft 30 cleared (no posted length; NPS gives 0). Not waterfront kept (lake 46 ft below conservation pool; at the 1,117-ft pool the water would reach a brushy drainage ~100 m from the apron - lead only).",
+  "flags": [
+    "RIG LENGTH: the NPS record posts no RV or trailer length (rvMaxLength/trailerMaxLength '0'), says the sites are 'suitable for tents or RVs' and the access road is 'Paved Roads - All vehicles OK'; the stored max_rig_ft 30 had no current source and is cleared. Imagery shows an open gravel apron beside the road - a 23-ft rig plainly fits.",
+    "WATERFRONT (lead, no change): Amistad's conservation pool is 1,117.00 ft NGVD29 (~340.5 m; waterdatafortexas.org) and the lake stood at 1,070.73 ft on 2026-12-01. The site apron sits at ~342.2 m (one EPQS read; later EPQS calls timed out). On the coarse Copernicus 90 m DEM the ground falls to 337-338 m within ~100 m N/NE/E, so at conservation pool the water would reach the brushy drainage roughly 100 m from the apron, behind dense brush - not on-water (over ~50 m and not open ground); at best a possible full-pool lakeview that imagery (no water at the capture date) cannot confirm. Unsure -> stays 'not waterfront'. A 3DEP/lidar read when EPQS answers could settle whether full pool comes closer.",
+    "PIN: stored 29.5517,-101.0219 sits on a small loop ~190 m NW of the campground apron; the apron with the shade tables is centred ~29.5505,-101.0205 (rec.gov point 29.55055,-101.02044; NPS point 29.55033,-101.01977). Under 250 m - optional move to 29.5505,-101.0205.",
+    "WEBSITE/PHONE: https://www.nps.gov/amis/planyourvisit/spur-406-campground.htm is the right page (a JS shell; content via the NPS API) - keep; phone 830-775-7491 matches the NPS record - no change. No rec.gov link needed (information-only listing).",
+    "STATUS: open; the only current Amistad alerts are low-water boat-ramp closures and hunt-area closures, none for the campground."
+  ]
+}
