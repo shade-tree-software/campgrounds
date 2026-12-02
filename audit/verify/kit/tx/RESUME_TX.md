@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-805.
+Next id 15850. NEXT: p3-806.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -49,3 +49,4 @@ Batches applied:
 - p3-800 (2026-12-02): 9 applied, drops 7454 Coffee Creek (price) + 7457 Columbus RV (long-stay/no restrooms); pins x4; phones x4; websites 7451/7217; Cooper State Park renames.
 - p3-801 (2026-12-02): 9 applied, drops 7481 Cut N Shoot (Google 3.8) + 7220 Cross S (long-term/iffy); pin 7498 (6.2 km); websites 7476/7479; rename 7478.
 - p3-799 (2026-12-02): 11 applied, no drops; 7109/7112/7116 lakefront->lakeview; pins x4; phones 7109/7211; websites 7111/7116/7025.
+- p3-802 (2026-12-02): 10 applied, drop 7501 Eagle Nest Hidden Lake (long-term, no rate); pins 7032/7224/7504; phone 7224; websites 7493/7222; rename 7504. Parallel exception ended (AWH): finishing p3-803..805, then one at a time.

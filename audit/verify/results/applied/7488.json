@@ -1,0 +1,55 @@
+{
+  "id": 7488,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://rvparkwacotx.com/ (operator site, a single-page app; text read from its bundle /assets/index-XRg49yhw.js by plain curl, 2026-12-02): rates block 'nightly:`$35 / night`, weekly:`$245 / week`, monthly:`$450 / month`, monthlyElectric:`Metered — billed back to you based on your actual usage`, deposit:`Deposit required — call us at 254-848-8048 for details`, checkIn:`12:00 PM`'; 'Full-hookup sites for however long you're in town. Book a nightly or weekly stay online, or ask us about an extended monthly stay.'; 'Full hookups, 30/50 amp service and free Wi-Fi.'; 'Laundry on site'; 'Extended stays are a big part of what we do.'; FAQ 'Use the Book Your Stay button to reserve online, or call us at 254-848-8048.'; the only booking link in the bundle is https://www.roverpass.com/c/deer-crossing-rv-park-waco-tx/",
+    "https://www.roverpass.com/c/deer-crossing-rv-park-waco-tx/ (RoverPass listing, plain curl, read 2026-12-02): 'Instant Book Available Deer Crossing RV Park has sites available for Instant Book. When you select Instant Book, your reservation will be automatically approved. Any non-Instant Book sites will still require campground approval.'; 'Standard - Pull Through - Full Hookup (Water, Sewer, Electric, 50/30 amp) ... Pull Through - Full Hook Up $35.00 $250.00 $625.00' (daily/weekly/monthly); 'Standard - Back-In - Full Hookup (Water, Electric, Sewer, 50 amp) ... $35.00 $250.00 $550.00'; '(48) Reviews'",
+    "Google Maps (gm.py under the shared lock, 2026-12-02): 'Deer Crossing RV Park Waco, TX' 4.7 (79 reviews), +1 254-848-8048, 610 Lady Bird Rd, Waco, TX 76712, website rvparkwacotx.com, map point 31.58622,-97.30238 (= the stored pin)"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 35,
+        "nightly_high": 35,
+        "currency": "USD",
+        "checked": "2026",
+        "note": "Full-hookup sites $35 a night on the operator's site and on RoverPass; weekly $245 (operator) or $250 (RoverPass); monthly $450 plus metered electricity (operator) or $550-625 (RoverPass). Read 2026-12-02."
+      },
+      "source": "https://www.roverpass.com/c/deer-crossing-rv-park-waco-tx/ (live booking listing, read 2026-12-02) + rvparkwacotx.com ('$35 / night'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "roverpass",
+        "url": "https://www.roverpass.com/c/deer-crossing-rv-park-waco-tx/",
+        "note": "The operator's Book Your Stay button leads to RoverPass, where some sites are Instant Book and the rest need the park's approval; a deposit is required (call for details)."
+      },
+      "source": "https://rvparkwacotx.com/ (bundle: 'Use the Book Your Stay button to reserve online'; booking link roverpass.com/c/deer-crossing-rv-park-waco-tx/) + the RoverPass listing ('Instant Book Available'), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://rvparkwacotx.com/ ('Full hookups, 30/50 amp service') + RoverPass site types ('Full Hookup (Water, Sewer, Electric, 50/30 amp)'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"pull_through": true},
+      "source": "https://www.roverpass.com/c/deer-crossing-rv-park-waco-tx/ ('Standard - Pull Through - Full Hookup'), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"wifi": true, "laundry": true},
+      "source": "https://rvparkwacotx.com/ ('free Wi-Fi'; 'Laundry on site'), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Small locally run RV park at 610 Lady Bird Road off Hwy 6 in Waco, about 3 miles from Lake Waco and near Baylor and Magnolia Market, with a dog park. It also markets monthly stays to traveling workers (nurses, lineworkers, construction crews), so expect long-stay neighbours. --Claude",
+  "summary": "Operator site (SPA bundle) + RoverPass listing, now Instant Book: $35 a night, weekly $245-250, monthly $450-625; full hookups 30/50 A, pull-throughs, Wi-Fi, laundry. Google 4.7 (79). Fees confirmed manual; booking phone-note -> roverpass with url; electric 50, pull_through, laundry added; note cleaned. Passes the price gate; not waterfront confirmed.",
+  "flags": [
+    "PRICE GATE (private): passes - $35 a night (operator site and RoverPass, read 2026-12-02). Google Maps 4.7 from 79 reviews; RoverPass shows 48 reviews (not read); RV Life 4.5, $$. Good Sam false stands.",
+    "BOOKING: the RoverPass listing the stored note called gone (2026-10-14) is live again and now shows 'Instant Book Available' with its own rate table - a bookable listing, so platform roverpass with the url. Could not confirm isBookable through RoverPass's GraphQL API (campground(slug) answered null without the dropped data-token) - the 'Instant Book' text is the evidence.",
+    "LONG-STAY: leans extended-stay (a whole 'RV Park for Traveling Workers' page; 'Extended stays are a big part of what we do') but posts a $35 nightly rate on its own site and sells nights and weeks online - passes tests 2 and 3; nightly share not measured (no engine calendar read). No age, lot-sale or seasonal-preferred wording. Kept with a long-stay line in the note.",
+    "WATERFRONT: not waterfront confirmed (Lake Waco ~3 miles per the operator). PIN = Google's point - fine. PHONE (254) 848-8048 and WEBSITE rvparkwacotx.com confirmed."
+  ]
+}

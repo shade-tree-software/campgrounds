@@ -1,0 +1,53 @@
+{
+  "id": 7509,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.eastviewrvranch.com/rates.html (operator site, plain curl, read 2026-12-02): 'Daily Rates* (All Utilities Paid) $48.00 per night for 30 & 50 AMP service'; 'Weekly Rates* (All Utilities Paid) $225.00 per week for 30 & 50 AMP service'; 'Monthly Rates* For Monthly Sites, Please call for our current rates.'; '(All rates include water, sewer, and trash)'; '* All rates are based on 2 occupants. $5.00 a day per person for Daily & Weekly reservations, $70.00 a month for Monthly reservations'; 'Our Discounts * Discounts only apply to daily rates' with logo images for Good Sam, Escapees RV Club, TACO, 'MILITARY AND FIRST RESPONDER DISCOUNT' and Passport America; no year on the page",
+    "https://www.eastviewrvranch.com/ (read 2026-12-02): 'sitting atop of a hill with great views. We have some covered sites'; 'Our Rec Room contains an area to relax and watch TV, a restroom with a full shower, and our laundry facilities with 4 commercial high speed washers and dryers.'; 'We have full coverage free access' (internet); 'For Reservations & Information Come stop by our office, give us a call, or send us an email.'; 'MAIN: 512-931-2251 ALT: 512-966-4080'; 'Managed by Armadillo Tech Solutions'",
+    "Google Maps (gm.py under the shared lock, 2026-12-02): 'East View RV Ranch' 4.4 (108 reviews), +1 512-931-2251, 552 Eastview Dr, Georgetown, TX 78626, map point 30.65175,-97.62455 (= the stored pin)",
+    "python3 audit/price_research/gateways.py 30.65210,-97.62450 (2026-12-02): 'none within 40 km; nearest: Austin 44 km'",
+    "Esri World_Imagery 300 m frame (read 2026-12-02): about 45 pads in angled rows on a gravel hilltop lot with a rec building, nearly every pad holding a rig; no water nearby"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 48,
+        "nightly_high": 48,
+        "currency": "USD",
+        "checked": "2026",
+        "extra_person": {"included": 2, "amount": 5, "per": "night"},
+        "note": "$48 a night for 30 and 50 amp sites, all utilities paid, for 2 people ($5 a day per extra person); weekly $225; monthly by phone ($70 a month per extra person). Member and military discounts apply to daily rates only. The page gives no year. Read 2026-12-02."
+      },
+      "source": "https://www.eastviewrvranch.com/rates.html ('$48.00 per night for 30 & 50 AMP service'; 'All rates are based on 2 occupants. $5.00 a day per person'), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.eastviewrvranch.com/rates.html ('30 & 50 AMP service'; 'All rates include water, sewer, and trash'), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "wifi": true},
+      "source": "https://www.eastviewrvranch.com/ ('a restroom with a full shower, and our laundry facilities'; free internet 'by either hardwired or wireless equipment'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "phone"},
+      "source": "https://www.eastviewrvranch.com/ ('For Reservations & Information Come stop by our office, give us a call, or send us an email.'), read 2026-12-02",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {"good_sam": true, "passport_america": true, "military": true, "note": "Discounts apply to daily rates only; Escapees and TACO logos are also shown, and the military discount covers first responders."},
+      "source": "https://www.eastviewrvranch.com/rates.html ('Our Discounts * Discounts only apply to daily rates' with Good Sam, Passport America, Escapees, TACO and 'MILITARY AND FIRST RESPONDER DISCOUNT' logos), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Family-run RV park on an open hilltop east of Georgetown, near TX-130 and I-35, with some covered sites and a rec room. Monthly sites are also sold, and imagery shows nearly every pad occupied, so expect long-stay neighbours and book ahead. --Claude",
+  "summary": "Operator pages: $48 a night (30/50 A, all utilities, 2 people, $5 extra person), weekly $225, monthly by phone; Good Sam, Passport America, military discounts on daily rates; showers, laundry, Wi-Fi; phone/email booking. Google 4.4 (108). Fees confirmed manual with extra_person; hookups, facilities, booking, discounts written manual (passport_america added); note rewritten. Passes the gate narrowly ($48; $43.20 with Good Sam). Not waterfront confirmed.",
+  "flags": [
+    "PRICE GATE (private, borderline): $48 a night ('Daily Rates* (All Utilities Paid) $48.00 per night for 30 & 50 AMP service', read 2026-12-02; the page carries no year - the same figure was read 2026-10-14) - under $50, and $43.20 with the posted Good Sam discount. No gateway within 40 km (Austin 44 km). Google Maps 4.4 from 108 reviews (under ~4.5) on a narrow pass: per the standing rule this is a borderline case for the reviewer, not an automatic drop. RV Life 4.5, $$.",
+    "LONG-STAY: posts a nightly rate and takes daily and weekly reservations (tests 2-3 pass); monthly sites are 'call for our current rates'. No engine, so the nightly share is unmeasured; Esri imagery shows about 45 pads nearly all occupied, which may mean many monthly guests. No age, lot-sale or seasonal-preferred wording.",
+    "SITES: the stored count 45 and pull_through come from the sweep note; no operator page states either. Imagery shows ~45 angled pads, which agrees with the count; sites group left as stored. RoverPass listing (east-view-rv-ranch-georgetown-tx) is unclaimed (isBookable false, 2026-10-14) - not a booking channel.",
+    "PHONE 512-931-2251 confirmed (ALT 512-966-4080). WEBSITE live. PIN = Google's point - fine. WATERFRONT not waterfront confirmed (hilltop, no water)."
+  ]
+}

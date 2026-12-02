@@ -901,6 +901,7 @@ DROPS = {
     7457: ("2026-12-02", "long-stay in character + no posted nightly rate + no restrooms (standing call)", "p3-800, read Columbus RV Park site 2026-12-02: daily/weekly/monthly rates by phone only, monthly 'long-term camping options' marketed, operator's own page quotes a guest 'The park is mostly residential it seems'; since a fire 'no restrooms or laundry facilities'; Google 4.3 / 188"),
     7481: ("2026-12-02", "Google reviews under 4.0 (private)", "p3-801, 2026-12-02: Google 3.8 / 122 (automatic private drop, no --AWH note); operator 'NEW MOVE IN SPECIAL', 'a safe environment to live for short and long term rentals alike'"),
     7220: ("2026-12-02", "mostly long-term and iffy (no rate anywhere, workforce belt)", "p3-801, 2026-12-02: no posted rate on the 2018 Wix site, in Google's 10 reviews or the 2026-10-16 capture (only RV Life $$ on 2 ratings); Crystal City Eagle Ford workforce belt; imagery ~60 pads nearly all holding trailers/fifth wheels; '24 Hour Self-Serve Check-In' the only transient sign (AWH 2026-11-11 mostly-long-term-and-iffy rule)"),
+    7501: ("2026-12-02", "mostly long-term with no posted nightly rate or booking site", "p3-802, read Eagle Nest Hidden Lake site 2026-12-02: 'The first 15 sites that you'll see, are our Long Term sites. The sites to the right of those are our weekend sites' (~33-44% short-stay); no RV rate anywhere, 'BOOK NOW! - CALL'; Google 4.7 / 93"),
 }
 
 if __name__ == "__main__":
