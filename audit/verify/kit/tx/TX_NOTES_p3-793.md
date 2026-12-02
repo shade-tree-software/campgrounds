@@ -1,0 +1,11 @@
+# p3-793 notes
+- 7865 The Two: keep borderline; $25+metered promo vs rules page $55 incl elec (+$10 50A); Google 5.0/2; long-term/worker marketing; not waterfront.
+- 7870 Tin Valley: keep $25 RoverPass; operator domain 402 dead; Google 4.8/100.
+- 7883 Turtle Creek: DROP cand (month-to-month, no rate, G 4.7/21); domain hijacked -> turtlecreekresort.carrd.co.
+- 7321 Twin Coves: confirmed lakeview + lakefront lead west loop (2.1-2.3 m over 535 ft pool, 21-34 m); pin ~260 m -> 33.0047,-97.1060; phone ''->972-874-6399; 2027 +$5.
+- 7894 Vibe: DROP cand (monthly-only, 'not a stop for one night').
+- 14748 Val's: 55+; 3-month reservation minimum until Dec 15; units for sale; imagery mostly park models.
+- 7899 Walnut Creek Resort: ResNexus unread; 20 RV + 38 mobile homes on USACE lease.
+- 7900 Walnut Pond: $30 nightly.
+- 7896 Colburn: no city site; TPWD access page; ramps closed low water; pool 1,898 ft per TPWD vs 3DEP water 544 m.
+- 7890 Unk's: FB water park only; pond ~0.6 ha; RV area 60-100 m under trees -> not waterfront.

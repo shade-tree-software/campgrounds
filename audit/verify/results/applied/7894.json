@@ -1,0 +1,40 @@
+{
+  "id": 7894,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.vibervpark.com/ (operator, read 2026-12-02): title 'Long-Term RV Park Near Lake Lavon, TX'; banner 'One month free on a 6 month lease'; 'A Long-Term RV Community Near Lake Lavon'; 'Vibe RV Park is a shaded, 33-site RV community in Princeton, Texas, built for people who are staying a while.'; 'This isn't a stop for one night on the way through. Most residents here settle in for between 6-18 months'; 'Every site is built for long-term living, not a weekend pass-through.'; 'Community room and kitchen. Fitness center. Laundry lounge. Restrooms with showers. A business center'",
+    "https://www.vibervpark.com/rv-sites-and-rates/ (operator, read 2026-12-02): 'Number of Sites 33'; 'Hookups Full hookup (water, sewer, 100-amp electric)'; 'Pad Type Concrete pad with gravel parking'; 'Typical Stay Length Month-to-month, most residents stay 1.5-2+ years'; 'Monthly Rates Starting at $550 /month'; FAQ 'Do you offer nightly or weekly stays? Vibe RV Park is built primarily for long-term, monthly stays. Short-term availability is limited, call us directly to check current options.'; 'Is there a reservation platform? No online booking platform is currently in use. All inquiries and site reservations are handled directly by phone or the contact form.'",
+    "Google Maps panel (headless browser, read 2026-12-02): 'Vibe RV Park' 4.6 (21 reviews), 6704 Co Rd 437, Princeton, TX 75407, phone +1 214-542-6214, website vibervpark.com, point 33.08100,-96.51866",
+    "Esri World_Imagery 1.2 km frame at 33.08076,-96.51878 (read 2026-12-02): a small gravel lot of ~30 closely packed, occupied RV spaces off CR 437 beside new housing; Lake Lavon ~150-200 m west beyond an unbroken wooded belt",
+    "audit/price_research/gateways.py 33.08076,-96.51878 (run 2026-12-02): 'none within 40 km; nearest: Dallas 43 km'"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.vibervpark.com/rv-sites-and-rates/ ('Full hookup (water, sewer, 100-amp electric)' - 100 A snapped down to 50), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 33},
+      "source": "https://www.vibervpark.com/rv-sites-and-rates/ ('Number of Sites 33'), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true},
+      "source": "https://www.vibervpark.com/ ('Laundry lounge. Restrooms with showers.'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "phone", "note": "No online booking: monthly leases by phone or the contact form; short stays only if a site happens to be free, by phone."},
+      "source": "https://www.vibervpark.com/rv-sites-and-rates/ ('No online booking platform is currently in use. All inquiries and site reservations are handled directly by phone or the contact form.'; 'Short-term availability is limited, call us directly'), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Long-term RV community on CR 437 outside Princeton, near Lake Lavon, with concrete pads and gravel parking under mature trees, a community room and kitchen, fitness room, business center and fire-pit courtyard. It rents by the month (most residents stay well over a year) and posts no nightly rate; short stays only by phone. --Claude",
+  "summary": "Operator site: 'A Long-Term RV Community'; 'This isn't a stop for one night on the way through'; monthly from $550 only, 'Short-term availability is limited, call us directly'; 33 FHU sites (100 A -> 50), laundry/showers; phone/contact-form booking. Hookups, sites, facilities, booking written manual; note cleaned. Google 4.6 (21). DROP CANDIDATE (long-stay test 2 + discourages nightly guests).",
+  "flags": [
+    "DROP CANDIDATE (long-stay test 2 and the reviewer wording rule): the operator says 'This isn't a stop for one night on the way through. Most residents here settle in for between 6-18 months'; 'Typical Stay Length Month-to-month, most residents stay 1.5-2+ years'; 'Do you offer nightly or weekly stays? Vibe RV Park is built primarily for long-term, monthly stays. Short-term availability is limited, call us directly to check current options.' Only a monthly rate is posted ('Starting at $550 /month'; 'One month free on a 6 month lease'), no nightly rate and no booking engine. Tests: 1 FAIL/unclear (short stays only if free, by phone), 2 FAIL (no posted nightly rate, no booking site), 3 none, 4 FAIL by the operator's own wording (built for monthly stays; imagery shows every space occupied), 5 none. Google 4.6 from 21 reviews (under 25); RV Life 5*/$ stored. No gateway (Dallas 43 km).",
+    "WATERFRONT not waterfront confirmed: Lake Lavon lies ~150-200 m west of the lot beyond an unbroken wooded belt (no view from the pads).",
+    "PIN 33.08076,-96.51878 on the lot, ~30 m from Google's point - no move. PHONE 214-542-6214 and WEBSITE confirmed (the live site redirects to www.vibervpark.com)."
+  ]
+}
