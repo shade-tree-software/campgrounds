@@ -875,6 +875,11 @@ DROPS = {
     7602: ("2026-12-02", "no live web presence (private)", "p3-786, 2026-12-02: Facebook page only ('newly built ... reservations please call'), Google 5.0 / 1 review, no website, no rate anywhere; a 4-5 pad lot"),
     7608: ("2026-12-02", "over the US$50 price gate", "p3-786, Campspot capture 2026-10-13: cheapest RV type $55 (never available), then $58, cheapest bookable $60, plus a 3% convenience fee; operator 'Average Pricing: Daily $50-75'; no GS Park or member discount; nearest gateway Austin 51 km; Google 4.2 / 72 (no tiebreaker)"),
     7622: ("2026-12-02", "no live web presence (private)", "p3-787, 2026-12-02: lazybottomretreat.com NXDOMAIN (also 2026-10-15); Google 4.4 / 14 reviews, newest 4 years old; no Facebook, engine or dated rate anywhere"),
+    14749: ("2026-12-02", "long-stay park (test 2: monthly only)", "p3-788, 2026-12-02: no website or engine; broker sale listing (Wayback 2024-04-14) '47 total RV lots ... The park charges a monthly rate of 350-425 plus electric'; month-to-month unit listings; Google 4.7 / 36"),
+    7282: ("2026-12-02", "tent-only (agency names tent camping only)", "p3-788, read LCRA page + Campspot park 4618 2026-12-02: 'enjoy tent camping along the shore of Lake Travis'; all three site types coded 'tent', no RV type or lengths, grass sites with no pads; no LCRA page mentions RVs (Spring 10084 precedent; a call to 512-473-3366 could reverse)"),
+    7679: ("2026-12-02", "no live web presence + long-stay (private)", "p3-788, 2026-12-02: oakridgervresort.com has no DNS (Wayback 2019 only); stored link is an UNCLAIMED RoverPass listing (rate table doesn't count); reviews 'long-term stay', 'Been here for a few months', 'full time for almost a year and a half'; Google 4.7 / 46"),
+    7680: ("2026-12-02", "Google reviews under 4.0 (private)", "p3-788, 2026-12-02: Google 3.9 / 30 ('Oasis RV Park' at the pin); operator posts only weekly $159 / monthly $499; Campspot returned no site types for Jan or Apr 2027"),
+    7688: ("2026-12-02", "Google reviews under 4.0 (private)", "p3-788, 2026-12-02: Google 3.9 / 31 at the pin; Facebook only, no posted rate"),
 }
 
 if __name__ == "__main__":
