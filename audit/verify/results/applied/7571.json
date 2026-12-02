@@ -1,0 +1,44 @@
+{
+  "id": 7571,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://holidayhostmotel.com/ (operator, plain curl, read 2026-12-02): 'Holiday Host motel & RV Park 127 TX-467 Loop East. Sonora TX 76950'; 'We have RV spots.'; 'Long Term Rate Available We have long term Rates.'; 'Call: 325 387 2531'; the 'RV Reserve' menu link goes to https://be.aiosell.com/book/3b5851378d (a JS booking shell, nothing readable by curl)",
+    "https://www.roverpass.com/c/holiday-host-motel-rv-park-sonora-tx/ (claimed listing, plain curl with desktop UA, read 2026-12-02; 'Last Updated: 12/02/2026'): 'We have Daily/weekly/Monthly RV spots wtih 30 & 50 Amps. We also have motel rooms'; Full Hook-up RV Sites $38.00 starting daily; Partial Hook-up RV Sites 30 Amp $38.00 / $175.00 weekly / $520.00 monthly; Partial Hook-up RV Sites 50 Amp $198.00 weekly / $585.00 monthly; 'Campfires No Campfire allowed'; '(0) Reviews'",
+    "RoverPass booking API (GraphQL, plain HTTP, read 2026-12-02): isBookable true, isRequest true (request-to-book), systemType RRS (no site inventory), advancedMonths 24, closeSeasonDates null; one night 2027-01-12, 2027-01-16, 2027-04-13, 2027-04-17, 2027-06-08, 2027-06-12 each: 'Full Hook-up RV Sites' $38 (amps_30, amps_50; back_in, pull_through), 'Partial Hook-up RV Sites 30 Amp' $38, 'Partial Hook-up RV Sites 50 Amp' $44; minNightsRequired 1; maxLength 0 (none set); check-in '3pm - 11pm', check-out '11am'; cancellation '100% refund until 1 day prior to check-in. 50% percent refund the day of or after.'; cart for one night $38 + RoverPass $3.50 platform fee + $1.54 processing + $4.94 tax",
+    "Google Maps panel + reviews (headless browser, read 2026-12-02): 'Holiday Host Motel and RV Park' 3.5 (143 reviews), shown as a '1-star hotel' with room prices; 127 TX-467 Loop, Sonora, phone +1 325-387-2531, website holidayhostmotel.com; the reviews read are about the motel rooms ('Our room was clean...')",
+    "Esri World_Imagery z18 (2026-12-02): the pin sits at the motel's L-shaped building and lot on Loop 467; no RV pads are identifiable in the imagery around it",
+    "audit/price_research/gateways.py 30.56095,-100.63884: none within 40 km (San Antonio 242 km, Big Bend NP 263 km)"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 38, "nightly_high": 44, "currency": "USD", "checked": "2026", "note": "Full-hookup and 30-amp partial-hookup sites $38 a night; 50-amp partial-hookup sites $44 (RoverPass quotes for January, April and June 2027 nights, weekday and Saturday alike). Weekly $175-198; monthly $520-585. Bookings are requests the park confirms; RoverPass adds its own $3.50 platform fee and a card processing fee. Read 2026-12-02."},
+      "source": "RoverPass booking API + listing for holiday-host-motel-rv-park-sonora-tx (read 2026-12-02)",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "RoverPass listing + API (read 2026-12-02): 'RV spots wtih 30 & 50 Amps'; 'Full Hook-up RV Sites' (amps_30, amps_50)",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"pull_through": true},
+      "source": "RoverPass API (read 2026-12-02): every RV rate's accessibility 'back_in', 'pull_through'",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "roverpass", "url": "https://www.roverpass.com/c/holiday-host-motel-rv-park-sonora-tx/", "note": "Request-to-book on RoverPass (the park confirms each booking), or call. Check-in 3-11 pm, check-out 11 am. Full refund until a day before arrival, 50% after."},
+      "source": "RoverPass API (read 2026-12-02): isRequest true, minNightsRequired 1, rulesList check-in/out, campgroundCancellationPolicy",
+      "method": "manual"
+    }
+  },
+  "note": "Motel with RV spots on Loop 467 East in Sonora, just off I-10, sold by the night, week or month alongside the motel rooms. Campfires aren't allowed. --Claude",
+  "summary": "RoverPass (claimed, request-to-book) quotes $38 FHU/30A, $44 50A one night in Jan/Apr/Jun 2027; weekly $175-198, monthly $520-585. Fees re-dated, hookups/sites/booking confirmed manual; note trimmed. Passes $50 gate. Google 3.5/143 is the motel's combined listing - flagged for the reviewer. Not waterfront.",
+  "flags": [
+    "REVIEWS (reviewer call): Google 'Holiday Host Motel and RV Park' 3.5 (143 reviews) is ONE listing for the motel and the RV spots - Google types it a '1-star hotel', and the reviews read are about rooms. Under the shared-listing rule (a rating shared with a motel is not the campground's alone) this is not an automatic drop; RoverPass has 0 reviews; RV Life 5*/$$ stored. Report for AWH: under 4.0 on the only rated listing.",
+    "PRICE GATE: passes - $38 a night (RoverPass, every 2027 date sampled), read 2026-12-02. No gateway within 40 km. Good Sam not stated.",
+    "LONG-STAY: 'Long Term Rate Available' on the operator page; RoverPass sells one night (minNightsRequired 1) and posts daily, weekly and monthly. Tests 1-2 pass (nightly sold, posted rate); test 3 no owner-lot/membership wording; test 4 nightly share UNMEASURED (RoverPass RRS has no site inventory; no RV site count anywhere); test 5 no lots sold. No age rule, no seasonal closure. Keep.",
+    "SITE COUNT: still unknown - no page states one, and the RV pads can't be identified on the Esri imagery around the motel (imagery may predate them).",
+    "WEBSITE: holidayhostmotel.com is the operator's; its 'RV Reserve' link now points at an aiosell booking engine (https://be.aiosell.com/book/3b5851378d, JS shell, unread). RoverPass line stays (claimed, bookable). PHONE 325-387-2531 confirmed.",
+    "WATERFRONT: not waterfront confirmed (in town)."
+  ]
+}

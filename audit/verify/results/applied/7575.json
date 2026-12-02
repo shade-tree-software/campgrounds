@@ -1,0 +1,38 @@
+{
+  "id": 7575,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.homeplacervpark.com/ (operator, plain curl 2026-12-02): REFUSED - 'SSL certificate problem: certificate has expired' on https (www and bare), http answers 406; not read live (no curl -k)",
+    "audit/price_research/private_2026-10-16/browser_TX.jsonl (headless-browser read of https://www.homeplacervpark.com/, 2026-10-16): 'Our Rates PER DAY - $35 20/30/50 AMP ... PER WEEK - $150 20/30/50 AMP ... PER MONTH - $325 20/30/50 AMP Free WiFi ... Starting rate is $325 monthly Direct TV available!'",
+    "https://web.archive.org/web/20240809155606/https://www.homeplacervpark.com/ (Wayback capture 2024-08-09; stale for rates/status, used for layout and amenities only): '84 spaces on 35 acres'; '20, 30, and 50 amp service'; '35' wide spaces by 75' long'; 'Clean private restrooms with shower'; 'Laundry'; 'Fire ring'; 'Free High Tech, High Speed WI-FI'; 'Walking trails'; 'Located on Hwy 80 at 138 Texas Street, Clarksville City'; history: the adjoining Shady Acres Mobile Home Park 'now called Oakwood'; 'Book Your Reservation!'",
+    "Google Maps panel + reviews (headless browser, read 2026-12-02): 'Home Place RV Park' 4.2 (90 reviews), 138 Texas St, Gladewater, phone +1 903-845-3377, website homeplacervpark.com; '2 months ago ... I lived here for a year while working in the Longview area. Prices are very reasonable'; 'Edited 3 months ago ... We just wrapped up an amazing stay'; 'a month ago ... Lots are nice size ... a nice trail for walking'",
+    "Esri World_Imagery z17 (2026-12-02): the pin is the office building between two RV blocks (north block ~60 pads in rows, south block ~30); nearly every pad occupied, many with sheds/covers; the Oakwood mobile-home park adjoins to the southeast; US-80 ~250 m south",
+    "audit/price_research/gateways.py 32.5316,-94.9029: none within 40 km (Dallas 179 km)"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "checked": "2026", "note": "Daily $35, weekly $150, monthly from $325 (20/30/50-amp sites). Read on the park's own site 2026-10-16 (headless browser); the site's certificate had expired by 2026-12-02."},
+      "source": "audit/price_research/private_2026-10-16/browser_TX.jsonl (https://www.homeplacervpark.com/, read 2026-10-16): 'PER DAY - $35 ... PER WEEK - $150 ... PER MONTH - $325'",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"laundry": true, "showers": true, "flush_toilets": true, "wifi": true},
+      "source": "https://web.archive.org/web/20240809155606/https://www.homeplacervpark.com/ (capture 2024-08-09): 'Clean private restrooms with shower'; 'Laundry'; 'Free High Tech, High Speed WI-FI' + 2026-10-16 browser read 'Free WiFi'",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 84},
+      "source": "https://web.archive.org/web/20240809155606/https://www.homeplacervpark.com/ (capture 2024-08-09): '84 spaces on 35 acres'",
+      "method": "manual"
+    }
+  },
+  "note": "RV park on 35 wooded acres off US-80 at Clarksville City, between Longview and Gladewater, with level pads about 35 ft wide by 75 ft long and walking trails. Many sites are long-term, with low monthly rates and workers on assignment; a mobile-home park adjoins it. --Claude",
+  "summary": "Operator site's cert has expired (unread live); 2026-10-16 browser read: $35 day / $150 week / $325+ month, 20/30/50A; 2024 capture: 84 spaces, showers, laundry, wifi. Fees re-dated, facilities and site count written; note rewritten. Passes $50 gate; Google 4.2/90. Long-term heavy (imagery nearly full) - keep with caveat.",
+  "flags": [
+    "WEBSITE: https://www.homeplacervpark.com/ now fails with 'certificate has expired' (already so on 2026-10-16) and http answers 406 - unread live 2026-12-02 (no curl -k by rule). Google still lists it; keep the link but the site is neglected. PHONE 903-845-3377 confirmed (Google panel).",
+    "PRICE GATE: passes - $35 daily on the operator's own site, read 2026-10-16 (headless browser, audit/price_research/private_2026-10-16/browser_TX.jsonl). No gateway within 40 km. Google 4.2 (90 reviews); RV Life 5*/$$ stored.",
+    "LONG-STAY (reviewer call, lean keep): monthly from $325 is cheap and imagery shows nearly every one of ~90 pads occupied, many with sheds/covers; a dated review (2 months ago): 'I lived here for a year while working in the Longview area'. But other dated reviews describe short stays ('We just wrapped up an amazing stay', 3 months ago). Test 1 pass ($35 daily sold); test 2 pass (posted nightly rate); test 3 no owner-lot/membership wording; test 4 nightly share UNMEASURED (no readable engine); test 5 no lots sold. No age rule, no seasonal closure. Note now says many sites are long-term.",
+    "HOOKUPS: electric 50 confirmed by '20/30/50 AMP' (2026-10-16 read) - left as stored; water/sewer (derived) not restated by any readable page, left alone.",
+    "PIN 32.53160,-94.90290 sits on the office between the two RV blocks - no move. WATERFRONT: not waterfront confirmed."
+  ]
+}

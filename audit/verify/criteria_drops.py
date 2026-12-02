@@ -868,6 +868,10 @@ DROPS = {
     7232: ("2026-12-02", "no RV-site page or rate; golf-club membership stays (not a public campground)", "p3-784, 2026-12-02: ~10 pads beside the Goliad Golf Club clubhouse (1103 W Fannin); no page for the RV sites, no rate; only account (RV Life 2022) is a monthly stay sold as a 'total package' with 'short term membership'; an association, not local government"),
     7544: ("2026-12-02", "no live web presence (private)", "p3-784, 2026-12-02: Facebook only (login wall), Google 4.9 / 17 reviews (under 25); rate only from a March 2025 camper review"),
     7568: ("2026-12-02", "long-stay park (test 2: no posted nightly rate, no booking site)", "p3-784, 2026-12-02: the stored website and $45 rate belonged to a different park (Hill Side RV Park, Hillsboro); with them gone no rate or booking exists; reviews are long work stays ('three years for work', '8 months'); Google 4.6 / 25"),
+    7594: ("2026-12-02", "no live web presence (private)", "p3-785, 2026-12-02: site shows only 'Website In Progress ... currently restoring'; Google 8 reviews, newest a year old; no current rate"),
+    7595: ("2026-12-02", "long-stay park (test 4: 3 of 108 sites short-stay)", "p3-785, read parkwith.us engine data 2026-12-02: only Sites 800, 802, 803 of 108 bookable short-stay; operator 'designed for safe, longer stays', 'long to mid-term RV living', 'Month-to-Month RV Spaces $650-$775/month + electricity'"),
+    7598: ("2026-12-02", "long-stay park (test 2: monthly/seasonal contract only)", "p3-785, read kenedytxrvpark.com 2026-12-02: only rate is lease.pdf 'SEASONAL/MONTHLY SITE CONTRACT ... $450 for 30 amp/$500 for 50 amp'; rules 'RV Sites ... are for residential use only'; stored ~$25 nightly was Campendium's; payment page compromised (casino spam)"),
+    7600: ("2026-12-02", "Google reviews under 4.0 (private)", "p3-785, 2026-12-02: Google 3.9 / 123 reviews (automatic private drop, no --AWH note); operator leads 'Long-Term & Contractor RV Park ... extended-stay community built for plant contractors'"),
 }
 
 if __name__ == "__main__":
