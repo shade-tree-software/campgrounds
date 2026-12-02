@@ -56,3 +56,4 @@ Batches applied:
 
 **SESSION STOP 2026-12-01 (AWH: "stop after the current batch")** - p3-771 was the last batch run; everything committed, pushed and deployed. Pick up with p3-772 (queue.py --batch p3-772 --state NM --limit 11; the recipe above). NM queue remaining: 69 of 234 (queue.py --report --state NM). Then NM leads 1-14 (nm_leads.txt), one agent each. Open asks for AWH are in audit/verify/asks.md (p3-766..771 lines; nothing blocking).
 - NM lead 1 (2026-12-01): golden-eagle-rv-eagle-nest SKIPPED (price gate: $52.95 + tax, only nightly rate; no GS Park, no gateway; website now parked). Next id 15831.
+- NM lead 2 (2026-12-01): duran-canyon-campground SKIPPED (FS 'Trailer mobility - under 16'', campground-specific). Next id 15831.
