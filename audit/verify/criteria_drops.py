@@ -892,6 +892,7 @@ DROPS = {
     14748: ("2026-12-02", "long-stay park (3-month minimum in season, units for sale)", "p3-793, read Val's Kountry Corral site 2026-12-02: 'Reservations will only be accepted for a minimum period of three months until December 15th'; 'Interested in becoming a resident of Val's? Explore our available units for sale'; imagery nearly all park models; 55+ (note line only)"),
     7865: ("2026-12-02", "borderline price + iffy (standing call)", "p3-793, read The Two RV Park pages 2026-12-02: rules page 'Daily (1-4 Days) $55.00 per day electric included' (+$10 for 50 A) vs an undated '$25 + metered electric, Starting June 1st, Limited Time Offer!'; Google 5.0 / 2; courts long-term workers; rules page carries another business's template text; no gateway"),
     7890: ("2026-12-02", "operator does not offer camping (swimming hole only)", "p3-793, read Unk's Lake Facebook 2026-12-02: 'man-made swimming lake dedicated for human recreation only', Fri-Sun $12 a person, last post Aug 2025, nothing about RV camping; only Google's 'RV park' category and an undated Campendium $20"),
+    7858: ("2026-12-02", "no live web presence (private)", "p3-792, 2026-12-02: theoakmott.com (both hosts) answers 404 'ConnectYourDomain Error | Wix.com'; Google 5.0 / 10 with no website; the WebRezPro page shows no units or prices; no rate anywhere"),
 }
 
 if __name__ == "__main__":
