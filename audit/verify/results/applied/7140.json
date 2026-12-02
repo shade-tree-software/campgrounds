@@ -1,0 +1,54 @@
+{
+ "id": 7140,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232626 (read 2026-12-02): 'LIVE OAK RIDGE', is_deactivated false, facility_phone '254-780-1738', Contact Info 'For facility specific information, please call (254) 742-3050.'; Facilities '48 Campsites (w/ hookups) ... 2 Restroom Facilities (w/ sinks, showers, flush toilets) ... 1 Boat Ramp (Multi-lane) ... 1 Dump Station w/ Non-Potable Water'; 'All 48 campsites have water and electric hookups, a covered picnic table, and a charcoal grill. Campsites range from heavily shaded to sun.'; Natural Features 'The campsites are flat and grassy, and several overlook the lake (others are only a short walk away).'; Overview 'This year-round, family friendly campground accommodates both tents and RVs'; notices 'Live Oak Ridge Park is open year-round.', 'NO CASH/CHECK PAYMENTS ACCEPTED, Credit Card Only.', 'Check-in time is 3 p.m. and check-out time is prior to 2 p.m. ... 4-digit gate code', 'Campsites are allowed: One (1) Recreational Vehicle ..., Two (2) Vehicles ..., and One (1) Boat. Any additional vehicles will need to pay an additional $5 day use fee/vehicle per day AND be parked in overflow parking.', 'Off-road vehicles are not permitted in Corps parks unless they are registered, insured, and highway legal'; amenities include 'Dump Station', 'Flush Toilets', 'Electric Hookups'; rules 'maxStay 14 nights Rolling 30 Days'",
+  "https://www.recreation.gov/api/camps/campgrounds/232626/rates (read 2026-12-02): 2026 and 2027 Peak seasons (Jan 1-Dec 31) 'STANDARD ELECTRIC' $30 (a second template at $24, not tied to a site type)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232626 (catx.py, read 2026-12-02): 47 sites (01-48, no 31), all STANDARD ELECTRIC, reservable, equipment RV/Tent/Trailer; Electric Hookup 50 on 38 and 30 on 9; Water Hookup Y on all, no sewer; Max Vehicle Length 28 ft (site 24) and 48-90 ft on the rest; Driveway Surface Paved; no 'Proximity to Water' tags; per-site points centroid 31.11726,-97.47573",
+  "https://waterdatafortexas.org/reservoirs/individual/belton (read 2026-12-02): 'Conservation pool elevation 594' ft (181.05 m); level 592 ft on 2026-12-02",
+  "Esri World_Imagery 600 m frame with the rec.gov site points + USGS 3DEP (epqs, 2026-12-02): west row 21/23/24 pads 195.3-196.6 m, ground 185.7-187.7 m ~27 m west, water/lakebed 179.5 m ~50-55 m west; south loop 09/11 at 193.0/193.7 m with 181.2 m ~50 m west and 183.2 m ~45 m west; 03 at 193.9 m with 181.4 m ~50 m west; 15 at 194.0 m with 180.6 m ~52 m west - pads 12-15 m above the 594-ft pool, behind a wooded bank; stored pin 31.1163,-97.4770 reads 179.5 m (in the lake below the pool line, beside the boat ramp)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026",
+              "note": "Water and electric sites $30 a night all year (2026 and 2027 rate seasons). Credit card only at the gatehouse."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232626/rates ('STANDARD ELECTRIC' 30, 2026-01-01..12-31 and 2027), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:232626 (38 sites 'Electric Hookup 50', all 'Water Hookup Y', no sewer) and the facility page ('All 48 campsites have water and electric hookups'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 48, "max_rig_ft": 90,
+              "note": "48 paved water/electric sites (the catalog lists 47; no site 31); every site but 24 (28 ft) takes a rig of 48 ft or more."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232626 ('48 Campsites (w/ hookups)') and the campsite catalog (Max Vehicle Length 28-90 ft), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232626 ('2 Restroom Facilities (w/ sinks, showers, flush toilets)', '1 Dump Station w/ Non-Potable Water'), read 2026-12-02",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232626 (notice 'Live Oak Ridge Park is open year-round.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232626 (all 47 catalog sites reservable; rules 'maxStay 14 nights Rolling 30 Days'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers park on Belton Lake near the dam, on a wooded peninsula above the lake: the west and south rows sit 12-15 m above the water behind a wooded bank, so several sites overlook the lake but none is at the shore. Shaded grassy sites with covered tables, a multi-lane boat ramp and an activity center; no day-use area. The gatehouse takes cards only. --Claude",
+ "summary": "rec.gov facility/rates/catalog + waterdatafortexas + Esri/3DEP: $30 confirmed (2026-27), electric 50 + water confirmed, 48 sites with max_rig_ft 90, showers/flush/dump, year_round and max stay 14 manual; WATERFRONT DOWNGRADE lakefront -> lakeview (pads 12-15 m above the 594-ft pool, 50 m back); pin in the lake moved to the site centroid; note cleaned.",
+ "flags": [
+  "WATERFRONT DOWNGRADE: stored lakefront -> lakeview. rec.gov: 'several overlook the lake (others are only a short walk away)'. Plotting the 47 rec.gov site points on Esri imagery and reading USGS 3DEP: the lake-side rows - 21, 23, 24 (west, 31.1181-31.1187,-97.4768/-97.4769), 09/11/13/15/17/19 and 01/03/05/07 (south-west loop) - have pads at 193-196.6 m; the 594-ft conservation pool (181.05 m, waterdatafortexas.org) lies 45-55 m west down a wooded bank (e.g. 23: 196.2 m -> 187.7 m at 27 m -> 179.5 m at 50 m). 12-15 m above the pool fails the kayak test (pads 1-2 m above the edge); the trees along the bank make it a filtered view. No rec.gov 'Proximity to Water' tags. Evidence text: 'rec.gov site points + Esri/3DEP 2026-12-02: Live Oak Ridge lake-side rows (21-24, 01-19 west edge) sit 12-15 m above Belton Lake's 594-ft pool, 45-55 m back behind a wooded bank; rec.gov says several sites overlook the lake -> lakeview.' The stored evidence ('RV sites on open ground above a low eroded bank') was taken at a pin that sits in the lake.",
+  "PIN: stored 31.1163,-97.4770 reads 179.5 m on 3DEP - below the 594-ft pool, in the water beside the boat ramp. Move to the site centroid 31.1173,-97.4757 (~160 m NE).",
+  "PHONE: stored 254-742-3050 (Belton Lake Office, rec.gov 'For facility specific information, please call (254) 742-3050') confirmed; rec.gov's facility_phone is 254-780-1738 (likely the gatehouse) - reviewer may add it.",
+  "FEES: rec.gov also carries a $24 rate template not tied to a site type (probably a pass or special-site rate) - not written.",
+  "STATUS: open year-round per rec.gov; no closure notice. OWNERSHIP federal (USACE Fort Worth District, rec.gov-booked) confirmed. RIG: only site 24 posts under 48 ft (28 ft) - a 23-ft rig fits every site."
+ ]
+}

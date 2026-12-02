@@ -918,6 +918,7 @@ DROPS = {
     7599: ("2026-12-02", "long-stay park with a small nightly share", "p3-807, read kchall.com RV page 2026-12-02: $400/month with all utilities; the only sites singled out for overnight guests are '9 - Sites behind the hall for overnighters' of 178 (~5%, under the 1-in-10 test); $30 nightly; Google rating is the KC hall's"),
     7626: ("2026-12-02", "over the US$50 price gate", "p3-809, Campspot quote 2026-12-09/10 (off-season weeknight, 2 adults, before tax): $64.80 for every RV site type; not a Good Sam Park; no gateway (San Antonio 54 km); Google 4.4 / 1,320"),
     7618: ("2026-12-02", "mostly long-term and iffy (facility issues)", "p3-809, read lakeridgervranch.com + Google 2026-12-02: leads with 'Affordable monthly living in East Texas!' (application link 404); reviews 'Most residents live here full time'; newest (2 weeks): 'The sewer system is completely trashed does not work ... The new management ... does not do anything'; $45 daily posted; Google 4.1 / 72 (AWH 2026-10-31 standing call + 2026-11-11 rule)"),
+    7645: ("2026-12-02", "long-stay park with no posted nightly rate or booking site", "p3-810, 2026-12-02: imagery a dense park with sheds and decks at most spaces; reviews 'stayed in RV next to a group of permanent trailers', 'stayed here for almost a year'; prior note 'Mostly long-term'; no operator site (unclaimed RoverPass / Facebook), no rate anywhere; Google 4.3 / 167 (fails long-stay test 2)"),
 }
 
 if __name__ == "__main__":

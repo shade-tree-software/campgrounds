@@ -1,0 +1,38 @@
+{
+ "id": 7645,
+ "checked": "2026-12-02",
+ "sources": [
+  "Google Maps place panel and reviews (headless browser under the shared lock, 2026-12-02): 'Loop Two Eight-Nine RV Park' 4.3 (167), +1 806-792-4348, 3436 W Loop 289 Acc Rd, Lubbock, at 33.5594604,-101.9440974, website = a Facebook page; reviews: '5 months ago Very nice campground and hosts! Clean, plenty of room for slides, level and REASONABLY priced! We were just stopping overnight ... owner made sure we had a level pull through'; '2 years ago (Tripadvisor) Great for an overnight stop ... stayed in RV next to a group of permanent trailers. RV site is good with electric hookups.'; '7 months ago Good place for RV hookups at a great price ... This has become our place to stay when visiting Lubbock.'; '3 years ago The park has a very nice shower house and laundry space so the park was packed ... The park had water, electric, and sewer hook ups. It is right off the interstate so you hear cars all night.'; '7 years ago Have stayed here for almost a year now'",
+  "https://www.facebook.com/Loop-289-RV-Park-1663545027241396/ (Google's website link; plain curl 400, read in the headless browser, not logged in, 2026-12-02; redirects to facebook.com/people/Loop-289-RV-Park/100054459370038/): 'Family owned and operated since 1993. We offer a safe and quiet place for campers of all ages ... Page · Campground 3436 W Loop 289, Lubbock ... (806) 792-4348 loop-289-rv-park.hub.biz Open now Price Range · $$'; newest visible post March 3, 2016",
+  "https://www.roverpass.com/c/loop-289-rv-park-lubbock-tx/ (stored website, read 2026-12-02): unclaimed listing ('Claim my Campground'), boilerplate amenity list - aggregator, not a booking channel; https://loop-289-rv-park.hub.biz/ answers a Cloudflare challenge (directory, not read)",
+  "Esri World_Imagery 340 m frame at 33.5596,-101.9448 (2026-12-02): a large, densely filled RV park (~200 spaces) west of I-27; most spaces hold RVs with sheds, decks and parked cars, a few empty pull-throughs in the middle rows; the stored pin is inside the park",
+  "python3 -I audit/price_research/gateways.py 33.55962,-101.94532 (2026-12-02): none within 40 km"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": null, "water": true, "sewer": true},
+   "source": "Google Maps review, 3 years ago ('The park had water, electric, and sewer hook ups'), read 2026-12-02 - reported; the stored 50-amp figure rested on note prose from RoverPass/Campendium and is cleared",
+   "method": "reported"
+  },
+  "sites": {
+   "values": {"max_rig_ft": null, "pull_through": true},
+   "source": "Google Maps review, 5 months ago ('owner made sure we had a level pull through'), read 2026-12-02 - reported; the stored 50-ft rig limit rested on directory note prose and is cleared",
+   "method": "reported"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": null},
+   "source": "Google Maps review, 3 years ago ('a very nice shower house and laundry space'), read 2026-12-02 - reported; wifi rested only on the unclaimed RoverPass list and is cleared",
+   "method": "reported"
+  }
+ },
+ "note": "Large RV park in north-west Lubbock on the Loop 289 access road by I-27, family-run since 1993. Mostly long-term residents, but overnighters are taken in a few open pull-throughs; expect interstate noise. No website: call for a site and the rate. --Claude",
+ "summary": "No operator website (stored link is an unclaimed RoverPass listing; Facebook page with phone, last post 2016); Google 4.3/167 carries presence, RV Life $$ the price. Directory-derived electric 50, max_rig_ft 50 and wifi cleared; water/sewer, pull-through, showers, laundry reported from reviews; phone '' -> 806-792-4348; mostly long-term with no posted nightly rate - borderline long-stay drop candidate for the reviewer.",
+ "flags": [
+  "DROP CANDIDATE (borderline, reviewer's call): mostly long-term in character with no posted nightly rate and no booking site. Imagery shows a densely filled park where most spaces carry sheds, decks and cars; a reviewer 'stayed in RV next to a group of permanent trailers'; another 'stayed here for almost a year'; the stored note itself said 'Mostly long-term but keeps a handful of transient nightly'. Against that, recent reviews describe overnight stops ('We were just stopping overnight', 5 months ago; 'This has become our place to stay when visiting Lubbock', 7 months ago). Tests: (1) nightly taken yes; (2) no posted nightly rate and no booking site - FAILS if the park is read as long-stay (the RV Life $$ tier does not stand in for a long-stay park); (3) presence: Google 4.3 (167) + phone + Facebook page (last post 2016); (4) nightly share unmeasured - imagery suggests well under half, possibly near the 1-in-10 line; (5) no lots sold. Google 4.3 with 167 reviews is above the 4.0 line.",
+  "PRICE GATE: no rate found from the operator (no website; Facebook silent). Stored note's '~$33/night' came from directories. Not a Good Sam Park; gateways.py none within 40 km.",
+  "PHONE: '' -> 806-792-4348 (Google listing and the park's Facebook page).",
+  "WEBSITE: https://www.roverpass.com/c/loop-289-rv-park-lubbock-tx/ is an unclaimed aggregator listing -> https://www.facebook.com/people/Loop-289-RV-Park/100054459370038/ (the park's own page, the link Google shows) or clear.",
+  "DERIVED VALUES CLEARED: electric 50, max_rig_ft 50, wifi - all from directory/RoverPass note prose.",
+  "PIN: stored 33.55962,-101.94532 is inside the park (~115 m from Google's point at the office) - fine. WATERFRONT: not waterfront confirmed."
+ ]
+}

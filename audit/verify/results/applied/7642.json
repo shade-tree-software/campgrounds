@@ -1,0 +1,43 @@
+{
+ "id": 7642,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://cantonrvranch.com/ (operator, plain curl, read 2026-12-02): 'Off Highway 64 · Established 1997 Lone Star RV Ranch RV park for short and long term stays outside Canton, Texas. Close to First Monday. Call 903-705-9918 ... Large spaces Spaces large enough for large motorhomes and RVs. Roughly 32 feet wide, with some spaces 70 feet long. Off Highway 64 Surrounded by farmland, with a small pond and very little road noise. ... Rates Confirm the price and whether a site is open ... The monthly rate was restated in December 2025. Nightly $35 per night Weekly $135 per week Monthly $500 per month, utilities included, plus wifi'",
+  "https://cantonrvranch.com/book/ and https://cantonrvranch.com/booking.json (read 2026-12-02; booking.json 'updated': '2026-09-29'): 'No online checkout ... The text opens on your phone to [the owner] at 903-705-9918. He confirms the rate and whether a site is open. $35 a night, $135 a week, or $500 a month with utilities and wifi.'; 'Phone call or text message. No online reservation and no online payment.'; 'The website does not list hookup amperage, sewer, pull-throughs, restrooms, showers, laundry, or a pet policy.'",
+  "Google Maps place panel (headless browser under the shared lock, 2026-12-02): 'Lone Star RV Ranch' 4.2 (36), +1 903-705-9918, 19556 State Hwy 64, Canton, at 32.5030975,-95.7791061; reviews (limited view): '2 years ago The RVs are not stacked on top of each other ... Plenty of space to walk your dog'; '10 years ago ... Short drive to First Monday. Way better prices and value'; '5 years ago We stayed with Lone Star from January thru March of 2021'; '4 years ago This park was going to be our home ... Then we started getting in trouble for our porch was to far out'",
+  "python3 -I audit/price_research/gateways.py 32.50315,-95.77926 (2026-12-02): none within 40 km (Dallas 100 km)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "checked": "2026",
+              "note": "$35 a night, $135 a week, $500 a month (monthly includes utilities and Wi-Fi; restated December 2025). The operator asks guests to confirm the price when booking."},
+   "source": "https://cantonrvranch.com/ and /booking.json ('Nightly $35 per night', 'Weekly $135', 'Monthly $500 per month, utilities included, plus wifi'; updated 2026-09-29), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"max_rig_ft": null, "pull_through": null,
+              "note": "Spaces roughly 32 ft wide, some 70 ft long, for large motorhomes."},
+   "source": "https://cantonrvranch.com/ ('Roughly 32 feet wide, with some spaces 70 feet long') and /booking.json ('The website does not list ... pull-throughs'), read 2026-12-02 - the stored pull_through and 70-ft rig limit rested on note prose",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"wifi": true},
+   "source": "https://cantonrvranch.com/ ('Monthly $500 per month, utilities included, plus wifi'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone"},
+   "source": "https://cantonrvranch.com/booking.json ('Phone call or text message. No online reservation and no online payment.'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Family-owned RV park off Hwy 64 west of Canton, about five minutes from the First Monday Trade Days market, in farmland with a small pond and little road noise. Spaces are wide and roomy for large motorhomes. Takes short and long stays; call or text to confirm the rate and a site. --Claude",
+ "summary": "Operator site + book page + booking.json (2026-09-29) + Google 4.2/36: $35 nightly confirmed (weekly/monthly in fees note); unsourced pull_through and 70-ft max_rig_ft cleared (space size in sites.note); wifi confirmed; booking by phone/text; note cleaned. Passes the gate and long-stay tests.",
+ "flags": [
+  "PRICE GATE (private): passes - 'Nightly $35 per night' (operator site; booking.json updated 2026-09-29). Not a Good Sam Park; gateways.py none within 40 km (Dallas 100 km). Google Maps 4.2 (36 reviews). RV Life 4.5 / $$ stored.",
+  "LONG-STAY: passes. Operator: 'RV park for short and long term stays'; cheap monthly ($500 with utilities). Reviews describe First Monday visitors and multi-month winter stays; one (4 years ago) a resident at odds with the rules. Tests: (1) nightly taken yes; (2) posted nightly rate yes ($35); (3) presence: operator site + phone + Google 36; (4) nightly share unmeasured (phone/text, no site count); (5) no lots sold. No age rule or seasonal-preferred wording.",
+  "SITES/HOOKUPS: the operator site says outright that it does not state amperage, sewer, pull-throughs, restrooms or laundry. Stored pull_through and max_rig_ft 70 came from note prose; cleared (the 70 ft is a space length). Stored hookups are absent - nothing to clear.",
+  "PIN: stored 32.50315,-95.77926 matches the operator/Google point (32.5030975,-95.7791061) - fine. WATERFRONT: not waterfront confirmed - the operator's 'small pond' is ~150 m west of the loop per stored evidence.",
+  "WEBSITE https://cantonrvranch.com/ and PHONE 903-705-9918 confirmed."
+ ]
+}
