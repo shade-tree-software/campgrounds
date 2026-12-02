@@ -1,0 +1,46 @@
+{
+  "id": 14747,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://missionrvresort.com/ (operator; plain curl answered a Cloudflare 'Just a moment...' 403, read in the headless browser with a desktop Chrome UA 2026-12-02): 'McAllen Mission RV Resort is a stunning park in the heart of the Winter Texan experience'; 'Over 300 spacious lots with luxury amentities'; 'Our pricing starts at $45/night starts at $230/week starts at $399/month'; 'All RV hookups Gated community Two recreational halls Indoor heated pool ... Laundromat'; '(956)-585-7630 hello@missionrvresort.com'; 'Copyright © 2024'; Trustindex block 'Based on 96 reviews' incl. 'We stayed for 3 months', 'Muy buen lugar para vivir'",
+    "https://missionrvresort.com/pricing/ (browser, read 2026-12-02): 'Daily Starts At $45/ Night 30/50 amp power Full Hookup Includes Electric, water, sewer, trash, wifi'; 'Weekly Starts At $230/ Week'; 'Monthly Starts At $399/ Month ... Excludes electric'; every 'Book Now' opens an Elementor popup form ('Limited Spaces Availabe Receive a guided tour of the park or priority site selection Name Phone') - no booking engine",
+    "https://missionrvresort.com/to-live/ (browser, read 2026-12-02): 'we want our long-term guests to feel like they've found their home'; 'we understand the need for affordable housing'; 'Long-Term Living Amenities'; '300 spacious sites All RV hookups'",
+    "https://missionrvresort.com/book-now/ (browser, read 2026-12-02): activity list (line dancing, bingo, shuffleboard, church services ...); no engine, popup contact form only",
+    "Google Maps panel (headless browser, read 2026-12-02): 'McAllen Mission RV Resort' 4.5 (103 reviews), 3366 N Bentsen Palm Dr, Mission, phone +1 956-585-7630; point 26.25009,-98.36742. Owner replies read: 'enjoyed your 3-month stay with us', 'stay with us not just once, but twice for extended visits'"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 45, "nightly_high": 45, "currency": "USD", "checked": "2026", "note": "Full hookup from $45 a night, $230 a week, $399 a month plus electric. Read on the park's pricing page 2026-12-02."},
+      "source": "https://missionrvresort.com/pricing/ ('Daily Starts At $45/ Night ... Weekly Starts At $230/ Week ... Monthly Starts At $399/ Month ... Excludes electric'), read 2026-12-02 in the headless browser",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://missionrvresort.com/pricing/ ('30/50 amp power Full Hookup Includes Electric, water, sewer, trash, wifi'), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 300},
+      "source": "https://missionrvresort.com/to-live/ ('300 spacious sites'; home page 'Over 300 spacious lots'), read 2026-12-02 - replaces the note-derived 500",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"laundry": true, "wifi": true},
+      "source": "https://missionrvresort.com/ ('Laundromat with pristine laundry machines') + /pricing/ ('Includes ... wifi'), read 2026-12-02",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "phone", "note": "Book by phone (answered 8 am to 9 pm) or the website's request form."},
+      "source": "https://missionrvresort.com/ ('We Answer Our Phones From 8 AM to 9 PM - Give Us a Call (956)-585-7630'; every 'Book Now' opens a name/phone request form), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "Large gated Winter Texan resort in Mission with paved streets, two recreation halls, an indoor heated pool, a butterfly garden and a full activity calendar. Much of the park is long-term: the operator markets it for long-term living. --Claude",
+  "summary": "Operator site (Cloudflare to curl, read in the browser): full hookup 30/50 A from $45/night, $230/week, $399/month + electric; 300 sites; gated; booking by phone/request form. Fees confirmed (dated), hookups written, sites 500->300, laundry/wifi, booking phone; note rewritten. Google 4.5/103. Long-stay in character but posts a nightly rate.",
+  "flags": [
+    "PRICE GATE: 'Daily Starts At $45/ Night' on the operator pricing page (read 2026-12-02) - passes. Google 4.5 (103). Good Sam false (directory); discounts.military true from the Good Sam directory left alone (the operator pages are silent).",
+    "LONG-STAY (Winter Texan): test 1 pass (nightly 'Daily' rate posted for 'family-friendly' stays), test 2 pass ($45 nightly posted), test 3 none (no discouraging wording; the popup says 'Limited Spaces Availabe'), test 4 UNMEASURED (no booking engine; booking is by phone/form), test 5 none seen (no lots or homes sold). The operator markets long-term living heavily ('/to-live/': 'affordable housing', 'Long-Term Living Amenities'); owner replies thank guests for 3-month stays. Reads as mostly long-term with a posted nightly rate - kept with the note sentence; the nightly share could not be measured. No age rule stated.",
+    "SITE COUNT: stored 500 (note-derived) -> 300 ('300 spacious sites' / 'Over 300 spacious lots').",
+    "PHONE 956-585-7630 and WEBSITE https://missionrvresort.com/ confirmed (Cloudflare challenge to plain HTTP only). PIN 26.2501,-98.3674 matches Google's point - no move. Not waterfront stands."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": 7141,
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232628 (read 2026-12-02): 'LOFERS BEND EAST'; 'This campground offers 66 family sites and one group site, all with water and electric hookups. Six non-electric sites are available as well. Amenities include flush toilets, showers, drinking water, a dump station, boat ramp and playground.'; 'six of which that are \"water only\" sites and the remaining sites have water and 30 amp hook ups ... flushable toilets, showers, trailer dump station and two boat ramps'; notices 'Inbound gates open at 6 a.m. and close at 10 p.m.', 'A maximum of three vehicles allowed per campsite', 'No ATVs/OHVs allowed', 'Please call the Whitney Lake Project Office 254-622-3332'; facility_phone 254-622-3332; maxStay 14 nights; facility point 31.88528,-97.36111",
+    "https://www.recreation.gov/api/camps/campgrounds/232628/rates (read 2026-12-02): STANDARD ELECTRIC $28, STANDARD NONELECTRIC $16, GROUP STANDARD ELECTRIC $105 (same in every season row, incl. 2026-10-01..2026-12-31 and 2028)",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:232628 (catalog, read 2026-12-02): 67 sites - 60 STANDARD ELECTRIC (E01-E32, E39-E66; RV/Trailer/Tent; 30 A; water; Max Vehicle Length 20-45 ft, 55 of them 25 ft+, only E41/E42/E44/E45/E50 under 23 ft), 6 TENT ONLY NONELECTRIC (E33-E38, Tent only), 1 group; 'Proximity to Water: Lakefront' tagged only on E34-E38 (tent-only); per-site points centroid 31.8904,-97.3528",
+    "https://www.recreation.gov/api/camps/availability/campground/232628/month (Dec 2026, Jan/Feb/Mar 2027, read 2026-12-02): electric sites 'Available'/'Reserved' through the whole winter (only ~3 sites 'Closed')",
+    "Esri World_Imagery (2026-12-02): frames at the per-site points (31.8905,-97.3529, 660 m and 320 m wide) and at the stored pin 31.8862,-97.3607 (a separate loop beside a marina with boat docks, ~880 m SW of the campground's sites)",
+    "USGS 3DEP EPQS (read 2026-12-02): E26-E32 pads 164.2-164.5 m, E33-E36 163.7-163.8 m, ground 25 m N of E29 163.6 m, lake surface 161.4 m",
+    "https://www.waterdatafortexas.org/reservoirs/individual/whitney (read 2026-12-02): conservation pool elevation 533 ft (162.46 m); level 529 ft on 2026-12-02"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 28, "nightly_high": 28, "currency": "USD", "checked": "2026", "note": "Water and 30-amp electric sites $28. The six $16 non-electric sites are tent-only; the group site is $105. Read on recreation.gov 2026-12-02."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232628/rates (STANDARD ELECTRIC $28; STANDARD NONELECTRIC $16 = the six TENT ONLY NONELECTRIC sites in the catalog), read 2026-12-02",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30, "water": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232628 ('the remaining sites have water and 30 amp hook ups') + catalog (Electricity Hookup 30 on 61 sites, Water Hookup Y), read 2026-12-02",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 66, "max_rig_ft": 45},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232628 ('66 campsites') + catalog (60 electric + 6 tent-only family sites; RV sites' Max Vehicle Length up to 45 ft, 55 of 60 at 25 ft+), read 2026-12-02",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "dump": true, "potable_water": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232628 ('flush toilets, showers, drinking water, a dump station, boat ramp and playground'), read 2026-12-02",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "recreation.gov availability calendar, facility 232628, December 2026 - March 2027 read 2026-12-02: electric sites Available/Reserved every night (a 2026-10-01..12-31 rate season is also loaded)",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/232628", "max_stay_nights": 14},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232628 (sites Site-Specific reservable; facility_rules maxStay 14 nights, rolling 30 days), read 2026-12-02",
+      "method": "manual"
+    }
+  },
+  "note": "USACE Whitney Lake park on rolling hills of cedar and oak, with two boat ramps and a playground. Electric sites E26-E29 sit on a small open grassy point at the water's edge; the shoreline sites on the peninsula (E33-E38) are tent-only. Gates close to inbound traffic 10 pm to 6 am. --Claude",
+  "summary": "rec.gov: 60 water/30A sites $28 + 6 tent-only $16, showers, flush toilets, dump, 14-night max, open all winter on the calendar. Fees low 16->28 (the $16 sites are tent-only), sites max_rig 45, facilities, season (manual), booking url/max stay written; note rewritten (the 'closed Oct-Mar' line was wrong). Lakefront kept on E26-E29. Pin ~880 m off -> 31.8904,-97.3528. Phone '' -> 254-622-3332.",
+  "flags": [
+    "PIN: stored 31.8862,-97.3607 sits on a different loop beside a marina with boat docks (~880 m SW of every catalog site; the rec.gov facility point 31.8853,-97.3611 is there too). Move to the per-site centroid 31.8904,-97.3528 (sites span 31.8872-31.8939 N, -97.3562 to -97.3495 W). The stored waterfront_evidence ('coord fixed to RV camping loop W of marina/office pin ... point/loop with open grass apron') was read at that wrong loop - replace it with the evidence below.",
+    "WATERFRONT: lakefront KEPT, on different sites than the rec.gov tag. rec.gov tags 'Lakefront' only on E34-E38, which are TENT ONLY NONELECTRIC (they earn nothing for the rig). Electric sites E26, E27, E28 and E29 (25-ft spurs, RV/Trailer, sold by the night) sit on a small open grassy point ~15-30 m from the shoreline over open lawn (Esri 320 m frame: E28 ~17 m, E26 ~17 m, E27 ~27 m, E29 ~28 m to the grass/water edge). 3DEP pads 164.3-164.5 m vs Whitney's 533-ft (162.46 m) conservation pool (waterdatafortexas.org) = ~2 m above full pool over a gentle lawn: passes the kayak test. Replacement evidence: 'rec.gov catalog points + Esri 2026-12-02: electric sites E26-E29 (25 ft) on an open grassy point 15-30 m from Whitney Lake; pads 164.3-164.5 m (3DEP) vs 162.46 m conservation pool; rec.gov Lakefront tags E34-E38 are tent-only.'",
+    "PHONE: stored '' -> 254-622-3332 (Whitney Lake Project Office, rec.gov facility phone and notice).",
+    "WEBSITE: both lines live (rec.gov 232628; the swf-wc.usace.army.mil LofersEastMap.pdf answered 200).",
+    "FIT: 5 electric sites (E41, E42, E44, E45, E50) post under 23 ft; 55 of 60 electric sites take 25-45 ft. No access warning. rec.gov militaryDiscount rule present - not written (rule value, not a discount claim).",
+    "OWNERSHIP federal (USACE Fort Worth District, Corps-run on rec.gov) - correct."
+  ]
+}
