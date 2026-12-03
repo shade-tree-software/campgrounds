@@ -1,0 +1,85 @@
+{
+ "id": 7166,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/234362 (facility 'RATCLIFF LAKE RECREATION AREA', read 2026-12-03): 'Ratcliff Lake has 56 campsites, both first-come, first-served and reservable. Campsites in Dogwood Loop have electrical hookups and can accommodate vehicles up to 50 ft. Flush toilets, hot and cold showers and trash bins are also provided.'; 'The campground is heavily forested with loblolly pine, oak and other hardwoods, and surrounds Ratcliff Lake.'; 'a picturesque 45-acre lake'; 'Camping is available year-round.'; notices 'This facility has first-come, first-served sites', 'Limit one RV unit (fifth-wheel, motorhome, trailer or pop-up) or two tents per site; each extra vehicle is charged $5 and may need to parked in an additional parking area away from the camping loop', 'No gas motors allowed on the lake', 'ATVs or ORVs are not allowed'; rules maxConsecutiveStay 14, reservationCutOff 2, scanAndPay 1; amenities 'Boat Ramp', 'Dump Station'; facility_phone 936-655-2299",
+  "https://www.recreation.gov/api/camps/campgrounds/234362/rates (2026-12-03): 2026 and 2027: 'STANDARD ELECTRIC' $20, 'TENT ONLY NONELECTRIC' $15, group tent area $30, group shelter $35",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:234362 (2026-12-03): 58 units - 25 STANDARD ELECTRIC (RV/Tent/Trailer), all in DOGWOOD LOOP (sites 015-040; 17 reservable, 8 first-come), Electricity Hookup 30, Water Hookup Y on 11 of them (015, 017-019, 024, 028, 033, 034, 036, 038, 040), Max Vehicle Length 35-60; 27 TENT ONLY NONELECTRIC (Lakeside loop 001-011 and FS 520 012-013, Loblolly 041-050, Sawmill 053-056) - every 'Lakefront'-tagged site is tent-only; 3 group tent areas, 3 group shelters",
+  "https://www.fs.usda.gov/r08/texas/recreation/ratcliff-lake (read 2026-12-03): 'Site Open'; 'Some sites are reservable.'; 'Single Site: $15 per night Single Site with electric hook-up (30 amp): $20 per night'; 'Single campsites allow for two vehicles and eight people camping per site.'; 'A fee of $5 for each additional vehicles per day.'; 'Quiet Time 10:00 pm-6:00 am'; 'Accessible: 2 bathrooms with showers'; 'Flush toilet(s)'; 'Drinking water is provided by faucets centrally located in the campground and day use area'; 'Horse/Pack animals are not allowed at this site.'; ranger district 936-655-2299",
+  "Esri World_Imagery around 31.3915,-95.1530 with the rec.gov site points (2026-12-03): Dogwood loop (electric sites 015-040) lies under continuous pine-hardwood canopy north of the lake, ~120 m+ from the water behind the tent-only Lakeside loop; the stored pin 31.38716,-95.14782 is on SH 7 beside the day-use area"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 20,
+    "nightly_high": 20,
+    "currency": "USD",
+    "checked": "2027",
+    "extra_vehicle": {
+     "included": 2,
+     "amount": 5,
+     "per": "night"
+    },
+    "note": "30-amp electric sites $20 a night; tent-only sites $15. Two vehicles a site, $5 a day for each extra."
+   },
+   "source": "https://www.fs.usda.gov/r08/texas/recreation/ratcliff-lake ('Single Site with electric hook-up (30 amp): $20 per night'; 'Single campsites allow for two vehicles'; 'A fee of $5 for each additional vehicles per day.') + https://www.recreation.gov/api/camps/campgrounds/234362/rates ('STANDARD ELECTRIC' $20, 2026 and 2027), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": true
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:234362 (Dogwood loop Electricity Hookup 30; Water Hookup Y on 11 of the electric sites), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 56,
+    "max_rig_ft": 50,
+    "note": "Only the 25 electric sites in Dogwood Loop take an RV or trailer; the Lakeside, Loblolly and Sawmill loops by the water are tent-only."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234362 ('Ratcliff Lake has 56 campsites'; 'Campsites in Dogwood Loop have electrical hookups and can accommodate vehicles up to 50 ft') + https://www.recreation.gov/api/search/campsites?fq=asset_id:234362 (RV/Trailer permitted only on the 25 STANDARD ELECTRIC sites), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "showers": true,
+    "potable_water": true,
+    "dump": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234362 ('Flush toilets, hot and cold showers'; amenity 'Dump Station') + https://www.fs.usda.gov/r08/texas/recreation/ratcliff-lake ('Drinking water is provided by faucets centrally located'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "fcfs": "some_sites",
+    "max_stay_nights": 14,
+    "reserve_until": {
+     "relative_to": "arrival",
+     "offset_hours": -48
+    },
+    "note": "17 of the 25 electric sites are reservable on recreation.gov up to two days before arrival; the other 8 are first-come, paid by Scan & Pay."
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:234362 (17 reservable / 8 not, Dogwood loop) + https://www.recreation.gov/api/camps/campgrounds/234362 (rules reservationCutOff 2, maxConsecutiveStay 14, scanAndPay 1; 'This facility has first-come, first-served sites'), read 2026-12-03",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234362 ('Camping is available year-round.') + https://www.fs.usda.gov/r08/texas/recreation/ratcliff-lake ('Site Open'), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Davy Crockett National Forest campground built by the CCC in 1936 around a 45-acre former sawmill log pond, off SH 7 between Ratcliff and Kennard. RV sites are in the wooded Dogwood Loop north of the lake, under pine and hardwood canopy; the loops along the shore are tent-only. Swim area, fishing piers, boat ramp (electric motors only), amphitheater, and the start of the 20-mile Four C National Recreation Trail. --Claude",
+ "summary": "rec.gov + FS 2026-12-03: 56 sites, RVs only in Dogwood Loop (25 electric 30 A, 11 with water, to 50 ft; 17 reservable, 8 FCFS), $20 electric / $15 tent, flush toilets, showers, water, dump, 14 nights, year-round. Fees confirmed (+extra_vehicle, checked 2027); hookups/sites/facilities/booking (+cutoff, max stay)/season sourced; note rewritten. Not waterfront confirmed (lakefront sites tent-only). Pin ~900 m off (on SH 7). Phone '' -> 936-655-2299.",
+ "flags": [
+  "WATERFRONT: stored 'not waterfront' confirmed for the RV sites. The 45-acre lake is no pond, but every rec.gov 'Lakefront' site (Lakeside 001-011, Loblolly 041-050, Sawmill 054-056) is TENT ONLY; the RV/trailer sites (Dogwood 015-040) sit under continuous canopy ~120 m+ from the water behind the Lakeside loop. No pool elevation applies (a 45-acre former sawmill log pond, not a large fluctuating reservoir).",
+  "PIN: stored 31.38716,-95.14782 is on SH 7 beside the day-use area, ~900 m from the RV loop. Move to the Dogwood Loop centroid 31.39316,-95.15412 (24 rec.gov site points).",
+  "PHONE: '' -> 936-655-2299 (Davy Crockett Ranger District; rec.gov facility phone and FS page).",
+  "WEBSITE: both stored links work (rec.gov 234362; fs.usda.gov/r08/texas/recreation/ratcliff-lake) - keep."
+ ]
+}
