@@ -1,0 +1,71 @@
+{
+ "id": 14759,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://rollingbythedozenrvpark.com/reservations-and-rental-rates/ (read 2026-12-03; WordPress 'modified 2026-06-16T14:34:50'): 'Pull-through & Back-in Sites Daily – $49 Weekly – $205 Monthly – $475 plus electric'; 'Covered Pull-through Sites Daily – $75 Weekly – $300 Monthly – $625 plus electric'; 'Aggie Football Weekend Rates Pull-through & back-in – $69 daily Covered – $95 daily'; 'EVERY site has 20, 30 and 50 amp electrical, sewer and water.'",
+  "https://rollingbythedozenrvpark.com/frequently-asked-questions/ (read 2026-12-03): 'We offer sites up to 100 ft long. Each sites is equipped with 20, 30 and 50 amp electric, sewer and water hookups.'; 'We do require photos of RVs older than 20 years be sent to management for approval prior to reserving a monthly or longterm site.'; 'Our covers are 45 ft long, 15 ft wide and slope 14-15 ft high.'",
+  "https://rollingbythedozenrvpark.com/park-amenities/ (read 2026-12-03): 'Wi-Fi, clean laundry, restrooms and showers, a dog park, a playground, and a catch-and-release fishing pond'; 'the small pond on the property'",
+  "Campspot https://www.campspot.com/book/rollingbythedozenrvpark (headless browser under the lock, full Chrome UA, 2026-12-03; list page + the page's own availability/quote API): types '20/30/50 Amp Full Hook Up Back-In', '20/30/50 Amp Full Hook Up Pull-Through', 'COVERED Premium Pull-Through'; RV sites bookable: Tue 2026-12-08 none, Tue 2027-01-12 6, Tue 2027-03-09 14; 1-night quote: site $49.00 + park 'Booking Fee' $3.00 + Campspot booking fee $3.00 = $55.00; 2-night quote: $98.00 + park 'Booking Fee' $3.00 (once) + Campspot $3.03 = $104.03 -> the park's $3 is per stay",
+  "Google Maps panel (headless browser under the lock, 2026-12-03): 'Rolling by the Dozen RV Park' 4.7 (40), 40 Co Rd 267, Somerville, TX 77879, phone (979) 393-4774",
+  "audit/price_research/gateways.py 30.5031,-96.4712 (2026-12-03): 'none within 40 km; nearest: Austin 125 km; Houston 134 km'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 49,
+    "nightly_high": 75,
+    "currency": "USD",
+    "checked": "2026",
+    "reservation_fee": 3,
+    "note": "Pull-through or back-in $49 a day ($205 a week, $475 a month plus electric); covered pull-through $75 ($300 / $625 plus electric). Texas A&M football weekends $69 and $95. Online bookings carry a $3 park booking fee once a stay, plus Campspot's own fee."
+   },
+   "source": "https://rollingbythedozenrvpark.com/reservations-and-rental-rates/ (modified 2026-06-16) + Campspot 1- and 2-night quotes 2026-12-03 ($49.00 site; $3.00 park 'Booking Fee' once per stay)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://rollingbythedozenrvpark.com/reservations-and-rental-rates/ ('EVERY site has 20, 30 and 50 amp electrical, sewer and water.')",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": null,
+    "pull_through": true
+   },
+   "source": "https://rollingbythedozenrvpark.com/reservations-and-rental-rates/ ('Pull-through & Back-in Sites'); no operator page or Campspot gives a site total, so the note-derived 50 is cleared",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "laundry": true,
+    "wifi": true
+   },
+   "source": "https://rollingbythedozenrvpark.com/park-amenities/ ('Wi-Fi, clean laundry, restrooms and showers')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "campspot",
+    "url": "https://www.campspot.com/book/rollingbythedozenrvpark",
+    "note": "RVs older than 20 years need photos approved before a monthly or long-term booking."
+   },
+   "source": "https://rollingbythedozenrvpark.com/ ('Book Now' -> Campspot) + /frequently-asked-questions/",
+   "method": "manual"
+  }
+ },
+ "note": "Rural RV park near Snook, 12 miles from the Texas A&M campus, with level gravel sites, covered pull-throughs (covers 45 ft long, 14-15 ft high) and a small catch-and-release fishing pond. --Claude",
+ "summary": "Operator rates (modified 2026-06-16) + Campspot quotes: $49 site (+$3 park booking fee once a stay) / covered $75 confirmed, A&M weekends $69/$95; 20/30/50-amp full hookups, showers/laundry/WiFi, Campspot booking written; note-derived count 50 cleared; Google 4.7 (40); nightly sites bookable 0-14 on sampled Tuesdays.",
+ "flags": [
+  "PRICE GATE (private) - NEAR THE LINE: base pull-through/back-in $49 a night (operator page modified 2026-06-16; Campspot site charge $49.00 on 2027-01-12 and 2027-03-09). The park's $3 'Booking Fee' is charged once a stay (2-night quote $98 + $3), so it is a reservation fee, not a nightly charge - $49 passes. A&M football weekends $69. No gateway within 40 km (Austin 125 km); not a Good Sam Park (directory gs false; military true). Google 4.7 (40) - strong, so a narrow pass is not a reviewer drop candidate on reviews.",
+  "LONG-STAY: weekly and monthly rates beside daily; monthly/long-term sites need photos of RVs over 20 years old. Nightly share sampled on Campspot: Tue 2026-12-08 none bookable, Tue 2027-01-12 6, Tue 2027-03-09 14 (of a total the park does not post). Five tests: (1) $49 passes; (2) nightly rate posted + engine - passes; (3) no minimum; (4) up to 14 sites bookable for a single night - passes (unless the park is far larger than imagery suggests); (5) no lot sales. No age rule. Busy, not long-stay in character.",
+  "SITE COUNT: stored 50 came from add-time note prose; no operator page or Campspot gives a total - cleared.",
+  "WATERFRONT not waterfront kept: the only water is the park's 'small pond on the property' (catch-and-release); Lake Somerville is well south of the park, not in view.",
+  "Phone 979-393-4774 and website https://rollingbythedozenrvpark.com/ confirmed. Pin on the park (Google point 30.50310,-96.47121) - no move."
+ ]
+}

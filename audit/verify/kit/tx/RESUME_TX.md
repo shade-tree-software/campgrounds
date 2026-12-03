@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15851. NEXT: p3-858.
+Next id 15851. NEXT: p3-859.
 
 **SESSION STOP 2026-12-03** (AWH: "pause after this batch, save everything so a new session knows where to pick up, push, and deploy"). Queue p3-779..837 applied, all committed, pushed and deployed. About 257 TX entries are still unverified, then TX leads 1-30 (audit/verify/leads/tx_leads.txt, run each via kit/tx/lead_build.sh + lead_apply.sh as kit/ut/RESUME_UT.md "HOW TO RUN A LEAD" says), then OK, AR, then every remaining state. ONE verifier at a time (AWH 2026-12-02: TX parallel exception ended).
 
@@ -124,3 +124,4 @@ Batches applied:
 - p3-855 (2026-12-03): 10 applied, drop 13562 Kindley Park (day use); 7130 lakefront->lakeview, 7252 bayfront->bayview; pins 7250 (4 km)/13561 (7.4 km)/7260; rename 13561; phones x4; websites x3; leads 36-37.
 - p3-856 (2026-12-03): 8 applied, drops 14795 Magnolia Springs ($54) + 7267 Lake Trammell + 7268 Lake Winnsboro (ruling 4); 14811 -> local; 7280 lakefront + 13564 coastal shore confirmed; phones 13564/7280; https x3.
 - p3-857 (2026-12-03): 8 applied, drops 14800 Pine Ridge (home community) + 14789 Pair of Dice + 14764 Peace Of Country (borderline $50); 7287 lakefront->lakeview; pin 7161; websites x2; leads 38-39.
+- p3-858 (2026-12-03): 8 applied, drops 7303 Rough Creek (day use) + 7302 Rosie Jones + 7300 Robert Lee (ruling 4); 14771 not->riverview; pin 13566; phones x3; websites x2; leads 40-41.
