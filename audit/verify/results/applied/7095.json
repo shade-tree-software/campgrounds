@@ -1,0 +1,84 @@
+{
+  "id": 7095,
+  "checked": "2026-12-03",
+  "sources": [
+    "https://developer.nps.gov/api/v1/campgrounds?parkCode=amis (NPS API, DEMO_KEY, read 2026-12-03 - the data behind https://www.nps.gov/amis/planyourvisit/rough-canyon-campground.htm, which renders it by JS): 'Rough Canyon Campground is generally open year-round and is in close proximity to a boat ramp ... This campground offers 4 primitive sites, each with a covered picnic table and a BBQ grill. The sites are suitable for tents or RVs. No drinking water or hookups are available. Comfort station and running water available nearby at the Ranger Station.'; reservationInfo 'All sites are first-come, first-served only.'; campsites totalSites 4, electricalHookups 0; rvAllowed 1, rvMaxLength 0 (none posted); rvInfo 'Campsites are level, graded gravel. Comfort station is a short distance, slightly uphill from campground (near boat ramp parking)'; amenities toilets 'Flush Toilets - year round', showers 'None', dumpStation 'No', potableWater 'No water'; fees 'Rough Canyon Campground Standard Site, Nightly (Regular)' $6.00 and a $3.00 pass-holder row; 'Fee is payable within 30 minutes of occupying a campsite ... self-pay fee station near the boat ramp, which accepts credit or debit cards only'; GPS 29.573629,-100.977417; phone (830) 775-7491",
+    "https://www.nps.gov/amis/planyourvisit/camping.htm (read 2026-12-03): 'There are five designated campgrounds within the park: Governors Landing, Rough Canyon, San Pedro, Spur 406, and 277 North. Sites are available on a first-come, first-served basis. There are no reservations.'; 'Campground fees range from $6 to $10 per site (50% discount with Interagency Senior Pass or Access Pass)'; 'All campgrounds have vault toilets. Only Governors Landing has running water'; 'most of the park's campsites will accommodate RVs, there are no hookups. An RV dump station with potable water is available only to those with receipts ... along the road to the Diablo East boat ramp'; 'Visitors may stay in a campground up to 14 consecutive nights with a limit of 60 nights in the park in a calendar year'",
+    "https://www.recreation.gov/api/search?q=Rough%20Canyon&fq=entity_type:campground (2026-12-03): no Rough Canyon listing; the only Amistad campground on recreation.gov is Rock Quarry Group Campground",
+    "https://www.nps.gov/amis/planyourvisit/conditions.htm (read 2026-12-03): 'the reservoir's conservation pool level of 1117 feet'; record low 1,047.15 ft on 2024-07-17; boat-ramp table: 'Rough Canyon Marina (High Water)' closed, 'Rough Canyon Marina (Low Water) $' open. The NPS alerts API answered OVER_RATE_LIMIT - alerts unread beyond the conditions page",
+    "https://www.waterdatafortexas.org/reservoirs/individual/amistad.csv (TWDB, read 2026-12-03): 2026-12-03 level 1,070.81 ft; yearly highs above 1,117 ft last in 2008-2011",
+    "Esri World_Imagery 500 m frame + USGS 3DEP (EPQS, 2026-12-03): a cleared gravel circle with four shelters at 29.57360,-100.97780 (342.3 m), 29.57329,-100.97769 (342.4 m) and 29.57338,-100.97724 (342.8 m); conservation pool 1,117 ft = 340.5 m lies ~13 m west and ~23 m south of the nearest shelters, down a slope through a belt of desert brush; the imagery's water (333.1 m, ~1,093 ft) is ~90 m south; today's water (1,070.8 ft = 326.4 m) is further out"
+  ],
+  "groups": {
+    "booking": {
+      "values": {
+        "reservable": false,
+        "fcfs": "always",
+        "max_stay_nights": 14,
+        "note": "First-come, first-served only; pay at the automated fee machine near the boat ramp (credit or debit cards only) within 30 minutes of taking a site. Park-wide limit of 60 nights a calendar year."
+      },
+      "source": "NPS API campgrounds record ('All sites are first-come, first-served only') + https://www.nps.gov/amis/planyourvisit/camping.htm ('There are no reservations'; 'up to 14 consecutive nights with a limit of 60 nights in the park'); no recreation.gov listing (search 2026-12-03), read 2026-12-03",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {
+        "nightly_low": 6,
+        "nightly_high": 6,
+        "currency": "USD",
+        "checked": "2026"
+      },
+      "source": "NPS API campgrounds record ('Rough Canyon Campground Standard Site, Nightly (Regular)' $6.00), read 2026-12-03",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {
+        "interagency_senior_access": true
+      },
+      "source": "https://www.nps.gov/amis/planyourvisit/camping.htm ('50% discount with Interagency Senior Pass or Access Pass'; the Rough Canyon fee list carries a $3.00 row), read 2026-12-03",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 0,
+        "water": false,
+        "sewer": false
+      },
+      "source": "NPS API campgrounds record ('No drinking water or hookups are available'; electricalHookups 0), read 2026-12-03",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 4
+      },
+      "source": "NPS API campgrounds record ('4 primitive sites'; totalSites 4), read 2026-12-03",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "flush_toilets": true,
+        "showers": false,
+        "potable_water": false,
+        "dump": false
+      },
+      "source": "NPS API campgrounds record (toilets 'Flush Toilets - year round' at the comfort station near the boat-ramp parking; showers 'None'; potableWater 'No water'; dumpStation 'No'), read 2026-12-03 - the park's camping page says the RV dump is along the Diablo East road and that all campgrounds have vault toilets (see flags)",
+      "method": "manual"
+    },
+    "season": {
+      "values": {
+        "year_round": true
+      },
+      "source": "NPS API campgrounds record ('Rough Canyon Campground is generally open year-round'), read 2026-12-03",
+      "method": "manual"
+    }
+  },
+  "note": "NPS Amistad National Recreation Area primitive campground at the end of Recreation Road 2, just above the Rough Canyon boat ramp and marina; level graded-gravel sites, each with a covered picnic table and grill. The comfort station with running water is a short walk uphill by the boat-ramp parking. The RV dump (with potable water, for park campers) is on the Diablo East road. --Claude",
+  "summary": "NPS API + camping page: 4 primitive first-come sites (tents or RVs, no posted length limit), $6 ($3 with Senior/Access), no hookups or drinking water, comfort station with flush toilets nearby, year-round, 14-night limit; no rec.gov listing. All derived values confirmed manual; booking max stay, discounts, season and facilities added. Lakeview stands (measured to the 1,117-ft conservation pool).",
+  "flags": [
+    "WATERFRONT (lakeview stands, measured): conservation pool 1,117 ft = 340.5 m (NPS conditions page). The four shelters sit at 342.3-342.8 m, ~2 m above full pool; the pool line is ~13 m west and ~23 m south of the nearest shelters, down a gentle slope but through a belt of desert brush, with no open apron. The lake has not stood at conservation pool since 2011 (TWDB yearly highs); today it is at 1,070.8 ft, ~16 m below the sites and well over 100 m out. No site numbers are published. A view over the cove from the cleared circle - lakeview, no upgrade.",
+    "FACILITIES CONFLICT: the NPS campground record lists 'Flush Toilets - year round' at the comfort station near the boat-ramp parking, while the park's camping page says 'All campgrounds have vault toilets' - kept flush (the record is specific to Rough Canyon).",
+    "RV FIT: no RV length posted for Rough Canyon (rvMaxLength 0 = not given); the park says 'most of the park's campsites will accommodate RVs' and the NPS record calls the sites 'suitable for tents or RVs'. Governors Landing's 28-ft limit is that campground's. Fine for a 23-ft rig.",
+    "ALERTS: the NPS alerts API was over its DEMO_KEY rate limit; the conditions page shows the Rough Canyon low-water marina ramp open and the high-water ramp closed - nothing about the campground.",
+    "WEBSITE: stored https://www.nps.gov/amis/planyourvisit/camping.htm works; the campground's own page is https://www.nps.gov/amis/planyourvisit/rough-canyon-campground.htm. Phone 830-775-7491 confirmed.",
+    "PIN: stored 29.5735,-100.9772 matches NPS GPS 29.573629,-100.977417 at the shelter circle - fine."
+  ]
+}

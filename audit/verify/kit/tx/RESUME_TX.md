@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-851.
+Next id 15850. NEXT: p3-852.
 
 **SESSION STOP 2026-12-03** (AWH: "pause after this batch, save everything so a new session knows where to pick up, push, and deploy"). Queue p3-779..837 applied, all committed, pushed and deployed. About 257 TX entries are still unverified, then TX leads 1-30 (audit/verify/leads/tx_leads.txt, run each via kit/tx/lead_build.sh + lead_apply.sh as kit/ut/RESUME_UT.md "HOW TO RUN A LEAD" says), then OK, AR, then every remaining state. ONE verifier at a time (AWH 2026-12-02: TX parallel exception ended).
 
@@ -116,3 +116,4 @@ Batches applied:
 - p3-848 (2026-12-03): 11 applied, no drops; 7098 lakeview->lakefront (26-30), 7128 lakefront->lakeview; 7205/7124 lakefront confirmed; pins 7098/7124/7020; phones x4; website 7215; rename 7128; lead 33.
 - p3-849 (2026-12-03): 11 applied, no drops; 7248 bayfront->coastal shore, 7138/7286 lakefront->lakeview, 7256 riverfront->riverview; pins 7138/7278; borrowed fees cleared 7266/7273; phones x3; websites 7266/7256; lead 34.
 - p3-850 (2026-12-03): 9 applied, drops 7326 Washington County Fairgrounds (exhibitors only) + 7340 Winters RV Park (no presence); 7163 lakefront->lakeview; 7155 lakefront confirmed; phones x5; websites 7106/7297; rename 7106; lead 35.
+- p3-851 (2026-12-03): 9 applied, drops 7272 Linden (closed since 2022) + 14767 12 Oaks ($50 + 4.2, long-stay lean); 7281 temporarily closed + lakefront->lakeview; 14768 lakeview->riverview; pins 14806/7289; phones 7255/14806; websites x4; rename 14796.

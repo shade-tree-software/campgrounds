@@ -1,0 +1,65 @@
+{
+  "id": 14796,
+  "checked": "2026-12-03",
+  "sources": [
+    "https://aokrvpark.com/ (operator; plain HTTP answers a Cloudflare 'Sorry, you have been blocked' 403, read in the headless browser under the lock with a desktop Chrome UA, 2026-12-03): 'AOK RV Park is a small, quiet, and clean RV park conveniently located on highway 346 in Flint TX ... just 5-minutes from South Tyler'; 'Our sites are all pull through which allows us to accommodate RV's of all sizes'; 'Full RV Hookups, including 30 and 50-amp electricity / Covered and Non-covered Spaces / Water / Sewage / WiFi access / Dog Areas / On-Site Laundry Facility'; 'Whether you're planning a brief stay or embarking on an extended adventure'; footer 'AOK RV Park - 10110 FM 346 W Flint TX 75762 - Call Us 903-894-8282'",
+    "https://aokrvpark.com/rates-and-amenities/ (same route, 2026-12-03), 'Daily and Weekly Rates' tab: 'Daily: $45 / Weekly: $175 / Monthly: 30 amp $450, 50 amp $475 / RV Site rental rates include water, sewer, electricity, and Wi-Fi.'",
+    "Google Maps (headless browser, 2026-12-03): 'AOK RV Park' 4.3 (58), +1 903-894-8282, 10110 FM 346, point 32.20313,-95.33623 (= the stored pin); most-relevant reviews (undated in this read): 'I am currently a tenant at this RV Park ... I've been there for going on a year'; 'The park itself is quiet and clean ... No shade ... the RVs are pretty close together'; 1*: 'This park was a nightmare'; 1*: paid, then 'got a layoff 3 days later' and 'Couldn't get any of my money back'",
+    "audit/price_research/gateways.py 32.2031,-95.3362 (2026-12-03): none within 40 km (Dallas 151 km); not in trip_data/goodsam_parks.json"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 45,
+        "nightly_high": 45,
+        "currency": "USD",
+        "checked": "2026",
+        "note": "Daily $45, weekly $175; monthly $450 (30-amp) or $475 (50-amp). Water, sewer, electricity and Wi-Fi included."
+      },
+      "source": "https://aokrvpark.com/rates-and-amenities/ ('Daily: $45 / Weekly: $175 / Monthly: 30 amp $450, 50 amp $475'), headless browser, read 2026-12-03",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "phone",
+        "note": "Book by phone (903-894-8282) or the website's contact form."
+      },
+      "source": "https://aokrvpark.com/ ('Book your stay with us today'; Contact Us + 'Call Us 903-894-8282'; no booking engine), read 2026-12-03",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 50,
+        "water": true,
+        "sewer": true
+      },
+      "source": "https://aokrvpark.com/rates-and-amenities/ ('Full RV Hookups ... including 30 and 50-amp electricity, water, and sewage connections'), read 2026-12-03",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "pull_through": true
+      },
+      "source": "https://aokrvpark.com/ ('Our sites are all pull through'), read 2026-12-03",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "laundry": true,
+        "wifi": true
+      },
+      "source": "https://aokrvpark.com/rates-and-amenities/ ('on-site laundromat', 'complimentary WiFi access'), read 2026-12-03",
+      "method": "manual"
+    }
+  },
+  "note": "Mostly long-term: a small all-pull-through RV park on FM 346 in Flint, five minutes south of Tyler, with covered and open spaces; many guests stay by the month. --Claude",
+  "summary": "Operator site (browser; curl Cloudflare 403): daily $45, weekly $175, monthly $450/$475 incl. utilities and Wi-Fi; all pull-through, 30/50A full hookups, covered spaces, laundry; phone booking. Fees confirmed; booking/hookups/sites/facilities added. Google 4.3 (58). Operator name is 'AOK RV Park'.",
+  "flags": [
+    "PRIVATE GATE (2026-12-03): $45 a night daily rate (operator rates page, utilities included) - under US$50. Not a Good Sam Park; no gateway within 40 km. Presence: own website + phone 903-894-8282; Google 4.3 (58); RV LIFE none.",
+    "LONG-STAY (keep with the 'Mostly long-term' note line; nightly share unmeasured - no engine): weekly $175 (=$25/night) and monthly $450-475 against $45 daily; a Google reviewer is 'currently a tenant ... going on a year'; another 'the RVs are pretty close together'. Test 2 passes (daily rate posted); the operator welcomes 'a brief stay'; no age rule, lot sales or seasonal closure. Two 1* reviews (a refund dispute after a prepaid stay; a family that found the park unwelcoming) - Google stays 4.3 overall.",
+    "NAME: stored 'AOK South RV Park' -> 'AOK RV Park' (operator site, footer and Google listing all say AOK RV Park; nothing names an 'AOK South').",
+    "BOT WALL: aokrvpark.com refuses plain HTTP (Cloudflare 403, wpewaf); read in the headless browser with a desktop Chrome UA under the lock.",
+    "PIN: stored 32.2031,-95.3362 equals Google's point at the park - fine."
+  ]
+}
