@@ -1,0 +1,88 @@
+{
+ "id": 7171,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://developer.nps.gov/api/v1/campgrounds?parkCode=bibe (record 'Rio Grande Village RV', the data behind https://www.nps.gov/bibe/planyourvisit/rgv_hookups.htm, page 'Last updated: February 20, 2025'; read 2026-12-03): 'Open, paved lot with grassy, tree-lined edges. Adjacent to the Rio Grande Village camp store. This campground, operated by Aramark, has the only full hook-ups in the park. 25-site RV park (full hook-ups—water, electrical, and 3-inch sewer connection). All sites are back-in only. Tents are NOT permitted.'; 'Periodically, a few sites may not be available for a 38' or longer RVs due to the size of the parking lot and orientation of the spaces.'; reservationInfo 'Please Plan Ahead: Reservations are required. You MUST call 855.765.1324 to prearrange camping at this facility.'; reservationUrl https://www.chisosmountainslodge.com/rv-park-and-campground; numberOfSitesReservable 25, numberOfSitesFirstComeFirstServe 0; rvMaxLength 38; accessRoads 'Paved Roads - All vehicles OK'; amenities 'Flush Toilets - year round', showers 'Coin-Operated - Year Round', laundry, dumpStation, campStore, potableWater 'Yes - year round', cellPhoneReception 'No', internetInfo 'Wifi available at the nearby Rio Grande Village Store'; fees 'RV camping fee' '$36 double occupancy, with a $3 per additional person charge.'; operatingHours 'Open year round. 25 campsites.'; lat/lng 29.18317,-102.96381",
+  "https://developer.nps.gov/api/v1/alerts?parkCode=bibe (2026-12-03): only a drone and a pet alert - no campground closure",
+  "https://www.chisosmountainslodge.com/lodging/rio-grande-village-rv-park/ (Aramark, read 2026-12-03; the NPS reservationUrl redirects here): 'Rio Grande Village RV Park will undergo small improvement projects in the Spring and Summer of 2026. Exact dates and details of the project are coming soon.'; 'Year-round'; 'Phone Number: 855.765.1324'; 'RV Sites are equipped with electricity, water, and sewer'; 'RV Sites 30 and 50 AMP 36 and 38 ft'; 'Cancellations/changes made less than 72 hours prior to 4:00 PM local time on arrival date will forfeit the first nights deposit.'; Book Now -> https://reservations.ahlsmsworld.com/chisos/Plan-Your-Trip/Accommodations/Rio-Grande-RV (a JS shell to plain HTTP, rates and window not read)",
+  "https://www.recreation.gov/api/search?q=Rio%20Grande%20Village&fq=entity_type:campground (2026-12-03): 234035 'Rio Grande Village' (the NPS campground) and 234014 'Rio Grande Village Group Campground' - no listing for the RV park",
+  "Esri World_Imagery 800 m square around 29.18300,-102.96430 (2026-12-03): the paved RV lot lies along the loop road west of the store; the Rio Grande is ~100 m south-west beyond a continuous riparian tree belt"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 36,
+    "nightly_high": 36,
+    "currency": "USD",
+    "checked": "2026",
+    "extra_person": {
+     "included": 2,
+     "amount": 3,
+     "per": "night"
+    },
+    "note": "$36 for two people, $3 a night for each additional person. Park entrance fee is separate."
+   },
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=bibe ('RV camping fee' '$36 double occupancy, with a $3 per additional person charge.'), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://www.chisosmountainslodge.com/lodging/rio-grande-village-rv-park/ ('RV Sites are equipped with electricity, water, and sewer'; '30 and 50 AMP') + https://developer.nps.gov/api/v1/campgrounds?parkCode=bibe ('full hook-ups—water, electrical, and 3-inch sewer connection'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 25,
+    "max_rig_ft": 38,
+    "pull_through": false
+   },
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=bibe ('25-site RV park'; 'All sites are back-in only'; rvMaxLength 38) + https://www.chisosmountainslodge.com/lodging/rio-grande-village-rv-park/ ('RV Sites ... 36 and 38 ft'), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "showers": true,
+    "laundry": true,
+    "dump": true,
+    "potable_water": true,
+    "camp_store": true
+   },
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=bibe (amenities: 'Flush Toilets - year round', 'Coin-Operated - Year Round' showers, laundry, dumpStation, campStore, potableWater 'Yes - year round'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://reservations.ahlsmsworld.com/chisos/Plan-Your-Trip/Accommodations/Rio-Grande-RV",
+    "fcfs": "never",
+    "note": "Booked through the park concessioner, Aramark (Chisos Mountains Lodge reservations), online or by phone; not on recreation.gov. Reservations are required. A change or cancellation less than 72 hours before 4 pm on the arrival date forfeits the first night's deposit."
+   },
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=bibe ('Reservations are required. You MUST call 855.765.1324 to prearrange camping at this facility.'; numberOfSitesFirstComeFirstServe 0) + https://www.chisosmountainslodge.com/lodging/rio-grande-village-rv-park/ (Book Now -> reservations.ahlsmsworld.com; 'Cancellations/changes made less than 72 hours prior to 4:00 PM local time on arrival date will forfeit the first nights deposit.') + recreation.gov search (no RV-park listing), read 2026-12-03",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=bibe ('Open year round. 25 campsites.') + https://www.chisosmountainslodge.com/lodging/rio-grande-village-rv-park/ ('Year-round'), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "In Big Bend National Park's Rio Grande Village area (south-east corner of the park), on an open paved lot with grassy, tree-lined edges beside the camp store; the only full-hookup campground in the park, run by the concessioner Aramark. Back-in sites for RVs only, no tents; a few sites may not take rigs of 38 ft or more. No cell service (Wi-Fi at the store). Very hot April through September. --Claude",
+ "summary": "NPS API + Aramark page 2026-12-03: 25 back-in full-hookup sites (30/50 A), RVs to 38 ft, $36 for 2 + $3 each extra, reservations required through Aramark (not rec.gov), year-round; flush toilets, coin showers, laundry, dump, store. Fees confirmed (+checked 2026); hookups/sites (+max 38)/facilities sourced; booking +operator platform/url, fcfs never; season +year_round; note rewritten. Phone -> 855-765-1324 suggested.",
+ "flags": [
+  "BOOKING / POLICY ROW: the inherited federal row gives platform recreation.gov and a 180-day window - wrong here: the RV park is not on recreation.gov (search finds only 234035 Rio Grande Village and 234014 the group campground) and books through Aramark (written: platform operator + url). The Aramark booking window was not readable (the reservations.ahlsmsworld.com page is a JS shell to plain HTTP), so the inherited 180-day window still shows - reviewer may want policy_ref none or a stated window.",
+  "DISCOUNTS: the inherited interagency Senior/Access discount is not mentioned by the NPS or Aramark pages for this concession RV park - likely does not apply (concessioner rate); left inherited, reviewer call.",
+  "PHONE: stored 432-477-2251 is the park headquarters line; the RV park's own reservation number is 855-765-1324 (NPS 'You MUST call 855.765.1324'; Aramark 'Phone Number: 855.765.1324'). Suggest 432-477-2251 -> 855-765-1324.",
+  "WEBSITE: keep both stored links (NPS rgv_hookups.htm; Aramark /lodging/rio-grande-village-rv-park/, which the NPS reservation URL redirects to).",
+  "STATUS: Aramark's 'small improvement projects in the Spring and Summer of 2026. Exact dates and details of the project are coming soon' - no dated closure found; status left open.",
+  "RIG LENGTH: NPS rvMaxLength 38 ft and 'a few sites may not be available for a 38' or longer RVs' - a 23-ft rig fits.",
+  "WATERFRONT: 'not waterfront' confirmed - the Rio Grande is ~100 m south-west behind a continuous riparian tree belt. PIN: stored 29.18300,-102.96430 is at the west end of the RV lot (NPS point 29.18317,-102.96381, ~50 m) - no move."
+ ]
+}
