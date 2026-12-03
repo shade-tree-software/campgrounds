@@ -1,0 +1,82 @@
+{
+ "id": 7158,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/258851 (facility 'Pine Springs Campground', read 2026-12-03): 'The Pine Springs RV campground is not a traditional campground. Be aware, this is a paved parking lot. The area shares a popular and busy trailhead accessing four major trails.'; 'The campground features 35 sites total with 20 tent, 13 RV and 2 group sites available by reservation.'; 'Tent sites are hike-in only (38’ – 277’ from parking) and cannot accommodate RV parking'; 'RV sites are paved but very basic'; 'No shower facilities, hookups or dump stations.'; 'No open fires (this includes portable propane fire rings and charcoal)'; 'The campground is open year-round and is busiest, March-May and September-November.'; 'High winds with over 50 mph gusts are common'; notices: 'A separate park entrance fee of $10 per person (16 and older) is required for all visitors not covered by an Interagency annual or lifetime pass', 'Quiet hours are from 8:00 PM to 8:00 AM. No generators, during quiet hours.', 'If you reserve a site that is not designed for your RV or Tent, you may be asked to leave, without refund.'; facility_phone '915-828-3251'; rules groupReservationWindow 6 Months",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:258851 (catalog, 2026-12-03): 13 'RV NONELECTRIC' sites 21-33 - 26, 27, 28, 29, 30 'Pull-through' with Max Vehicle Length 50 (RV/Trailer/Fifth Wheel); 21-24 22 ft, 25 20 ft, 31-32 21 ft, 33 20 ft (24 and 31-33 list no Trailer or no RV); 20 'TENT ONLY NONELECTRIC', 2 group tent; Water Hookup 'No' everywhere",
+  "https://www.recreation.gov/api/camps/campgrounds/258851/rates (2026-12-03): 2026, 2027 and 2028 'RV Camping Loop' $20, 'Tent Camping Loop' $20, 'Group Tent Camping' $60",
+  "https://www.recreation.gov/api/camps/availability/campground/258851/month (read 2026-12-03): May 2027 'Available'/'Reserved'; June 2027 'Available' through 06-02 then 'Open'; July 2027 'NYR' - a rolling ~6-month window",
+  "https://developer.nps.gov/api/v1/campgrounds?parkCode=gumo (DEMO_KEY, 2026-12-03): Pine Springs 'All campsites in the Pine Springs Campground are reservable through recreation.gov. Individual campsite cost is $20 per night, per site; $10 for Senior and Access passholders'; RV Sites fee text 'RV sites can accommodate RVs up to 40 feet in length'; accessibility rvMaxLength 50, trailerMaxLength 50, 'Paved Roads - All vehicles OK'; amenities 'Flush Toilets - year round', 'Vault Toilets - year round', potableWater 'Yes - year round', showers 'None', dumpStation 'No'; operating hours 'open year round, 24 hours a day'; phone 9158283251; alerts: none for the campground",
+  "https://www.nps.gov/gumo/planyourvisit/pine_springs_campground.htm (plain HTTP 2026-12-03): page body is a JS shell; phone 915-828-3251 visible",
+  "Esri World_Imagery around 31.8962,-104.8270 with the rec.gov site points (2026-12-03): RV sites 21-33 on the paved lot at ~31.8964,-104.8276, tent sites 1-20 south-east along footpaths"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 20,
+    "nightly_high": 20,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "$20 a site a night ($10 with a Senior or Access pass), 2026-2028. The park entrance fee is $10 a person 16 and older on top, unless covered by an interagency pass."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/258851/rates ('RV Camping Loop' 20, 2026-2028) + NPS API ('$10 for Senior and Access passholders') + rec.gov notice ('park entrance fee of $10 per person (16 and older)'), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/258851 ('No shower facilities, hookups or dump stations.'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 35,
+    "max_rig_ft": 50,
+    "pull_through": true,
+    "note": "13 RV sites on a paved lot shared with a busy trailhead, 20 hike-in tent sites and 2 group tent sites. Only the five pull-throughs 26-30 (50 ft) take a 23-ft rig; the other RV sites post 20-22 ft."
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:258851 (26-30 'Pull-through', Max Vehicle Length 50; 21-25, 31-33 20-22) + facility text ('35 sites total with 20 tent, 13 RV and 2 group sites'), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "vault_toilets": true,
+    "potable_water": true,
+    "showers": false,
+    "dump": false
+   },
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=gumo (Pine Springs amenities: 'Flush Toilets - year round', 'Vault Toilets - year round', potableWater 'Yes - year round', showers 'None', dumpStation 'No'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/258851",
+    "window_opens_days": 182,
+    "note": "Every site is reserved on recreation.gov on a rolling six-month window (open through 2027-06-02 on 2026-12-03). Book an RV site that fits the rig: the park may turn away a rig on the wrong site without refund. No generators 8 pm-8 am."
+   },
+   "source": "https://www.recreation.gov/api/camps/availability/campground/258851/month (June 2027 'Available' to 06-02, July 'NYR', read 2026-12-03) + NPS API ('All campsites in the Pine Springs Campground are reservable through recreation.gov') + rec.gov notices",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=gumo ('The Pine Springs Campground is open year round, 24 hours a day.') + rec.gov ('The campground is open year-round'), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "National Park Service campground at the mouth of Pine Springs Canyon beside the visitor center, just off US 62/180 at 5,730 ft. The RV sites are spaces on a paved parking lot shared with the busy Guadalupe Peak trailhead; the tent sites are a short walk in. No fires of any kind (stoves only). Gusts over 50 mph are common. --Claude",
+ "summary": "rec.gov + NPS API 2026-12-03: 35 sites (13 RV on a paved trailhead lot, 20 hike-in tent, 2 group), $20 ($10 Senior/Access), 2026-2028; only pull-throughs 26-30 (50 ft) fit a 23-ft rig, the other RV sites 20-22 ft; no hookups/showers/dump, flush + vault toilets, water; rolling ~6-month rec.gov window; open year-round. Fees confirmed (+checked 2027, entrance in note); hookups/sites (+pull-through)/facilities/booking (+182 d)/season sourced; note rewritten. Phone empty -> 915-828-3251; pin ~510 m -> RV lot.",
+ "flags": [
+  "RIG LENGTH: NPS posts 'RV sites can accommodate RVs up to 40 feet' and accessibility rvMaxLength/trailerMaxLength 50; rec.gov catalog gives 50 ft only on pull-throughs 26-30, 20-22 ft on 21-25 and 31-33. Five RV sites fit a 23-ft motorhome - passes (one fitting site keeps an entry); the sites.note names them.",
+  "PHONE: empty -> 915-828-3251 (rec.gov facility_phone and the NPS campground contact).",
+  "PIN: stored 31.8948,-104.8226 is ~510 m south-east of the RV lot (near the entrance road / visitor-center side); move to the RV lot 31.89645,-104.82760 (centroid of rec.gov points 21-33, on the paved lot in Esri imagery). Elevation there ~1,747 m per the facility's 5,730 ft.",
+  "WINDOW: written 182 days from the rec.gov calendar (bookable through 2027-06-02 on 2026-12-03); the rule fields carry only a 6-month group window."
+ ]
+}

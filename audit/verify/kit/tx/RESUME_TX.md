@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-838.
+Next id 15850. NEXT: p3-839.
 
 **SESSION STOP 2026-12-03** (AWH: "pause after this batch, save everything so a new session knows where to pick up, push, and deploy"). Queue p3-779..837 applied, all committed, pushed and deployed. About 257 TX entries are still unverified, then TX leads 1-30 (audit/verify/leads/tx_leads.txt, run each via kit/tx/lead_build.sh + lead_apply.sh as kit/ut/RESUME_UT.md "HOW TO RUN A LEAD" says), then OK, AR, then every remaining state. ONE verifier at a time (AWH 2026-12-02: TX parallel exception ended).
 
@@ -103,3 +103,4 @@ Batches applied:
 - p3-835 (2026-12-02): 10 applied, drop 7624 Lazy G; 7634 temporarily closed; 7269/7142 -> lakeview, 7633 pond->not; pin 7142; phones; Log Cabin spam domain removed; lead 29.
 - p3-836 (2026-12-02): 9 applied, drops 7657 Magnolia Blossom, 7659 Magnolia on the Trinity; 7648 pond->not, 7064 -> lakeview; pins 7064/7656; phones; rename 7665; lead 30.
 - p3-837 (2026-12-03): 10 applied, drop 7693 Padre Palms (monthly only); 7150 -> lakeview, 7669 -> riverview, 7675 -> not; pin 7068; phones; links. SESSION STOP (AWH: pause, save, push, deploy).
+- p3-838 (2026-12-03): 8 applied, drops 7699 Parkside (Google 3.8) + 7711 Pomarosa (Google 3.9) + 7700 Peanut's (presence); 7160 lakefront->lakeview, 7709 pond->coastal shore; pins 7158/7160; phones 7156/7158; website 7710.
