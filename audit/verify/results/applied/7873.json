@@ -1,0 +1,51 @@
+{
+ "id": 7873,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://tradersvillage.com/houston/rv-park/ (Sucuri JS challenge to plain curl; read in the headless browser, desktop Chrome UA, under the lock, 2026-12-03): 'All pads are concrete and level, big rig friendly. Park amenities include modern laundry, recreation hall, ATM, propane, pool, restrooms & showers ... open year round.'; 'FREE ELECTRICITY & WATER FREE INTERNET'; 'Full Hookups / 50 AMP Service at Most Sites / Dump Stations / Pads Paved & Level, many Pull-Thru / Any length vehicle allowed / Clean Restrooms & Showers / ... / Laundry / 287 Full Hookups'; 'SPACE TYPE DOUBLE WIDTH PULL-THRU SPACE SIZE 32 FEET 72 FEET DAILY RATE $49.95 $49.95 WEEKLY RATE $300.00 $300.00'; 'RESERVE YOUR SPOT NOW' -> https://www.campspot.com/book/tradersvillagehouston",
+  "https://www.campspot.com/book/tradersvillagehouston (campspot.py through the headless browser, under the lock, 2026-12-03): one night 2027-01-12, 2 adults: BACK IN RV SITE $51.95 free 15/15 (max 72 ft); DOUBLE WIDTH RV SITE $51.95 free 23/23 (max 33 ft); PULL-THROUGH RV SITE $51.95 free 100/100 (max 72 ft) - the API's averagePricePerNight, i.e. the $49.95 site plus the park's $2 reservation surcharge (read 2026-10-13)",
+  "Google Maps (headless browser, under the lock, 2026-12-03): the RV park has no listing of its own; Google folds it into 'Traders Village Houston' (flea market / RV park), 4.4 stars (11,992 reviews), (281) 890-5500, 7979 N Eldridge Pkwy - a rating shared with the flea market",
+  "Esri World_Imagery export centred on the stored pin 29.89509,-95.60652, 900 m frame (2026-12-03): treed RV rows north of the market halls, west of N Eldridge Pkwy; the pin is at their SE corner on Eldridge; only a drainage channel nearby",
+  "audit/price_research/gateways.py 29.89509,-95.60652: Houston (metro, 27 km); trips.campground_references(7873) = []"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 49.95, "nightly_high": 49.95, "currency": "USD", "reservation_fee": 2, "checked": "2026", "note": "Double-width and pull-through spaces $49.95 a day, $300 a week; electricity, water and internet included. Campspot adds the park's $2 reservation surcharge ($51.95 for one night, 2027-01-12, read 2026-12-03)."},
+   "source": "https://tradersvillage.com/houston/rv-park/ ('DAILY RATE $49.95 $49.95 WEEKLY RATE $300.00 $300.00') + campspot.com/book/tradersvillagehouston ($51.95 incl. the $2 surcharge, 2027-01-12), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://tradersvillage.com/houston/rv-park/ ('Full Hookups'; '50 AMP Service at Most Sites'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 287, "max_rig_ft": 72, "pull_through": true},
+   "source": "https://tradersvillage.com/houston/rv-park/ ('287 Full Hookups'; 'PULL-THRU ... 72 FEET'; 'many Pull-Thru') + Campspot (BACK IN and PULL-THROUGH 'max 72 ft'), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": true, "dump": true},
+   "source": "https://tradersvillage.com/houston/rv-park/ ('Clean Restrooms & Showers'; 'Laundry'; 'FREE INTERNET'; 'Dump Stations'), read 2026-12-03",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://tradersvillage.com/houston/rv-park/ ('Our Houston RV Park ... is open year round'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/book/tradersvillagehouston"},
+   "source": "https://tradersvillage.com/houston/rv-park/ ('RESERVE YOUR SPOT NOW' -> campspot.com/book/tradersvillagehouston; engine answered 2026-12-03)",
+   "method": "manual"
+  }
+ },
+ "summary": "Confirmed $49.95 a day (operator page, Campspot $51.95 with the $2 surcharge for 2027-01-12), 287 full-hookup sites (50 amp at most), pull-throughs to 72 ft, showers, laundry, internet, dump, open year round, Campspot booking. Note unchanged.",
+ "flags": [
+  "PRIVATE GATE (2026-12-03): $49.95 a night posted (the $2 Campspot surcharge is once per stay) - under US$50 by 5 cents; also within 27 km of the Houston metro gateway, so it passes either way. No family stays. Presence: operator page + Campspot engine. Google has no RV-park listing of its own: its 'Traders Village Houston' 4.4 (11,992 reviews) is shared with the flea market, so it is not the park's own rating; RV LIFE 4*/$$.",
+  "LONG-STAY (keep): Campspot sells 138 of the 287 sites by the night (15 back-in, 23 double-width, 100 pull-through), every one free on 2027-01-12 - about 48% nightly at least; daily and weekly rates posted, no monthly or seasonal wording, no age rule.",
+  "WEBSITE: stored field carries two lines (operator page + campspot.com/park/traders-village-houston-rv-park); the operator page's own engine link is campspot.com/book/tradersvillagehouston - suggest the operator page alone in website (the engine is now in booking.url).",
+  "PIN: stored 29.89509,-95.60652 sits at the SE corner of the RV rows on N Eldridge Pkwy; the rows' centre is ~200 m W (about 29.8956,-95.6086). Under 250 m - optional move.",
+  "WATERFRONT: 'not waterfront' stands (only a concrete drainage channel nearby)."
+ ]
+}

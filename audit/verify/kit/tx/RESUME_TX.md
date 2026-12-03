@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-845.
+Next id 15850. NEXT: p3-846.
 
 **SESSION STOP 2026-12-03** (AWH: "pause after this batch, save everything so a new session knows where to pick up, push, and deploy"). Queue p3-779..837 applied, all committed, pushed and deployed. About 257 TX entries are still unverified, then TX leads 1-30 (audit/verify/leads/tx_leads.txt, run each via kit/tx/lead_build.sh + lead_apply.sh as kit/ut/RESUME_UT.md "HOW TO RUN A LEAD" says), then OK, AR, then every remaining state. ONE verifier at a time (AWH 2026-12-02: TX parallel exception ended).
 
@@ -110,3 +110,4 @@ Batches applied:
 - p3-842 (2026-12-03): 9 applied, drops 7790 Shady Oaks (Google 3.6) + 7808 South Bell (7-night min); 7796 bayfront->bayview, 7806 pond->not; 7179 lakeview confirmed; phones x3; website 7804; rename 14775.
 - p3-843 (2026-12-03): 10 applied, drop 7315 Stephenville City Park (decommissioned); 7312/7180 lakefront confirmed; 7313 evidence corrected (riverview lead); phones x3; websites 7312/7814; lead 31.
 - p3-844 (2026-12-03): 9 applied, drops 7834 Sunset + 7838 Terrell (mostly long-term, no rate); 7841 pond->not + rename; 7840 wrong-park website removed; phones x3; Campspot links 7832/7833; lead 32.
+- p3-845 (2026-12-03): 9 applied, drops 7889 Unhitched Dickinson ($60) + 7882 Tumbleweed Ranch (no rate, paused); 7880/7887 pond->not; renames 14780/7873; phones 7862/7874; websites x4.
