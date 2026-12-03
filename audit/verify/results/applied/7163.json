@@ -1,0 +1,78 @@
+{
+ "id": 7163,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233595 (PRESTON BEND, read 2026-12-03): 'This small but popular campground offers 22 campsites with electrical and water hookups, and 12 basic sites without hookups. Other amenities include flush and vault toilets, showers and drinking water. A dump station, boat ramp and dock are located on-site.'; 'For facility specific information, please call (903) 465-4990.'; facility phone 903-786-8408; notices 'Entrance gates are open from 6 a.m.-10 p.m.' and 'Park Closes during the off season months from October 1 to March 31.'; rules maxStay 14 nights; amenities Boat Ramp, Dump Station, Entrance Station, Flush Toilets, Pit Toilets, Showers",
+  "https://www.recreation.gov/api/camps/campgrounds/233595/rates (read 2026-12-03): Peak Season 2026-04-01 to 2026-09-29 and 2027-04-01 to 2027-09-29 - 'PeakSTANDARD ELECTRIC' $28, the 50-amp template $30, 'PeakTENT ONLY NONELECTRIC' $20 (two further unnamed electric templates at $15/$16)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233595 (catalog, read 2026-12-03): 34 sites - 23 STANDARD ELECTRIC (12-34; 13-19 and 29-34 30-amp at $28, 20-28 50-amp at $30; equipment RV/Tent/Trailer, site 12 Tent/Trailer) with water; 11 TENT ONLY NONELECTRIC (01-11) $20; Max Vehicle Length 20-70 ft (electric sites 15, 16, 17 are 20 ft; the rest 30-65); per-site lat/lng",
+  "https://www.waterdatafortexas.org/reservoirs/individual/texoma (TWDB, read 2026-12-03): 'Lake Texoma: 100.0% full as of 2026-12-03'; conservation pool elevation 617.00 ft NGVD29",
+  "Esri World_Imagery 300 m frame with the rec.gov site points + USGS 3DEP (EPQS, ft NAVD88), 2026-12-03: lidar water surface 618.4 ft; site 23 639.4, 24 637.4, 25 634.6, 26 635.2 (sandy bank below at 629.9 / 623.1); site 32 630.3 (water 37 m away); 33 639.3 (water ~32 m); 34 639.3 (water ~25 m)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 28,
+    "nightly_high": 30,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "30-amp electric/water sites $28, 50-amp $30; tent-only sites $20. Same in the 2027 table."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233595/rates + catalog price_range per site (12-19, 29-34 $28; 20-28 $30), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233595 (Electricity Hookup 30/50, Water Hookup Y) + facility description ('electrical and water hookups'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 34,
+    "max_rig_ft": 65
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233595 (34 sites; electric sites up to 65 ft), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "vault_toilets": true,
+    "showers": true,
+    "dump": true,
+    "potable_water": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233595 ('flush and vault toilets, showers and drinking water. A dump station ... on-site'), read 2026-12-03",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "04-01",
+    "closes": "09-30"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233595 (notice 'Park Closes during the off season months from October 1 to March 31.'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "max_stay_nights": 14,
+    "note": "Entrance gates are open 6 a.m. to 10 p.m."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233595 (bookable; maxStay 14; gate notice), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers campground on the Texas side of Lake Texoma near Pottsboro, on the Preston Peninsula: electric sites 12-19 lie in woods by the entrance, 20-28 on the east point and 29-34 on the boat-ramp point, on bluffs above the lake; the tent sites take the west point. Boat ramp and dock on site. Electric sites 15-17 take only 20 ft. --Claude",
+ "summary": "rec.gov: 34 sites (23 electric 30/50A with water, 11 tent-only), $28 (30A) / $30 (50A), showers, flush+vault, dump, drinking water, Apr 1 - Sep 30, 14-night max, gates 6-10. Fees 15-28 -> 28-30; max 65 ft added; other derived values confirmed manual. Waterfront lead: lakefront -> lakeview (RV pads 4-6.5 m above the water). Phone empty -> 903-465-4990.",
+ "flags": [
+  "WATERFRONT LEAD (stored lakefront, no --AWH): recommend lakeview. Lake Texoma conservation pool 617.00 ft NGVD29 (TWDB; lake 100% full on 2026-12-03); lidar water surface 618.4 ft. East point: sites 23-26 (e.g. 23 at 33.87573,-96.64249) are 634.6-639.4 ft, 5-6.5 m above pool, above a sandy bank 25-40 m from the water - views. Boat-ramp point: 33 (33.87436,-96.64309) and 34 (33.87462,-96.64285) are 639.3 ft, ~6.5 m above the water 25-32 m away - bluff views; 32 (33.87408,-96.64340) is 630.3 ft, ~3.6-4 m above the water ~37 m away over open ground - the only borderline pad, and under the Corps-lake precedent (pads 4-6 m above = a view) still not on-water. The lakefront-capable shore at the west point holds tent-only sites 01-10, which earn nothing. The stored evidence ('pads ... within a pad-depth of the shoreline') did not check pad height.",
+  "PHONE: empty -> (903) 465-4990 (rec.gov 'For facility specific information, please call (903) 465-4990' - Lake Texoma office); the rec.gov facility phone 903-786-8408 is the campground gatehouse.",
+  "FEES: stored 15-28 took the $15/$16 unnamed electric templates (discount tiers) as the base; per-site prices are $28 (30A) and $30 (50A).",
+  "CRITERIA: electric sites 15, 16, 17 post a 20-ft max - a 23-ft rig fits the other 20 electric sites (30-65 ft).",
+  "PIN: stored 33.87700,-96.64400 is at the entrance by site 19, ~160 m from the centroid of the electric sites (~33.8757,-96.6432) - within 250 m, fine."
+ ]
+}
