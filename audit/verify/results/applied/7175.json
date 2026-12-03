@@ -1,0 +1,58 @@
+{
+ "id": 7175,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233617 (read 2026-12-02): 'SANDERS COVE', phone 903-732-4955; 'This year-round campground offers 85 sites with electric hookups. Amenities include flush and pit toilets, showers, drinking water, a dump station and boat ramp.'; 'Sanders Cove Campground is on the banks of Pat Mayse Lake in the Red River Basin in Lamar County, Texas.'; notices 'This area was a military artillery range in the 1940s; Report any ordinance to the park rangers or 911 if found.', 'Entrance gate opens at 6 a.m. and closes at 10 p.m.; vehicles may leave at any time but cannot enter until the following morning'; facility point 33.84083,-95.53417",
+  "https://www.recreation.gov/api/camps/campgrounds/233617/rates (read 2026-12-02): every season 2026-01-01 through 2028 - 'STANDARD ELECTRIC' $20, the 'STANDARD ELECTRICu22' tier $24 (sites B004-B013, per https://www.recreation.gov/api/camps/campsites/68116 fee template 'PeakSTANDARD ELECTRICu22'), 'STANDARD NONELECTRIC' and 'TENT ONLY NONELECTRIC' $16, shelter $50, group shelter $100",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233617 (catx.py, read 2026-12-02): 90 units - 82 STANDARD ELECTRIC + 1 RV ELECTRIC reservable (RV/Tent/Trailer) + A007 STANDARD ELECTRIC not reservable, 3 TENT ONLY NONELECTRIC (A001-A003), 1 STANDARD NONELECTRIC (A004, Tent only), 2 group shelter units; Electricity Hookup 50 on 10 (B004-B013), 30 on 76; Water Hookup Y on 86, no sewer; 87 back-in, 1 pull-through; 'Proximity to Water: Lakefront' only on 'Group Camp' and 'Uncle Jesse Shelter'; site centroid 33.84068,-95.54080",
+  "https://www.waterdatafortexas.org/reservoirs/individual/pat-mayse (2026-12-02): 'Conservation pool elevation 451.00 ft above NGVD29' (137.46 m); most recent 2026-12-02 19:00 447.92 ft; 'Pat Mayse Lake: 85.4% full as of 2026-12-02'",
+  "Esri World_Imagery with the rec.gov site points (400 m and 120 m half-width, 2026-12-02): loops A, B, C on wooded points; A001-A004 (tent sites) on an open grass strip 9-13 m from the shoreline west of the A loop road; A005 and A006 (25-ft electric) in tree clumps 8-15 m from the shore; the rest of A, all of B and C under pine/hardwood canopy behind the loop roads; stored pin 33.8407,-95.5407 is on the site centroid",
+  "USGS 3DEP via epqs.nationalmap.gov (2026-12-02): A001-A006 and transects 50 m west all return the hydro-flattened 140.37 m (460.5 ft) water surface of the lidar flight - those sites are within ~2.9 m of the 137.46 m conservation pool; C029 144.78 m -> 140.37 at 40 m; C030 144.65 -> 140.37 at 50 m"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 20,
+    "nightly_high": 24,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Water and 30-amp electric sites $20 a night; 50-amp sites (B004-B013) $24; non-electric tent sites $16. One rate all year, 2026-2028. recreation.gov rate table, read 2026-12-02."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233617/rates ('STANDARD ELECTRIC' 20; 'STANDARD ELECTRICu22' 24 on B004-B013; nonelectric 16), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233617 (Electricity Hookup 50 on B004-B013; Water Hookup Y on 86 sites; no sewer attribute), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 85, "pull_through": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233617 ('85 sites with electric hookups') + catalog (1 Pull-Through), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "vault_toilets": true, "showers": true, "potable_water": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233617 ('flush and pit toilets, showers, drinking water, a dump station and boat ramp'), read 2026-12-02",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233617 ('This year-round campground offers 85 sites'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov"},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233617 (87 of 88 camping units reservable; A007 walk-up), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers park on the south shore of Pat Mayse Lake near Powderly, with three loops among pines and hardwoods and a boat ramp. The entrance gate is shut 10 p.m. to 6 a.m. (no entry overnight). The area was an artillery range in the 1940s: report any ordnance to the rangers. --Claude",
+ "summary": "rec.gov 2026-12-02: $20 30-A W/E, $24 50-A (B004-B013), year-round, 85 electric sites, 1 pull-through, flush+pit toilets, showers, dump. Fees 12-20 -> 20-24 (the 12 had no current tier). Phone empty -> 903-732-4955. Pin on centroid. Not waterfront kept; lakeview/lakefront lead on A005-A006.",
+ "flags": [
+  "PHONE: stored empty -> 903-732-4955 (rec.gov facility phone).",
+  "FEES: stored nightly_low 12 matches no current rec.gov tier (cheapest RV site $20; tent sites $16) - now 20-24.",
+  "WATERFRONT LEAD (not applied; stored not waterfront kept): the A loop's west edge is outside its loop road on an open grass strip at the shore. A001-A004 there are 9-13 m from the waterline but are tent-only (Tent equipment only, Max Vehicle Length 0). A005 (33.839226,-95.542108) and A006 (33.838606,-95.542017), STANDARD ELECTRIC, reservable nightly at $20, Max Vehicle Length 25 ft (a 23-ft rig fits), sit in tree clumps 8-15 m from the shoreline with no road between; 3DEP puts both inside the lidar's flattened 140.37 m water surface, i.e. within ~2.9 m of the 451-ft (137.46 m) conservation pool. Canopy over the pads keeps it from a confirmed on-water call; at least lakeview for A005/A006 - reviewer may upgrade with those two sites named. Stored evidence ('pads under dense canopy ... default down') holds for the rest of A, B and C.",
+  "Stored facility point on rec.gov (33.84083,-95.53417) is the entrance ~600 m E; the stored pin is already on the site centroid."
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": 7176,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232699 (read 2026-12-02): 'SANDY CREEK', phone '1 (877) 444-6777' (the national recreation.gov line); 'Sandy Creek Park is open year-round and offers numerous campsites, 71 of which have water and electric hookups. A group day-use picnic shelter is also available. Flush and pit toilets, showers and a dump station are provided.'; 'Sandy Creek Park is located on the southeast side of B.A. Steinhagen Lake between the towns of Woodville and Jasper'; notices 'Each campsite is limited to two (2) camping structures ... Two trailers (any wheeled unit) on one site are not allowed. Maximum site occupancy is limited to eight (8) persons ... Camping is permitted at designated sites only and is limited to 14 days within a 30-day period. Two (2) vehicles only ...', 'There are NO sewer hook-ups in the park, only a dump station.', 'Park gates close nightly; campers may exit but vehicles cannot be driven into the park until morning', 'Off-road vehicles are not permitted, including golfcarts ...', '30 Amp sites are for 30 Amp campers ONLY! 50 Amp sites are for 30 and 50 Amp Campers.'; facility point 30.80833,-94.15833",
+  "https://www.recreation.gov/api/camps/campgrounds/232699/rates (read 2026-12-02): one Peak season per calendar year, 2026 and 2027 identical - 'STANDARD ELECTRIC' $18, 'STANDARD ELECTRICu18' $20 (the 50-amp sites, e.g. https://www.recreation.gov/api/camps/campsites/72925 site 11 and 72061 site 17 'PeakSTANDARD ELECTRICu18'), 'STANDARD NONELECTRIC' $10, overnight shelter electric $30, group shelter $45",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232699 (catx.py, read 2026-12-02): 73 units - 62 STANDARD ELECTRIC, 2 OVERNIGHT SHELTER ELECTRIC, 2 GROUP STANDARD ELECTRIC, 6 TENT ONLY NONELECTRIC, 1 day-use group shelter; Electricity Hookup 50 on 32, 30 on 34; Water Y on 67; 11 Pull-Through; all reservable; 'Proximity to Water: Lakefront' only on site 24",
+  "https://www.waterdatafortexas.org/reservoirs/individual/b-a-steinhagen (2026-12-02): 'Conservation pool elevation 83.00' ft NGVD29; most recent 2026-12-02 19:00 82.71 ft; '96.3% full'",
+  "Esri World_Imagery with the rec.gov site points (1100, 350 and 180 m half-width frames, 2026-12-02): sites in three groups along one park road on the lake's SE shore - 26-67 and 79 on a wooded point to the SW (the largest group, ~30.8203,-94.1705), 01-24 strung along the shoreline road to the NE, 68-77 on a point across a cove to the north; the stored pin 30.8241,-94.1651 is in open lake water (the arithmetic mean of the three groups); west-row sites 36-51 sit under continuous canopy 30-40 m from the shore; 20 and 21 at a point with a dock ~21-24 m from the water under partial canopy; site 24 (tagged Lakefront) under trees by the shore road"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 18,
+    "nightly_high": 20,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Water and 30-amp electric sites $18 a night, 50-amp sites $20; tent-only sites $10; electric overnight shelters $30. One rate all year, 2026 and 2027. recreation.gov rate table, read 2026-12-02."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232699/rates ('STANDARD ELECTRIC' 18; 'STANDARD ELECTRICu18' 20 on the 50-amp sites; nonelectric 10), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232699 (notice 'There are NO sewer hook-ups in the park, only a dump station.'; '71 of which have water and electric hookups') + catalog (Electricity Hookup 50 on 32 sites), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 72, "pull_through": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:232699 (72 overnight units: 62 standard electric, 2 electric shelters, 2 group electric, 6 tent-only; 11 Pull-Through), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "vault_toilets": true, "showers": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232699 ('Flush and pit toilets, showers and a dump station are provided.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232699 ('Sandy Creek Park is open year-round'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232699 (every site reservable; 'limited to 14 days within a 30-day period'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers park on the southeast shore of B.A. Steinhagen Lake between Jasper and Woodville, under East Texas pines and hardwoods, with boat ramps and fishing docks; paddling trails nearby. Sites spread along one park road in three groups: the largest on a point to the southwest, others along the shore road and on a point across a cove. 30-amp sites are for 30-amp rigs only. Gates close nightly (no entry until morning). --Claude",
+ "summary": "rec.gov 2026-12-02: $18 30-A / $20 50-A W/E (2026-27), tent $10; year-round; 72 overnight units, 11 pull-throughs; no sewer (notice) -> sewer false; flush+pit, showers, dump; 14-day limit confirmed. Fees 18 -> 18-20. Pin sat in the lake (mean of three site groups) -> 30.8203,-94.1705. Not waterfront kept (canopy).",
+ "flags": [
+  "PIN: stored 30.8241,-94.1651 is in open lake water - the mean of three site groups spread ~2 km along the shore. Move to the largest group (sites 26-67 on the SW point): 30.8203,-94.1705 (~600 m SW of the stored point). The other groups are 01-24 along the NE shore road (around 30.8270,-94.1600) and 68-77 on the north point (around 30.8315,-94.1590) - same park road and entrance, so not a split.",
+  "PHONE: stored empty; rec.gov lists only the national line 1 (877) 444-6777, and the USACE Town Bluff project page was not read (USACE district pages refuse plain HTTP in earlier rounds) - no park phone to give.",
+  "WATERFRONT: not waterfront kept. The west-row sites (36, 38, 42, 44, 46, 48, 49, 50, 51) are 30-40 m from the shore under continuous canopy; sites 20 and 21 at the dock point are ~21-24 m from the water under partial canopy (a lakeview lead for those two at most); site 24's rec.gov 'Lakefront' tag sits under trees by the shore road - not confirmable. Lake at 82.71 ft vs 83.00 ft conservation pool (2026-12-02).",
+  "SITE COUNT: rec.gov prose says '71 of which have water and electric hookups'; the catalog holds 66 electric units (incl. 2 shelters, 2 group) plus 6 tent-only - 72 overnight units written."
+ ]
+}

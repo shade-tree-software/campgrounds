@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-817.
+Next id 15850. NEXT: p3-818.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -64,3 +64,4 @@ Batches applied:
 - p3-814 (2026-12-02): 9 applied, drops 7706 Piney Ridge (Google 3.9) + 7701 Pecan Springs (rental application); 7713 bayfront->bayview; 7707 pond->not; rename 14756 (55+ gone); pins x4; phones 7705/7159.
 - p3-815 (2026-12-02): 10 applied, drop 7731 Ransom Road ($57+); 7294 coastal shore->coastal inland; pin 7078; phones x4; Quintana link fixed.
 - p3-816 (2026-12-02): 9 applied, drops 7737 Republic + 7746 Riverway (long-stay, no rate); 7173 lakefront->lakeview; pins x5; phones x4; renames 7745/7749; lead 17.
+- p3-817 (2026-12-02): 9 applied, drops 7770 Salina Bay + 7772 San Gabriel River (long-stay, no rate); 7175 -> lakeview on A005-A006; pins 7081/7176; phones 7175/7306; websites 7306/7178; leads 18-19.
