@@ -1,0 +1,12 @@
+# p3-832 notes
+- 7560 Hidden Oaks: domain lapsed DropCatch; Google 4.2(50) residents; drop candidate (test2/presence). written
+- 7567 Hill Shade: $35 ok, pin ->29.5063,-97.6399; written
+- 7573 Holiday Springs: drop candidate, MH park, FB only; written
+- 7576 Homeplace: $35 undated, borderline drop; leads 4 sister parks; written
+- 7577 Honey Badger: for-sale watch; fees reported 40-43 2026; written
+- 7578 Horseshoe: $45; written
+- 7580 Houston West: GS 47.70 passes; pond 190-206; written
+- 7245 Hubbard: unread ordinance, pin in water; written
+- 7047 Huntsville: 15-25, lakeview confirmed; written
+- 7581 Hwy155: Google 3.7 auto-drop; pond down; written
+- 7584 7M I-45: $40 confirmed; written

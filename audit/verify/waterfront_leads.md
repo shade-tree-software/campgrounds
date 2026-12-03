@@ -1858,3 +1858,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - (p3-829, TX 2026-12-03) 7123 East Fork (Lavon) lakefront -> LAKEVIEW (nearest sites 70-75 m, ~22 ft above pool behind the perimeter road). Lead only: 7122 Double Lake site 055 ~25-35 m from the choked north arm under canopy - stays not waterfront.
 - (p3-830, TX 2026-12-03) 7527 Four Oaks Village pond -> NOT WATERFRONT (0.15 ha median pond, no site numbers). Confirmed: 7518 Flat Creek lakefront (RV point pads 0.7-0.9 m above pool, ~20 m), 7036 Fort Parker lakeview.
 - (p3-831, TX 2026-12-03) no value changes. Lead only: 7126 Hanks Creek site 33 (31.27125,-94.39916) ~0.6 m above the 164.40-ft pool, edge ~10 m by 3DEP, under full canopy, no shoreline tag - stays not waterfront.
+- (p3-832, TX 2026-12-03) confirmed 7580 Houston West pond (sites 190-206), 7047 Huntsville SP lakeview. Lead: 7560 Hidden Oaks St. Charles Bay ~650-700 m through residential streets (dropped anyway).

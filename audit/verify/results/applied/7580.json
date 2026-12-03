@@ -1,0 +1,50 @@
+{
+ "id": 7580,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://hwrvpark.com/rv-park-rates-houston-tx/ (operator, plain HTTP 2026-12-03; footer '(c) 2026 Houston West RV Management LLC'): 'Rates are subject to change. Monthly reservations must be booked by phone.' table Daily/Weekly/Monthly: '30 Amp RV $53 $250 $650; 50 Amp RV $58 $275 $650; Back-In Gravel - 30 Amp $53 $250 $600; Back-In Gravel - 50 Amp $58 $275 $600; Premium Back-In $63 $295 $700'; 'Monthly rates are subject to an electric deposit of $125 and electric charge of 17 cents/kWh'; 'NO HIDDEN FEES for any amenities. WiFi, pool, laundry, dog park, fishing pond - all included.'; 'Book Online' -> https://www.camplife.com/229/reservation/step1; 'Call (281) 375-5678'",
+  "https://hwrvpark.com/ and /amenities/ (2026-12-03): 'Daily, weekly, and monthly RV sites with full hookups, free WiFi, laundry facilities, and 24/7 on-site management. Conveniently located off I-10 for travelers, workers, and long-term guests.'; '200+ Level Sites'; 'All 200+ sites include water, sewer, and electric. 30 and 50 amp available.'; '3-Acre Fishing Pond Serene fishing pond with walking trail around the perimeter'; FAQ 'we offer both pull-through and back-in sites'; '35303 Cooper Rd, Brookshire, TX 77423'",
+  "https://hwrvpark.com/wp-content/uploads/2025/04/Houston-West-Park-Site-Map-2025.pdf (site map, '(c) 2025'): the pond ('Lake Rules: Catch and release on all fish ...') in the north-west corner with the 'Walking Trail' along its edge; sites 190-206 in one row along the pond's south side with only lawn ('All pets outside must be on leash in hand') and the trail between them and the water; Dump Station, Store & Office, Laundry, Bath house marked",
+  "CampLife engine (audit/private_gap_browser/camplife.py 229, headless Chrome via drv_server.py under the shared lock, 2026-12-03): 2027-01-12 one night - 'sites in the list: 25, available: 5' (102, 106, 128, 196, 199); site 102 'Site size: 75ft long 30ft wide' subtotal $61.50, site 128 70 ft $61.50, site 199 '100ft long' $66.50; two nights 2027-01-12..14: site 102 $119.50, site 199 $129.50 - i.e. $58 and $63 a night plus a $3.50 once-a-stay charge, no tax shown",
+  "Google Maps (gm.py, headless Chrome under the shared lock, 2026-12-03): 'Houston West RV Park' 4.3 (372 reviews), 35303 Cooper Rd, Brookshire, TX 77423, +1 281-375-5678, hwrvpark.com, point 29.78140,-95.97158",
+  "Good Sam directory cache trip_data/goodsam_parks.json (fetched 2026-10-02): 'Houston West RV Park', Brookshire, gs: true (Good Sam Park), military: true; the operator's pages do not mention Good Sam",
+  "Esri World_Imagery 2026-12-03 (300 m and 160 m half-width): the park fills the block between Cooper Rd and I-10 (~200 rigs in angled rows); the ~1.2 ha pond in its north-west corner; the row of RVs along the pond's south shore sits ~15-25 m from the water across a gravel walking trail; pin at the office/entrance off Cooper Rd, within the park",
+  "audit/price_research/gateways.py 29.78161,-95.97176: none within 40 km (Houston 58 km); trips.campground_references(7580) = []"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 53, "nightly_high": 63, "currency": "USD", "checked": "2026",
+              "note": "A night: 30-amp sites $53, 50-amp $58, premium back-in $63 (weekly $250-295, monthly $600-700 plus metered electric). The online engine adds a $3.50 once-a-stay charge. Read 2026-12-03."},
+   "source": "https://hwrvpark.com/rv-park-rates-houston-tx/ (rate table, 2026 footer) and the CampLife engine quote for 2027-01-12 (site 102 $61.50 one night / $119.50 two nights), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://hwrvpark.com/amenities/ ('All 200+ sites include water, sewer, and electric. 30 and 50 amp available.'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://hwrvpark.com/ FAQ ('we offer both pull-through and back-in sites'), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"laundry": true, "camp_store": true, "showers": true, "dump": true, "wifi": true},
+   "source": "https://hwrvpark.com/rv-park-rates-houston-tx/ ('WiFi, pool, laundry, dog park, fishing pond - all included') and the 2025 site map (Store & Office, Bath house, Dump Station), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://www.camplife.com/229/reservation/step1"},
+   "source": "https://hwrvpark.com/rv-park-rates-houston-tx/ ('Book Online' -> CampLife 229; 'Monthly reservations must be booked by phone'), engine checked 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Large level RV park on Cooper Rd beside I-10 in Brookshire, about 10 minutes west of Katy: pool, dog parks and a 3-acre catch-and-release fishing pond with a walking trail. Sites 190-206 line the pond's south shore. Courts travellers, work crews and long-term guests alike. --Claude",
+ "summary": "Operator 2026 rate table + CampLife engine 2026-12-03: $53-63 confirmed (engine adds $3.50/stay), full hookups 30/50 A, pull-throughs, facilities, online booking via CampLife 229. Over $50 but a Good Sam Park ($53 -> $47.70 at 10% off). Pond confirmed: sites 190-206, 196/199 sold nightly. Google 4.3 (372). Phone empty -> (281) 375-5678.",
+ "flags": [
+  "PRICE GATE: cheapest posted night $53 (30-amp, operator 2026 table); online engine sold only 50-amp ($58) and premium ($63) sites on 2027-01-12, each plus a $3.50 once-a-stay charge. Over US$50, no gateway within 40 km (Houston 58 km), but a Good Sam Park per the Good Sam directory (gs: true, cache fetched 2026-10-02): $53 x 0.9 = $47.70, passes (the online $58 50-amp night is $52.20 at 10% off). The operator's own pages do not mention Good Sam - the GS status rests on the directory. Google 4.3 (372) - solid. Keep on the Good Sam rule.",
+  "WATERFRONT (pond, confirmed): the pond is '3-Acre' (~1.2 ha, under 5 acres = pond). Sites 190-206 (2025 site map) form one row along its south shore with only lawn and the gravel walking trail between them and the water, ~15-25 m on imagery (row centre ~29.7802,-95.9738). Sites 196 and 199 were sold by the night online for 2027-01-12 (199 is a 100-ft site), so pond sites are nightly. Pond value stands, earned by sites 190-206.",
+  "LONG-STAY: 'for travelers, workers, and long-term guests'; monthly by phone with deposits. The online list holds 25 sites of 200+ (about 12%), 5 open on a January weeknight - nightly share ~1 in 8, passes test 4; posts daily rates (test 2). No age rule, no lot sales.",
+  "PHONE: stored empty -> (281) 375-5678 (operator, Google). Website confirmed. Pin fine (office/entrance inside the park)."
+ ]
+}
