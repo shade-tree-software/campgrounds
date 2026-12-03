@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-842.
+Next id 15850. NEXT: p3-843.
 
 **SESSION STOP 2026-12-03** (AWH: "pause after this batch, save everything so a new session knows where to pick up, push, and deploy"). Queue p3-779..837 applied, all committed, pushed and deployed. About 257 TX entries are still unverified, then TX leads 1-30 (audit/verify/leads/tx_leads.txt, run each via kit/tx/lead_build.sh + lead_apply.sh as kit/ut/RESUME_UT.md "HOW TO RUN A LEAD" says), then OK, AR, then every remaining state. ONE verifier at a time (AWH 2026-12-02: TX parallel exception ended).
 
@@ -107,3 +107,4 @@ Batches applied:
 - p3-839 (2026-12-03): 7 applied, drops 7723 Quail Ridge (weekly/monthly) + 7767 RV Ranch of Keene + 7730 Ramblin Fever (mostly long-term) + 7735 Redfish Bay (borderline $50 + 4.1); 7164 lakefront confirmed; pins 7164/7166; phones x4; 7290 now Campspot.
 - p3-840 (2026-12-03): 6 applied, drops 7736 Redland + 7748 Roadrunner + 7753 RockSprings 380 (long-stay) + 7740 Rising Star (closed) + 7754 Rocky Hill (per-person fees over gate); 7739 riverfront confirmed; 7171 policy_ref none (Aramark); phones 7296/7171; Campspot links 7739/7296.
 - p3-841 (2026-12-03): 8 applied, drops 7177 Sandy Creek (not found) + 7782 Seguin Hilltop (Google 3.9) + 7759 Route 6 (mostly long-term); 7174 lakefront + 7082 coastal shore confirmed; pin 7174; phones 7174/7785; websites 7758/7771.
+- p3-842 (2026-12-03): 9 applied, drops 7790 Shady Oaks (Google 3.6) + 7808 South Bell (7-night min); 7796 bayfront->bayview, 7806 pond->not; 7179 lakeview confirmed; phones x3; website 7804; rename 14775.
