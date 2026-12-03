@@ -1,0 +1,42 @@
+{
+  "id": 7100,
+  "checked": "2026-12-03",
+  "sources": [
+    "https://www.nps.gov/lamr/planyourvisit/camping.htm (last updated 2026-02-04, read 2026-12-03): under CAPROCK CAMPGROUNDS, 'Blue West ... Located north of the lake off Farm-to-Market Road 1913, this campground has breath-taking views of Lake Meredith. However, access to shoreline is difficult. Picnic tables and shade shelters; NO drinking water; NO flush toilets, vault-evaporator toilet only ... 19 campsites'; park-wide: 'There are 10 RV sites at Sanford-Yake with electric and water hookups ... All other sites and campgrounds are FREE and are available on a first-come, first-serve basis'; 'You may camp at any location within Lake Meredith National Recreation Area for up to 14 consecutive days within a 30-day period, but no more than 60 days per year'; 'It is prohibited to leave your campsite unattended for more than 24-hours'; 'Digging or leveling the ground for a camp is prohibited'",
+    "https://www.nps.gov/lamr/planyourvisit/conditions.htm (read 2026-12-03): no alerts listed. The NPS API (developer.nps.gov campgrounds, DEMO_KEY) answered OVER_RATE_LIMIT - its Blue West record (RV info, season) stayed unread",
+    "https://www.recreation.gov/api/search?q=Blue%20West (2026-12-03): 'Blue West Campground' entity 258969, reservable false, information-only listing ('A caprock campground, overlooking Lake Meredith. Access to shoreline is difficult'), point 35.682456,-101.628562; /api/camps/campgrounds/258969 answers 'not found' (no bookable facility)",
+    "https://www.waterdatafortexas.org/reservoirs/individual/meredith (TWDB, read 2026-12-03): conservation pool elevation 2,936.50 ft (NGVD29); level 2026-12-03 2,892.74 ft (-43.8 ft); yearly highs 2015-2026 all under 2,894 ft",
+    "Esri World_Imagery 900 m frame + USGS 3DEP (EPQS, 2026-12-03): the paved loop with gravel spurs to shade shelters on the caprock; east shelters at 35.68284,-101.62708 (928.3 m) and 35.68271,-101.62747 (932.0 m), south shelters at 35.68075,-101.62974 (939.1 m) and 35.68041,-101.63006 (937.0 m); the bluff face drops to 908 m at 35.68282,-101.62633 and the imagery water at 884.5 m ~115-150 m from the shelters; full pool (2,936.5 ft = 895.0 m) lies on the bluff foot ~60-90 m out and 33-44 m below the shelters"
+  ],
+  "groups": {
+    "booking": {
+      "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14, "note": "Free and first-come; up to 14 consecutive days in any 30-day period and no more than 60 days a year in the recreation area; a campsite may not be left unattended for more than 24 hours. recreation.gov carries an information-only listing."},
+      "source": "https://www.nps.gov/lamr/planyourvisit/camping.htm ('All other sites and campgrounds are FREE and are available on a first-come, first-serve basis'; '14 consecutive days within a 30-day period, but no more than 60 days per year') + recreation.gov search 2026-12-03 (Blue West Campground 258969, reservable false, no bookable facility), read 2026-12-03",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 0, "nightly_high": 0, "currency": "USD", "checked": "2026"},
+      "source": "https://www.nps.gov/lamr/planyourvisit/camping.htm ('All other sites and campgrounds are FREE' - only Sanford-Yake's 10 hookup sites charge), read 2026-12-03",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "flush_toilets": false, "potable_water": false},
+      "source": "https://www.nps.gov/lamr/planyourvisit/camping.htm (Blue West: 'NO drinking water; NO flush toilets, vault-evaporator toilet only'), read 2026-12-03",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 19},
+      "source": "https://www.nps.gov/lamr/planyourvisit/camping.htm (Blue West: '19 campsites'), read 2026-12-03",
+      "method": "manual"
+    }
+  },
+  "note": "NPS Lake Meredith NRA caprock campground on the mesa north of the lake off FM 1913: a paved loop with gravel spurs to shaded picnic shelters on the bluff, wide views over the lake and often windy. Getting down to the shoreline is difficult. The park posts no RV length; call the park to confirm the spurs suit a 23-ft rig. --Claude",
+  "summary": "NPS camping page (2026-02): 19 free first-come sites, shade shelters, vault toilet, no drinking water; 14-in-30-day / 60-day-a-year limits; rec.gov listing is information-only. Booking/fees/sites/facilities confirmed manual, max stay and potable water added. Lakeview stands (shelters 33-44 m above the 2,936.5-ft conservation pool). Pin ~320 m off on the entrance road.",
+  "flags": [
+    "WATERFRONT (lakeview stands, measured): TWDB conservation pool 2,936.50 ft NGVD29 = 895.0 m. The shade shelters sit at 928-939 m on the caprock, 33-44 m above full pool; the pool line lies at the foot of a red bluff ~60-90 m from the nearest (east) shelters, and the imagery water (884.5 m) ~115-150 m out. NPS: 'breath-taking views of Lake Meredith. However, access to shoreline is difficult' - a view, fails the kayak test. The lake sits ~44 ft below conservation pool today and has not topped 2,894 ft since at least 2015.",
+    "PIN: stored 35.68349,-101.63191 sits on the paved access road at the west side of the loop, ~320 m from the sites. Move to 35.6825,-101.6286 (recreation.gov's point, between the east bluff shelters at 35.6828,-101.6273 and the south shelters at 35.6806,-101.6297).",
+    "RV FIT (caveat, no drop): the NPS camping page gives no RV wording or length for Blue West (it does for Fritch Fortress and Sanford-Yake); the NPS API record, which a search summary says states that trailers and RVs are allowed at several sites, could not be read (OVER_RATE_LIMIT). Imagery shows gravel spurs off a paved loop. Note says call to confirm. Stored hookups (none), showers false and pull_through true stay as derived - the page is silent on them for Blue West.",
+    "WEBSITE: stored nps.gov camping page fine; the rec.gov POI link https://www.recreation.gov/camping/poi/258969 is information-only (no booking) - keep or drop. Phone 806-857-3151 confirmed (park headquarters).",
+    "STATUS: open - no alerts on the conditions page (2026-12-03). Season not stated on the page (NPS API unread)."
+  ]
+}

@@ -1,0 +1,12 @@
+# p3-852 notes
+- 14816 done: drop candidate 18ft RA (Lower/Upper Madera), booking Barton Warnock 1200012
+- 7100 done: lakeview stands, pin 320m -> 35.6825,-101.6286
+- 14809 done: DROP price 3 campspot; lakefront L-sites ok
+- 7102 done: keep caveat; count cleared
+- 14787 done: drop candidate test4 (0-5 of 53 available)
+- 13559 done: lakefront lead Camp S; pin 700m
+- 14794 done: keep mostly long-term 4-6/15
+- 14790 done: drop candidate long-term iffy
+- 14753 done: confirm; fees undated left
+- 7021 done: DROP tent-only engine; lakeview stands
+- 14778 done: confirm
