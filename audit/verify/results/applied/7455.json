@@ -1,0 +1,50 @@
+{
+ "id": 7455,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.cdrrvpark.com/rates (operator, plain HTTP 2026-12-03; site footer '© 2026'): 'Premium Sites $60 / day', 'Premium Sites $300 / week' ('All Concrete 50 Amp Cable & Free Basic Wifi Included 10% Discount'); 'Standard Sites $595 Monthly Plus Electric Grass and Gravel'; 'Premium Sites $650 - $675 Monthly Plus Electric'; 'Any RV's 10 years of age or older making monthly reservation requires management approval.'; '$5.00 per person (10 years of age and older) per day for over two people on daily reservations'; 'Check-in Time is 12:00 PM'",
+  "https://www.cdrrvpark.com/ and /amenities (2026-12-03): 'Family owned since 1973, Colonia del Rey offers full hookups (30/50 amp), concrete pads up to 80 ft, a sparkling outdoor pool, private restroom & shower suites ... laundry, dog park'; 'Every site includes full hookups — water, sewer, electricity, cable, and basic Wi-Fi. Choose from Premium concrete pad sites or Standard grass and gravel sites'; 'Pull-thrus Up to 80 ft Big Rigs Welcome'; 'weekly gatherings during Winter Texan season'; '8 miles from the beautiful beaches of North Padre Island'; '(361) 937-2435'",
+  "https://app.fireflyreservations.com/reserve/property/ColoniaDelReyRVPark (headless Chrome, full desktop UA, shared lock, 2026-12-03): 'Our online reservation portal is designed for daily and weekly reservations only. If you are interested in making a monthly reservation, please contact us directly'; equipment list includes 'Motorhome Class C' (search not run)",
+  "https://www.ccrvresorts.com/colonia-del-rey-features (stored website, 2026-12-03): HTTP 404 'The page you are looking for can not be found' (the ccrvresorts.com group site's Book Now goes to the same Firefly property)",
+  "Google Maps (gm2.py, headless Chrome, full desktop UA, shared lock, 2026-12-03): 'Colonia del Rey RV Park' 4.2 (409 reviews), 1717 Waldron Rd, Corpus Christi, TX 78418, (361) 937-2435, website cdrrvpark.com, point 27.6571175,-97.2882392",
+  "audit/price_research/gateways.py 27.6577,-97.2888: none within 40 km (San Antonio 229 km)",
+  "Esri World_Imagery at 27.6577,-97.2888 (1.6 km half-width), 2026-12-03: RV rows on the east side of Waldron Rd in Flour Bluff; the Laguna Madre shore ~1.1 km east beyond marsh, ponds and the shore road"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 60, "nightly_high": 60, "currency": "USD", "checked": "2026",
+              "extra_person": {"included": 2, "amount": 5, "per": "night", "child": 0, "child_max_age": 9},
+              "note": "Premium concrete 50-amp sites $60 a day or $300 a week, cable and WiFi included; standard grass-and-gravel sites are sold only by the month ($595 plus electric). Read 2026-12-03."},
+   "source": "https://www.cdrrvpark.com/rates ('Premium Sites $60 / day'; '$300 / week'; 'Standard Sites $595 Monthly Plus Electric'; '$5.00 per person (10 years of age and older) per day for over two people on daily reservations'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://app.fireflyreservations.com/reserve/property/ColoniaDelReyRVPark"},
+   "source": "https://www.cdrrvpark.com/ (BOOK NOW -> app.fireflyreservations.com/reserve/property/ColoniaDelReyRVPark: 'designed for daily and weekly reservations only'), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.cdrrvpark.com/amenities ('Every site includes full hookups — water, sewer, electricity'; 'full hook-ups (30/50 amp)'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"max_rig_ft": 80, "pull_through": true},
+   "source": "https://www.cdrrvpark.com/amenities ('Pull-thrus Up to 80 ft Big Rigs Welcome'); https://www.cdrrvpark.com/ ('concrete pads up to 80 ft'), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "https://www.cdrrvpark.com/amenities ('Private Individual Restroom & Shower Suites'; 'On-Site Laundry'; 'basic Wi-Fi'), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Family-owned RV park (since 1973) on Waldron Rd in Flour Bluff, about 8 miles from the North Padre Island beaches, with a saltwater pool, recreation hall and fenced dog run. A Winter Texan community with a full activity calendar in winter; only the premium concrete sites are sold by the night. --Claude",
+ "summary": "Operator site 2026-12-03: premium sites $60/day ($300/week), standard sites monthly only; +$5 per person past 2 (10+); Firefly nightly/weekly booking; full hookups 50 A, pull-thrus to 80 ft (70 -> 80); showers/laundry/wifi. Google 4.2 (409). PRICE GATE FAILS ($60; $54 even at 10% off; no gateway) - drop candidate. Stored website 404 -> cdrrvpark.com. Note rewritten.",
+ "flags": [
+  "PRICE GATE (drop candidate): the only nightly rate is 'Premium Sites $60 / day' (operator rates page, read 2026-12-03); standard sites are monthly only. A 10% discount (shown on the daily card; Good Sam Park flag stored true from the directory) gives $54 - still over $50. No gateway within 40 km (gateways.py: San Antonio 229 km). Google 4.2 from 409 reviews (under the 4.4-4.5 bar AWH has used to keep a narrow miss). Per the Good Sam ruling (p3-622/p3-647) this is a drop.",
+  "LONG-STAY: Winter Texan character ('weekly gatherings during Winter Texan season'; monthly rates for both site classes) but nightly guests are taken online on the premium sites; nightly share not measured.",
+  "WEBSITE: stored https://www.ccrvresorts.com/colonia-del-rey-features answers 404 -> replace with https://www.cdrrvpark.com/ (operator's own site, the one Google lists); drop the goodsam.com directory link. Phone (361) 937-2435 confirmed (toll-free (800) 580-2435 also posted).",
+  "COASTAL/WATERFRONT: not waterfront kept - the Laguna Madre shore is ~1.1 km east across marsh, ponds and the shore road; no view and no easy walk. PIN fine (Google 27.6571175,-97.2882392, ~70 m)."
+ ]
+}
