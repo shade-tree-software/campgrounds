@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-837.
+Next id 15850. NEXT: p3-838.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -84,3 +84,4 @@ Batches applied:
 - p3-834 (2026-12-02): 10 applied, drop 7621 Lamco; 7609 -> lakefront (12/14/16), 7054/7059 -> lakeview, 7614 -> lakeview, 7605 pond->not; pins 7059/7264/7259; rename 14804; links.
 - p3-835 (2026-12-02): 10 applied, drop 7624 Lazy G; 7634 temporarily closed; 7269/7142 -> lakeview, 7633 pond->not; pin 7142; phones; Log Cabin spam domain removed; lead 29.
 - p3-836 (2026-12-02): 9 applied, drops 7657 Magnolia Blossom, 7659 Magnolia on the Trinity; 7648 pond->not, 7064 -> lakeview; pins 7064/7656; phones; rename 7665; lead 30.
+- p3-837 (2026-12-03): 10 applied, drop 7693 Padre Palms (monthly only); 7150 -> lakeview, 7669 -> riverview, 7675 -> not; pin 7068; phones; links. SESSION STOP (AWH: pause, save, push, deploy).
