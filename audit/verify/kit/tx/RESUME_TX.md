@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-831.
+Next id 15850. NEXT: p3-832.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -78,3 +78,4 @@ Batches applied:
 - p3-828 (2026-12-02): 8 applied, drops 7474 Cowtown (Google 3.9), 7468 Country View (no nightly rate), 7471 Coushatte (lots/land); 7480 bayfront->coastal shore; phones; lead 26.
 - p3-829 (2026-12-02): 10 applied, drop 7500 Eagle Mountain (no rate); 7123 lakefront->lakeview + pin; phones x4; Eagle Resorts domain replaced (old one spam).
 - p3-830 (2026-12-02): 7 applied, drops 7507, 14737, 7519, 7514; 7527 pond->not; pins 7036/7038; phone 7518.
+- p3-831 (2026-12-02): 7 applied, drops 7531 Front Porch, 7550 Harbour, 7239 Haskell, 7538 Getaway; pins 7126/7543; phone 7126.

@@ -1,0 +1,68 @@
+{
+ "id": 7543,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.greatescapesrvresorts.com/great-escapes-rv-resorts-el-paso (operator; plain HTTP gets a Cloudflare block page, read in headless Chrome with a full desktop UA under the shared lock, 2026-12-03): 'RV Camping Near El Paso - Nightly, Weekly & Long-Term Stays'; 'Great Escapes RV Park El Paso (formerly Road Host RV Park) ... Whether you're staying overnight or settling in for a long-term stay, our pet-friendly park is ideal for contractors, full-time RVers'; 'Full hookup RV sites with 20/30/50-amp electric, water, and sewer'; 'Back-in and big-rig-friendly pull-thru options'; 'Flexible nightly, weekly, and monthly rates'; 'Clean bathhouses and laundry facilities'; 'Two fenced dog parks'; 'Level, compacted gravel pads and picnic tables at every site'; FAQ headings 'Are there monthly RV sites ...', 'When is the monthly rent due ...'; '(915) 603-3105'; '901 S Leisure Fun Road Anthony, TX 79821'",
+  "https://www.greatescapesrvresorts.com/great-escapes-rv-resorts-el-paso/ways-to-stay/short-term-stays (same route, 2026-12-03): 'PULL-THRU SITE ... perfect for short-term stays ... Rate starts at $42/night.'; 'BACK-IN SITE ... Rates start at $42/night.'; 'Pull-Thru Sites: Accommodating RVs up to 50 feet ... Back-In Sites: Our back-in sites also accommodate RVs up to 50 feet and include 20-, 30-, and 50-amp electric hookups, water and sewer'",
+  "Campspot booking API (campspot_api.py scratch copy in the one driver browser, started and quit inside the shared lock, 2026-12-03; park 5251): one RV type, 'Short Term Pull Thru' (Motorhome listed); one night for 2 adults Sat 2026-12-12: $50.00 site charge, 2 sites open; Tue 2026-12-15: none available; two nights $100; park fees 'Reservation Surcharge' $2 once per stay and 'Credit Card Fee' 3.5% of the site charge; January and June 2027 not yet open (empty lists). The 2026-10-13 read (audit/price_research/campspot_tier_2026-10-13.jsonl) also showed $50 and one site on the type",
+  "Google Maps (gm.py, headless Chrome under the shared lock, 2026-12-03): 'Great Escapes RV Park El Paso' 4.5 (202 reviews), 901 S Leisure Fun Rd, Anthony, TX 79821, +1 915-603-3105, website greatescapeselpaso.com (redirects to the operator page above); review text did not load",
+  "Esri World_Imagery at 31.9776,-106.5779 (220 m) and the stored pin (350 m half-width), 2026-12-03: a west yard of densely packed RVs beside a large building on the I-10 frontage (storage), an east block of gravel loops with spaced pads and well over 100 parked RVs, a south loop, and covered storage with solar roofs to the south-east",
+  "audit/price_research/gateways.py 31.97909,-106.57905: none within 40 km (White Sands NP 97 km); trips.campground_references(7543) = []"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 42,
+    "nightly_high": 50,
+    "currency": "USD",
+    "reservation_fee": 2,
+    "checked": "2026",
+    "note": "The park's own page says pull-through and back-in sites start at $42 a night; Campspot sells one-night stays only on its short-term pull-through sites, $50 a night for 2 adults in December 2026 (2027 not yet open), plus the park's $2 reservation surcharge once per stay and a 3.5% credit-card fee on the site charge. Read 2026-12-03."
+   },
+   "source": "https://www.greatescapesrvresorts.com/great-escapes-rv-resorts-el-paso/ways-to-stay/short-term-stays ('Rate starts at $42/night.') and Campspot park 5251 (Short Term Pull Thru $50 on 2026-12-12; Reservation Surcharge $2; Credit Card Fee 3.5%), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://www.greatescapesrvresorts.com/great-escapes-rv-resorts-el-paso ('Full hookup RV sites with 20/30/50-amp electric, water, and sewer'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "pull_through": true,
+    "max_rig_ft": 50
+   },
+   "source": "https://www.greatescapesrvresorts.com/great-escapes-rv-resorts-el-paso/ways-to-stay/short-term-stays ('Pull-Thru Sites: Accommodating RVs up to 50 feet'; 'Back-In Sites ... also accommodate RVs up to 50 feet'), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "laundry": true
+   },
+   "source": "https://www.greatescapesrvresorts.com/great-escapes-rv-resorts-el-paso ('Clean bathhouses and laundry facilities'; 'clean showers, laundry'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "campspot",
+    "url": "https://www.campspot.com/book/great-escapes-rv-resort-el-paso"
+   },
+   "source": "Campspot park 5251 (engine slug great-escapes-rv-resort-el-paso, one-night quotes) and the operator's 'Book Now' buttons, read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Large RV resort, formerly Road Host RV Park, off I-10 in Anthony on the edge of El Paso, with level compacted-gravel pads, mountain views, two fenced dog parks and covered RV storage. Mostly long-term (contractors and full-timers); one-night stays are sold online on a small set of short-term pull-through sites. --Claude",
+ "summary": "Operator page (browser; Cloudflare to curl) + Campspot 2026-12-03: $42 (operator 'starts at') - $50 (Campspot short-term pull-thru, Dec 2026) confirmed; 20/30/50 A full hookups, pull-through, rigs to 50 ft, showers/laundry confirmed; Campspot booking. Google 4.5 (202). Mostly long-term with a short-term type sold nightly - keep with caveat (test-4 exception). Note rewritten.",
+ "flags": [
+  "PRICE GATE: passes at the line - the operator says sites 'start at $42/night'; the only one-night price on Campspot is $50.00 (Sat 2026-12-12) plus a 3.5% credit-card fee ($1.75) and a $2 once-per-stay surcharge. No gateway within 40 km, no Good Sam (stored false). Strong reviews (Google 4.5 on 202) - read as a pass, not borderline-poor.",
+  "LONG-STAY (test-4 exception applies, keep with the 'Mostly long-term' caveat now in the note): the park leads with 'Nightly, Weekly & Long-Term Stays' and names 'contractors, full-time RVers'; FAQs cover monthly rent. Campspot sells one-night stays only on the 'Short Term Pull Thru' type - 1 site in October, 2 open on 2026-12-12, none on 2026-12-15 - against a park imagery shows holding well over 100 RVs, so the online nightly share is likely under 1 in 10. It directly markets overnight stays ('Whether you're staying overnight', a short-term-stays page) with 4.5 on 202 reviews - the Mountain View 7670 exception (AWH 2026-12-02). No age rule, no lot sales.",
+  "WEBSITE: both stored lines work (operator page behind Cloudflare in a browser; Campspot). Google lists greatescapeselpaso.com, which redirects to the stored operator URL. Phone 915-603-3105 confirmed.",
+  "PIN (optional, ~210 m): stored 31.97909,-106.57905 sits in the densely packed west yard beside the large building by I-10, which looks like the RV storage lot (rows of RVs nose to tail, no pads); the campground loops with spaced pads are the block ~210 m east (centre ~31.9790,-106.5768) and the loop to the south (~31.9772,-106.5785). Under the 250 m line; suggest 31.9790,-106.5768 if moved. Campspot's park point 31.976404,-106.57638 is on the covered-storage side."
+ ]
+}

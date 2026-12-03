@@ -1,0 +1,54 @@
+{
+ "id": 7556,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.heartoftexasrvpark.com/ (operator, Wix, plain HTTP 2026-12-03): 'Book your Seasonal or Extended Stay! Daily/Weekly/Monthly from $35/day & $475/mo'; 'We are glad to offer a 10% discount to our veterans. Thank you for your service! (Applies to stays 1-6 days. May not be combined with other discount rates)'; 'Stop for the night or stay a while'; 'All RV Sites Feature Full Hookups, 30/50 amp.'; 'Pull-thrus & Big Rig Friendly'; 'BOOK NOW' -> https://www.roverpass.com/c/heart-of-texas-rv-park-brady-tx/booking/; '(979) 533-5700'",
+  "https://www.heartoftexasrvpark.com/park (2026-12-03): 'Texas Touring Sites Multiple pull-thru sites. Amenities include FHU, 30/50 amp, picnic table, wifi, and fire pit (select sites).'; 'DAILY RATE from - $36 - Back-In $41 - Pull-Thru WEEKLY RATE from- $175'",
+  "https://www.heartoftexasrvpark.com/_files/ugd/65e91c_5b94912fe03f4f27a02f2e87e7b6c8c4.pdf (RV registration, 2026-12-03): 'Rates may vary by site, day, and park capacity.'; 'Reservation stays longer than four months will require a deposit of $200.00'; the pet policy PDF (August 2026) is headed 'Heart of Texas RV Park & Country Acres RV Park'",
+  "RoverPass booking API (roverpass_api.py scratch copy, plain HTTP, 2026-12-03; park 55264 isBookable true, systemType CRS, phone +1 9795335700, 300 E. 17th Street, Brady): one night, 2 adults - Tue 2027-01-26 / Sat 2027-01-30 / Tue 2027-06-08 / Sat 2027-06-12: 'Back In RV Sites (1 Vehicle Max)' $30/$35/$30/$35 (to 48 ft), 'Back-In RV Sites Standard' $35/$40 (54 ft), 'Back-In RV Sites Big Rig' and 'with Shade Trees' $39/$44, 'Pull-through RV Site' $45 (60 ft), 'Oversized Big Rig RV Lots' $45/$49 (75 ft), 'BoonDock' $15.50 (no hookups); December 2026 runs $32.40-48.60; minNightsRequired 1 on every rate; cart: site charge plus RoverPass's $2.50 platform fee and processing fee only. Open RV sites Sat 2026-12-12: Sites 1, 4, 17, 18, 20, 26 (+ BoonDock 1-4); Tue 2026-12-15 adds Site 8; January adds Sites 3, 23, 25",
+  "Google Maps (gm.py, headless Chrome under the shared lock, 2026-12-03): 'Heart Of Texas RV Park' 4.0 (81 reviews), 300 E 17th St, Brady, TX 76825, +1 979-533-5700, website heartoftexasrvpark.com",
+  "audit/price_research/gateways.py 31.11866,-99.33305: none within 40 km (Austin 179 km); trips.campground_references(7556) = []"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 49, "currency": "USD", "checked": "2026",
+              "note": "One night for 2 adults on RoverPass, site rate before tax: back-in (one vehicle) $30 weeknights / $35 Saturdays; standard back-in $35/$40; big-rig and shaded back-ins $39/$44; pull-through $45; oversized big-rig lots $45/$49 (January and June 2027). December 2026 nights run $32.40-48.60. RoverPass adds its own platform and processing fees. Read 2026-12-03."},
+   "source": "RoverPass booking API, park 55264 (https://www.roverpass.com/c/heart-of-texas-rv-park-brady-tx/booking/), one-night quotes from 2027-01-26, 2027-01-30, 2027-06-08, 2027-06-12 and December 2026, read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.heartoftexasrvpark.com/ ('All RV Sites Feature Full Hookups, 30/50 amp.'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": null, "max_rig_ft": 75, "pull_through": true},
+   "source": "RoverPass booking API, park 55264 (longest rig 75 ft on 'Oversized Big Rig RV Lots'; 'Pull-through RV Site' rate; site names run to Site 26 plus BoonDock 1-4) and https://www.heartoftexasrvpark.com/park ('Multiple pull-thru sites'), read 2026-12-03; the stored count of 23 came from note prose and no current page states a total",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"wifi": true},
+   "source": "https://www.heartoftexasrvpark.com/park ('FHU, 30/50 amp, picnic table, wifi'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "roverpass", "url": "https://www.roverpass.com/c/heart-of-texas-rv-park-brady-tx/booking/"},
+   "source": "https://www.heartoftexasrvpark.com/ ('BOOK NOW' -> RoverPass booking page; RoverPass park record isBookable true), read 2026-12-03",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"military": true},
+   "source": "https://www.heartoftexasrvpark.com/ ('We are glad to offer a 10% discount to our veterans ... (Applies to stays 1-6 days. May not be combined with other discount rates)'), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Small in-town RV park at 300 E 17th St in Brady that sells nights as well as weekly and monthly stays: back-in and pull-through sites, some tree-shaded, a few oversized big-rig lots, and four no-hookup boondock spots. Fire pits at select sites. --Claude",
+ "summary": "Operator site + RoverPass engine 2026-12-03: $36-41 -> $30-49 (one night, 2 adults, Jan/Jun 2027); full hookups 30/50 confirmed; pull-through confirmed, max 75 ft; unsourced count 23 cleared; wifi; RoverPass booking; veterans 10% -> military true. Google 4.0 (81). Note rewritten.",
+ "flags": [
+  "PRICE GATE: passes - cheapest RV night $30 (back-in, Tuesday Jan/June 2027), dearest $49; no gateway within 40 km (Austin 179 km). Google 4.0 (81 reviews) - at the line, not under it; RV Life 4* $$ stored. Good Sam not stated.",
+  "LONG-STAY: the home page leads with 'Book your Seasonal or Extended Stay!' (monthly from $475) but also 'Stop for the night or stay a while', and RoverPass sells one night (minimum 1) on every RV rate. Nightly share: 6 RV sites open for a Saturday one-night stay on 2026-12-12 (Sites 1, 4, 17, 18, 20, 26) and 10 across December/January dates, of site numbers running to 26 - so well over 1 in 10 nightly; the rest are presumably occupied (some by extended stays). Passes the five tests; no age rule; no owner-lot or membership wording.",
+  "SITES: stored count 23 (note prose) has no current source - site names run to 'Site 26' plus BoonDock 1-4 - cleared rather than guessed.",
+  "The operator's pet policy (August 2026) names a sister park, 'Country Acres RV Park' - not checked against the DB (not a lead without a location).",
+  "Phone (979) 533-5700 and website confirmed."
+ ]
+}
