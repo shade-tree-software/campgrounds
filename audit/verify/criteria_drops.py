@@ -982,6 +982,7 @@ DROPS = {
     7603: ("2026-12-03", "background checks for all guests, no posted rate (long-stay test 2)", "p3-833, Lafon's site 2026-12-03: 'SPEND A DAY OR STAY A LIFETIME!', 'background checks for all guests', residents 'some for over a decade'; 'Make Reservation' is a contact form; only rate an undated Google line 'the $65 per night was little high' (Dallas 44 km, outside the gateway rule)"),
     7604: ("2026-12-03", "narrow price pass with mediocre reviews (AWH 2026-10-30/31 standing call)", "p3-833, Campspot 2026-12-03: $50 (May 2027) to $75 (Dec 2026); rates page summer daily 'From $50' (eff. 2025-04-01); no gateway; Google 4.1 / 309"),
     7621: ("2026-12-03", "Google reviews under 4.0 and no live presence (private)", "p3-834, 2026-12-03: Google 3.7 / 58 - automatic private drop, no --AWH note; lamcorvpark.com 'NameBright - Coming Soon' (parked since 2021-12 on Wayback), Google lists no website, not in the Good Sam directory, no price; newest review 'Access is through The Rickhouse Distillery parking lot with no sign on the roadway. Locked gate with no attendant, code required.'"),
+    7624: ("2026-12-03", "Google reviews under 4.0 (private)", "p3-835, 2026-12-03: Google 3.8 / 63 - automatic private drop, no --AWH note ('like a storage area for brokendown/crappie rv's'); renamed Live Oak Landing RV Park, 2026 rates back-in $50 / pull-through $58 (Jan 5-Jul 31), $56/$64 otherwise, + $10 online booking fee"),
 }
 
 if __name__ == "__main__":

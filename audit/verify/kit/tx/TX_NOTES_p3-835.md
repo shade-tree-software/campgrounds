@@ -1,0 +1,11 @@
+- 7269 done: lakefront->lakeview lead, fees reported 20
+- 7624 done: DROP cand Google 3.8/63; renamed Live Oak Landing
+- 7625 done: confirmed, max_rig cleared
+- 14742 done: 50+, fees confirmed
+- 7629 done: fees 43-63, coastal lead
+- 14781 done: rate unread, 19 sites
+- 7633 done: pond kept, long-stay flag
+- 7634 done: temporarily closed, phone new
+- 7636 done: lakefront confirmed, 0 line
+- 7142 done: lakefront->lakeview lead, pin 760m
+- 7637 done: website hijacked, fees 40 (2024)

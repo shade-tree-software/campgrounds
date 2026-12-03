@@ -1,0 +1,57 @@
+{
+ "id": 14781,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://lighthouseresort.com/ (operator, plain HTTP 2026-12-03): 'Cabins, waterfront RV sites, and boats'; 'RV sites ↗ Your own little stretch of lake life Waterfront and lake-view sites, with hookups and the marina close by.'; 'Part of the Texoma Destinations family; stays and rentals are booked at texomadestinations.com.'; 'Lighthouse began as Preston Fishing Camp after the lake filled in 1944'; 'one point in Little Mineral, near Denison Dam'; 'a year-round fuel dock'",
+  "https://texomadestinations.com/where-to-stay/rv-sites (plain HTTP + rendered 2026-12-03): 'Lighthouse Life Discover 19 Waterfront RV Sites near great fishing'; 'All Lighthouse RV Sites 30 OR 50 AMP PICNIC TABLE WATER AND ELECTRIC HOOKUPS FIREPIT AND GRILL DUMP STATION ON SITE LAKE VIEW PET FRIENDLY GRAVELED SITES'; 'Reservation Office: Open 7 Days a week from 9am-6pm ... 903.361.8500'",
+  "https://texomadestinations.com/where-to-stay/rv-sites#/lighthouse (operator's booking site, headless Chrome under the shared lock 2026-12-03; site list from the page's own search-lodging response): 19 records 'RV Site #1' ... 'RV Site #19' at location 'lighthouse', each rv_has_30_amp true, rv_has_water true, rv_has_sewer false; rv_has_50_amp true on 12 of 19; rv_max_length 35-45 ft (35, 35, 45, 38, 38, 38, 36 x9, 40, 40); 'rv_hookup_description': 'W'. No price shown without a date search; the widget's date/cart routes did not render headless (404 / hung) - nightly rate UNREAD",
+  "Google Maps (gm.py + rev3.py, headless Chrome under the shared lock, 2026-12-03): 'Lighthouse Resort & Marina' 4.4 (262 reviews), 300 Lighthouse Dr, Pottsboro, +1 903-361-5070, website lighthouseresort.com, point 33.86035,-96.66232 (shared with cabins, marina and boat rentals)",
+  "Esri World_Imagery 2026-12-03 (300 m export and z18 tiles; partly cloud-covered): the RV area is a gravel loop on the point's east shore (~33.8597-33.8610, -96.6612/-96.6605): grass islands with spurs inside a shore-side loop road; the open water/rock shore lies ~30-50 m east of the spurs, beyond that loop road. Cabins and park homes fill the slope to the west; the stored pin is among them, ~100 m west of the RV loop",
+  "https://www.waterdatafortexas.org/reservoirs/individual/texoma.csv (TWDB, 2026-12-03): '2026-12-03,617.21,...,100.0' (617.21 ft, 100.0% full)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {
+    "count": 19,
+    "max_rig_ft": 45
+   },
+   "source": "https://texomadestinations.com/where-to-stay/rv-sites#/lighthouse (operator's booking site, headless Chrome under the shared lock 2026-12-03; site list from the page's own search-lodging response) (19 RV site records; rv_max_length 35-45 ft)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": false
+   },
+   "source": "https://texomadestinations.com/where-to-stay/rv-sites#/lighthouse (operator's booking site, headless Chrome under the shared lock 2026-12-03; site list from the page's own search-lodging response) (all 19: rv_has_30_amp true, rv_has_water true, rv_has_sewer false; 12 with rv_has_50_amp) and https://texomadestinations.com/where-to-stay/rv-sites ('30 OR 50 AMP ... WATER AND ELECTRIC HOOKUPS')",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "dump": true
+   },
+   "source": "https://texomadestinations.com/where-to-stay/rv-sites ('DUMP STATION ON SITE'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://texomadestinations.com/where-to-stay/rv-sites#/lighthouse",
+    "note": "Book online with Texoma Destinations, the resort's parent company, or call its reservation office (9 am to 6 pm daily)."
+   },
+   "source": "https://lighthouseresort.com/ ('stays and rentals are booked at texomadestinations.com') and https://texomadestinations.com/where-to-stay/rv-sites ('Reservation Office: Open 7 Days a week from 9am-6pm ... 903.361.8500')",
+   "method": "manual"
+  }
+ },
+ "note": "Marina resort on a point at Little Mineral near Denison Dam on Lake Texoma, run by Texoma Destinations: the gravel RV loop sits on the point's east shore, looking over the water across its own loop road, beside cabins, the marina, boat rentals and a fishing pier. No sewer at the sites; dump station on site. --Claude",
+ "summary": "Operator 2026-12-03: 19 RV sites (30 A all, 50 A on 12, water, no sewer, 35-45 ft), dump station, booked online at texomadestinations.com. Google 4.4 (262). Nightly rate UNREAD (engine needs a date search that didn't render headless); RV Life $ stands in. Sites 20 -> 19 (+max 45), hookups, dump, booking platform/url written. Lakeview kept against the operator's 'Waterfront' claim (shore loop road between). Note rewritten.",
+ "flags": [
+  "RATE UNREAD: Texoma Destinations' engine shows prices only after a date search; its cart/detail routes did not render headless (404 or hung). No rate on lighthouseresort.com or the 2026-10-16 price crawl. Price rests on the stored RV Life $ tier (ordinary private resort, not long-stay in character). Google 4.4 (262).",
+  "WATERFRONT (lakeview kept; operator claim contrary): the operator says 'Discover 19 Waterfront RV Sites' and 'Waterfront and lake-view sites', but on Esri imagery the RV spurs sit inside a shore-side loop road, with the water ~30-50 m east beyond it - the campground's own loop road blocks on-water (lakeview at best). Imagery is partly cloud-covered; no per-site coordinates. Lake Texoma 617.21 ft, 100.0% full (TWDB 2026-12-03), so the shore seen is near conservation pool. Re-audit lead only if a site photo shows a pad with no road between.",
+  "LONG-STAY: none seen - nightly online booking; cabins carry the 2-night peak minimum, the RV policy none (stored evidence 2026-10-12).",
+  "PIN (~100 m, under the 250 m line): stored 33.8603,-96.6623 is among the cabins; the RV loop centres ~33.8603,-96.6609.",
+  "PHONE: stored 903-361-5070 matches Google (resort); the Texoma Destinations reservation office is 903-361-8500 - reviewer may prefer it. Website https://lighthouseresort.com/ kept; booking link added in booking.url."
+ ]
+}
