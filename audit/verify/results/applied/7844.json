@@ -1,0 +1,53 @@
+{
+ "id": 7844,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://txlogcabinrvpark.com/ (stored website, plain curl 2026-12-02): HTTP 503 'Under Maintenance - This site is currently undergoing scheduled maintenance.' The site's published pages were read through its own public WordPress page feed https://txlogcabinrvpark.com/wp-json/wp/v2/pages (linked from the maintenance page's head; no key or login), web.archive.org being 'Temporarily Offline' 2026-12-02",
+  "https://txlogcabinrvpark.com/rates/ (page modified 2026-06-02, read via the page feed 2026-12-02): '20/30 AMP $50 Nightly Rate * Includes 2 Adults per RV ** An additional $3.00 per person charge will be assessed for parties of 3 or more.'; '50 AMP $55 Nightly Rate'; 'Tent Camp $25'; 'Bath House Available. $2.00 per person per shower usage.'; '30/ 50 AMP MONTHLY RATE $400 + Electric'; 'Weekly rates are available upon request. Ask about our discounts for Veterans and First Responders! Call/text/email to make reservations.'; 'FIRST MONDAY ... ADVANCED RESERVATIONS ARE HIGHLY RECOMMENDED , with a 3 night minimum.'; 'NO REFUND on Special Events'; 'PASSPORT AMERICA : Discount is accepted during holidays and is valid for 2 days max . PA discount is not valid during First Monday Trade Days.'",
+  "https://txlogcabinrvpark.com/contact/ (modified 2026-06-22): 'Call: (903) 336-1234 ... Text: (903) 336-1234'; 'Open 24/7 Check-In: before 8:00 pm'; '20587 Texas Highway 19 Canton'",
+  "https://txlogcabinrvpark.com/amenities/ (modified 2024-08-21): 'full hookups (electric, water, sewer), 20, 30, and 50 amp service available. Pull thru and back in spaces available.'; 'Veterans, Retirees & People of all ages welcome.'; 'Free Wi-Fi for short term reservations'; about page: 'just 5.8 miles South of downtown Canton'",
+  "Google Maps (gm.py, headless browser under the shared lock, 2026-12-02): 'TX Log Cabin RV Park', 20587 TX-19, Canton - 4.1 stars from 96 reviews; phone +1 903-336-1234; point 32.48800,-95.85823 (~100 m from the stored pin). Review text not readable without sign-in",
+  "RV Life Algolia + https://campgrounds.rvlife.com/api/reviews/park/3596 (2026-12-02; 4.5 stars, price_level 2, 27 reviews): 11/2026 '$55 ... pull_through ... the site was very unlevel and the thick pea gravel made it difficult to set up'; 7/2026 '$30 ... a one night stop on our way to Houston'; 6/2026 '$55 ... We just needed a night'; 4/2026 '$27 ... discount Passport America'",
+  "audit/price_research/gateways.py 32.4881,-95.8572 (2026-12-02): 'none within 40 km; nearest: Dallas 94 km'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 50, "nightly_high": 55, "currency": "USD", "checked": "2026",
+    "extra_person": {"included": 2, "amount": 3, "per": "night"},
+    "note": "20/30-amp site $50 a night, 50-amp $55, for 2 adults; tent camp $25; monthly $400 plus electric; weekly on request. Bath-house showers $2 a person. Passport America accepted on holidays only (2 days max, not during First Monday). Operator rates page (modified 2026-06-02), read 2026-12-02."
+   },
+   "source": "https://txlogcabinrvpark.com/rates/ ('20/30 AMP $50 Nightly Rate * Includes 2 Adults per RV ** An additional $3.00 per person charge'; '50 AMP $55 Nightly Rate'), read 2026-12-02 via the site's page feed",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://txlogcabinrvpark.com/amenities/ ('full hookups (electric, water, sewer), 20, 30, and 50 amp service available'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://txlogcabinrvpark.com/amenities/ ('Pull thru and back in spaces available'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "wifi": true, "laundry": null},
+   "source": "https://txlogcabinrvpark.com/rates/ ('Bath House Available. $2.00 per person per shower usage.'); /amenities/ ('Free Wi-Fi for short term reservations'); no operator page mentions laundry - the note-derived value is cleared, read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone",
+              "note": "Call, text or email to reserve. First Monday Trade Days weekends carry a 3-night minimum and no refunds; otherwise cancelling within 72 hours costs one night plus $20."},
+   "source": "https://txlogcabinrvpark.com/rates/ ('Call/text/email to make reservations.'; 'with a 3 night minimum'; 'We have a 72 hr cancellation policy'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Family-run RV park about 6 mi S of downtown Canton on TX-19, a base for First Monday Trade Days; gravel sites under tall trees, a common cook-out area with firewood. Veterans and first-responder discounts on request. --Claude",
+ "summary": "Operator (site in maintenance; pages read via its own page feed) 2026-06: 20/30-A $50, 50-A $55 for 2 adults (+$3/person), monthly $400+electric; fees none -> 50-55; extra_person written; hookups/pull-through confirmed; showers+wifi written, laundry cleared; booking phone/text. Phone 903-802-0434 -> 903-336-1234. Google 4.1/96; no gateway (Dallas 94 km). Price at the gate.",
+ "flags": [
+  "PRICE (narrow pass + mediocre Google - reviewer): cheapest RV night is the 20/30-amp site at exactly $50 for 2 adults (50-amp $55); no gateway (Dallas 94 km), not a Good Sam Park, Passport America only on holidays (2 days max). Google 4.1 from 96 reviews (RV Life 4.5 over 27); a Nov 2026 RV Life camper paid $55 and wrote 'the site was very unlevel and the thick pea gravel made it difficult to set up ... could not connect sewer lines'. Under the 'passes only narrowly with Google under ~4.5' rule this is a drop candidate for the reviewer, not an automatic drop.",
+  "LONG-STAY (passes): monthly $400 + electric is posted and the home page's testimonials include two six-month stays, but nightly rates are posted and 2026 RV Life reviewers stopped one night. No age rule ('People of all ages welcome'); no lot sales or membership wording. Nightly share not measured (no engine).",
+  "PHONE: stored 903-802-0434 -> (903) 336-1234 (operator contact page and Google).",
+  "WEBSITE: https://txlogcabinrvpark.com/ answers 503 'Under Maintenance' to plain HTTP right now; the pages are still published (page feed modified 2026-06) - keep the link. Wayback unavailable 2026-12-02. Stored note's '~4.5 mi S of Canton' corrected to the operator's 5.8 miles."
+ ]
+}
