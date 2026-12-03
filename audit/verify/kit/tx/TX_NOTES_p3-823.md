@@ -1,0 +1,24 @@
+# p3-823 notes
+## Google (gm.py 2026-12-02, browser under lock)
+- Whispering Oaks 4.3/173 +1 979-732-9494 pt 29.69255,-96.64751
+- Woodsy Hollow 4.6/146 +1 936-365-2267 site woodsyhollow.com pt 30.58922,-94.91897
+- York Creek 4.4/118 +1 830-500-0185 pt 29.78238,-98.01314
+- Abilene RV 4.3/235 +1 325-672-2212
+- Aggieland 4.4/139 +1 979-703-7937
+- American RV 4.2/342 +1 903-872-0233
+- Wolf Creek County Park (Fryer) 4.6/229 +1 806-435-4559 pt 36.22305,-100.64500
+- Willow Grove 4.4/629 +1 940-497-2226
+- Wise County Park 4.5/365 +1 940-644-1910
+- 7915 done (GS park passes gate)
+- 7336 done lakefront->lakeview (loop road)
+- waterdatafortexas 2026-12-02 21:00: Bridgeport 825.91 vs cons pool 836.00 (-10.09)
+- Navarro Mills 421.85 vs 424.50; Somerville 235.90 vs 238.00
+- 7341 done lakeview kept
+- 7342 done (phone new)
+- 7195 done lead lakefront 44/45
+- 7924 done (domain expired; long-stay lean)
+- 7930 done DROP CANDIDATE call-to-check
+- 7196 done lakefront kept borderline
+- 7356 done mostly long-term caveat
+- 7354 done mostly long-term, share unmeasured
+- 7359 done DROP CANDIDATE test4; pond->not

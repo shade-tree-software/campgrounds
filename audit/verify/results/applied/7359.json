@@ -1,0 +1,42 @@
+{
+ "id": 7359,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://americanrvparkcorsicana.com/site-fees-%26-discounts (operator, plain HTTP 2026-12-02): 'Nightly: Starting at $55'; 'Weekly: Starting at $310'; 'Extended stay (Monthly): Starting at $490/month + Electricity'; 'All spaces are full-hook ups with 50 AMP service. Prices listed are for two people. Add $3.00/night for each additional adult. Children under 18 are always free.'; 'Waterfront Site (Extended Stay/Monthly): Starting at $600/month + Electricity'; Premium, Pull-thru, Covered, FENCED sites likewise 'Extended Stay/Monthly'; 'Reservations must be cancelled 30 days prior to the arrival date'; 'All extended-stay guests must make a reservation in-person or over the phone. You can't reserve an extended-stay site online.'; 'Nightly and weekly reservations must be paid in full. You may reserve online'; 'Good Sam, AAA and AARP members along with active educators and government employees receive 10% off our site fees.'; 'In support of active first responders and our military we are proud to offer 10% off our site fees.'; '*Discounts apply to nightly rates only and can be applied for a maximum of 4 nights. Only one discount can be used per stay.'",
+  "https://americanrvparkcorsicana.com/about (2026-12-02): 'Less than five miles west of I-45'; 'three sparkling clean laundry/rest room facilities'; 'FREE Highspeed Wi-Fi'; '247 Full hook up sites'; '2 Tiny Houses'; 'Swimming pool'; 'Liberty Hall for rallies'",
+  "https://americanrvparkcorsicana.com/long-term-rv-rentals (2026-12-02): 'combines the rental of both a back-in site and RV for one price ... Rent starts at $800 month plus electricity ... Minimum 3 month stay required.'",
+  "https://americanrvparkcorsicana.com/park-map (site plan image 'rmg 23-014 American RV Park Site Plan Rev_r5v2.jpg', 2026-12-02): the pond ('Lake') lies between sites 228-245 on its west bank and 208-227 on its east bank; sites 42-53 are a row in the centre of the park by the office and pool, ~150 m+ from the pond",
+  "https://americanrvparkcorsicana.com/make-a-reservation (2026-12-02): 'Book ONLINE NOW!' -> https://www.camplife.com/1059/reservation/step1",
+  "audit/price_research/camplife_tier_2026-10-14.jsonl (CampLife 1059 booking API read 2026-10-14 in the driver browser): one site type 'Overnight/Weekly' with exactly seven sites - 42, 43, 44, 50, 51, 52, 53 (max length 35-80 ft) - every one-night quote $58.50 ($55 + a $3.50 once-a-stay charge)",
+  "Google Maps (gm.py, headless browser with the full desktop Chrome UA under the shared lock, 2026-12-02): 'American RV Park', 4345 State Hwy 31 W, Corsicana - 4.2 from 342 reviews; +1 903-872-0233; point 32.06309,-96.51499 (~100 m from the stored pin)",
+  "RV Life Algolia park 2750 'American RV Park & Sales' (2026-12-02): star_rating 4, price_level 2, avg_rate 35, cg_site_count 247, 112 ratings; RV Life reviews API (plain HTTP 2026-12-02): 10/2026 motorhome $53 site 53 pull-through; 3/2026 travel trailer $55; 3/2026 fifth wheel $58 (military); 2/2026 fifth wheel $48 site 53 'Lots of long term folks with cars and trucks racing through constantly'; 1/2026 motorhome $55 site 52",
+  "audit/price_research/gateways.py 32.06232,-96.51429: 'none within 40 km; nearest: Dallas 84 km'; Good Sam directory cache: gs false (not a Good Sam Park), military true"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 55, "nightly_high": 55, "currency": "USD", "checked": "2026",
+              "note": "Nightly from $55, weekly from $310, for two people; online bookings add $3.50 once a stay. Monthly from $490 plus electricity (pondside sites from $600), extended stays by phone or in person only. Cancel 30 days before arrival for a refund. Read 2026-12-02.",
+              "extra_person": {"included": 2, "amount": 3, "per": "night", "child": 0, "child_max_age": 17}},
+   "source": "https://americanrvparkcorsicana.com/site-fees-%26-discounts ('Nightly: Starting at $55'; 'Weekly: Starting at $310'; 'Prices listed are for two people. Add $3.00/night for each additional adult. Children under 18 are always free.'; 'Reservations must be cancelled 30 days prior'), read 2026-12-02; CampLife quotes $58.50 for one night (audit/price_research/camplife_tier_2026-10-14.jsonl, read 2026-10-14)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 247},
+   "source": "https://americanrvparkcorsicana.com/about ('247 Full hook up sites'), read 2026-12-02",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"good_sam": true, "military": true, "note": "10% off nightly rates, for up to 4 nights and one discount a stay, for Good Sam, AAA and AARP members, active educators, government employees, first responders and military."},
+   "source": "https://americanrvparkcorsicana.com/site-fees-%26-discounts ('Good Sam, AAA and AARP members along with active educators and government employees receive 10% off our site fees.'; 'active first responders and our military ... 10% off'; 'Discounts apply to nightly rates only and can be applied for a maximum of 4 nights. Only one discount can be used per stay.'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Private RV park at 4345 State Highway 31 in Corsicana, about an hour south of Dallas and under five miles west of I-45, with a pool, playground, sport court, dog park, rally hall and an on-site pond. Mostly long-term: only 7 of its 247 sites (a row of pull-throughs by the office) are sold by the night or week; the pondside sites are monthly only. Also rents tiny houses and RV-and-site packages. --Claude",
+ "summary": "Operator site 2026-12-02: nightly from $55 for 2 (+$3/adult, children free), weekly $310, monthly $490+ - fees confirmed; 247 sites (new count); 10% GS/AAA/AARP/military discount posted -> $49.50. CampLife sells only 7 Overnight/Weekly sites (42-44, 50-53) = 2.8% nightly. DROP CANDIDATE (test 4). Pond -> not waterfront recommended (pondside sites are monthly-only). Google 4.2/342.",
+ "flags": [
+  "DROP CANDIDATE (long-stay test 4: under 1 site in 10 sold nightly): CampLife's only RV type 'Overnight/Weekly' holds exactly 7 sites (42, 43, 44, 50, 51, 52, 53; read 2026-10-14) of the park's '247 Full hook up sites' (about page) = 2.8%. Every other class on the fee page is 'Extended Stay/Monthly' (Premium, Pull-thru, Covered, Fenced, Waterfront, tiny houses, RV+site combos with a 3-month minimum); 'All extended-stay guests must make a reservation in-person or over the phone.' RV Life 2/2026: 'Lots of long term folks with cars and trucks racing through constantly'. The Mountain View exception (AWH 2026-12-02: direct overnight-stop marketing + ~4.3+ on a few hundred reviews) does not clearly apply: the home page pitches 'easily accessible pull-thru sites' but Google is 4.2 from 342 and RV Life 4.0 from 112. Other tests: posted nightly rate and online booking (test 2 pass); no age rule; no lot sales.",
+  "PRICE GATE (passes on an operator-posted member discount): cheapest night $55 for two (operator, 2026-12-02; CampLife quotes $58.50 with its $3.50 once-a-stay charge) - over US$50; no gateway within 40 km (Dallas 84 km); not a Good Sam Park in the directory, but the operator posts 'Good Sam, AAA and AARP members ... receive 10% off our site fees' on nightly rates (up to 4 nights) -> $49.50. Camper reports 1-10/2026: $48-58.",
+  "WATERFRONT DOWNGRADE (pond -> not waterfront, recommended): the park's site plan puts the pond between sites 228-245 (west bank) and 208-227 (east bank), and the fee page sells 'Waterfront Site (Extended Stay/Monthly)' only - seasonal/monthly-only sites don't earn the value. The seven nightly sites (42-44, 50-53) are a centre row by the office and pool, ~150 m+ from the pond with rows of sites between. Replacement evidence: 'Operator site plan + fee page: pondside sites 208-245 are monthly-only (\"Waterfront Site (Extended Stay/Monthly)\"); the nightly sites 42-53 sit by the office ~150 m from the pond -> not waterfront for a nightly guest'.",
+  "Website: the stored CampLife link https://www.camplife.com/campground/American+RVP books this park (address 4345 State Highway 31 West, Corsicana). Phone (903) 872-0233 confirmed. Pin ~100 m from Google's point, inside the park - fine."
+ ]
+}
