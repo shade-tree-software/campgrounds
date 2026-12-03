@@ -1,0 +1,57 @@
+{
+ "id": 7170,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.nps.gov/bibe/planyourvisit/rgv_campground.htm (plain curl, read 2026-12-02): 'Rio Grande Village Campground'; 'Open year-round. RESERVATIONS ARE REQUIRED'; 'No First-Come First-Served Camping'; 'There is also a separate Rio Grande Village Group Tent Campground with four tent campsites ... Tents only, no RVs.'",
+  "https://developer.nps.gov/api/v1/campgrounds?parkCode=bibe (NPS API, DEMO_KEY, read 2026-12-02), 'Rio Grande Village Campground': phone 432-477-1121; hours 'Open year round. Please Plan Ahead. Reservations Required. Prime season is November 1 through April 30. Campground is open full capacity at that time. Due to extreme heat of the summer months, the campground operates at reduced capacity (25 campsites) from May 1 through October 31.'; fee '16.00 Per night. Campsite capacity is maximum of 8 people and two vehicles. Reservations required through www.recreation.gov. Park entrance fees are separate from campground fees. An entrance pass is required in the park and while staying in the campground.'; totalSites 93, electricalHookups 0; 'The campground accommodates large vehicles and RVs'; reservationInfo 'There are no first come, first served campsites ... November through April: 60 sites reservable up to 6 months in advance and 33 sites reservable up to 14 days in advance'; amenities flush toilets, coin-operated showers, laundry, dump station, potable water, camp store",
+  "https://www.recreation.gov/api/camps/campgrounds/234035 (read 2026-12-02): 'This fairly large campground has 100 campsites that range in size from small tent sites to large pull-through sites that can fit a 40-ft. (12 m) motor home. Please look carefully at each campsite description, as low hanging branches persist in the campground and not all sites are suitable for tall or long RVs and trailers.'; 'All campsites are reservable, some six months in advance, some two weeks in advance (campsites #14 (accessible), 20-25, 34, 61-65, 67-70, 72, 74-75, 87-100). There is no first-come, first served camping. A few sites are set aside for administrative use.'; 'There are no hookups available'; 'All campsites are within easy walking distance to water spigots, flush toilets, and utility sinks ... a fill/dump station is provided at the campground's entrance. Showers and laundry facilities can be found at the Rio Grande Village Store just outside the entrance'; notices 'No Showers. There are no showers at this campground. The Rio Grande Village camp store (a 5 to 15 minute walk) offers coin-operated showers.'; 'Generators. Many sites are in a NO generator zone. From November 1 until April 30, Generator hours are 8:00AM-11:00AM and 5:00PM-8:00PM'; 'High Wind Warning'; 'Contact the park at 432-477-2251 if you are late'",
+  "https://www.recreation.gov/api/camps/campgrounds/234035/rates (read 2026-12-02): STANDARD NONELECTRIC and TENT ONLY NONELECTRIC $16 in every season 2026-2028",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:234035 (catx.py, read 2026-12-02): 93 STANDARD NONELECTRIC sites; 82 permit RV/Tent/Trailer/Vehicle, 6 Tent/Trailer/Vehicle, 5 Tent/Vehicle; max vehicle length 15-65 ft (75 RV-permitted sites at 23 ft or more); no hookups",
+  "Esri World_Imagery with the rec.gov site points (450 m half-width frame, 2026-12-02): loops between the park road and the Rio Grande; the southern sites (001-009) are ~50-80 m from the river behind a dense riparian (cane/tamarisk) belt; stored pin is on the picnic/day-use area ~490 m W of the site centroid 29.18032,-102.95558"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 16, "nightly_high": 16, "currency": "USD", "checked": "2026",
+              "note": "$16 a night for every site, all seasons 2026-2028; up to 8 people and two vehicles a site. The Big Bend entrance fee is separate and a pass is required while camping. recreation.gov rate table and NPS campground record, read 2026-12-02."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234035/rates (STANDARD NONELECTRIC 16) + https://developer.nps.gov/api/v1/campgrounds?parkCode=bibe ('16.00 Per night ... Park entrance fees are separate from campground fees'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234035 ('No Hookups. There are no electricity, water or sewer hookups at this facility.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 93, "max_rig_ft": 40, "pull_through": true},
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=bibe (totalSites 93; rec.gov catalog also 93 bookable) + https://www.recreation.gov/api/camps/campgrounds/234035 ('large pull-through sites that can fit a 40-ft. (12 m) motor home'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "dump": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234035 ('water spigots, flush toilets, and utility sinks ... a fill/dump station is provided at the campground's entrance'), read 2026-12-02",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "Full capacity November 1-April 30; only 25 sites open May 1-October 31 because of the summer heat."},
+   "source": "https://www.nps.gov/bibe/planyourvisit/rgv_campground.htm ('Open year-round') + NPS API hours ('operates at reduced capacity (25 campsites) from May 1 through October 31'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "never", "window_opens_days": 180,
+              "note": "Reservations required; no first-come sites. About two-thirds of the sites open six months ahead and the rest only 14 days ahead (sites 14, 20-25, 34, 61-65, 67-70, 72, 74-75, 87-100). An arrival the day after the reservation starts counts as a no-show and can cancel the whole stay - call the park if late."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234035 ('All campsites are reservable, some six months in advance, some two weeks in advance (campsites #14 ...)'; 'There is no first-come, first served camping'; No Show notice) + https://www.nps.gov/bibe/planyourvisit/rgv_campground.htm ('No First-Come First-Served Camping'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "NPS campground in the Rio Grande Village area of Big Bend National Park, near the Rio Grande among cottonwoods, with views of the Sierra del Carmen; the park's main campground for large RVs. Low branches persist and not every site suits a tall or long rig, so read each site's description. Many sites are in a no-generator zone; generator hours Nov-Apr 8-11 am and 5-8 pm. Coin showers and laundry at the Rio Grande Village Store just outside the entrance; the concession RV park with hookups is next door. Very hot May-September; high winds. --Claude",
+ "summary": "NPS page + NPS API + rec.gov 2026-12-02: $16 all sites, no hookups, 93 sites (rec.gov prose says 100 incl. admin sites), pull-throughs to 40 ft, flush toilets/water/dump, year-round with only 25 sites May-Oct, reservations required (fcfs never), 6-month window for most sites and 14 days for 33. Phone found; pin 490 m off on the day-use area -> move. Not waterfront unchanged.",
+ "flags": [
+  "LENGTH: NPS/rec.gov posting 'large pull-through sites that can fit a 40-ft. (12 m) motor home' with the caveat 'low hanging branches persist in the campground and not all sites are suitable for tall or long RVs and trailers'. Catalog: 75 of 93 sites permit RV and post 23 ft or more - a 23-ft rig fits easily. No access-road length advisory for this campground (that is Chisos Basin).",
+  "WINDOW: rec.gov window is 6 months for most sites and 14 days for 33 (named sites) - window_opens_days 180 written (matches the federal row) with the 14-day sites in booking.note.",
+  "PIN: stored 29.18120,-102.96050 is on the picnic/day-use loop ~490 m W of the campground. Move to the rec.gov site centroid 29.18032,-102.95558 (NPS API point 29.18019,-102.95563 agrees).",
+  "PHONE: empty -> 432-477-1121 (NPS campground record and rec.gov facility phone; Big Bend main line). Rec.gov's late-arrival line is 432-477-2251. Websites (rec.gov + NPS page) confirmed.",
+  "COUNT: sites.count 100 -> 93 (NPS API totalSites 93 = rec.gov bookable sites; rec.gov prose says 100 with 'a few sites ... set aside for administrative use').",
+  "WATERFRONT: not waterfront unchanged. The southern sites (001-009) are ~50-80 m from the Rio Grande behind a dense riparian cane/tamarisk belt - no open ground; a riverview could not be shown from imagery (lead only if site photos show the river).",
+  "STATUS: open (NPS page 'Open year-round'; rate seasons loaded to 2028). Entrance fee is separate (not part of any gate)."
+ ]
+}

@@ -1,0 +1,13 @@
+# p3-816 TX notes
+- 7737 done: drop candidate test 2 (workforce, no nightly rate). Google 4.5/53
+- 7169 done: lakefront confirmed 010-014; pin move 31.58796,-97.26719; phone 254-756-5359
+- 7170 done: pin move 29.18032,-102.95558; count 100->93; phone 432-477-1121
+- 7744 done: $35 confirmed, G 4.7/51, workforce leaning passes
+- 7745 done: website dead->brownwoodrvpark.com, $39, riverview confirmed, pin move 31.7343,-98.9752
+- 7746 done: test-2 borderline drop (fulltime residents, FB only); riverview confirmed; reported 32-50
+- 7749 done: $40, G 4.2/42, name Rocking R, phone (210) 860-8226 on site
+- 15507 done: $49-61, pond defensible, bayfront lead (Salt Lake)
+- 7172 done: lakefront confirmed; pin move 30.30244,-96.56293; count 140
+- 7173 done: lakefront->lakeview recommended; pin move 33.28762,-94.17132; phone 903-796-2419
+- 7756 done: count 16, innRoad behind Turnstile (unread), RV Life $40 4/2025
+- apply.py dry run DENIED by the permission classifier (not retried)

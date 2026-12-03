@@ -1,0 +1,55 @@
+{
+ "id": 7169,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232709 (read 2026-12-02): 'REYNOLDS CREEK', phone 254-756-5359; 'Reynolds Creek features 51 campsites tailored for RVs and/or tents, with 10 of those being for equestrian travelers. Campground sites are open seasonally from April 1 to September 30, while equestrian sites remain open year-round. Equestrian Loop (Sites E01-E10): Features 10 premium sites with electric/water hookups and covered horse stalls. Standard RV & Tent Sites (Sites 9-43): Includes 35 spacious sites equipped electric/water hookups. Tent Sites (Sites 44-49): Features 6 rustic, water-only sites (no electricity) on the northern peninsula. Central restrooms with showers, an RV dump station, a playground, lake side picnic tables in the day use areas and a boat ramp.'; 'Perched on the scenic western shores of Waco Lake'; notices: 'Park gates are locked at 10 pm and do not reopen until 6am. There is a night exit'; 'Maximum stay at Waco Lake Project is 14 days in any 30 consecutive day period'; 'Camping equipment is limited to one RV/Trailer and up to two tents per site'; 'Campsites are limited to 10 people per campsite, including visitors. No more than 4 vehicles per site.'; 'Off-road vehicles not permitted'; amenities incl. Accessible Showers, Accessible Flush Toilets, Dump Station, Boat Ramp",
+  "https://www.recreation.gov/api/camps/campgrounds/232709/rates (read 2026-12-02): Peak Season 2026, 2027 and 2028 alike - STANDARD ELECTRIC $32 (sites 9-38), Double Site 39-40 $40, Group Site 41-43 $50, Group Site with 5 RV sites 24-28 $75, EQUESTRIAN ELECTRIC $32, TENT ONLY NONELECTRIC $20 (fee template per site from https://www.recreation.gov/api/camps/campsites/<id>)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232709 (catx.py, read 2026-12-02): 40 bookable units - 24 RV ELECTRIC (sites 009-017, 22, 23, 29-38, Double 39-40, Group 41-43, Group 24-28; permitted Tent/RV/Trailer...; Water Hookup Y; Electricity Hookup 50 on 009, 30 on 22-38, value missing on 010-017; pull-through 009, 013, 016, 017, 38; 'Proximity to Water: Lakefront' on 010, 011, 012, 30), 10 EQUESTRIAN ELECTRIC E01-E10 (50 A, a separate loop ~600 m E), 6 TENT ONLY NONELECTRIC 44-49. E-site notice: 'This campsite is primarily designed for equestrian users, but you do not need a horse to book a stay here'",
+  "https://www.waterdatafortexas.org/reservoirs/individual/waco (read 2026-12-02): 'Conservation Pool Elevation' 462.22 ft (NAVD88; 140.89 m); most recent 2026-12-02 17:15 458.70 ft, -3.52; 'Waco Lake: 84.9% full as of 2026-12-02'",
+  "Esri World_Imagery with the rec.gov site points (420 m and 150 m half-width frames, 2026-12-02): sites 009-017 on a small point on the east side of the park, 010-012 ~17-20 m from the water behind a brush/deadwood edge, 013-014 on open grass ~22-27 m from a pale rock shoreline band; 22-23 and 29-38 on the north shore behind white limestone ledges; stored pin on the inner loop road ~350 m S of the sites; E01-E10 a separate row ~600 m E",
+  "USGS 3DEP via epqs.nationalmap.gov (2026-12-02; lidar water surface 140.0 m), pool line 140.89 m: site 011 (31.58615,-97.26437) 144.52 m -> 143.96 at 5 m -> 143.04 at 10 m -> 141.96 at 15 m -> 140.00 at 20 m (pool ~17 m, pad 3.6 m above); 013 (31.58658,-97.26444) 144.90 -> 144.69 at 10 -> 144.05 at 15 -> 142.03 at 20 -> 139.89 at 25 (~22 m, 4.0 m above); 014 (31.58698,-97.26421) 144.40 -> 144.04 at 10 -> 143.22 at 20 -> 142.06 at 25 -> 139.93 at 30 (~27 m, 3.5 m above); 010 (31.5859,-97.26438) 144.94 -> 143.12 at 20 -> 139.99 at 30 (~26 m); 22 (31.58823,-97.2659) 145.83 -> 145.11 at 10 -> 140.92 at 20 (~20 m, 4.9 m above); 30 (31.58904,-97.26823) 148.21 -> 143.81 at 10 -> 140.00 at 20 (7.3 m above, ~15 m); 31 147.78 -> 146.29 at 10 -> 139.91 at 20; 32 (31.58926,-97.26891) 147.27 -> 139.91 at 10 m (6.4 m bluff)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 32, "nightly_high": 32, "currency": "USD", "checked": "2026",
+              "note": "Water and electric sites (standard and equestrian) $32 a night; Double Site 39-40 $40; Group Site 41-43 $50; Group Site 24-28 (5 RV sites) $75; tent-only water-only sites $20. Same rates 2026-2028. recreation.gov rate table, read 2026-12-02."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232709/rates + per-site fee templates (STANDARD ELECTRIC 32, EQUESTRIAN ELECTRIC 32, double 40, groups 50/75, TENT ONLY 20), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232709 ('electric/water hookups') + catalog (Electricity Hookup 50 on site 009 and E01-E10, 30 on 22-38; Water Hookup Y), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 51, "pull_through": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232709 ('51 campsites ... 10 of those being for equestrian travelers'; 35 standard sites 9-43; 6 tent sites 44-49) + catalog (Pull-through on 009, 013, 016, 017, 38), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232709 ('Central restrooms with showers, an RV dump station'; amenities 'Accessible Flush Toilets'), read 2026-12-02",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "Standard RV and tent sites (9-49) open April 1 to September 30; the equestrian loop (E01-E10, electric/water, no horse needed to book) stays open year-round."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232709 ('Campground sites are open seasonally from April 1 to September 30, while equestrian sites remain open year-round'; E-site notice 'you do not need a horse to book a stay here'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232709 (every site reservable; 'Maximum stay at Waco Lake Project is 14 days in any 30 consecutive day period'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "USACE (Fort Worth District) campground on the west shore of Waco Lake off Speegleville Rd, with a boat ramp, playground and the Lacy Point trail system. The east point's sites (10-14) sit on the shore; the north-shore sites (22-38) are on a limestone bluff above the water. The equestrian loop (E01-E10) has covered stalls and is a separate row ~600 m east; anyone may book it. Gates locked 10 pm-6 am (night exit only). --Claude",
+ "summary": "rec.gov 2026-12-02: 51 sites (35 W/E standard incl. double + two group sites, 10 equestrian W/E 50 A, 6 tent), $32 W/E (doubles/groups $40-75), showers, flush toilets, dump, 14-night max; standard loop Apr 1-Sep 30, equestrian loop year-round (season stored year_round, now with a loop note). Lakefront confirmed on the east-point sites 010-014 (3.5-4 m above the 462.22-ft pool at 17-27 m); north-shore 22-38 are bluff views. Phone found; pin 354 m off -> move.",
+ "flags": [
+  "WATERFRONT: lakefront CONFIRMED (not --AWH), resting on the east-point sites 010-014 (STANDARD ELECTRIC, sold by the night at $32; rec.gov tags 010, 011, 012 'Lakefront'). Pool used: Waco Lake conservation pool 462.22 ft NAVD88 = 140.89 m (waterdatafortexas.org, 2026-12-02; lake 3.5 ft low that day). 3DEP: site 011 pad 144.52 m, pool line ~17 m, 3.6 m above over a steady ~12-degree slope; 013 144.90 m, ~22 m, 4.0 m above (gentle 15 m then ~2 m over 7 m); 014 144.40 m, ~27 m, 3.5 m above (gentle 20 m, then ~2.3 m over 7 m). Esri: 013/014 on open grass to a pale rock shoreline band; 010-012 behind a thin brush/deadwood edge. Read as an easy walk down at full pool (Rayburn 7167 precedent: 3.6-4.1 m at 31-43 m kept); the reviewer may weigh the last 1-2 m rock edge. The north-shore sites are views, not on-water: 30 (tagged Lakefront) 148.21 m, 7.3 m above pool at ~15 m; 32 147.27 m dropping to the water in 10 m (6.4 m bluff over limestone ledges); 22 4.9 m above at ~20 m. Suggested evidence: '2026-12-02 (p3-816): east-point sites 010-014 3.5-4.0 m above the 462.22-ft NAVD88 pool (140.89 m) at 17-27 m, open grass/brush edge -> lakefront; north-shore 22-38 on a 5-7 m limestone bluff = view.'",
+  "PIN: stored 31.58480,-97.26680 is on the inner loop road ~354 m S of the RV sites (rec.gov facility point 31.58171,-97.26797 is ~700 m S). Move to the RV-site centroid 31.58796,-97.26719 (stored elevation 150 m was read at the old point).",
+  "PHONE: empty -> 254-756-5359 (recreation.gov facility phone / 'For local information, please call (254) 756-5359').",
+  "HORSES: the 10 equestrian sites are their own loop (E01-E10, covered stalls, ~600 m E of the main sites) - horse area explicitly separate, keep (Dale Hollow precedent). The fees treat E-sites as ordinary $32 W/E sites because rec.gov says anyone may book them; they are what keeps the campground open October-March.",
+  "SEASON: stored year_round (derived, rec.gov calendar) kept but given a loop note - general sites Apr 1-Sep 30, equestrian loop year-round. MAX LENGTH: catalog lengths 35-100 ft (010 is 35 ft; 7 sites list 0, 10 none) - max_rig_ft not written. Site amps on 010-017 are missing in the catalog (attribute value is the attribute name).",
+  "STATUS: open - rate seasons loaded 2026-2028, no closure notice. rec.gov militaryDiscount not written. Name: rec.gov 'REYNOLDS CREEK' on 'Waco Lake' - stored name fine."
+ ]
+}
