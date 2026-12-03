@@ -1,0 +1,12 @@
+# p3-814 notes
+- 14756 done: rename to Paradise in Woodville RV Park; 55+ removed; Google 4.4/59
+- 7701 done: drop candidate long-stay (rental application, Google 4.6/9)
+- 7076 done: pin move, 2027 closure ahead
+- 7292 done: lakeview kept, lakefront lead, pin 270m
+- 7705 done: no groups; phone conflict; riverview lead
+- 7159 done: pin 430m, phone added
+- 7706 done: drop candidate Google 3.9/50; adults only
+- 7707 done: pond confirmed
+- 7713 done: bayfront->bayview lead; price $50 narrow
+- 15506 done: bayfront confirmed, $50-95
+- 7077 done: lakefront confirmed 18/19; fees 12-25
