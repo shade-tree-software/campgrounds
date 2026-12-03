@@ -1,0 +1,67 @@
+{
+ "id": 7205,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.bradytx.us/955/Brady-Lake (City of Brady fee schedule, 'Effective October 1, 2025, Article 1.10, Ordinance 941', read 2026-12-03): 'Per day - full hookups (50 amp electric, water, sewer) If available, only one week in advance. $35'; 'Per day (water, 30 amp electric only) $25'; 'Per month - full hookup (approved by lake store manager as space available) $450'; 'RV with Electric only per day $20'; 'Tent Camping (maximum 10 days) $10 per day'; 'Dump Station Fee $10 per use'; links 'Brady Lake RV Reservations' -> https://www.campspot.com/book/bradytx",
+  "https://www.bradytx.us/881/Brady-Lake (read 2026-12-03): 'Facilities include a large pavilion, restrooms with showers, rv hookups, screened cabanas, cabins, tent sites, picnic areas, and gun range'; 'There are 23 RV hookups in the Park area, with additional RV hookups in the Pavilion area'; 'For reservations, call 325-597-1823 or come by the Lake Store located at 724 Fife Street. Online at Camp Spot.'",
+  "https://www.campspot.com/api/gator-core/v2/availability/parks/701 (Campspot, read in the headless browser under the lock, 2026-12-03; 2 adults, one night from 2026-12-08 and 2026-12-12): '30/50 WATER FRONT SITE' sites A-O (15) $27 incl. the $2 surcharge; 'WATER VIEW RV SITES' (33: 37-57, P-1..P-10) $27; 'ELECTRIC ONLY WATERVIEW RV SITES' (12, 5A, 5B, 6, 7) $20; rustic tent $12; every date read in 2027 (Jan, Mar, Jun) 'Park is closed for your dates' (2027 not loaded); park point 31.130985,-99.379873",
+  "audit/price_research/campspot_tier/waterfront_reaudit_2026-10-13.json (7205): Campspot per-site map places the 15 '30/50 WATER FRONT SITE's on the lake side of the north loop's west road",
+  "Esri World_Imagery 1000 m and 360 m frames at 31.1303,-99.3810 and 31.1348,-99.3832 (2026-12-03) + USGS 3DEP (EPQS): the pull-along row at ~31.1353,-99.3839 is 1744.5 ft; ground 1743.7 ft ~14 m west, 1737.1 ft ~28 m west, lidar water 1734.6 ft ~45 m west",
+  "https://www.waterdatafortexas.org/reservoirs/individual/brady-creek (TWDB, read 2026-12-03): conservation pool 1,743.00 ft; 1,740.67 ft on 2026-12-03 (-2.33)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 20,
+    "nightly_high": 35,
+    "currency": "USD",
+    "checked": "2026-12",
+    "note": "City fee schedule (effective October 1, 2025): full hookups $35 a day, bookable only a week ahead when one is free; water and 30-amp power $25; power only $20; monthly full hookup $450 with the lake store manager's approval. Campspot sells the water-and-power sites (waterfront and water view) at $25 plus a $2 surcharge once per stay, and the power-only sites at $20. Dump station $10 a use. Read 2026-12-03."
+   },
+   "source": "https://www.bradytx.us/955/Brady-Lake (fee schedule) + Campspot availability API (park 701, 2026-12-08/12), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "campspot",
+    "url": "https://www.campspot.com/book/bradytx",
+    "note": "The water-and-power and power-only sites book on Campspot; the full-hookup sites only by phone or at the Lake Store, no more than a week ahead. 2027 dates were not yet open on Campspot in December 2026."
+   },
+   "source": "https://www.bradytx.us/881/Brady-Lake ('For reservations, call 325-597-1823 or come by the Lake Store ... Online at Camp Spot') + /955 ('If available, only one week in advance') + Campspot, read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://www.bradytx.us/955/Brady-Lake ('full hookups (50 amp electric, water, sewer)'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 53
+   },
+   "source": "Campspot availability API (RV types: 15 waterfront + 33 water view + 5 electric-only), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "dump": true
+   },
+   "source": "https://www.bradytx.us/881/Brady-Lake ('restrooms with showers') + /955 ('Dump Station Fee $10 per use'), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "City of Brady park on Brady Lake, the city's reservoir. The lakefront value rests on the 15 waterfront sites A-O, a pull-along row on the lake side of the north loop's west road; the other RV sites are sold as water view. Also cabins, screened cabanas, tent sites, boat ramps, a pavilion and a shooting range. --Claude",
+ "summary": "City fee schedule + Campspot: $20 power-only / $25 water+30A (Campspot, +$2 per stay) / $35 full hookups by phone a week ahead; 53 RV sites on Campspot (A-O waterfront, 33 water view, 5 power-only); 2027 not yet open. Fees 20-35 confirmed manual, booking url, sites 53, showers/dump added. Lakefront confirmed on sites A-O.",
+ "flags": [
+  "WATERFRONT (lakefront confirmed, sites A-O): Campspot's '30/50 WATER FRONT SITE' row (A-O, 15 sites, sold by the night at $25) is the pull-along row on the lake side of the north loop's west road (~31.1353,-99.3839). 3DEP: pads 1744.5 ft, only ~0.5 m above Brady Lake's 1,743.00 ft conservation pool (TWDB); the full-pool line (1743.7 ft at ~14 m, 1737 ft at ~28 m west) lies ~15-25 m from the row across open, unused ground with scattered tree clumps - well inside 50 m, and the kayak test passes easily. The lake is 2.3 ft below conservation pool today.",
+  "PIN: stored 31.12960,-99.38210 sits among the southern (water-view) loops, ~650 m south of the waterfront row; under the split threshold and on the same park roads, so no split. If the pin should sit by the sites the lakefront value rests on, 31.1353,-99.3839 is the row.",
+  "MONTHLY: 'Per month - full hookup (approved by lake store manager as space available) $450' - a city park, so no long-stay test; noted only.",
+  "SEASON: not written - the city pages give no campground season and Campspot simply had not loaded 2027."
+ ]
+}

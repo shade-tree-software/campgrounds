@@ -1,0 +1,12 @@
+# p3-848 TX notes
+- 7928 done: Campspot 0-45 (class C types), Google 4.7/215, long-term $350/mo option, all sites nightly.
+- 7929 done: $40 overnight, year-round, 75 FHU, Google 4.4/135, mostly long-stay kept.
+- 7198 done: no city site; $15 reported, FCFS dropbox; mostly oilfield workers.
+- 7098 done: rec.gov 35 sites $28, Apr-Sep; pin 850m off -> 32.6090,-97.4885; lakefront lead 26-30.
+- 7205 done: lakefront A-O confirmed, fees 20-35, 53 sites.
+- 7020 done: CPS $60 FHU phone; pin on neighbouring RV park -> 29.2925,-98.2979; count cleared.
+- 7210 done: $40/day Rec1, 40 PT FHU, phone 830-931-4070.
+- 7212 done: free, 3 nights, reported; no city page.
+- 7215 done: city page $15, 11 spots; website+phone added.
+- 7124 done: pin on Lakeside 7129 -> 31.8360,-99.5805; lakefront confirmed 413/406.
+- 7128 done: 29 sites $28-30, lakefront kept borderline (3.3-4.2 m).

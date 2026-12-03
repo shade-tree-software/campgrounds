@@ -1,0 +1,54 @@
+{
+ "id": 7098,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232917 (BEAR CREEK, read 2026-12-03): phone 817-292-2400; Facilities 'individual campsites with utility hookups, a large group camping pavilion, restrooms with showers, trailer dump station, and boat launching'; Natural Features 'lies along the east side Bear Creek on the south side of the lake'; Recreation 'individual & group camping are available in Bear Creek, April thru September'; notices 'Campground is open April - September', 'Gates are closed from 10 p.m. until 6 a.m.', 'CHECK OUT 2PM CHECK IN 3PM', no cash since 1 October 2023; rules maxStay 14 nights (rolling 30 days); amenities 'Drinking Water', 'Dump Station', 'Electric Hookups', 'Flush Toilets', 'Showers', 'Water Hookups', 'Paved Sites'",
+  "https://www.recreation.gov/api/camps/campgrounds/232917/rates (read 2026-12-03): Peak Season 2026-04-01 to 2026-09-29 and 2027-04-01 to 2027-09-29: STANDARD ELECTRIC $28, GROUP STANDARD ELECTRIC $125 (a $26 template exists but no site carries it)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232917 (catalog, read 2026-12-03): 47 sites - 35 'Open' reservable STANDARD ELECTRIC sites (03-17, 19, 21, 23-40; RV/Trailer/Tent, max vehicle 15-85 ft, 5 pull-through, all $28; 50 amp at 04, 06-09, 30 amp elsewhere; water; no sewer), 11 'Not Available' non-reservable sites (01, 02, 18, 20, 22, 41-46; 01 and 02 carry the only sewer), 1 group site; per-site lat/lng",
+  "https://www.recreation.gov/api/camps/availability/campground/232917/month (April 2027, read 2026-12-03): sites Available from 2027-04-01",
+  "https://www.swf-wc.usace.army.mil/benbrook/Recreation/Camping/ (USACE Fort Worth District, read 2026-12-03): 'For individual campsite reservations in South Holiday and Bear Creek, click the link below'; gates closed to incoming traffic 10 p.m. - 6 a.m.",
+  "Esri World_Imagery with the rec.gov site points, 1800 m, 220 m and 180 m frames (2026-12-03) + USGS 3DEP (EPQS) spot elevations: pads 23 702.4 ft, 24 703.3, 26 701.4, 28 700.6, 29 699.8, 30 701.2; lidar water surface 693.9 ft",
+  "https://www.waterdatafortexas.org/reservoirs/individual/benbrook (TWDB, read 2026-12-03): conservation pool 694.00 ft; 687.25 ft on 2026-12-03 (-6.75)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 28, "currency": "USD", "checked": "2026", "note": "Every reservable water/electric site $28 (2026 and 2027 seasons); group site $125."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232917/rates + per-site price_range in the catalog (all 35 reservable sites $28), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14, "note": "Check-in 3 p.m., check-out 2 p.m.; no cash. The entrance gate is closed 10 p.m. to 6 a.m."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232917 (35 reservable sites; maxStay 14 nights; notices), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:232917 ('Electric Hookup' 50 at reservable sites 04, 06-09; 'Water Hookup' Y), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 35, "max_rig_ft": 85, "pull_through": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:232917 (35 Open reservable individual sites; max vehicle length to 85 ft at 17, 23; 5 pull-through), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232917 ('restrooms with showers, trailer dump station'; amenities Flush Toilets, Showers, Dump Station, Drinking Water), read 2026-12-03",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "04-01", "closes": "09-30", "note": null},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232917 (notice 'Campground is open April - September'), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers campground along the east side of the Bear Creek arm on the south side of Benbrook Lake, off Ben Day-Murrin Road, in three groups on one park road: shaded sites by the creek at the south end, a middle group near the boat ramp, and a row on the point facing the open lake. --Claude",
+ "summary": "rec.gov: 35 reservable water/electric sites (50A at 5, max 85 ft, 5 pull-through) all $28, Apr-Sep, 14-night max, showers/flush/dump. Fees 26-28 -> 28-28, count 35, max 85, pull-through, flush toilets/potable water added, season confirmed manual. Pin ~900 m off (on South Holiday's shore) - re-pin. Lakeview -> lakefront upgrade lead (sites 26-30 on the point).",
+ "flags": [
+  "WATERFRONT UPGRADE LEAD (stored lakeview, not --AWH): on the point, pads 26, 27, 28, 29 and 30 (reservable by the night, $28) sit ~32-46 m from the shore over open mown grass with only a sparse brushy fringe at the water's edge and no road or day use between (Esri, rec.gov site points: 26 at 32.61218,-97.48808 ~32 m; 28 at 32.61269,-97.48801 ~41 m; 29 at 32.61311,-97.48801 ~32 m; 30 at 32.61327,-97.48772 ~46 m). 3DEP puts those pads 5.8-7.5 ft (1.8-2.3 m) above the 694.0 ft conservation pool (TWDB) over a gentle 3-4 degree slope - the kayak test passes. That reads as lakefront for 26-30. Site 26 has the boat-ramp lot just south of it. Sites 23/24 are ~20-25 m from the water but 8.5-9.4 ft up behind a tree clump - a view. Benbrook is 6.75 ft below conservation pool today, so the water's edge is farther out now. Reviewer decides the raise; I did not see rec.gov site photos.",
+  "PIN: stored 32.6135,-97.4975 sits across the Bear Creek arm at South Holiday (7179, 0.4 km away), ~850 m from the nearest Bear Creek site. The 35 public sites run 1.3 km along one park road (south group 32.6040,-97.4955; middle 32.6092,-97.4888; point 32.6125,-97.4876). Proposed pin: 32.6090,-97.4885 (middle group, where the entrance road meets the loops). Not a split: one entrance and one park road.",
+  "PHONE: empty -> 817-292-2400 (recreation.gov facility phone; 'For local information, please call (817) 292-2400').",
+  "SITES: 11 catalog sites (01, 02, 18, 20, 22, 41-46) are 'Not Available' and not reservable; 01 and 02 carry the only sewer hookups (likely host/staff sites), so sewer is not written. The old note's '46 individual sites' counted them.",
+  "NOTE: the old note placed Bear Creek 'in Mustang Park'; rec.gov puts it on the east side of the Bear Creek arm (Mustang Park is elsewhere on the lake) - dropped. The brief's coastal/hurricane checks don't apply (inland reservoir)."
+ ]
+}
