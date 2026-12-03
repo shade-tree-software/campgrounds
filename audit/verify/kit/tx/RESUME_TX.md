@@ -25,6 +25,24 @@ Apply its hand-back:
 
 Next id 15850. NEXT: p3-838.
 
+**SESSION STOP 2026-12-03** (AWH: "pause after this batch, save everything so a new session knows where to pick up, push, and deploy"). Queue p3-779..837 applied, all committed, pushed and deployed. About 257 TX entries are still unverified, then TX leads 1-30 (audit/verify/leads/tx_leads.txt, run each via kit/tx/lead_build.sh + lead_apply.sh as kit/ut/RESUME_UT.md "HOW TO RUN A LEAD" says), then OK, AR, then every remaining state. ONE verifier at a time (AWH 2026-12-02: TX parallel exception ended).
+
+**Quickest restart** (the two scripts wrap the recipe below; S = the new session's scratchpad):
+
+    SCRATCH=$S audit/verify/kit/tx/build_batch.sh p3-838        # prints the 11 ids, writes $S/p3-838_agent.txt
+    # launch ONE background general-purpose agent with the prompt in "Launch ONE" below, plus:
+    #   "Touch only your own entries' result files, and use the headless-browser lock as your brief says. Run the apply.py dry run
+    #    as a command on its own (not chained with other commands). Don't run trips.py or other app modules except the
+    #    trips.campground_references check your brief names. Don't import repo modules from the repo tree in a way that writes
+    #    files there (copy helpers to your scratch folder first)."
+    # apply per steps 1-3 and 5 below (drops, apply.py, $S/post_p3-838.py, logs), then:
+    SCRATCH=$S CLAUDE_SESSION_URL=<session url> audit/verify/kit/tx/commit_batch.sh p3-838 "resume line" "commit subject"
+
+commit_batch.sh runs the tests, copies the verifier's TX_NOTES, appends the line below, bumps NEXT, commits explicit paths and cleans scratch. Post-script gotcha: pin()/ph()/web() assert the exact stored string (e.g. '34.54580,-101.45510', not '34.5458,...'), so print stored values first.
+
+Rulings used this stretch (all in memory / the curation doc): Mountain View test-4 exception (marketed overnight stop + ~4.3+ on a few hundred reviews keeps a park under 1 in 10 nightly, with the caveat); on-the-fence mostly-long-term = drop; Google under 4.0 with 25+ reviews = automatic private drop; borderline price/quality = drop unless Google ~4.7+; a pond needs named sites; an operator-posted Good Sam member discount passes the price gate but does NOT set discounts.good_sam (that is the directory's Good Sam Park flag).
+Open for AWH (in criteria_followups.md, not asks): 7520 Fort Clark Springs ($50 + its own 3% booking fee), 7543 Great Escapes El Paso (thin Mountain View exception), 7617 Lakepoint (full-timer community, nights on RoverPass), 7452 Coastal Oaks (AWH's 10-14 keep re-flagged), 7864 Trails at Lavender Road ($25 per-stay cleaning fee). Closures to set when they start: 7076 Pedernales Falls (2027-03-01), 7083 Seminole Canyon (2027-04-01), 7085 South Llano River (Apr-May 2027).
+
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
 - p3-780 (2026-12-02): 8 applied, drops 7372 Azle (Google 3.8) + 7388 Be Blessed (borderline + 3.6) + 7406 Bluff Creek (bike-ranch passes $70); 7013 riverview; 7099 coastal shore; phones 7099/7013; websites 7013/14783.
