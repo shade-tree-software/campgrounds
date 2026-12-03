@@ -1,0 +1,77 @@
+{
+ "id": 7122,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232430 (2026-12-03): 'DOUBLE LAKE RECREATION AREA', phone 936-653-3448, 'For facility specific information, please call (936) 344-6205.', 'The campground is surrounded by the 23-acre Double Lake.', 'Only boats with small electric motors are allowed.'; rules maxConsecutiveStay 14; notices: 'Two vehicles included with each standard site fee ... extra vehicles charged $9 per night on-site', 'Only two tents and up to eight people are allowed at a single occupancy campsite', 'No access from 10 p.m.-6 a.m. for newly arriving campers', 'Day use fee of $7 per vehicle per day ... dump station use $5 per use', 'Site must be occupied in the first 24 hours of reservations'; amenities Electric Hookups, Sewer Hookup, Flush Toilets, Water Spigot; is_deactivated false",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232430 (catx.py, 2026-12-03): 43 overnight sites - 16 STANDARD ELECTRIC + 4 RV ELECTRIC reservable (+1 of each not reservable: 050, 029), 11 STANDARD NONELECTRIC (Max Vehicle Length 20-25 ft), 1 TENT ONLY (014), 9 GROUP TENT ONLY AREA (00A-00J); 22 electric sites all 50 A with water, 10 of them (loops NORT/NDBL) with sewer; reservable max vehicle lengths up to 45 ft (032, 036; 029 also 45 but not reservable)",
+  "https://www.recreation.gov/api/camps/campgrounds/232430/rates (2026-12-03): 2026 and 2027 Peak: STANDARD NONELECTRIC 20, RV ELECTRIC 30, STANDARD ELECTRIC 32, double sites 62/66, GROUP TENT ONLY AREA 85",
+  "https://www.fs.usda.gov/r08/texas/recreation/double-lake-recreation-area (last updated September 10, 2026; read 2026-12-03): 'Site Open'; 'Double Lake Swim Beach is closed for the Season.'; 'Campsites ... are available by reservation through https://www.recreation.gov/'; fees 'Single Site: $20 per night', 'Single Site with electric hook-up: $32', 'Double Site with electric hook-up: $62', 'Single RV Site with electric hook-up: $30', 'Double RV Site with electric hook-up: $66', 'Group Site: $85'; 'Yes, Flush toilet(s)'; 'Potable water is available at this site.'; lat/long 30.5526,-95.1325",
+  "Esri World_Imagery with the 42 rec.gov site points plotted (satpts.py, 2026-12-03): the loops sit under continuous pine-hardwood canopy N and W of the lake's vegetated north arm; nearest RV-capable site 055 (STANDARD ELECTRIC, 26 ft) ~25-35 m from the arm's edge through trees; west loop sites 001/002/005 ~55-70 m through forest"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 20,
+    "nightly_high": 32,
+    "currency": "USD",
+    "checked": "2026",
+    "extra_vehicle": {
+     "included": 2,
+     "amount": 9,
+     "per": "night"
+    },
+    "extra_person": {
+     "max_people": 8
+    },
+    "note": "2026-27: $20 for a single site without hookups (posted 20-25 ft), $30 for an RV site with electric, $32 for a standard site with electric; double sites $62-66, group tent sites $85. Dump station $5 a use; day use $7 a vehicle."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232430/rates (2026 and 2027 Peak: STANDARD NONELECTRIC 20, RV ELECTRIC 30, STANDARD ELECTRIC 32) + https://www.fs.usda.gov/r08/texas/recreation/double-lake-recreation-area (same fee list) + rec.gov notices ('Two vehicles included with each standard site fee ... extra vehicles charged $9 per night'; 'Only two tents and up to eight people'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "max_stay_nights": 14,
+    "note": "Reserve on recreation.gov. No arrivals for new campers between 10 p.m. and 6 a.m.; a reserved site must be occupied within the first 24 hours."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232430 (rules maxConsecutiveStay 14; notices 'No access from 10 p.m.-6 a.m. for newly arriving campers', 'Site must be occupied in the first 24 hours of reservations') + FS page ('available by reservation through https://www.recreation.gov/'), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "recreation.gov campsite catalog 232430 (22 sites 'Electricity Hookup' 50, 'Water Hookup' Y; 10 with 'Sewer Hookup' Y in loops NORT/NDBL), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 43,
+    "max_rig_ft": 45
+   },
+   "source": "recreation.gov campsite catalog 232430 (43 overnight sites incl. 9 group tent and 1 tent-only; reservable sites 032 and 036 'Max Vehicle Length' 45), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "potable_water": true,
+    "dump": true
+   },
+   "source": "FS page ('Yes, Flush toilet(s)'; 'Potable water is available at this site.') + rec.gov notice ('dump station use $5 per use'), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Civilian Conservation Corps-built (1937) recreation area in the Sam Houston National Forest near Coldspring, its loops under tall pines and hardwoods around 23-acre Double Lake (small electric motors only); swim beach with a concession bathhouse (closed off-season), a 21-mile mountain-bike loop around the lake and the Lone Star Hiking Trail to Big Creek Scenic Area. Nonelectric sites post 20-25 ft. --Claude",
+ "summary": "rec.gov + FS page 2026-12-03: $20-32 confirmed (2026/27); reservable on rec.gov, 14-night max, extra vehicle $9 over 2, 8 people max; 43 sites (22 at 50 A with water, 10 with sewer), max rig 40 -> 45 ft (rec.gov catalog); flush toilets, potable water, dump. FS: 'Site Open' (beach closed for the season). Waterfront stays not waterfront (canopy). Phone empty -> 936-653-3448. Note rewritten.",
+ "flags": [
+  "WATERFRONT LEAD (stays not waterfront): site 055 (STANDARD ELECTRIC, 26 ft, ~30.55219,-95.13416) lies ~25-35 m from the lake's north arm, which on imagery is a vegetation-choked (lily/marsh) arm, and the loops are under continuous canopy - nothing confirms open ground or an apron, so unsure stays down. Double Lake is a small CCC impoundment (23 acres), not a fluctuating reservoir, so no conservation-pool figure applies. rec.gov 'Proximity to Water' is blank on every site. Not coastal.",
+  "PHONE: stored empty -> 936-653-3448 (rec.gov facility phone); rec.gov's description says 'For facility specific information, please call (936) 344-6205' (Sam Houston NF district office) - either is official; I'd store 936-653-3448.",
+  "SITES: max_rig_ft 40 (note prose) -> 45 per the rec.gov catalog (sites 032, 036). The 11 nonelectric sites post 20-25 ft: a 23-ft rig fits the 25-ft ones (011, 013, 015, 019, 001, 002, 005, 007) - the $20 low stands on those.",
+  "FACILITIES: showers (stored derived from note prose) not confirmed - rec.gov mentions only a beach 'concession stand with bathhouse', its amenity list has no showers, the FS page lists flush toilets and water only; left as stored, unverified.",
+  "STATUS: open (FS 'Site Open', page updated 2026-09-10); the swim beach is closed for the season. rec.gov facility point (30.5331,-95.1289) is ~2 km S of the loops; the stored pin 30.5515,-95.1327 is within ~50 m of the site centroid (30.5511,-95.1329) - fine."
+ ]
+}

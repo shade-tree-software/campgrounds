@@ -1,0 +1,12 @@
+# p3-829 TX notes
+- 7484 done: dead domain, Google 4.2/39 (940) 549-7530
+- 7485 done
+- 7492 done
+- 7495 done (long-stay borderline)
+- 7122 done
+- 7223 done (reported)
+- 7500 done (drop cand test2)
+- 7502 done (website spam->new; gateway)
+- 7503 done
+- 7123 done (lakefront->lakeview, pin)
+- 7506 done

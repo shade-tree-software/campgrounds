@@ -1,0 +1,70 @@
+{
+ "id": 7123,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232583 (2026-12-03): 'EAST FORK (TX)', phone 972-442-3141; 'The campground offers 50 sites with water and electric hookups, plus 12 tent-only sites. There are not sewer hook-ups at the campsite, but there is a dump station located near the park entrance. It's the only campground at Lavon Lake with 50-amp electricity. Extra conveniences include hot showers and two boat ramps.'; 'Horses are allowed at the Equestrian Loop, and each equestrian site has a portable horse stall.'; rules maxStay 14 nights 'Rolling 30 Days'; notices 'Walk-in sites are available', 'The park entrance gate closes at 10 p.m., and the gate re-opens at 10 a.m. No vehicle entry allowed into the park between 10 p.m. and 10 a.m.'; amenities ['Showers']",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232583 (catx.py, 2026-12-03): 70 sites - loop CLOO 01-50 STANDARD ELECTRIC (RV/Tent/Trailer, 50 A + water, Max Vehicle Length 46-60 ft; 02, 03, 47, 48, 49, 50 not reservable), TLOO T-01..T-12 TENT ONLY, Equestrian E01-E11 EQUESTRIAN ELECTRIC (Horse equipment only, ~33.0363,-96.5160, its own loop ~250 m SW of loop C), one GROUP STANDARD ELECTRIC; 'Proximity to Water' blank on every site",
+  "https://www.recreation.gov/api/camps/campgrounds/232583/rates (2026-12-03): 2026 and 2027 Peak - STANDARD ELECTRIC 30, EQUESTRIAN ELECTRIC 30, TENT ONLY NONELECTRIC 14, GROUP 150",
+  "Esri World_Imagery with the loop-C site points plotted (satpts.py, 2026-12-03): loop C is an open grassy oval; between its northern sites (39, 41, 43, 45) and the Lavon shore lie the campground's own perimeter road and a mowed strip with picnic tables, then an eroded scarp; nearest RV sites 43/45 ~70-75 m from the water edge, 39 ~95 m; the south side faces a marina cove ~65 m off across the park road and brush",
+  "USGS 3DEP EPQS (2026-12-03): site 43 (33.03948,-96.51376) 514.8 ft; shore point N of it (33.04030,-96.51391) 493.5 ft; shore N of site 35 504.6 ft (scarp)",
+  "https://www.waterdatafortexas.org/reservoirs/individual/lavon (TWDB, 2026-12-03): 'Conservation Pool Elevation (ft) 492.00'; most recent water level 487.31 ft (-4.69)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 30,
+    "nightly_high": 30,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "2026-27: $30 for every electric site (tent-only sites $14, group site $150)."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232583/rates (2026 and 2027 Peak: STANDARD ELECTRIC 30, TENT ONLY NONELECTRIC 14, GROUP STANDARD ELECTRIC 150), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "some_sites",
+    "max_stay_nights": 14,
+    "note": "Reserve on recreation.gov; six RV sites (02, 03, 47-50) are first-come. 14 nights in any rolling 30 days. The entrance gate is closed to vehicles from 10 p.m. to 10 a.m."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232583 (maxStay 14 'Rolling 30 Days'; 'Walk-in sites are available'; gate notice) + catalog (sites 02, 03, 47, 48, 49, 50 reservable false), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": false
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232583 ('50 sites with water and electric hookups'; 'There are not sewer hook-ups at the campsite'; 'the only campground at Lavon Lake with 50-amp electricity'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 70,
+    "max_rig_ft": 60
+   },
+   "source": "recreation.gov campsite catalog 232583 (70 sites: 50 RV/electric, 12 tent-only, 10 equestrian, 1 group; site 37 'Max Vehicle Length' 60), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "dump": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232583 ('hot showers'; 'a dump station located near the park entrance'), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers campground on the south shore of Lavon Lake east of Wylie: a big open, lightly treed loop of long electric sites set back above the lake behind the park road; separate tent and equestrian loops (each equestrian site has a portable horse stall), two boat ramps, a swim beach and the Trinity Trail trailhead. --Claude",
+ "summary": "rec.gov 2026-12-03: $30 confirmed (2026/27); reservable, 6 first-come sites, 14 nights in 30, gate closed 10 p.m.-10 a.m.; 50 A + water, NO sewer (stored sewer absent -> false); 70 sites (50 RV, 12 tent, 10 equestrian, group), max 60 ft; showers, dump. Waterfront re-measured: lakefront -> lakeview (sites 70-95 m and ~22 ft above the 492-ft pool, park road between). Pin ~250 m S of the loop - re-pin. Note rewritten.",
+ "flags": [
+  "WATERFRONT DOWNGRADE: lakefront -> lakeview. Stored evidence ('north-loop and west-loop pads ... within ~50m of riprap/open-grass shoreline apron') does not hold when the site points are plotted: the nearest RV sites 43 (33.03948,-96.51376) and 45 are ~70-75 m from the water edge and 39 ~95 m, with the campground's own perimeter road plus a picnic-table strip between, ending in an eroded scarp. 3DEP: site 43 at 514.8 ft vs the shore at 493.5 ft, against Lavon's conservation pool of 492.00 ft (TWDB; today 487.31 ft) - ~22 ft (6.7 m) above full pool, a view by the kayak test. Open lawn gives the north-side sites a clear lake view -> lakeview. Replacement evidence: 'rec.gov 232583 site points on Esri imagery 2026-12-03: loop C north sites 39/41/43/45 70-95 m from the Lavon shore across the campground perimeter road and a picnic strip to an eroded scarp; 3DEP site 43 514.8 ft vs shore 493.5 ft, conservation pool 492.00 ft (TWDB) -> open-lawn lake view, not on the water'. Not an --AWH value.",
+  "PIN: stored 33.03721,-96.51469 sits at the entrance road junction SW of the campground, ~250 m from the RV loop; move to the loop-C site centroid ~33.0385,-96.5124.",
+  "EQUESTRIAN: a separate Equestrian Loop (E01-E11, horse equipment only, ~33.0363,-96.5160) beside the general loop - its own loop, so not a mixed-loop drop; the note names it.",
+  "HOOKUPS: sewer written false ('There are not sewer hook-ups at the campsite'); stored hookups had no sewer key.",
+  "STATUS: open; rec.gov listing active, 2026 and 2027 rates loaded. No Corps closure found (the USACE Lavon page answered but holds no campground notice). Phone 972-442-3141 confirmed (rec.gov). Not coastal."
+ ]
+}

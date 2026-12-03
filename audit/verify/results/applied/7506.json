@@ -1,0 +1,52 @@
+{
+ "id": 7506,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://eastlucasrvpark.webflow.io/ (operator, Webflow; plain HTTP 2026-12-03; '<!-- Last Published: Thu Mar 05 2026 -->'): page title '#1 Long-Term Full Hookup RV Park Near Beaumont, TX'; 'a convenience store, on-site laundry facility'; 2590 E Lucas Dr, Beaumont; (409) 899-9209; 'Book Now' links go to https://my.innago.com/login (a tenant/property-management login, not a public booking engine); footer links to www.eastlucasrvpark.net, which does not resolve (DNS SERVFAIL)",
+  "https://eastlucasrvpark.webflow.io/camping (2026-12-03): 'BACK-IN/PULL THRUS: Nightly: $50 Weekly: $200 Note: Prices may vary depending on the duration of stay.'; 'Amenities Included: 30/50 AMP, Bath/Laundry Building Access, W/S/E Hookups, Complimentary Free Wifi'; '* We can accomodate (10ft to 45ft max)'; 'On site RV rentals: Nightly: $70'. Below that the page still carries an unedited template's seasonal tables and 'Riverside' site types ('Virgin River flowing behind the site', '*Posted rates are for 2023. Please call for 2024 rates.') that describe another park - not used",
+  "https://eastlucasrvpark.webflow.io/extended-stay (2026-12-03): 'Cheapest Month Stay in Beaumont, TX'; 'Long Term RV Lots & Mobile Homes for Rent'; apartment $1,300 and mobile home $1,600 a month; no RV monthly figure",
+  "https://eastlucasrvpark.webflow.io/park-info (2026-12-03): 'Full hook-up sites with water, electricity (30/50 amp), and sewer connections.'; 'Clean and modern restroom and shower facilities.'; 'On-site laundry facilities'; 'Wi-Fi access'; 'Tenants are not permitted to utilize Generators on this property at any time.'; 'Reservations can be made by booking online, phone, email, or coming in-person.'; 'Check-in time is at 9:30am, and check-out time is at 6pm.'",
+  "https://eastlucasrvpark.webflow.io/amenities (2026-12-03): 'Laundry , Private restrooms with Showers and Toilets', 'Free high-speed internet', 'Coin-operated laundry on site', 'On-site propane refill service'",
+  "Google Maps (gmt.py, headless Chrome, full desktop UA, shared lock, 2026-12-03): 'East Lucas RV Park' 4.4 (109 reviews), 2590 E Lucas Dr, +1 409-899-9209, websites innago.com and eastlucasrvpark.webflow.io, plus code 4VGF+CC (= stored pin); reviews '2 weeks ago': 'A R.V park for out of town workers and for people who just want to set up there rv to stay a while or for a little getaway... the rates are very reasonable compared to others and motels'; '2 months ago': 'Came down here for work ... helped me into a spot about midnight'",
+  "audit/price_research/gateways.py 30.1260,-94.1265 (2026-12-03): none within 40 km; nearest Houston 127 km"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 50, "nightly_high": 50, "currency": "USD", "checked": "2026",
+              "note": "Back-in and pull-through RV sites $50 a night, $200 a week (prices may vary with length of stay); on-site rental RVs $70 a night."},
+   "source": "https://eastlucasrvpark.webflow.io/camping ('BACK-IN/PULL THRUS: Nightly: $50 Weekly: $200'; page last published 2026-03-05), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone",
+              "note": "Reserve by phone, email or in person; the site's 'Book Now' buttons open a tenant login (Innago), not a public booking page."},
+   "source": "https://eastlucasrvpark.webflow.io/park-info ('Reservations can be made by booking online, phone, email, or coming in-person.'; 'Book Now' -> my.innago.com/login), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://eastlucasrvpark.webflow.io/park-info ('Full hook-up sites with water, electricity (30/50 amp), and sewer connections.'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"max_rig_ft": 45, "pull_through": true},
+   "source": "https://eastlucasrvpark.webflow.io/camping ('BACK-IN/PULL THRUS' ... '* We can accomodate (10ft to 45ft max)'), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true, "camp_store": true},
+   "source": "https://eastlucasrvpark.webflow.io/ ('a convenience store, on-site laundry facility') and /park-info ('restroom and shower facilities', 'Wi-Fi access'), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Leans long-stay: a family-run park on East Lucas Drive at the north edge of Beaumont that markets itself as a long-term RV park and serves out-of-town workers, also taking nightly guests (late arrivals by phone). Shaded grassy sites, convenience store with local goods, propane refills; generators not allowed. --Claude",
+ "summary": "Operator site (Webflow, published 2026-03-05): $50 nightly / $200 weekly RV sites confirmed; 30/50 A full hookups, max 45 ft (60 -> 45), pull-through and back-in; showers, laundry, Wi-Fi, store. Booking by phone/email (its 'Book Now' is a tenant login). Google 4.4 (109). Long-stay/workforce leaning but posts a nightly rate - keep at the $50 line. Note rewritten.",
+ "flags": [
+  "PRICE GATE: passes exactly - $50 nightly posted on its own site (page published 2026-03-05); no gateway within 40 km (Houston 127 km); Good Sam stored false. Google 4.4 (109).",
+  "LONG-STAY / WORKFORCE (read as a keep with the 'Leans long-stay' note line): title '#1 Long-Term Full Hookup RV Park', extended-stay page 'Long Term RV Lots & Mobile Homes for Rent'; the website's booking button opens a tenant portal (Innago login); a review 2 weeks old calls it 'A R.V park for out of town workers and for people who just want to set up there rv to stay a while or for a little getaway'. Tests: (1) $50; (2) nightly rate posted on its own site, reservations by phone/email/in person (no public engine); (3) no minimum ('flexible options for both short-term and long-term stays'); (4) nightly share UNMEASURED - no engine to read; reviews show nightly/late arrivals are taken; (5) RV park with rental apartment/mobile home units, no lots sold. No age rule.",
+  "WEBSITE QUALITY: the stored https://eastlucasrvpark.webflow.io is a Webflow staging domain (its own link to www.eastlucasrvpark.net does not resolve), and /camping still carries another park's template tables ('Virgin River flowing behind the site', '*Posted rates are for 2023') - only the top 'BACK-IN/PULL THRUS' block reads as this park's. Keep the webflow.io URL (it is what Google links).",
+  "SITES: max_rig_ft 60 (note prose) -> 45 (operator: '10ft to 45ft max').",
+  "PIN fine: stored 30.12602,-94.12643 = Google plus code 4VGF+CC.",
+  "PHONE: (409) 899-9209 confirmed."
+ ]
+}

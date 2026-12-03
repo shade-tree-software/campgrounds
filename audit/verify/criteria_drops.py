@@ -964,6 +964,7 @@ DROPS = {
     7474: ("2026-12-03", "Google reviews under 4.0 (private)", "p3-828, 2026-12-02: Google 3.9 / 366 - automatic private drop, no --AWH note; operator posts no rate and its Firefly engine returned no units"),
     7468: ("2026-12-03", "no nightly rate on its own site (long-stay test 2)", "p3-828, countryviewsnyder.com rates page (Last-Modified 2026-06-21): only '$140 week' and '$450/$500 month'; the 2026-01-21 Wayback capture still had 'Overnight ... $30 per night', removed since; no booking engine"),
     7471: ("2026-12-03", "sells land and mobile-home lots (test 5, AWH 2026-10-21 ambiguous-sales rule)", "p3-828, Coushatte Ranch site 2026-12-02: 'Please log-in here if you are interested in learning more about land ownership' behind a 'PERMANENT RESIDENT & MOBILE HOME SITE LOG-IN'; rates page 'Mobile Homes - $395.00 single wide / $450.00 double wide per month', 'Lot Application Fee - $45.00'; ~40-60 mobile homes beside the RV loops; booking engine dead; Google 4.2 / 171"),
+    7500: ("2026-12-03", "no posted nightly rate or booking (long-stay test 2)", "p3-829, Eagle Mountain RV Park site 2026-12-02 (same in the 2026-10-16 capture): no rate figure anywhere, only 'the first $75.00 of electrical is included' and 'No hidden fees!!!'; no booking engine; Google reviews 'My average monthly lot rent is...', 'We have lived in this RV Park since January 19, 2021.'"),
 }
 
 if __name__ == "__main__":
