@@ -1,0 +1,55 @@
+{
+ "id": 7131,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232612 (2026-12-03): 'JIM HOGG PARK', phone 512-930-5253; 'Jim Hogg Park has 142 reservable campsites, including five large group camping shelters, and convenient amenities like flush toilets and showers'; notices 'Camping by reservation only. Reservations must be made online through Recreation.gov or by calling 1-877-444-6777.', 'Maximum 14 day stay limit enforced.', 'Double campsites in the upper loop (D92, D102, D110, D140) only have one set of RV hookups.'; amenities incl. 'Dump Station', 'Electric Hookups', 'Flush Toilets', 'Showers', 'Water Hookups', 'Paved Sites', 'Boat Ramp', 'Waterfront Sites'; rules maxStay 14 nights; rate table 2026/2027 STANDARD ELECTRIC $26-30, double $40/$44, overnight shelter $44/$48",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232612 (per-site catalog via catx.py, 2026-12-03): 147 sites - 137 reservable + 5 non-reservable STANDARD ELECTRIC and 5 OVERNIGHT SHELTER ELECTRIC, all 'RV, Tent, Trailer', every site max length 55 (uniform - placeholder); electric 50 A at 76 sites, 30 A at 71; water at every site, no sewer; per-site prices: 63 x $26 (30 A), 69 x $30 (50 A; site 002 30 A), double 30 A D092/D102/D110/D140 $40, double 50 A D019/D030/D039/D050/D060/D069 $44, shelters S080/S122/S132 $44, S008/S075 $48",
+  "https://www.swf-wc.usace.army.mil/georgetown/Recreation/Camping/ (USACE Fort Worth District, plain HTTP 2026-12-03): 'Cedar Breaks Park, Jim Hogg Park, Russell Park, and Tejas Camp at Lake Georgetown are open year around from 6:00 am - 10:00 pm seven days a week. ... Jim Hogg Park has 148 sites with approximately one-half being heavily wooded.'; 'January 25th - February 12th Jim Hogg Park and Russell Park will be closed due to maintenance.'; 'Payment is no longer accepted in the gate houses'; 'contact the Lake Georgetown Office M-F 8:00 am - 4:30 pm at 512-930-5253'; 'A $5.00 vehicle fee will be charged per extra vehicle past the limit.'",
+  "https://www.waterdatafortexas.org/reservoirs/individual/georgetown (TWDB, 2026-12-02 reading): 'Conservation pool elevation 791.00 ft above NGVD29' (241.1 m); lake at 785.57 ft, 82.4% full",
+  "USGS 3DEP (epqs.nationalmap.gov, 2026-12-03): pads 032 248.1 m, 036 248.4, 040 248.0, 046 248.2, 052 248.1, 058 249.2, 062 249.2, D060 248.7, 096 253.8, 100 253.6 - all 7-12 m above the 241.1 m conservation pool; transect east of 058: 246.1 m at 25 m, 243.6 at 44 m, 243.1 at 63 m, 242.7 at 82 m, 241.45 at ~101 m; south of 032: 245.9 at 33 m, 243.9 at 50 m, 243.7 at 67 m",
+  "Esri World_Imagery 2026-12-03 (500 m half-width, 144 rec.gov site points plotted): the park fills a peninsula on the north shore; the east-side pads (040-068, 093-104) and the south-tip loop (029-036) look over open grass toward the lake, a white drawdown band below the vegetation line; the stored pin 30.6835,-97.7410 is ~100 m from the site centroid 30.68425,-97.74036",
+  "trips.campground_references(7131) = []"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 26, "nightly_high": 44, "currency": "USD", "checked": "2026",
+              "note": "Recreation.gov per site: 30-amp sites $26, 50-amp sites $30, double sites (two RVs, one set of hookups) $40-44; overnight group shelters $44-48. Extra vehicle past the two allowed $5. Read 2026-12-03."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:232612 (per-site price_range) and /api/camps/campgrounds/232612/rates (2026 and 2027 Peak Season), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "recreation.gov per-site catalog 232612 (Electricity Hookup 50 at 76 sites, 30 at 71; Water Hookup Y at every site; no sewer attribute), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 147},
+   "source": "recreation.gov per-site catalog 232612 (147 sites; the USACE page says 148, the rec.gov description '142 reservable campsites'), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232612 (amenities 'Flush Toilets', 'Showers', 'Dump Station', 'Drinking Water'), read 2026-12-03",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "Closed January 25 - February 12 for maintenance (USACE page; year not given)."},
+   "source": "https://www.swf-wc.usace.army.mil/georgetown/Recreation/Camping/ ('Jim Hogg Park ... open year around'; 'January 25th - February 12th Jim Hogg Park and Russell Park will be closed due to maintenance.'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "never", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232612 ('Camping by reservation only. Reservations must be made online through Recreation.gov or by calling 1-877-444-6777.'; 'Maximum 14 day stay limit enforced'; rules maxStay 14), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Corps park filling a peninsula on the north shore of Lake Georgetown, about half the sites heavily wooded; the east-side and south-tip loops look out over open grass to the lake. Pay online or by the QR codes at the entrance - the gatehouse no longer takes payment. --Claude",
+ "summary": "rec.gov + USACE 2026-12-03: 147 sites (30 A $26, 50 A $30, doubles $40-44; low 30 -> 26, high 30 -> 44), water + 50 A, no sewer, showers/flush/dump; reservation only, 14-night max; open year-round with a Jan 25-Feb 12 maintenance closure. Phone empty -> 512-930-5253. WATERFRONT: recommend lakefront -> lakeview (pads 7-12 m above the 791-ft pool, pool line ~70-100 m out). Note rewritten.",
+ "flags": [
+  "WATERFRONT (recommend lakefront -> lakeview): Lake Georgetown conservation pool 791.0 ft NGVD29 = 241.1 m (TWDB). 3DEP puts the nearest pads 7-8 m above it (032 248.1 m, 036 248.4, 046 248.2, 058 249.2, 062 249.2, D060 248.7; 096/100 ~253.7) and the 241 m line ~100 m east of site 058 (30.68276,-97.73856) and 67 m+ south of site 032 (30.67998,-97.74001) - fails the ~50 m bound and the kayak test (pads 1-2 m above the edge). Imagery shows open grass from the east-side pads (040-068, 093-104) and the south-tip loop (029-036) to the shore, so a view is supported. rec.gov's 'Waterfront Sites' amenity is not evidence. Unsure-at-best = down.",
+  "SITES: catalog 147; USACE page 148; rec.gov text '142 reservable'. Every site's max length is 55 ft (uniform placeholder) - max_rig_ft not written; all sites permit RV/Trailer.",
+  "SEASON: the USACE page's 'open year around' plus an annual 'January 25th - February 12th ... closed due to maintenance' (no year printed) - written to season with the closure in season.note.",
+  "PHONE: stored empty -> 512-930-5253 (Lake Georgetown Office; rec.gov facility phone). Websites confirmed (rec.gov 232612; USACE Georgetown camping page answers plain HTTP).",
+  "PIN: ~100 m from the site centroid - fine. Ownership federal (USACE-run) confirmed."
+ ]
+}

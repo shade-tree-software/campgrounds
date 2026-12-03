@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-833.
+Next id 15850. NEXT: p3-834.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -80,3 +80,4 @@ Batches applied:
 - p3-830 (2026-12-02): 7 applied, drops 7507, 14737, 7519, 7514; 7527 pond->not; pins 7036/7038; phone 7518.
 - p3-831 (2026-12-02): 7 applied, drops 7531 Front Porch, 7550 Harbour, 7239 Haskell, 7538 Getaway; pins 7126/7543; phone 7126.
 - p3-832 (2026-12-02): 6 applied, drops 7581, 7573, 7560, 7576, 7245; pin 7567; phones x3; rename 7584; lead 27.
+- p3-833 (2026-12-02): 8 applied, drops 7586 ICW, 7603 Lafon's, 7604 Lagoons; 7131 -> lakeview, 7601 pond->not; phones; lead 28.

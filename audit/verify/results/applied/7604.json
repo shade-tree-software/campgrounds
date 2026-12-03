@@ -1,0 +1,70 @@
+{
+ "id": 7604,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://lagoonsrv.com/rates/ (operator, plain HTTP 2026-12-03; '(c) 2026 Lagoons RV Resort'): 'Effective April 1, 2025 Rates start at listed prices'; 'Summer RV Sites ... 40' / 50' From $500 + electric [monthly] From $250 · electric included [weekly] From $50 · electric included [daily]' (60' & Pull Thru and 70' the same daily $50); 'Winter RV Sites ... Daily From $65 · electric included' (70' From $70); 'Park Model Sites · 1101-1117 Monthly'; cottages; '$200 RV Site Monthly Reservation Fee'; nav 'Long Term RV Stays For Traveling Workers In Rockport Texas'; 'aggressive dog breeds are not permitted'; Book Now -> https://www.campspot.com/book/lagoons-rv-resort-rockport-tx",
+  "https://lagoonsrv.com/ (operator home page, plain HTTP 2026-12-03): 'Our spacious sites come equipped with full hookups, level concrete pads, picnic tables'; 'a pool that is heated in the winter, and a vibrant clubhouse'; 'clean bathhouses, two laundry facilities, and convenient boat storage'; amenity tiles 'Refreshing Pool', 'Large Laundry', 'Fishing Pier', 'Fishing'; 'Whether you're a Winter Texan escaping the cold or a weekend traveler'",
+  "https://www.campspot.com/book/lagoons-rv-resort-rockport-tx (Campspot engine via campspot.py / campspot_site.py in the one headless driver, under the shared lock, 2026-12-03; 2 adults, one night): every RV type (50 AMP - STANDARD BACK-IN max 38 ft, DELUXE BACK-IN max 39 ft, DELUXE PULL THRU max 42 ft, PREMIUM BACK-IN max 44 ft) the same price - 2026-12-15 '50 AMP - STANDARD BACK-IN SITE: $75.00 x 1 night | Booking Fee $3.00 | Site Total $78.00', free 22+19+7+58 = 106 sites; 2027-05-11 '$50.00 x 1 night | Booking Fee $3.00 | Site Total $53.00', free 37+24+15+91 = 167; 2027-06-08 'Cannot book more than 180 days in advance' (types total 36+23+12+90 = 161 sites)",
+  "Google Maps (gm2.py, headless Chrome under the shared lock, 2026-12-03): 'Lagoons RV Resort' 4.1 (309 reviews), 600 Enterprise Blvd lot 106, Rockport, TX 78382, (361) 729-7834, lagoonsrv.com, point 28.04262,-97.05690",
+  "Esri World_Imagery 2026-12-03 (350 m and 1,500 m half-width): a large shaded park of tight RV rows around a central clubhouse north of Enterprise Blvd in inland Rockport; the only water is a small pond (~55 x 40 m, ~0.2 ha) at the north-west corner beside a storage lot, ~100 m from the nearest rows; Aransas Bay's shore is ~2 km south-east across the town and SH-35; stored pin 28.04056,-97.05602 at the entrance fountain on the park's south edge, ~240 m from the rows' centre",
+  "audit/price_research/gateways.py 28.04056,-97.05602: none within 40 km (San Antonio 208 km); trips.campground_references(7604) = []"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 50,
+    "nightly_high": 75,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Daily with electric: summer from $50, winter from $65 (operator rate page, effective 2025-04-01); Campspot quotes $75 a night in December 2026 and $50 in May 2027 for every RV type, plus Campspot's $3 booking fee. Weekly $250 summer / $300-350 winter; monthly $500-675 plus electric and a $200 reservation fee. Read 2026-12-03."
+   },
+   "source": "https://lagoonsrv.com/rates/ ('Summer ... Daily From $50 · electric included'; 'Winter ... Daily From $65') and the Campspot engine (one night from 2026-12-15: '$75.00 x 1 night'; from 2027-05-11: '$50.00 x 1 night'), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "Campspot engine (every RV type '50 AMP - ...') and https://lagoonsrv.com/ ('sites come equipped with full hookups'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 161,
+    "pull_through": true,
+    "max_rig_ft": 44
+   },
+   "source": "Campspot engine (RV types 90 + 36 + 23 + 12 = 161 sites; 'DELUXE PULL THRU SITE'; longest 'PREMIUM BACK-IN' max 44 ft), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "campspot",
+    "url": "https://www.campspot.com/book/lagoons-rv-resort-rockport-tx",
+    "window_opens_days": 180
+   },
+   "source": "Campspot engine ('Cannot book more than 180 days in advance'; sells every RV type by the night) via lagoonsrv.com's Book Now, read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "laundry": true,
+    "showers": true
+   },
+   "source": "https://lagoonsrv.com/ ('clean bathhouses, two laundry facilities'), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Large shaded RV resort on concrete pads in inland Rockport, about 2 km from Aransas Bay, with a pool heated in winter, a clubhouse and cottages for rent; popular with Winter Texans and travelling workers on weekly and monthly stays, with plenty of sites still sold by the night. A fishing pier sits on a small pond at the north-west corner, away from the RV rows. Aggressive dog breeds are not allowed. --Claude",
+ "summary": "Operator rates (eff. 2025-04-01) + Campspot 2026-12-03: summer $50 (May 2027 quote) to winter $75 (Dec 2026 quote) a night, every RV type alike; 161 RV sites, 50 A full hookups, laundry/showers, pull-throughs, max 44 ft, Campspot 180-day window. Google 4.1 (309). Price gate passes at exactly $50 (summer) - narrow, mediocre reviews: reviewer's call. Pond value fails (0.2 ha pond ~100 m off) - recommend pond -> not waterfront; no coastal value (bay ~2 km across town). Note rewritten.",
+ "flags": [
+  "PRICE GATE (narrow - reviewer's call): cheapest RV night is exactly $50.00 (Campspot, 2027-05-11, standard back-in, + Campspot's own $3 booking fee; operator page 'Summer ... Daily From $50 · electric included') - not over the line, so it passes; winter is $75 on Campspot (page 'From $65'). No gateway within 40 km (San Antonio 208 km); not a Good Sam Park (stored good_sam false). Google 4.1 (309) - under ~4.5 with a just-passing price = borderline drop candidate per the 2026-10-30 ruling; RV Life 4*/$$.",
+  "LONG-STAY: Winter Texans and workers ('Long Term RV Stays For Traveling Workers' page; monthly from $500), park-model sites 1101-1117 monthly, but Campspot sells 106-167 sites by the night (of 161) - nightly share well above 1 in 10. No age rule. Passes the five tests.",
+  "WATERFRONT (recommend pond -> not waterfront): the only water is a ~0.2 ha pond at the park's north-west corner beside a storage lot, ~100 m from the nearest RV rows; no site name or map ties a pad to it (the operator lists a 'Fishing Pier' amenity, presumably on this pond). COASTAL: none - Aransas Bay is ~2 km south-east across the town and SH-35, no view, no easy walk.",
+  "STATUS: open (selling online through 2027-05); no hurricane closure found.",
+  "Pin at the entrance fountain ~240 m from the rows' centre (~28.0427,-97.0565) - just inside tolerance. Phone 361-729-7834 and website confirmed."
+ ]
+}
