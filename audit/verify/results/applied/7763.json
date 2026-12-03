@@ -1,0 +1,53 @@
+{
+ "id": 7763,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.rvcorral.net/rates (operator, plain curl 2026-12-02): 'Our daily rate is $40.00 * 10% discount for military/retired/veteran Weekly rate is $175.00 Monthly rate is $450.00 *All rates include electric, water, sewer and wifi'; storage units 5x10 $35 to 10x20 $80; '21700 US-59 Queen city, Texas 75572'; '+1(903)796-1266'; '(c) 2022 by Caywood Group Marketing'",
+  "https://www.rvcorral.net/ (operator, 2026-12-02): 'Full Hook-up water, electric 50-30-20 amps and sewer'; 'Fishing Dock No License Required'; 'Shower facilities Internet Access ... Laundry Service Activity TV Room Self Storage Units'; 'Give us a Call To maintain park decorum, all of our reservations are made over the phone.'",
+  "https://www.rvcorral.net/about-us (operator, 2026-12-02): 'All Sites Full Hook-up (water, electric 50-30-20 amps and sewer) 27' X 65' Pull thru and Back-in Sites ... Complimentary Wireless Internet Access Coded Restrooms with Shower Facilities ... 24 Hour Laundry Facility'; 'near Lake Wright Patmann and 10 miles south of Texarkana'; 'We honor Good Sam discounts as well discount cards, military/retired/veteran for up to 10% for up to 4 days'; an older FAQ line: 'Our daily rate is $30.00 Please contact us about our weekly/monthly rates.'",
+  "Google Maps (headless browser under the shared lock, 2026-12-02): 'RV Corral', 21700 U.S. HWY 59 N, Queen City, TX 75572 - 4.6 stars from 118 reviews; phone +1 903-796-1266; website rvcorral.net; point 33.25198,-94.15219 (~45 m from the stored pin)",
+  "audit/price_research/gateways.py 33.25184,-94.15264 (2026-12-02): see flags"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 40, "nightly_high": 40, "currency": "USD", "checked": "2026",
+              "note": "$40 a day, $175 a week, $450 a month, all with electric, water, sewer and Wi-Fi; 10% off for military, retired and veterans, and Good Sam and other discount cards honored (up to 10% for up to 4 days). The about page still shows an older $30 daily rate. Operator rates page, read 2026-12-02."},
+   "source": "https://www.rvcorral.net/rates ('Our daily rate is $40.00'; 'Weekly rate is $175.00 Monthly rate is $450.00'), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.rvcorral.net/about-us ('All Sites Full Hook-up (water, electric 50-30-20 amps and sewer)'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://www.rvcorral.net/about-us (\"27' X 65' Pull thru and Back-in Sites\"), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "https://www.rvcorral.net/about-us ('Coded Restrooms with Shower Facilities'; '24 Hour Laundry Facility'; 'Complimentary Wireless Internet Access'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone"},
+   "source": "https://www.rvcorral.net/ ('all of our reservations are made over the phone'), read 2026-12-02",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"good_sam": true, "military": true, "note": "The operator honors Good Sam and other discount cards and gives military/retired/veteran guests 10% (up to 10% for up to 4 days); not a Good Sam Park in the directory."},
+   "source": "https://www.rvcorral.net/about-us ('We honor Good Sam discounts as well discount cards, military/retired/veteran for up to 10% for up to 4 days') + https://www.rvcorral.net/rates ('10% discount for military/retired/veteran'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Small family-owned park off US-59 at Queen City, about 10 miles south of Texarkana and near Lake Wright Patman, with 27x65 ft back-in and pull-through sites, a covered pavilion, kids' playground, TV room, self-storage units and a stock pond with a fishing dock. --Claude",
+ "summary": "Operator site 2026-12-02: $40 a day / $175 week / $450 month, full hookups 50-30-20 A + Wi-Fi, 27x65 pull-thru and back-in, showers, laundry, phone-only booking; operator honors Good Sam and 10% military. Google 4.6/118. Passes price, presence and long-stay test 2. Good Sam derived false -> operator true. Note cleaned.",
+ "flags": [
+  "PRIVATE GATE FACTS: cheapest RV night $40 ('Our daily rate is $40.00', rates page, (c) 2022 site, read 2026-12-02; an older about-page FAQ still says $30) - under the US$50 line. Google 4.6 from 118 reviews; RV Life 4.5 / $$ stored. Presence: working site + phone 903-796-1266.",
+  "DISCOUNTS: stored good_sam false (derived from the Good Sam directory, not a GS Park) -> true from the operator's own page ('We honor Good Sam discounts ... for up to 10% for up to 4 days'), written manual with a note that it is not a directory Good Sam Park (schema 4.4 rule). military true confirmed.",
+  "LONG-STAY: weekly $175 and monthly $450 posted beside the $40 day rate; self-storage units on site; 'Welcome to your Texas RV Holiday home.' Test 2 passes; nightly share unmeasured (phone booking only). No age rule, lot sales, seasonal-preferred or approval wording read.",
+  "UNSOURCED: stored sites.count 45 (old note prose) - not on any operator page read (the park map is an image); left alone.",
+  "WATERFRONT: not waterfront unchanged (stock pond with a fishing dock; Wright Patman ~3.5 mi). PIN ~45 m from Google's point - fine. Phone and website confirmed."
+ ]
+}

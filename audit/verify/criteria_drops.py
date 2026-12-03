@@ -924,6 +924,7 @@ DROPS = {
     7674: ("2026-12-02", "operator site suspended; mobile-home community with no nightly rate", "p3-812, 2026-12-02: newlifervpark.com 'Account Suspended' (also 2026-10-16); only an unclaimed RoverPass page leading with monthly pricing; MHBO lists the address as a mobile-home park ($475-725 lot rent), The Dyrt 'New Life R V Community'; only nightly figure a camper-reported $75 (2025-12-31), no gateway (Austin 47 km); Google 4.0 / 101"),
     7706: ("2026-12-02", "Google reviews under 4.0 (private)", "p3-814, 2026-12-02: Google 3.9 / 50 (automatic private drop, no --AWH note); $40 nightly, adults only"),
     7701: ("2026-12-02", "short stays need a rental application (long-stay test 2)", "p3-814, read Pecan Springs RV Resort site 2026-12-02: a Rent Manager tenant portal - 'Book A Short-Term Stay' opens a rental application ('Before you submit a rental application, you must first create an account'); markets 'access to the Eagle Ford Shale Oil Play', 'tenants', 'residents', 'home sites', financing 'for our tenants'; imagery nearly full; Google 9 reviews; $45 daily posted"),
+    7731: ("2026-12-02", "over the US$50 price gate", "p3-815, Ransom Road RV rates page 2026-12-02: 'Daily rates as low as $57' (table $57-61) + 4% card fee; operator's Good Sam 10% = $51.30, still over; no gateway (San Antonio 215 km); also Winter-Texan long-stay ('Make Ransom Road Your Winter Home!'); Google 4.2 / 162"),
 }
 
 if __name__ == "__main__":

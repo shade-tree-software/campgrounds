@@ -1,0 +1,58 @@
+{
+ "id": 7162,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/234181 (read 2026-12-02): 'POTTERS CREEK PARK', phone 830-964-3341, 2893 Potter's Creek Road, Canyon Lake TX; 'The park is open year-round and offers RV and tent sites as well as overnight screened shelters, and a group site, all with electric and water hookups ... flush toilets, showers, drinking water, and two dump stations ... two boat ramps with docks, a fishing pier and beach'; notices: 'Open 7 days a week, 365 days a year'; 'Check in time: 3pm - No Early arrivals allowed!'; 'Summer Season: April 1st through the end of September ... Sunday through Thrusday: 9am to 9pm Friday and Saturday: 9am to 10pm'; 'Fall Season: October 1st through the end of March ... 9am to 9pm'; 'No one is allowed in the park unless they have a reservation or are a guest of a reservation'; 'you will NOT be able to access the park until the next morning when the gates open again'; rules maxStay 14 nights (rolling 30 days)",
+  "https://www.recreation.gov/api/camps/campgrounds/234181/rates (read 2026-12-02): Peak and Off Peak seasons through 2026-12-31 'STANDARD ELECTRIC 35', 'TENT ONLY ELECTRIC 26', 'OVERNIGHT SHELTER ELECTRIC 45', group sites 60-100",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:234181 (catx.py, read 2026-12-02): 121 sites - 97 STANDARD ELECTRIC (RV, trailer, fifth wheel permitted; max vehicle length 50 ft on 19, 60 ft on 78), 10 TENT ONLY ELECTRIC (20 ft), 8 shelters, 6 group; Electricity Hookup 50 on 62 sites; Water Hookup Y on 64; 'Proximity to Water: Lakefront' on sites 41-44 (loop L2) and the group shelter",
+  "https://www.recreation.gov/api/camps/campgrounds/234181/campsites (read 2026-12-02): per-site points; loop centroids L1 29.90547,-98.26212 (31 sites), L2 29.90431,-98.26565 (29), L3 29.90504,-98.26915 (5), L4 29.90600,-98.27144 (38), L5 29.90415,-98.27376 (10), L6 29.90322,-98.27258 (10), screened shelters 29.90575,-98.27367",
+  "https://www.recreation.gov/api/camps/availability/campground/234181/month?start_date=2027-01-01 (read 2026-12-02): January 2027 loaded - 3,449 site-nights Available, 240 Reserved, 62 Closed",
+  "https://www.swf-wc.usace.army.mil/canyon/Recreation/Parks/ (read 2026-12-02): 'Potters Creek Park -USACE camping facilities with RV and tent sites, screen shelters available, swim beach and two boat ramps.'",
+  "https://www.waterdatafortexas.org/reservoirs/individual/canyon (read 2026-12-02): 'Conservation pool elevation 909.00 ft above NGVD29' (277.06 m); 'Canyon Lake: 97.0% full as of 2026-12-02'",
+  "USGS 3DEP via epqs.nationalmap.gov (read 2026-12-02): lidar water 277.3 m. Site 43 (29.90415,-98.26679) 280.19 m -> 279.76 at 10 m -> 278.10 at 19 m -> 277.30 at 29 m W; site 42 (29.90444,-98.26685) 279.93 -> 279.23 at 10 m -> 277.40 at 19 m; site 44 (29.90384,-98.26673) 279.82 -> 279.28 -> 277.92 -> 277.30 at 29 m; site 41 (29.90466,-98.26659) 279.73 -> 279.57 -> 279.27 -> 278.96 -> 278.04 at 39 m",
+  "Esri World_Imagery (350 m half-width frames at 29.9045,-98.2650 and 29.9050,-98.2720 with the rec.gov site points, read 2026-12-02): loop 2's west-edge sites 41-45 sit on the outside of the loop road on open mown grass that slopes to a white drawdown band and the lake (imagery taken at a low lake level); loop 1 (sites 1-32) is inland and treed to the east; no road or day use between sites 42-44 and the shore"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "checked": "2026",
+              "note": "Standard electric sites $35 a night peak and off-peak; tent-only electric sites $26, overnight screened shelters $45, group sites $60-100. recreation.gov rate table, read 2026-12-02."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234181/rates ('STANDARD ELECTRIC 35' in the Peak and Off Peak seasons through 2026-12-31), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:234181 (Electricity Hookup 50 on 62 sites; Water Hookup Y on 64) + https://www.recreation.gov/api/camps/campgrounds/234181 ('all with electric and water hookups'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 121, "max_rig_ft": 60},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:234181 (121 sites; 97 STANDARD ELECTRIC with max vehicle length 50-60 ft), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234181 ('flush toilets, showers, drinking water, and two dump stations'), read 2026-12-02",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234181 (notice: 'Open 7 days a week, 365 days a year'; 'The park is open year-round'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14,
+              "note": "Entry only with a reservation; the gate is locked nightly (9 p.m., 10 p.m. on Fridays and Saturdays April-September) and nobody can drive in after it closes. Check-in 3 p.m., no early arrivals."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234181 (notices: 'No one is allowed in the park unless they have a reservation or are a guest of a reservation'; gate hours; maxStay 14 nights), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "USACE (Fort Worth District) park on the north shore of Canyon Lake in the Hill Country, with RV and tent sites, overnight screened shelters, group sites, two boat ramps with docks, a fishing pier and a swim beach. Loop 2's west-side sites (41-44) sit on open grass above the shore; the upper loops are among oak and juniper. --Claude",
+ "summary": "rec.gov 2026-12-02: $35 standard electric (tent-only $26 not counted), 121 sites (97 RV-capable at 50-60 ft), 50 A + water, flush/showers/2 dumps, year-round, reservation-only gate locked nightly, 14-night max. Lakefront confirmed on loop 2 sites 41-44 (3DEP pads ~2.8-3.1 m above the 909-ft pool, 20-30 m over open grass at ~6-10 deg). Phone found. Note cleaned.",
+ "flags": [
+  "WATERFRONT: lakefront CONFIRMED (not --AWH). rec.gov tags sites 41-44 (loop L2, STANDARD ELECTRIC, 50-60 ft, sold by the night at $35) 'Lakefront'. 3DEP: site 43 (29.90415,-98.26679) pad 280.2 m, Canyon Lake conservation pool 909 ft NGVD29 = 277.06 m (waterdatafortexas.org; lake 97% full 2026-12-02), lidar water 277.3 m reached ~29 m W; sites 42 and 44 the same (water at 19-29 m), all ~3 m above pool over open mown grass at ~6-10 degrees - an easy walk down that passes the kayak test. Site 41 is a little farther (~39 m). The stored evidence cites 'L1 #1 (29.9055,-98.2644)' as the Lakefront site - the current catalog's tagged sites are L2 41-44; suggested evidence: '2026-12-02 (p3-815): rec.gov Lakefront tags L2 41-44; 3DEP pads ~280 m vs 909-ft pool (277.06 m) at 19-29 m over open grass; Esri: nothing between -> lakefront (loop 2 west side).'",
+  "PHONE: empty -> 830-964-3341 (recreation.gov facility phone for Potters Creek Park).",
+  "PIN 29.9050,-98.2635 sits between loop 1 (centroid 29.90547,-98.26212, ~135 m E) and loop 2 (29.90431,-98.26565, ~220 m W) - fine. The park's loops stretch ~1.2 km W to L5/L6 (29.904,-98.274) along one park road behind one gate - not a split.",
+  "BOOKING: entry by reservation only and a locked gate at night (quoted in booking.note). rec.gov reservationCutOff reads 0 'Not Reservable' - left fcfs unset. rec.gov militaryDiscount rule value not written (not a discount claim).",
+  "STATUS: open - January 2027 availability is loaded and the Corps parks page shows no closure for Potters Creek."
+ ]
+}
