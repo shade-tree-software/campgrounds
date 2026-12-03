@@ -1,0 +1,47 @@
+{
+ "id": 7419,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.buffalobayourvpark.com/ (operator, plain HTTP 2026-12-03): 'Buffalo Bayou RV Park is a 20 spot RV park surrounded by nature ... The park is waterfront with a boat ramp that provides access to the Big Cypress. The 20 RV sites offer full hookup for water, electricity and sewer. (50/30 at all sites)'; 'join us at Buffalo Bayou for a few days or a few weeks'; 'Snowbirds Welcome!'; '1350 Moxley Camp Rd Karnack, Texas 75661 1-903-424-3710 (cell) 1-903-679-3874'",
+  "https://www.buffalobayourvpark.com/reservations/ (2026-12-03; modified 2025-02-17 per the site's wp-json pages list): 'Open: All year Open hours: 24/7 Pricing & Availability: Call 1-903-424-3710'; '20 sites with full hookups for water, electricity, sewer (50/30 at all sites). Sites are large and hold 65-70 foot rigs. Iron ore gravel pads'; 'We have added a bathroom with shower for tent camping.'; 'No Wi-Fi.'; 'We back directly up to Big Cypress Bayou'; 'Guests have full access to our boat ramp for launching of boats and kayaks. Guests have access to our private pier for fishing.'; park map BB_camp_map.gif: sites 1-16 in an arc around a loop road, 17-20 inside it",
+  "Esri World_Imagery at 32.72808,-94.23234 (250 m half-width), 2026-12-03: the stored pin sits on a gravel clearing among trees; Big Cypress Bayou (~60-80 m wide) runs ~150 m to the north-east beyond continuous bottomland forest; no RV pad within ~100 m of the water is visible",
+  "Google Maps (gmd.py through the driver, full desktop Chrome UA, shared lock, 2026-12-03): 'Buffalo Bayou RV Park', 1350 Moxley Camp Rd, Karnack, TX 75661 - 4.8 from 57 reviews; (903) 424-3710; point 32.727806,-94.2326354; review (a year ago) 'Only one single shower bathroom combination, but extremely clean. There was full water, electricity and sewer hookups. ... We stayed a week and it was about $25 a night for full hookups.'",
+  "RV Life (Algolia park 257835, 2026-12-03): 4 stars, price_level 2, avg_rate 36",
+  "audit/price_research/gateways.py 32.72808,-94.23234: none within 40 km"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.buffalobayourvpark.com/reservations/ ('20 sites with full hookups for water, electricity, sewer (50/30 at all sites).'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 20, "max_rig_ft": 70},
+   "source": "https://www.buffalobayourvpark.com/reservations/ ('20 sites ... Sites are large and hold 65-70 foot rigs.'), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "wifi": false},
+   "source": "https://www.buffalobayourvpark.com/reservations/ ('We have added a bathroom with shower for tent camping.'; 'No Wi-Fi.'), read 2026-12-03",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.buffalobayourvpark.com/reservations/ ('Open: All year Open hours: 24/7'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone"},
+   "source": "https://www.buffalobayourvpark.com/reservations/ ('Pricing & Availability: Call 1-903-424-3710'), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Small wooded park on Moxley Camp Rd near Karnack, about 7 miles from Jefferson, set back in the trees from Big Cypress Bayou on the Caddo Lake system, with iron-ore gravel pads, a boat ramp and a private fishing pier for guests. A single bathroom with shower. The park posts no rate; call the park to confirm it. --Claude",
+ "summary": "Operator 2026-12-03: 20 full-hookup 50/30 A sites confirmed, rigs to 70 ft new, open all year new, booking by phone new, shower new, no WiFi new; no posted rate (call). Google 4.8/57; RV Life $$. Not waterfront kept against the operator's 'waterfront' claim (bayou ~150 m through forest). Note rewritten.",
+ "flags": [
+  "WATERFRONT (not waterfront kept; operator claim logged): the operator says 'The park is waterfront' and 'We back directly up to Big Cypress Bayou', but on Esri the gravel clearing at the stored pin is ~150 m from the bayou through continuous bottomland forest; the guest boat ramp and private pier give water access, not on-water sites. No site within ~50 m over open ground could be identified (the imagery may predate the 2019 build-out); a re-audit with current imagery or the operator's photos could test sites 13-16 at the arc's bayou end.",
+  "PRICE/PRESENCE (passes): no posted rate ('Pricing & Availability: Call'); RV Life $$ (avg_rate 36); a ~2025 Google review paid 'about $25 a night for full hookups' on a week's stay. Presence: operator site + phone; Google 4.8 from 57. No gateway within 40 km.",
+  "LONG-STAY (passes): 'a few days or a few weeks', 'Snowbirds Welcome!', and pads that 'hold 18-wheelers with heavy equipment' (a nod to oilfield crews), but reviews describe short leisure stays; no age rule, lot sales or seasonal-preferred wording. Nightly share unmeasured (phone only).",
+  "PHONE: stored (903) 424-3710 confirmed (operator cell line; second line 1-903-679-3874). PIN: stored 32.72808,-94.23234 vs Google 32.727806,-94.2326354 (~45 m) - fine."
+ ]
+}

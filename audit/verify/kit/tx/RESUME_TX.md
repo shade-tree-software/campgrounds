@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-826.
+Next id 15850. NEXT: p3-827.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -73,3 +73,4 @@ Batches applied:
 - p3-823 (2026-12-02): 9 applied, drops 7359 American RV (2.8% nightly) + 7930 York Creek (call to check); 7195 -> lakefront (44-45), 7336 -> lakeview; pins 7195/7196; phone 7342.
 - p3-824 (2026-12-02): 9 applied, drops 7387 BC Ranch (Google 3.6) + 7383 Bay Vista (lease on every booking); 7200 temporarily closed; 7370 pond->not; rename 7367; phones x3; websites; leads 21-22.
 - p3-825 (2026-12-02): 7 applied, drops 7392 Belton, 7395 Berry Springs, 7385 Bayou Bend, 7310 Baylor County; pin 7408; phone 7397; websites 7384/7103; lead 17 updated.
+- p3-826 (2026-12-02): 8 applied, drops 7413 Bridge City, 7426 Cameron, 7424 Cactus Rose; 7410 pond->not; pins 7018/7417; rename 7415; lead 23.
