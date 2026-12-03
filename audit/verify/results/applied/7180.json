@@ -1,0 +1,53 @@
+{
+ "id": 7180,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232708 (read 2026-12-03): 'SOWELL CREEK', not deactivated, phone 254-879-2322; 'Sowell Creek offers 61 campsites and one group site during the summer (April - September); and 30 campsites during the winter (October - March). Campsites are equipped with electric hookups ranging from 50 amp, 30 amp, and 20 amp; water hookups; sewer hookups; and a covered picnic table. Amenities include flush and pit toilets, showers, drinking water and a dump station'; 'Large, open grassy areas; Black Willow; and Buttonbush ... Shade is sparse, but lake views are plentiful.'; rule maxStay 14 nights ('Rolling 30 Days'); notices 'The park gate closes at night for security. Entrance into the park is not allowed between the hours of 10 p.m. and 6 a.m.', 'Campsites are allowed 2 extra vehicle permits at a cost of $4 per permit. Each campsite is not to exceed a total of 4 vehicles per campsite.', 'Gray water must be held'",
+  "https://www.recreation.gov/api/camps/campgrounds/232708/rates (read 2026-12-03): every season 2019-2028 incl. 'Non-Peak Season 2026-09-30..2026-12-31' and 'Peak Season 2027-01-01..2027-12-31': 'SNGL 30 AMP - NO SEWER' $24, 'SNGL 50 AMP - NO SEWER' $26, 'SNGL 50 AMP - FULL' $30, 'DBL 30 AMP - NO SEWER' $34, 'DBL 50 AMP - NO SEWER' $38, 'DBL 50 AMP - FULL' $44, 'QUAD 30 AMP - NO SEWER' $56, 'GROUP SHELTER 1' $190",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232708 (catx.py, read 2026-12-03): 62 sites - 60 STANDARD ELECTRIC + 2 GROUP STANDARD ELECTRIC, all reservable, equipment RV/Tent/Trailer; electric 30 A x36, 50 A x26; water at all, sewer at 14; Max Vehicle Length 30-95 ft (sites 33 and 43 list 110, group site 55 lists 175); 61 back-in, 1 pull-through; per-site lat/lng plotted on Esri imagery",
+  "https://www.swf-wc.usace.army.mil/proctor/Recreation/Camping/ (plain HTTP, read 2026-12-03): 'All reservations for Proctor Lake can be made at recreation.gov. Reservations must be made online and cannot be made at the gatehouses!'; 'Sowell Creek Park ... 61 campsites, three restroom/shower facilities, one boat ramp, and one fishing pier'; 'Sowell Creek Gatehouse: (254) 879-2322'; 'Standard 30amp - $16.00/day Premium 50amp - $20.00/day Full 50amp w/sewer - $28.00/day Double Site - Call for price'; 'Sowell Creek Park is fully open to the public from 1 April - 30 September. However, from 1 October - 31 March, sites 31 - 61 are closed.'",
+  "https://www.waterdatafortexas.org/reservoirs/individual/proctor (+ .csv, read 2026-12-03): 'Proctor Lake: 54.8% full as of 2026-12-03'; service spillway crest / conservation pool 1,162.00 ft (354.2 m); level 2026-12-03 1,155.62 ft",
+  "Esri World_Imagery 840 m square at 31.9895,-98.4620 with the rec.gov site points plotted + USGS 3DEP spot elevations and 10-m transects (epqs.nationalmap.gov), 2026-12-03"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 24, "nightly_high": 30, "currency": "USD", "checked": "2026", "note": "recreation.gov: single sites $24 (30 amp), $26 (50 amp), $30 (50 amp full hookups); double sites $34-44, quad $56, group shelter $190, the same in every season through 2027. The Corps' Proctor page still posts $16/$20/$28. Two extra vehicle permits at $4 each, four vehicles a site at most."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232708/rates ('SNGL 30 AMP - NO SEWER' 24, 'SNGL 50 AMP - NO SEWER' 26, 'SNGL 50 AMP - FULL' 30; 2026 non-peak and 2027 seasons) + notice ('2 extra vehicle permits at a cost of $4 per permit ... not to exceed a total of 4 vehicles'), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232708 ('electric hookups ranging from 50 amp, 30 amp, and 20 amp; water hookups; sewer hookups') + catalog (50 A at 26 sites, water at all, sewer at 14), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 61, "pull_through": true, "note": "61 sites plus a group site in summer; 30 (sites 1-30) October-March. 14 have sewer. Catalog lengths run 30-95 ft (two sites list 110); one pull-through."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232708 ('61 campsites and one group site during the summer ... 30 campsites during the winter') + catalog (Max Vehicle Length, Driveway Entry) + https://www.swf-wc.usace.army.mil/proctor/Recreation/Camping/ ('from 1 October - 31 March, sites 31 - 61 are closed'), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "vault_toilets": true, "showers": true, "potable_water": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232708 ('Amenities include flush and pit toilets, showers, drinking water and a dump station'), read 2026-12-03",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "Sites 31-61 close 1 October-31 March; sites 1-30 stay open all winter."},
+   "source": "https://www.swf-wc.usace.army.mil/proctor/Recreation/Camping/ ('fully open to the public from 1 April - 30 September. However, from 1 October - 31 March, sites 31 - 61 are closed.') + rec.gov ('30 campsites during the winter (October - March)'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14, "note": "Reservations online only, not at the gatehouse. 14 nights in any 30. Gate closed to entry 10 p.m.-6 a.m."},
+   "source": "https://www.swf-wc.usace.army.mil/proctor/Recreation/Camping/ ('Reservations must be made online and cannot be made at the gatehouses!') + rec.gov 232708 (maxStay 14 'Rolling 30 Days'; gate notice), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers park on the east side of Proctor Lake: open grassy loops with little shade. The lakeshore loops (sites 31-61) close October-March, leaving sites 1-30 open through the winter. Two day-use areas with swim beaches, boat ramps and fishing piers. --Claude",
+ "summary": "Lakefront confirmed (L#5 sites 43-61 and L#4 31-32 sit 1.6-2.2 m above the 1,162-ft pool, 20-30 m from the full-pool line over open grass; summer-only loops); rec.gov $24-30 singles (Corps page still says $16-28); 61 sites summer / 30 winter; full hookups to 50 A; recreation.gov, 14-night max; note rewritten; phone 254-879-2439 -> 254-879-2322.",
+ "flags": [
+  "WATERFRONT (2026-12-03): lakefront CONFIRMED. Proctor conservation pool / service spillway crest 1,162.00 ft = 354.2 m (waterdatafortexas.org; the lake is 54.8% full at 1,155.62 ft today). 3DEP: loop 5 sites 43 (31.98851,-98.46424), 45, 47 (31.98813,-98.46468), 49, 55 (31.98754,-98.46640) through 61 sit at 355.8-356.5 m, and loop 4 sites 31-32 (31.99053,-98.46236) at 357.5-358.2 m; 10-m transects toward the lake cross the 354.2 m line 20-30 m from sites 43, 47, 55 and 32 over open grass (lidar water surface 353.5 m at 30-40 m), a gentle bank (~2 m over 20-25 m). All reservable nightly. CAVEAT: these are exactly the sites (31-61) closed October-March; the winter loops (1-30) are back from the shore.",
+  "FEES CONFLICT: recreation.gov charges $24 / $26 / $30 for single 30-amp / 50-amp / 50-amp-full sites in every season through 2027; the Corps' own Proctor page still posts $16 / $20 / $28. Wrote the rec.gov figures (where it books).",
+  "PHONE: stored '254-879-2439' -> '254-879-2322' (Sowell Creek Gatehouse on the Corps page; also rec.gov's facility phone).",
+  "WEBSITE: both stored links work (rec.gov 232708, Corps Proctor camping page). Pin 31.9903,-98.4595 sits in loop 3 (sites 21-22), ~230 m from the all-site centroid 31.98964,-98.46169 - within tolerance.",
+  "Nearby: Promontory Park on the same page is 'closed from 1 October - 31 March'; an unnamed Proctor park is 'closed to overnight camping without a special use permit' (equestrian trails) - context only."
+ ]
+}
