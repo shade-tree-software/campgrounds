@@ -1,0 +1,23 @@
+{
+ "id": 7391,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.beevillervpark.com/ (2026-12-03): plain 'Mozilla/5.0' gets a Mod_Security '406 Not Acceptable'; with a full desktop Chrome UA it forwards to https://www.camplife.com/Beeville+RV%20Park?newres=y (CampLife booking page, a script shell); the headless browser (full Chrome UA, shared lock) rendered https://www.camplife.com/campground/Beeville+RV+Park as an empty shell - no new rate read",
+  "audit/price_research/camplife_tier_2026-10-14.jsonl (read 2026-10-14): 'Beeville RV Park', '610 North Archer, Beeville, Texas, 78102', phone '+1 361354-5186', email info@beevillervpark.com, isBookable true, isRequest true, closeSeasonDates null, 'Please provide 72 hours notice of cancellation.', rates '30 Amp RV Site' / '50 Amp RV Site' $35.00 a night (2026-10-20) with amenities amps_30 electricity sewer water, back_in and pull_through, minNightsRequired 1",
+  "Stored fees source (RoverPass and CampLife reads of 2026-10-14: $35 on RoverPass, $48 on CampLife's site estimates, Oct 2026 / Jan 2027 / Jun 2027) - current within seven weeks, left as stored",
+  "Google Maps (gmx.py/revx.py, full desktop Chrome UA under the shared lock, 2026-12-03): 'Beeville RV Park', 610 N Archer St, Beeville, TX 78102 - 4.4 from 57 reviews; +1 361-354-5186; website shown is a directory (texascampgrounds.com/listing/beeville-rv-park/); point 28.41150,-97.74222. Reviews: 2 years ago 'We've been here for 2 years and we plan to stay for 2 more. We are working here in Beeville'; 7 months ago 'Our visit to Beeville was to attend an event ... Bill was great with letting us park early'; 6 years ago 'We only stayed one night ... many big rig friendly pull throughs ... the bathhouse is very clean and modern'",
+  "RV Life Algolia park 253385 (2026-12-03): 'Beeville RV Park' at 28.41116,-97.74207, price_level 2, avg_rate 40",
+  "Esri World_Imagery (sat.py 200/450 m, satz z19, 2026-12-03): the pin sits in a wooded parcel off N Archer St beside an apartment complex; pads are not distinguishable under the canopy and no lake is visible within ~200 m of the pin",
+  "audit/price_research/gateways.py 28.41068,-97.74159: none within 40 km (San Antonio 134 km) - not needed at $35-48"
+ ],
+ "groups": {},
+ "note": "RV park on 22 wooded acres within Beeville's city limits at 610 N Archer, under new ownership, with big-rig pull-throughs, free satellite TV, an exercise and game room, pavilions, barbecue pits and a private catch-and-release fishing lake. --Claude",
+ "summary": "Operator domain forwards to CampLife (bot wall to plain UA; engine shell unreadable today); stored fees ($35-48, read 2026-10-14) and booking/hookups/facilities stand. Google 4.4/57. Workforce stays mixed with one-nighters; posts nightly rates - long-stay tests pass. Not waterfront kept (no lake visible near the sites). Note trimmed of hookup/facility repeats.",
+ "flags": [
+  "PRICE/PRESENCE (passes): $35 a night (RoverPass/CampLife API, read 2026-10-14) to $48 (CampLife site estimates); no gateway needed. Presence: operator domain (forwards to its CampLife booking page) + phone 361-354-5186; Google 4.4 from 57 reviews.",
+  "LONG-STAY (passes, reviewer note): a Google reviewer working locally stayed 2 years ('plan to stay for 2 more'), others stayed one night or for an event; the park sells single nights on RoverPass and CampLife (minNightsRequired 1). No age rule, lot sales or seasonal-preferred wording. Nightly share unmeasured (bookings are requests; no site counts exposed).",
+  "WATERFRONT: not waterfront kept - the 'private catch-and-release fishing lake' is not visible within ~200 m of the pin on Esri imagery and no page ties sites to it.",
+  "WEBSITE: www.beevillervpark.com answers plain 'Mozilla/5.0' with a Mod_Security 406 and forwards a browser to CampLife's booking page - still the operator's address, keep; the RoverPass link is a claimed, bookable listing - keep. Google's panel shows a texascampgrounds.com directory page instead - not a replacement. Phone 361-354-5186 confirmed (CampLife record, Google).",
+  "PIN: stored 28.41068,-97.74159 vs Google 28.41150,-97.74222 / RV Life 28.41116,-97.74207 (~60-110 m) - fine; the sites are not visible under the canopy."
+ ]
+}

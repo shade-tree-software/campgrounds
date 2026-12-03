@@ -1,0 +1,53 @@
+{
+ "id": 7395,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.berryspringsrv.com/ (operator, plain HTTP 2026-12-03; footer 'Copyright © 2015 MCRL Dorsey, LP.'): 'Call us to reserve your space now.'; 'More than 100 oversized sites accommodate large rigs and slide-outs. Daily, weekly and monthly rates are available.'; 'Berry Springs Park & Preserve is within walking distance, with a new entrance for Berry Springs RV Park guests located approximately one block from our entrance.'; '131 Market Street Georgetown, TX 78626 Phone: 512.864.2724'",
+  "https://www.berryspringsrv.com/about.html (2026-12-03): 'Over 100 large sites with full hookups'; '20/30/50 amps'; 'Pull-thrus up to 80 ft. long'; 'Laundry facility'; 'Private Shower & Restroom Facilities'; 'Free Wireless Internet Access'; 'We provide competitive rates for folks wanting a place to stay for the night or week or those that just don't want to leave'; 'Daily.....$50.00 (utilities included)'; 'Weekly.....$250.00 (utilities included)'; 'Monthly.....Call for Rates and Availability'; 'Berry Springs RV Park is a member of the Good Sam, Escapees, and Passport America ... Good Sam Club.....10% off daily rate for up to 5 days'; 'Escapee members.....15% discount off daily rate (1 night only)'; 'Passport America.....50% discount (1 night only)'. The page is maintained: the Wayback capture of 2022-08-08 (web.archive.org/web/20220808104744/http://www.berryspringsrv.com/about.html) showed 'Daily.....$48.00'",
+  "Google Maps (gmx.py/revx.py, full desktop Chrome UA under the shared lock, 2026-12-03): 'Berry Springs RV Park', 131 Market St, Georgetown - 4.2 from 186 reviews; +1 512-864-2724; berryspringsrv.com; point 30.69233,-97.64760. Reviews: 3 weeks ago 'We planned on staying three nights ... We ended up staying 7. It was super quiet, most people look like they live there full time.'; 7 months ago 'I have been living here for well over a year'; 2 years ago 'This park is basically residential with a couple of opportunity slots for overnight guests. We stayed two nights.'; Tripadvisor 6 years ago 'The park is mainly for semi permanent residents'",
+  "trip_data/goodsam_parks.json: 'Berry Springs RV Park', Georgetown - gs false (not a Good Sam Park), military true",
+  "audit/price_research/gateways.py 30.69210,-97.64830: none within 40 km (Austin 48 km) - not needed at $50"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 50, "currency": "USD", "checked": "2026",
+              "note": "$50 a night and $250 a week with utilities included; monthly rates by phone. Member discounts posted by the park: Good Sam 10% off the daily rate for up to 5 days, Escapees 15% for one night, Passport America 50% for one night. Read 2026-12-03."},
+   "source": "https://www.berryspringsrv.com/about.html ('Daily.....$50.00 (utilities included)'; 'Weekly.....$250.00 (utilities included)'; 'Monthly.....Call for Rates and Availability'; member discount list), read 2026-12-03",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"good_sam": true, "passport_america": true,
+              "note": "Good Sam 10% for up to 5 days; Passport America 50% for one night; Escapees 15% for one night."},
+   "source": "https://www.berryspringsrv.com/about.html ('Good Sam Club.....10% off daily rate for up to 5 days'; 'Escapee members.....15% discount off daily rate (1 night only)'; 'Passport America.....50% discount (1 night only)'), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.berryspringsrv.com/about.html ('Over 100 large sites with full hookups'; '20/30/50 amps'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true, "max_rig_ft": 80},
+   "source": "https://www.berryspringsrv.com/about.html ('Pull-thrus up to 80 ft. long'), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "https://www.berryspringsrv.com/about.html ('Laundry facility'; 'Private Shower & Restroom Facilities'; 'Free Wireless Internet Access'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "phone"},
+   "source": "https://www.berryspringsrv.com/ ('Call us to reserve your space now.'), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "In-town RV park two blocks east of I-35 on Market St in Georgetown, with 100+ oversized sites in a quiet natural setting and its own gate into Williamson County's Berry Springs Park and Preserve next door (trails, fishing). Mostly long-term residents; campers describe a few sites kept for overnight guests. --Claude",
+ "summary": "Operator 2026-12-03: $50 night / $250 week (fees new); 20/30/50 A full hookups confirmed; pull-throughs to 80 ft (max_rig_ft new); showers/laundry/WiFi new; phone booking confirmed; posted Good Sam 10% and Passport America 50% (good_sam false -> true, PA new). Reviews: 'basically residential with a couple of opportunity slots for overnight guests' - long-stay test 4 reviewer call. Google 4.2/186. Note rewritten.",
+ "flags": [
+  "LONG-STAY (drop candidate on test 4 - reviewer call): campers describe the park as mostly residents - 'This park is basically residential with a couple of opportunity slots for overnight guests' (Google, 2 years ago), 'most people look like they live there full time' (3 weeks ago), 'I have been living here for well over a year' (7 months ago), 'mainly for semi permanent residents' (Tripadvisor, 6 years ago). The operator does post a nightly ($50) and weekly ($250) rate and invites 'folks wanting a place to stay for the night' (test 2 passes), monthly is by phone; no age rule, lot sales or seasonal-preferred wording. Nightly share unmeasured (phone booking only) but 'a couple of' slots in 100+ sites would be under 1 in 10. Google 4.2 from 186 is short of the Test-4 exception's ~4.3+ on a few hundred, and the park does not market overnight stops beyond the rates line.",
+  "PRICE (passes): $50 a night posted (Good Sam members $45, Passport America $25 for one night); no gateway within 40 km (Austin 48 km).",
+  "DISCOUNTS: stored good_sam false came from the Good Sam directory (not a Good Sam Park: gs false) - the operator page itself posts a Good Sam Club 10% discount, so good_sam -> true (accepts the member discount; it is still not a designated Good Sam Park). Stored military true (directory) left alone.",
+  "WEBSITE: berryspringsrv.com is live but its footer still reads '© 2015'; the rates line has been updated since 2022 ($48 -> $50). Phone 512-864-2724 confirmed. PIN: stored 30.69210,-97.64830 vs Google 30.69233,-97.64760 (~70 m) - fine."
+ ]
+}

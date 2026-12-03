@@ -1,0 +1,60 @@
+{
+ "id": 7385,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://bayoubendrvresort.com/rv-lots (operator, plain HTTP 2026-12-03): 'We can accommodate 30/50/100Amp trailers with wireless internet available. Satellite TV, sewage and fresh water hookups on each lot.'; 'several features to make your short or long term stay a pleasant one'; '30 / 50 AMP RV Rates ... Daily – $55 Monthly $510 Weekly – $240 Plus Electric ✔ Electric Included $150 Electric Deposit'; '100 AMP (Premium) RV Rates ... Daily – $65 Monthly $535 Weekly – $265 Plus Electric'; 'Changes to reservations can be made up to 2 weeks in advance of stay'; 'Make your reservation today! Click here to get started.' -> https://bookingsus.newbook.cloud/bayoubendrvresort/index.php",
+  "https://bayoubendrvresort.com/ (2026-12-03): 'Do you need a 100Amp hookup? We have that, as well as 50Amp and 30Amp options.'; 'Our state-of-the-art laundry facility can handle those uniforms in commercial size washers and dryers.'; 'Sparkling Pool'; 'Onsite Laundry Facility'; 'Pet Friendly'",
+  "https://bookingsus.newbook.cloud/bayoubendrvresort/index.php (Newbook booking page, 2026-12-03): 'Book Online - Bayou Bend RV Resort & RV Park'; equipment types include Class C and Motorhome; availability loads by script (not queried)",
+  "trip_data/goodsam_parks.json (Good Sam directory, fetched for goodsam_discounts.py): 'Bayou Bend RV Park', Baytown, gs true (Good Sam Park), military true, type RV_RESORT",
+  "Google Maps (gmx.py/revx.py, full desktop Chrome UA under the shared lock, 2026-12-03): 'Bayou Bend RV Resort', 10220 E Freeway Service Rd, Baytown - 4.2 from 234 reviews; +1 281-867-7702; bayoubendrvresort.com; point 29.81999,-94.90613. Reviews: 2 weeks ago 'Currently stay here ... Traveling for work we stay at many campgrounds'; 3 months ago 'I've lived here for over a year.'; a month ago 'Length of stay 1–4 weeks'; Tripadvisor 8 months ago 'I have been here over 8 months and when I come back to Baytown for work'",
+  "audit/price_research/gateways.py 29.81990,-94.90560: none within 40 km (Houston 45 km)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 55,
+    "nightly_high": 65,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "30/50-amp sites $55 a night and 100-amp premium sites $65, electricity included; weekly $240-265, and monthly $510-535 plus metered electricity ($150 electric deposit). The park is a Good Sam Park: $49.50 a night on a 30/50-amp site at 10% off. Read 2026-12-03."
+   },
+   "source": "https://bayoubendrvresort.com/rv-lots ('30 / 50 AMP RV Rates ... Daily – $55 Monthly $510 Weekly – $240'; '100 AMP (Premium) RV Rates ... Daily – $65 Monthly $535 Weekly – $265'; 'Plus Electric'; '$150 Electric Deposit'), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://bayoubendrvresort.com/rv-lots ('We can accommodate 30/50/100Amp trailers'; 'sewage and fresh water hookups on each lot'), read 2026-12-03 - 100 A snaps down to 50 on the schema's scale",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "laundry": true,
+    "wifi": true
+   },
+   "source": "https://bayoubendrvresort.com/ ('Onsite Laundry Facility'); https://bayoubendrvresort.com/rv-lots ('wireless internet available'), read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://bookingsus.newbook.cloud/bayoubendrvresort/index.php",
+    "note": "Books online through the park's Newbook page or by phone; changes up to 2 weeks before arrival."
+   },
+   "source": "https://bayoubendrvresort.com/rv-lots ('Call us today to reserve your spot now.'; 'Changes to reservations can be made up to 2 weeks in advance of stay'; 'Make your reservation today! Click here to get started.' -> bookingsus.newbook.cloud/bayoubendrvresort), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Large RV resort in Baytown at 10220 I-10 E (opened 2015), right off I-10 and Hwy 146 about 30 minutes from downtown Houston, with concrete-slab sites, furnished cabins, a pool and a playground. It caters to work crews, and many guests stay for weeks to a year. --Claude",
+ "summary": "Operator 2026-12-03: $55 (30/50 A) / $65 (100 A) a night, weekly/monthly posted -> fees confirmed low 55, high 65 new; hookups 50 A + water/sewer confirmed (water/sewer new); laundry/WiFi confirmed; booking -> operator Newbook URL. Good Sam Park: $49.50 at 10% off - passes narrowly; Google 4.2/234 (reviewer call). Workforce-heavy. Note cleaned.",
+ "flags": [
+  "PRICE GATE (borderline - reviewer call): cheapest RV night $55 (30/50 A, operator rates page, read 2026-12-03); 100 A premium $65. No gateway within 40 km (Houston 45 km). Good Sam Park (trip_data/goodsam_parks.json gs true; the operator page itself does not mention the discount) -> $49.50 at 10% off, under $50 by 50 cents. Google 4.2 from 234 reviews - under ~4.5, so this is the 'passes only narrowly with mediocre reviews' case the rules hand to the reviewer.",
+  "LONG-STAY (passes test 2, reviewer note): the park leans workforce ('those uniforms', 'short or long term stay'; reviews 'Traveling for work', 'I've lived here for over a year', 'over 8 months ... for work'), but posts a nightly rate and books single nights online (Newbook). No age rule, no lot sales, no seasonal-preferred wording. Nightly share unmeasured (the Newbook availability loads by script; not queried). The note now says it caters to work crews.",
+  "SITE COUNT: stored 118 (note prose) - no operator page read states a count; left alone.",
+  "PIN: stored 29.81990,-94.90560 vs Google 29.81999,-94.90613 (~50 m) - fine. Phone 281-867-7702 and website confirmed."
+ ]
+}
