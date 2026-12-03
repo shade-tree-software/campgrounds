@@ -1,0 +1,55 @@
+{
+ "id": 7119,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.nps.gov/bibe/planyourvisit/cottonwood_campground.htm (plain HTTP 2026-12-03; page last updated May 1, 2025): 'RESERVATIONS ARE REQUIRED to stay at Cottonwood'; 'Sites can be reserved up to 14 days in advance'; 'No First-Come First-Served Camping'; 'The use of generators is not allowed at Cottonwood Campground.'; group site 'walk-in tent camping only'; a static banner 'Closed for the summer season reopens November 1'",
+  "https://developer.nps.gov/api/v1/campgrounds?parkCode=bibe (NPS API, DEMO_KEY, 2026-12-03), Cottonwood Campground: 'this small, 22-site campground ... one group campsite and 21 individual sites'; 'All campsites are reservation only, up to 14 days in advance'; operatingHours 'Cottonwood Campground is open November 1 through April 30' / 'During the extreme heat of the summer months (May 1 - October 31), the campground is closed' (exception 'Closed for Summer' 2027-05-01..2027-10-31); fee 'Per night $16.00 ... Pit toilets, picnic tables, grills, and water are available. No dump station, no generators allowed. Campsite capacity is maximum of 8 people and two vehicles'; rvInfo 'Sites can accommodate all but the largest RVs and trailers.'; amenities: vault toilets, potable water year round, showers None, dump station No, food storage lockers; regulations 'Visitors may stay in the park up to 14 consecutive nights, with a limit of 28 nights in a calendar year. During the busiest time of the year, January 1 through April 15, visitors are limited to 14 total nights in the park'; phone 432-477-1121; point 29.13678,-103.52251",
+  "https://developer.nps.gov/api/v1/alerts?parkCode=bibe (2026-12-03): only the drone and pet notices; no campground or road closure",
+  "https://www.recreation.gov/api/camps/campgrounds/234078 (2026-12-03): 'Cottonwood (Big Bend, TX)', not deactivated, phone 432-477-1121, point 29.1369444,-103.5222222; notices 'Generators are not allowed in Cottonwood campground. Idling a vehicle to provide power is also prohibited.', 'No Hookups or Dump Station ... There is no fill/dump station', 'Group Campsite is Tent Only', 'A camper arriving the day AFTER the reservation begins is considered a No Show'; description says '30 individual sites'",
+  "recreation.gov catalog (catx.py, search API asset_id 234078, 2026-12-03): 28 STANDARD NONELECTRIC sites (002-027, 029, 030), all reservable, permitted RV/Trailer/Tent/Vehicle; Max Vehicle Length 40 (site 005), 35 x6, 34 x2, 30 x10, 28-29 x3, 24 x4, 23 (site 020), 22 (site 026), 0 x1; plus 1 GROUP TENT ONLY AREA; site points 29.1368-29.1374,-103.5237--103.5212",
+  "https://www.recreation.gov/api/camps/campgrounds/234078/rates (2026-12-03): standard site $16 for 2026-11-01..2026-12-31 and 2027-01-01..2027-04-30; group $60",
+  "recreation.gov availability, December 2026 (2026-12-03): 275 Reserved / 194 Available / 349 Open site-nights - open and selling now; May 2027 returns no data (closed season)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 16, "nightly_high": 16, "currency": "USD", "checked": "2027"},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234078/rates (standard site 16 for 2026-11-01..2026-12-31 and 2027-01-01..2027-04-30); NPS API fee 'Per night $16.00', read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/234078", "fcfs": "never", "window_opens_days": 14, "max_stay_nights": 14,
+              "note": "Reservations up to 14 days ahead only. Park-wide stay limit: 14 consecutive nights and 28 nights a calendar year, and only 14 nights in the park in total between January 1 and April 15."},
+   "source": "https://www.nps.gov/bibe/planyourvisit/cottonwood_campground.htm ('RESERVATIONS ARE REQUIRED', 'Sites can be reserved up to 14 days in advance', 'No First-Come First-Served Camping'); NPS API regulationsOverview ('up to 14 consecutive nights, with a limit of 28 nights in a calendar year ... January 1 through April 15, visitors are limited to 14 total nights in the park'), read 2026-12-03",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "11-01", "closes": "04-30"},
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=bibe (Cottonwood operatingHours: 'open November 1 through April 30'; 'During the extreme heat of the summer months (May 1 - October 31), the campground is closed'), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 28, "max_rig_ft": 40},
+   "source": "recreation.gov catalog for 234078 (28 reservable STANDARD NONELECTRIC sites permitting RV/Trailer, Max Vehicle Length up to 40 ft at site 005; the group site is tent-only), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234078 ('There are no electricity, water or sewer hookups'), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true, "dump": false, "showers": false},
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=bibe (Cottonwood amenities: vault toilets, potable water year round, showers None, dump station No); rec.gov 'There is no fill/dump station', read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "NPS campground in a cottonwood grove near the Castolon Historic District, between the end of the Ross Maxwell Scenic Drive and Santa Elena Canyon, with the Rio Grande beyond the trees. Dry camping: generators are banned and idling a vehicle for power is not allowed. Javelinas, bobcats and bears visit, so food goes in the lockers or a hard-sided vehicle. Arriving the day after a reservation starts counts as a no-show and can cancel the whole reservation. --Claude",
+ "summary": "NPS page/API + rec.gov 2026-12-03: $16 confirmed (2027); reservation-only, 14-day window (inherited 180 -> 14), no first-come, 14-night max; season Nov 1-Apr 30 written (closed May-Oct); 28 reservable RV/trailer sites to 40 ft (count 24 -> 28, max_rig_ft 40 added); no hookups, vault toilets, water, no dump, no showers confirmed. Phone empty -> 432-477-1121. Not waterfront kept. Open and selling now. Note rewritten.",
+ "flags": [
+  "PHONE: stored empty -> 432-477-1121 (NPS API contact and the rec.gov facility phone for Cottonwood).",
+  "SITE COUNT: sources disagree - the NPS page says '21 individual sites', the rec.gov description says '30 individual sites', the rec.gov catalog sells 28 standard sites (002-027, 029, 030). Wrote the catalog's 28 (p3-699 rule: take the catalog).",
+  "FIT: fine for a 23-ft rig - 26 of 28 sites list a Max Vehicle Length of 23 ft or more (only 026 at 22 ft and one 0 placeholder below); NPS: 'Sites can accommodate all but the largest RVs and trailers.' The old note's 'RVs over ~24 ft are discouraged' has no source on either page and was removed.",
+  "STATUS: open now (rec.gov December 2026 selling). The nps.gov page still shows a static 'Closed for the summer season / reopens November 1' banner - seasonal text, not a closure. The NPS API lists the access road as 'Unpaved Roads - All vehicles OK in good weather' (template field; the Ross Maxwell Scenic Drive to Castolon is the route) - no clearance or rig restriction, not a drop.",
+  "WATERFRONT: not waterfront kept; the stored evidence (loop 150-250 m from the Rio Grande behind a dense riparian grove) stands. Pin fine: stored 29.1372,-103.5225 is ~30 m from the site-point centroid (~29.1371,-103.5222)."
+ ]
+}
