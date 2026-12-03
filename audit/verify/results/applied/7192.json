@@ -1,0 +1,47 @@
+{
+ "id": 7192,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232745 (WILLIS CREEK, not deactivated, read 2026-12-03): Overview 'A group campground and five equestrian sites are available, in addition to a row of standard camping sites'; Facilities 'Equestrian sites do not have electric or water hookups. Standard sites are equipped with 20/30 electrical. Four of the standard sites are equipped with sewer drops at the campsites. The group campsite fits 50 people'; Natural Features 'The campground sits on the Willis Creek arm of the lake'; Recreation 'Horseback riders have six trails ... in the Willis Creek Equestrian Area'; phone 512-859-2668; rules maxStay 14 nights (rolling 30 days); notice 'Limit 2 vehicles per campsite'",
+  "https://www.recreation.gov/api/camps/campgrounds/232745/rates (read 2026-12-03): 2026 and 2027 Peak Season (Jan 1 - Dec 31): STANDARD ELECTRIC $26, the sewer-site variant $30, EQUESTRIAN NONELECTRIC $10, GROUP $60",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232745 + /api/camps/campgrounds/232745/campsites + /api/camps/campsites/<id> fee templates (read 2026-12-03): 27 reservable STANDARD ELECTRIC sites 01-27 (RV/Trailer/Tent to 50 ft, 30 amp, water; four with sewer - 20, 22, 25, 27 carry the $30 template), equestrian sites not reservable, 1 group site (tent)",
+  "https://www.recreation.gov/api/camps/availability/campground/232745/month (December 2026 - February 2027, read 2026-12-03): sites Available/Reserved through the winter (three sites Closed)",
+  "Esri World_Imagery with the rec.gov site points, 500 m frame (2026-12-03): the standard row (01-27) runs along a park road on open prairie; the equestrian loop (1-10) is a separate fenced loop south of the main park road, ~130 m from the standard row; the Willis Creek arm lies ~100 m+ north-east of sites 01-04 behind a continuous tree belt",
+  "https://www.waterdatafortexas.org/reservoirs/individual/granger (TWDB, read 2026-12-03): Granger conservation pool 504.00 ft; 504.46 ft on 2026-12-03"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 26, "nightly_high": 30, "currency": "USD", "checked": "2026", "note": "Standard 30-amp water/electric sites $26; the four sewer sites (20, 22, 25, 27) $30. 2026 and 2027 rates."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232745/rates + per-site fee templates, read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232745 (27 standard sites reservable; maxStay 14 nights, rolling 30 days), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30, "water": true, "sewer": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232745 ('Standard sites are equipped with 20/30 electrical. Four of the standard sites are equipped with sewer drops') + catalog (water at the standard sites), read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 33, "max_rig_ft": 50},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232745 (27 standard sites in the catalog + 'five equestrian sites' + 1 group site; RV/Trailer max length 50 ft), read 2026-12-03; the stored 38 came from note prose",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232745/rates (one Jan 1 - Dec 31 season, 2026 and 2027) + availability December 2026 - February 2027 (sites Available/Reserved), read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers campground on the Willis Creek arm of Granger Lake: one row of standard sites on open prairie, with the lake arm beyond a tree line. A separate equestrian loop across the park road serves the Willis Creek Equestrian Area trails. --Claude",
+ "summary": "rec.gov: 27 reservable 30A/water sites to 50 ft ($26; four sewer sites 20/22/25/27 at $30), 5 equestrian sites in their own loop, a group site; year-round; 14-night max. Fees high 26 -> 30, count 38 -> 33, all with rec.gov as source. Not waterfront stands.",
+ "flags": [
+  "HORSE CHECK (keep): the five equestrian sites sit in their own fenced loop south of the main park road, ~130 m from the standard row - explicitly separate (not the mixed-loop drop).",
+  "WATERFRONT (not waterfront stands): the Willis Creek arm is ~100 m+ from the nearest sites (01-04) behind a continuous tree belt; Granger at 504.46 ft vs a 504.00 ft conservation pool (TWDB, 2026-12-03).",
+  "FACILITIES (left alone): the stored dump true (note prose) is not stated on the Willis Creek rec.gov page.",
+  "PIN: stored 30.6960,-97.3895 sits at site 16 in the standard row; no move."
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": 7193,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232748 (WILSON H FOX, not deactivated, read 2026-12-03): Facilities 'All sites have water and electric hookups, a covered picnic table and stand up grill. Two playgrounds, two boat ramps and beach access are also onsite'; amenities 'Comfort Station', 'Dump Station', 'Playground'; Natural Features 'The campground is on the shores of Granger Lake'; phone 512-859-2668; rules maxStay 14 nights (rolling 30 days); notice 'Parking is limited to a rented asphalt camp pad'",
+  "https://www.recreation.gov/api/camps/campgrounds/232748/rates (read 2026-12-03): 2026 and 2027 Peak Season (Jan 1 - Dec 31): STANDARD ELECTRIC $30, a $26 variant, a $55 variant, OVERNIGHT SHELTER ELECTRIC $44, GROUP SHELTER $60",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232748 + /api/camps/campgrounds/232748/campsites + /api/camps/campsites/<id> fee templates (read 2026-12-03): 44 STANDARD ELECTRIC sites (RV/Trailer/Tent to 50 ft; 50 amp except 30 amp at 038, 040, 041, 043; water); 038, 040, 041, 043 carry the $26 template; 012, 016, 023, 030, 049 are 'Capacity/Size Rating Double' at $55; 5 OVERNIGHT SHELTER ELECTRIC (039, 042, 044, 046, 048 - RV 0 ft, tent); 1 day-use group shelter",
+  "https://www.recreation.gov/api/camps/availability/campground/232748/month (December 2026 - February 2027, read 2026-12-03): sites Available/Reserved through the winter (three sites Closed)",
+  "Esri World_Imagery with the rec.gov site points, 660 m frame (2026-12-03): loops on open, lightly treed prairie on a point; the shore-side sites 015/016/019 sit ~45-50 m from the beach/high-water line with a continuous tree belt along the bank between; 012/014 on the east side ~65 m from the water behind trees",
+  "https://www.waterdatafortexas.org/reservoirs/individual/granger (TWDB, read 2026-12-03): Granger conservation pool 504.00 ft; 504.46 ft on 2026-12-03"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 26, "nightly_high": 30, "currency": "USD", "checked": "2026", "note": "Standard 50-amp water/electric sites $30; the four 30-amp sites (038, 040, 041, 043) $26; five double sites (012, 016, 023, 030, 049) $55; screened shelters $44. 2026 and 2027 rates."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232748/rates + per-site fee templates and 'Capacity/Size Rating', read 2026-12-03",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232748 (every overnight site reservable; maxStay 14 nights, rolling 30 days), read 2026-12-03",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232748/campsites ('Electric Hookup' 50 at 40 sites, 'Water Hookup' Yes) + description 'All sites have water and electric hookups', read 2026-12-03",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 49, "max_rig_ft": 50},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:232748 (44 standard electric + 5 overnight shelters; the group shelter is day use; max length 50 ft), read 2026-12-03",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"dump": true, "flush_toilets": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232748 (amenities 'Dump Station', 'Comfort Station'), read 2026-12-03",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232748/rates (one Jan 1 - Dec 31 season, 2026 and 2027) + availability December 2026 - February 2027, read 2026-12-03",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers park on a point of Granger Lake near the dam, with open prairie loops (wildflowers in spring), a swim beach, fishing dock and two boat ramps. Five screened shelters are tent-only. --Claude",
+ "summary": "rec.gov: 44 reservable water/electric sites to 50 ft ($30; 30-amp 038/040/041/043 $26; doubles $55) + 5 tent-only shelters, 50A, dump, comfort station, year-round, 14-night max. Fees low 30 -> 26, count 50 -> 49, all rec.gov-sourced. Not waterfront stands (tree belt between shore sites and the beach).",
+ "flags": [
+  "WATERFRONT (not waterfront stands; possible lakeview lead): shore-side sites 015, 016 and 019 are ~45-50 m from the beach/high-water line (Granger 504.46 ft vs a 504.00 ft conservation pool, TWDB 2026-12-03) with a continuous tree belt along the bank between them and the water; 012 and 014 ~65 m behind trees. rec.gov says only 'on the shores of Granger Lake'; no site tags or photos tie a view to these pads, so the stored value stands. The brief's coastal/hurricane checks don't apply (inland reservoir).",
+  "PIN: stored 30.6843,-97.3497 sits inside the loops; no move."
+ ]
+}
