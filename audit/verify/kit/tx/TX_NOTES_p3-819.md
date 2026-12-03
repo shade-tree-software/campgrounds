@@ -1,0 +1,13 @@
+# p3-819 notes
+- 7812 Southbound: DONE. RMS all RV sold out 4 dates; reports $55/$78; workforce; Google 4.7/153. Drop candidate (price) for reviewer.
+- Google (gm.py 2026-12-02): Split Rail 4.6/76; Stadium Park 4.6/174 ph 361-701-0397; Stars Over Texas ('Results' list) 4.2/97 29015 US-83 ph 830-232-5477; Stinson 4.7/33 ph 956-765-5162 site stinsonrv.com; Stockman 4.7/18; Sugar Valley 4.2/85 ph 346-395-5747 pt 29.03916,-95.86772; Take It Easy 4.4/85.
+- 7181 Speegleville: DONE lakefront confirmed 002/003; $32.
+- 14745 Split Rail: DONE $45 confirmed; home community test 5 drop candidate; 55+.
+- 7821 Stadium: DONE phone ''->361-701-0397; reports $35-45; keep.
+- 7823 Stars over Texas: DONE $55 Dec Tue; 49.50 w/ GS 10%; Google 4.2/97 narrow; phone.
+- 7086 SFA SP: DONE 38 FHU $30; pin move 1.04 km -> 29.8201,-96.1117.
+- 7828 Stinson: DONE website dead (parked/spam), phone; reports $38-40.
+- 7829 Stockman: DONE presence drop candidate (domain hijacked, 18 reviews).
+- 7831 Sugar Valley: DONE 37.5-50; phone change; pull_through cleared.
+- 14801 Take-It-Easy: DONE 55+, 5 short-term sites, no posted rate: drop candidate test 2.
+- 7184 Taylor: DONE electric 50->30; phone; not wf.

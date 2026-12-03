@@ -1,0 +1,49 @@
+{
+ "id": 7184,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232718 (rec.gov, 2026-12-02): 'TAYLOR'; phone 512-859-2668; 'The campground has 48 sites, each with water and electric hookups. Showers and flush toilets provide a comfortable camping experience and a playground and boat dock in the park'; 'Taylor Campground, on the banks of Granger Lake'; 'the Comanche Bluff Trail, which loops around the campground'; notices 'Limit 2 vehicles per campsite', 'Double sites have water and electric hookups for just one RV'; is_deactivated false",
+  "https://www.recreation.gov/api/camps/campgrounds/232718/rates (2026-12-02): 2026-04-01..2026-09-30 and 2027-04-01..2027-09-30 'STANDARD ELECTRIC' 30, double-site template 55",
+  "rec.gov campsite search API asset_id 232718 (catx.py, 2026-12-02): 48 'STANDARD ELECTRIC' sites (equipment RV, Tent, Trailer), all Back-In, 44 Single + 4 Double, 'Electricity Hookup' 30 on all 48, water on all, 'Max Vehicle Length' 50 on every site (uniform), 'Proximity to Water' N/A on all 48, Shade Yes. Site centroid 30.66905,-97.37126",
+  "https://www.recreation.gov/api/camps/availability/campground/232718/month (2026-12-02): Dec 2026, Jan and Mar 2027 return no campsites; Jun 2027 selling. audit/recgov_calendar.json (read 2026-10-20): June-September 2026 open, October onward no data",
+  "https://www.swf-wc.usace.army.mil/granger/Recreation/Camping/Devareas.shtml (USACE Granger Lake, plain curl 2026-12-02): 'Taylor Park Campground: 48 Class A campsites Playground in Campground (Registered Campers Only) Day Use: Boat Ramp (open year round) 49 Day use picnic sites (open April 1- September 30) Comanche Bluff Hiking Trail'; 'Reservations can be made at www.recreation.gov or by calling 1-877-444-6777. Reservations can now be made the day of and up to 12 months in advance.' (Wilson H. Fox and Willis Creek are marked year round; Taylor's campground carries no season)",
+  "https://www.waterdatafortexas.org/reservoirs/individual/granger (2026-12-02): 'Conservation pool elevation 504.00 ft above NGVD29'; 'Granger Lake: 100.0% full as of 2026-12-02'",
+  "Esri World_Imagery (350 m half-width at 30.6690,-97.3705, site points plotted, 2026-12-02): the loops run along the top of the wooded bluff on the lake's east shore; the nearest sites (18, 21, 31) are ~75-90 m from the water's edge through a continuous belt of trees on the bluff - no open ground to the water"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026", "note": "Water and 30-amp electric sites $30 a night; the four double sites are $55. Rate tables run April 1 - September 30 (2026 and 2027). Read 2026-12-02."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232718/rates ('STANDARD ELECTRIC' 30; double 55), read 2026-12-02",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30, "water": true},
+   "source": "rec.gov campsite catalog for 232718 ('Electricity Hookup' 30 on all 48 sites; water on all), read 2026-12-02 - replaces the note-derived 50",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 48, "pull_through": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232718 ('The campground has 48 sites'); catalog: all 48 'Back-In', read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232718 ('Showers and flush toilets'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "window_opens_days": 365},
+   "source": "https://www.swf-wc.usace.army.mil/granger/Recreation/Camping/Devareas.shtml ('Reservations can be made at www.recreation.gov ... Reservations can now be made the day of and up to 12 months in advance.'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "USACE park on the bluff above Granger Lake's east shore, with a boat ramp and playground; the Comanche Bluff Trail loops the campground. The sites sit back from the water behind a wooded bluff. Double sites have hookups for one RV. --Claude",
+ "summary": "rec.gov 2026-12-02: 48 back-in W/E 30-A sites $30 (4 doubles $55), showers, flush toilets; USACE: rec.gov, up to 12 months ahead. Electric 50 -> 30, window 365, facilities/count confirmed. Rates and calendar run Apr-Sep only (Dec-Mar not on sale) - season unstated. Not waterfront confirmed (75-90 m through bluff woods). Phone '' -> 512-859-2668.",
+ "flags": [
+  "PHONE: stored '' -> 512-859-2668 (rec.gov facility phone, Granger Lake office).",
+  "HOOKUPS: stored electric 50 (note prose) -> 30 - rec.gov catalog gives 30 A on all 48 sites. Catalog 'Max Vehicle Length' 50 on every site is a uniform placeholder - not written.",
+  "SEASON (unstated): rec.gov rate tables run April 1 - September 30 and the availability API returns no campsites for Dec 2026, Jan or Mar 2027 (Jun 2027 selling); the USACE page gives no campground season for Taylor (its picnic sites are 'open April 1- September 30'; the boat ramp year round). Probably closed or unbookable October-March - season left unset; worth a call to 512-859-2668.",
+  "WATERFRONT: not waterfront confirmed - the nearest sites (18, 21, 31) are ~75-90 m from the full-pool water (Granger Lake 100% full, conservation pool 504.00 ft NGVD29) through a continuous wooded bluff belt; rec.gov tags every site 'Proximity to Water: N/A'. rec.gov's 'on the banks of Granger Lake' is a park-level description. PIN: stored 30.66915,-97.37130 is on the site centroid (30.66905,-97.37126).",
+  "BOOKING: the USACE page's 12-month window ('up to 12 months in advance') may differ from the federal row's window - written to the entry."
+ ]
+}

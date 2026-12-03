@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-819.
+Next id 15850. NEXT: p3-820.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -66,3 +66,4 @@ Batches applied:
 - p3-816 (2026-12-02): 9 applied, drops 7737 Republic + 7746 Riverway (long-stay, no rate); 7173 lakefront->lakeview; pins x5; phones x4; renames 7745/7749; lead 17.
 - p3-817 (2026-12-02): 9 applied, drops 7770 Salina Bay + 7772 San Gabriel River (long-stay, no rate); 7175 -> lakeview on A005-A006; pins 7081/7176; phones 7175/7306; websites 7306/7178; leads 18-19.
 - p3-818 (2026-12-02): 7 applied, drops 7780 Seagrass ($70, lots), 7795 Shilo (monthly), 7800 Sky Camp (closed), 7784 Serendipity Bay (dead site, 2024 $50); pin 7083; phones; websites; rename 7791.
+- p3-819 (2026-12-02): 6 applied, 5 drops: 7812 Southbound, 14745 Split Rail, 7823 Stars over Texas, 7829 Stockman Ranch, 14801 Take-It-Easy; pin 7086; phones x4; websites 7828/7086.
