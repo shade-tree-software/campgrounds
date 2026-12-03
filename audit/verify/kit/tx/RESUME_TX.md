@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15851. NEXT: p3-853.
+Next id 15851. NEXT: p3-854.
 
 **SESSION STOP 2026-12-03** (AWH: "pause after this batch, save everything so a new session knows where to pick up, push, and deploy"). Queue p3-779..837 applied, all committed, pushed and deployed. About 257 TX entries are still unverified, then TX leads 1-30 (audit/verify/leads/tx_leads.txt, run each via kit/tx/lead_build.sh + lead_apply.sh as kit/ut/RESUME_UT.md "HOW TO RUN A LEAD" says), then OK, AR, then every remaining state. ONE verifier at a time (AWH 2026-12-02: TX parallel exception ended).
 
@@ -119,3 +119,4 @@ Batches applied:
 - p3-851 (2026-12-03): 9 applied, drops 7272 Linden (closed since 2022) + 14767 12 Oaks ($50 + 4.2, long-stay lean); 7281 temporarily closed + lakefront->lakeview; 14768 lakeview->riverview; pins 14806/7289; phones 7255/14806; websites x4; rename 14796.
 - p3-852 (2026-12-03): 6 applied, drops 14816 Madera (18 ft) + 14809 Boomtown ($53) + 14787 Brothers + 14790 C&C (long-stay) + 7021 Camp Creek (tent-only); pins 7100/13559; phone 13559; Buffalo Springs lakefront lead.
 - 2026-12-03: + 15850 Encore Fort Myers Beach RV Resort (FL) at AWH's request (family-home proximity), overriding the Google under-4.0 floor (3.7/303); lead result audit/verify/leads/results/fmb.json. Next id 15851.
+- p3-853 (2026-12-03): 8 applied, drops 7207 Camp Mohawk (tent/hike-in) + 7208 Cass County (removed) + 7024 Cedar Point (tent-only); 13560 not->lakefront (premium sites), 7209 lakeview->not, 7113 lakefront->lakeview; pin 7113; rename 7209.

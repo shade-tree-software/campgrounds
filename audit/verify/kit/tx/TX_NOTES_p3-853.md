@@ -1,0 +1,12 @@
+# p3-853 notes
+- 7207 done: DROP candidate - county lists only 2 hike-in tent sites + group area; no RV. website moved
+- 7108 done: keep caveat tent-pad wording; max_rig cleared; boat ramp closed 9/26
+- 7208 done: DROP candidate closed/removed (Google ~2020 review, imagery empty), domain dead
+- 7209 done: 16 FHU sites, $30, phone booking; lakeview downgrade lead; name Cassels-Boykin
+- 14798 done: keep; $40 (2024-05 page), 56 sites; long/short-term, military 10%
+- 7024 done: DROP candidate tent-only engine (like 7021); lakefront confirmed site 3; RA link dead
+- 7113 done: 3 sites free FCFS; lakefront->lakeview lead (camp below full pool, water 200-250 m); pin 290 m
+- 13560 done: fees 2026-27 $65/75 confirmed; WATERFRONT UPGRADE lead (premium = WATERFRONT, sites named)
+- 7218 done: confirmed; no rate; note named person -> removed
+- 13234 done: confirmed; count 20; season/booking manual; fit caveat (no motorhome type)
+- 14752 done: keep; $40 (2024-07 page); mostly-monthly note; waterfront claim fails

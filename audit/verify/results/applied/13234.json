@@ -1,0 +1,51 @@
+{
+  "id": 13234,
+  "checked": "2026-12-03",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/10041284 (read 2026-12-03): 'Damsite Texas offers 19 campsites, all with 30 amp electric service and water hook-ups. Vault toilets are located in the area. A dump station is located along the Red River.'; 'situated right along the Texas side of the Red River by the Denison Dam'; 'Most of all the campsites are covered by pecan trees'; notice (active): 'Enterance gates stay open. Park closed from December 1 - March 31st. reservation only. No Gate Attendant (Must make a reservation over the phone)'; rules maxConsecutiveStay 14, maxStay 14 nights rolling 30 days (through 2028-10-01); facility phone 903-465-4990",
+    "https://www.recreation.gov/api/camps/campgrounds/10041284/rates (read 2026-12-03): Peak Season 2026-04-01 to 2026-09-08 and 2027-04-01 to 2027-09-07: 'PeakDamsiteTexas30AMP' $25, site 20's template $29",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id:10041284 (catalog, read 2026-12-03) + trip_data/ridb_campsites.json (fetched 2026-10-20): 20 STANDARD ELECTRIC sites, all reservable; sites 1-19 'Electric Hookup 30', site 20 (10312904) '30 /50', 'Site Rating Preferred', 'Driveway Length 0', peak $29; equipment on 19 sites 'Caravan/Camper Van', 'Fifth Wheel', 'Large Tent Over 9X12`' (site 9: camper van, pop up, tents) - no motorhome/RV type and no lengths",
+    "https://www.recreation.gov/api/camps/availability/campground/10041284/month (2027-04 and 2027-05, read 2026-12-03): every site 'Available' - sold online",
+    "Esri World_Imagery 460 m frame with the catalog site points + USGS 3DEP EPQS (2026-12-03): sites under pecans south of the Corps loop road; the Red River (100 m+ wide) lies ~80 m north of the front sites 11/13/15 beyond the loop road and a bank tree belt; a side channel ~45 m SE of site 9 sits at 155.6 m against site 9 at 164.0 m (8 m below, steep bank)"
+  ],
+  "groups": {
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "never", "max_stay_nights": 14, "note": "Reservation only - no gate attendant; same-day stays must be booked through recreation.gov (phone or online). 14 nights in any 30 days."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/10041284 (notice 'reservation only. No Gate Attendant (Must make a reservation over the phone)'; maxStay 14 nights rolling 30 days) + availability for April-May 2027 all 'Available', read 2026-12-03",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "04-01", "closes": "11-30"},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/10041284 (notice 'Park closed from December 1 - March 31st'), read 2026-12-03",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 25, "nightly_high": 29, "currency": "USD", "checked": "2027"},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/10041284/rates (Peak Season 2027-04-01 to 2027-09-07: 30-amp sites $25, site 20 $29), read 2026-12-03",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true},
+      "source": "recreation.gov campsite catalog for 10041284 (sites 1-19 'Electric Hookup 30', reservable site 20 '30 /50'; 'Water Hookup Yes' on all), read 2026-12-03",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 20},
+      "source": "recreation.gov campsite catalog for 10041284: 20 reservable STANDARD ELECTRIC sites (the description still says 19; site 20 was added later), read 2026-12-03",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"vault_toilets": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/10041284 ('Vault toilets are located in the area. A dump station is located along the Red River.'), read 2026-12-03",
+      "method": "manual"
+    }
+  },
+  "note": "Small Corps of Engineers campground on the Texas bank of the Red River directly below Denison Dam (Lake Texoma), off the Corps road north of Denison, with sites shaded by pecan trees and a day-use area with a pavilion; the spillway boat ramp is at the dam. recreation.gov lists no site lengths and permits fifth wheels and camper vans but no motorhome type: call the project office to confirm a 23-ft motorhome is fine. --Claude",
+  "summary": "rec.gov record + catalog + 2027 rates: 20 reservable electric sites (19 x 30 A at $25, site 20 30/50 A at $29), water at all, vault toilets, dump; open Apr 1-Nov 30, reservation only, 14-night cap. All confirmed or written manual (count 19 -> 20, fees checked 2027, season/booking from the notice). Equipment lists no motorhome type - fit caveat. Not waterfront stands (river 80 m past the loop road; side channel 8 m below).",
+  "flags": [
+    "RV FIT (caveat, no drop): recreation.gov permits 'Caravan/Camper Van', 'Fifth Wheel' and 'Large Tent' on 19 sites (site 9 adds pop-up/tent) - no motorhome/RV type, and no site carries a length (site 20 'Driveway Length 0', a placeholder). Fifth wheels are allowed, so a trailer is not barred; a type list without 'Motorhome' is a fit question, not a motorhome ban (p3-205 rule). Note asks to call the project office (903-465-4990).",
+    "WATERFRONT (not waterfront stands; below-dam rule - judged on the Red River): the front-row sites 11, 13, 15, 17-19 sit ~80 m from the river with the Corps loop road and a bank tree belt between (a road between sites and water blocks on-water); site 9 is ~45 m from a side channel but 8 m above it (164.0 vs 155.6 m) on a steep bank. A riverview for the front row through the trees is possible but not confirmed from site photos - no change proposed.",
+    "SITES: the rec.gov description says 19 campsites but the catalog sells 20 (site 20, '30 /50', peak $29, 'Site Rating Preferred'); count written as 20, electric 50 from the bookable site 20.",
+    "PIN: stored 33.818233,-96.559938 is the rec.gov facility point, ~50 m W of the site centroid 33.81801,-96.55888 - fine. Website and phone 903-465-4990 confirmed. The rec.gov amenity list on site 19 says 'Showers' while the description says vault toilets only - showers not written."
+  ]
+}
