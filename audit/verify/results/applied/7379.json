@@ -1,0 +1,49 @@
+{
+ "id": 7379,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://www.campspot.com/book/bastropbayourv (Campspot booking page; plain HTTP to campspot.com answers 403, read in the headless browser with the full desktop Chrome UA under the shared lock, 2026-12-02): 'Bastrop Bayou RV Park - Angleton, TX'; 'Weekly rates available for campsites! Rates start at $180/week'; 'Monthly rates available! Our monthly rates start at $375/month plus electric.'; '2400 Fairway Dr., Angleton, TX 77515'; 'Phone: (346) 231-1310'; 'New Bastrop Bayou RV Park LLC'",
+  "https://www.campspot.com/book/bastropbayourv/search/2026-12-08/2026-12-09/guests0,2,0/list (same route, 2026-12-02): one site category '30/50 Amp - Back-In', '19 Available Locations', '$40.00 Avg per night $40.00 Total', 'Fits vehicles up to 43 feet long'; amenity counts 30-Amp 19, 50-Amp 19, Back-In 19, Sewer Hook-Up 19, Water Hook-Up 19, Wi-Fi 19, Gravel Site 19, 'Pond View 8'. A search for 2027-01-12 showed 'no sites available' (not yet open or full - unread)",
+  "audit/price_research/campspot_tier_2026-10-13.jsonl (Campspot API read 2026-10-13): type 28072 '30/50 Amp - Back-In', 18 sites, max_len 43, rv_types Fifth-Wheel/Motorhome/Travel Trailer; one-night quotes 2026-10-17 and 2026-10-20 base $35.00 + 'Reservation Fee' $5.00 = $40.00 total",
+  "https://angletonlakejacksonrvpark.com/ (the website Google lists): 503 Service Temporarily Unavailable to curl and to the headless browser 2026-12-02; Wayback 2026-05-19 holds only a bot-check page. The Campspot cache's site https://bastropbayourv.com/ is NXDOMAIN",
+  "Esri World_Imagery at 29.1094,-95.3334 (200 m half-width, 2026-12-02): two rows of gravel back-in pads (~24) south of the road; the south row backs onto two small detention basins (~70 x 22 m and ~80 x 40 m) 15-30 m behind the pads; farmland and brush around; no bayou or bay in sight",
+  "Google Maps (gm2.py, full desktop Chrome UA under the shared lock, 2026-12-02): 'Bastrop Bayou RV Park', 2400 Fairway Dr, Angleton - 4.3 from 51 reviews; +1 346-231-1310; point 29.10966,-95.33350 (at the stored pin)",
+  "RV Life Algolia park 261459 (2026-12-02): 4*, price_level 2, 24 sites, 3 ratings; review 4/2026 motorhome $25 Passport America site 21 'New ownership since January ... More of a park for long term residents. It was maybe one third full.'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "reservation_fee": 5, "checked": "2026",
+              "note": "One night for 2 adults on a 30/50-amp back-in site: $35 plus the park's $5 reservation fee once a stay ($40 total for one night, October and December 2026). Weekly from $180, monthly from $375 plus electric. Read 2026-12-02."},
+   "source": "Campspot https://www.campspot.com/book/bastropbayourv/search/2026-12-08/2026-12-09/guests0,2,0/list ('$40.00 Avg per night $40.00 Total'), read 2026-12-02 in the headless browser; audit/price_research/campspot_tier_2026-10-13.jsonl (base $35.00 + 'Reservation Fee' $5.00), read 2026-10-13; booking page ('Rates start at $180/week'; 'monthly rates start at $375/month plus electric')",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "Campspot search 2026-12-08 (all 19 sites: '30-Amp', '50-Amp', 'Water Hook-Up', 'Sewer Hook-Up'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"max_rig_ft": 43},
+   "source": "Campspot search 2026-12-08 ('30/50 Amp - Back-In ... Fits vehicles up to 43 feet long'; every site 'Back-In'), read 2026-12-02; campspot_tier_2026-10-13.jsonl max_len 43",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"wifi": true},
+   "source": "Campspot search 2026-12-08 ('Wi-Fi' on all 19 sites), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/book/bastropbayourv"},
+   "source": "https://www.campspot.com/book/bastropbayourv (Campspot booking page, 19 sites bookable for 2026-12-08), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Small RV park on farmland south of Angleton, about 20 minutes from the Surfside and Freeport beaches, with gravel back-in sites in two rows; the south row backs onto two small ponds. Takes nightly stays alongside long-term residents. --Claude",
+ "summary": "Campspot (headless, 2026-12-02): $35 + $5 res fee ($40 total) confirmed and re-dated, weekly $180, monthly $375+elec; 30/50 A + water/sewer + WiFi confirmed; max rig 50 -> 43 (all back-in); booking url added. Operator site angletonlakejacksonrvpark.com 503, bastropbayourv.com NXDOMAIN. Not waterfront kept (8 'Pond View' sites face small detention basins - lead only). Google 4.3/51. Note cleaned.",
+ "flags": [
+  "WEBSITE: stored https://www.campspot.com/park/bastrop-bayou-rv-park (marketplace) -> https://www.campspot.com/book/bastropbayourv (the park's own Campspot booking page, with address and phone). The website Google lists, https://angletonlakejacksonrvpark.com/, answered 503 to curl and the headless browser on 2026-12-02 (Wayback 2026-05 holds only a bot-check page); the older https://bastropbayourv.com/ no longer resolves (NXDOMAIN). Phone 346-231-1310 confirmed.",
+  "LONG-STAY: passes. Campspot showed 19 RV sites available for one night on 2026-12-08 (18 in October) of ~24 pads (RV Life count) - most of the park is sold nightly; weekly and monthly also marketed. RV Life 4/2026: 'New ownership since January ... More of a park for long term residents. It was maybe one third full.' No age rule. Price gate passes ($35 + $5 once-a-stay fee). Google 4.3 from 51.",
+  "WATERFRONT LEAD (not waterfront kept): Campspot tags 8 of 19 sites 'Pond View'; imagery shows the south row of pads 15-30 m from two small detention basins (~70 x 22 m and ~80 x 40 m, well under 5 acres) over open grass. Site numbers aren't shown, the basins look like stormwater detention, and there is no pond-view value - so no change; a reviewer could consider 'pond' if the 8 sites are named. Not coastal: no bayou or bay near the pads (Bastrop Bayou and the Gulf are several km away). Operating (bookable for December 2026) - no storm closure.",
+  "Laundry (stored true, derived from note prose) not shown on Campspot - left alone."
+ ]
+}

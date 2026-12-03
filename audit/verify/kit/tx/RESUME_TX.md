@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-824.
+Next id 15850. NEXT: p3-825.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -71,3 +71,4 @@ Batches applied:
 - p3-821 (2026-12-02): 8 applied, drops 7869 Tin Cup, 14744 Twin Palms, 7877 Triangle; 7187 -> lakefront (05-11), 7186 -> lakeview (27, 29); pins 7089/7187; phones; Triple Creek spam domain removed.
 - p3-822 (2026-12-02): 10 applied, drop 14740 Victoria Palms ($64+); pin 7323; phones x3; Riverbend city page.
 - p3-823 (2026-12-02): 9 applied, drops 7359 American RV (2.8% nightly) + 7930 York Creek (call to check); 7195 -> lakefront (44-45), 7336 -> lakeview; pins 7195/7196; phone 7342.
+- p3-824 (2026-12-02): 9 applied, drops 7387 BC Ranch (Google 3.6) + 7383 Bay Vista (lease on every booking); 7200 temporarily closed; 7370 pond->not; rename 7367; phones x3; websites; leads 21-22.

@@ -1,0 +1,35 @@
+{
+ "id": 7382,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://bayrvpark.com/ (operator, plain HTTP 2026-12-02): 'A Luxury RV Resort on Galveston Bay'; 'We only bill for rent once per calendar month, NOT every 28 days.'; 'Huge Texas size RV sites and easy to park pull-through sites.'; 'We are just two blocks from Galveston Bay'; 'each of our 144 cement pad sites comes with FREE high-speed Wi-Fi and internet services. Give us a call today to see if we're running any specials!'; 'Back-in Sites $40 Daily $200 Weekly $495 Monthly + Electric'; 'Deluxe Back-in Sites with Cable TV $45 Daily $210 Weekly $520 Monthly + Electric'; 'Deluxe Pull-Thru Sites with Cable TV $55 Daily $220 Weekly $540 Monthly + Electric'; '(281) 339-5557'",
+  "https://bayrvpark.com/faqs/ (2026-12-02): 'Can I reserve a RV Site online? Yes!'; 'we offer free WiFi for all sites and free cable TV for Deluxe sites'; 'Back-in sites are 30′ x 65′, and pull-through sites are 30′ x 75′.'; 'We have 2 laundry facilities (coin-op) and 2 sets of rest rooms'; 'No, we do not offer a swimming pool'; 'Our office is open 9am – 9pm.'",
+  "https://bayrvpark.com/amenities-park-map/ (2026-12-02): 'full hookups, concrete pads & streets, and 20/30/50-amp electric service'; 'Deluxe bath and shower houses'; 'Brand New Laundry facilities (coin-op)'",
+  "audit/price_research/roverpass_tier_2026-10-14.jsonl (RoverPass API, read 2026-10-14): park 3580 isBookable true, systemType CRS, inventory; rates 'Regular Back-in' $45 and 'Pull-Through' $55 a night on every date October 2026-June 2027, available_sites 2 on every date - the two sites sold online are 'Back-in, #39' and 'Pull- thru site #114'; cancellation '100% refund until 3 days prior to check-in. 50% percent refund 1 day prior'; check-in 'Flexible - 3pm', check-out '3pm'; 'Both managers live in the park.'",
+  "Esri World_Imagery at 29.4858,-94.9395 (450 m) and 29.4866,-94.9415 (1,600 m half-width), 2026-12-02: rows of concrete pads (most occupied) north of FM 517, centred ~29.4866,-94.9415; the nearest open water of Galveston Bay (the Dickinson Bay shore) is ~700 m south through San Leon's residential blocks and canals - not in sight from the pads",
+  "Google Maps (gm2.py, full desktop Chrome UA under the shared lock, 2026-12-02): 'Bay RV Park', 2322 FM517, San Leon - 4.3 from 321 reviews; +1 281-339-5557; point 29.48556,-94.94106 (stored pin is beside it, on the FM 517 frontage ~100 m S of the pad centroid)",
+  "RV Life Algolia park 9379 (2026-12-02): 4.5*, price_level 2, 144 sites, 63 ratings; reviews 5/2025 motorhome $50 site 25 pull-through 'level, pull-through concrete pad. Sites were close together with no shade'; 6/2025 travel trailer 'Stayed for 3 weeks in June 2025 at $210/week'",
+  "audit/price_research/gateways.py 29.48580,-94.94120: none within 40 km (Houston 51 km) - not needed, $40 passes"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 40, "nightly_high": 55, "currency": "USD", "checked": "2026",
+              "note": "Back-in sites $40 a night, deluxe back-ins with cable TV $45 and deluxe pull-throughs with cable TV $55; a week $200-220, a month $495-540 plus electric. RoverPass sells two sites online at $45 and $55 plus its own $3.50 platform fee; full refund up to 3 days before arrival, half up to 1 day before. Read 2026-12-02."},
+   "source": "https://bayrvpark.com/ ('Back-in Sites $40 Daily $200 Weekly $495 Monthly + Electric'; 'Deluxe Back-in Sites with Cable TV $45 Daily'; 'Deluxe Pull-Thru Sites with Cable TV $55 Daily $220 Weekly $540 Monthly + Electric'), read 2026-12-02; audit/price_research/roverpass_tier_2026-10-14.jsonl (Regular Back-in $45, Pull-Through $55; cancellation policy), read 2026-10-14",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"note": "Online on RoverPass (only two sites are sold there) or by phone, office 9 am-9 pm. Check-in 3 pm, check-out 3 pm."},
+   "source": "https://bayrvpark.com/faqs/ ('Can I reserve a RV Site online? Yes!'; 'Our office is open 9am – 9pm.'), read 2026-12-02; roverpass_tier_2026-10-14.jsonl (available_sites 2: 'Back-in, #39', 'Pull- thru site #114'; check-in 'Flexible - 3pm', check-out '3pm'), read 2026-10-14",
+   "method": "manual"
+  }
+ },
+ "note": "Gated, family-run RV park in San Leon, a few blocks from Galveston Bay and just off I-45, with concrete pads and streets, cable TV at the deluxe sites, two bath and shower houses, a clubhouse and a fenced dog park, but no pool. Sites sit close together with no shade, and many are rented by the month. --Claude",
+ "summary": "Operator 2026-12-02: $40/$45/$55 daily, $200-220 weekly, $495-540 monthly+elec - fees confirmed $40-55, re-dated; 144 sites, 20/30/50 A full hookups, laundry/showers/WiFi confirmed. RoverPass online inventory is only 2 sites (#39, #114) - nightly share question (phone bookings take nightly guests at other sites). Not waterfront confirmed (bay ~700 m through town). Google 4.3/321. Note cleaned.",
+ "flags": [
+  "LONG-STAY (reviewer check - borderline test 4, reads as a keep): the park leads with monthly billing ('We only bill for rent once per calendar month, NOT every 28 days') and imagery shows most of the 144 pads occupied, and RoverPass sells exactly 2 sites online (Back-in #39 and Pull-thru #114 - available_sites 2 on every date October 2026-June 2027, read 2026-10-14) = 1.4% of the park. But the operator posts daily rates for all three site classes and takes bookings by phone, and RV Life campers report nightly and weekly stays at other sites (5/2025 site 25 pull-through at $50; 6/2025 three weeks at $210/week). Strong reviews (Google 4.3 from 321; RV Life 4.5 from 63). If the reviewer treats the 2 online sites as the nightly share, the Mountain View exception (AWH 2026-12-02: overnight marketing + ~4.3+ on a few hundred reviews) would apply. No age rule or lot sales.",
+  "PRICE GATE: passes - $40 back-in daily (operator); RoverPass $45/$55. Good Sam false / military true (Good Sam directory, derived) left alone - the operator states no discount.",
+  "WATERFRONT/COASTAL: not waterfront confirmed. The nearest open water (Dickinson Bay arm of Galveston Bay) is ~700 m south through San Leon's residential blocks and canals; no bay view from the pads, and a town between rules out coastal inland. Operating (RoverPass sells dates through June 2027) - no storm closure.",
+  "PIN: stored 29.48580,-94.94120 sits on the FM 517 frontage by the office, ~100 m S of the pad centroid ~29.4866,-94.9415 - fine. Phone 281-339-5557 and both websites confirmed."
+ ]
+}
