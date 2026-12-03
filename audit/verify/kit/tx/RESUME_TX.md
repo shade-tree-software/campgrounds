@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-849.
+Next id 15850. NEXT: p3-850.
 
 **SESSION STOP 2026-12-03** (AWH: "pause after this batch, save everything so a new session knows where to pick up, push, and deploy"). Queue p3-779..837 applied, all committed, pushed and deployed. About 257 TX entries are still unverified, then TX leads 1-30 (audit/verify/leads/tx_leads.txt, run each via kit/tx/lead_build.sh + lead_apply.sh as kit/ut/RESUME_UT.md "HOW TO RUN A LEAD" says), then OK, AR, then every remaining state. ONE verifier at a time (AWH 2026-12-02: TX parallel exception ended).
 
@@ -114,3 +114,4 @@ Batches applied:
 - p3-846 (2026-12-03): 8 applied, drops 7905 Waterview (closed) + 7901 Walnut ($62) + 7909 Western Edition (30-night min); 7329 lakefront->lakeview; pins 7330/7329; 7911 good_sam false; phones x4; websites 7911/7329.
 - p3-847 (2026-12-03): 9 applied, drops 7335 Whites Park (ruling 4) + 7926 Woody Acres (long-term); 7919 lakeview->not; 7919/7920 kept on the Mountain View exception; 7191 season Mar-Oct; websites 7914/7917.
 - p3-848 (2026-12-03): 11 applied, no drops; 7098 lakeview->lakefront (26-30), 7128 lakefront->lakeview; 7205/7124 lakefront confirmed; pins 7098/7124/7020; phones x4; website 7215; rename 7128; lead 33.
+- p3-849 (2026-12-03): 11 applied, no drops; 7248 bayfront->coastal shore, 7138/7286 lakefront->lakeview, 7256 riverfront->riverview; pins 7138/7278; borrowed fees cleared 7266/7273; phones x3; websites 7266/7256; lead 34.
