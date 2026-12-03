@@ -1,0 +1,57 @@
+{
+ "id": 14740,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://thousandtrails.com/texas/victoria-palms-rv-resort (operator, plain curl 2026-12-02): 'Number of Sites: 1122'; 'No Membership Needed to Book Your Perfect Stay!'; 'Membership Option: Age Qualified'; 'a premier age qualified RV resort and manufactured housing community ... Open to guests 55 and up'; 'pull-through and back-in RV sites complete with full hookups'; 'Minimum check-in age is 55 years.'; 'Mandatory two night reservations required for weekends and 3 nights for holidays. Single night midweek campsite reservations may be booked.'; 'Rates are based on 2 persons.'; 'No tent sites.'; 'Because of very high demand for spaces in January, February and March, we suggest that you book early'; 'Find your Home Away from Home with a Seasonal or an Annual Site!'; RV cancellations 'For stays 1 to 27 days, we allow full refunds for cancellations up to 2 days prior to your arrival date'; contact (956) 464-7801",
+  "https://newbook.thousandtrails.com/victoria-palms-rv-resort/?force_category_type_id=2 (Newbook booking engine): plain curl 403 Cloudflare 'Sorry, you have been blocked'; read in the headless browser with the full desktop Chrome UA under the shared lock, 2026-12-02, 2 adults, default dates December 3-4 2026: 'PREMIUM SITES ... 30 or 50 amp service, Wifi, Premium Cable, grassy areas, water and sewer hook ups, full concrete ... DAILY $89.00 / Night'; 'PULL-THRU SITES ... DAILY $82.00 / Night'; 'STANDARD SITES ... DAILY $71.00 / Night'; 'VALUE SITES ... 30 or 50 amp service, Wifi, Premium cable, grassy areas, water and sewer hook ups ... DAILY $64.00 / Night'; WEEKLY $56-77 a night. Dates re-set to July 13 and September 14 2027 showed the same 'From' prices (whether the list refreshed is uncertain)",
+  "Google Maps (gm.py, headless browser under the shared lock, 2026-12-02): 'Victoria Palms Resort - Donna, TX', 602 N Victoria Rd - 4.3 stars from 468 reviews; +1 956-464-7801; point 26.17482,-98.02834 (on the stored pin)",
+  "python3 audit/price_research/gateways.py 26.1748,-98.0283 (2026-12-02): 'none within 40 km; nearest: San Antonio 364 km'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 64,
+    "nightly_high": 89,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Newbook, one night for 2 adults from December 3, 2026: Value sites $64, Standard $71, Pull-thru $82, Premium $89, before service fees; weekly stays $56-77 a night. Rates are based on 2 people; electricity not included for stays of 30 days or longer. Read 2026-12-02."
+   },
+   "source": "https://newbook.thousandtrails.com/victoria-palms-rv-resort/?force_category_type_id=2 ('VALUE SITES ... DAILY $64.00 / Night'; 'PREMIUM SITES ... DAILY $89.00 / Night'), read 2026-12-02 in the headless browser",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://newbook.thousandtrails.com/victoria-palms-rv-resort/?force_category_type_id=2 ('30 or 50 amp service, Wifi, Premium cable, grassy areas, water and sewer hook ups'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 1122, "pull_through": true},
+   "source": "https://thousandtrails.com/texas/victoria-palms-rv-resort ('Number of Sites: 1122'; 'pull-through and back-in RV sites'), read 2026-12-02",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"wifi": true},
+   "source": "https://newbook.thousandtrails.com/victoria-palms-rv-resort/?force_category_type_id=2 ('Wifi' on every RV site type), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://newbook.thousandtrails.com/victoria-palms-rv-resort/?force_category_type_id=2",
+    "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+    "note": "No membership needed. Single midweek nights may be booked. A deposit of one night is charged at booking; full refund for RV stays of 1-27 days cancelled 2+ days ahead. Demand peaks January-March."
+   },
+   "source": "https://thousandtrails.com/texas/victoria-palms-rv-resort ('No Membership Needed to Book Your Perfect Stay!'; 'Mandatory two night reservations required for weekends and 3 nights for holidays. Single night midweek campsite reservations may be booked.'; 'Your credit card will be charged a deposit of one night rack rate'; Book Now -> newbook.thousandtrails.com), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "AGE-RESTRICTED: 55+ (minimum check-in age 55). Very large Winter Texan RV resort and manufactured-housing community at 602 N Victoria Rd, Donna, run by MHC/Thousand Trails, with a tropical pool and spas, fitness center, restaurant and craft center, and seasonal and annual sites beside the nightly ones. --Claude",
+ "summary": "Operator + Newbook (Cloudflare to curl; headless browser) 2026-12-02: daily RV rates $64 (Value) to $89 (Premium) -> fees written (none stored); 1122 sites, 30/50-A FHU, wifi; weekend 2 / holiday 3-night minimums, single midweek nights bookable. 55+ confirmed. Google 4.3/468. PRICE-GATE DROP CANDIDATE: $64 base, $57.60 with Good Sam 10%, no gateway.",
+ "flags": [
+  "PRICE GATE (drop candidate): cheapest RV night $64 (Value site, Newbook daily rate, 2 adults, December 3, 2026; the same prices showed for July and September 2027 dates). Good Sam Park (stored discounts.good_sam true, directory-derived; the operator pages are silent): 10% off = $57.60, still over US$50. No gateway within 40 km (gateways.py: nearest San Antonio 364 km). Google 4.3 from 468 reviews; RV Life 4.5 ($$). Not a family stay.",
+  "LONG-STAY (reviewer): 'a premier age qualified RV resort and manufactured housing community'; 'Find your Home Away from Home with a Seasonal or an Annual Site!'; 'Because of very high demand for spaces in January, February and March, we suggest that you book early ... Extensions during the season may not be available.' Nightly is sold online with no membership (test 1/2 pass); nightly share of the 1122 sites unmeasured; no lot sales seen (manufactured homes are rentals on this page). AGE-RESTRICTED 55+ stays a note line.",
+  "BOOKING: Newbook (newbook.thousandtrails.com) is the engine -> platform operator with that URL. Extra guests: the page says both 'Rates are based on 2 persons' and 'RV sites and lodging typically accommodate four guests. A guest fee is added per day ... for each additional guest over four' - no amount, so extra_person left unwritten.",
+  "PHONE (956) 464-7801 and website confirmed; pin on Google's point."
+ ]
+}

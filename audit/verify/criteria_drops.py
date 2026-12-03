@@ -945,6 +945,7 @@ DROPS = {
     7869: ("2026-12-02", "long-stay park with a small nightly share (test 4)", "p3-821, 2026-12-02: RV Life 11/2026 'There are only three short term sites. The rest are all full timers.' (~3 of 32, under 1 in 10); rate card 'New Rates 11-1-26' $50-75, exactly at the gate, no gateway (Fort Worth 253 km); Google 4.9 / 27"),
     14744: ("2026-12-02", "home community selling manufactured homes (test 5)", "p3-821, operator site 2026-12-02: 'Manufactured Homes for Rent or Sale in Rio Hondo, TX', 'a great place to rent or buy'; RV Life 2/2025 management 'brought in a brand-new mobile home for sale'; operator name 'Twin Palms RV and Mobile Home Resort'; 55+; $45 + unposted electric; no gateway (San Antonio 366 km)"),
     7877: ("2026-12-02", "mostly long-term and iffy (on the fence = drop, AWH 2026-10-31)", "p3-821, 2026-12-02: site blocks curl (406) and the browser (403), Wayback rates page never captured - no operator nightly rate readable; reviews 'most are permanent or long term', 'Only a few sites available for overnight stays'; camper reports $40-50"),
+    14740: ("2026-12-02", "over the US$50 price gate (55+ manufactured-housing resort)", "p3-822, Newbook 2026-12-03 (2 adults): cheapest RV night $64 (Value) to $89 (Premium); Good Sam 10% = $57.60, still over; no gateway (San Antonio 364 km); sells seasonal/annual sites; Google 4.3 / 468"),
 }
 
 if __name__ == "__main__":
