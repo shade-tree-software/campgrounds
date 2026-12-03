@@ -1,0 +1,47 @@
+{
+ "id": 7161,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.nps.gov/lamr/planyourvisit/camping.htm (read 2026-12-03): 'Plum Creek - Boat Ramp Closed - Located on the southwest side of lake off FM 1913. Plum Creek is a popular area for horseback riding, hiking, and bicycling. Devil's Canyon Trail is for beginner to experienced horseback riders, as well as hikers and mountain bikers.'; 'Picnic tables, shade shelters and grills; NO drinking water; NO flush toilets, vault-evaporator toilets only; Horse corrals and water troughs; 8 camping sites'; 'All other sites and campgrounds are FREE and are available on a first-come, first-serve basis.'; 'You may camp at any location within Lake Meredith National Recreation Area for up to 14 consecutive days within a 30-day period, but no more than 60 days per year.'",
+  "https://developer.nps.gov/api/v1/campgrounds?parkCode=lamr (NPS API, 'Plum Creek Campgrounds', read 2026-12-03): 'Four camping grounds are available in this region'; 'GPS Coordinates Upper Plum Creek 35.56° N, 101.70° W Middle Plum Creek 35.54° N, 101.69° W Lower Plum Creek 35.59225735° N, 101.7258397°'; rvInfo 'Trailers and RVs are allowed and there are several sites around the campground that can accommodate such vehicles.' (rvMaxLength/trailerMaxLength 0 = none posted); accessRoads 'Unpaved Roads - All vehicles OK in good weather'; 'This campground is open all year.'; 'No charge for camping.'; showers None, dumpStation No, potableWater 'No water', toilets 'Vault Toilets - year round'",
+  "https://www.recreation.gov/api/search?q=plum creek lake meredith (2026-12-03): entity 258973 'Plum Creek Campgrounds', reservable false (information-only listing)",
+  "Esri World_Imagery 800 m and 1200 m frames at 35.5958,-101.7307 / 35.5935,-101.7285 (2026-12-03): stored pin by a fenced corral on the upland; the lower camping area (large gravel loop with shelters beside the Plum Creek cottonwoods) is at ~35.5923,-101.7256, matching NPS's Lower Plum Creek coordinate"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 0, "nightly_high": 0},
+   "source": "https://www.nps.gov/lamr/planyourvisit/camping.htm ('All other sites and campgrounds are FREE') + NPS API ('No charge for camping.')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always",
+    "max_stay_nights": 14,
+    "note": "Free, first come first served. Park-wide limit: 14 consecutive days in any 30-day period and 60 days a year; a campsite may not be left unattended more than 24 hours."
+   },
+   "source": "https://www.nps.gov/lamr/planyourvisit/camping.htm (read 2026-12-03); recreation.gov 258973 is information-only",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "NPS API campgrounds?parkCode=lamr, Plum Creek Campgrounds: 'This campground is open all year.'",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "flush_toilets": false, "potable_water": false, "showers": false, "dump": false},
+   "source": "https://www.nps.gov/lamr/planyourvisit/camping.htm ('NO drinking water', 'NO flush toilets, vault-evaporator toilets only') + NPS API (showers None, dumpStation No)",
+   "method": "manual"
+  }
+ },
+ "note": "Primitive NPS camping on the southwest side of Lake Meredith off FM 1913, in the Plum Creek drainage under large cottonwoods; the lower area's gravel loops take trailers and RVs. Horse corrals and water troughs serve riders on the Devil's Canyon Trail, so expect horses. No drinking water: arrive supplied. The access road is unpaved, passable by any vehicle in good weather per the NPS. The Plum Creek boat ramp is closed. --Claude",
+ "summary": "NPS page + API: free, first-come, 8 sites, vault toilets, no water, open all year, RVs/trailers allowed (no length posted), unpaved road OK for all vehicles in good weather; rec.gov info-only; booking/season/facilities written; pin ~600 m off the lower camping area -> re-pin; NPS describes four Plum Creek camping areas km apart (split lead).",
+ "flags": [
+  "PIN MOVE ~600 m: stored 35.5958,-101.7307 sits by a fenced corral on the upland; the lower camping area (gravel loop with shelters beside the creek cottonwoods) is at ~35.5923,-101.7256 on Esri imagery, and NPS gives 'Lower Plum Creek 35.59225735° N, 101.7258397°'. Proposed location: 35.59226,-101.72584.",
+  "SPLIT LEAD: the NPS API says 'Four camping grounds are available in this region' and gives Upper Plum Creek ~35.56,-101.70 and Middle Plum Creek ~35.54,-101.69 (2-decimal coordinates, ~4-6 km south of the lower area) besides Lower Plum Creek 35.5923,-101.7258; the camping page lists one 'Plum Creek' with '8 camping sites' and no per-area counts. Not split - reviewer decides; per-area site counts are not published.",
+  "HORSES (Wildcat-type keep): NPS 'Plum Creek is a popular area for horseback riding, hiking, and bicycling'; amenities include 'Horse corrals and water troughs'. It is not described as an equestrian camp (the API's campsite breakdown lists all 45 as 'horse' and 45 as 'walkBoatTo', which is template noise against the page's 8 sites). Keep with the caveat written into the note.",
+  "RIG FIT: NPS API 'Trailers and RVs are allowed and there are several sites around the campground that can accommodate such vehicles'; no length posted. ACCESS: 'Unpaved Roads - All vehicles OK in good weather' - no clearance or 4WD wording. The stored note's 'graded gravel road with a steep descent ... larger rigs should verify road conditions' has no NPS source and is replaced.",
+  "WATERFRONT not waterfront kept: Lake Meredith is far below the camping areas and the Plum Creek channel beside the lower loop is a small, mostly dry creek under cottonwoods.",
+  "Phone 806-857-3151 (park HQ) and websites (nps.gov camping page + recreation.gov POI 258973) confirmed; 'Boat Ramp Closed' is the ramp only."
+ ]
+}

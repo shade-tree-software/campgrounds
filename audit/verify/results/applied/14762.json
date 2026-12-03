@@ -1,0 +1,62 @@
+{
+ "id": 14762,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.paradiseacresrvresort.com/ (read 2026-12-03, (c) 2025): 'Whether you're staying for a night or settling in for a season, enjoy wide sites, 30/50 amp hookups, Wi-Fi'; owners took over 'In July 2025'; 'Spacious Sites - 40' center-to-center'; 'Full Hookups - 30/50 AMP service plus Wi-Fi at every site'; 'Air-Conditioned Laundromat'; 'Fishing Pond'; 'Angel Lagoon Water Park Access - Full entry for our guests at discounted rates'; phone 346-233-9917",
+  "https://www.paradiseacresrvresort.com/campground-rules (read 2026-12-03): 'Nightly Rate: $50; 4-6 Nights: $45/night; Weekly Rate: $245; Monthly Rate: $500'; 'Rates include 2 adults per site. Additional guests require prior management approval at $5/day per person.'; '$200 Deposit for long-term residents'; 'Maximum of 2 vehicles per site'; cancellation 'More than 21 days before check-in: Full refund minus $25 fee or full resort credit; 14-21 days: 50% resort credit / 50% forfeited; Less than 14 days: No refund'; 'Check-in: 12:00 PM, Check-out: 11:00 AM'",
+  "https://www.paradiseacresrvresort.com/faqs (read 2026-12-03): 'Do you offer long-term stays? We do offer month to month rates.'",
+  "https://parkwith.us/camps/paradise-acres-rv-resort (Park With Us booking engine linked from the operator's 'Book Your RV Reservation Here', read 2026-12-03 by plain HTTP): 64 sites ('Site 1'-'Site 64'), all 'back-in' except one 'hybrid'; electric '30/50', water and sewage true; max_length 45 (48 sites) or 40 (16); is_bookable true on 27 sites (4, 9-11, 13, 14, 17, 19-25, 30, 32, 34, 36-42, 44-46), false on 37; minimum_bookable_nights 1, minimum_holiday_weekend_nights 3; rules text 'Monthly rate $500'",
+  "audit/price_research/gateways.py 29.9364,-94.9506 (2026-12-03): 'none within 40 km; nearest: Houston 45 km'",
+  "Esri World_Imagery 400 m frame at 29.9364,-94.9506 (2026-12-03): pin on the office; gravel back-in rows east of it - no move",
+  "Google Maps panel (headless browser under the lock, 2026-12-03): 'Paradise Acres RV Resort' 4.9 (28), 1567 Co Rd 486, Dayton, (346) 233-9917"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 50,
+    "nightly_high": 50,
+    "currency": "USD",
+    "checked": "2026",
+    "extra_person": {"included": 2, "amount": 5, "per": "night"},
+    "extra_vehicle": {"max_vehicles": 2},
+    "note": "Nightly $50; 4-6 nights $45 a night; weekly $245; monthly $500 ($200 deposit for long-term residents). Extra guests need management approval. Cancellation: over 21 days out, full refund less $25 (or credit); 14-21 days, half as resort credit; under 14 days, no refund."
+   },
+   "source": "https://www.paradiseacresrvresort.com/campground-rules (read 2026-12-03; owners since July 2025)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.paradiseacresrvresort.com/ ('Full Hookups - 30/50 AMP service') + Park With Us site records (electric '30/50', water, sewage)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 64, "max_rig_ft": 45},
+   "source": "https://parkwith.us/camps/paradise-acres-rv-resort (64 sites, max_length 40-45 ft, read 2026-12-03)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"laundry": true, "wifi": true},
+   "source": "https://www.paradiseacresrvresort.com/ ('Air-Conditioned Laundromat'; 'Wi-Fi at every site')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://parkwith.us/camps/paradise-acres-rv-resort",
+    "min_stay": [{"nights": 3, "applies": "holiday"}],
+    "note": "Books online on Park With Us (one night allowed; 3 nights on holiday weekends); month-to-month stays too. Check-in noon, check-out 11 am."
+   },
+   "source": "https://parkwith.us/camps/paradise-acres-rv-resort (minimum_bookable_nights 1, minimum_holiday_weekend_nights 3) + /campground-rules",
+   "method": "manual"
+  }
+ },
+ "note": "RV park north of I-10 near Dayton, under new owners since July 2025: gravel back-in rows, a fishing pond, play area and community fire pit, and discounted entry to the Angel Lagoon water park. Takes nightly guests and month-to-month residents; 27 of its 64 sites were open to online booking in December 2026, so more than half the park is long-term. --Claude",
+ "summary": "Operator rules page (owners since 7/2025): nightly $50 (4-6 nights $45; stored low 45 -> 50), weekly $245, monthly $500; Park With Us engine: 64 sites (stored 50), 40-45 ft, 30/50-amp full hookups, 3-night holiday minimum; 27 of 64 bookable online (~42%); Google 4.9 (28); gate passes at $50.",
+ "flags": [
+  "PRICE GATE (private) - AT THE LINE: one night $50 (campground-rules page, owners since July 2025; the 4-6-night $45 is a length-of-stay rate, so nightly_low goes 45 -> 50). Passes at $50. No gateway within 40 km (Houston 45 km). No Good Sam flag. Google 4.9 (28) - strong; keep.",
+  "LONG-STAY (10-50% caveat band): FAQ 'We do offer month to month rates'; '$200 Deposit for long-term residents'. Park With Us marks 27 of 64 sites bookable online (Sites 4, 9-11, 13, 14, 17, 19-25, 30, 32, 34, 36-42, 44-46), 37 not bookable -> ~42% nightly-capable. Five tests: (1) $50 passes; (2) nightly rate posted + online engine selling one night - passes; (3) only a 3-night holiday-weekend minimum - passes; (4) 27/64 >= 1 in 10 - passes; (5) RV park, no lot sales - passes. No age rule. 'More than half the park is long-term' written into the note. (Unbookable sites may include unbuilt ones; imagery shows only part of the rows occupied.)",
+  "SITES: engine lists 64 sites (stored count 50 was derived from note prose) - corrected. Max length 45 ft (40 ft on 16 sites).",
+  "PHONE: 346-233-9917 is the displayed number on every page (matches stored); the home page's markup also carries a hidden tel: link to 832-445-4873 - no change proposed. Website https://paradiseacresrvresort.com/ (serves www.) confirmed."
+ ]
+}
