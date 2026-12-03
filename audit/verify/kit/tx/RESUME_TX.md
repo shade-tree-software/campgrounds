@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15850. NEXT: p3-821.
+Next id 15850. NEXT: p3-822.
 
 Batches applied:
 - p3-779 (2026-12-02): 10 applied, drop 7349 920 RV Park (monthly only); 7369 pond->not waterfront; pin 7201; phone 7358; websites 7366/7345.
@@ -68,3 +68,4 @@ Batches applied:
 - p3-818 (2026-12-02): 7 applied, drops 7780 Seagrass ($70, lots), 7795 Shilo (monthly), 7800 Sky Camp (closed), 7784 Serendipity Bay (dead site, 2024 $50); pin 7083; phones; websites; rename 7791.
 - p3-819 (2026-12-02): 6 applied, 5 drops: 7812 Southbound, 14745 Split Rail, 7823 Stars over Texas, 7829 Stockman Ranch, 14801 Take-It-Easy; pin 7086; phones x4; websites 7828/7086.
 - p3-820 (2026-12-02): 7 applied, drops 7863 RV Roundup, 7860 The Palms, 7844 Texas Log Cabin, 14750 Texas Gulf; 7318 pond->not; pins 7087/7854; phones; Texas Star links; lead 20.
+- p3-821 (2026-12-02): 8 applied, drops 7869 Tin Cup, 14744 Twin Palms, 7877 Triangle; 7187 -> lakefront (05-11), 7186 -> lakeview (27, 29); pins 7089/7187; phones; Triple Creek spam domain removed.

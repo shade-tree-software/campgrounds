@@ -1,0 +1,44 @@
+{
+ "id": 7869,
+ "checked": "2026-12-02",
+ "sources": [
+  "https://tincuprv.com/ (operator, plain curl 2026-12-02; 'Copyright © 2026 Tin Cup RV'): 'At Tin Cup RV, we provide both Covered Drive-Thru RV Sites and Non-Covered Pull-Thru RV Sites to accommodate all types of travelers ... Conveniently located one mile north off Interstate 20 on FM 126.'; 'We offer laundry and bath facilities, fenced dog park, fenced playground, and wifi included with the rental.'; 'Call us now at 325-669-8077'; 'Book Now' -> https://app.fireflyreservations.com/kiosk/property/TinCupRVPark1",
+  "https://img1.wsimg.com/isteam/ip/0ebe04d2-d5d8-4ca4-a9af-1f9e89a12c5b/New%20Rates%2011-1-26.png (the home page's Rates image, file named 'New Rates 11-1-26', read 2026-12-02): 'Covered with Concrete - $900 Monthly - $300 Weekly - $75 Daily'; 'Uncovered with Concrete - $600 Monthly - $200 Weekly - $55 Daily'; 'Covered No Concrete - $750 Monthly - $250 Weekly - $60 Daily'; 'Uncovered No Concrete - $500 Monthly - $175 Weekly - $50 Daily'",
+  "https://app.fireflyreservations.com/reserve/property/TinCupRVPark1 (Firefly, plain curl 2026-12-02): unit type 'RV Site', duration 'Nightly', reservation types 'Standard - Pay for entire stay' / 'Ongoing - Pay monthly'; classes 'Covered Pull-Thru', 'Uncovered Pull-thru'; amenities Laundry, Pet Park, Wifi. A search for 2026-12-08..09 in the headless browser (under the shared lock) stopped at 'reCaptcha Verification - Please verify you're human by checking the box below' - not clicked; availability and per-site data unread",
+  "Google Maps (gm.py, headless browser under the shared lock, 2026-12-02): 'Tin Cup RV Park', 1137 FM 126, Merkel - 4.9 stars from 27 reviews; phone +1 325-669-8077; website tincuprv.com; point 32.48619,-100.00943 (~20 m from the stored pin)",
+  "RV Life Algolia (park 262592, 2026-12-02): 4.5 stars over 51 ratings, price_level 2, avg_rate 40, cg_site_count 32; reviews https://campgrounds.rvlife.com/api/reviews/park/262592: 11/2026 $55 pull-through 'we stopped here for a couple nights to break up a long drive ... There are only three short term sites. The rest are all full timers.'; 11/2026 $45 'rows of mostly covered sites. Concrete pads ... Reasonably noise level in spite of the nearby interstate'; 10/2026 $48 'Quick one night stop ... Nice, newer park that is expanding, probably doubling the number of sites'; 10/2026 $45 'The park is under construction'; 9/2026 $45 'We had an uncovered pull thru spot ... Construction starts at 7 am'",
+  "audit/price_research/gateways.py 32.4863,-100.0096 (2026-12-02): 'none within 40 km; nearest: Fort Worth 253 km'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 50, "nightly_high": 75, "currency": "USD", "checked": "2026",
+              "note": "Daily $50 uncovered gravel site, $55 uncovered concrete, $60 covered gravel, $75 covered concrete; weekly $175-300, monthly $500-900. Operator rate card headed 'New Rates 11-1-26', read 2026-12-02. Camper reports Sep-Nov 2026 paid $45-55."},
+   "source": "https://tincuprv.com/ rates image 'New Rates 11-1-26' ('Uncovered No Concrete ... $50 Daily'; 'Covered with Concrete ... $75 Daily'), read 2026-12-02",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": null, "pull_through": true},
+   "source": "https://tincuprv.com/ ('Covered Drive-Thru RV Sites and Non-Covered Pull-Thru RV Sites'); Firefly classes 'Covered Pull-Thru', 'Uncovered Pull-thru', read 2026-12-02; the note-derived count 32 is on no operator page (RV Life's figure) and the park is expanding - cleared",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"laundry": true, "wifi": true, "showers": true},
+   "source": "https://tincuprv.com/ ('We offer laundry and bath facilities, fenced dog park, fenced playground, and wifi included with the rental.'), read 2026-12-02",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://app.fireflyreservations.com/reserve/property/TinCupRVPark1"},
+   "source": "https://tincuprv.com/ ('Book Now' -> Firefly); https://app.fireflyreservations.com/reserve/property/TinCupRVPark1 (unit type 'RV Site', 'Nightly'), read 2026-12-02",
+   "method": "manual"
+  }
+ },
+ "note": "Interstate stopover RV park 1 mi N of I-20 on FM 126 at Merkel, W of Abilene, across from a golf course; rows of mostly covered pull-throughs with concrete or gravel pads, a fenced dog park and playground. Mostly long-term: a late-2026 camper counted only three short-term sites among full-timers, while the park was building out new sites. --Claude",
+ "summary": "Operator 2026-12-02 (rate card 'New Rates 11-1-26'): daily $50-75 (fees none -> 50-75); pull-through confirmed, count 32 cleared (RV Life only); laundry/wifi confirmed, showers written; booking phone -> Firefly online. Google 4.9/27, RV Life 4.5/51. No gateway (Fort Worth 253 km). Drop candidate: price exactly at the gate + reviewer reports only 3 short-term sites (test 4).",
+ "flags": [
+  "LONG-STAY TEST 4 (drop candidate, reviewer): RV Life 11/2026 '$55 ... There are only three short term sites. The rest are all full timers.' Against 32 sites (RV Life count) that is ~9%, under 1 in 10. Other 2026 RV Life reviews are one- and two-night stops (9/2026, 10/2026 x2, 11/2026), and the park is expanding ('probably doubling the number of sites'), so the share may rise. The operator markets the I-20 stop ('Conveniently located one mile north off Interstate 20') and sells nights on Firefly, but its reviews are few (Google 4.9 from 27; RV Life 4.5 from 51) - short of the Mountain View test-4 exception's 'few hundred'. Nightly share unmeasured: the Firefly search stops at a reCAPTCHA checkbox (not clicked). No age rule, no lot/membership wording.",
+  "PRICE (at the gate): cheapest RV night $50 (uncovered, no concrete), per the operator's 'New Rates 11-1-26' card; uncovered concrete $55, covered $60/$75. No gateway (Fort Worth 253 km), not a Good Sam Park, no posted member discount. Camper reports Sep-Nov 2026 $45-55. Passes at exactly $50 with strong Google (4.9/27).",
+  "BOOKING: stored 'Book by phone' (note prose) -> Firefly online booking (operator site 'Book Now'); website https://tincuprv.com/ fine; phone (325) 669-8077 confirmed.",
+  "HOOKUPS: stored water/sewer (note prose, 'full-hookup') are not stated on the operator page (only 'wifi included'); RV Life 2026 reviews describe full hookups - left as stored. Amperage unknown.",
+  "PIN: stored 32.48630,-100.00961 ~20 m from Google's point - fine."
+ ]
+}
