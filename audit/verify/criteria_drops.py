@@ -1029,6 +1029,7 @@ DROPS = {
     7231: ("2026-12-03", "no current presence (city park)", "p3-854, 2026-12-03: Goldsmith has no town website and no agency page names the RV sites; Google 'Goldsmith Park' 4.5 / 43 with no phone, visible reviews 7-8 years old ('Fifteen hookup sites total. $10 per night.'); Campendium calls it 'Pineview RV Park' and pineviewrvpark.com is dead; newest camper reports 2020-21"),
     7243: ("2026-12-03", "the managing agency never names camping here (ruling 4)", "p3-854, 2026-12-03: no City of Pampa page mentions RV camping at Hobart Street Park (the city's RV park is Recreation Park, 7290, whose page was the stored website); Google shows only the dog park; aggregators only, Campendium's last camper report 2024-11-03"),
     7043: ("2026-12-03", "tent-only per the agency's booking engine (LCRA)", "p3-854, book.lcraparks.com (Campspot park 4612) 2026-12-03: all 18 Grelle sites typed 'Tent Sites' ('primitive campsites. Each site sleeps up to 8'), no LCRA page mentions RVs (same pattern as Camp Creek 7021 and Cedar Point 7024); a 2020 camper report mentions a generator; keep only if LCRA confirms RVs may use the sites"),
+    13562: ("2026-12-03", "day use only, no camping (city park)", "p3-855, City of Graham parks page 2026-12-03: 'Kindley Park - Picnic Tables, DAY USE ONLY- NO CAMPING'; the city visitor site no longer lists it; Good Sam files Eddleman Park (13561) under a 'kindley-park' URL, the likely source of the mix-up"),
 }
 
 if __name__ == "__main__":

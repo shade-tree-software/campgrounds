@@ -1,0 +1,11 @@
+# p3-855 working notes
+- 7130 done: fees/sites/facilities/season/booking manual; WF lakefront -> lakeview recommended (canopy).
+- 7250 done: pin 4 km off (golf course), sites 5 reported, cleared dir-only fields
+- 7252 done: bayfront->bayview rec, phone 2718
+- 14754 done: keep, 69 sites, Firefly
+- 13562 done: DROP (day use only). 13561 done: pin 7.4 km, name Eddleman Park
+- 14810 done: keep, $40-50, 30A, 8 sites open
+- 7260 done: lakefront confirmed 3DEP, fees cleared, phone
+- 13568 done: lakefront confirmed, fees 50-75, 27 sites
+- 7136 done (wayback FS)
+- 7263 done: lakefront ok, leads PUA3, PUA5
