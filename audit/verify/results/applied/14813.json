@@ -1,0 +1,44 @@
+{
+ "id": 14813,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://mustangrvpark.com/rates/ (WordPress modified 2026-11-30, read 2026-12-03): 'Daily $ 50 / night Utilities included.'; 'Weekly $ 175 / week Utilities included.'; 'Monthly $ 525 / month Electric billed separately. $125 reservation fee required.'; 'Covered RV spaces 25 x 50 ft covered sites ... $750 per month'; RV & boat storage from $60/month; 'Choose your fit, then reserve online' -> https://www.campspot.com/book/mustang-rv-park",
+  "https://mustangrvpark.com/ (home, read 2026-12-03): 'Lowest cost RV Extended Stay located in North Texas'; 'covered patios, an onsite laundry and large pull through lots'; 'Pay by the month, week, or the night'; 'WiFi is not available at this time'; amenities 'Public restrooms', 'Free showers', 'laundry room', 'Propane on site', 'Dog park', 'Great For Traveling Workers'; reviews shown: 'Great for long term staying', 'a great place to live', 'Been living here six months'",
+  "Campspot API through the headless browser (park 5423 'Mustang RV Park - Pilot Point, TX', read 2026-12-03, full Chrome UA, under the browser lock): 2026-12-15 one night - COVERED BACK-IN SITE, Pull Thru and STANDARD BACK-IN list 0 open sites (only storage types open); 2027-01-12 one night - Pull Thru 28, COVERED BACK-IN SITE 8, STANDARD BACK-IN 2 open; RV types average $53/night with Campspot's booking fee folded in",
+  "Google Maps panel (headless browser, 2026-12-03): 'Mustang RV Park', 9495 FM1385, Pilot Point - 4.4 (91)",
+  "audit/price_research/gateways.py 33.3319,-96.9035 (2026-12-03): none within 40 km; Dallas 63 km, Fort Worth 75 km",
+  "Esri World_Imagery 600 m frame at 33.3319,-96.9035 (2026-12-03): pin on a dense grid of ~100 RV pads, nearly every pad occupied; storage barns and lot to the south"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 50, "nightly_high": 50, "currency": "USD",
+              "note": "Daily $50 and weekly $175, utilities included. Monthly $525 plus electric with a $125 reservation fee; covered 25x50-ft sites $750 a month. Campspot adds its own booking fee online."},
+   "source": "https://mustangrvpark.com/rates/ (modified 2026-11-30, read 2026-12-03)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": false},
+   "source": "https://mustangrvpark.com/ ('Public restrooms', 'Free showers', 'laundry room'; 'WiFi is not available at this time')",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://mustangrvpark.com/ ('large pull through lots') + Campspot 'Pull Thru' type",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/book/mustang-rv-park"},
+   "source": "https://mustangrvpark.com/rates/ ('reserve online' -> Campspot) + Campspot API park 5423",
+   "method": "manual"
+  }
+ },
+ "note": "Extended-stay RV park and storage yard on FM 1385 between Aubrey and Pilot Point, with pull-through and covered-patio sites and a large dog park. Mostly long-term: the park markets itself for extended stays and traveling workers, and residents fill most sites; nightly sites can sell out. --Claude",
+ "summary": "Operator rates (modified 2026-11-30): daily $50 utilities included (confirmed, at the gate line), weekly $175, monthly $525+electric; Campspot booking; showers/laundry, no WiFi. Long-stay in character ('Lowest cost RV Extended Stay', 'Great For Traveling Workers', residents' reviews); Campspot showed every RV type sold out on a December weeknight but 38 sites open in mid-January. Google 4.4 (91). Not coastal.",
+ "flags": [
+  "LONG-STAY (reviewer call, lean keep with the 'Mostly long-term' sentence): the operator leads with 'Lowest cost RV Extended Stay located in North Texas' and 'Great For Traveling Workers', and the reviews it shows say 'Great for long term staying', 'a great place to live', 'Been living here six months'. Test 2 passes: 'Daily $50 / night' posted (rates modified 2026-11-30) and Campspot sells single nights. Test 4 inconclusive: Campspot listed 0 open sites in every RV type for 2026-12-15 (one night) but Pull Thru 28 + Covered Back-In 8 + Standard Back-In 2 open for 2027-01-12 - month-to-month residents may not be entered past December. Esri shows nearly every pad occupied. No age rule, no lot sales, no 'seasonal preferred' wording. Google 4.4 (91) - not iffy, so not the 'mostly seasonal AND iffy' drop.",
+  "PRICE GATE (private): $50/night daily (utilities included) - at the line, passes; Campspot's average $53 includes Campspot's own booking fee (not the park's). Weekly $175 is far below 7x the daily. No gateway within 40 km (Dallas 63 km). Not a Good Sam Park (directory cache: gs false, matching the stored discounts.good_sam false).",
+  "COASTAL: not applicable - Pilot Point is in Denton County, far inland; stored 'not waterfront' confirmed.",
+  "HOOKUPS: no page states amperage or which hookups ('Utilities included' only); left unknown.",
+  "PIN 33.3319,-96.9035 is on the RV grid - fine. Phone 214-641-3072 and website (live https://mustangrvpark.com/) confirmed."
+ ]
+}
