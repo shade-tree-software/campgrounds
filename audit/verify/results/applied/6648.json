@@ -1,0 +1,53 @@
+{
+ "id": 6648,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233641 (rec.gov facility 'STRAYHORN LANDING', not deactivated, plain curl 2026-12-04): 'Strayhorn Landing, located on a peninsula on Tenkilller Ferry Lake ... a panoramic view of the lake'; 'All campsites are equipped with electric hookups ... The park has flush toilets, hot showers, water hydrants, a swim beach, playground, dump station, boat ramps, and a day use area. A marina with concessions is adjacent'; facility_phone '918-487-5252'; directions 'From Gore, OK, drive six miles northeast on Highway 100, then 1.5 miles north on Highway 10A'; notices 'Check-out time: 3:00 pm. Check-in time: 6:00 pm. You must stop and register at the Gate Shack'; 'Quiet hours: 10:00 pm - 6:00 am. Entrance gates will be closed'; 'Camping is limited to 14 consecutive days within any 30 day period'; rules maxStay 14 'Rolling 30 Days'; amenities 'Boat Ramp, Dump Station, Flush Toilets, Marina, ... Showers, Swimming'",
+  "https://www.recreation.gov/api/camps/campgrounds/233641/rates (via rg.py, 2026-12-04): 'Peak Season 2027-04-01..2027-10-31' STANDARD ELECTRIC $23, with water hookup $25; 'Non-Peak Season 2027-03-01..2027-03-31' $21 / $23 (same in 2026 and 2028); older first-come winter tables (Oct-Nov / March, 2019-2025) $16/$18",
+  "recreation.gov search API campsites fq=asset_id:233641 (catx.py, 2026-12-04): 42 sites - 40 'STANDARD ELECTRIC' Overnight, reservable, equipment RV/Tent/Trailer, all 'Electricity Hookup' 30; 'Water Hookup' Y on 23 sites, 'Sewer Hookup' Y on 21 and 22 only; Max Vehicle Length 27-83 ft (site 12 shortest at 27; 115/125 on 38-39 look like typos) + 2 day-use group shelters (S002, S003)",
+  "Lake level: https://www.swt-wc.usace.army.mil/TENK.lakepage.html (USACE Tulsa District, plain curl 2026-12-04): 'Pool elevation is 623.91 feet on 04DEC2026'; 'Conservation Pool: 632.00'; 'Flood Control Pool: 667.00'",
+  "3DEP (USGS EPQS) 2026-12-04: east loop sites 15 (35.616721,-95.057410) 680.3 ft, 14 679.6, 17 680.1; transect north of 17: 35.61700 672.6 -> 35.61715 659.8 -> 35.61730 649.1; east of 13/14: 35.61660,-95.05680 653.9 -> -95.05660 641.0 -> 35.61655,-95.05640 635.3; west loop sites 01 659.1, 36 659.3, 37 658.8; north of 37: 35.61680,-95.06045 and 35.61700 ~635 ft",
+  "Esri World_Imagery 35.6163,-95.0590 (220 m) with the rec.gov site points plotted, 2026-12-04 (leaf-off, lake drawn down): all 40 sites sit on the peninsula's crown inside a perimeter park road that runs between every site row and the shore; the shore below is a bare rocky drawdown band",
+  "trips.campground_references(6648) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 21,
+    "nightly_high": 25,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "Electric sites $23 a night April-October and $21 in March; sites that also have a water hookup are $2 more ($25 / $23). Read 2026-12-04 from the 2027 rate table."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233641/rates (Peak Season 2027-04-01..10-31 STANDARD ELECTRIC 23 / with water 25; Non-Peak 2027-03-01..03-31 21 / 23), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30, "water": true},
+   "source": "recreation.gov campsite catalog for 233641 (all 40 overnight sites 'Electricity Hookup' 30; 'Water Hookup' Y on 23 sites), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 40},
+   "source": "recreation.gov campsite catalog for 233641 (40 'STANDARD ELECTRIC' overnight sites plus 2 day-use group shelters), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "potable_water": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233641 ('flush toilets, hot showers, water hydrants ... dump station'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233641 (all 40 overnight sites reservable; rules maxStay 14 'Rolling 30 Days'; 'Camping is limited to 14 consecutive days within any 30 day period'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "USACE campground on a peninsula in Tenkiller Ferry Lake near Gore, with a panoramic lake view from most sites; swim beach, playground, boat ramps and an adjacent marina. Register at the gate shack on arrival; the gates close 10 pm-6 am. --Claude",
+ "summary": "rec.gov 233641: 40 reservable 30-amp sites (23 with water, sewer at 21-22 only), lengths 27-83 ft; 2027 rates $23 Apr-Oct / $21 March, +$2 with water; flush toilets, showers, dump; 14-night max. Lakefront fails: pads 8-15 m above the 632-ft conservation pool behind the perimeter road - downgrade lead to lakeview. Phone 918-487-5252 added.",
+ "flags": [
+  "WATERFRONT DOWNGRADE LEAD: lakefront -> lakeview. Tenkiller conservation pool 632.00 ft (USACE TENK lake page; today 623.91). The rec.gov site points put every site on the peninsula's crown inside a perimeter park road that runs between each site row and the shore (a campground's own loop road blocks on-water). 3DEP: west loop sites 01/36/37 at ~659 ft (~8 m above pool), the 632 line ~40-50 m north of site 37 past the road; east loop sites 13-17 at ~680 ft (~14.6 m above), the 632 line ~60-80 m out. Fails the kayak test everywhere; rec.gov itself sells 'a panoramic view of the lake', and leaf-off imagery shows open water on three sides - lakeview. The stored evidence ('overnight loops on open peninsula point surrounded by Tenkiller Ferry Lake ~20-40m') measured to the drawn-down water, not the pads' height or the road. No --AWH value involved.",
+  "FEES: stored 21-23 -> 21-25 (the $25 tier is the peak rate for sites with a water hookup). SEASON: rec.gov rate tables run Non-Peak March and Peak April-October (older years also sold first-come Oct-Nov at $16/$18); a rate table is not a season statement and the Tulsa District Tenkiller page was not read (USACE district pages have answered Akamai 'Access Denied' to plain HTTP) - season left unset.",
+  "PHONE: stored empty -> 918-487-5252 (rec.gov facility phone). Website https://www.recreation.gov/camping/campgrounds/233641 confirmed. Pin 35.6163,-95.0590 sits in the middle of the site points - no move. SEWER: only sites 21 and 22 list a sewer hookup - hookups.sewer left unset (2 of 40 sites, under the 3-public-site line). FIT: every overnight site lists 27 ft or more (site 12 shortest); RV equipment permitted on all."
+ ]
+}
