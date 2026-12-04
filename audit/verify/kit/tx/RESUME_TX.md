@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15855. NEXT: TX lead 1.
+Next id 15856. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -137,3 +137,4 @@ Batches applied:
 - TX lead 7 (2026-12-03): walling-bend-whitney ADD 15853 - USACE, 10 free first-come camp/picnic sites, open; lakeview (north shelter spur 33 m / 4 m above pool may be lakefront if it is a camp site); fit call line. Lead 44 Cedar Creek Park. Next id 15854.
 - TX lead 8 (2026-12-03): soldiers-bluff-whitney ADD 15854 - USACE, 14 free first-come sites (4-5 take an RV, low limbs - fit caveat, call); not waterfront (RV spurs ~260 m from the lake; lakeside lawn is tent-only). Next id 15855.
 - TX lead 9 (2026-12-03): westwood-too-weatherford SKIP (reviewer call, reversible) - shared operator page's $45 daily rate not tied to this park, full on imagery, residents' reviews; sister 7912 kept. Next id 15855.
+- TX lead 10 (2026-12-03): atlanta-sp-split ADD 15855 Wilkins Creek + White Oak Ridge (36 sites, one entry - reversible to two; lakeview on White Oak site 53; WOR back-ins 24-26 ft); parent 7010 renamed (Knights Bluff), sites 58 -> 22, dump removed (it is at Wilkins Creek). Next id 15856.
