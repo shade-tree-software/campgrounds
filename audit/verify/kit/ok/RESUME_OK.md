@@ -8,7 +8,7 @@ PRICE GATE (corrected 2026-12-04): reservation/booking fees are EXCLUDED; only m
 
 ## RESUME HERE
 
-Next id 15903. NEXT: p3-866.
+Next id 15903. NEXT: p3-867.
 
 **Quickest restart** (S = the session scratchpad):
 
@@ -22,3 +22,4 @@ Batches applied:
 - p3-863 (2026-12-04): 9 applied, drops 6764 Horseshoe Acres (90% full-timers) + 6809 Dantzyn (no rate, engine off); 6620 -> lakeview; 6767 -> not waterfront; pin 6821; phones x5; websites 6772/6685/6620; renames Cool Breeze RV Resort, RV Park at WinStar.
 - p3-864 (2026-12-04): 9 applied, drops 6806 Lake Road Landing + 6816 Lane RV (long-stay + iffy); 6756 -> lakeview + pin; phones 6804/6729/6756; websites 6756/6771.
 - p3-865 (2026-12-04): 7 applied, drops 6849 No Man's Land (ruling 4) + 6777 Rocky Ridge + 6815 Sandy Point + 6811 Smokey Ridge (long-stay); 6648 -> lakeview; 6680 lakefront re-evidenced + rename; pins 6704/6740; phones x3; websites 6704/6781.
+- p3-866 (2026-12-04): 10 applied, drop 6743 Town and Country Marlow (long-stay, no nightly rate); 6642/6750/6675 -> lakeview; 6765 -> lakeview; pins 6750/6792; phones 6788/6642/6750; website 6788; rename Twin Points; ok_head: Wah-Sha-She is not a state park.
