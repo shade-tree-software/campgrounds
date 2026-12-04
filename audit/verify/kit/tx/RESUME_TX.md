@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15854. NEXT: TX lead 1.
+Next id 15855. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -135,3 +135,4 @@ Batches applied:
 - TX lead 5 (2026-12-03): rockport-pond-park SKIP - JJ's Coastal Retreat / JJ's RV Resort, 1421 W Corpus Christi St: Facebook only, Google 5.0/7 no phone, no nightly rate; MLS sale listing 'home to long-term tenants'. Lead 42 Shelly's RV Park added. Next id 15853.
 - TX lead 6 (2026-12-03): lakeside-rv-staylist SKIP (reviewer call, reversible) - LakeSide RV Park Forney (Rusted Rail), $45, Google 4.2/174 but RV Life 1.5*/7 with 2026 upkeep complaints and 'mostly permanent residents', 16-20% open nightly; verifier had it as an add on a pond. Lead 43 Rusted Rail Ennis. Next id 15853.
 - TX lead 7 (2026-12-03): walling-bend-whitney ADD 15853 - USACE, 10 free first-come camp/picnic sites, open; lakeview (north shelter spur 33 m / 4 m above pool may be lakefront if it is a camp site); fit call line. Lead 44 Cedar Creek Park. Next id 15854.
+- TX lead 8 (2026-12-03): soldiers-bluff-whitney ADD 15854 - USACE, 14 free first-come sites (4-5 take an RV, low limbs - fit caveat, call); not waterfront (RV spurs ~260 m from the lake; lakeside lawn is tent-only). Next id 15855.
