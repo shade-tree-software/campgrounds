@@ -8,7 +8,7 @@ PRICE GATE (corrected 2026-12-04): reservation/booking fees are EXCLUDED; only m
 
 ## RESUME HERE
 
-Next id 15903. NEXT: p3-877.
+Next id 15903. NEXT: p3-878.
 
 **Quickest restart** (S = the session scratchpad):
 
@@ -33,3 +33,4 @@ Batches applied:
 - p3-874 (2026-12-04): 10 applied, drop 6822 Texoma's Lakeside (crew slips); 6628 lakefront re-evidenced; pins 6579/6631/6757; phones x4; leads 9-10.
 - p3-875 (2026-12-04): 10 applied, drop 6795 ATR RV Park (dead site, long-stay); 6735 -> not waterfront; 6655/6659/6661 re-evidenced; phones x4.
 - p3-876 (2026-12-04): 10 applied (several from 2026-10 caches - curl refused), drop 6801 Buffalo RV (3.3/9); 14711/6696 -> not waterfront; 6587 -> lakeview; phones x3; websites 14711/6696; leads 11-13.
+- p3-877 (2026-12-04): 10 applied, drop 6762 Claremore RV Park (3.8/90); 6605 -> lakeview; pins 6829/6605; phones x5; websites 6773/14713.
