@@ -1,0 +1,59 @@
+{
+ "id": 6644,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233426 (rec.gov facility 'BIG BEND (OK)', plain curl 2026-12-04): 'The campground offers 102 campsites with electricity and water hookups and 12 non-electric campsites. Many of the campsites feature panoramic views of the lake. There is also a day-use group picnic shelter, 4 boat ramps and a disc golf course'; notices 'There are no sewer site hookups at this campground', '2-night minimum required during the annual Walleye Rodeo (Thursday-Sunday the week after Mother's Day)', 'Maximum of two tents per campsite, or one RV and one tent per campsite', 'Gate House hours: April 1-30 & Tuesday following Labor Day to September 30 - 11:00 a.m. to 8:00 p.m. May 1 to Labor Day - 11:00 a.m. to 9:00 p.m.', 'Fees are collected by self-payment through Recreation.gov in October. Shower houses may be winterized and closed in late October.', 'Electricity and/or water may be turned off November through March. No charge for camping during this time.'; rules maxStay 14 'Rolling 30 Days', maxConsecutiveStay 14; amenities 'Accessible Flush Toilets, Accessible Pit Toilets, Accessible Showers, Boat Dock, Boat Ramp, Dump Station, Flush Toilets (Seasonal), Pit Toilets, Playground, RV Parking, Showers (Seasonal)'; facility_phone 580-886-3576",
+  "https://www.recreation.gov/api/camps/campgrounds/233426/rates (via rg.py, 2026-12-04): 'Peak Season 2027-04-01..2027-10-31' STANDARD ELECTRIC $23, the 50-amp electric sites $25, STANDARD NONELECTRIC $18, group shelter $40 (same 2025-2028); no off-season table",
+  "recreation.gov search API campsites fq=asset_id:233426 (catx.py, 2026-12-04): 95 'STANDARD ELECTRIC' (58 at 50 A for $25, 37 at 30 A for $23, all 'Water Hookup' Y) + 17 'STANDARD NONELECTRIC' ($18) overnight sites, all reservable, equipment RV/Tent/Trailer; Max Vehicle Length mostly 30-38 ft (66 sites at 38), a few 15-26 ft; site centroid 36.11771,-98.61497 (stored pin 55 m from the nearest site)",
+  "Lake level: https://www.swt-wc.usace.army.mil/CANT.lakepage.html (USACE Tulsa District, plain curl 2026-12-04): 'Pool elevation is 1610.62 feet on 04DEC2026'; 'Conservation Pool: 1615.40'; 'Flood Control Pool: 1638.00'",
+  "3DEP (USGS EPQS) 2026-12-04 (lidar water surface reads 1616.1 ft, ~0.2 m above the conservation pool): B06 36.116854,-98.613362 1617.1 ft, water 12 m east; B07 1618.4, water 15 m east; B08 1618.9, water 12 m east; B10 1619.1, water 12 m east; B05 1620.5; east row B20 1629.2 -> 1621.9 (15 m) -> 1616.1 (29 m); B30 1631.3 -> 1623.2 -> 1617.4 (29 m); A03 1625.5 -> 1616.1 at 30 m; A04 1626.8 -> 1622.4 at 15 m",
+  "Esri World_Imagery 36.1165,-98.6175 (900 m) with the rec.gov site points plotted and z18/z19 tiles at 36.1147,-98.6136 and 36.1166,-98.6136, 2026-12-04: B05-B10 sit on an open gravel point edged with low riprap, the lake on three sides; the B11-B49 row runs south along the east shore behind a strip of open grass and scattered trees 15-30 m from the water; the A loop curves around a wooded point to the north",
+  "https://www.swt.usace.army.mil/Locations/Tulsa-District-Lakes/Oklahoma/ (Akamai 'Access Denied' to plain curl in this round) - Canton lake page not read",
+  "trips.campground_references(6644) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 18,
+    "nightly_high": 25,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "Non-electric sites $18 a night, 30-amp electric $23, 50-amp electric $25, April 1-October 31. November through March there is no charge (electricity and water may be off). Read 2026-12-04 from the 2027 rate table and the facility notices."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233426/rates (Peak 2027-04-01..10-31 NONELECTRIC 18, ELECTRIC 23, 50-amp 25) + facility notice 'Electricity and/or water may be turned off November through March. No charge for camping during this time.', read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": false},
+   "source": "recreation.gov campsite catalog for 233426 (58 sites 'Electricity Hookup' 50, all 95 electric sites 'Water Hookup' Y) + facility notice 'There are no sewer site hookups at this campground', read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 112},
+   "source": "recreation.gov campsite catalog for 233426 (95 'STANDARD ELECTRIC' + 17 'STANDARD NONELECTRIC' overnight sites; the description's '102 ... and 12' is older), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true, "flush_toilets": true, "vault_toilets": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233426 (amenities 'Dump Station', 'Flush Toilets (Seasonal)', 'Pit Toilets', 'Showers (Seasonal)'; 'Shower houses may be winterized and closed in late October'), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "Fees and full services April-October; November-March camping is free but electricity and water may be off, and the shower houses may close in late October."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233426 (notices 'Electricity and/or water may be turned off November through March. No charge for camping during this time.' and 'Shower houses may be winterized and closed in late October'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14, "note": "A 2-night minimum applies during the annual Walleye Rodeo (Thursday-Sunday the week after Mother's Day). In October fees are paid by self-payment through recreation.gov."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233426 (all 112 sites reservable; maxStay 14 'Rolling 30 Days'; notices on the Walleye Rodeo minimum and October self-payment), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "USACE campground on Canton Lake (North Canadian River) in northwest Oklahoma, north of Canton: the waterside sites are the non-electric B06-B10 on an open gravel point with the lake on three sides; the long B row of 50-amp sites runs along the east shore 15-30 m back and the A loop wraps a wooded point, most with views of the lake. Four boat ramps, disc golf, playground. --Claude",
+ "summary": "rec.gov 233426: 112 sites (58 50 A $25, 37 30 A $23, 17 non-electric $18; water at all electric, no sewer), all reservable, 14-night max; Apr-Oct fees, Nov-Mar free with utilities possibly off -> season year_round with note. Lakefront confirmed on B06-B10 (0.5-1.1 m above the 1615.4-ft pool, 12-15 m, open gravel point). Phone 580-886-3576.",
+ "flags": [
+  "WATERFRONT CONFIRMED (lakefront, a few sites): Canton conservation pool 1615.40 ft (USACE CANT page; today 1610.62, lidar water 1616.1). The non-electric sites B06, B07, B08, B09, B10 ($18, 30-38 ft, reservable, sold by the night) sit on an open gravel point 0.5-1.1 m above full pool with the water 12-15 m away over low riprap (3DEP B06 1617.1, B07 1618.4, B08 1618.9, B10 1619.1 ft; z19 imagery). The 50-amp B11-B49 row is ~4-5 m above the pool 25-30 m back (view), and A03/A04 are 3 m up at ~30 m. The note now names B06-B10 as the waterside sites.",
+  "PHONE: empty -> 580-886-3576 (rec.gov facility_phone).",
+  "season: written year_round with a note - the facility notice says camping is free November-March with utilities possibly off (no closure stated); reviewer may prefer opens/closes 04-01/10-31 if winter camping is not wanted as 'open'."
+ ]
+}

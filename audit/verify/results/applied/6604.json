@@ -1,0 +1,45 @@
+{
+ "id": 6604,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/campgroundDetails.do?contractCode=OK&parkId=1260028 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round'; season schedule Off Peak 2026-11-01..2027-02-28, Peak 2027-03-01..10-31; 'The Mesa Campground at Alabaster Caverns is in the immediate area of a comfort station with hot-water pay showers and the nearby park office. Campsites 1 thru 9 are on a tree-lined loop with level, concrete pads and asphalt approaches. Site 10 is on the outside of the loop, completely surrounded by trees, with an asphalt pad and approach. The handicap-accessible pad is a pull-through site with level concrete pad, asphalt approaches and 50-amp electrical service.'; amenities list includes Dump Station, Bathing/Shower",
+  "okstateparks.reserveamerica.com campsiteSearch.do + campsitePaging.do (30 units) and every campsiteDetails.do page (plain curl, 2026-12-04): Mesa Campground MC001-MC010 'RV Semi Modern', 'Electricity Hookup: 30', 'Water Hookup: Y', 'Driveway Entry: Back-In', Max Vehicle Length 50 (MC005 30); Mesa tent sites T11-T14 and Canyon Campground tent sites T15-T21 'Tent' (reservable online); T22 Deer Run 'Group Camp Tent'; shelters CH01/HT01/SH01-SH06 day use. GIS points: MC001-MC010 36.6970-36.6976, -99.1473 to -99.1479",
+  "okstateparks.reserveamerica.com campsiteDetails.do site MC001 (siteId 1017) 1 night: Tue 2027-03-16 '$28.00 Per Night , $196.00 Per Week'; Sat 2027-03-20 '$30.00 Per Night'; MC002 Tue 2026-12-15 '$28.00 Per Night' (plain curl, 2026-12-04)",
+  "https://www.travelok.com/state-parks/alabaster-caverns-state-park (plain curl 2026-12-04): 'Alabaster Caverns State Park also features reservable RV and tent sites'; amenities 'Campsites, Dump Station, Elec. 30 Amp, Pull Thru Sites, Showers'; 'Park Office: 580-254-6085'; 'Reservation Call Center: 877-657-2757'; address 217036 SH 50A, Freedom; no alert shown",
+  "trips.campground_references(6604) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 30, "water": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do for MC001-MC010 (every RV site 'Electricity Hookup: 30', 'Water Hookup: Y') + https://www.travelok.com/state-parks/alabaster-caverns-state-park ('Elec. 30 Amp'), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 21},
+   "source": "okstateparks.reserveamerica.com campsite list for parkId 1260028 (10 'RV Semi Modern' sites MC001-MC010 + 11 tent sites T11-T21; group tent T22 and day-use shelters not counted), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true},
+   "source": "https://okstateparks.reserveamerica.com/campgroundDetails.do?contractCode=OK&parkId=1260028 ('comfort station with hot-water pay showers'; amenity 'Dump Station') + TravelOK park page ('Dump Station', 'Showers'), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://okstateparks.reserveamerica.com/campgroundDetails.do?contractCode=OK&parkId=1260028 ('Status: Open year round'; off-peak Nov-Feb rates loaded), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"fcfs": null},
+   "source": "okstateparks.reserveamerica.com campsite list for parkId 1260028 (every RV and tent site offered online; only the group tent area and shelters show walk-up) + state:OK row ('No sites within the parks system are available on a first-come basis'); the stored some_sites came from note prose about FCFS tent sites, read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Mesa Campground at Alabaster Caverns State Park, south of Freedom: sites 1-9 on a tree-lined loop with level concrete pads, site 10 outside the loop among trees, beside the park office and a comfort station with pay showers. Tent sites in the Mesa loop and the separate Canyon Campground. --Claude",
+ "summary": "RA live: 10 RV sites MC001-MC010 (all 30 A water/electric, back-in, 50 ft except MC005 30 ft) + 11 tent sites; stored note's '23 RV sites, 30/50-amp' wrong -> electric 50->30, count 21; year-round confirmed; $28 weekday/$30 Saturday re-read live (fees unchanged); fcfs some_sites cleared (all sites reservable). Phone 580-254-6085 to add. Pin ~150 m west of the loop - fine.",
+ "flags": [
+  "PHONE: empty -> 580-254-6085 (TravelOK 'Park Office: 580-254-6085').",
+  "CONFLICT (info): the RA campground description says the accessible pad is a pull-through with 50-amp service, but every one of the ten RV site pages reads 'Electricity Hookup: 30' and 'Driveway Entry: Back-In', and TravelOK lists 'Elec. 30 Amp' and 'Pull Thru Sites'. electric written as 30 from the per-site catalog + TravelOK; stored pull_through true (derived) left alone because TravelOK and the RA prose both name a pull-through.",
+  "max_rig_ft not written: RA's Max Vehicle Length is 50 on nine sites and 30 on MC005 - a 23-ft rig fits every RV site."
+ ]
+}

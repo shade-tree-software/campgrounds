@@ -1,0 +1,54 @@
+{
+ "id": 6627,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233424 (rec.gov facility 'BELLE STARR', plain curl 2026-12-04): 'Belle Starr Campground offers 111 campsites spread out along the lake shore, along with two large reservable group picnic shelters'; 'A boat ramp, playground and nearby marina'; 'Belle Starr Campground sits along the beaches of Eufaula Lake ... offering shady and spacious sites'; notices 'October-March there are no gate attendants on duty, a volunteer will make rounds and check in/out campers. If you need assistance please call the Eufaula Project Office 918-799-5843', 'Gates open at 6AM and close at 10PM Check out Time 4PM, Check in Time 6PM ... Each campsite is limited to 1 wheeled camping unit with up to 3 tents. Camping is limited to 14 consecutive days within any 30 day period ... Each campsite may not have its own water spigot, some share with adjacent sites consequently you may need extra hose'; rules maxStay 14 'Rolling 30 Days'; amenities 'Dump Station, Playground, Showers, Swimming'; facility_phone 918-799-5843",
+  "https://www.recreation.gov/api/camps/campgrounds/233424/rates (via rg.py, 2026-12-04): 'Peak Season 2027-04-01..2027-11-30' STANDARD ELECTRIC $26, the dearer electric tier $30; 'Non-Peak Season' 2026-12-01..12-31 and 2027-01-01..03-31 STANDARD ELECTRIC $20, dearer tier $22, a $12 tier; the same tables run every year 2019-2028",
+  "recreation.gov search API campsites fq=asset_id:233424 (catx.py, 2026-12-04): 111 'STANDARD ELECTRIC' overnight sites (103 reservable, 8 not), equipment RV/Tent/Trailer; 'Electricity Hookup' 30 on 81 and 50 on 31; 'Water Hookup' Y on 96; Max Vehicle Length 20-60 ft (four sites at 20, everything else 25+); 2 day-use group shelters; current price_range $12 (C loop, 44 sites) / $20 / $22",
+  "Lake level: https://www.swt-wc.usace.army.mil/EUFA.lakepage.html (USACE Tulsa District, plain curl 2026-12-04): 'Pool elevation is 580.72 feet on 04DEC2026'; 'Conservation Pool: 585.00'; 'Flood Control Pool: 597.00'",
+  "3DEP (USGS EPQS) 2026-12-04 at the rec.gov site points and transects toward the shore: C32 35.32861,-95.54278 587.5 ft, 7 m 586.1, 13 m 584.0 (585 line ~10 m out); C31 35.32836,-95.54266 592.7 ft, 17 m west 584.1; C30 594.0 -> 584.7 at 18 m; C22 593.9 -> 585 at ~39 m; C26 593.3, 585 past 46 m; C10 597.0 -> 586.4 at 13 m; C12 594.2 -> 585 at ~22 m; E13 595.4 -> 585 at ~30 m; W12 595.9 -> 585 at ~45 m; W10 599.6, W16 600.6 (585 at 60-70 m)",
+  "Esri World_Imagery 35.3295,-95.5405 (840 m) with the 113 rec.gov site points plotted, and z19 tiles at 35.3285,-95.5425, 2026-12-04 (leaf-off): the C-loop west row (C22-C32) and W row line the west shore of a wooded point; C32's spur runs out to an open grassy tip with low riprap at the water; the east sites (C06-C13) back onto the sandy swim beach",
+  "recreation.gov site photos (cdn.recreation.gov, read 2026-12-04): C32 - the paved spur ends on an open, leaf-covered tip with the lake directly beyond the pad and picnic table; C31 - open lawn under scattered oaks to the lake a short way past the table",
+  "trips.campground_references(6627) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 12,
+    "nightly_high": 30,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "Electric sites $26 a night April 1-November 30 ($30 for the dearer electric sites); December-March $20-22, with the C-loop sites at $12. Read 2026-12-04 from the 2026-2027 rate tables."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233424/rates (Peak 2027-04-01..11-30 STANDARD ELECTRIC 26 / 30; Non-Peak 2026-12-01..2027-03-31 20 / 22 / 12) + campsite catalog price_range, read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "recreation.gov campsite catalog for 233424 ('Electricity Hookup' 50 on 31 sites, 30 on 81; 'Water Hookup' Y on 96 of 111; some spigots shared per the facility notice), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 111},
+   "source": "recreation.gov campsite catalog for 233424 (111 'STANDARD ELECTRIC' overnight sites) + facility description ('offers 111 campsites'), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233424 (amenities 'Dump Station, Playground, Showers, Swimming'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "fcfs": "some_sites", "max_stay_nights": 14},
+   "source": "recreation.gov campsite catalog for 233424 (103 of 111 sites reservable, 8 not) + facility rules (maxStay 14 'Rolling 30 Days'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "USACE campground on a wooded point on the north shore of Eufaula Lake near Checotah; the C and W loops line the west shore and the east sites back onto a sandy swim beach. Boat ramp, playground, marina nearby. Some sites share a water spigot (bring extra hose). Gates close 10 pm-6 am; October-March no gate attendant (a volunteer checks campers in). --Claude",
+ "summary": "rec.gov 233424: 111 electric sites (31 at 50 A, 96 with water), 103 reservable; $26/$30 Apr-Nov, $20/$22 Dec-Mar, C loop $12 off-peak; showers, dump; 14-night max; year-round (stored) consistent. Lakeview stored - upgrade lead to lakefront on C32 (pad ~0.8 m above the 585-ft pool, ~10 m from it, open tip). Phone 918-799-5843.",
+ "flags": [
+  "WATERFRONT UPGRADE LEAD (reviewer decides; stored lakeview): lakefront on site C32 (and possibly C31). Eufaula conservation pool 585.00 ft (USACE EUFA lake page; today 580.72). C32 (35.32861,-95.54278; 50 A, water, 50 ft, reservable, sold by the night) - 3DEP 587.5 ft at the site point, 584.0 ft 13 m out, so the pad sits ~0.8 m above full pool with the 585 line ~10 m away over an open grassy tip edged with low riprap (z19 imagery); the rec.gov photo shows the spur ending in the open with the lake directly beyond the table. C31 (35.32836,-95.54266; 50 A) is 2.3 m above pool with the 585 line ~17 m out over open lawn under scattered oaks - borderline on the kayak test's 1-2 m. Every other measured site is 2.7 m+ above pool or 30 m+ back (C30 2.7 m/18 m, C22 2.7 m/39 m, C10 3.7 m/13 m, C12 2.8 m/22 m, E13 3.2 m/30 m, W12 3.3 m/45 m), and the east sites C06-C13 face the swim beach (day use). If raised, the note should name C32 (and C31) as the waterside sites, the rest lakeview through trees.",
+  "PHONE: empty -> 918-799-5843 (rec.gov facility_phone and notice: 'call the Eufaula Project Office 918-799-5843').",
+  "WEBSITE (info): the stored TravelOK listing (view.profile/id.17742) is a directory page; the rec.gov page https://www.recreation.gov/camping/campgrounds/233424 is the agency's own listing and could stand alone (the Tulsa District lake pages answer Akamai 403 to plain HTTP and were not read)."
+ ]
+}

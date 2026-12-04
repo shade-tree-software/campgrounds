@@ -1,0 +1,51 @@
+{
+ "id": 6687,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://bobcatcreekrvpark.com/ (operator site; a JS-built page, read in the headless browser with a desktop Chrome UA under the lock, 2026-12-04; plain curl returns an empty shell): 'Daily, Weekly & Monthly Rates!'; '2005 NE Hwy 66 Sayre, OK 73662'; 'FULL HOOKUPS PET FRIENDLY FENCED DOG PARK 20+ ACRES LAUNDRY FACILITY PICNIC TABLES WALKING TRAIL PLAYGROUND'; links 'Book Now' -> https://www.campspot.com/book/bobcat-creek-rv-park and a RoverPass reservations link; '© 2023'",
+  "https://www.campspot.com/book/bobcat-creek-rv-park/search/2027-01-12/2027-01-13/guests0,2,0/list and .../2027-06-08/2027-06-09/... (headless browser, desktop Chrome UA, under the lock, 2026-12-04): 1 night, 2 adults - 'Back-in Full Hook-up (30Amp)' and 'Back-in Full Hook-up (30/50Amp)' $58.62 avg per night (fits to 60 ft), 'Pull-through Full Hook-up (30Amp)' / '(30/50Amp)' $60.68 (70-75 ft), 'XL Site FHU (30/50Amp)' $62.74 (120 ft); price filter 'Price (Nightly) $55 $65'; 26 RV sites listed in January, 29 in June; amenities 30-Amp, 50-Amp, Sewer, Water, Wi-Fi, Pull-Through 15, Back-In 11; same prices both dates; 'Phone: (580) 210-9877'; operator 'Beyond Camping LLC ... d/b/a Bobcat Creek RV Park'",
+  "Google Maps panel (gm.py, under the lock, 2026-12-04): 'BOBCAT CREEK RV PARK & C-STORE' 4.7 (370), 2005 N E Hwy 66, Sayre, +1 580-210-9877, site bobcatcreekrvpark.com, point 35.3150558,-99.6179275; newest reviews (limited view) describe overnight I-40 stops ('We stopped for the night ... as we were traveling along I-40 in our 37' class A motorhome'), 'free coffee in the morning at the C-store'",
+  "python3 audit/price_research/gateways.py 35.31502,-99.61796 (2026-12-04): 'none within 40 km; nearest: Oklahoma City 191 km; Tulsa 340 km'",
+  "audit/price_research/private_2026-10-16/pages_OK.jsonl and browser_OK.jsonl (2026-10-16): no rate read then (empty page)",
+  "trips.campground_references(6687) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 58.62,
+    "nightly_high": 62.74,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "Campspot, one night for 2 adults (January and June 2027): back-in full hookups $58.62, pull-through full hookups $60.68, XL pull-through $62.74 average per night. Weekly and monthly rates are offered but not posted. Read 2026-12-04."
+   },
+   "source": "https://www.campspot.com/book/bobcat-creek-rv-park (list view 2027-01-12 and 2027-06-08, 1 night, 2 adults: $58.62 / $60.68 / $62.74 avg per night), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.campspot.com/book/bobcat-creek-rv-park (every type full hookup; 30/50-amp types listed) + operator page 'FULL HOOKUPS', read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 29, "pull_through": true},
+   "source": "https://www.campspot.com/book/bobcat-creek-rv-park (June 2027: 'RV Sites 29'; 15 pull-through, back-in the rest), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"laundry": true},
+   "source": "https://bobcatcreekrvpark.com/ ('LAUNDRY FACILITY'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/book/bobcat-creek-rv-park"},
+   "source": "https://bobcatcreekrvpark.com/ ('Book Now' -> https://www.campspot.com/book/bobcat-creek-rv-park; the engine sells single nights), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Full-hookup RV park on Route 66 off I-40 exit 25 at Sayre, on 20+ acres: back-in and long pull-through sites, fenced dog park, walking trail, playground, and a C-store with fuel and propane on site. --Claude",
+ "summary": "Campspot (Jan + Jun 2027, 2 adults): cheapest RV night $58.62 (back-in FHU), up to $62.74; 29 FHU sites, 30/50 A; laundry; Campspot booking. OVER the US$50 gate with no gateway (OKC 191 km) and no Good Sam Park flag -> drop candidate, though Google is strong (4.7, 370).",
+ "flags": [
+  "PRICE GATE - DROP CANDIDATE (private): cheapest RV night $58.62 on the operator's Campspot engine (Back-in Full Hook-up, 1 night, 2 adults, Tue 2027-01-12 and Tue 2027-06-08; Campspot's own price filter reads 'Price (Nightly) $55 $65', so even the uncents base is $55+). No gateway within 40 km (gateways.py: Oklahoma City 191 km). Not a Good Sam Park (stored discounts.good_sam false from the directory); 10% off would still be $52.76. No operator member discount seen. Google 4.7 (370 reviews), RV Life 4.5 $$; a transient I-40 stop, not long-stay in character (reviews are overnighters). Reviewer call: over the gate by ~$9 with strong reviews.",
+  "Not tested: whether Campspot's odd-cent figures fold in a fee - the type detail would not open in the headless browser; the $55 floor of the engine's own nightly price filter already puts the base over $50."
+ ]
+}

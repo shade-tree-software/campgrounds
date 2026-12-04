@@ -1,0 +1,37 @@
+{
+ "id": 6584,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/campgroundDetails.do?contractCode=OK&parkId=1260033 (plain curl with a cookie jar, 2026-12-04): loops 'Black Mesa RV Area, Creek Area, Lakeview Area, Stargazing Road, West Canyon Area'; alert 'Black Mesa State Park is a dark sky park. During quiet hours (11:00 pm to 7:00 am) guests are asked to keep lights to a minimum ... No decorative lighting or excessive exterior lights should be used. Use of red light flashlights is encouraged. Fires allowed at campsites.'; 'Status: Open through Mon Feb 01 2027' with a season schedule that skips Feb 2-28 2027, though a Feb 16 2027 night still prices",
+  "okstateparks.reserveamerica.com campsiteSearch.do + campsitePaging.do (52 units) and every campsiteDetails.do page (plain curl, 2026-12-04): Black Mesa RV Area BM001-BM025 'RV Semi Modern', 'Water Hookup: Y', 'Electricity Hookup: 30' except BM024 and BM025 '50' 'Pull-Through' (54-55 ft); back-in sites 30-62 ft (BM006-BM009 30 ft); BM018's page lists no hookups or length; tent: Creek Area 13, Lakeview Area 6, West Canyon Area 6, Stargazing Road 2 'Primitive Tent'. GIS: RV sites 36.8396-36.8429, -102.8819 to -102.8836",
+  "okstateparks.reserveamerica.com campsiteDetails.do 1 night (plain curl, 2026-12-04): BM001 and BM024 Tue 2027-03-16 '$28.00 Per Night'; BM001 Tue 2027-02-16 '$28.00 Per Night' - matches the stored fee table",
+  "https://www.travelok.com/state-parks/black-mesa-state-park-nature-preserve (plain curl 2026-12-04): 'Black Mesa State Park is adjacent to Lake Carl Etling and offers online reservable RV campsites with water and electric hookups, tent campsites, picnic facilities, boat ramps, playground and restrooms with showers'; amenities 'Dump Station, Elec. 30 Amp, Pull Thru Sites, Showers'; 'Park Office: 580-665-8396'; 11546 N Lake Rd",
+  "Esri World_Imagery 36.8415,-102.8830 (900 m) and 36.8460,-102.8830 (2.6 km) with the RA site points plotted, 2026-12-04: the RV area sits in a creek canyon south-west of Lake Carl Etling; the lake's nearest (west) end is ~740 m NE of BM020, with the park road and creek channel between; only the Lakeview Area tent sites sit on the lake's south shore",
+  "3DEP (USGS EPQS) 2026-12-04: BM020 36.84292,-102.88304 4304.3 ft; Lake Carl Etling surface 36.8486,-102.87652 and 36.8479,-102.8800 4290.9 ft; 36.8445,-102.8819 (between) 4296.8 ft",
+  "trips.campground_references(6584) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do for parkId 1260033 (BM024, BM025 'Electricity Hookup: 50'; the other RV sites 30; 'Water Hookup: Y'), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 52, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com campsite list for parkId 1260033 (25 'RV Semi Modern' sites BM001-BM025, 25 tent sites and 2 primitive tent sites; BM024/BM025 'Driveway Entry: Pull-Through'), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"dump": true, "showers": true},
+   "source": "https://www.travelok.com/state-parks/black-mesa-state-park-nature-preserve ('restrooms with showers'; amenities 'Dump Station', 'Showers'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Black Mesa State Park near Kenton in the far western Panhandle: the RV area sits in a creek canyon below the mesas about 700 m south-west of Lake Carl Etling (only tent sites are on the lake). A dark-sky park: lights kept to a minimum 11 pm-7 am, red flashlights encouraged. The Black Mesa Nature Preserve trailhead is about 15 miles away. --Claude",
+ "summary": "RA live: 25 RV sites (23 at 30 A, BM024/025 50 A pull-through; all water) + 27 tent; $28 March 2027 re-read (fees unchanged); dump, showers. Stored count 36/electric 30 wrong -> 52/50. Lakeview fails (RV area ~740 m from the lake) -> downgrade lead to not waterfront. Phone 580-665-8396.",
+ "flags": [
+  "WATERFRONT DOWNGRADE LEAD (default-down): lakeview -> not waterfront. Lake Carl Etling (no USACE pool page; 3DEP water surface 4290.9 ft) lies ~740 m NE of the nearest RV site BM020 (4304.3 ft), across the creek canyon and park road; imagery shows no sightline to open water from the RV loop, and the RA 'Lakeview Area' is a 6-site tent loop on the south shore. The creek along the RV area's east side is a narrow, vegetated channel - not offered as a creekside lead (no flow evidence).",
+  "PHONE: empty -> 580-665-8396 (TravelOK 'Park Office: 580-665-8396').",
+  "Season (info): RA's season schedule reads 'Open through Mon Feb 01 2027' and resumes Peak on 2027-03-01, but a 2027-02-16 night prices at $28, so no February closure is written; no season stored, none written."
+ ]
+}

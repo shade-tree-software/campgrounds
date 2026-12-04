@@ -1,0 +1,39 @@
+{
+ "id": 6576,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/campgroundDetails.do?contractCode=OK&parkId=1260053 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round'; alert 'One complimentary parking pass is included with your rental of any accommodation'",
+  "okstateparks.reserveamerica.com campsiteSearch.do + campsitePaging.do (170 units) and every campsiteDetails.do page (plain curl, 2026-12-04): Turkey Flat 40 RV sites (15 'RV Modern' 50 A water + sewer, 6 'RV Premium' 50 A full hookups, 19 'RV Semi Modern' 50 A water; back-in 58 ft and pull-through 87 ft) + 8 tent; Echo Ridge 25 RV sites (4 'RV Premium' 50 A water, 21 'RV Semi Modern' 30 A water, back-in 36-60 ft) + 25 tent; Lakeview 6 'RV Semi Modern' 50 A water (LV257-LV260, LV263, LV264; 30-40 ft, back-in and pull-through) + 44 tent; Hitchin Post 19 'RV Semi Modern' 30 A water (equestrian camp); shelters. GIS centroids of the RV sites: Turkey Flat 35.16283,-95.63599; Echo Ridge 35.15599,-95.60768; Lakeview 35.14747,-95.62651; Hitchin Post 35.15006,-95.62592",
+  "okstateparks.reserveamerica.com campsiteDetails.do 1 night Tue 2027-03-16 (plain curl, 2026-12-04): TF001 and TF016 (RV Modern) '$35.00 Per Night'; ER410 and ER425 (RV Semi Modern) '$28.00'; LV257 '$29.00'; TF150 (tent) '$18.00' - matching the stored fee table read 2026-10-12",
+  "https://www.travelok.com/state-parks/arrowhead-area-at-lake-eufaula-state-park (plain curl 2026-12-04): 'Arrowhead offers online reservable RV sites, some of which have full hookups. Tent sites are reserved online as well. A dump station is also located onsite. The equestrian camp offers hitching posts, water and electric hookups and can be reserved online. There are many conveniently-located comfort stations'; amenities 'Dump Station, Elec. 30 Amp, Elec. 50 Amp, Pull Thru Sites, Showers'; 'Park Office: 918-339-2204'; 'Campgrounds are open 24 hours, 7 days a week'",
+  "Lake level: https://www.swt-wc.usace.army.mil/EUFA.lakepage.html (USACE Tulsa District, plain curl 2026-12-04): 'Pool elevation is 580.72 feet on 04DEC2026'; 'Conservation Pool: 585.00'",
+  "Esri World_Imagery with the RA site points plotted, 2026-12-04: Turkey Flat (600 m frame at 35.1630,-95.6361) - a cleared loop in forest, the lake ~130 m+ south through woods; Echo Ridge (600 m at 35.1560,-95.6078) - RV sites ER406-ER429 on a ridge road 55-90 m back from the east shore under continuous canopy, tent sites on the west side; Lakeview/Hitchin Post (600 m at 35.1485,-95.6265) - the 44 tent sites line the shore, the six RV sites sit inland by the loop road, Hitchin Post in woods east of the road",
+  "3DEP (USGS EPQS) 2026-12-04, site -> shore transects: ER421 639.7 ft (585 past 58 m: 600.8 at 58 m); ER425 634.1 (596.8 at 57 m); ER415 649.8 (607.2 at 70 m); ER429 626.4 (585.8 at 61 m); LV257 598.0 (589.7 at 45 m); LV258 598.7, rising to 602.5 before dropping (592.4 at 71 m)",
+  "trips.campground_references(6576) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do for parkId 1260053 (Turkey Flat, Lakeview and Echo Ridge premium sites 'Electricity Hookup: 50'; every RV site 'Water Hookup: Y'; Turkey Flat RV Modern/Premium 'Sewer Hookup: Y') + TravelOK ('Elec. 50 Amp'), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 148, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com campsite list for parkId 1260053 (71 RV sites - Turkey Flat 40, Echo Ridge 25, Lakeview 6 - plus 77 tent sites; the 19-site Hitchin Post equestrian camp and shelters not counted; Turkey Flat and Lakeview have 'Driveway Entry: Pull-Through' sites), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"dump": true, "showers": true},
+   "source": "https://www.travelok.com/state-parks/arrowhead-area-at-lake-eufaula-state-park ('A dump station is also located onsite'; amenities 'Dump Station', 'Showers'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Arrowhead Area of Lake Eufaula State Park near Canadian, with three RV campgrounds on separate park roads: Turkey Flat (the main loop, concrete pads with full hookups and pull-throughs, in the woods back from the shore), Echo Ridge (on a ridge above the east shore, the lake through the trees) and Lakeview (six RV sites inland of a shoreline tent area). Hitchin Post is a separate equestrian camp. Marina with restaurant, golf course and airstrip in the park. --Claude",
+ "summary": "RA live: 71 RV sites (Turkey Flat 40 incl. 21 full hookup, Echo Ridge 25, Lakeview 6) + 77 tent, plus Hitchin Post 19 equestrian; 50 A, water, sewer at Turkey Flat; live March 2027 prices match the stored $28-31 base / $35 FHU (fees unchanged). Lakefront fails at every RV loop -> downgrade lead to lakeview. Pin sits by the Hitchin Post horse camp: move/split lead. Phone 918-339-2204.",
+ "flags": [
+  "WATERFRONT DOWNGRADE LEAD (default-down): lakefront -> lakeview. Eufaula conservation pool 585.00 ft (USACE EUFA page). No RV site is on the water: Turkey Flat's loop sits in forest ~130 m+ from the shore; Echo Ridge's east row (ER406-ER429) is 12-20 m above full pool (ER421 639.7 ft, ER429 626.4, ER415 649.8) with the 585 line 55-70 m away down a wooded slope - a view through trees at most; Lakeview's six RV sites (LV257-LV264) are ~4 m above pool with the 585 line 45-70 m out beyond the loop road and the shoreline tent sites. A lakeview call rests on Echo Ridge's ridge-top sites and Lakeview's RV sites seeing the lake through scattered trees (no site photos read); not waterfront if the reviewer wants a photo. The shoreline tent sites at Lakeview do not count for a 23-ft rig.",
+  "SPLIT CANDIDATE / PIN: the entry covers three RV campgrounds on their own park roads, each ~1.9-2.7 km from the others - Turkey Flat 40 RV + 8 tent, RV centroid 35.16283,-95.63599; Echo Ridge 25 RV + 25 tent, 35.15599,-95.60768; Lakeview 6 RV + 44 tent, 35.14747,-95.62651 - plus the Hitchin Post equestrian camp (19 sites, 35.15006,-95.62592). All book on the same RA parkId 1260053 (https://okstateparks.reserveamerica.com/campgroundDetails.do?contractCode=OK&parkId=1260053). The stored pin 35.1500,-95.6275 sits ~150 m from the Hitchin Post horse camp, not at any general RV loop. If not split, move the pin to Turkey Flat, the main RV campground (35.16283,-95.63599, ~1.66 km NNW of the stored pin); if split, Echo Ridge (25 RV) is the other entry worth having.",
+  "PHONE: empty -> 918-339-2204 (TravelOK 'Park Office: 918-339-2204').",
+  "Horse camp (info): Hitchin Post is a separate equestrian loop on its own road ('The equestrian camp offers hitching posts') - a separate horse area, so it does not trigger the mixed-loop horse rule; left out of the site count."
+ ]
+}

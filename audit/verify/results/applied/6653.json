@@ -1,0 +1,53 @@
+{
+ "id": 6653,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233430 (rec.gov facility 'BLUE CREEK', plain curl 2026-12-04): 'The campground offers spacious campsites with electric hookups. A group day-use picnic shelter with electric is also available ... The campground also includes a loop of equestrian sites.'; 'The Will Rogers Country Centennial Trail stretches 18 miles from Blue Creek Park to the Spillway ... open to hikers and horseback riders'; notices 'Check Out 4:00 PM Check In 6:00 PM', 'Entrance Gate will be open from 6am - 10pm from 1 April through 31 October Entrance Gate will be open from 6am - 8pm from 1 November through 31 March'; rules maxStay 14 'Rolling 30 Days', minHolidayWeekendStay 3, minWeekendStay 0 'soft'; amenities 'Boat Ramp, Dump Station, Flush Toilets, Hiking, Horseback Riding Trails, Playground, Ranger Station, Showers'; facility_phone 918-341-4244; physical address 13400 E 390 Rd, Claremore",
+  "https://www.recreation.gov/api/camps/campgrounds/233430/rates (via rg.py, 2026-12-04): 'Peak Season 2027-04-01..2027-10-30' STANDARD ELECTRIC $22, STANDARD NONELECTRIC $16, group shelter $75 (same 2025-2028); no off-season table",
+  "recreation.gov search API campsites fq=asset_id:233430 (catx.py, 2026-12-04): 24 'STANDARD ELECTRIC' (sites 14-35, ADA12, ADA13; 'Electricity Hookup' 30; 23 reservable) + 26 'STANDARD NONELECTRIC' (36-61, gravel, 'Max Vehicle Length' 50) overnight sites, equipment RV/Tent/Trailer; no water or sewer attribute on any site; site centroid 36.45214,-95.59390 (~170 m from the stored pin)",
+  "Lake level: https://www.swt-wc.usace.army.mil/OOLO.lakepage.html (USACE Tulsa District, plain curl 2026-12-04): 'Pool elevation is 640.23 feet on 04DEC2026'; 'Conservation Pool: 638.00'; 'Flood Control Pool: 661.00'",
+  "3DEP (USGS EPQS) 2026-12-04, site -> shore transects (west): 20 659.8 ft -> 640.9 at 38 m, 637.5 at 48 m; 25 656.8 -> 640.5 at 47 m; 28 654.8 -> 639.2 at 49 m; 33 653.6 -> 639.3 at 40 m; 36 655.7 -> 639.4 at 38 m; 42 658.1 -> 638.2 at 41 m",
+  "Esri World_Imagery 36.4525,-95.5925 (700 m) with the rec.gov site points plotted, 2026-12-04: the electric loop (14-35) and the gravel row (36-53) run along the crest of a wooded point on the lake's east shore, a band of scattered oaks and open grass sloping 40-60 m down to the water; 54-61 form a separate cluster to the south",
+  "trips.campground_references(6653) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 16,
+    "nightly_high": 22,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "Non-electric sites $16 a night and electric sites $22, April 1-October 30. Read 2026-12-04 from the 2027 rate table."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233430/rates (Peak 2027-04-01..10-30 STANDARD NONELECTRIC 16, STANDARD ELECTRIC 22), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30},
+   "source": "recreation.gov campsite catalog for 233430 (all 24 electric sites 'Electricity Hookup' 30), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 50},
+   "source": "recreation.gov campsite catalog for 233430 (24 'STANDARD ELECTRIC' + 26 'STANDARD NONELECTRIC' overnight sites), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true, "flush_toilets": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233430 (amenities 'Dump Station', 'Flush Toilets', 'Showers'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14, "min_stay": [{"nights": 3, "applies": "holiday"}]},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233430 (49 of 50 sites reservable; rules maxStay 14 'Rolling 30 Days', minHolidayWeekendStay 3; minWeekendStay 0 'soft' = no weekend rule), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "USACE campground on a wooded point on the east shore of Oologah Lake, about 45 miles from Tulsa: the sites run along the crest above the shore, with the lake through scattered oaks. A loop of equestrian sites, a group shelter and the trailhead of the Will Rogers Country Centennial Trail (18 miles to the spillway, open to hikers and riders). Gate open 6 am-10 pm April-October, 6 am-8 pm November-March. --Claude",
+ "summary": "rec.gov 233430: 50 sites (24 electric 30 A at $22, 26 non-electric gravel at $16, Apr-Oct 2027), 49 reservable; 3-night holiday minimum, 14-night max; dump, flush toilets, showers. Lakefront fails: pads 4.7-6.6 m above the 638-ft pool, 40-50 m back down a slope -> downgrade lead to lakeview. Phone 918-341-4244.",
+ "flags": [
+  "WATERFRONT DOWNGRADE LEAD (default-down): lakefront -> lakeview. Oologah conservation pool 638.00 ft (USACE OOLO page; today 640.23, above pool). Every measured site sits on the crest of the point 15.6-21.8 ft (4.7-6.6 m) above the conservation pool with the 638 line 40-50 m away down a slope of scattered oaks and grass (3DEP: 20 659.8 ft, 25 656.8, 28 654.8, 33 653.6, 36 655.7, 42 658.1; 638-640 reached at 38-49 m). That fails the kayak test's 1-2 m height and the ~50 m distance at the margin; the lake shows through the trees from the crest row (imagery) - lakeview.",
+  "PHONE: empty -> 918-341-4244 (rec.gov facility_phone).",
+  "Horse loop (info): rec.gov says the campground 'includes a loop of equestrian sites' but no site in the catalog is typed or equipped for horses; the separate southern cluster 54-61 is the likely candidate. A separate loop does not trigger the mixed-loop horse rule."
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": 6578,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/campgroundDetails.do?contractCode=OK&parkId=1260029 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round'; amenity list includes 'Bathing/Shower'; alert 'One complimentary parking pass is included with your rental of any accommodation'",
+  "okstateparks.reserveamerica.com campsiteSearch.do + campsitePaging.do (63 units) and every campsiteDetails.do page (plain curl, 2026-12-04): Spring Hill 21 'RV Semi Modern' ('Electricity Hookup: 20/30', 'Water Hookup: Y', back-in 50-80 ft); Whitetail 10 'RV Modern' (20/30/50, water + sewer, pull-through 50 ft) + 9 'RV Semi Modern' (20/30, water; back-in and pull-through 50-80 ft) + 12 tent; 4 cabins, 2 group camps, 3 shelters. RV-site centroids: Spring Hill 36.45519,-99.29422; Whitetail 36.45421,-99.29125",
+  "okstateparks.reserveamerica.com campsiteDetails.do 1 night Tue 2027-03-16 (plain curl, 2026-12-04): 5H031 (Semi Modern) '$28.00 Per Night'; WT001 and WT010 (Modern, full hookups) '$32.00 Per Night' - matching the stored fee table",
+  "https://www.travelok.com/state-parks/boiling-springs-state-park (plain curl 2026-12-04): 'All RV, cabins and tent campsites within the 820-acre park can be reserved online. Some RV sites are available with 30 and or 50-amp electric service and water hookups. Most sites are back-in, however some are pull-through.'; amenities 'Dump Station, Elec. 30 Amp, Elec. 50 Amp, Pull Thru Sites, Showers'; '**NOTICE** Swimming pool currently closed'; 'Park Office: 580-256-7664'",
+  "Esri World_Imagery 36.4545,-99.2980 (1.6 km) with the RA site points and the stored pin plotted, 2026-12-04: Spring Hill and Whitetail are neighbouring wooded loops ~250 m apart north of the park road at the east end of the park; the stored pin 36.4535,-99.3050 sits ~1.1 km west at the park entrance road, by the day-use area; the North Canadian River is ~800 m south",
+  "trips.campground_references(6578) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do for parkId 1260029 (Whitetail WT001-WT010 'RV Modern' 'Electricity Hookup: 20/30/50', 'Sewer Hookup: Y'; every RV site 'Water Hookup: Y'), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 52, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com campsite list for parkId 1260029 (40 RV sites - Spring Hill 21, Whitetail 19 - plus 12 tent sites; cabins, group camps and shelters not counted; pull-through sites at Whitetail), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true},
+   "source": "https://www.travelok.com/state-parks/boiling-springs-state-park (amenities 'Dump Station', 'Showers') + RA amenity 'Bathing/Shower', read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Wooded park on the North Canadian River near Woodward, with springs and a small park lake: Spring Hill and Whitetail are neighbouring wooded loops at the east end of the park, Whitetail holding the full-hookup pull-throughs. Cabins and two group camps. Swimming pool closed (TravelOK notice, December 2026). --Claude",
+ "summary": "RA live: 40 RV sites (Spring Hill 21 W/E 30 A; Whitetail 10 FHU 50 A pull-through + 9 W/E) + 12 tent; $28 W/E / $32 FHU re-read for March 2027 (fees unchanged); open year round; showers, dump. sewer added, count 39->52. Pin ~1.1 km west at the entrance -> move to 36.4547,-99.2928. Phone 580-256-7664.",
+ "flags": [
+  "PIN MOVE: 36.4535,-99.3050 -> 36.4547,-99.2928 (~1.1 km east). The stored pin is on the park entrance road by the day-use area; the two RV loops are Spring Hill (centroid 36.45519,-99.29422) and Whitetail (36.45421,-99.29125), ~250 m apart (RA GIS points on Esri imagery) - not a split, one campground area.",
+  "PHONE: empty -> 580-256-7664 (TravelOK 'Park Office: 580-256-7664').",
+  "Info: TravelOK carries '**NOTICE** Swimming pool currently closed' (no date) - a pool closure, not the campground's; written into the note with its read date."
+ ]
+}
