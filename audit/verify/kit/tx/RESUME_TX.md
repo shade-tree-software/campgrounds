@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15892. NEXT: TX lead 1.
+Next id 15893. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -180,3 +180,4 @@ Batches applied:
 - TX lead 48 (2026-12-04): lake-limestone-marinas SKIP Liberty Rock / Running Branch (own site, call-only, no rate; RV Life $$$ avg $44 - reversible) and Lake Limestone Campground & Marina (RV sites $55, the $50 site is the operator's 'tent site 21'; Google 4.3/359 - reviewer call, reversible). Next id 15888.
 - TX lead 49 (2026-12-04): lake-meredith-nps-camps ADD 15888-15890 Fritch Fortress (paved, RVs named, lakeview from bluff), Harbor Bay, Bugbee Canyon (grass field camping, 3 sites; lakeview, could be lakefront); SKIP McBride Canyon + Mullinaw Creek (NPS counts every site as a horse site, not on the camping page - reviewer call, reversible) and Cedar Canyon (dropped 7110, beach sand). Next id 15891.
 - TX lead 50 (2026-12-04): wildcat-creek-crmwd ADD 15891 - CRMWD primitive camping named in its 2020 release, $5 pass, 7 nights; RVs to 43 ft reported; lakeview (lake 9% full). Lead 53 Robert Lee City Park. Next id 15892.
+- TX lead 51 (2026-12-04): bertram-mtcalm-private ADD 15892 Cedar Bend RV Park ($50 base, Good Sam Park $45 member + $5 park + $3 Campspot fee = $53; kept on GS discount + Google 4.9/74 tiebreaker - reversible); SKIP BATL Ranch ($60, 2 of ~81 sites online, 2-night minimum, monthly-leaning). Next id 15893.

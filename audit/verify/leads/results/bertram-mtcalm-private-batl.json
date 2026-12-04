@@ -1,0 +1,33 @@
+{
+ "decision": "skip",
+ "kind_of_no": "price",
+ "why": "2026-12-04: BATL Ranch RV Resort (657 FM 339, Mount Calm) - the park's own booking engine (batlranchrvresort.us/reservations, RV Business Tech, read through its api-proxy in the driver browser) sells only 2 of its ~81 RV sites online (#27 Poolside Pull-through Premium, #66 Back-in Premium) at $120 for 2 nights ($60/night + tax, 2-night minimum on every date 2025-2028); the rates page's 'All Other RV Sites Weeknights As low as $48.00 /Night 2 Nights Minimum' points to the same engine, which offers none of those sites. $60 is over US$50; gateways.py 31.7664,-96.8837 -> none within 40 km (Dallas 113 km); not a Good Sam Park (directory cache 2026-10-02: isGsPark false). Also fails long-stay test 4 on the online count (2 of ~81 sold by the night), while the site markets monthly/long-term stays (from $599 + metered electric, by application). Google 4.7 (78).",
+ "name": "BATL Ranch RV Resort",
+ "state": "TX",
+ "location": "31.76640,-96.88347",
+ "ownership": "private",
+ "website": "https://batlranchrvresort.us/\nhttps://batlranchrvresort.us/reservations/",
+ "phone": "254-294-4334",
+ "inclusion_evidence": "2026-12-04: operator site https://batlranchrvresort.us/ (plain curl 200; the batlranchrvresort.com domain Campspot still lists no longer resolves): '70 full hookup RV sites with: 30/50 amp service, Pull-thru & back-in sites', 'Open February to December', 'RVs up to 46 feet', cabins and primitive tent areas; /rates/: 'All Other RV Sites Weeknights As low as $48.00 /Night 2 Nights Minimum ... Weekends As low as $54.00 ... Poolside RV Sites Weeknights As low as $68.00 ... Weekly As low as $279.00 ... Monthly ... Complete the online form, and a park representative will contact you to confirm and approve your booking. Starting at only $599.00 /Month'; home page 'Looking for a Monthly or Long-term stay? ... full-time RVer, or need a long-term spot for your tiny home'. Booking engine (driver browser under the shared lock, 2026-12-04): /map-data lists 88 units (27 Back-in Premium, 12 Pull-Through Premium, 14 Pull-through Standard, 9 Back-in Standard, 12 buddy sites, 6 poolside, 2 cabins, 5 tent); /restrictions '2 night min' 2025-01-01..2028-12-31 on all sites; /month-occupancy capacity 279 unit-days in a 31-day month (9 units online); /availability for 2 adults on 2026-12-15, 2027-01-12, 03-16, 04-13, 05-11 (2 nights each) returns only Site #27 (Poolside Pull-through Premium) and Site #66 (Back-in Premium), base $120 + tax $9.90 for 2 nights, max_length 45; Mar 16-18 both booked. Campspot park 668 (batl-ranch-rv-resort) returns no site types on any date read (Dec 2026-May 2027): no longer sold there. Google Maps (driver, 2026-12-04): 'BATL Ranch RV Resort LLC' 4.7 from 78, 657 FM 339, Mt Calm, (254) 294-4334, website batlranchrvresort.us; reviews mention guests living there over a year and families staying while homes are built. DUPLICATE CHECK: nothing in campgrounds.json or removals.json within 5 km; Patriot RV Park - Waco NE (skipped, not in DB) is ~0.8 km E.",
+ "fees": {
+  "nightly_low": 60,
+  "nightly_high": 60,
+  "currency": "USD",
+  "checked": "2026"
+ },
+ "fees_source": "batlranchrvresort.us booking engine /availability, 2 adults, 2-night stays from 2026-12-15, 2027-01-12, 03-16, 04-13, 05-11: Site #27 and #66 base $120 for 2 nights + 8.25% tax, no other fees (read 2026-12-04). Rates page 'As low as $48.00 /Night' weeknights for other RV sites is not sold online.",
+ "booking": {
+  "min_stay": [
+   {
+    "nights": 2,
+    "applies": "always"
+   }
+  ]
+ },
+ "booking_source": "batlranchrvresort.us engine /restrictions: '2 night min', minlos 2, all rooms, 2025-01-01 to 2028-12-31 (read 2026-12-04); /rates/ '2 Nights Minimum' on every nightly rate.",
+ "rvlife": "RV Life 257214 (not read)",
+ "flags": [
+  "The rates page advertises $48 weeknights on 'All Other RV Sites', which would pass the gate, but the engine offers none of them; if AWH wants a phone check, the park may sell those by phone (office Tue-Sat). Even then only ~2 of ~81 sites are sold online by the night and the park leans long-stay.",
+  "Lead text called it 'BATL RV Ranch Resort'; its published name is BATL Ranch RV Resort."
+ ]
+}
