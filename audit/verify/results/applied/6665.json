@@ -1,0 +1,55 @@
+{
+ "id": 6665,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233464 (rec.gov facility 'COOKSON BEND', plain curl 2026-12-04): 'The campground has sites with electric hookups, and some sites are non-electric ... The park has waterborne restrooms with hot showers, drinking water, a dump station, swim beach, playground, and boat ramps. A marina with concessions is adjacent'; 'Visitors here delight in breathtaking views of 200-foot limestone bluffs rising from the scenic waters'; notices 'Check-out time: 3:00 pm. Check-in time: 6:00 pm. You must stop and register at the Gate Shack upon arrival', 'Quiet hours: 10:00 pm - 6:00 am. Entrance gate will be closed during this time', 'Limit 3 tents, or 1 wheeled camper and 2 tents per camp pad', 'Camping is limited to 14 consecutive days within any 30 day period'; rules maxStay 14 'Rolling 30 Days', no min-stay rule; amenities Boat Ramp, Dump Station, Flush Toilets, Playground, Showers, Swimming; facility_phone 918-487-5252",
+  "https://www.recreation.gov/api/camps/campgrounds/233464/rates (2026-12-04): Peak Season 2027-04-01..2027-10-31: STANDARD ELECTRIC $23, the 50 A STANDARD ELECTRIC template $25, STANDARD NONELECTRIC $16, TENT ONLY $16; Non-Peak 2027-03-01..03-31: $21 / $23 / $16; the newest Walk-In (October/winter) table is 2025",
+  "recreation.gov search API campsites fq=asset_id:233464 (catx.py, 2026-12-04): 131 records = 2 day-use group shelters + 129 overnight sites: 64 STANDARD ELECTRIC (57 at 30 A, 7 at 50 A = CBEN 051-057, those 7 'Water Hookup' Y; 1 non-reservable 'N/A'), 64 STANDARD NONELECTRIC (equipment RV/Tent, Max Vehicle Length 0 on most), 1 TENT ONLY; electric sites post 21-70 ft (CBEN 002 21 ft the only one under 23 ft)",
+  "recreation.gov availability month API (2026-12-04): November 2026 - February 2027 return no campsite inventory at all; March 2027 'Available' every site every day (130 sites x 31); October 2027 inventory through the 31st; November 2027 none",
+  "Lake level: https://www.swt-wc.usace.army.mil/TENK.lakepage.html (USACE Tulsa District, plain curl 2026-12-04): 'Pool elevation is 623.9 feet on 04DEC2026'; 'Conservation Pool: 632.00'; 'Flood Control Pool: 667.00'",
+  "3DEP (USGS EPQS) 2026-12-04, site -> shore transects at bearing 200 deg, 6 m steps (lidar water surface 635.34 ft, i.e. flown with the lake 3.3 ft above the 632-ft conservation pool): 029 641.4 ft -> water at 18 m; 031 641.5 -> 12 m; 033 642.4 -> 18 m; 035 639.9 -> 12 m; 037 640.1 -> 12 m; 039 640.8 -> 12 m; 041 640.0 -> 12 m; 043 641.5 -> 18 m; 045 641.1 -> 12 m; 047 641.3 -> 18 m; 049 640.4 -> 18 m; 027 641.1 -> 18 m; 023 642.6 -> 24 m",
+  "Esri World_Imagery 35.7058,-94.9570 (330 m) and 35.7050,-94.9555 (110 m) with the rec.gov site points plotted, 2026-12-04 (leaf-off, lake high with trees standing in water): the odd-numbered sites 029-043 are gravel pull-ins on the lake side of the south-shore campground road, scattered trees only, the water a few metres to ~15 m beyond the pads; even sites across the road; the big non-electric loop (058-121) and G loop on the wooded point to the west/north; stored pin 35.70632,-94.95636 sits in the CBEN loop beside sites 011-012",
+  "https://www.swt.usace.army.mil/Locations/Tulsa-District-Lakes/Oklahoma/Tenkiller-Ferry-Lake/ answered 403 to plain HTTP; web.archive.org was 'Temporarily Offline' (2026-12-04) - unread",
+  "trips.campground_references(6665) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 16, "nightly_high": 25, "currency": "USD", "checked": "2027", "note": "Non-electric sites $16; 30-amp electric $23 and 50-amp $25 from April through October, $21/$23 in March. Read 2026-12-04 from the 2027 rate table."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233464/rates (Peak 2027-04-01..10-31: NONELECTRIC 16, ELECTRIC 23, 50 A template 25; Non-Peak March 2027 21/23/16), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "recreation.gov campsite catalog for 233464 (7 sites 'Electricity Hookup' 50 with 'Water Hookup' Y, CBEN 051-057; no sewer), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 129},
+   "source": "recreation.gov campsite catalog for 233464 (129 overnight sites: 64 electric, 64 non-electric, 1 tent-only; plus 2 day-use shelters), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "potable_water": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233464 ('waterborne restrooms with hot showers, drinking water, a dump station'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233464 (sites reservable; rules maxStay 14 'Rolling 30 Days'; no min-stay rule), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "03-01", "closes": "10-31"},
+   "source": "recreation.gov availability calendar for 233464 (no campsite inventory November 2026 - February 2027; every site open March 1 - October 31, 2027) with the 2027 rate seasons (Non-Peak March, Peak April 1 - October 31), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "USACE campground on Tenkiller Ferry Lake in the Cookson Hills, facing 200-ft limestone bluffs across the water. The electric sites on the lake side of the south-shore road (odd numbers 029-049) sit at the water's edge; the large non-electric loop is on the wooded point to the west. Swim beach, playground, boat ramps and a marina next door. Register at the gate shack on arrival; the gate is closed 10 pm-6 am. --Claude",
+ "summary": "rec.gov 233464: 129 overnight sites (64 electric, 7 of them 50 A with water; 64 non-electric), $16-25 in 2027, reservable, 14-night max; showers, flush toilets, water, dump. Season Mar 1-Oct 31 from the calendar. Lakefront CONFIRMED (sites 029-049 odd, 12-18 m from the high-water edge, pads 1.4-2.2 m up). Fees 16-23 -> 16-25. Phone empty -> 918-487-5252.",
+ "flags": [
+  "WATERFRONT CONFIRMED (lakefront) - evidence for waterfront_evidence: Tenkiller conservation pool 632.00 ft (USACE TENK lake page; 623.9 on 2026-12-04, drawn down). The 3DEP lidar water surface is 635.34 ft (flown with the lake 3.3 ft above conservation pool), so its shoreline is the high-water edge. Sites 029, 031, 033, 035, 037, 039, 041, 043, 045, 047 and 049 - gravel pull-ins on the lake side of the south-shore road, all reservable by the night, 42-68 ft - have pads at 639.9-642.4 ft (1.4-2.1 m above that edge, 2.4-3.1 m above conservation pool) reaching the water 12-18 m out at a gentle 10-20% grade. Leaf-off Esri imagery shows scattered trees only between the pads and the water, the lake standing among the shoreline trees. Kayak test passes. The stored evidence ('pull-off pads along south shoreline road ... within ~20-30m') is consistent.",
+  "PHONE: empty -> 918-487-5252 (rec.gov facility_phone, the Tenkiller Ferry Lake office).",
+  "SEASON: written opens 03-01 / closes 10-31 from the rec.gov calendar (no inventory Nov-Feb, open every day Mar-Oct 2027). Older rate tables carried winter 'First-come, First-served' walk-in seasons through 2025; none are loaded now. The USACE Tenkiller page (403) and Wayback (offline) stayed unread, so a winter loop could not be ruled out - reviewer may prefer to leave the season unset.",
+  "Site lengths (info): only CBEN 002 (21 ft) of the electric sites is under 23 ft; most non-electric sites post 'Max Vehicle Length 0' (unknown). Site 059 is tent only; CBEN 'N/A' is not reservable."
+ ]
+}

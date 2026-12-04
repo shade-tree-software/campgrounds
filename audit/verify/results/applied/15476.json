@@ -1,0 +1,41 @@
+{
+ "id": 15476,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://koa.com/campgrounds/el-reno/reserve/ (headless Chrome, full desktop UA, under the browser lock, 2026-12-04): the first load showed the Step 1 form but the step-2 site list and every later load answered Cloudflare's 'Performing security verification' - live rates unread; not retried (koa.com is on the refusing list)",
+  "audit/koa_backlog_2026-10-19/dumps/el-reno_05.txt and quotes.jsonl (KOA's own booking form, read 2026-10-19 for 2027-05-18, 1 night, RV, 2 adults, Motorhome 23 ft, no slide-outs): 'Your search returned 6 out of 6 site types'; 'Back In, 30/20 Amps, Electric Only $48.00 avg/night Up to 6 people ... Our sites offer the ability to hold from 24 to 66 foot units'; 'Pull Thru, 30/20 Amps, Electric Only $49.00 ... In trees,close to pool,bathhouse'; 'Pull Thru, 50/30 Amps, Electric Only $49.00 ... In trees,close to pool,bathhouse,and lake'; 'Pull Thru, 50/30/20 Amps, Full Hookups $55.00' and '$59.00'; 'Pull Thru, 50/30/20 Amps, Full Hookups, Patio $99.00 ... hold from 35 to 85-foot units'; 'Save 10% at check out with KOA Rewards'; '301 S Walbaum Rd. Calumet, OK 73014 1-405-884-2595'",
+  "Google Maps place panel 'El Reno West KOA Journey' (gm.py headless, 2026-12-04): 4.3 stars from 548 reviews, phone +1 405-884-2595, website koa.com/campgrounds/el-reno/; pin 35.53327,-98.23225",
+  "Esri World_Imagery 35.5340,-98.2324 (200 m) and 35.5340,-98.2290 (600 m), 2026-12-04: the RV lot and a wooded pull-through loop sit off I-40 exit 123; a fenced square pond (~90 x 90 m, ~0.8 ha) lies west across open grass, and east a creek impoundment ~320 m long and ~50 m wide (~1.7 ha) behind a 20-60 m tree belt; no pad at either bank",
+  "audit/price_research/gateways.py 35.534,-98.2324 (2026-12-04): 'none within 40 km; nearest: Oklahoma City 65 km'",
+  "trips.campground_references(15476) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 48, "nightly_high": 99, "currency": "USD", "checked": "2027", "note": "One night in mid-May 2027 for 2 adults in a 23-ft motorhome: back-in 30-amp water/electric sites $48, pull-through electric $49, full-hookup pull-throughs $55-59, patio sites $99, before tax. Read 2026-10-19 on KOA's booking form (koa.com refused a re-read on 2026-12-04)."},
+   "source": "https://koa.com/campgrounds/el-reno/reserve/ (KOA booking form, 2027-05-18, 1 night, 2 adults, Motorhome 23 ft: $48-99 avg/night; capture audit/koa_backlog_2026-10-19/dumps/el-reno_05.txt), read 2026-10-19",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://koa.com/campgrounds/el-reno/reserve/ (site types 'Pull Thru, 50/30/20 Amps, Full Hookups'; capture audit/koa_backlog_2026-10-19/dumps/el-reno_05.txt), read 2026-10-19",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"pull_through": true},
+   "source": "https://koa.com/campgrounds/el-reno/reserve/ (five of six site types 'Pull Thru'; capture audit/koa_backlog_2026-10-19/dumps/el-reno_05.txt), read 2026-10-19",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator"},
+   "source": "https://koa.com/campgrounds/el-reno/reserve/ (KOA's own online booking form), read 2026-10-19",
+   "method": "manual"
+  }
+ },
+ "note": "KOA Journey off I-40 exit 123 at Calumet, west of El Reno, with a pool. A paved lot of pull-throughs plus a shaded loop in the trees near a small creek lake. --Claude",
+ "summary": "KOA booking form (2026-10-19 capture; koa.com Cloudflare-refused 2026-12-04): $48-99 for a May 2027 weeknight, 30/50 A, full hookups, pull-throughs. Google 4.3 (548). Under the US$50 gate at $48. Waterfront lead: lakeview -> not waterfront (both waters are ponds under 5 acres, no pad at a bank).",
+ "flags": [
+  "WATERFRONT LEAD (lakeview -> not waterfront): the stored lakeview rests on two small waters - a fenced square pond west of the lot (~90 x 90 m, ~0.8 ha / 2 acres) and a creek impoundment east (~320 x 50 m, ~1.7 ha / 4 acres) behind a 20-60 m tree belt. Both are under ~5 acres, i.e. ponds, and there is no pond-view (curation doc, AWH 2026-11-01). KOA's own site-type text says only 'In trees, close to pool, bathhouse, and lake' (proximity, no view claimed). Replacement evidence: 'Esri imagery 2026-12-04: RV lot and wooded pull-through loop off I-40 exit 123; west a fenced ~0.8 ha pond across open grass, east a ~1.7 ha creek impoundment behind a 20-60 m tree belt; both ponds under 5 acres; no pad at either bank -> not waterfront'.",
+  "PRIVATE GATE FACTS: cheapest RV night $48 (back-in 30 A water/electric, 'hold from 24 to 66 foot units') on KOA's form for 2027-05-18, read 2026-10-19; pull-through electric $49, full hookup $55-59, patio $99. Under US$50 narrowly; only one date was ever quoted and koa.com refused a live re-read today (Cloudflare), so winter/weekend rates are unread. No gateway within 40 km (Oklahoma City 65 km). Not a Good Sam Park; KOA Rewards (paid) takes 10% off. Google Maps 4.3 from 548 reviews. RV Life 4.5 / $$$ (stored). Presence: KOA's site and engine.",
+  "LONG-STAY (info): an interstate KOA Journey selling one-night stays; nothing suggests long-stay character."
+ ]
+}

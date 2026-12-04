@@ -8,7 +8,7 @@ PRICE GATE (corrected 2026-12-04): reservation/booking fees are EXCLUDED; only m
 
 ## RESUME HERE
 
-Next id 15903. NEXT: p3-869.
+Next id 15903. NEXT: p3-870.
 
 **Quickest restart** (S = the session scratchpad):
 
@@ -25,3 +25,4 @@ Batches applied:
 - p3-866 (2026-12-04): 10 applied, drop 6743 Town and Country Marlow (long-stay, no nightly rate); 6642/6750/6675 -> lakeview; 6765 -> lakeview; pins 6750/6792; phones 6788/6642/6750; website 6788; rename Twin Points; ok_head: Wah-Sha-She is not a state park.
 - p3-867 (2026-12-04): 8 applied, drops 6687 Bobcat Creek ($58.62, no gateway) + 14719 Brixey Lake + 6782 Arrowhead RV Pauls Valley (long-stay); 6576/6653 -> lakeview, 6584 -> not waterfront; pins 6776/6578/6576; phones x8; website 6776; lead 2 (Arrowhead SP split).
 - p3-868 (2026-12-04): 11 applied, no drops; 6634/6712/6636 -> lakeview; 6607 -> not waterfront; pins 6658/6634/6630/6712/6607; phones x8; websites 6630/6636/6798; lead 3 (Grand Lake Cherokee split).
+- p3-869 (2026-12-04): 10 applied, drop 6763 Deer Run Afton (long-stay, no rate); 6635/6830 -> lakeview; 15476 -> not waterfront; 6632 evidence corrected; pins 6831/6632/6830; phones x5; websites 6632/6635.

@@ -1,0 +1,13 @@
+# p3-869 notes
+## 6831 DONE (51 sites $35 FCFS; pin 269 m -> 35.23490,-97.43975; phone 405-360-4721)
+## 6739 DONE ($35 operator; 44 sites map; Google 4.1 (54); keep w/ long-stay caveat)
+## 6763 DONE (no website/rate; Google 4.6 (35); full-timers; DROP CANDIDATE test 2; count 86 cleared)
+## 6665 DONE (129 sites $16-25; lakefront confirmed 029-049 odd; season 03-01..10-31; phone 918-487-5252)
+## 6672 DONE ($45 operator; 16 slips 40 ft; Google 4.3 (100); keep; ownership question tribal)
+## 15476 DONE ($48-99 KOA capture 2026-10-19, koa.com CF today; Google 4.3 (548); lakeview->not waterfront lead)
+## 6632 DONE (68 sites $14-24; reservation only; pin 465 m; nw stays, evidence corrected; phone 580-429-3222)
+## 6635 DONE (57 sites $26-30; 03-15..10-30; lakefront->lakeview lead; electric 50->30)
+## 6688 DONE (no rate, ResNexus Incapsula; Google 4.5 (238); RV Life $; keep; phone 918-473-7219)
+## 6830 DONE (5 slots $25; pin 492 m -> 35.36643,-99.41597; lakefront->lakeview lead)
+## 6643 DONE (31 sites $22-24; season 03-01..10-30; lakeview confirmed; phone 918-476-6766)
+## apply.py dry run: 11 OK, 11 note rewrites, no !! ; trips.campground_references all [] (2026-12-04)
