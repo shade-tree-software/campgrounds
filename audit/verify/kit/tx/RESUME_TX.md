@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15870. NEXT: TX lead 1.
+Next id 15872. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -154,3 +154,4 @@ Batches applied:
 - TX lead 24 (2026-12-04): airport-landing-navasota SKIP - Campspot $69 a night flat on off-season dates, no gateway/GS. Next id 15869.
 - TX lead 25 (2026-12-04): western-rv-navasota SKIP (reviewer call, reversible) - $50/$55 undated, Google 4.0/16, 'man camp' reviews. Next id 15869.
 - TX lead 26 (2026-12-04): crystal-beach-trio - ADD 15869 Bolivar Breeze (5 sites, $30-45 by month, holiday weekends $55 / 3-night, no permanent residents; not waterfront); SKIP A Shore Venture (Facebook only, campers $60-65) and Sandollar (from $65). Next id 15870.
+- TX lead 27 (2026-12-04): homeplace-rv-sisters - ADD 15870-15871 Lake Mexia (lakefront, outer row 10-30 m over open bank, Google 4.2/25) and Teague/Fairfield (Google 4.0/33 at the line); SKIP Mart (mostly long-term) and Groesbeck (pin inferred, no reviews) - both reversible; all $35, phone booking. Next id 15872.
