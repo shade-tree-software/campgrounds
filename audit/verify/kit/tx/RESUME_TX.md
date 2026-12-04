@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15865. NEXT: TX lead 1.
+Next id 15866. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -145,3 +145,4 @@ Batches applied:
 - TX lead 15 (2026-12-03): martin-dies-jr-sp-split ADD 15860 Walnut Ridge Unit (72 sites, $14-20, lakefront on south-shore row 503-505/516-529 - reversible to lakeview); parent 7065 renamed (Hen House Ridge Unit), pin moved 384 m, sites 169 -> 97, dump added; 100/200 loops closed for construction through Feb 2027. Next id 15861.
 - TX lead 16 (2026-12-03): palo-duro-sp-split ADD 15861-15863 Mesquite (19), Sagebrush (26, near the amphitheater), Hackberry (32, 30 A, max 30 ft; creekside possible) - loops on separate spurs along ~6 km of Park Road 5 (Sagebrush/Hackberry 0.86-1.1 km, split on separate TPWD site types - reversible); parent 7074 renamed (Juniper), sites 115 -> 18, max rig 60 -> 50; Fortress Cliff tent-only, no entry. Next id 15864.
 - TX lead 17 (2026-12-03): seymour-municipal-rv ADD 15864 - city lot on E Morris St, $25 (ordinance 2022-10; one 2026 report of free), 50 A full hookups, FCFS cash drop box, 3-night max; not waterfront. Next id 15865.
+- TX lead 18 (2026-12-03): san-angelo-north-unit-bald-eagle ADD 15865 Bald Eagle (North Unit, own gate 8 km away; 11 W/E 50 A + 5 primitive, $20; horse overflow allowed at sites - Wildcat caveat, reversible; not waterfront); parent 7081 sites 124 -> 108, fees/note/inclusion rescoped. Next id 15866.
