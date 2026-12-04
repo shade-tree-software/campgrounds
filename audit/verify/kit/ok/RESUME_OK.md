@@ -8,7 +8,7 @@ PRICE GATE (corrected 2026-12-04): reservation/booking fees are EXCLUDED; only m
 
 ## RESUME HERE
 
-Next id 15903. NEXT: p3-874.
+Next id 15903. NEXT: p3-875.
 
 **Quickest restart** (S = the session scratchpad):
 
@@ -30,3 +30,4 @@ Batches applied:
 - p3-871 (2026-12-04): 11 applied, no drops; 6577 rescoped to Deep Fork; 6592 -> lakeview; pins 6725/6577/6588/6575/6603; phones x6; websites 6827/6577/6575; ask: Lake Murray SP 673 scope.
 - p3-872 (2026-12-04): 10 applied, drop 14712 Meadowbrook (long-stay, no rate); 6599/6651 -> lakeview; pins 6573 (111 km typo)/6599/6608/6651; phones x6.
 - p3-873 (2026-12-04): 11 applied, no drops; 6663 -> lakeview; 6717/6580 evidence corrected; 6717 website to Perry Lake; pins 6667/6664/6715/6580; phones x6; leads 7-8 (splits).
+- p3-874 (2026-12-04): 10 applied, drop 6822 Texoma's Lakeside (crew slips); 6628 lakefront re-evidenced; pins 6579/6631/6757; phones x4; leads 9-10.

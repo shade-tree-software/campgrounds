@@ -1,0 +1,52 @@
+{
+ "id": 6579,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/sequoyah-state-park/r/campsiteSearch.do?contractCode=OK&parkId=1260011 (plain curl with a cookie jar, 2026-12-04): 'Campsite Search Results: 1 - 25 of 369' - the same 369 units as audit/state_park_fees/ok_sites_2026-10-12.json, which splits them into Sequoyah SP loops (Cherokee 34 'RV Premium' + 27 'RV Semi Modern', Choctaw 24 'RV Premium' + 35 tent + a cabin, Seminole 40 'RV Premium', tent-only Creek and Paradise Cove, group camp, overflow) and the Sequoyah Bay loops (Attakullakulla, Hulbutta Micco, Payamataha, Opothle-Yahola, Pushmataha - entry 6606)",
+  "okstateparks.reserveamerica.com campsiteDetails.do for all 125 Cherokee/Choctaw/Seminole RV sites (plain curl, 2026-12-04): 'Status: Open through Tue Nov 30 2027'; Cherokee - Electricity Hookup 30 (50 at 3), Water Hookup Y, no sewer field, Max Vehicle Length 30 (one 40), 9 Pull-Through; Choctaw - 50 A, water and 'Sewer Hookup: Y' at all 24, Max Vehicle Length 50 (one 40), 13 Pull-Through; Seminole - 50 A, water at all 40, sewer at 21, Max Vehicle Length 40, all Back-In; GIS centroids Cherokee 35.91222,-95.23796, Choctaw 35.90138,-95.23898, Seminole 35.90897,-95.26455; every site 'Near Water - no' (ok_sites cache)",
+  "okstateparks.reserveamerica.com one-night quotes (plain curl, 2026-12-04): CE033 Cherokee 'RV Semi Modern' $27.00 (Tue 1/12/2027 and 6/15/2027), $29.00 (Sat 6/19/2027); CE003 Cherokee 'RV Premium' $34.00 / $34.00 / $36.00; CW001 Choctaw full hookups $39.00 / $39.00 / $41.00; 5M001 Seminole full hookups $39.00 / $39.00 / $41.00; 5M008 Seminole (no sewer) $34.00 / $34.00 / $36.00",
+  "https://www.travelok.com/state-parks/sequoyah-state-park (plain curl 2026-12-04): 'Park Office: 918-772-2545'; 'RV camping includes full hook-ups at the Choctaw and Seminole campgrounds with water and electric service only at Cherokee'; 'The Creek, Choctaw, and Paradise Cove areas offer tent camping'; amenities 'Dump Station', 'Elec. 30 Amp', 'Elec. 50 Amp', 'Full Hookups', 'Marina', 'Showers'; no campground closure notice",
+  "https://www.swt-wc.usace.army.mil/FGIB.lakepage.html (USACE Tulsa District, 2026-12-04): Fort Gibson 'Conservation Pool' top 554.00 ft; 'Pool elevation is 552.8 feet on 04DEC2026'",
+  "3DEP (USGS 3DEPElevation ImageServer getSamples) 2026-12-04, lidar water 554.0 ft: Cherokee east edge - CE059 562.0 ft -> 559.2 (6 m) -> 556.1 (12 m) -> water at ~18 m; CE054 561.6 -> 559.6 -> 556.7 -> water at ~18 m; CE051 563.5, water at ~30 m; CE060 565.0, water at ~30 m; other Cherokee sites 564-570 ft. Seminole west row 5M013 580.6, 5M015 582.1, 5M017 584.1 ft, still 565-559 ft 84 m west (8-9 m above pool)",
+  "Esri World_Imagery with the RA site points (3.8 km frame and each loop at 400-520 m), 2026-12-04: Cherokee on a point on the east side with the east-edge row along an open, scattered-tree bank; Choctaw a paved loop in continuous woods ~100 m+ from the water; Seminole under canopy above the west shore's beach (drawn-down sand below); the stored pin 35.9235,-95.2645 is at the Paradise Cove marina, ~1.7 km from the nearest loop",
+  "trip_data/trips.json scanned for campground_id/family_id 6579: no references (2026-12-04)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 125, "max_rig_ft": 50, "pull_through": true, "note": "Three RV campgrounds on separate park roads: Cherokee (61 sites, mostly 30 ft) on a point on the east side, Choctaw (24, to 50 ft) 1.2 km south of it, and Seminole (40, 40 ft, back-ins) 2.4 km west."},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do for the 125 RV sites in Cherokee, Choctaw and Seminole (Max Vehicle Length 30-50, 22 Pull-Through), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do (Electricity Hookup 50 at Choctaw, Seminole and 3 Cherokee sites; Water Hookup Y; Sewer Hookup Y at 24 Choctaw and 21 Seminole sites) + TravelOK ('full hook-ups at the Choctaw and Seminole campgrounds'), read 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 27, "nightly_high": 39, "currency": "USD", "surcharges": {"full_hookup": 12, "premium_site": 7, "weekend": 2}, "checked": "2027", "note": "A night on weekdays: Cherokee water and electric $27, premium water and electric $34; full hookups at Choctaw and Seminole $39. Saturday +$2. Same in January and June 2027; read 2026-12-04."},
+   "source": "okstateparks.reserveamerica.com one-night quotes on 1/12/2027, 6/15/2027 and 6/19/2027 (CE033 $27.00, CE003 $34.00, CW001 $39.00, 5M001 $39.00, 5M008 $34.00; Saturday +$2), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"dump": true, "showers": true},
+   "source": "https://www.travelok.com/state-parks/sequoyah-state-park (amenities 'Dump Station', 'Showers'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260011 (every RV site site-specific and bookable online) + TravelOK ('All reservations must be made online'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Sequoyah State Park on a Fort Gibson Lake peninsula near Hulbert, with the park lodge, a golf course, a marina and riding stables. Of the three RV campgrounds, Cherokee sits on a point on the east side and has the sites nearest the water. --Claude",
+ "summary": "RA live: 125 RV sites in Cherokee 61 (W/E, mostly 30 ft), Choctaw 24 (FH 50 A, to 50 ft), Seminole 40 (50 A, sewer at 21, 40 ft); $27-39 weekdays (+$2 Sat), high 27 -> 39; phone '' -> 918-772-2545. PIN ~1.7 km (marina) -> Cherokee 35.91222,-95.23796. SPLIT candidates Choctaw (1.2 km) and Seminole (2.4 km). Waterfront LEAD: Cherokee CE054/CE059 ~2.4 m above pool, water at ~18 m.",
+ "flags": [
+  "PIN MOVE: stored 35.9235,-95.2645 is at the Paradise Cove marina, ~1.7 km from the nearest RV loop. Pin to the largest campground, Cherokee (61 RV sites), centroid 35.91222,-95.23796. The centroid of all three loops (35.90910,-95.24667) falls in woods between them.",
+  "SPLIT CANDIDATES (agency-named campgrounds on separate park roads, same RA parkId 1260011): Choctaw - 24 'RV Premium' full-hookup 50 A sites (to 50 ft, 13 pull-through, $39) plus 35 tent sites, centroid 35.90138,-95.23898, ~1.2 km south of Cherokee; Seminole - 40 'RV Premium' 50 A back-ins (40 ft; sewer at 21; $34/$39), centroid 35.90897,-95.26455, ~2.4 km west of Cherokee on the far side of the park. Cherokee (61: 34 Premium + 27 Semi Modern, 30 A, $27/$34) would stay as this entry. TravelOK names all three as separate campgrounds.",
+  "WATERFRONT LEAD (upgrade, reviewer's call; stored 'not waterfront' is a default-down with no site points behind it): Fort Gibson conservation top 554.00 ft (USACE); lidar water 554.0 ft. Cherokee's east-edge sites CE059 (562.0 ft, 2.4 m above pool, ~13% slope to the water at ~18 m) and CE054 (561.6 ft, 2.3 m, water at ~18 m) sit on a bank with scattered trees and no road between them and the water; CE051 and CE060 are 2.9-3.4 m up with water at ~30 m. All four are 'RV Semi Modern' or 'RV Premium' 30 A, 30-ft sites sold by the night ($27-34). That reads as lakefront on a few named sites under the kayak test (1-2 m is the clean pass; 2.3-2.4 m over a gentle bank is borderline), but RA tags every site 'Near Water - no' and winter imagery can't show the understorey - so not upgraded here. Seminole's west row is 8-9 m above pool under canopy (not waterfront); Choctaw is inland in woods. Replacement evidence if kept down: 'RA site points + 3DEP + Esri 2026-12-04: Cherokee east row CE054/CE059 2.3-2.4 m above the 554-ft pool, water at ~18 m over a scattered-tree bank (lead); Seminole 8+ m up under canopy; Choctaw inland'.",
+  "PHONE: '' -> 918-772-2545 (TravelOK 'Park Office').",
+  "FEES (info): stored nightly_high 27 was the base only; the dearest RV night is $39 (full hookups), Saturday $41.",
+  "SEASON (info): stored year_round (manual) left alone; RA shows every RV site 'Open through Tue Nov 30 2027' (the release horizon), consistent with year-round.",
+  "SCOPE (info): RA parkId 1260011 also carries the Sequoyah Bay State Park loops (entry 6606) - not counted here."
+ ]
+}
