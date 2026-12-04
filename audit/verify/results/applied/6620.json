@@ -1,0 +1,44 @@
+{
+ "id": 6620,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.okmulgeeonline.com/257/Okmulgee-Dripping-Springs-Lake-Recreatio (City of Okmulgee page; plain curl gets a Cloudflare 403, read in the headless browser with a full desktop Chrome UA, 2026-12-04): 'Dripping Springs Lake was constructed in 1975 by the City of Okmulgee ... It spreads 1,150 acres'; 'Dripping Springs Lake is a fishing only lake, no water sports allowed'; 'We offer 123 semi-modern RV sites and 72 primitive tent sites along Okmulgee and Dripping Springs Lake. We have several campgrounds to choose from ... We do not accept campsite reservations. All camping is first-come, first-serve. The campgrounds offer restroom/shower facilities, playgrounds, swimming areas'; 'The General Store/Park Office is located at the lake'; 'Phone: 918-756-5971'",
+  "https://www.okmulgeeonline.com/Faq.aspx?QID=67 (City FAQ; Cloudflare 403 to curl AND the headless browser on 2026-12-04, not retried; read from the repo capture audit/price_research/local_browser_2026-10-16/browser.jsonl, read 2026-10-16): 'How much are the camping fees? RV sites with electric and water $24 / Tent sites $15 (per tent) / Senior discount $2 off / Disability discount $2 off / Group RV at Clovis Point $22 / Red Oak ADA site $27'",
+  "Google Maps panel (gm.py, 2026-12-04): 'Clovis Point' 4.6 (16), point 35.56389,-96.10484, no phone or website on the listing",
+  "Esri World_Imagery 35.5644,-96.1043 (900 m), 35.5642,-96.1068 (320 m), 35.5636,-96.1080 (220 m), 2026-12-04: the camping loops lie on a wooded point of Dripping Springs Lake ~250 m west of the stored pin; unnumbered pads under oak canopy, a few campers; a tree fringe along the north shore; a gravel turnaround and fishing pier at the south-west tip with an open sand/grass margin; an open field with RVs beside the entrance road east of the point",
+  "USGS 3DEP via epqs.nationalmap.gov (2026-12-04): lake surface 223.7 m (two points); shore edge 223.9-224.6 m; pads/campers on the point 227.3-228.0 m (north camper 35.56471,-96.10715 228.0 m; west camper 35.56407,-96.10743 227.8 m; SW turnaround 35.56334,-96.10810 227.3 m); bank 20 m north of the north camper 226.2 m",
+  "campgrounds_audit.json waterfront_evidence (stored): 'satellite at 35.564,-96.107: RV pads on a wooded point with sites at the shoreline (open sandy-beach aprons, top-center camper near water, boat ramp) within a pad-depth of Dripping Springs Lake'",
+  "trips.campground_references(6620) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "none",
+    "fcfs": "always"
+   },
+   "source": "https://www.okmulgeeonline.com/257/Okmulgee-Dripping-Springs-Lake-Recreatio ('We do not accept campsite reservations. All camping is first-come, first-serve.'), headless browser 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 24,
+    "nightly_high": 24,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "RV sites with electric and water $24 a night ($2 off for seniors or with a disability); group RV at Clovis Point $22; tents $15 each."
+   },
+   "source": "https://www.okmulgeeonline.com/Faq.aspx?QID=67 (City of Okmulgee FAQ, read 2026-10-16 from audit/price_research/local_browser_2026-10-16/browser.jsonl; Cloudflare-blocked 2026-12-04)",
+   "method": "manual"
+  }
+ },
+ "note": "One of several first-come campgrounds in the City of Okmulgee's Okmulgee & Dripping Springs Lake Recreation Area, on a wooded point of Dripping Springs Lake (a fishing-only lake, no water sports) with a fishing pier at its tip. --Claude",
+ "summary": "City page (browser; curl 403): 123 semi-modern RV sites + 72 tent sites across the two lakes' campgrounds, all first-come, no reservations; office 918-756-5971. FAQ (Oct 2026 capture): RV E/W $24, group RV at Clovis Point $22. Google 4.6 (16). WATERFRONT: stored lakefront rests on satellite only; pads are unnumbered, mostly under canopy and 3.6-4.3 m above the lake -> downgrade lead to lakeview. Note's '76 sites with Garyito Point' contradicted.",
+ "flags": [
+  "WATERFRONT DOWNGRADE LEAD (stored 'lakefront', not --AWH): the stored evidence is a satellite look only. Dripping Springs Lake has no published pool level found (OWRB lake pages no longer load; city lake with a spillway) - the lidar water surface 223.7 m was used, and the imagery water edge matches it (shore points 223.9-224.6 m). The camp pads are unnumbered first-come spots under oak canopy on the point, 3.6-4.3 m above the water (227.3-228.0 m): the north-shore campers (e.g. 35.56471,-96.10715) are ~25 m from the water behind a tree fringe, the west ones (35.56407,-96.10743) ~35-45 m back under canopy; the only open shore is the south-west tip, where the gravel turnaround and fishing pier (day use) sit between the nearest pads (35.56334,-96.10810, 3.6 m up, ~27 m) and the water. No site numbers exist to name, the open-ground test fails along the tree fringe, and 4 m above the water is over the kayak-test band. A view of the lake from the point is clear -> lakeview. Replacement evidence: 'Unnumbered FCFS pads on a wooded point of Dripping Springs Lake sit 25-45 m from the water, 3.6-4.3 m above it (3DEP pads 227.3-228.0 m vs lake 223.7 m), behind a shoreline tree fringe; the only open shore is the day-use fishing-pier turnaround at the tip; open views of the lake -> lakeview (2026-12-04)'.",
+  "NOTE CORRECTED: the stored note's 'One of two RV camps (with Garyito Point) totaling 76 semi-modern electric/water RV sites' is contradicted by the city page ('123 semi-modern RV sites and 72 primitive tent sites ... several campgrounds'); Clovis Point's own site count is not published, so sites.count stays unknown. Hookups: 'RV sites with electric and water' (FAQ) - water stays true; amperage not published, so electric left unset.",
+  "PIN: stored 35.56440,-96.10434 is at the entrance-road junction beside an open field with RVs (possibly the 'Group RV at Clovis Point' area - not confirmed), ~240 m east of the point's camping loops (centroid ~35.5643,-96.1070). Under the 250 m bar; reviewer may move it onto the point.",
+  "WEBSITE: the stored okmulgeeonline.com link is live behind Cloudflare (bot wall, not dead) - give it as https://www.okmulgeeonline.com/257/Okmulgee-Dripping-Springs-Lake-Recreatio (stored is http). The second line (travelok.com listing) is a tourism directory - can stay as secondary. PHONE 918-756-5971 (park office) confirmed. OWNERSHIP local (City of Okmulgee) confirmed.",
+  "Season not stated on the city page (left unset). Facilities: the city page says 'The campgrounds offer restroom/shower facilities' for the area as a whole - not written for Clovis Point specifically."
+ ]
+}

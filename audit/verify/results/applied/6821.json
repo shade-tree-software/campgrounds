@@ -1,0 +1,87 @@
+{
+ "id": 6821,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://campclearviewrv.com/ (operator home page; plain curl answers Mod_Security 406, read in the headless browser with a full desktop Chrome UA, 2026-12-04): 'Welcome to Camp Clearview! Open year-round, Clearview is a full-service RV & tent camping facility. We host family reunions, weddings, receptions, church camps & business conferences'; 'Telephone: 580.227.0943'; 'Location: 3809 S. Highway 132 Enid, OK 73703'",
+  "https://campclearviewrv.com/rates.html (operator rates page, headless browser, 2026-12-04; undated): 'Please excuse our incomplete page as we are reviewing our rates and will apply updates ASAP. In the meantime, please feel free to contact us directly at 580.378.2267'; 'We have ten full RV hookups available. They are available by the night, week or month. Nightly @ $ 48 Weekly @ $ 230 Monthly @ $ 550'; 'Passport America Nightly Rate @ $24 / night (This special rate is for one night only and cannot be combined with other rates...)'; 'Tent Camping (per 2 people) @ $15 / night'",
+  "https://campclearviewrv.com/amenities.html (headless browser, 2026-12-04): 'Pull-Thrus Full Hookups Back-Ins Big Rigs Tents 50 Amp Service WiFi Access Restrooms Showers Pets Welcome Water Picnic Tables Grills Washer & Dryer Sewer Credit Cards Chapel Fire Rings Ice Machine Storm Shelter'",
+  "https://campclearviewrv.com/aboutus.html (headless browser, 2026-12-04): 'On 53 acres of land donated to Christian Union Church by Ellis Cowan in 1998 ... our campgrounds'; https://campclearviewrv.com/contact.html: 'Telephone: 580.227.0943'; parkmap.html: 'give us a call at 580.378.2267'",
+  "Google Maps panel (gm.py, headless browser under the lock, 2026-12-04): 'Camp Clearview RV Park' 4.4 (33), 3809 OK-132, Enid, OK 73703, +1 580-227-0943, point 36.35539,-98.02781; review tags 'small rv park', 'quiet setting', 'country setting' (Google showed only a limited review view; no review text loaded)",
+  "Esri World_Imagery 36.3550,-98.0304 (900 m) and 36.3554,-98.0278 (300 m), 2026-12-04: a gravel RV row of ~10 pads (about 8 RVs present) west of the camp drive, lodge/chapel buildings to the north; the stored pin 36.35462,-98.03294 is on the OK-132 / section-road junction in open pasture, ~450 m west-south-west of the RV row; no water near the pads",
+  "trips.campground_references(6821) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 48,
+    "nightly_high": 48,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Full hookups $48 a night, $230 a week, $550 a month; tents $15 for two. The operator's rates page says its rates are under review."
+   },
+   "source": "https://campclearviewrv.com/rates.html (operator rates page, headless browser, read 2026-12-04; undated, 'we are reviewing our rates')",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {
+    "passport_america": true
+   },
+   "source": "https://campclearviewrv.com/rates.html ('Passport America Nightly Rate @ $24 / night (This special rate is for one night only ...)')",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://campclearviewrv.com/amenities.html ('Full Hookups', '50 Amp Service', 'Water', 'Sewer'), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 10,
+    "max_rig_ft": null,
+    "pull_through": true
+   },
+   "source": "https://campclearviewrv.com/rates.html ('We have ten full RV hookups') + amenities.html ('Pull-Thrus', 'Big Rigs'; no length given - the derived 45 ft is not on any operator page)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "laundry": true,
+    "wifi": true
+   },
+   "source": "https://campclearviewrv.com/amenities.html ('Restrooms', 'Showers', 'Washer & Dryer', 'WiFi Access'), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "https://campclearviewrv.com/ ('Open year-round, Clearview is a full-service RV & tent camping facility')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "phone"
+   },
+   "source": "https://campclearviewrv.com/rates.html + contact.html (call or email; no online booking)",
+   "method": "manual"
+  }
+ },
+ "note": "Church-run camp on 53 acres south of Enid off Hwy 132, with ten full-hookup RV sites beside a chapel, lodge and pavilion that host reunions, weddings and church camps; tent sites and a covered-wagon bunkhouse too. --Claude",
+ "summary": "Operator site (headless browser; curl gets Mod_Security 406): 10 full-hookup 50-A sites by night/week/month at $48 (undated page 'reviewing our rates'), Passport America $24, tents $15; open year-round; showers, restrooms, laundry, Wi-Fi. Run by the Christian Union Church as a camp/event ground. Google 4.4 (33). Passes the gate at $48. Pin ~450 m off (on the highway junction). Max rig 45 ft cleared (no source).",
+ "flags": [
+  "PRICE GATE (private): base $48/night full hookup (operator rates page, live 2026-12-04 but undated and marked 'we are reviewing our rates and will apply updates ASAP') - under US$50, narrowly. Passport America $24 one night. Not a Good Sam Park; nearest gateway not needed. Google 4.4 (33); RV Life 5*/$$. Not stayed at by the family. Presence: working operator site + phone + Google listing. Because the rate is undated and under review, a reviewer may want a call to confirm.",
+  "LONG-STAY TESTS: (1) single nights sold ('available by the night, week or month'); (2) nightly rate posted - passes; (3) no wording discouraging nightly guests; (4) nightly share unmeasurable (phone/email booking only; imagery shows ~8 RVs on the ~10-pad row, no review text loaded); (5) no lots or memberships sold. Monthly $550 is offered. Not a workforce park on the pages read. Reads as a small church camp that also sells RV nights - keep.",
+  "OWNERSHIP: the about page says the land was 'donated to Christian Union Church' and the campgrounds are its members' work - a church-run camp, so `private` stands (non-profit operator).",
+  "PIN ~450 m OFF: stored 36.35462,-98.03294 sits on the OK-132 / section-road junction in pasture. Move to the RV row 36.3555,-98.0280 (imagery; Google point 36.35539,-98.02781).",
+  "PHONE: stored 833-378-2267 is on no operator page -> 580-227-0943 (home + contact pages and Google). The rates and park-map pages give a second number, 580-378-2267. WEBSITE https://campclearviewrv.com/ confirmed (it refuses plain curl with Mod_Security 406 - a bot wall, not dead).",
+  "inclusion_evidence says 'nightly ~$30'; the operator page says $48 - replacement text: 'Operator site campclearviewrv.com (read 2026-12-04): ten full-hookup 50-A RV sites by the night ($48), week or month, open year-round, church-run camp -> real transient RV park.'",
+  "WATERFRONT: not waterfront confirmed - no water near the RV row (a wooded creek bend lies ~250 m north-west across fields)."
+ ]
+}

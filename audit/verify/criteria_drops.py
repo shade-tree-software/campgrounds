@@ -1054,6 +1054,8 @@ DROPS = {
     6797: ("2026-12-04", "no live web presence (private)", "p3-862, 2026-12-04: website domain NXDOMAIN; Wayback only spam since 2024, last real page 2019 ($35/$125/$350); no Google listing under its name or address, aggregators only. No stays."),
     6819: ("2026-12-04", "no live presence or price (private)", "p3-862, 2026-12-04: website 'Squarespace - Website Expired'; RezStream link 'We are not taking online reservations at this time'; no rate posted; Google 22 reviews. No stays."),
     6796: ("2026-12-04", "no live web presence (private)", "p3-862, 2026-12-04: Cedar Creek RV Park (Kingfisher) has only a Facebook page and a Google listing (4.9 / 16 reviews, under the 25 presence floor); no website, booking engine or posted rate. No stays."),
+    6764: ("2026-12-04", "mostly long-term, on the fence (private)", "p3-863, 2026-12-04: Horseshoe Acres posts $40 day / $175 week / $500 month (site (c)2026), call-or-text only since online booking ended; a Google review ~6 months old: 'Very quite even though 90% full timers' (~1 in 10 nightly); markets an I-35 stopover but Google 4.6/79 is not the Mountain View exception. No stays."),
+    6809: ("2026-12-04", "no price and no working booking channel (private)", "p3-863, 2026-12-04: Dantzyn RV Park posts no rate anywhere; its Campspot engine 'isn't taking reservations' on every date Dec 2026-Jun 2027; Google 5.0 from 4 reviews; sells 'daily, monthly, and annual bookings'. A private park needs a price AND a presence. No stays."),
 }
 
 if __name__ == "__main__":

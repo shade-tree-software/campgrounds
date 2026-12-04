@@ -8,7 +8,7 @@ PRICE GATE (corrected 2026-12-04): reservation/booking fees are EXCLUDED; only m
 
 ## RESUME HERE
 
-Next id 15903. NEXT: p3-863.
+Next id 15903. NEXT: p3-864.
 
 **Quickest restart** (S = the session scratchpad):
 
@@ -19,3 +19,4 @@ Next id 15903. NEXT: p3-863.
 
 Batches applied:
 - p3-862 (2026-12-04): 6 applied, drops 6787 A to Z (own-ground ATV + horse stalls) + 6784 Arbuckle Bluegrass (closed) + 6797 Beaver's Run + 6819 Bird Hollow + 6796 Cedar Creek Kingfisher (presence); 6657 -> lakefront (4 named sites); 6649 -> lakeview; pins 6737/6657/6649; phones 6657/6649; website 6734; lead 1.
+- p3-863 (2026-12-04): 9 applied, drops 6764 Horseshoe Acres (90% full-timers) + 6809 Dantzyn (no rate, engine off); 6620 -> lakeview; 6767 -> not waterfront; pin 6821; phones x5; websites 6772/6685/6620; renames Cool Breeze RV Resort, RV Park at WinStar.
