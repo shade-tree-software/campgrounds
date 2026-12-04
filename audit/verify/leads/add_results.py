@@ -50,12 +50,16 @@ names = {}
 for e in cg:
     names.setdefault(norm(e['name']), []).append(e['id'])
 pins = [(pt(e['location']), e['id']) for e in cg if e.get('location')]
-done = {v['name'] for v in map(json.loads, open(os.path.join(HERE, 'verdicts.jsonl')))}
+verdicts = [json.loads(l) for l in open(os.path.join(HERE, 'verdicts.jsonl'))]
+done = {v['name'] for v in verdicts}
+# a result marked "supersedes_skip" re-opens a name whose earlier verdict was a mistaken skip
+# (e.g. the 2026-12-04 booking-fee re-vet); once it has an add verdict the name is closed again
+added = {v['name'] for v in verdicts if v.get('decision') == 'add'}
 
 adds, skips = [], []
 for p in sorted(glob.glob(os.path.join(HERE, 'results', '*.json'))):
     r = json.load(open(p))
-    if r['name'] in done:
+    if r['name'] in done and not (r.get('supersedes_skip') and r['name'] not in added):
         continue
     if r['decision'] != 'add':
         skips.append({k: r.get(k) for k in ('name', 'state', 'decision', 'kind_of_no', 'why')} | {'decided': TODAY})
