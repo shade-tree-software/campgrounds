@@ -1,0 +1,55 @@
+{
+ "id": 14808,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.yellowrose-rvpark.com/ (operator site hosted by RoverPass, plain curl, read 2026-12-03; footer 'Copyright 2026'): '271 I-45 Frontage Rd, Leona, Texas, 75850'; 'All pull through sites, 50 & 30 amp, gravel sites only'; Amenities list: '100 Amps, 30 Amps, 50 Amps ... Community Restrooms, Community Showers ... Fishing, Laundry Facilities ... Military Discount, Pet Friendly ... Pull-Thru RV Sites, Trash Service ... WiFi'; Rules: 'RVs 15 years or older must be approved by Park management'; 'No tent camping or sleeping in vehicles outside of the RV. No sub-leasing is allowed.'; 'No refunds once payment is processed.'; contact '+1(903) 279-6273'",
+  "https://www.yellowrose-rvpark.com/rates (read 2026-12-03): 'RV Sites ... Pull Through ... Daily $50 / Weekly $250 / Monthly $500'; monthly $500 every month",
+  "RoverPass booking engine https://www.roverpass.com/c/yellow-rose-rv-park-madisonville-tx/booking/ (plain-HTTP GraphQL via a scratch copy of audit/private_gap_browser/roverpass_api.py, read 2026-12-03): isBookable true, systemType CRS (claimed, own inventory), advancedMonths 24, cancellation 'Flexible: 100% refund until 3 days prior to check-in. 50% percent refund 1 day prior'; check-in 12pm-8pm, check-out 11am, 'If checking in late, please call front office'; one rate 'Pull Through' $50.00 a night with minNightsRequired 1 on 2026-12-05, 12-08, 12-12, 2027-01-26, 01-30, 06-08, 06-12; amenities amps_20/30/50, water_hookups, sewer_hookups, pull_through, wifi; maxLength 50 ft on every site; RV sites open for one night: 33 (Sat 2026-12-05), 43 (Tue 2026-12-08), 45 (Sat 2026-12-12), 75 on every 2027 date; open sites on 2026-12-08 numbered 2-81; cart 1 night 2026-12-08, 2 adults: site $50.00, no park fee (RoverPass platform fee $3.50 + processing $1.75, tax $0); 2 nights $100.00",
+  "audit/price_research/gateways.py 31.0965,-95.9642 (2026-12-03): 'none within 40 km; nearest: Houston 159 km; Austin 193 km; Dallas 203 km'",
+  "Google Maps panel (headless browser under the lock, 2026-12-03): Yellow Rose RV Park 4.0 (136), 271 I-45, Madisonville, TX 77864, +1 903-279-6273, point 31.096548,-95.9642105, website yellowrose-rvpark.com",
+  "Google Maps reviews (headless browser under the lock, full Chrome UA, 2026-12-03; 'Most relevant' order, 5 read): '4 months ago: We were full timers but stayed for only 2 months. The manager dude barely mows ... it is not well kept at all. Pond has good fish tho'; '5 years ago: Not fancy, but relaxing and quiet ... Many people live there long term'; 'a year ago: Yikes! The bathroom is as pictured. It is male/female. The numbers on the sites are VERY hard to read'; '2 years ago: This is a great place to stop for the night. It's very basic ... basic full hookup, pull through rv spot for $50 a night'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 50, "nightly_high": 50, "currency": "USD", "checked": "2026",
+              "note": "Pull-through full-hookup sites $50 a night (the same rate on every date checked, December 2026 to June 2027), $250 a week, $500 a month."},
+   "source": "https://www.yellowrose-rvpark.com/rates + RoverPass booking engine (cart 2026-12-08, read 2026-12-03)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.yellowrose-rvpark.com/ ('All pull through sites, 50 & 30 amp') + RoverPass rate amenities (amps_50, water_hookups, sewer_hookups)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 75, "max_rig_ft": 50, "pull_through": true},
+   "source": "RoverPass booking engine (75 RV sites open on every 2027 date checked; maxLength 50 ft on each site) + https://www.yellowrose-rvpark.com/ ('All pull through sites')",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "wifi": true},
+   "source": "https://www.yellowrose-rvpark.com/ (Amenities: 'Community Showers', 'Laundry Facilities', 'WiFi')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "roverpass", "url": "https://www.roverpass.com/c/yellow-rose-rv-park-madisonville-tx/booking/", "window_opens_days": 730,
+              "note": "Check-in noon to 8 pm; call the office if arriving later. RVs 15 years or older must be approved by management. The engine's policy refunds in full up to 3 days out and half up to 1 day out, though the park's rules page says no refunds once paid."},
+   "source": "RoverPass booking engine (isBookable, advancedMonths 24, check-in rules, cancellation policy; read 2026-12-03) + https://www.yellowrose-rvpark.com/ rules",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"military": true},
+   "source": "https://www.yellowrose-rvpark.com/ (Amenities: 'Military Discount')",
+   "method": "manual"
+  }
+ },
+ "note": "Plain RV park on the I-45 frontage road at Leona, north of Madisonville: gravel pull-through sites, a fishing pond, community restrooms with showers, and laundry. Many sites hold long-term guests. Reviews report patchy upkeep (unmown grass, hard-to-read site numbers). --Claude",
+ "summary": "Operator site + RoverPass engine: $50/night pull-through full hookups (same on every date Dec 2026-Jun 2027; $250/week, $500/month), 1-night minimum, no park fees; 75 sites, 50 ft, 50 amp; Google 4.0 (136); no gateway (Houston 159 km); passes the gate at exactly $50 and the long-stay tests (33-45 of 75 sites open for one night in December) but borderline on reviews - REVIEWER DROP CANDIDATE (narrow pass + mediocre reviews).",
+ "flags": [
+  "PRICE GATE (private): base $50.00 a night before tax/platform fees (operator rates page 'Daily $50' and RoverPass cart 2026-12-08: site $50.00, no park fee; RoverPass platform $3.50 + processing $1.75 are the platform's). Exactly at the US$50 line, so not over it. One rate on every date read (Dec 2026, Jan 2027, Jun 2027). Not a Good Sam Park (stored false, directory); operator lists a 'Military Discount' (amount not given - not a membership discount). No gateway within 40 km (Houston 159 km). Not stayed at by the family (trips.campground_references(14808) = []).",
+  "REVIEWER DROP CANDIDATE (borderline, not automatic): passes the price gate only at the line and Google is 4.0 from 136 reviews (not under 4.0, so no automatic drop). Recent reviews read: '4 months ago: We were full timers but stayed for only 2 months. The manager dude barely mows, grass would be as tall as my toddler ... it is not well kept at all'; 'a year ago: Yikes! The bathroom is as pictured. It is male/female. The numbers on the sites are VERY hard to read'; against '2 years ago: This is a great place to stop for the night. It's very basic ... pull through rv spot for $50 a night'. Under the 'passes only narrowly with reviews under ~4.5' rule this is the reviewer's call; I read it as borderline. Note now carries the upkeep caveat. RV Life: no rating stored.",
+  "LONG-STAY TESTS: (1) nightly sites sold - yes, RoverPass sells one night (minNightsRequired 1); (2) posted nightly rate - yes, $50 daily on the operator site and engine; (3) no wording discouraging nightly guests, no approval rule for short stays (only 'RVs 15 years or older must be approved'); (4) nightly share - 33 (Sat 12-05), 43 (Tue 12-08) and 45 (Sat 12-12) of 75 RV sites open for a single night, so well over 1 in 10; (5) no lots or memberships sold, no sub-leasing. Reviews: 'Many people live there long term' (5 years ago) and full-timers staying months. No age rule; no seasonal closure (bookable every date read). Keep on the long-stay tests; note says many sites hold long-term guests.",
+  "NOTE: stored 'weekly $200 (2026)' was wrong (rates page now $250 weekly) and is a fee fact - removed.",
+  "WEBSITE http://www.yellowrose-rvpark.com/ answers (redirects to https; RoverPass-hosted operator site, claimed listing) - suggest the https form; PHONE 903-279-6273 confirmed (site, engine, Google). The operator gives the address as Leona, TX 75850; Google as Madisonville 77864. Pin 31.0965,-95.9642 matches the Google point (31.096548,-95.964211) - no move. Not waterfront kept (the 'fishing' is a small pond)."
+ ]
+}

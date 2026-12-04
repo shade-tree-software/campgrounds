@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15851. NEXT: p3-861.
+Next id 15851. NEXT: p3-862.
 
 **SESSION STOP 2026-12-03** (AWH: "pause after this batch, save everything so a new session knows where to pick up, push, and deploy"). Queue p3-779..837 applied, all committed, pushed and deployed. About 257 TX entries are still unverified, then TX leads 1-30 (audit/verify/leads/tx_leads.txt, run each via kit/tx/lead_build.sh + lead_apply.sh as kit/ut/RESUME_UT.md "HOW TO RUN A LEAD" says), then OK, AR, then every remaining state. ONE verifier at a time (AWH 2026-12-02: TX parallel exception ended).
 
@@ -127,3 +127,4 @@ Batches applied:
 - p3-858 (2026-12-03): 8 applied, drops 7303 Rough Creek (day use) + 7302 Rosie Jones + 7300 Robert Lee (ruling 4); 14771 not->riverview; pin 13566; phones x3; websites x2; leads 40-41.
 - p3-859 (2026-12-03): 8 applied, drops 14751 San Ygnacio (workforce) + 7084 Shaffer Bend (LCRA tent-only) + 7311 Silverton (ruling 4); pin 7308; phone 7307; websites x4.
 - p3-860 (2026-12-03): 6 applied, drops 14803 Oasis + 14815 Scuba Ranch + 7319 Tinkle + 14760 Town and Country + 7088 Turkey Bend (LCRA tent-only); 7320 -> state; phones x3; websites x2.
+- p3-861 (2026-12-03): 3 applied, drop 14808 Yellow Rose ($50, Google 4.0); 7334 lakefront->lakeview; phone 7339.

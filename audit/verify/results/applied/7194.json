@@ -1,0 +1,57 @@
+{
+ "id": 7194,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233127 (read 2026-12-03): 'WINKLER PARK'; Overview 'a small, primitive campground on the northern shore of Belton Lake ... does not have electricity, but does have water hookups at each site, paved back-in sites, and a central water bourne restroom with flush toilets, sinks, and showers. There are 14 sites available for RVs and tents and a day use area.'; 'This park is seasonal, and will close Nov 1st - February 28th.'; Natural Features 'tucked into the mouth of the Leon River. All sites are lakefront and provide a view of the water/lake. Though the campsites themselves are not shaded'; notices: check-in at the White Flint Park gatehouse ('located directly before Winkler Park at 10718 White Flint Park Road, Moody'), 'NO CASH/CHECK PAYMENTS ACCEPTED, Credit Card Only', 'Check-in time is 3 p.m. and check-out time is prior to 2 p.m.', 'Winkler Park is open seasonally, closing from Nov 1 - March 1 and is a PRIMITIVE park, offering only water hookups at campsites', '2 car per-site rule', 'White Flint Park offers a dump station free of charge for visitors with reservations at Winkler Park'; rules maxStay 14 nights 'Rolling 30 Days', maxConsecutiveStay 14; contact '(254) 742-3050'; amenities incl. Flush Toilets, Showers, Water Hookups, Water Spigot",
+  "rec.gov catalog (catx.py 233127, 2026-12-03): 14 sites, all STANDARD NONELECTRIC, equipment Caravan/Camper Van, Pickup Camper, Pop up, RV, Tent, Trailer; Max Vehicle Length 40-75 ft (004 = 40, 010 = 45, the rest 50-75); every site Back-in, Paved, Water Hookup Y, 'Proximity to Water: Lakefront'; no electricity or sewer attribute",
+  "https://www.recreation.gov/api/camps/campgrounds/233127/rates (2026-12-03): Peak Season 2026-03-01..2026-10-31 and 2027-03-01..2027-10-31 STANDARD NONELECTRIC $20",
+  "https://www.recreation.gov/api/camps/campgrounds/233127/campsites (2026-12-03): per-site points 001-014, centroid 31.25072,-97.47204",
+  "https://www.swf-wc.usace.army.mil/belton/Recreation/Parks/Corpsparks.shtml (read 2026-12-03): 'Winkler Park is open seasonally from March 1 through October 31. Go to www.recreation.gov to make a reservation. Winkler Park consists of 14 non-electric campsites with asphalt parking pads and potable water service. A waterborne restroom with showers is available within the park.'",
+  "https://www.swf-wc.usace.army.mil/belton/ (status table, read 2026-12-03): 'WINKLER SEASONAL CLOSURE ... Winkler will re-open March 1, 2027.'",
+  "https://www.waterdatafortexas.org/reservoirs/individual/belton (2026-12-03): 94.9% full; 'Conservation pool elevation 594.00' ft NGVD29 (181.05 m)",
+  "Esri World_Imagery 2026-12-03 (200 m half-width at 31.2508,-97.4720) with the rec.gov points: sites 001-011 on open lawn on the lake side of the loop road, pads pointing at the lake, open grass to the shore (a single tree by 005); 012-014 on the inland side of the loop",
+  "USGS 3DEP (EPQS) 2026-12-03, transects NE (40 deg) from each pad: 001 184.2 m -> 180.3 m at 20 m; 002 183.1 -> 181.0 at 30 m; 003 184.1 -> 181.0 at 30 m; 006 183.8 -> 181.1 at 30 m; 009 183.1 -> 181.6 at 30 m, 179.9 at 40 m; 010 183.6 -> 180.8 at 30 m; 011 183.8 -> 181.8 at 20 m, 180.3 at 30 m; lidar water 179.5 m"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 14, "max_rig_ft": 75, "pull_through": false},
+   "source": "rec.gov catalog 233127 (14 sites, Max Vehicle Length 40-75 ft, all Back-in) + https://www.swf-wc.usace.army.mil/belton/Recreation/Parks/Corpsparks.shtml ('14 non-electric campsites')",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": true, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233127 ('does not have electricity, but does have water hookups at each site'; 'offering only water hookups at campsites') + catalog (STANDARD NONELECTRIC x14, Water Hookup Y)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "potable_water": true, "dump": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233127 ('water bourne restrooms with sinks, showers, and flush toilets'; amenity 'Water Spigot'; dump notice: 'White Flint Park offers a dump station free of charge for visitors with reservations at Winkler Park') + USACE Belton parks page ('potable water service', 'waterborne restroom with showers')",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "03-01", "closes": "10-31"},
+   "source": "https://www.swf-wc.usace.army.mil/belton/Recreation/Parks/Corpsparks.shtml ('Winkler Park is open seasonally from March 1 through October 31') + rec.gov ('will close Nov 1st - February 28th')",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026",
+              "note": "Water-only sites $20 a night (2026 and 2027 seasons). Two vehicles per site; extra vehicles buy day-use passes and park in overflow areas."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233127/rates (Peak Season 2026 and 2027, read 2026-12-03) + facility notice ('2 car per-site rule')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14,
+              "note": "Corps limit: 14 nights in any 30 days at Belton Lake. Check in at the White Flint Park gatehouse just before the park (attendant Thu-Sun afternoons in summer, Fri-Sat in October; otherwise the on-site volunteers check you in). Card payments only; check-in 3 pm, check-out 2 pm."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233127 (rules maxStay 14 'Rolling 30 Days'; notices) + USACE Belton parks page ('Go to www.recreation.gov to make a reservation')",
+   "method": "manual"
+  }
+ },
+ "note": "Small primitive USACE park on the north shore of Belton Lake at the mouth of the Leon River, beside the White Flint Wildlife Management Area. Paved back-in sites on open, unshaded lawn, each with a covered picnic table, grill and fire ring; sites 001-011 front the lake, 012-014 sit on the inland side of the loop. White Flint Park next door has the dump station, free to Winkler campers. --Claude",
+ "summary": "rec.gov + USACE confirm 14 water-only paved back-in sites (40-75 ft), $20 (2026/2027), showers/flush toilets, Mar 1-Oct 31 (now in seasonal closure, reopens 2027-03-01), 14-night limit; dump is at White Flint next door (dump false); lakefront CONFIRMED on sites 001-011 (full-pool line 16-33 m from the pads over open lawn, pads 2-3 m up on a gentle slope).",
+ "flags": [
+  "WATERFRONT 'lakefront' CONFIRMED: Belton conservation pool 594 ft NGVD29 = 181.05 m (waterdatafortexas.org; lake 94.9% full 2026-12-03). 3DEP puts pads 001-011 at 183.1-184.2 m with the 181.05 m line 16-33 m out over open, mown lawn (001 ~16 m, 011 ~24 m, 010 ~28 m, 002/003/006 ~30 m, 009 ~33 m) - 2-3 m of fall over 16-33 m (roughly 6-11 degrees), gentle enough for the kayak test; no road or day use between the pads and the shore (the loop road runs behind them). Sites 001-011 are sold by the night on rec.gov (all 'Lakefront'-tagged; 004 posts 40 ft, 010 45 ft, the rest 50-75 ft). 012-014 sit on the inland side of the loop. Evidence line: 'rec.gov 233127 + 3DEP 2026-12-03: pads 001-011 at 183-184 m, conservation pool 594 ft (181.05 m) 16-33 m away over open lawn with no road between; nightly sites -> lakefront.'",
+  "STATUS: USACE Belton status table 'WINKLER SEASONAL CLOSURE ... Winkler will re-open March 1, 2027' - the ordinary winter season, no status written.",
+  "PHONE: stored 254-742-3050 (Belton Lake Office; rec.gov 'For facility specific information, please call (254) 742-3050') kept. rec.gov's facility_phone field shows 254-986-1579, not explained on any page read - not suggested. WEBSITE: both stored links answer (rec.gov 233127; USACE Belton Corps parks page).",
+  "Pin 31.2515,-97.4723 is ~90 m from the centroid of the rec.gov site points (31.25072,-97.47204) - no move. Ownership federal (USACE Fort Worth District) confirmed; no concessionaire."
+ ]
+}
