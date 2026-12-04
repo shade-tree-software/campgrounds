@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15857. NEXT: TX lead 1.
+Next id 15858. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -139,3 +139,4 @@ Batches applied:
 - TX lead 9 (2026-12-03): westwood-too-weatherford SKIP (reviewer call, reversible) - shared operator page's $45 daily rate not tied to this park, full on imagery, residents' reviews; sister 7912 kept. Next id 15855.
 - TX lead 10 (2026-12-03): atlanta-sp-split ADD 15855 Wilkins Creek + White Oak Ridge (36 sites, one entry - reversible to two; lakeview on White Oak site 53; WOR back-ins 24-26 ft); parent 7010 renamed (Knights Bluff), sites 58 -> 22, dump removed (it is at Wilkins Creek). Next id 15856.
 - TX lead 11 (2026-12-03): galveston-island-sp-split ADD 15856 Bay Side (own entrance ~2.5 km; 20 W/E 45-ft + 10 water-only <=18 ft; $20; coastal shore - West Bay 70-95 m over marsh); parent 7039 renamed (Beachside), sites 102 -> 68 (premium was 8 sites, not 12), dump added. Next id 15857.
+- TX lead 12 (2026-12-03): goose-island-sp-split ADD 15857 Wooded Area (57 sites incl. 7 full-hookup, $20-30, coastal inland; split borderline on distance 0.7-1.5 km, reversible); parent 7042 renamed (Bayfront), sites 123 -> 40, sewer removed, fees 25, fcfs dropped, dump added (park road). Next id 15858.
