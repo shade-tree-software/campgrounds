@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15887. NEXT: TX lead 1.
+Next id 15888. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -176,3 +176,4 @@ Batches applied:
 - TX lead 46 part 1 (2026-12-04): patriot-rv-parks-chain SKIP Waco NE ($70), Austin North (30-night minimum, Google 3.8/98), Bertram + Bertram South ($50 + $7 Campspot fee + 3.5% = $58.75, otherwise pass), Burnet (30-night min, $60). Lead 51 Cedar Bend RV / BATL. Next id 15886.
 - TX lead 46 part 2 (2026-12-04): SKIP Cuero, Fairfield, Gonzales, Luling ($50 + $7 Campspot fee + 3.5% = $58.75; pages post $60; Luling also RV Life 3.5/92) and Lake Fork ($60 base). Next id 15886.
 - TX lead 46 part 3 (2026-12-04): ADD 15886 Patriot RV San Antonio SW ($58.75 online, San Antonio gateway 28 km; 38-86% sold by the night; Google 4.7/102; leans-long-stay caveat); SKIP Seguin ($60, 0 sites online), Sinton, Victoria ($58.75). Lead 52 Patriot leftovers + Hitching Post Sinton. TX leads 1-46 DONE; next lead 47. Next id 15887.
+- TX lead 47 (2026-12-04): magnolia-beach-parks ADD 15887 Sunrise on Mag ($40-65 on its claimed Dyrt listing, 6 sites, Google 4.7/36; coastal shore, bay 30-35 m past road + rock wall); SKIP Waterfront RV (no price), Lola & Ethel's (1 of 9 sites nightly, residents - reversible), Ocean Drive (no presence). Next id 15888.
