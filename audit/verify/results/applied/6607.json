@@ -1,0 +1,46 @@
+{
+ "id": 6607,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.travelok.com/state-parks/cherokee-area-at-grand-lake-state-park (plain curl 2026-12-04): 'Reservation Call Center: 918-435-8066 918-435-8727'; 'Visitors have their choice between four campgrounds. The Lakeside Campground features a beach for swimming, 12 RV sites, and15 tent sites that must be reserved online. A playground, group shelter and comfort station. The Grand View Campground features four RV sites with electric service only, 45 tent sites, a group shelter and comfort station. All campsites must be reserved online. The Riverside Campground below the Pensacola Dam features tent sites that must be reserved online. A group shelter and boat ramp which offers access to the river. This campground has pit toilets. In the nearby Grand Cherokee Campground, located below the Pensacola Dam, a comfort station with showers is available. RV sites with full hookups including 50-amp electric must be booked online.'; bald eagles below the dam 'From late October through March'; no alert shown",
+  "https://okstateparks.reserveamerica.com/campgroundDetails.do?contractCode=OK&parkId=1260013 (live, plain curl with a cookie jar, 2026-12-04): 'Status: Open year round.'; loops Grand Cherokee, Grandview, Lakeside, Little Blue, Riverside; '85 site(s) found'",
+  "okstateparks.reserveamerica.com campsitePaging.do + campsiteDetails.do for parkId 1260013 (live, 2026-12-04, all 85 sites): Grand Cherokee 11 RV Site GC003-GC014 (30/50 A, water, sewer, Pull-Through, Max Vehicle Length 50; GIS centroid 36.46504,-95.03533); Lakeside 11 RV Site LS001-LS011 (30 A, water, Pull-Through, 35 ft; centroid 36.47693,-95.02475) + 6 tent; Grandview 4 RV Site GV001-GV004 (30 A, electric only, Pull-Through, 35 ft; centroid 36.48126,-95.01218) + 6 tent; Riverside 26 tent; Little Blue 18 tent; 3 day-use shelters",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl and ok_sites_2026-10-12.json (read 2026-10-12): June 2027 nights GC $37 weekday/$39 Saturday, Lakeside semi-modern $28/$30 and premium $33/$35, Grandview $25/$27; Grand Cherokee sites tagged 'Near Water - no'",
+  "3DEP (USGS EPQS) 2026-12-04, Grand Cherokee -> Grand River transects: GC005 643.0 ft -> 634.7 at 24 m -> 621.8 at 40 m -> river 619.6 at ~56 m; GC009 643.6 -> 626.0 at 24 m -> river 619.6 at ~32 m",
+  "Esri World_Imagery 36.4700,-95.0250 (2.6 km) and 36.4660,-95.0345 (460 m) with the RA GIS site points plotted, 2026-12-04: Grand Cherokee's loop runs along the north-east bank of the Grand River below Pensacola Dam behind a continuous wooded bank strip 30-50 m wide; the stored pin is on the park lawn/woods 295 m north of the loop; Lakeside is on the Grand Lake shore by the Langley marina above the dam; Grandview further north-east",
+  "RA site photos GC007 and GC009 (okstateparks.reserveamerica.com/webphotos/OK/pid1260013/sid1693, sid1695): paved pads in mown oak woods; no water in frame",
+  "trips.campground_references(6607) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260013 site details (Grand Cherokee GC003-GC014 'Electricity Hookup' 30/50, 'Water Hookup' Y, 'Sewer Hookup' Y) + TravelOK 'full hookups including 50-amp electric', read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 82, "max_rig_ft": 50, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260013 (85 sites less 3 day-use shelters: 26 RV sites, all Pull-Through, Max Vehicle Length 50 at Grand Cherokee and 35 elsewhere, plus 56 tent sites), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true},
+   "source": "https://www.travelok.com/state-parks/cherokee-area-at-grand-lake-state-park ('Grand Cherokee Campground ... a comfort station with showers is available'), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://okstateparks.reserveamerica.com/campgroundDetails.do?contractCode=OK&parkId=1260013 ('Status: Open year round.'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Oklahoma State Parks area at Pensacola Dam, Langley, with four campgrounds: Grand Cherokee below the dam (the full-hookup 50-amp pull-throughs and a comfort station with showers, in oak woods above the Grand River), Lakeside on Grand Lake above the dam (water-and-electric sites and a swim beach), Grand View (four electric-only RV sites) and tent-only Riverside. Bald eagles winter below the dam, late October-March. A 9-hole golf course. --Claude",
+ "summary": "TravelOK + live RA parkId 1260013: four campgrounds, 26 RV sites (GC 11 full hookup 50 A/50 ft, Lakeside 11 W/E 30 A, Grandview 4 electric-only) + 56 tent; open year round; stored fees match the Oct cache. Riverview FAILS at Grand Cherokee (pads ~7 m above the river behind a wooded bank, RA 'Near Water - no') -> not waterfront lead. Pin move 295 m. Split lead: Lakeside (1.6 km, on Grand Lake). Phone 918-435-8066 confirmed.",
+ "flags": [
+  "WATERFRONT DOWNGRADE LEAD (default-down): riverview -> not waterfront. The entry's RV sites are Grand Cherokee's (tailwater: judged on the Grand River below Pensacola Dam, ~150 m wide). The pads sit ~7 m above the river (3DEP GC005 643.0 ft, GC009 643.6 ft; river 619.6 ft) behind a continuous wooded bank strip, the water 32-56 m away down a steep bank; RA tags every GC site 'Near Water - no' and its site photos show no water. A view through the bank trees in leaf-off months is only a geometry guess, so default down. The stored evidence describes Riverside's open clearings, which are now tent-only. (If the reviewer judges the leaf-off sightline enough, riverview is the most it could be.)",
+  "PIN MOVE: stored 36.46764,-95.03444 sits on the park lawn/woods 295 m north of the Grand Cherokee loop -> 36.46504,-95.03533 (RA GIS centroid of GC003-GC014).",
+  "SPLIT LEAD: Lakeside Campground (same RA parkId 1260013, loop 'Lakeside': LS001-LS011, 11 RV pull-throughs 30 A with water, 35 ft, $28 weekday semi-modern / $33 premium in June 2027, plus 6 tent sites; swim beach, playground, comfort station) is a separate campground on the Grand Lake shore by the Langley marina, RA GIS centroid 36.47693,-95.02475, ~1.6 km from Grand Cherokee on its own access off town streets above the dam. Booking: https://okstateparks.reserveamerica.com/campgroundDetails.do?contractCode=OK&parkId=1260013 (loop Lakeside). Grand View (GV001-GV004, 4 electric-only RV pull-throughs 35 ft, $25; centroid 36.48126,-95.01218, ~2.7 km) is a third, smaller one. Not in campgrounds.json.",
+  "FEES (info): stored fees (base $25, +$8 premium, +$12 full hookup, +$2 Saturday) are the whole park's and match the 2026-10-12 cache; left unchanged. If the entry is narrowed to Grand Cherokee, its fees are $37 weekday / $39 Saturday (June 2027).",
+  "PHONE: 918-435-8066 confirmed (TravelOK 'Reservation Call Center'; a second line 918-435-8727 is also listed).",
+  "TravelOK says Lakeside has 12 RV sites; RA lists 11 (LS001-LS011)."
+ ]
+}

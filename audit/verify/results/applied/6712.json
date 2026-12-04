@@ -1,0 +1,55 @@
+{
+ "id": 6712,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233703 (rec.gov facility 'BURNS RUN WEST', plain curl 2026-12-04): 'Burns Run West offers 117 family campsites, 105 of which have electrical and water hookups. Five group campsites and two large, day-use group picnic shelters with electricity are available as well. Other amenities include flush and vault toilets, showers and drinking water. Three dump stations, a boat ramp, playground and beach are located on-site.'; notices 'Entrance gates are open from 6am-10pm', 'Park closes during the off season months from October 1 to March 31.'; rules maxStay 14 'Rolling 30 Days'; facility_phone 580-965-4922",
+  "https://www.recreation.gov/api/camps/campgrounds/233703/rates (2026-12-04): Peak Season 2027-04-01..2027-09-29: STANDARD ELECTRIC $28 (loops D, E), B-STANDARD ELECTRIC $30, C-STANDARD ELECTRIC $32, TENT ONLY NONELECTRIC $20, A-09 double tent site $40, GROUP STANDARD ELECTRIC $120 (same 2026)",
+  "recreation.gov search API campsites fq=asset_id:233703 (catx.py, 2026-12-04): Loop A 9 TENT ONLY; Loop B 18 STANDARD ELECTRIC (30 A) + 2 tent-only; Loop C 21 STANDARD ELECTRIC (50 A, sewer Y; 19 reservable); Loop D 43 and Loop E 22 STANDARD ELECTRIC (30 A); 5 group sites; all electric sites 'Water Hookup' Y; Max Vehicle Length 35-90 ft (one 99); centroid 33.85461,-96.59652; the stored pin is 603 m from the nearest site",
+  "Lake level: https://www.swt-wc.usace.army.mil/DENI.lakepage.html (USACE Tulsa District, plain curl 2026-12-04): 'Pool elevation is 617.3 feet on 04DEC2026'; 'Conservation Pool: * 618.34' (seasonal); 'Flood Control Pool: 640.00'",
+  "3DEP (USGS EPQS) 2026-12-04, shore transects (lidar water 618.4 ft): B08 641.7 ft -> 631.7 at 24 m -> 620.9 at 40 m; B12 643.9 -> 635.2 at 24 m -> 622.3 at 40 m; B16 641.7 -> 627.0 at 32 m -> 620.8 at 40 m; D34 637.4 -> 624.9 at 16 m -> 618.7 at 32 m; E15 636.0 -> 627.4 at 8 m -> water at ~14 m",
+  "Esri World_Imagery 33.8545,-96.5945 (1.3 km), 33.8570,-96.5955 and 33.8522,-96.5950 (320-340 m) with the rec.gov site points plotted, 2026-12-04: Loop B's back-ins line the shore road on a wooded bluff 35-45 m above a riprap shore; Loops C/D/E under woods inland; D33-D35 above the riprap at the north end of the sand swim beach; E15 beside the boat ramp",
+  "rec.gov site photo B12 (2021-10): gravel pad under tall oaks with a wide open view over the main lake beyond the picnic table",
+  "trips.campground_references(6712) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 32, "currency": "USD", "checked": "2027", "note": "Electric-and-water sites $28 (loops D and E) or $30 (loop B); full-hookup sites in loop C $32. April 1-September 29. Read 2026-12-04 from the 2027 rate table."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233703/rates (Peak 2027-04-01..09-29: STANDARD ELECTRIC 28, B 30, C 32), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "recreation.gov campsite catalog for 233703 (Loop C 21 sites 'Electricity Hookup' 50 with 'Sewer Hookup' Y; every electric site 'Water Hookup' Y), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 115, "max_rig_ft": 90},
+   "source": "recreation.gov campsite catalog for 233703 (104 STANDARD ELECTRIC + 11 TENT ONLY family sites, plus 5 group sites; Max Vehicle Length up to 90 ft on three sites, one listed 99), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true, "flush_toilets": true, "vault_toilets": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233703 ('flush and vault toilets, showers and drinking water. Three dump stations'), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "04-01", "closes": "09-30"},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233703 (notice 'Park closes during the off season months from October 1 to March 31.'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233703 (all but 2 sites reservable; maxStay 14 'Rolling 30 Days'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "USACE campground on a Lake Texoma peninsula north-west of Denison Dam. Loop B's sites line a wooded bluff above the main lake with wide water views; Loop C holds the full-hookup sites and Loops D and E sit in the woods inland; Loop A is tent-only. A sand swim beach, a boat ramp, a playground and five group sites. Gate open 6 am-10 pm. --Claude",
+ "summary": "rec.gov 233703: 115 family sites (104 electric+water, 21 full-hookup 50 A in C, 11 tent) + 5 group; $28-32 Apr 1-Sep 29 2027; closed Oct 1-Mar 31; 14-night max. Lakefront FAILS (Loop B on a bluff 7-7.6 m above the pool, water ~45 m) -> lakeview lead. Pin 1.33 km off (sat on Burns Run East's cove) -> move. Phone 580-965-4922.",
+ "flags": [
+  "WATERFRONT DOWNGRADE LEAD (default-down): lakefront -> lakeview. Lake Texoma seasonal conservation pool 618.34 ft (USACE DENI page; lidar water 618.4). The nearest RV row, Loop B (B03-B20, 30 A, 60 ft), sits on a wooded bluff above a riprap shore: 3DEP B08 641.7 ft, B12 643.9, B16 641.7 - 7.0-7.6 m above the pool, the water ~45-48 m away down a 25%+ bank. D33-D35 are 5.8 m up behind the swim beach's riprap (D34 637.4 ft, water ~32 m) and E15 is 5.4 m up beside the boat ramp. rec.gov's photo of B12 shows a wide open lake view through the oaks - lakeview.",
+  "PIN MOVE: stored 33.84900,-96.58380 sits on the shore of Burns Run East's cove (603 m from the nearest Burns Run West site, beside entry 6630's west row) -> 33.85461,-96.59652 (centroid of the 120 rec.gov site points), ~1.33 km. Re-check the stored waterfront evidence, which may have been read at the old pin.",
+  "PHONE: empty -> 580-965-4922 (rec.gov facility_phone).",
+  "SITE COUNT: stored 117 -> 115 family sites in the rec.gov catalog (description still says 117, 105 with electric; catalog has 104 electric + 11 tent-only), plus 5 group sites.",
+  "SEASON: none stored -> opens 04-01, closes 09-30 (rec.gov notice 'Park closes during the off season months from October 1 to March 31'). Note: the 2027 rate season ends September 29."
+ ]
+}

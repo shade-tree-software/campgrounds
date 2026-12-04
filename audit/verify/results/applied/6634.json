@@ -1,0 +1,57 @@
+{
+ "id": 6634,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/234047 (rec.gov facility 'Buckhorn Campground (Chickasaw)', plain curl 2026-12-04): 'Buckhorn C and D Loops have a mixture of electric and non-electric campsites. Water hookups are available at the electric sites. There are no sewer hookups, but a dump station is conveniently located less than a mile from the campgrounds. Restrooms have flush toilets, sinks, and showers.'; rules reservationWindow 6 Months; facility_phone 580-622-7234",
+  "https://www.recreation.gov/api/camps/campgrounds/234047/rates (2026-12-04): Peak Season 2027-01-01..2027-12-31: Loop C STANDARD ELECTRIC $30, STANDARD NONELECTRIC $20, WALK TO $20 (same 2026)",
+  "recreation.gov search API campsites fq=asset_id:234047 (catx.py, 2026-12-04): 134 overnight sites. Loop C (reservable): 19 STANDARD ELECTRIC RV/Trailer (15 at 50 A, 4 at 30 A, all 'Water Hookup' Y), 4 STANDARD NONELECTRIC RV (2 at 20-22 ft), 4 TENT ONLY ELECTRIC, 14 WALK TO tent. Loop D (not reservable): 24 STANDARD ELECTRIC RV + 12 RV-permitted + 13 tent sites. Loops A and B (not reservable): 44 sites typed for tents/car/pickup camper only. Max Vehicle Length up to 60 ft. RV loops C+D centroid 34.43116,-96.99735; Loop A (tent loop) centroid 34.42892,-96.98883, where the stored pin sits (67 m from site 1A)",
+  "NPS API https://developer.nps.gov/api/v1/campgrounds?parkCode=chic (DEMO_KEY, 2026-12-04; campground page https://www.nps.gov/chic/planyourvisit/campgrounds.htm): 'Loops A and B are first come, first served ... They open no later than Memorial Day for the summer season, and close no earlier than Labor Day. Loops C and D are open year round. Loop C is available by reservation only. Loop D is first come, first served.'; Loop A/B 'Winter Closure' 2026-10-02..2027-05-02; Loop C 'Closure for Sewer Repairs' and Loop D 'Closure for Sewer Repair' 2027-01-06..2027-03-01; Loop C/D fees '$20 non-utility', '$30 ... electric (30 amp) and water hookups for Rvs. Many also have 50 amp hookups'; Loop D 'About half of the campsites on Loop D are suitable for RVs and boat trailers, depending on length. Of these sites, only a few can accommodate RVs and trailers in excess of 40''; Loop A 'constructed primarily with tent camping in mind, but many sites can accommodate small RVs'; Loop B 'mostly walk in sites. Only a few sites can accommodate small RVs'; amenities Loop C/D 'Hot - Year Round' showers, flush toilets year round, dump station year round, potable water year round, cell reception 'No'; totalSites A 19, B 25, C 41, D 48",
+  "Lake level: https://www.swt-wc.usace.army.mil/ARBU.lakepage.html (USACE Tulsa District, plain curl 2026-12-04): 'Pool elevation is 871.27 feet on 04DEC2026'; 'Conservation Pool: 872.00'; 'Flood Control Pool: 885.30'",
+  "3DEP (USGS EPQS) 2026-12-04, RV-site -> cove transects: 056C (32 ft, 30 A) 886.5 ft -> 881.7 at 20 m -> 873.3 at 30 m; 059C 889.4 -> 879.7 at 30 m -> 873.0 at 50 m; 053C 891.1 -> 880.2 at 50 m -> 872.4 at 70 m; 112D 880.4 -> 872.7 at 60 m across a day-use lawn; 103D 890.5, lake ~110 m",
+  "Esri World_Imagery 34.4300,-96.9990 (440 m) and 34.4290,-96.9920 (1.3 km) with the rec.gov site points plotted, 2026-12-04: Loops C and D under continuous oak canopy; the cove-side C sites (053C, 056C, 059C) sit on a wooded slope above the cove; Loop D's RV sites 112D-114D are behind a day-use lawn and parking loop 60-100 m from the lake; Loop A is ~800 m east on its own cove",
+  "rec.gov site photos (2019) 056C and 059C: shaded pads in oak woods with the lake visible through the trunks",
+  "trips.campground_references(6634) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 30, "currency": "USD", "checked": "2027", "note": "Sites without hookups $20 a night; electric-and-water sites $30. Read 2026-12-04 from the 2027 rate table and the NPS campground listing."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234047/rates (2027: Loop C STANDARD ELECTRIC 30, STANDARD NONELECTRIC 20) + NPS campgrounds API (Loop D same $20/$30), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "recreation.gov campsite catalog for 234047 (Loops C/D electric sites 'Electricity Hookup' 50 and 30, 'Water Hookup' Y; no sewer) + rec.gov description 'Water hookups are available at the electric sites. There are no sewer hookups', read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 134, "max_rig_ft": 60},
+   "source": "recreation.gov campsite catalog for 234047 (134 overnight sites across Loops A-D; longest Max Vehicle Length 60 ft) + NPS 'only a few can accommodate RVs and trailers in excess of 40'', read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true, "potable_water": true},
+   "source": "NPS campgrounds API, Buckhorn Loops C/D (showers 'Hot - Year Round', 'Flush Toilets - year round', dumpStation 'Yes - year round', potableWater 'Yes - year round'), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "Loops C and D (the RV loops) are open all year; Loops A and B open no later than Memorial Day and close no earlier than Labor Day."},
+   "source": "NPS campgrounds API, Buckhorn ('Loops C and D are open year round'; Loops A and B 'open no later than Memorial Day ... close no earlier than Labor Day'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "fcfs": "some_sites", "window_opens_days": 180},
+   "source": "NPS campgrounds API ('Loop C is available by reservation only. Loop D is first come, first served'; Loops A and B first come) + rec.gov rules reservationWindow 6 Months, read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "NPS Chickasaw National Recreation Area campground on Lake of the Arbuckles. Loop C (by reservation) and Loop D (first-come) hold the RV sites, in oak woods, with the lake through the trees from the cove-side sites; Loops A and B are mostly walk-in tent sites where only a few take small RVs. Loops C and D are closed January 6-March 1, 2027 for sewer repairs. No cell service. --Claude",
+ "summary": "rec.gov 234047 + NPS API: 134 sites; RV loops C (19 electric 30/50 A + water, reservable) and D (24 electric, FCFS) open all year, A/B tent-ish Memorial-Labor Day; $20 non-utility / $30 utility 2027; showers, dump. Lakefront FAILS (pads 4.4-5.8 m above the 872-ft pool, 30-70 m, canopy) -> lakeview lead. Pin on tent Loop A -> move ~780 m to C/D. Phone 580-622-7234. C/D closed 2027-01-06..03-01 (sewer).",
+ "flags": [
+  "WATERFRONT DOWNGRADE LEAD (default-down): lakefront -> lakeview. Lake of the Arbuckles conservation pool 872.00 ft (USACE ARBU page; 871.27 on 2026-12-04). The RV sites nearest the water are the cove-side Loop C sites: 056C 886.5 ft (4.4 m above pool) with a steep 8-ft drop between 20 and 30 m; 059C 889.4 ft (5.2 m) reaching the pool ~50 m out; 053C 891.1 ft (5.8 m) at ~70 m - all under continuous oak canopy. Loop D's RV sites 112D-114D are behind a day-use lawn and parking loop, 60-100 m from the water (112D 880.4 ft). Only tent/walk-in sites (054C/055C, 109D/111D) are near the shore. rec.gov photos of 056C and 059C show the lake through the trunks - lakeview.",
+  "PIN MOVE: stored 34.4285,-96.9895 sits on Loop A (a seasonal, first-come loop typed for tents/pickup campers) -> 34.43116,-96.99735 (centroid of the RV loops C and D), ~780 m west.",
+  "PHONE: empty -> 580-622-7234 (rec.gov facility_phone, Chickasaw NRA).",
+  "STATUS (dated, upcoming): NPS lists 'Closure for Sewer Repairs' on Loops C and D 2027-01-06 to 2027-03-01 - the whole RV side of the campground. Not yet in effect, so status left open and the dates put in the note; set temporarily_closed if the batch is applied after Jan 6.",
+  "Loops A/B (info): rec.gov types all 44 A/B sites for tents/car/pickup camper only, while NPS says many Loop A sites 'can accommodate small RVs'. The entry stands on Loops C and D (43 RV-typed electric sites, most 26-60 ft). Not a split: one named campground, one entrance road (Buckhorn Road), NPS calls them loops.",
+  "Max stay (info): rec.gov's only stay rules (maxStay 60, maxConsecutiveStay 21) are dated 2023-10-01..2024-04-30 and were not written."
+ ]
+}

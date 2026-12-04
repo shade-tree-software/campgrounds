@@ -1,0 +1,53 @@
+{
+ "id": 6636,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233447 (rec.gov facility 'CANADIAN', plain curl 2026-12-04): 'It offers 120 family sites and one day-use group picnic shelter, all with electrical hookups. Amenities include flush and pit toilets, showers, drinking water, 2 dump stations, three boat ramps and a playground.'; 'just 2.5 miles from the town of Canton'; notices 'There are no sewer site hookups at this campground', '2-night minimum required during the annual Walleye Rodeo', 'Maximum of two tents per campsite, or one RV and one tent per campsite', 'From November - March, electricity will remain on and water will be off and only pit toilet restroom facilities will be available.', 'Fees are collected by self-payment through Recreation.gov in October - March. Showerhouses may be winterized and closed in late October.'; rules maxStay 14 'Rolling 30 Days'; facility_phone 580-886-3454",
+  "https://www.recreation.gov/api/camps/campgrounds/233447/rates (2026-12-04): Peak Season 2027-04-01..2027-10-31: CANA-RV ELECTRIC $25, 50 A template $25, Loop B $23; Non-Peak 2026-11-01..12-31 and 2027-01-01..03-31: CANA-RV ELECTRIC $20, Loop B $18, 30 A template $18, 50 A template $25",
+  "recreation.gov search API campsites fq=asset_id:233447 (catx.py, 2026-12-04): 130 STANDARD ELECTRIC overnight sites - 120 reservable (loop CANA: 77 typed RV only, 43 RV/Tent/Trailer) and 10 not reservable (Loop B B01-B10, 30 A); 106 at 50 A, 25 at 30 A; 'Water Hookup' Y on 120; Max Vehicle Length 30-77 ft (one '500'); centroid 36.08675,-98.60729 (stored pin 37 m from the nearest site)",
+  "Lake level: https://www.swt-wc.usace.army.mil/CANT.lakepage.html (USACE Tulsa District, plain curl 2026-12-04): 'Pool elevation is 1610.63 feet on 04DEC2026'; 'Conservation Pool: 1615.40'; 'Flood Control Pool: 1638.00'",
+  "3DEP (USGS EPQS) 2026-12-04: A44 (the point's east edge) 1625.1 ft -> 1620.6 at 32 m -> 1616.1 at 48 m (3.0 m above the conservation pool, pool line ~50 m)",
+  "Esri World_Imagery 36.0868,-98.6075 (1.2 km) and 36.0903,-98.6068 (280 m) with the rec.gov site points plotted, 2026-12-04: the A loop fills an open grassy point on Canton Lake's south-east shore near the dam; the campground's perimeter road runs between the shore-side sites (A41-A46, A32-A34) and the water; Loop B sits near the dam's riprap face",
+  "trips.campground_references(6636) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 18, "nightly_high": 25, "currency": "USD", "checked": "2027", "note": "April-October: most sites $25, Loop B $23. November-March (water off, pit toilets only): $20, Loop B and the 30-amp sites $18. Read 2026-12-04 from the 2027 rate table."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233447/rates (Peak 2027-04-01..10-31: 25/23; Non-Peak 2027-01-01..03-31: 20/18/25), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "recreation.gov campsite catalog for 233447 (106 sites 'Electricity Hookup' 50; 120 'Water Hookup' Y) + notice 'There are no sewer site hookups at this campground', read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 130, "max_rig_ft": 77},
+   "source": "recreation.gov campsite catalog for 233447 (130 STANDARD ELECTRIC overnight sites; longest real Max Vehicle Length 77 ft, one '500' typo ignored), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "vault_toilets": true, "showers": true, "dump": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233447 ('flush and pit toilets, showers, drinking water, 2 dump stations'), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "November-March the electricity stays on but site water is off and only pit toilets are open; showers may close in late October."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233447 (notices 'From November - March, electricity will remain on and water will be off and only pit toilet restroom facilities will be available', 'Fees are collected by self-payment ... in October - March'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "fcfs": "some_sites", "max_stay_nights": 14},
+   "source": "recreation.gov catalog for 233447 (120 reservable; Loop B B01-B10 'Not Reservable') + rules maxStay 14 'Rolling 30 Days', read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "USACE campground on Canton Lake's south-east shore near the dam, 2.5 miles from Canton. The A loop fills an open grassy point with lake views across the perimeter road; Loop B's first-come sites sit near the dam. A 2-night minimum applies during the annual Walleye Rodeo. Three boat ramps, a fishing dock, a playground and the Sandy Cove beach (no pets at the beach). --Claude",
+ "summary": "rec.gov 233447: 130 electric sites (120 reservable + 10 first-come in Loop B; 50 A on 106, water on 120, no sewer); $23-25 Apr-Oct 2027, $18-20 Nov-Mar (water off); year-round; 14-night max. Lakefront FAILS (perimeter road between sites and shore, A44 3 m up, pool line ~50 m) -> lakeview lead. Phone 580-886-3454. Website travelok -> rec.gov.",
+ "flags": [
+  "WATERFRONT DOWNGRADE LEAD (default-down): lakefront -> lakeview. Canton conservation pool 1615.40 ft (USACE CANT page; 1610.63 on 2026-12-04). The shore-side sites (A41-A46 on the point, A32-A34 further south) are all inside the campground's perimeter road, which runs between them and the water (imagery 2026-12-04) - the curation rule says a campground's own loop road blocks on-water. A44 reads 1625.1 ft (3.0 m above pool) with the pool line ~50 m out. Open grass, so the lake is in plain view - lakeview. Loop B is near the dam's riprap face.",
+  "PHONE: empty -> 580-886-3454 (rec.gov facility_phone).",
+  "WEBSITE: the stored first link is a TravelOK directory listing (https://www.travelok.com/listings/view.profile/id.17777) - replace with https://www.recreation.gov/camping/campgrounds/233447 alone.",
+  "SITE COUNT: stored 120 -> 130 (120 reservable + 10 first-come Loop B sites in the rec.gov catalog)."
+ ]
+}
