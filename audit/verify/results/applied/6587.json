@@ -1,0 +1,37 @@
+{
+ "id": 6587,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.travelok.com/state-parks/bernice-area-at-grand-lake-state-park (TravelOK, plain curl 2026-12-04): '54101 E Hwy 85 A Bernice, OK 74331'; 'Reservation Call Center: 877-657-2757'; 'Park Office: 918-219-5253'; 'All campsites are available for online reservations. The 88-acre park area boasts primitive tent sites and 33 RV sites with water and 50 amp electric hookups. There are also two comfort stations with hot showers located on either side of the park and a centrally located dump station.'; amenity list incl. Dump Station, Elec. 50 Amp, Showers, Waterfront Sites, Naturalist on site; no alerts shown",
+  "audit/state_park_fees/ok_sites_2026-10-12.json parkId 1260018 (okstateparks.reserveamerica.com site list, read 2026-10-12): 'Bernice RV Area' 34 'RV Premium' sites RV001-RV034, all 'Back-In', max lengths 30 (RV034) to 87 ft, every one 'Near Water - no'; 'Bernice Tent Area' 29 'Primitive Tent' (BP001-BP029, 12 ft); 1 shelter",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl parkId 1260018 (ReserveAmerica 1-night quotes read 2026-10-12): RV Premium 'Electricity Hookup 30/50', 'Water Hookup Y'; 6/15/2027 '$33.00 Per Night', 6/19/2027 '$35.00 Per Night'",
+  "Esri World_Imagery 36.62585,-94.90260 (350 m) and z19 tiles at 36.6262,-94.9022, 2026-12-04: the RV area is a set of angled pads between two campground roads on open grass along the lake; the lower campground road runs between the shore-side pads and the water, then an open grass strip with a dirt track and the sand/grass margin; the nearest pads are ~28 m from the grass/sand high-water margin and ~40 m from the water on the image, all across that road; the stored pin sits among the shore-side pads",
+  "trip_data/trips.json scanned for campground_id/family_id 6587: no references (2026-12-04)",
+  "NOT READ: okstateparks.reserveamerica.com live (campgroundDetails.do parkId 1260018) - the permission system refused the curl (2026-12-04); not retried. The repo caches of 2026-10-12 were used instead."
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 34},
+   "source": "audit/state_park_fees/ok_sites_2026-10-12.json parkId 1260018 (ReserveAmerica: 34 'RV Premium' sites RV001-RV034 in 'Bernice RV Area', read 2026-10-12); TravelOK says '33 RV sites'",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.travelok.com/state-parks/bernice-area-at-grand-lake-state-park ('33 RV sites with water and 50 amp electric hookups'), read 2026-12-04; ReserveAmerica site pages 'Electricity Hookup 30/50', 'Water Hookup Y' (ok_booking_rates_2026-10-12.jsonl)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true},
+   "source": "https://www.travelok.com/state-parks/bernice-area-at-grand-lake-state-park ('two comfort stations with hot showers ... a centrally located dump station'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Bernice Area of Grand Lake State Park on the north-west shore of Grand Lake, with a primitive tent area beside the RV area, a swimming beach and a nature center. --Claude",
+ "summary": "TravelOK (live) + ReserveAmerica caches of 2026-10-12 (live RA refused by the permission system): 34 RV Premium sites (TravelOK 33), 30/50 A + water, showers, dump; $33-35 as stored. sites 33 -> 34; phone '' -> 918-219-5253. lakefront -> lakeview lead (own campground road between pads and shore; RA 'Near Water - no' on every site). Note cleaned.",
+ "flags": [
+  "WATERFRONT (lead: lakefront -> lakeview): on Esri z19 the shore-side pads are angled spurs between two campground roads, and the lower campground road runs between every pad and the shore; beyond it is open grass with a dirt track, then the sand/grass high-water margin ~28 m from the nearest pads (~40 m to the water on the image). Curation doc (AWH 2026-11-01): the campground's own loop road in the way means *view at best. ReserveAmerica also tags all 34 RV sites 'Near Water - no'. The open view over the lake is plain, so lakeview. Replacement evidence: 'Esri z19 2026-12-04 + RA site list (2026-10-12 cache): RV pads are angled spurs between two campground roads; the lower campground road runs between every shore-side pad and the lake; open grass ~28 m to the high-water margin beyond the road; RA Near Water - no on RV001-RV034 -> own loop road blocks on-water -> lakeview'. Grand Lake's normal-pool figure was not read (GRDA/USACE pages not fetched). Not signed --AWH.",
+  "PHONE: '' -> 918-219-5253 (TravelOK 'Park Office').",
+  "SITES: stored 33 (TravelOK prose) -> 34 RV sites on ReserveAmerica (RV001-RV034; RV034 is 30 ft max, the rest 42-87 ft).",
+  "UNREAD (permission): live ReserveAmerica (campgroundDetails/campsiteSearch for parkId 1260018) was refused by the permission system; not retried. Fees ($33 weekday / $35 Saturday) and site data rest on the repo caches read 2026-10-12; per-site coordinates were not available, so pads were placed from imagery."
+ ]
+}

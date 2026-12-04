@@ -1,0 +1,46 @@
+{
+ "id": 6638,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.travelok.com/listings/view.profile/id.17733 (TravelOK, plain curl 2026-12-04): 'Applegate Cove Campground, Robert S Kerr Reservoir, S 4605 Rd & E 1140 Rd S of town, Sallisaw, OK 74955', 'Phone: 918-799-5843', 'Entrance gate opens at 6am and closes at 10pm.', 'Applegate Cove Campground boasts 27 first come, first serve campsites complete with 30 amp electric and water hookups ... A comfort station with flush toilets, showers and fresh drinking water ... Operated by the Army Corps of Engineers ... has an on-site dump station and boat ramp.'",
+  "trip_data/ridb_campsites.json, facility 10035048 (recreation.gov/RIDB per-site catalog cached 2026-10-20): 26 STANDARD ELECTRIC sites, all reservable, Electricity Hookup 50 at 13 and 30 at 13, Water Hookup Yes at all 26; equipment RV, Trailer, Fifth Wheel, Pop Up, Caravan/Camper Van, tents at every site; no sewer attribute; plus 1 MANAGEMENT site (not reservable) and 1 group shelter (PS1)",
+  "audit/recgov_calendar.json, facility 10035048 (recreation.gov availability, months fetched 2026-09-20/10-20): June-October 2026 and March-June 2027 open for booking; November 2026-February 2027 not released",
+  "Esri World_Imagery at 35.3610,-94.8256 (400 m and 160 m half-widths), 2026-12-04: the pin is in an open grass loop at the tip of the point with a parking lot, boat ramp and dock on its north side and no campsite spurs; the gravel campsite spurs are in the oak/hickory woods ~100-150 m east and south-east of the pin, with the west and south shores of the point 120 m+ away through trees",
+  "trip_data/trips.json scanned for campground_id/family_id 6638: no references (2026-12-04)",
+  "NOT READ: recreation.gov live API (campground record, rates, campsites with coordinates) and the USACE Tulsa District lake/water-control pages - the permission system refused the curl commands (2026-12-04)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 26},
+   "source": "trip_data/ridb_campsites.json facility 10035048 (recreation.gov/RIDB catalog cached 2026-10-20: 26 public STANDARD ELECTRIC sites plus one non-reservable MANAGEMENT site)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "trip_data/ridb_campsites.json facility 10035048 (recreation.gov/RIDB catalog cached 2026-10-20: Electricity Hookup 50 at 13 sites, 30 at 13; Water Hookup Yes at all 26)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true},
+   "source": "https://www.travelok.com/listings/view.profile/id.17733 ('A comfort station with flush toilets, showers ...', 'has an on-site dump station and boat ramp'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true},
+   "source": "trip_data/ridb_campsites.json facility 10035048 (all 26 public sites reservable, cached 2026-10-20) + audit/recgov_calendar.json (sites open for booking June-October 2026 and March-June 2027)",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers campground on Robert S. Kerr Reservoir (Arkansas River), about 8 miles south of Sallisaw, with a boat ramp and courtesy dock. The entrance gate is open 6 a.m. to 10 p.m. --Claude",
+ "summary": "Live rec.gov and USACE pages refused by the permission system; from the cached rec.gov catalog (2026-10-20): 26 reservable electric sites (13 at 50 A, 13 at 30 A, water at all) + host site; TravelOK confirms showers, dump; sites 27 -> 26; dump added; phone '' -> 918-799-5843 (TravelOK). not waterfront holds (pads in the woods). Note cleaned.",
+ "flags": [
+  "UNREAD (permission): the permission system refused plain curl to the recreation.gov API (www.recreation.gov/api/camps/campgrounds/10035048) and to the USACE Tulsa District pages (swt.usace.army.mil lake page, swt-wc water-control page). Not retried by any other route. Fees ($21-25, rec.gov rate table read 2026-10-09), season and closure notices stay unverified this pass; the per-site coordinates could not be plotted.",
+  "PHONE: '' -> 918-799-5843 (TravelOK listing; could not be checked against recreation.gov's facility_phone).",
+  "SITES: stored 27 (TravelOK prose) -> 26 public sites in the rec.gov catalog (plus a non-reservable MANAGEMENT/host site, which makes TravelOK's 27).",
+  "BOOKING (info): TravelOK says '27 first come, first serve campsites', but the rec.gov catalog has all 26 public sites reservable and the calendar sells them March-October; rec.gov kept (Montana/USACE rule: trust rec.gov).",
+  "HOOKUPS (info): TravelOK says '30 amp'; the rec.gov catalog has 50 A at 13 of 26 sites - kept 50.",
+  "WATERFRONT (holds, not waterfront): the open grass loop at the tip of the point (where the pin is) is the day-use/boat-ramp area with no campsite spurs; the camping spurs are in the woods 100-150 m east/south-east, 120 m+ from the shore through trees. Without the rec.gov site points (refused) no site can be named on the water, so nothing supports a higher value. Normal-pool elevation not read (USACE page refused).",
+  "PIN (info): stored 35.3610,-94.8256 is in the day-use loop; the campsite spurs are ~100-150 m east (~35.3613,-94.8243) - under 250 m, not moved.",
+  "SEASON (info): stored year_round false kept; the rec.gov calendar cache shows March-October 2026/2027 open and November-February not released; the old note's 'day-use only from Dec 1' could not be re-read on a USACE page and was dropped from the note."
+ ]
+}
