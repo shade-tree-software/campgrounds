@@ -1056,6 +1056,8 @@ DROPS = {
     6796: ("2026-12-04", "no live web presence (private)", "p3-862, 2026-12-04: Cedar Creek RV Park (Kingfisher) has only a Facebook page and a Google listing (4.9 / 16 reviews, under the 25 presence floor); no website, booking engine or posted rate. No stays."),
     6764: ("2026-12-04", "mostly long-term, on the fence (private)", "p3-863, 2026-12-04: Horseshoe Acres posts $40 day / $175 week / $500 month (site (c)2026), call-or-text only since online booking ended; a Google review ~6 months old: 'Very quite even though 90% full timers' (~1 in 10 nightly); markets an I-35 stopover but Google 4.6/79 is not the Mountain View exception. No stays."),
     6809: ("2026-12-04", "no price and no working booking channel (private)", "p3-863, 2026-12-04: Dantzyn RV Park posts no rate anywhere; its Campspot engine 'isn't taking reservations' on every date Dec 2026-Jun 2027; Google 5.0 from 4 reviews; sells 'daily, monthly, and annual bookings'. A private park needs a price AND a presence. No stays."),
+    6806: ("2026-12-04", "mostly long-term and iffy (private)", "p3-864, 2026-12-04: Lake Road Landing's site leads 'Long Term RV Park | Monthly Rates & Workforce Housing', $495/month on a 12-month lease ($45-50 nightly posted, Firefly engine behind reCAPTCHA so the nightly share is unmeasured); Google 3 reviews. On-the-fence long-stay plus thin presence = drop. No stays."),
+    6816: ("2026-12-04", "mostly long-term and iffy (private)", "p3-864, 2026-12-04: Lane RV Park has 5 lots (not 10-15), phone booking only, $40-45 (page 2026-07); two reviewers call the owners 'landlords', ~10 rigs parked on imagery; Google 5.0 from 10. Long-stay in character with thin presence = drop. No stays."),
 }
 
 if __name__ == "__main__":
