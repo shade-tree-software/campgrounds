@@ -128,3 +128,4 @@ Batches applied:
 - p3-859 (2026-12-03): 8 applied, drops 14751 San Ygnacio (workforce) + 7084 Shaffer Bend (LCRA tent-only) + 7311 Silverton (ruling 4); pin 7308; phone 7307; websites x4.
 - p3-860 (2026-12-03): 6 applied, drops 14803 Oasis + 14815 Scuba Ranch + 7319 Tinkle + 14760 Town and Country + 7088 Turkey Bend (LCRA tent-only); 7320 -> state; phones x3; websites x2.
 - p3-861 (2026-12-03): 3 applied, drop 14808 Yellow Rose ($50, Google 4.0); 7334 lakefront->lakeview; phone 7339.
+- TX lead 1 (2026-12-03): jeter-rv-park SKIP - stale Good Sam/RV Life/Dyrt listings only (pre-1999 phone, one 2014 review), no Google place, empty gravel loop on 2018 + 2022 imagery; the city's live park is 7241 Heritage Trails. Next id 15851.
