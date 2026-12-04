@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15899. NEXT: TX lead 1.
+Next id 15903. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -185,3 +185,4 @@ Batches applied:
 - TX lead 53 (2026-12-04): robert-lee-city-park SKIP - city/county name no RV camping, Campendium 'Permanently Closed', only a 2019 ParkAdvisor review. Next id 15893.
 - TX lead 54 (2026-12-04): coastal-cowboy-chain ADD 15893 Aransas Pass ($50, 43-44 of 66 nightly, Google 4.7/29); SKIP Redfish Bay (dropped 7735), Bayside (phone-only, residents), Fulton ($50 + $3 park fee - WRONG gate reading, re-vet in lead 55). Lead 55: re-vet 9 parks skipped on booking fees (AWH rule excludes them). Next id 15894.
 - TX lead 55 part 1 (2026-12-04): booking-fee-revet ADD 15894-15898 Patriot RV Bertram South, Cuero, Fairfield (22 of 47 nightly, 'mostly long-term' caveat - reversible), Gonzales, Bertram - all $50 base 2027 ($60 Dec), park's $7 per-stay fee in reservation_fee, not the gate. Next id 15899.
+- TX lead 55 part 2 (2026-12-04): ADD 15899-15902 Patriot Sinton, Patriot Victoria (13-15 of 35 nightly, 'mostly long-term' caveat - reversible), Rockport RV Resort by Coastal Cowboy (renamed to the operator page's name), Coastal Cowboy RV Park Fulton (not waterfront, bay 580 m through town - reversible); all $50 base, park's $3/$7 per-stay fee in reservation_fee. Lead 56 3 Hooks RV Resort. Next id 15903.
