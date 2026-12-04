@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15880. NEXT: TX lead 1.
+Next id 15881. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -166,3 +166,4 @@ Batches applied:
 - TX lead 36 (2026-12-04): lake-limestone-pua3 ADD 15877 - Limestone County, free primitive camping, 14 days, no hookups/water (BRA page); lakefront on the shoreline table row (15-25 m, 1.3-2.3 m above pool), as 7263. Next id 15878.
 - TX lead 37 (2026-12-04): lake-limestone-pua5 ADD 15878 - BRA free primitive camping, 10 days, no hookups/water; reservoir side of the dam; lakeview (where RVs park unposted, shore strip is a seawalled day-use walk). Next id 15879.
 - TX lead 38 (2026-12-04): plum-creek-split ADD 15879 Upper Plum Creek (own dirt road, 3.1-3.9 km from Lower per NPS POIs; Windmill folded in; free, primitive; road caveat); parent 7161 renamed Lower Plum Creek (covers Middle), note/evidence re-measured. Lead 49 Lake Meredith camps (Fritch Fortress etc.). Next id 15880.
+- TX lead 39 (2026-12-04): oh-ivie-crmwd-parks ADD 15880 Kennedy Park (CRMWD primitive camping named in the Lake Rules, $5 pass, 7 nights; lakeview); SKIP Elm Creek Village = the concession inside Kennedy (9 hookup spots, no posted RV rate). Next id 15881.
