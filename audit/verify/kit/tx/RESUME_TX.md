@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15885. NEXT: TX lead 1.
+Next id 15886. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -172,3 +172,4 @@ Batches applied:
 - TX lead 42 (2026-12-04): shellys-rv-rockport SKIP all 7 - Shelly's ($50 at the gate, winter-season stays, nightly share unknown: on-the-fence long-stay, reversible), Bark & Park (long-term, no price), Blue Heron 3.8/42, Lazy Goose (no presence), Mac's Landing $60, Vallarta's 3.7/27, Sunny Acres 3.6/38. Next id 15884.
 - TX lead 43 (2026-12-04): rusted-rail-ennis SKIP - Staylist sells one 'Long Term' category with 1-2 of ~21 sites open by the night (test 4), Google 4.7/10 tagged 'Long termers'; $45 (+3% = $46.35) passed. Reversible. Next id 15884.
 - TX lead 44 (2026-12-04): cedar-creek-whitney ADD 15884 - USACE free first-come, 20 sites, no electric, faucets; sites 7-21 loop gated in winter; RVs to 34-37 ft reported; lakeview (rocky bank 5 m up). Next id 15885.
+- TX lead 45 (2026-12-04): coleman-rv-brownfield ADD 15885 - city lot, free (donations), 5 nights, ~12 stalls 30 A + dump; details 2018 chamber page, open per camper reports to May 2026 (call caveat). Next id 15886.
