@@ -173,3 +173,4 @@ Batches applied:
 - TX lead 43 (2026-12-04): rusted-rail-ennis SKIP - Staylist sells one 'Long Term' category with 1-2 of ~21 sites open by the night (test 4), Google 4.7/10 tagged 'Long termers'; $45 (+3% = $46.35) passed. Reversible. Next id 15884.
 - TX lead 44 (2026-12-04): cedar-creek-whitney ADD 15884 - USACE free first-come, 20 sites, no electric, faucets; sites 7-21 loop gated in winter; RVs to 34-37 ft reported; lakeview (rocky bank 5 m up). Next id 15885.
 - TX lead 45 (2026-12-04): coleman-rv-brownfield ADD 15885 - city lot, free (donations), 5 nights, ~12 stalls 30 A + dump; details 2018 chamber page, open per camper reports to May 2026 (call caveat). Next id 15886.
+- TX lead 46 part 1 (2026-12-04): patriot-rv-parks-chain SKIP Waco NE ($70), Austin North (30-night minimum, Google 3.8/98), Bertram + Bertram South ($50 + $7 Campspot fee + 3.5% = $58.75, otherwise pass), Burnet (30-night min, $60). Lead 51 Cedar Bend RV / BATL. Next id 15886.
