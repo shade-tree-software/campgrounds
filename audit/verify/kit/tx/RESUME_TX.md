@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15875. NEXT: TX lead 1.
+Next id 15877. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -162,3 +162,4 @@ Batches applied:
 - TX lead 32 (2026-12-04): texarkana-rv-park SKIP - it is the Texarkana KOA Journey (koa.com booking), Google 3.8/546, RV Life 3.5*/205; otherwise $50 and ~41% nightly. Next id 15874.
 - TX lead 33 (2026-12-04): calaveras-neighbour ADD 15874 Water View RV Park - $60-75 on Campspot, San Antonio gateway 24 km; 64 sites 30/50 A, 47+ open for a night; lakeview (operator 'Premium Lake View' sites, lake 190-250 m, no lake access - reversible). Next id 15875.
 - TX lead 34 (2026-12-04): sweetwater-pappys-spots SKIP - Pappy's Bait & Grill and its successor general store both permanently closed on Google; the spots rest on a 2010 fan page. Next id 15875.
+- TX lead 35 (2026-12-04): lake-mcclellan-other-fs-camps ADD 15875-15876 McDowell ($10-15, electric per campers) and East Bluff #1 ($10, borderline - a 2019 report said no camping; FS 2026 page names camping; fit call line); both lakeview on the high-water rule though the lake is dry now (reversible). Next id 15877.
