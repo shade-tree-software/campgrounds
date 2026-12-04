@@ -23,9 +23,9 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15851. NEXT: p3-862.
+Next id 15851. NEXT: TX lead 1.
 
-**SESSION STOP 2026-12-03** (AWH: "pause after this batch, save everything so a new session knows where to pick up, push, and deploy"). Queue p3-779..837 applied, all committed, pushed and deployed. About 257 TX entries are still unverified, then TX leads 1-30 (audit/verify/leads/tx_leads.txt, run each via kit/tx/lead_build.sh + lead_apply.sh as kit/ut/RESUME_UT.md "HOW TO RUN A LEAD" says), then OK, AR, then every remaining state. ONE verifier at a time (AWH 2026-12-02: TX parallel exception ended).
+**TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
 **Quickest restart** (the two scripts wrap the recipe below; S = the new session's scratchpad):
 
