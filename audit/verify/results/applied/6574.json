@@ -1,0 +1,51 @@
+{
+ "id": 6574,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/keystone-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260008 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round'",
+  "okstateparks.reserveamerica.com campsiteSearch.do + campsitePaging.do for parkId 1260008 (156 units) and every RV/tent campsiteDetails.do page (plain curl, 2026-12-04): Green Country 30 'RV Modern' (30/50 A, water, sewer; back-in; Max Vehicle Length 30-45) + 15 tent; Lake Country 9 'RV Modern' (30/50 A, water, sewer; 'Pull-Through'; 30 ft) + 32 'RV Semi Modern' (30 or 30/50 A, water; back-in; 30-35 ft) + 8 tent; Red Carpet 36 tent; 22 cabins, shelters. Centroids: Green Country RV 36.14155,-96.27423; Lake Country RV 36.13800,-96.27540; Red Carpet 36.14583,-96.27355",
+  "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes (plain curl, 2026-12-04): Tue 1/12/2027 and 6/15/2027 - LCL31 (Semi Modern) $28.00, GCG01 and LCL22 (Modern) $32.00 Per Night; Sat 6/19/2027 $30.00 / $34.00",
+  "https://www.travelok.com/state-parks/keystone-state-park (plain curl 2026-12-04): 'Keystone State Park offers three campgrounds: Red Carpet, Green Country and Lake Country. RV sites with full hookups including 30- or 50-amp electric are available ... Comfort stations with showers are available near the campsites ... there is dump station access for visitors'; 'The park office, community building and cabins are open year round. Campsites are by reservation only.'; amenities 'Camp Store', 'Dump Station', 'Full Hookups', 'Lake/River View', 'Marina', 'Pull Thru Sites', 'Restaurant on site', 'Restrooms', 'Showers', 'Swim Beach'; 'Park Office: 918-295-3310'",
+  "https://www.swt-wc.usace.army.mil/KEYS.lakepage.html (USACE Tulsa District, plain curl 2026-12-04): 'Pool elevation is 721.82 feet on 04DEC2026'; 'Conservation Pool: 723.00'; 'Flood Control Pool: 754.00'",
+  "3DEP (USGS EPQS) 2026-12-04: Lake Country west row LCL31 750.3, LCL34 750.4, LCL37 747.0, LCL40 750.2, LCL42 746.5 ft; the lake (724.1 ft) ~110-150 m west",
+  "Esri World_Imagery 36.1405,-96.2750 (900 m) with the RA site points and the stored pin plotted, 2026-12-04: Lake Country's loops sit on a rise south of the marina cove, the west row (LCL31-LCL42) behind the loop road and an open lawn on the point, ~100 m+ from the riprap shore; Green Country is a wooded loop north of the marina ~150 m from the cove; Red Carpet (tent only) runs along the shore north of that; the stored pin is in Lake Country",
+  "trips.campground_references(6574) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do for parkId 1260008 ('Electricity Hookup: 30/50' at all 39 Modern and 12 Semi Modern sites; 'Water Hookup: Y' at every RV site; 'Sewer Hookup: Y' at the 39 Modern sites), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 130, "max_rig_ft": 45, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com campsite list and detail pages for parkId 1260008 (71 RV + 59 tent sites; cabins and shelters not counted; 'Max Vehicle Length' 30-45, Lake Country's 9 Modern sites 'Pull-Through'), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true, "flush_toilets": true, "camp_store": true},
+   "source": "https://www.travelok.com/state-parks/keystone-state-park ('Comfort stations with showers are available near the campsites'; 'dump station access'; amenities 'Camp Store', 'Restrooms'), read 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 28,
+    "nightly_high": 34,
+    "currency": "USD",
+    "surcharges": {"full_hookup": 4, "weekend": 2},
+    "checked": "2027",
+    "note": "A night on weekdays: water and electric (Lake Country) $28; full hookups (Green Country, Lake Country) $32. Saturday +$2. Same in January and June 2027; read 2026-12-04."
+   },
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes for LCL31, GCG01 and LCL22 on 1/12/2027, 6/15/2027 and 6/19/2027, read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Keystone State Park on Keystone Lake west of Sand Springs, beside the park marina: Green Country (full-hookup back-ins under trees) and Lake Country (on an open rise above the lake, with full-hookup pull-throughs) look toward the water rather than sitting on it; Red Carpet is the tent area along the shore. Cabins, swim beach, restaurant at the marina. --Claude",
+ "summary": "RA live: 71 RV (Green Country 30 FHU; Lake Country 9 FHU PT + 32 W/E) + 59 tent; 30/50 A; $28-34 (Jan/Jun 2027); open year round. count 102->130, max_rig 45 added. Lakefront -> lakeview lead (Lake Country pads 7-8 m above the 723-ft pool, ~100 m+ back behind the loop road). Phone 918-295-3310.",
+ "flags": [
+  "WATERFRONT LEAD lakefront -> lakeview (default down; stored value is --Claude): Keystone conservation pool 723.00 ft (USACE KEYS page; 721.82 today). The nearest RV pads, Lake Country's west row LCL31-LCL42 (sold nightly, $28), sit at 746.5-750.4 ft = 7-8 m above pool and ~100-150 m from the riprap shore, behind the campground loop road and an open lawn on the point; Green Country is ~150 m from the marina cove under trees; only the Red Carpet TENT sites run along the shore. The stored evidence ('peninsula camping loop with open unused apron to Keystone Lake's rip-rap high-water line within ~50m', read at 36.1392,-96.2782) describes the open lawn point west of Lake Country, not RV pads. Replacement evidence: 'RA GIS + 3DEP vs the 723-ft conservation pool (2026-12-04): Lake Country west-row pads 7-8 m above pool, 100-150 m back behind the loop road and lawn; Green Country ~150 m from the marina cove; lake views -> lakeview'.",
+  "PHONE: empty -> 918-295-3310 (TravelOK 'Park Office: 918-295-3310').",
+  "Count: stored 102 (from note prose 'Green Country (45) and Lake Country (57)') -> 130: RA lists 71 RV + 59 tent sites across Green Country, Lake Country and Red Carpet.",
+  "Season: stored manual year_round agrees with RA 'Status: Open year round' - not rewritten."
+ ]
+}

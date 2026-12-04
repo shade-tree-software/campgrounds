@@ -1,0 +1,54 @@
+{
+ "id": 6618,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/fort-cobb-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260032 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round'; loops Blackjack, Cabins, Caddo Hill, Catfish Cove, Cove Road, Deer Run, Eagles Nest, Flagpole, Goose Feather, Sunset Cove, Tent Hill - no loop or area called 'Area 2'",
+  "okstateparks.reserveamerica.com campsiteSearch.do + campsitePaging.do for parkId 1260032 (393 units) and every Blackjack and Tent Hill campsiteDetails.do page (plain curl, 2026-12-04): Blackjack 41 RV sites - 25 'RV Semi Modern' (Electricity Hookup 30 or 30/50, Water Hookup Y), 14 'RV Premium' (30/50 or 30, water), 2 'RV Modern' BJ033/BJ034 (30/50, water, Sewer Hookup Y); all 'Back-In', Max Vehicle Length 35-60 ft; BJ001, BJ024 and BJ031 are not listed. Blackjack site centroid 35.17903,-98.47430. Tent Hill (11 RV Semi Modern + 15 tent) is a separate loop ~380 m east (centroid 35.17854,-98.47018)",
+  "okstateparks.reserveamerica.com campsiteDetails.do 1 night (arvdate 1/12/2027, 3/16/2027 Tuesdays, 6/19/2027 Saturday; plain curl, 2026-12-04): BJ004 (Semi Modern) $30.00 / $30.00 / $32.00 Per Night; BJ033 (Modern) $32.00 / $32.00 / $34.00; BJ002 and BJ038 (Premium) $36.00 / $36.00 / $38.00",
+  "https://www.travelok.com/state-parks/fort-cobb-state-park (plain curl 2026-12-04): 'Fort Cobb State Park has 279 RV sites, 34 have full-hookups, 102 tent sites and five cabins available for online reservations'; amenities include 'Dump Station', 'Elec. 30 Amp', 'Elec. 50 Amp', 'Full Hookups', 'Showers'; 'Park Office: 405-643-2249'; no notices",
+  "https://d1pk12b7bb81je.cloudfront.net/okdataengine/appmedia/documents/5/5814/RSV%20BJ%20other.pdf (TravelOK maps page 'Blackjack Campground Map', 2026-12-04): sites 2-44 along a strip between a lake arm (west) and the park road, boat ramp at the north end, two comfort stations",
+  "https://d1pk12b7bb81je.cloudfront.net/okdataengine/appmedia/documents/1/1883/Ft_Cobb.pdf (OWRB 'Lakes of Oklahoma', US Bureau of Reclamation lake): 'Normal Elevation: 1,342.0 feet'",
+  "3DEP (USGS EPQS) 2026-12-04, lidar water surface 1342.5-1343.8 ft: BJ002 1358.5, BJ003 1358.2, BJ007 1358.2, BJ012 1356.4, BJ016 1353.2, BJ018 1352.6, BJ020 1356.3, BJ038 1352.5 ft. Profiles west to the water: BJ018 1352.6 -> 1351.7 (5 m) -> 1344.0 (10 m) -> 1342.5 (15 m); BJ016 1353.2 -> 1352.7 (8 m) -> 1348.1 (14 m) -> 1342.5 (20 m); BJ012 1356.4 -> 1355.9 (10 m) -> 1346.7 (18 m) -> 1345.9 (26 m); BJ038 1352.5, water 1343.2 at ~30 m north",
+  "Esri World_Imagery 35.1789,-98.4735 (660 m) and 35.1785,-98.4750 (300 m) with the RA site points and the stored pin plotted, 2026-12-04: the west row (BJ002-BJ018) sits on open red dirt with scattered trees on the lake side of the campground road, 12-30 m from the shoreline; the inner sites BJ019-BJ034 are under trees away from the water; BJ035-BJ044 at the north tip behind a treed bank; the stored pin is on the open beach ~25 m south of BJ002, ~270 m from the site centroid",
+  "trips.campground_references(6618) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do for Blackjack, parkId 1260032 ('Electricity Hookup: 30/50' on the Premium and several Semi Modern sites; 'Water Hookup: Y' on all 41 RV sites; 'Sewer Hookup: Y' on BJ033 and BJ034), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 41, "pull_through": false},
+   "source": "okstateparks.reserveamerica.com campsite list for parkId 1260032, loop Blackjack (25 RV Semi Modern + 14 RV Premium + 2 RV Modern, every one 'Back-In'), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true, "flush_toilets": true},
+   "source": "https://www.travelok.com/state-parks/fort-cobb-state-park (park amenities 'Showers', 'Dump Station', 'Restrooms') + the Blackjack Campground Map's two comfort stations, read 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 30,
+    "nightly_high": 38,
+    "currency": "USD",
+    "surcharges": {"full_hookup": 2, "premium_site": 6, "weekend": 2},
+    "checked": "2027",
+    "note": "Blackjack, a night on weekdays: water and electric $30; full hookups (BJ033, BJ034) $32; premium water and electric $36. Saturday +$2. Same in January, March and June 2027; read 2026-12-04."
+   },
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes for BJ004, BJ033, BJ002 and BJ038 on 1/12/2027, 3/16/2027 and 6/19/2027 ($30/$32/$36 weekdays, $32/$34/$38 Saturday), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Blackjack Campground at Fort Cobb State Park, on a strip of land along a west arm of Fort Cobb Lake: the west-row sites (BJ002-BJ018) look over the lake from about 3-5 m above it, 12-30 m back over open ground and a steep bank; the inner and north-tip sites sit under trees. Boat ramp at the north end. --Claude",
+ "summary": "RA live: no 'Area 2' exists; the pin and evidence sit at the Blackjack loop - 41 back-in RV sites (25 W/E, 14 premium 30/50, 2 FHU), 35-60 ft, $30-38 (Jan/Mar/Jun 2027). Hookups electric 50 added; count 41; showers/dump/flush. Lakefront -> lakeview lead (pads 3-5 m above the 1,342-ft normal pool over a steep bank). Rename to Blackjack + overlap with 6609; pin ~270 m; phone 405-643-2249.",
+ "flags": [
+  "NAME / SCOPE: ReserveAmerica's loops for Fort Cobb are Blackjack, Caddo Hill, Catfish Cove, Cove Road, Deer Run, Eagles Nest, Flagpole, Goose Feather, Sunset Cove and Tent Hill - nothing is called 'Area 2', and TravelOK names no areas. The stored pin (35.17690,-98.47579) and the stored waterfront evidence sit at the south end of the Blackjack loop, so this result describes Blackjack Campground (TravelOK has a 'Blackjack Campground Map'). Proposed name: 'Fort Cobb State Park - Blackjack Campground'. OVERLAP: entry 6609 'Fort Cobb State Park - West Shore Coves (Deer Run / Eagle's Nest / Blackjack)' also claims Blackjack, and 6591 'Fort Cobb State Park' covers the whole park - the reviewer should narrow 6609 to Deer Run / Eagles Nest (or drop this one as a duplicate). Blackjack's own centroid 35.17903,-98.47430 is ~700 m from Deer Run (DR001 35.17457,-98.47235) and ~1.5 km from Eagles Nest (EN001 35.16530,-98.47137), on its own road with its own boat ramp and map.",
+  "WATERFRONT LEAD lakefront -> lakeview (default down; stored value is --Claude, not --AWH): Fort Cobb normal pool 1,342.0 ft (OWRB 'Lakes of Oklahoma', USBR); lidar water 1342.5-1343.8. The closest RV pads are the west row BJ002-BJ018 (sold nightly): BJ016 1353.2 ft and BJ018 1352.6 ft = 3.2-3.4 m above pool, water 15-20 m west, but the last 5-8 m are a steep bank (BJ018: 1351.7 -> 1344.0 ft in 5 m, ~2.3 m drop; BJ016: 1352.7 -> 1342.5 over 12 m); BJ002-BJ012 are 4.4-5 m above with water 26-35 m away. That is the curation doc's '2-3.7 m bank at ~30 deg' view case, not a 1-2 m gentle bank. The stored evidence ('camper at the Fort Cobb Lake waterline on an open red-dirt/sand apron') was read at 35.1765,-98.4755, the open beach south of BJ002 where people park, not a numbered pad. Replacement evidence: 'RA GIS points on Esri imagery + 3DEP (2026-12-04): west-row pads BJ002-BJ018 sit 3.2-5 m above the 1,342-ft normal pool, 12-35 m back over open ground ending in a steep ~2-3 m bank; lake in full view -> lakeview'.",
+  "PIN MOVE: 35.17690,-98.47579 -> 35.1790,-98.4743 (~270 m NNE; the stored pin is on the beach south of site BJ002; Blackjack's 41 RA site points average 35.17903,-98.47430).",
+  "PHONE: empty -> 405-643-2249 (TravelOK 'Park Office: 405-643-2249').",
+  "Fees note: rewritten for Blackjack's own site types (no premium full-hookup here); the booking/card/parking boilerplate is in the state:OK row and was dropped. nightly_high 30 -> 38 (premium site on a Saturday).",
+  "Season: stored manual year_round agrees with RA 'Status: Open year round' - not rewritten."
+ ]
+}

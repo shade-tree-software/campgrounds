@@ -8,7 +8,7 @@ PRICE GATE (corrected 2026-12-04): reservation/booking fees are EXCLUDED; only m
 
 ## RESUME HERE
 
-Next id 15903. NEXT: p3-870.
+Next id 15903. NEXT: p3-871.
 
 **Quickest restart** (S = the session scratchpad):
 
@@ -26,3 +26,4 @@ Batches applied:
 - p3-867 (2026-12-04): 8 applied, drops 6687 Bobcat Creek ($58.62, no gateway) + 14719 Brixey Lake + 6782 Arrowhead RV Pauls Valley (long-stay); 6576/6653 -> lakeview, 6584 -> not waterfront; pins 6776/6578/6576; phones x8; website 6776; lead 2 (Arrowhead SP split).
 - p3-868 (2026-12-04): 11 applied, no drops; 6634/6712/6636 -> lakeview; 6607 -> not waterfront; pins 6658/6634/6630/6712/6607; phones x8; websites 6630/6636/6798; lead 3 (Grand Lake Cherokee split).
 - p3-869 (2026-12-04): 10 applied, drop 6763 Deer Run Afton (long-stay, no rate); 6635/6830 -> lakeview; 15476 -> not waterfront; 6632 evidence corrected; pins 6831/6632/6830; phones x5; websites 6632/6635.
+- p3-870 (2026-12-04): 9 applied, drops 6722 Grand Country (no presence) + 6724 K River (own-ground ATV + fee); 6618/6571/6574 -> lakeview; 6582 -> riverview; 6581 confirmed; renames Red Rock RV Park, Fort Cobb Blackjack; pins 6618/6582; phones x6; websites 6705/6581; leads 4-6 (splits).

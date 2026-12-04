@@ -1,0 +1,55 @@
+{
+ "id": 6724,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://kriver.com/ (operator; plain curl with 'Mozilla/5.0' got a Mod_Security 406, read with plain curl and a full desktop Chrome UA, 2026-12-04): 'K River Campground is located on 100 acres in the Kiamichi Mountains near Antlers, OK. We offer treehouses, glamping tents, cabins, tent sites, ATV trails, tubing, kayaking, and canoeing from our stone-bottom beach on the Kiamichi River'",
+  "https://kriver.com/accommodations/ (same route; page dateModified 2026-02-14): 'Premium RV Sites Drive through site 30/50 amp electricity hook up Water Sewage $50 / night (Max Rig Length: 60 ft.)'; 'Standard RV Sites 30 amp electricity hook up Water $45 / night ( Max Rig Length: 60 ft. )'; 'Boon Docking/Dry RV s Camping $25 / night'; tent sites '$20.00 night for 2 people $7.00 for each additional person over the age of 18' / with electric '$25.00'; 'Campground Day Pass: $7'; 'Internet: Basic – Free'; Check Availability -> https://api.staylist.com/irm?account=103",
+  "https://kriver.com/activities/ (same route): tube, river mat, canoe and kayak rentals and float trips; 'Off-Road Vehicles Pass: Daily Pass $8 each Recovery/Tow $30'; '415209 E 1842 Rd Moyers, OK 74557 580.298.2442'",
+  "https://kriver.com/about/ (same route): amenities 'Beer garden', 'Petting zoo', 'Laundry room', 'Free wifi', 'Clubhouse with beer, snacks & supplies', 'Public showers & restroom', 'ATV nature trails', 'RV dump station', 'Venue (stage, smoker & pavilion)'; 'Please refrain from loud noises 11:00pm to 9:00am'",
+  "https://api.staylist.com/irm?account=103 (Staylist engine, plain curl 2026-12-04): K River's booking form ('(580) 298-2442'; check-in/out, adults, types) - no search run",
+  "Google Maps panel (gm.py under the lock, 2026-12-04): 'K River Campground' 4.7 (478 reviews), 415209 E 1842 Rd, Moyers, phone +1 580-298-2442, website kriver.com, point 34.34106,-95.63517",
+  "Esri World_Imagery 34.3410,-95.6350 (440 m), 2026-12-04: the Kiamichi River (~40-60 m wide here) runs along the south edge behind a continuous wooded bank; the RVs cluster by the office near the highway ~250 m from the river, cabins and treehouses scattered under trees between",
+  "trips.campground_references(6724) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 45,
+    "nightly_high": 50,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Standard RV sites (30 amp, water) $45 a night; premium drive-through sites (30/50 amp, water, sewer) $50; dry RV camping $25. Off-road vehicle pass $8 a day each. From the park's accommodations page (updated February 2026), read 2026-12-04."
+   },
+   "source": "https://kriver.com/accommodations/ ('Standard RV Sites ... $45 / night', 'Premium RV Sites ... $50 / night', 'Boon Docking/Dry RV s Camping $25 / night'; page modified 2026-02-14) + https://kriver.com/activities/ ('Off-Road Vehicles Pass: Daily Pass $8 each'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://api.staylist.com/irm?account=103"},
+   "source": "https://kriver.com/accommodations/ ('Check Availability' -> Staylist account 103), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://kriver.com/accommodations/ ('Premium RV Sites Drive through site 30/50 amp electricity hook up Water Sewage'), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"max_rig_ft": 60, "pull_through": true},
+   "source": "https://kriver.com/accommodations/ ('Max Rig Length: 60 ft.' on both RV site types; premium sites 'Drive through'), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": true, "dump": true, "camp_store": true},
+   "source": "https://kriver.com/about/ ('Public showers & restroom', 'Laundry room', 'Free wifi', 'RV dump station', 'Clubhouse with beer, snacks & supplies'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Private campground on 100 acres in the Kiamichi Mountains near Antlers, on the Kiamichi River: a stone-bottom river beach for swimming and tubing, kayak and canoe rentals and float trips, plus treehouses, cabins and glamping tents. The RV sites sit up by the office, back from the river. ATV trails run on the property (daily off-road pass), so expect off-road vehicle traffic and noise; beer garden, petting zoo and an event stage. --Claude",
+ "summary": "Operator (Mod_Security 406 to bare UA; read with desktop UA): RV $45 (30 A W/E) / $50 (30/50 FHU drive-through), dry $25, max rig 60, Staylist booking; showers, laundry, wifi, dump, store. Google 4.7 (478). OHV FLAG: ATV trails on its own 100 acres with an $8 daily off-road pass. Not waterfront holds.",
+ "flags": [
+  "OHV QUESTION (flag, reviewer decides - AWH default ruling 6): K River is a general river campground (tubing, kayaks, treehouses, cabins, tent and RV sites), but riding happens on its own grounds and it charges for it: about page 'ATV nature trails', home page 'ATV trails', activities page 'Off-Road Vehicles Pass: Daily Pass $8 each Recovery/Tow $30'. Ruling 6 puts a park out when riding happens on its own trail system or it charges riding fees, and keeps a general campground with an OHV side - both describe it. Kept here with a noise caveat in the note; reviewer may read it as out.",
+  "PRICE GATE: $45 a night for the standard 30-amp RV site (2 adults; operator page modified 2026-02-14) - under US$50; premium $50. Google 4.7 (478). RV Life 4.5 / $$. Not long-stay in character (RV storage at $70/month is storage, not stays).",
+  "WATERFRONT: stored not waterfront holds - the RVs sit by the office ~250 m from the Kiamichi, which runs ~40-60 m wide behind a wooded bank; no RV site shown on the river (the operator's riverside units are treehouses).",
+  "Booking engine: Staylist (api.staylist.com account 103) -> platform 'operator' with its URL; the stored booking was derived from note prose."
+ ]
+}
