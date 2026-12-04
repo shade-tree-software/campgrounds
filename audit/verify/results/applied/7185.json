@@ -1,0 +1,66 @@
+{
+ "id": 7185,
+ "checked": "2026-12-03",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10158892 (read 2026-12-03): 'Townsend', STANDARD, not deactivated, facility_phone 'N/A', rule scanAndPay 1; Overview: 'This location is available on a first-come, first-served basis only. Visitors are required to physically arrive at the campground to purchase and claim a site ... pay for your campsite(s) by scanning a QR code using the Recreation.gov mobile app'; Recreation: 'Boat ramp,Tent camping,Picnic tables,Parking'",
+  "https://www.recreation.gov/api/camps/campgrounds/10158892/rates (2026-12-03): 'First-come, First-served Season' Walk In, all ScanPay templates STANDARD NONELECTRIC per_night 3, weekend 0, holiday 0",
+  "https://www.recreation.gov/api/camps/campgrounds/10158892/campsites (2026-12-03): public sites 01-09 STANDARD NONELECTRIC Overnight 'Not Reservable', loop Townsend, with lat/lng; 10-25 and ScanPay 2-4 are MANAGEMENT records (23-25 deactivated); plus one 'Standard' Scan and Pay placeholder. No equipment or length attributes (catx.py: 10 STANDARD NONELECTRIC, no max length)",
+  "https://www.fs.usda.gov/r08/texas/alerts/angelina-national-forest-0 (read 2026-12-03): 'Angelina National Forest Townsend Recreation area and boat ramp are closed due to low lake lakes. Alert Start Date: August 6, 2025 Alert End Date: N/A Contact ... Angelina Ranger District ... 936-897-1068', last updated August 12, 2025 (also listed on https://www.fs.usda.gov/r08/texas/alerts with 'Forest Order: #CO-08-13-03-25-003' printed just above it). No Townsend page exists under fs.usda.gov/r08/texas/recreation (three slugs 404; the Angelina NF page does not list it)",
+  "https://www.waterdatafortexas.org/reservoirs/individual/sam-rayburn (2026-12-03): 'Conservation pool elevation 164.40 ft above NGVD29' (50.11 m); 30-day CSV 2026-12-03 level 152.37 ft, 59.4% full",
+  "Esri World_Imagery 2026-12-03 at 31.3492,-94.3143 (200 m half-width, leaf-off capture with the lake near full), rec.gov site points plotted: sites 01-04 and 09 under pine/hardwood canopy 100-170 m from the shore; 05-08 on the open, sparsely treed slope of the point; boat ramp and parking lot to the south-east",
+  "USGS 3DEP (EPQS) 2026-12-03: site 05 54.6 m, 06 53.0 m, 07 52.1 m, 08 53.2 m, 01 57.3 m; shore points 31.34876,-94.31509 = 50.9 m, 31.34860,-94.31528 = 48.5 m, 31.34923,-94.31547 = 50.7 m - the 164.4-ft (50.11 m) line lies ~40-45 m from site 07 (2 m below it) and ~55-60 m from 05/06"
+ ],
+ "groups": {
+  "status": {
+   "values": {
+    "operating": "temporarily_closed",
+    "note": "The Forest Service closed the Townsend Recreation Area and boat ramp on 2025-08-06 for low lake levels; no end date posted (alert last updated 2025-08-12)."
+   },
+   "source": "https://www.fs.usda.gov/r08/texas/alerts/angelina-national-forest-0 (read 2026-12-03)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 9
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10158892/campsites (public sites 01-09, STANDARD NONELECTRIC; the rest are management records)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10158892/campsites (every public site STANDARD NONELECTRIC)",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 3,
+    "nightly_high": 3,
+    "currency": "USD"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10158892/rates (Walk In, STANDARD NONELECTRIC per_night 3, read 2026-12-03)",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "recreation.gov",
+    "fcfs": "always",
+    "note": "First come, first served: claim a site on arrival and pay with the Recreation.gov app (Scan and Pay)."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10158892 (Overview, scanAndPay rule)",
+   "method": "manual"
+  }
+ },
+ "note": "USFS Angelina National Forest campground on a point on Sam Rayburn Reservoir, with a boat ramp: small primitive sites, a few on the open slope above the shore and the rest under pines. Closed since August 2025 for low lake levels, and no page gives a site length: call the Angelina Ranger District to confirm before going. --Claude",
+ "summary": "rec.gov: 9 public standard non-electric sites (01-09; count 10 -> 9), $3 Scan & Pay, first-come; FS alert: 'Townsend Recreation area and boat ramp are closed due to low lake lakes' since 2025-08-06, no end date -> status temporarily_closed (about 16 months; drop-candidate territory from ~Feb 2027); lakeview kept, with a lakefront lead on site 07; phone '' -> 936-897-1068.",
+ "flags": [
+  "STATUS temporarily_closed: FS alert 'Townsend Recreation area and boat ramp are closed due to low lake lakes. Alert Start Date: August 6, 2025 Alert End Date: N/A' (Forest Order #CO-08-13-03-25-003). Sam Rayburn was 152.37 ft on 2026-12-03, 12 ft below its 164.4-ft conservation pool. The closure has stood ~16 months with no reopening date: under the 18-month rule (AWH 2026-11-28) it becomes a DROP CANDIDATE around February 2027 if still in force. rec.gov still sells nothing to check against (first-come only).",
+  "WATERFRONT lakeview kept; LAKEFRONT LEAD on site 07 (not a change). Conservation pool 164.4 ft NGVD29 = 50.11 m (waterdatafortexas.org). rec.gov point for site 07 (31.348649,-94.314744) is 52.1 m on 3DEP, ~2 m above the pool line ~40-45 m away over the open, sparsely treed slope of the point (Esri leaf-off) - it may earn lakefront under the kayak test; sites 05/06 (54.6/53.0 m) are ~55-60 m back, 01-04 and 09 sit under canopy 100-170 m from the water. rec.gov site points are not surveyed and only one site would carry the value, so it stays down until a site photo confirms.",
+  "PHONE: stored '' -> 936-897-1068 (Angelina Ranger District, on the FS alert; rec.gov lists 'N/A').",
+  "WEBSITE: the second link https://www.fs.usda.gov/r08/texas is the generic forest home; no Townsend page exists in the new FS site - suggest https://www.fs.usda.gov/r08/texas/alerts/angelina-national-forest-0 (the closure) or https://www.fs.usda.gov/r08/texas/recreation/angelina-national-forest. rec.gov link https://www.recreation.gov/camping/campgrounds/10158892 confirmed.",
+  "FACILITIES: stored vault_toilets (note prose) - rec.gov lists only 'Boat ramp, Tent camping, Picnic tables, Parking'; left. FIT: rec.gov gives no equipment or length for any site; 'Tent camping' is the only camping word on rec.gov. No agency length or RV wording found either way - unclear fit, keep with the call line (AWH 2026-11-02).",
+  "PIN 31.3490,-94.3130 is ~130 m east of the site centroid (31.3492,-94.3144) - under 250 m, no move."
+ ]
+}
