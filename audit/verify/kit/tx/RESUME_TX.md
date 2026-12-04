@@ -161,3 +161,4 @@ Batches applied:
 - TX lead 31 (2026-12-04): rockin-r-covington ADD 15873 - $45 by phone (RoverPass adds its own $5.10 channel fees - not counted since the park books by phone), 50 A full hookups, Google 5.0/13; worker-leaning, call-to-confirm caveat; not waterfront. Next id 15874.
 - TX lead 32 (2026-12-04): texarkana-rv-park SKIP - it is the Texarkana KOA Journey (koa.com booking), Google 3.8/546, RV Life 3.5*/205; otherwise $50 and ~41% nightly. Next id 15874.
 - TX lead 33 (2026-12-04): calaveras-neighbour ADD 15874 Water View RV Park - $60-75 on Campspot, San Antonio gateway 24 km; 64 sites 30/50 A, 47+ open for a night; lakeview (operator 'Premium Lake View' sites, lake 190-250 m, no lake access - reversible). Next id 15875.
+- TX lead 34 (2026-12-04): sweetwater-pappys-spots SKIP - Pappy's Bait & Grill and its successor general store both permanently closed on Google; the spots rest on a 2010 fan page. Next id 15875.
