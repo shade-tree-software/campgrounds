@@ -1,0 +1,62 @@
+{
+ "id": 6599,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/mcgee-creek-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260054 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round.'; loops Big Rock, Black Jack, Buster, Huts, Post Oak, Potapo, T Hill; 95 units",
+  "okstateparks.reserveamerica.com campsiteSearch.do / campsitePaging.do + campsiteDetails.do for the 16 Potapo sites (plain curl, 2026-12-04): PT006-PT011 and PT013 'RV Modern' = 30 A, water, sewer; PT001-PT005, PT014-PT016 'RV Semi Modern' = water + 30 A (PT003, PT016 30/50 A); PT012 typed Semi Modern with '110' amp, sewer and no length (likely the host pad); Max Vehicle Length 30-50; PT003 Pull-Through; every site 'Near Water - no'; GIS centroid 34.33094,-95.90991",
+  "okstateparks.reserveamerica.com one-night quotes (plain curl, 2026-12-04): Tue 1/12/2027 and Tue 3/9/2027 - PT001 (Semi Modern) $28, PT006 (Modern) $32; ok_booking_rates_2026-10-12.jsonl (read 2026-10-12): Tue 6/15/2027 PT001 $28, PT010 $34; Sat 6/19/2027 PT001 $32, PT010 $38",
+  "https://www.travelok.com/state-parks/mcgee-creek-state-park (plain curl, 2026-12-04): 'Park Office: 580-889-5822'; 'Enjoy year round camping at McGee Creek with all reservations being made online.'; 'The Potapo Area consists of a two-lane boat ramp, paved RV sites with water and electric service, a comfort station with showers and more.'; 'eight lake huts located near the Potapo Campground ... a back porch overlooking the lake'",
+  "Lake level: McGee Creek Reservoir conservation pool 577 ft (OWRB Oklahoma Water Atlas via Wikipedia 'Its pool elevation is 577 ft'); flood pool 595.5 ft",
+  "3DEP (USGS 3DEPElevation ImageServer getSamples, same values as EPQS) 2026-12-04, transects toward the shore: PT001 593.4 ft -> 579.9 at 24 m, 576.6 at 32 m (NNW); PT003 597.4 -> 577.9 at 48 m; PT004 600.7 -> 577.5 at 48 m; PT002 transect unread (502/504)",
+  "Esri World_Imagery 34.3309,-95.9100 (400 m) with the RA site points, 2026-12-04: the loop sits in pine/oak woods on a slope above the north shore; the shore-side sites PT001/PT002 are ~20 m from the vegetation edge with trees and scrub between, a bare drawdown band below; the other sites are 50-120 m back in the trees",
+  "trips.campground_references(6599) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 16, "max_rig_ft": 50, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com campsite list and detail pages, Potapo loop of parkId 1260054 (16 RV sites; Max Vehicle Length 30-50; PT003 pull-through), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com campsite detail pages, Potapo loop (water at all 16; sewer at the 7 Modern sites; 30/50 A at PT003 and PT016), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true},
+   "source": "https://www.travelok.com/state-parks/mcgee-creek-state-park ('The Potapo Area consists of ... a comfort station with showers'), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.travelok.com/state-parks/mcgee-creek-state-park ('Enjoy year round camping at McGee Creek') + RA 'Status: Open year round.', read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true},
+   "source": "https://www.travelok.com/state-parks/mcgee-creek-state-park ('all reservations being made online') + okstateparks.reserveamerica.com parkId 1260054, read 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 28,
+    "nightly_high": 34,
+    "currency": "USD",
+    "surcharges": {"full_hookup": 6, "weekend": 4},
+    "checked": "2027",
+    "note": "A night on weekdays: water and electric $28; full hookups $32 in winter and spring, $34 in June. Saturday +$2 in January, +$4 in June. Read 2026-12-04."
+   },
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes (PT001, PT006) on 1/12/2027 and 3/9/2027, read 2026-12-04; June 2027 and Saturday prices from ok_booking_rates_2026-10-12.jsonl",
+   "method": "manual"
+  }
+ },
+ "note": "Potapo Landing, on the north side of McGee Creek Lake: a one-way loop of paved RV sites in pine and oak woods on the slope above the shore, with a two-lane boat ramp; the park's eight lake huts are next to it. --Claude",
+ "summary": "RA live: 16 RV sites (7 FHU 30 A, 9 W/E, 2 of them 30/50; 30-50 ft); $28-34 weekday. WATERFRONT DOWN lakefront -> lakeview: pads 5-7 m above the 577-ft pool, pool line 30-48 m out through trees. PIN 3.5 km off (sat on Buster Hight) -> 34.33094,-95.90991. Phone 580-889-5822 confirmed.",
+ "flags": [
+  "WATERFRONT DOWN (lakefront -> lakeview): McGee Creek conservation pool 577 ft (OWRB). The nearest sites to the shore, PT001 (and PT002 beside it; both 'RV Semi Modern', sold nightly at $28), have the pad at 593.4 ft = 5.0 m above the pool, which is reached ~30 m out through trees and scrub; PT003 597.4 ft (6.1 m up, pool line 48 m), PT004 600.7 ft (7.2 m up, 48 m). RA marks every Potapo site 'Near Water - no'. Pads 5-7 m up a wooded slope fail the kayak test (KY lesson: 4-6 m above = view). The lake shows through the trees from the shore row. Replacement evidence: 'RA GIS + 3DEP + Esri 2026-12-04: Potapo shore row PT001/PT002 5.0 m above the 577-ft conservation pool, line ~30 m out through trees/scrub; PT003/PT004 6-7 m up at 48 m; RA Near Water - no on all 16 -> lakeview'.",
+  "PIN MOVE: stored 34.31780,-95.87480 sits in the Buster Hight loop (~140 m from its centroid), 3.54 km from Potapo. RA GIS centroid of the 16 Potapo sites: 34.33094,-95.90991 (Open-Meteo elevation 174 m, as stored).",
+  "NOTE: 'many waterfront with private decks' (RA: every site 'Near Water - no'; the decks are the lake huts' back porches) and 'mostly 30-amp, two 50-amp, water' (7 sites also have sewer) were wrong; 'year-round, reservable online' redundant - rewritten.",
+  "SITES (info): PT012 is typed 'RV Semi Modern' but lists '110' amp, sewer and no length - probably the host pad; counted as RA lists it.",
+  "OVERLAP (info): 6608 is Buster Hight, ~3.5 km away on its own road - a separate campground; the stored Potapo pin sat on it."
+ ]
+}

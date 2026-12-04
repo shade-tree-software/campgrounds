@@ -1,0 +1,57 @@
+{
+ "id": 6573,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/natural-falls-state-park/r/campsiteSearch.do?contractCode=OK&parkId=1260023 + campsitePaging.do (plain curl with a cookie jar, 2026-12-04): 68 units - Rankin RV Area 44 (32 'RV Semi Modern', 9 'RV Modern', 3 'RV Premium'), Tent Area 17, Yurts Area 5, a shelter and the reunion center",
+  "okstateparks.reserveamerica.com campsiteDetails.do for all 44 Rankin RV Area sites (plain curl, 2026-12-04, arrival 1/12/2027): Semi Modern = water + electric 30 A (RV024-RV027, RV041-RV044 30/50 A), Modern RV003, RV005-RV007, RV020-RV022 = water, sewer, 30 A (RV003 30/50); Premium RV004 = full hookups 30 A, RV023/RV045 = water + 30/50 A; RV001/RV002 (typed Modern) list no hookups or length; Max Vehicle Length 46-128; 10 pull-throughs (RV023-RV027, RV041-RV045); GIS centroid 36.17384,-94.67152",
+  "okstateparks.reserveamerica.com one-night quotes (plain curl, 2026-12-04): Tue 1/12/2027 - Semi Modern $28, Premium water/electric $33, Modern $34, Premium full hookup (RV004) $37; Sat 1/16/2027 - RV008 $30, RV045 $35, RV005 $36, RV004 $39",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl and the stored fees note (RA June 2027 nights, read 2026-10-12): the same $28/$33/$34/$37 ladder, Saturday +$2",
+  "https://www.travelok.com/state-parks/natural-falls-state-park (plain curl, 2026-12-04): 'Park Office: 918-422-5802'; Facility Amenities 'Dump Station Elec. 30 Amp Elec. 50 Amp Full Hookups ... Pull Thru Sites Restrooms Showers Water Hookup'",
+  "Esri World_Imagery 36.1738,-94.6715 (cloud over the loop) and USGS NAIP same point, 2026-12-04: pads under canopy at the RA site points, the park's day-use lawns and lot to the north; no lake or stream beside the loop",
+  "trips.campground_references(6573) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 44, "max_rig_ft": 128, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com campsite detail pages, Rankin RV Area of parkId 1260023 (44 RV sites; Max Vehicle Length 46-128; 10 pull-throughs), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com campsite detail pages, Rankin RV Area of parkId 1260023 (water at every hookup site, sewer at the 7 Modern sites and RV004, 30/50 A at 12 sites), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true},
+   "source": "https://www.travelok.com/state-parks/natural-falls-state-park (Facility Amenities 'Dump Station', 'Showers'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260023 (every RV site bookable online), read 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 28,
+    "nightly_high": 37,
+    "currency": "USD",
+    "surcharges": {"full_hookup": 6, "premium_site": 5, "weekend": 2},
+    "checked": "2027",
+    "note": "A night on weekdays: water and electric $28; premium water and electric $33; full hookups $34; the premium full-hookup site $37. Saturday +$2. Same in January and June 2027. Read 2026-12-04."
+   },
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes (RV008, RV045, RV005, RV004) on 1/12/2027 and 1/16/2027, read 2026-12-04; June 2027 from ok_booking_rates_2026-10-12.jsonl",
+   "method": "manual"
+  }
+ },
+ "note": "Small park around a 77-ft waterfall near West Siloam Springs, with the RV sites under trees in the Rankin RV Area; also tent sites and five yurts. --Claude",
+ "summary": "RA live: Rankin RV Area 44 RV sites (32 W/E, 9 FHU, 3 premium), 30/50 A, 10 pull-throughs, lengths 46-128 (old '~30 ft' wrong); $28-37 weekday, Sat +$2. PIN 111 km off (latitude typo 35.1755 -> 36.17384). Phone added 918-422-5802. Not waterfront holds.",
+ "flags": [
+  "PIN MOVE: stored 35.1755,-94.6695 is ~111 km south of the park (a latitude typo: 35 for 36, near Spiro). RA GIS centroid of the 44 Rankin RV Area sites is 36.17384,-94.67152 (pads visible under canopy on NAIP). Open-Meteo elevation there 341 m (stored 334 m was read at the wrong pin).",
+  "PHONE: stored empty -> 918-422-5802 (TravelOK 'Park Office: 918-422-5802').",
+  "SITES: stored max_rig_ft 30 (from note prose) contradicted by RA Max Vehicle Length 46-128 on every hookup site; RV001/RV002 are typed 'RV Modern' but list no hookups or length (possibly host pads) - counted in the 44 as RA lists them.",
+  "NOTE: '7 full-hookup' (RA: 9 Modern/Premium full-hookup sites) and 'max RV length ~30 ft' were wrong - rewritten.",
+  "WATERFRONT (info): not waterfront holds - no lake; the falls and creek are in the ravine away from the RV loop.",
+  "SEASON (info): stored year_round true is a manual value from the RA season schedule - left alone."
+ ]
+}

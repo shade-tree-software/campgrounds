@@ -1,0 +1,12 @@
+# p3-872 notes
+## 6573 DONE (pin 111 km latitude typo -> 36.17384,-94.67152; 44 RV; $28-37; phone 918-422-5802)
+## 6583 DONE (19 RV + 25 tent; $28; phone 918-914-2787; water off Nov-Apr note)
+## 6599 DONE (Potapo lakefront->lakeview 5-7 m up; pin 3.5 km; 16 RV $28-34)
+## 6608 DONE (Buster lakeview holds; pin 628 m; 25 W/E $28; phone)
+## 6651 DONE (lakefront->lakeview bluff 6.6-8.4 m; season 03-15..10-30; pin 330 m; 95 sites $26-30)
+## 6713 DONE ($45 Firefly; 15/38 nightly; G 4.4/117; phone -> 918-235-4826)
+## 6694 DONE (operator 406; full-UA retry DENIED; $43 from 2026-10-16 capture; G 4.5/312; phone 918-618-2140)
+## 14712 DONE (no site; G 4.1/163; $25 reported; DROP CANDIDATE long-stay test 2)
+## 6711 DONE (no rate - CampLife 403 curl+browser; 33 PT online; G 4.7/253; homes with lots flag)
+## 6692 DONE (406 today; $31-33 from 2026-10-16 capture; G 4.2/213; phone 405-258-2994)
+## 6718 DONE (no site; G 4.5/93; $20 reported 2025-26; keep)

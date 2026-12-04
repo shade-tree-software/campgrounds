@@ -1,0 +1,62 @@
+{
+ "id": 6608,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/mcgee-creek-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260054 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round.'; loop 'Buster' among Big Rock, Black Jack, Huts, Post Oak, Potapo, T Hill",
+  "okstateparks.reserveamerica.com campsiteSearch.do / campsitePaging.do + campsiteDetails.do for the Buster loop (plain curl, 2026-12-04): 25 'RV Semi Modern' sites BS001-BS025, every one water + 30 A (BS001, BS012, BS025 30/50 A), no sewer; Max Vehicle Length 30-50; BS012 Pull-Through; every site 'Near Water - no'; plus a shelter (SHL1); GIS centroid 34.31765,-95.87628",
+  "okstateparks.reserveamerica.com one-night quotes (plain curl, 2026-12-04): BS001/BS002 $28 Tue 1/12/2027, $28 Tue 3/9/2027 and Tue 4/13/2027, $30 Sat 1/16/2027; ok_booking_rates_2026-10-12.jsonl: $28 Tue 6/15/2027, $32 Sat 6/19/2027",
+  "https://www.travelok.com/state-parks/mcgee-creek-state-park (plain curl, 2026-12-04): 'Park Office: 580-889-5822'; 'Enjoy year round camping at McGee Creek with all reservations being made online. The Buster Hight Area features paved camping sites with water and electric service, a four-lane boat ramp, courtesy dock, comfort stations with showers, a dump station, fishing pier, playground and swim beach.'",
+  "Lake level: McGee Creek Reservoir conservation pool 577 ft (OWRB Oklahoma Water Atlas via Wikipedia)",
+  "3DEP (USGS 3DEPElevation ImageServer getSamples) 2026-12-04, transects from the east-point sites toward the shore: BS004 594.1 ft -> 576.8 at 56 m; BS005 593.6 -> 578.5 at 40 m, 576.1 at 48 m; BS007 594.6 -> 576.0 at 48 m; BS008 598.7 -> 575.0 at 56 m; BS006 transect unread (502/504)",
+  "Esri World_Imagery 34.3176,-95.8764 (400 m) with the RA site points, 2026-12-04: the loop covers a wooded point; the east-side sites BS004-BS008 sit 30-50 m from the shore with trees and an open grassy margin between, the rest further back in the trees",
+  "trips.campground_references(6608) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 25, "max_rig_ft": 50, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com campsite list and detail pages, Buster loop of parkId 1260054 (25 RV sites; Max Vehicle Length 30-50; BS012 pull-through), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": false},
+   "source": "okstateparks.reserveamerica.com campsite detail pages, Buster loop (water and 30 A at all 25, 30/50 A at BS001/BS012/BS025, no sewer) + TravelOK 'paved camping sites with water and electric service', read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true},
+   "source": "https://www.travelok.com/state-parks/mcgee-creek-state-park ('comfort stations with showers, a dump station' in the Buster Hight Area), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.travelok.com/state-parks/mcgee-creek-state-park ('Enjoy year round camping at McGee Creek') + RA 'Status: Open year round.', read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": null},
+   "source": "https://www.travelok.com/state-parks/mcgee-creek-state-park ('all reservations being made online') + okstateparks.reserveamerica.com parkId 1260054, read 2026-12-04; platform cleared as a duplicate of the state:OK row",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 28,
+    "nightly_high": 28,
+    "currency": "USD",
+    "surcharges": {"weekend": 4},
+    "checked": "2027",
+    "note": "Water and electric $28 a night on weekdays all year; Saturday $30 in January, $32 in June. Read 2026-12-04."
+   },
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes (BS001, BS002) on 1/12, 1/16, 3/9 and 4/13/2027, read 2026-12-04; June 2027 from ok_booking_rates_2026-10-12.jsonl",
+   "method": "manual"
+  }
+ },
+ "note": "Buster Hight Area at McGee Creek State Park, 17 miles east of Atoka: paved RV sites on a wooded point above McGee Creek Lake, with a four-lane boat ramp, courtesy dock, fishing pier, playground and swim beach. --Claude",
+ "summary": "RA live: 25 W/E RV sites (30 A, three 30/50; 30-50 ft; 1 pull-through), no sewer; $28 weekday, Sat $30-32. Lakeview holds: east-point sites 5.2-6.6 m above the 577-ft pool, line 46-57 m out. PIN 628 m -> 34.31765,-95.87628. Phone added 580-889-5822.",
+ "flags": [
+  "WATERFRONT (confirmed lakeview): McGee Creek conservation pool 577 ft (OWRB). Closest sites BS004, BS005, BS007, BS008 on the east side of the point: pads 593.6-598.7 ft = 5.2-6.6 m above the pool, pool line 46-57 m out across trees and a grassy margin. RA marks every Buster site 'Near Water - no'. BS006 (also east side, ~35 m from the shore on imagery) could not be measured (3DEP 502/504) - if it were low and open it would be the only candidate for more, but its neighbours are 5+ m up. Evidence line: 'RA GIS + 3DEP + Esri 2026-12-04: east-point sites BS004-BS008 5.2-6.6 m above the 577-ft conservation pool, line 46-57 m out through trees/grass margin -> lakeview'.",
+  "PIN MOVE: stored 34.31595,-95.88280 is ~628 m west of the loop (in woods off the park road). RA GIS centroid of the 25 Buster sites: 34.31765,-95.87628 (Open-Meteo elevation 190 m; stored 186).",
+  "PHONE: stored empty -> 580-889-5822 (TravelOK 'Park Office: 580-889-5822').",
+  "NAME (info): RA calls the loop 'Buster'; TravelOK 'The Buster Hight Area' - stored name fine.",
+  "NOTE: 'electric & water ... comfort stations/showers, dump station; year-round. Reservable online via ReserveAmerica' was redundant with fields - rewritten. booking.platform cleared (duplicates the state:OK row)."
+ ]
+}
