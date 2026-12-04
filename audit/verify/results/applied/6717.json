@@ -1,0 +1,43 @@
+{
+ "id": 6717,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.cityofperryok.com/page/perry-lake (City of Perry, plain curl, 2026-12-04; Apptegy page, text read from the embedded page JSON): 'Nestled just two miles off Highway 77, Perry Lake is a hidden gem ... A reservoir of the Upper Black Bear Creek system, this lake once served as the primary water source for the City of Perry ... its primary use is now for recreation. Perry Lake offers primitive camping as well as RV parking with full electrical, water, and sewer connections. Boating, skiing, swimming, and fishing'; Camping 'Primitive Camping: $10 per night RV Camping: $35 per night/$175 per week'; Fishing 'Individual $5 per day $10 annually ... Boating Permit $10 per day $30 annually'; Contact 'Phone: 580-572-9465'",
+  "https://www.cityofperryok.com/page/ccc-lake-and-park/ (the stored website, plain curl 2026-12-04): CCC Lake page - 'Just to the South of Perry on Highway 86 ... Three pavilions ... Swimming and fishing are allowed, and a boat ramp'; rentals are pavilions and the Centennial Church only; no camping or RV sites mentioned",
+  "https://www.travelok.com/listings/view.profile/id.5850 (TravelOK 'Perry Lake', linked from the city page, 2026-12-04): '24750 County Rd 80, Perry, OK 73077', 'Phone: 580-572-9465'; older Pricing 'Primitive Camping: $5 per night. RV Camping: $25 per night / $125 per week'",
+  "Google Maps (gm.py headless under the lock, 2026-12-04, query 'Perry Lake campground Perry OK'): place at 36.2568,-97.3374, '24050 Co Rd 80, Perry, OK 73077', 4.3 from 9 reviews",
+  "Esri World_Imagery 36.25691,-97.33697 (500 m) and 36.2564,-97.3395 (220 m), 2026-12-04: a paved loop with about a dozen angled RV stalls (a few RVs parked) on open pasture above the east shore of Perry Lake; open grass falls south ~170-200 m to a lake arm and a treed strip lines the west shore ~130 m away",
+  "3DEP (USGS 3DEPElevation getSamples) 2026-12-04: RV loop 334.6-336.4 m (1,098-1,104 ft); lake surface 329.2-329.5 m (1,080 ft) on the south arm and west of the loop",
+  "trip_data/trips.json scanned for campground_id/family_id 6717: no references (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "checked": "2026", "note": "RV site with full hookups $35 a night or $175 a week; primitive camping $10 a night. A city fishing or boating permit is extra. City of Perry page, read 2026-12-04."},
+   "source": "https://www.cityofperryok.com/page/perry-lake ('RV Camping: $35 per night/$175 per week', 'Primitive Camping: $10 per night'), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"water": true, "sewer": true},
+   "source": "https://www.cityofperryok.com/page/perry-lake ('RV parking with full electrical, water, and sewer connections'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": null, "platform": null},
+   "source": "https://www.cityofperryok.com/page/perry-lake (no reservation wording; contact phone only), read 2026-12-04 - the stored 'reservable via the city RecPlex' came from note prose describing CCC Lake",
+   "method": "manual"
+  }
+ },
+ "note": "City-run RV parking and primitive camping at Perry Lake, a city reservoir two miles off US-77 southwest of Perry: angled RV stalls on open ground above the lake's east shore, with boating, swimming and fishing. Call the city to confirm how sites are booked. --Claude",
+ "summary": "City page (Perry Lake, not CCC Lake): RV with full hookups $35/night ($175/week), primitive $10; lakeview holds (RV loop 5-7 m above the lake, ~170-200 m across open pasture). Stored website and note described the wrong lake (CCC Lake). Phone '' -> 580-572-9465; website -> cityofperryok.com/page/perry-lake.",
+ "flags": [
+  "WEBSITE: stored https://www.cityofperryok.com/page/ccc-lake-and-park/ is the city's OTHER lake (CCC Lake, south of town on SH-86), whose page offers pavilions and fishing only - no camping. The pin, name and RV lot are Perry Lake: replace with https://www.cityofperryok.com/page/perry-lake.",
+  "PHONE: '' -> 580-572-9465 (city Perry Lake page 'Contact Phone'; TravelOK listing).",
+  "NOTE/EVIDENCE: old note ('on CCC Lake ~2 mi south of town ... $25 ... $5 ... Reserve via the city RecPlex') described CCC Lake and an old rate - rewritten. inclusion_evidence also cites the CCC Lake page: replacement text 'City of Perry Perry Lake page (cityofperryok.com/page/perry-lake, 2026-12-04): RV parking with full electrical/water/sewer $35/night, primitive $10, city-operated reservoir -> real municipal lake RV campground'.",
+  "WATERFRONT (holds lakeview): Perry Lake is a city water-supply reservoir with no published pool figure found; 3DEP water surface 329.2-329.5 m (1,080 ft). The RV loop (centroid ~36.2567,-97.3381) sits 5-7 m above the water on open pasture; the nearest water is the south arm ~170-200 m away across open falling grass (a view), and the west shore ~130 m away is behind a tree strip. Stored evidence names 'Perry CCC Lake' - wrong lake. Replacement evidence: 'Esri + 3DEP 2026-12-04: angled RV stalls on open pasture 5-7 m above Perry Lake (water 1,080 ft), open view south to the lake arm ~170-200 m away; west shore ~130 m behind a tree strip -> lakeview'.",
+  "BOOKING: stored reservable true / platform operator ('Reserve via the city RecPlex', note prose) is not on the Perry Lake page or TravelOK - cleared to unknown; the note says to call the city.",
+  "SITES (info): the city gives no site count or amperage; imagery shows about a dozen angled stalls - nothing written.",
+  "PIN (info): stored 36.25691,-97.33697 is at the east end of the RV loop, ~100 m from its middle (36.2567,-97.3381) - not moved.",
+  "FEE (info): TravelOK still shows $25/$125 week and $5 primitive; the city's own page ($35/$175, $10) is used.",
+  "PROCESS: my first curl of the CCC Lake page (with a -A 'Mozilla/5.0' header) and a python urllib fetch were refused by the permission system; every page in this result was then read with plain curl (its default user agent)."
+ ]
+}

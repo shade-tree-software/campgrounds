@@ -1,0 +1,46 @@
+{
+ "id": 6715,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/quartz-mountain-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260042 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round'; loops Altus Lugert Dam, Cottonwood, Group Camp Area, Live Oak North, Live Oak South, Mountain View, Quartz Mountain State Park, RedBud, River Road, River Run, Scissortail; alert 'Seasonal ATV riding area is available April through October in the North Shore area, featuring approximately 400 acres of land and two miles of trails'",
+  "okstateparks.reserveamerica.com campsiteSearch.do + campsitePaging.do for parkId 1260042 (152 units, 147 rows parsed) and campsiteDetails.do for all 91 RV sites (plain curl, 2026-12-04): main valley - Live Oak South 7 and Live Oak North 7 'RV Semi Modern' (30 A, water; LO North 20-30 ft), Mountain View 4 (MV001 'RV Premium' 30/50), RedBud 10 (30 ft, 2 pull-through), River Run 6 (50 ft), Scissortail 19 (17 'RV Modern' + 2 'RV Premium', water + sewer, 60 ft, 17 pull-through) = 53 RV sites, centroid 34.89062,-99.29997; Cottonwood 38 RV sites (6 Premium + 32 Semi Modern, 30 or 30/50 A, water, 45-70 ft) centroid 34.93597,-99.29882; River Road 54 tent sites (12 ft)",
+  "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes (plain curl, 2026-12-04): Tue 1/12/2027 - LO001 Semi Modern $28.00, MV001 Premium water/electric $33.00, 5T001 Modern (full hookups) $35.00, 5T002 Premium full hookups $38.00; Sat 1/16/2027 - LO001 $30.00, 5T002 $40.00. Same ladder as audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (June 2027: $28/$33/$35/$38, Saturday +$2)",
+  "https://www.travelok.com/state-parks/quartz-mountain-state-park (plain curl 2026-12-04): 'Park Office: 580-563-2238', '580-563-9174'; 'Camping and the park are open year round'; 'the park also features five separate camping areas with nearly 100 primitive and just as many RV sites'; amenities 'Elec. 30 Amp', 'Elec. 50 Amp', 'Full Hookups', 'Pull Thru Sites', 'Water Hookup', 'Lake/River View', 'Lakefront'; no notices",
+  "https://www.swt-wc.usace.army.mil/ALTU.lakepage.html (USACE water control, 2026-12-04): Lake Altus-Lugert 'Conservation Pool: 1559.00', 'Flood Control Pool: 1562.00', 'Top of Dam Elevation: 1564.00'; 'Pool elevation is 1539.94 feet on 04DEC2026 ... 19.06 ft BELOW normal'",
+  "3DEP (USGS 3DEPElevation getSamples) 2026-12-04: Scissortail 5T016 1551.5 ft, ground rising to 1572.5 ft 40 m east then falling to the beach (1546 at 80 m, lidar water 1534 at ~180 m); MV004 1542.7 ft, 1562 ft at 20 m, water ~160 m; Live Oak LO003 1571.5 ft, 1558.3 at 112 m; River Run RR005 1498.1 ft -> 1488.2 (10 m) -> 1478.9 (20 m), river surface 1476.9 ft at ~35 m",
+  "Esri World_Imagery 34.8905,-99.3010 (500 m) and 34.93597,-99.29882 (250 m) with the RA site points, 2026-12-04: main valley loops below the granite hills west of the lake's east beach (wide drawn-down sand beach), River Run strung along the North Fork Red River channel below Altus Dam, RedBud at the west end by the park road; Cottonwood on open grass 5 km north near the north shore, the lake ~500 m south across dunes; the stored pin is on the park road ~830 m southwest of the main loops",
+  "trip_data/trips.json scanned for campground_id/family_id 6715: no references (2026-12-04)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 53, "max_rig_ft": 60, "pull_through": true, "note": "The main park valley by the lodge: Live Oak North and South, Mountain View, RedBud, River Run and Scissortail. Live Oak North's seven sites post 20-30 ft. The Cottonwood camping area (38 RV sites) 5 km north is a separate campground."},
+   "source": "okstateparks.reserveamerica.com campsite list and detail pages, parkId 1260042 (53 RV sites in the six valley loops; Max Vehicle Length 20-60; 19 pull-throughs), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do, parkId 1260042 ('Electricity Hookup: 30/50' at MV001, 5T002, 5T006; 'Water Hookup: Y'; 'Sewer Hookup: Y' on all 19 Scissortail sites), read 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 38, "currency": "USD", "surcharges": {"full_hookup": 7, "premium_site": 5, "weekend": 2}, "checked": "2027", "note": "A night on weekdays: water and electric $28; premium water and electric $33; full hookups $35; premium full hookups $38. Saturday +$2. Same in January and June 2027; read 2026-12-04."},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes (LO001, MV001, 5T001, 5T002) on 1/12/2027 and 1/16/2027, read 2026-12-04; June 2027 from ok_booking_rates_2026-10-12.jsonl",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260042 (every RV site bookable online), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Oklahoma State Park at Lake Altus-Lugert in the granite hills of the western Wichita Mountains, with a lodge. The valley loops sit below the lake level behind a ridge by the dam, so the lake is not seen from most sites; River Run's six sites line the North Fork Red River below the dam. A seasonal ATV area (April-October) is on the north shore, away from these loops. --Claude",
+ "summary": "RA live: main valley 53 RV sites (30/50 A, water, sewer at Scissortail's 19, to 60 ft), $28-38 weekdays (+$2 Sat), open year round; phone confirmed. Not waterfront holds (valley pads 2.5-5 m BELOW the 1,559-ft pool behind a ridge). PIN ~830 m -> 34.89062,-99.29997. SPLIT candidate: Cottonwood area (38 RV sites) 5 km north. Leads: River Run riverview, Live Oak lakeview.",
+ "flags": [
+  "SPLIT CANDIDATE: TravelOK says 'five separate camping areas'. Cottonwood (RA loop 'Cottonwood': 6 RV Premium + 32 RV Semi Modern = 38 RV sites, 30 or 30/50 A, water, 45-70 ft) sits ~5.1 km north of the main valley on its own road near the north shore and the seasonal ATV area; centroid 34.93597,-99.29882; same RA park (parkId 1260042, book via campgroundDetails.do?contractCode=OK&parkId=1260042, loop Cottonwood), $28 Semi Modern / $33 Premium (ok_booking_rates_2026-10-12.jsonl). Main valley (this entry, rescoped here): 53 RV sites, centroid 34.89062,-99.29997. RA also lists 'Altus Lugert Dam' and 'Quartz Mountain State Park' loops that the search did not return as rows (5 unread units).",
+  "PIN MOVE: stored 34.8855,-99.3064 is on the park road ~830 m southwest of the main loops; centroid of the 53 valley RV sites 34.89062,-99.29997.",
+  "WATERFRONT (holds not waterfront): Lake Altus-Lugert top of conservation pool 1,559.0 ft (USACE water-control page; NGVD29). Scissortail (5T016 1551.5 ft) and Mountain View (MV004 1542.7 ft) sit 2.5-5 m BELOW full pool behind a ridge that rises to ~1562-1572 ft 20-40 m east of them - below-the-dam rule, no lake value. Leads (not changed): (a) River Run RR001-RR006 line the North Fork Red River below Altus Dam: RR005 is ~6 m above the river surface (1498 -> 1477 ft) with the water ~35 m out down a steep wooded bank - a riverview lead if the river is in sight from the pads (channel ~35-40 m wide on imagery, water in it); (b) Live Oak South (LO001-LO007, ~1571 ft) sits ~4 m above full pool with the 1,559-ft line ~100-110 m east across the beach - a possible lakeview. RA 'Near Water' fields were empty on every RV site read today. Stored evidence ('valley camping loops set back ...') holds.",
+  "OHV (info): RA alert 'Seasonal ATV riding area ... April through October in the North Shore area' - a general state park with an OHV side; the ATV area is near Cottonwood, not the valley loops. Kept.",
+  "SITES: stored count missing / '~119 RV sites' in the note; RA gives 91 RV sites park-wide (53 valley + 38 Cottonwood). Live Oak North's 7 sites post 20-30 ft (LO008/LO009 30 ft; the lowest 20 ft) - a 23-ft rig fits the rest.",
+  "FEES: stored nightly_high 28 contradicted its own note ($28-38) - corrected to 28-38 from live quotes."
+ ]
+}

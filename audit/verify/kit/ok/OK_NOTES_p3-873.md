@@ -1,0 +1,12 @@
+# p3-873 notes
+## 6717 DONE (Perry Lake not CCC; $35; lakeview holds; phone 580-572-9465; website perry-lake)
+## 6667 DONE (lakefront holds A27-A35 + 22; pin 460 m; $14-25; 03-01..10-31; phone 918-487-5252)
+## 14709 DONE (no site; G 4.2/184; $46 reported 2026; OKC gateway 38 km; keep)
+## 6664 DONE (lakefront holds M06-M12; pin 465 m; $16-26; phone 580-933-4215; sewer cleared)
+## 6716 DONE (ResNexus unread; G 4.5/132; phone 580-761-3839; not wf)
+## 6843 DONE ($15 Firefly; not wf holds; booking phone->Firefly)
+## 6663 DONE (lakefront->lakeview 7-9.5 m bank; $24-26; 04-01..10-30; phone 918-532-4334)
+## 6747 DONE (Firefly rate unread - browser search DENIED; G 4.9/17; keep w/ caveat)
+## 6697 DONE ($45-55 2026; G 4.6/1842; Staylist)
+## 6715 DONE (main valley 53 RV $28-38; pin 830 m; split Cottonwood 38 RV; leads RR riverview / LO lakeview)
+## 6580 DONE (44 RV main; $32-33; pin 620 m; split Pine Trails 26; phone 918-465-2562)
