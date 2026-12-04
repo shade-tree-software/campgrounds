@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15874. NEXT: TX lead 1.
+Next id 15875. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -160,3 +160,4 @@ Batches applied:
 - TX lead 30 (2026-12-04): magnolia-beach-west-lot SKIP - the lot is Nuestro Ranchito RV park & dump: no website, 5 Google reviews, one 2024 camper rate ($25 / $450 month), lived-in on imagery. Lead 47 Magnolia Beach parks. Next id 15873.
 - TX lead 31 (2026-12-04): rockin-r-covington ADD 15873 - $45 by phone (RoverPass adds its own $5.10 channel fees - not counted since the park books by phone), 50 A full hookups, Google 5.0/13; worker-leaning, call-to-confirm caveat; not waterfront. Next id 15874.
 - TX lead 32 (2026-12-04): texarkana-rv-park SKIP - it is the Texarkana KOA Journey (koa.com booking), Google 3.8/546, RV Life 3.5*/205; otherwise $50 and ~41% nightly. Next id 15874.
+- TX lead 33 (2026-12-04): calaveras-neighbour ADD 15874 Water View RV Park - $60-75 on Campspot, San Antonio gateway 24 km; 64 sites 30/50 A, 47+ open for a night; lakeview (operator 'Premium Lake View' sites, lake 190-250 m, no lake access - reversible). Next id 15875.
