@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15893. NEXT: TX lead 1.
+Next id 15894. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -183,3 +183,4 @@ Batches applied:
 - TX lead 51 (2026-12-04): bertram-mtcalm-private ADD 15892 Cedar Bend RV Park ($50 base, Good Sam Park $45 member + $5 park + $3 Campspot fee = $53; kept on GS discount + Google 4.9/74 tiebreaker - reversible); SKIP BATL Ranch ($60, 2 of ~81 sites online, 2-night minimum, monthly-leaning). Next id 15893.
 - TX lead 52 (2026-12-04): patriot-leftovers SKIP Abilene (now Buck Creek 2, monthly only), Rockport (Patriot RV Resort by Coastal Cowboy, $50 + $3 per-stay fee = $53, otherwise passes), Hitching Post Sinton ($40 but 2-20 of 42 nightly in Dec + RV Life 2*/Campspot 3.2 - reviewer call, reversible). Lead 54 Coastal Cowboy chain. Next id 15893.
 - TX lead 53 (2026-12-04): robert-lee-city-park SKIP - city/county name no RV camping, Campendium 'Permanently Closed', only a 2019 ParkAdvisor review. Next id 15893.
+- TX lead 54 (2026-12-04): coastal-cowboy-chain ADD 15893 Aransas Pass ($50, 43-44 of 66 nightly, Google 4.7/29); SKIP Redfish Bay (dropped 7735), Bayside (phone-only, residents), Fulton ($50 + $3 park fee - WRONG gate reading, re-vet in lead 55). Lead 55: re-vet 9 parks skipped on booking fees (AWH rule excludes them). Next id 15894.
