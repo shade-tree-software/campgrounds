@@ -8,7 +8,7 @@ PRICE GATE (corrected 2026-12-04): reservation/booking fees are EXCLUDED; only m
 
 ## RESUME HERE
 
-Next id 15903. NEXT: p3-875.
+Next id 15903. NEXT: p3-876.
 
 **Quickest restart** (S = the session scratchpad):
 
@@ -31,3 +31,4 @@ Batches applied:
 - p3-872 (2026-12-04): 10 applied, drop 14712 Meadowbrook (long-stay, no rate); 6599/6651 -> lakeview; pins 6573 (111 km typo)/6599/6608/6651; phones x6.
 - p3-873 (2026-12-04): 11 applied, no drops; 6663 -> lakeview; 6717/6580 evidence corrected; 6717 website to Perry Lake; pins 6667/6664/6715/6580; phones x6; leads 7-8 (splits).
 - p3-874 (2026-12-04): 10 applied, drop 6822 Texoma's Lakeside (crew slips); 6628 lakefront re-evidenced; pins 6579/6631/6757; phones x4; leads 9-10.
+- p3-875 (2026-12-04): 10 applied, drop 6795 ATR RV Park (dead site, long-stay); 6735 -> not waterfront; 6655/6659/6661 re-evidenced; phones x4.
