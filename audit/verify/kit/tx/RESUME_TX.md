@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15861. NEXT: TX lead 1.
+Next id 15864. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -143,3 +143,4 @@ Batches applied:
 - TX lead 13 (2026-12-03): hamlin-downtown-city-rv ADD 15858 - City of Hamlin's downtown lot, 6 sites 30 A W/S, $15 (2024, may be stale - call City Hall), 7-night max; presence by Google listing with City Hall phone (as sibling 7236); aggregator website left out. Next id 15859.
 - TX lead 14 (2026-12-03): lake-whitney-sp-split ADD 15859 Lakeshore Loops (86 sites: 31 W/E + 55 water-only, $14-20, lakeview); parent 7061 renamed (Horseshoe Loop), pin to TPWD GIS point (118 m), sites 137 -> 51, fees 14-24, dump added, lakeview -> not waterfront (Horseshoe 140-180 m behind woods). Split reversible. Next id 15860.
 - TX lead 15 (2026-12-03): martin-dies-jr-sp-split ADD 15860 Walnut Ridge Unit (72 sites, $14-20, lakefront on south-shore row 503-505/516-529 - reversible to lakeview); parent 7065 renamed (Hen House Ridge Unit), pin moved 384 m, sites 169 -> 97, dump added; 100/200 loops closed for construction through Feb 2027. Next id 15861.
+- TX lead 16 (2026-12-03): palo-duro-sp-split ADD 15861-15863 Mesquite (19), Sagebrush (26, near the amphitheater), Hackberry (32, 30 A, max 30 ft; creekside possible) - loops on separate spurs along ~6 km of Park Road 5 (Sagebrush/Hackberry 0.86-1.1 km, split on separate TPWD site types - reversible); parent 7074 renamed (Juniper), sites 115 -> 18, max rig 60 -> 50; Fortress Cliff tent-only, no entry. Next id 15864.
