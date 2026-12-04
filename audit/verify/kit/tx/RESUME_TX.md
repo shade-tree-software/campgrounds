@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15868. NEXT: TX lead 1.
+Next id 15869. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -149,3 +149,4 @@ Batches applied:
 - TX lead 19 (2026-12-03): riviera-beach-pier-sites ADD 15866 - 4 county RV sites at the Riviera Beach pier sold by SeaWind (7309), $20 W/E, book 24 h ahead; bayfront (pads 11-25 m from Baffin Bay over open lawn, 1.5-1.85 m up; fallback coastal shore if the lawn counts as day use); fit call line. Next id 15867.
 - TX lead 20 (2026-12-03): triple-b-rv-magnolia SKIP - operator daily rate $65 (2023 and 2026), no gateway/GS; application + background check for every stay. Sister Triple-B Lakeside (Montgomery) not logged - same operator rules. Next id 15867.
 - TX lead 21 (2026-12-03): terry-county-rv-brownfield ADD 15867 - private, Firefly nightly booking, RV Life $$, Google 4.7/46, 50 A full hookups; ~15-25% nightly (mostly long-term caveat); fees unwritten (camper $40 in note - operator has a placeholder page); separate_from 7367. Lead 45 Coleman RV Park (city). Next id 15868.
+- TX lead 22 (2026-12-03): ballinger-municipal-lake-rv ADD 15868 - city park, $20 W/E (FY2026 schedule), 22 numbered sites (3 out of order), FCFS, Mar 1-Nov 30; verifier's lakefront on sites 12/14/16/18 lowered to lakeview (water at 50-60 m). Next id 15869.
