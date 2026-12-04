@@ -8,7 +8,7 @@ PRICE GATE (corrected 2026-12-04): reservation/booking fees are EXCLUDED; only m
 
 ## RESUME HERE
 
-Next id 15903. NEXT: p3-862.
+Next id 15903. NEXT: p3-863.
 
 **Quickest restart** (S = the session scratchpad):
 
@@ -18,3 +18,4 @@ Next id 15903. NEXT: p3-862.
     SCRATCH=$S CLAUDE_SESSION_URL=<session url> audit/verify/kit/ok/commit_batch.sh p3-862 "resume line" "commit subject"
 
 Batches applied:
+- p3-862 (2026-12-04): 6 applied, drops 6787 A to Z (own-ground ATV + horse stalls) + 6784 Arbuckle Bluegrass (closed) + 6797 Beaver's Run + 6819 Bird Hollow + 6796 Cedar Creek Kingfisher (presence); 6657 -> lakefront (4 named sites); 6649 -> lakeview; pins 6737/6657/6649; phones 6657/6649; website 6734; lead 1.
