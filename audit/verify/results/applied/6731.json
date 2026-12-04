@@ -1,0 +1,63 @@
+{
+ "id": 6731,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233530 (rec.gov facility 'KIOWA PARK I', plain curl 2026-12-04): 'Kiowa Park I is a large facility with many campsites, including two group campsites with picnic shelters on the waterfront ... All sites are equipped with electric and accessible water hookups. ... accessible boat ramp and dock ... playground and swimming beach'; 'gently sloping shoreline and expansive lakefront views'; notices 'A park attendant is on duty from 10 a.m. to 10 p.m.', 'The entrance gate is locked for security from 10 p.m. until 6 a.m.; an exit is available to customers'; amenities Playground, Showers, Swimming; facility_phone 580-963-9031; rules maxStay 31 nights 'Each Month' (2020-2028), maxConsecutiveStay 14 dated 2019 only, reservationCutOff 0",
+  "https://www.recreation.gov/api/camps/campgrounds/233530/rates (2026-12-04): Peak 2026-03-01..2026-10-31 and 2027-03-01..2027-10-31: STANDARD ELECTRIC $18, two upgraded STANDARD ELECTRIC templates $20 and $22, GROUP STANDARD ELECTRIC $100; no Walk-In season after 2025",
+  "recreation.gov search API campsites fq=asset_id:233530 (catx.py, 2026-12-04): 166 overnight sites = 164 STANDARD ELECTRIC + 2 GROUP STANDARD ELECTRIC (KIN4, KIS4); loops KI (001-094, 78 sites) and SEAL (095-180, 86 sites); every site Water Hookup Y/Yes, Electric 30 (132) or 50 (34), no sewer attribute; equipment RV/Tent/Trailer; Max Vehicle Length 60 ft on every single site, 80 ft on the two group sites; 49 Pull-Through, 117 Back-In, all paved; 18 sites non-reservable (087-094, 118-126, 149); site notice lists 37 first-come sites (1-5, 7, 8, 10, 11, 32-35, 44-50, 87-94, 118-126); per-site price $18 (75), $20 (62), $22 (27)",
+  "recreation.gov availability month API 2026-12-04: Oct 2026 reservations through 10-31; every site 'Not Available' Nov 2026-Feb 2027; March-April 2027 50 KI sites 'Available' from 03-01 and the rest 'Closed'; May 2027 every loop open from 05-01",
+  "Lake level: https://www.swt-wc.usace.army.mil/WAUR.lakepage.html (USACE Tulsa District, plain curl 2026-12-04): 'Pool elevation is 949.12 feet on 04DEC2026'; 'Conservation Pool: 951.40'; 'Flood Control Pool: 962.50'",
+  "3DEP (USGS EPQS) 2026-12-04, site -> shore transects (lidar water surface 948.4 ft): 170 953.3 ft -> 949.4 at 12 m, 948.4 at 18 m (east); 168 956.7 -> 951.6 at 18 m, 949.2 at 24 m; 164 955.1 -> 951.3 at 6 m, 949.0 at 18 m; 160 953.8 -> 952.4 at 6 m, 948.6 at 12 m",
+  "Esri World_Imagery 34.2594,-98.0747 (2 km) and 34.2560,-98.0690 (360 m) with the rec.gov site points and the stored pin plotted, 2026-12-04: the campground covers a peninsula; SEAL's east point (sites 160-171) sits on open mown grass running to a low eroded shore edge 8-20 m away; the swim beach is between 174-180 and the water; the north tip (013-020) and south loop (079-083) also line the shore; the stored pin is on the park road between the loops, ~180 m from the all-site centroid (34.25942,-98.07466)",
+  "https://www.swt.usace.army.mil/Locations/Tulsa-District-Lakes/Oklahoma/Waurika-Lake/ (plain curl 2026-12-04): timed out - unread",
+  "trips.campground_references(6731) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 18,
+    "nightly_high": 22,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "Most sites $18 a night; some 30-amp and 50-amp sites $20 or $22 (2026 and 2027 rate tables, March 1-October 31). Group sites with shelters $100. Read 2026-12-04."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233530/rates (Peak 2027-03-01..10-31: STANDARD ELECTRIC 18, upgraded templates 20 and 22, group 100) + per-site price_range in the rec.gov campsite catalog, read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "recreation.gov campsite catalog for 233530 (34 sites Electric 50, 132 at 30; every site Water Hookup Y/Yes; no sewer attribute) + facility description 'All sites are equipped with electric and accessible water hookups', read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 166, "max_rig_ft": 60, "pull_through": true},
+   "source": "recreation.gov campsite catalog for 233530 (164 single + 2 group overnight sites; Max Vehicle Length 60 ft on every single site, 80 ft only on the two group sites; 49 pull-throughs), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233530 (amenities 'Showers', 'Swimming', 'Playground'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "fcfs": "some_sites"},
+   "source": "recreation.gov campsite catalog + site notice for 233530 ('Sites 1, 2, 3, 4, 5, 7, 8, 10, 11, 32 ... 126 are all non reservable sites. These sites are available on a first come first serve basis.'; 2026 and 2027 rate tables carry no first-come season), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "03-01", "closes": "10-31", "note": "About 50 sites in the KI loop open March 1; the SEAL loop and the rest of KI open May 1 (2027 calendar)."},
+   "source": "recreation.gov availability calendar for 233530 (Oct 2026 reserved through 10-31; every site 'Not Available' Nov 2026-Feb 2027; 50 KI sites available from 2027-03-01, all loops from 2027-05-01) + rate table Peak 2027-03-01..10-31, read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "USACE campground on a peninsula of Waurika Lake northwest of Waurika, in two loops (KI and SEAL). Many paved spur sites sit on open grass along the shore, notably the east point (sites 160-171) and the north tip. Two group sites with shelters on the water, a swim beach, boat ramp and dock, playground. Entrance gate locked 10 pm-6 am, with an exit open. --Claude",
+ "summary": "rec.gov 233530: 164 + 2 group sites, water + 30/50 A at every site, $18-22 (2026/2027 tables), 37 first-come sites; open Mar 1 (KI part) / May 1 (all) to Oct 31 by calendar. Lakefront CONFIRMED (sites 160, 164, 168, 170 on open grass 0.6-1.6 m above the 951.4-ft pool, water 12-24 m). max_rig 80->60 (80 is the group sites). fcfs after_cutoff->some_sites. Phone 580-963-9031.",
+ "flags": [
+  "WATERFRONT CONFIRMED (lakefront) - evidence for waterfront_evidence: Waurika conservation pool 951.40 ft (USACE WAUR page; 949.12 on 2026-12-04). SEAL loop east point, sites 170 (34.25530,-98.06796), 168, 164 and 160 (all reservable by the night, $20-22, 60 ft): 3DEP pads 953.3-956.7 ft = 0.6-1.6 m above the conservation pool, ground reaching the pool line 6-18 m out and the lidar water (948.4 ft) at 12-24 m, over open mown grass to a low eroded edge (Esri imagery 2026-12-04). The swim beach fronts 174-180 (day use) - not counted.",
+  "PHONE: empty -> 580-963-9031 (rec.gov facility_phone).",
+  "BOOKING: stored fcfs 'after_cutoff' and the note's 'Reservable online May-Sept, FCFS Sept 30-Oct 31' came from old Walk-In rate seasons (last 2025); the 2026 and 2027 tables run one reservable season Mar 1-Oct 31, with 37 sites first-come all season (rec.gov site notice) -> fcfs some_sites; note line removed.",
+  "SITES: max_rig_ft 80 -> 60 (80 ft is posted only on the two group sites; every single site posts 60).",
+  "SEASON (info): written from the rec.gov calendar (closed Nov-Feb; part of KI from Mar 1, everything from May 1) - no agency statement read; the USACE Waurika Lake page timed out.",
+  "PIN (info): stored 34.25850,-98.07300 is on the park road between the loops, ~180 m from the all-site centroid 34.25942,-98.07466 - under 250 m, not moved."
+ ]
+}

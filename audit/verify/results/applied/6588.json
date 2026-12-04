@@ -1,0 +1,56 @@
+{
+ "id": 6588,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/lake-eufaula-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260052 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round'",
+  "okstateparks.reserveamerica.com campsiteSearch.do + campsitePaging.do for parkId 1260052 (174 units) and every campsiteDetails.do page (plain curl, 2026-12-04; loop/type labels cross-checked with audit/state_park_fees/ok_sites_2026-10-12.json): loop 'Dog Wood' = 35 RV sites (24 'RV Modern' 30 A, 11 'RV Premium' 30/50 A, every one 'Water Hookup: Y' and 'Sewer Hookup: Y'; Max Vehicle Length 35-50; 17 pull-through) + 24 tent sites; GIS centroid 35.40034,-95.62407. The other loop, 'Deep Fork' (62 RV + 47 tent, water/electric only), centres at 35.39930,-95.58621 by the marina, ~3.4 km east",
+  "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes (plain curl, 2026-12-04): Tue 1/12/2027 and 6/15/2027 - DW052/DW075 (Modern) $32.00, DW076/DW080 (Premium) $37.00 Per Night; Sat 6/19/2027 $34.00 / $39.00",
+  "https://www.travelok.com/state-parks/lake-eufaula-state-park (plain curl 2026-12-04): 'Park Office: 918-689-5311'; 'Campgrounds are open 24/7'; 'coin operated washers and dryers located in the Dogwood Drive Campground'; 'Comfort stations are scattered throughout the park'; amenities 'Camp Store', 'Dump Station', 'Showers', 'Full Hookups', 'Pull Thru Sites'",
+  "Lake level: https://www.swt-wc.usace.army.mil/EUFA.lakepage.html (2026-12-04): 'Pool elevation is 580.72 feet on 04DEC2026'; 'Conservation Pool: 585.00'",
+  "Esri World_Imagery 35.4003,-95.6240 (400 m) and 35.4000,-95.6250 (1.3 km) with the RA site points and stored pin plotted, 2026-12-04: Dog Wood's loops sit in forest; the nearest lake shore is ~260 m west through unbroken woods. The stored pin 35.39920,-95.58920 is beside Deep Fork's loop (3.2 km east), where the stored evidence was also read",
+  "trips.campground_references(6588) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do for the Dog Wood loop of parkId 1260052 (Electricity 30 or 30/50, Water Y and Sewer Y at all 35 RV sites), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 59, "max_rig_ft": 50, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com campsite list and detail pages, Dog Wood loop (35 RV + 24 tent; Max Vehicle Length 35-50; 17 pull-throughs), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "laundry": true, "camp_store": true, "dump": true},
+   "source": "https://www.travelok.com/state-parks/lake-eufaula-state-park ('coin operated washers and dryers located in the Dogwood Drive Campground'; amenities 'Showers', 'Camp Store', 'Dump Station'), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "okstateparks.reserveamerica.com campgroundDetails.do parkId 1260052 ('Status: Open year round') + TravelOK 'Campgrounds are open 24/7', read 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 32,
+    "nightly_high": 37,
+    "currency": "USD",
+    "surcharges": {"premium_site": 5, "weekend": 2},
+    "checked": "2027",
+    "note": "A night on weekdays: full hookups $32; premium full hookups $37. Saturday +$2. Same in January and June 2027; read 2026-12-04."
+   },
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes for DW052, DW075, DW076 and DW080 on 1/12/2027, 6/15/2027 and 6/19/2027, read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Dogwood (ReserveAmerica's 'Dog Wood' loop) at Lake Eufaula State Park near Checotah: full-hookup sites in a wooded loop on the park's west side, a few hundred metres from the lake through the woods, with the park's coin laundry. --Claude",
+ "summary": "RA live: Dog Wood loop 35 RV (all water+sewer, 30 or 30/50 A) + 24 tent; $32-37 (Jan/Jun 2027, Sat +$2); open year round; laundry per TravelOK. PIN MOVE 3.2 km: stored pin is at Deep Fork by the marina -> Dog Wood 35.40034,-95.62407. Not waterfront holds (lake ~260 m through forest); stored evidence was read at Deep Fork. Phone 918-689-5311.",
+ "flags": [
+  "PIN MOVE: stored 35.39920,-95.58920 is beside the Deep Fork loop near the marina, ~3.2 km from Dogwood -> 35.40034,-95.62407 (centroid of RA's Dog Wood site points).",
+  "WATERFRONT (not waterfront holds; evidence replaced): stored evidence ('Dogwood camping loop set back behind a continuous ~150-200m forest band', read at 35.399,-95.589) describes Deep Fork, not Dogwood. Replacement: 'RA GIS + Esri imagery 2026-12-04: Dog Wood loop (35.40034,-95.62407) in forest, the nearest Eufaula shore (585-ft conservation pool) ~260 m west through unbroken woods -> not waterfront'.",
+  "PHONE: empty -> 918-689-5311 (TravelOK 'Park Office: 918-689-5311').",
+  "NOTE: 'formerly Fountainhead', 'On Lake Eufaula near the park marina' and 'plus water/electric sites' are wrong for RA's Dog Wood loop (all its RV sites are full hookups; the marina is by Deep Fork) - rewritten.",
+  "OVERLAP: 6577 'Lake Eufaula State Park' is the whole-park entry; its result proposes it become the Deep Fork campground so the two entries stop overlapping."
+ ]
+}

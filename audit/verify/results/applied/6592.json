@@ -1,0 +1,52 @@
+{
+ "id": 6592,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/lake-murray-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260041 (plain curl, 2026-12-04): 'Status: Open year round'",
+  "okstateparks.reserveamerica.com campsiteDetails.do for all 376 units of parkId 1260041 (plain curl, 2026-12-04): loop 'Marietta Landing' = 26 RV sites, no tent sites - 18 'RV Modern', 5 'RV Premium' (MA011-MA016), 3 'RV Premium Premier' (MA023, MA025, MA029); every one with water and sewer, 30/50 A (MA029 30/50/100); Max Vehicle Length 35-50; 4 pull-through; GIS centroid 34.02634,-97.04762",
+  "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes (plain curl, 2026-12-04): MA002 (Modern) $33.00, MA011 (Premium) $37.00 Tue 1/12/2027 and 6/15/2027; MA023/MA029 (Premier) $44.00 1/12/2027 ('NA' for 6/15); Saturday 6/19 returned no price",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (RA, read 2026-10-12): Modern $33 Tue 6/15/2027 / $37 Sat 6/19; Premium $37/$43; Premier MA025/MA029 $46/$54",
+  "https://www.travelok.com/state-parks/lake-murray-state-park (plain curl 2026-12-04): 'Park Office: 580-223-4044'; 'Open daily for entry 7am-11pm; camping available all year.'; amenities include 'Showers', 'Dump Station'",
+  "Lake level: Lake Murray normal pool ~748 ft (GNIS 1095710, 228 m, via Wikipedia); 3DEP lidar water surface 745.4 ft",
+  "3DEP (USGS EPQS) 2026-12-04: MA015 (shore row) 759.2 ft -> 756.8 at 6-12 m, 749.5 at 18 m, 745.4 at 24 m (N); MA013 759.3 -> 755.8 at 12 m, 748.1 at 18 m; MA012 759.6 -> 755.7 at 18 m, 748.1 at 24 m; MA029 (NW end, Premier) 760.2 -> 752.1 at 42 m, no water within 42 m (NE)",
+  "Esri World_Imagery 34.0268,-97.0465 (240 m) and USGS NAIP 34.0263,-97.0476 (400 m) with RA site points, 2026-12-04: the loop sits on a slope above the south shore; a continuous band of trees ~10-20 m deep runs between the shore-row sites (MA012-MA016) and the water; the open ground at the north-west end is the boat-ramp and dock area, ~45 m+ from MA029",
+  "trips.campground_references(6592) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do, Marietta Landing loop of parkId 1260041 (30/50 A, water and sewer at all 26 sites), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 26, "max_rig_ft": 50, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com campsite detail pages, Marietta Landing loop (26 RV sites; Max Vehicle Length 35-50; 4 pull-throughs), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.travelok.com/state-parks/lake-murray-state-park ('camping available all year') + RA 'Status: Open year round', read 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 33,
+    "nightly_high": 46,
+    "currency": "USD",
+    "surcharges": {"premium_site": 4, "weekend": 4},
+    "checked": "2027",
+    "note": "A night on weekdays: full hookups $33; premium full hookups $37; the three premier sites $44 (January) to $46 (June). Saturday +$4 to +$8 depending on the site. Read 2026-12-04."
+   },
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes (MA002, MA011, MA023, MA029) on 1/12/2027 and 6/15/2027, read 2026-12-04; June premier and Saturday prices from ok_booking_rates_2026-10-12.jsonl",
+   "method": "manual"
+  }
+ },
+ "note": "Marietta Landing, at the south end of Lake Murray State Park near Ardmore: full-hookup sites on a slope above the lake, the shore row looking out through a band of trees, with a boat ramp at the north-west end. --Claude",
+ "summary": "RA live: 26 RV sites, all FHU 30/50 A, no tent; $33-46. WATERFRONT DOWN lakefront -> lakeview: shore row 3.4-3.5 m above the ~748-ft pool behind a continuous tree band; NW-end Premier site has no water within 42 m. Old note's '27 W/E 20/30 A' and '30 tent sites' were wrong. Phone 580-223-4044 held.",
+ "flags": [
+  "WATERFRONT DOWN (lakefront -> lakeview): Lake Murray normal pool ~748 ft. Shore row MA012, MA013, MA015 (RA 'RV Premium', sold nightly at $37), e.g. MA015 and MA013: pads 759.2-759.6 ft = 3.4-3.5 m above the pool, the ground dropping 2-2.5 m between 12 and 18 m out, the 748-ft line 18-24 m out through a continuous tree band (Esri). MA029 at the north-west end (Premier) has no water within 42 m; the open ground there is the boat ramp. Replacement evidence: 'RA GIS + 3DEP + Esri/NAIP 2026-12-04: shore-row sites MA012-MA016 3.4-3.5 m above the ~748-ft pool, line 18-24 m out through a continuous tree band; NW end (MA029) >42 m from water -> lakeview'.",
+  "NOTE: '27 paved RV sites (20/30-amp, water) ... plus 30 primitive tent sites' does not match RA (26 full-hookup 30/50 A sites, no tent sites in this loop) - rewritten.",
+  "PIN (info): stored 34.02680,-97.04900 is ~135 m from the RA centroid 34.02634,-97.04762 - not moved.",
+  "OVERLAP (info): 673 'Lake Murray State Park' is the whole-park entry; see its result."
+ ]
+}

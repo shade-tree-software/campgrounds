@@ -1,0 +1,53 @@
+{
+ "id": 6603,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/lake-murray-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260041 (plain curl, 2026-12-04): 'Status: Open year round'",
+  "okstateparks.reserveamerica.com campsiteDetails.do for all 376 units of parkId 1260041 (plain curl, 2026-12-04): loop 'Cedar Cove' = 28 RV sites, no tent sites - 22 'RV Premium' + 6 'RV Premium Premier' (CC003, CC005, CC007, CC009, CC010, CC011), every one 30/50 A with water and no sewer; Max Vehicle Length 30-75; 3 pull-through; GIS centroid 34.09192,-97.09675 (on the point just east of Elephant Rock)",
+  "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes (plain curl, 2026-12-04): CC001 (Premium) $36.00 Tue 1/12/2027 and 6/15/2027; CC003 (Premier) $36.00 1/12/2027 ('NA' for 6/15); Saturday 6/19 returned no price",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (RA, read 2026-10-12): Cedar Cove Premium $36 Tue 6/15/2027 / $42 Sat 6/19; Premier CC003/CC007 $38 / $46",
+  "https://www.travelok.com/state-parks/lake-murray-state-park (plain curl 2026-12-04): 'Park Office: 580-223-4044'; 'camping available all year'; 'Elephant Rock, Cedar Cove and Tipps Point are gated'",
+  "Lake level: Lake Murray normal pool ~748 ft (GNIS 1095710, 228 m, via Wikipedia); 3DEP lidar water surface 745.4 ft",
+  "3DEP (USGS EPQS) 2026-12-04: CC015 (34.09218,-97.09611) 752.5 ft -> 749.2 at 12 m, 745.8 at 18 m (E); CC018 (34.09233,-97.09606) 752.1 -> 748.2 at 12-18 m, 746.5 at 24 m (ENE); CC007 (34.09126,-97.09660) 752.7 -> 749.1 at 12 m, 746.0 at 18 m (S); CC009 752.7 -> 749.5 at 24-30 m, 746.8 at 36 m (S)",
+  "USGS NAIP 34.0915,-97.0965 (280 m) and Esri World_Imagery (same, hazy) with RA site points, 2026-12-04: the loop fills a wooded point; CC013-CC018 along its east edge on open sandy ground with scattered trees to the shore ~10-15 m out; the Premier sites CC003-CC011 along the south edge, CC007 at an open stretch of shore, CC009-CC011 with trees on the tip beyond them. The stored pin 34.07161,-97.10138 is at a building by a road junction near the park airstrip, ~2.3 km south",
+  "trips.campground_references(6603) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do, Cedar Cove loop of parkId 1260041 (30/50 A and water at all 28 sites, no sewer), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 28, "max_rig_ft": 75, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com campsite detail pages, Cedar Cove loop (28 RV sites; Max Vehicle Length 30-75; 3 pull-throughs), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"platform": null},
+   "source": "state:OK policy row already holds the ReserveAmerica booking system; duplicate cleared 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 36,
+    "nightly_high": 38,
+    "currency": "USD",
+    "surcharges": {"premium_site": 2, "weekend": 6},
+    "checked": "2027",
+    "note": "A night on weekdays: premium water and electric $36; the six premier sites on the south shore $36 (January) to $38 (June). Saturday +$6 to +$8. Read 2026-12-04."
+   },
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes (CC001, CC003) on 1/12/2027 and 6/15/2027, read 2026-12-04; June premier and Saturday prices from ok_booking_rates_2026-10-12.jsonl",
+   "method": "manual"
+  }
+ },
+ "note": "Cedar Cove, a gated campground on a wooded point at Lake Murray State Park near Ardmore, next to Elephant Rock: water-and-electric sites, with premier sites along the south shore (CC003-CC011) and a row on the east shore (CC013-CC018). --Claude",
+ "summary": "RA live: 28 RV sites, all 30/50 A W/E, no sewer, no tent; $36-38. Lakefront holds (CC013-CC018 and CC007: 1.3-1.4 m above the ~748-ft pool, line 12-15 m over open sandy ground). PIN MOVE ~2.3 km to the point. booking.platform duplicate cleared. Phone 580-223-4044 held.",
+ "flags": [
+  "PIN MOVE: stored 34.07161,-97.10138 is at a building by a road junction near the park airstrip, ~2.3 km south of the campground -> 34.09192,-97.09675 (centroid of RA's Cedar Cove site points).",
+  "WATERFRONT (lakefront holds; evidence replaced): Lake Murray normal pool ~748 ft. CC013-CC018 (RA 'RV Premium', sold nightly at $36, 35-50 ft), e.g. CC015 34.09218,-97.09611: pads 752.1-752.5 ft = 1.3-1.4 m above the pool, 748-ft line 12-15 m out over open sandy ground with scattered trees; Premier CC007 (34.09126,-97.09660, 30 ft) 1.4 m up, line ~14 m. Replacement evidence: 'RA GIS + 3DEP + NAIP/Esri 2026-12-04: east-shore row CC013-CC018 and Premier CC007 1.3-1.4 m above the ~748-ft pool, line 12-15 m over open ground -> lakefront'. The old evidence rested on lake-murray.org with the imagery cloud-obscured.",
+  "NOTE: 'gated loop shared with Elephant Rock/Tipps Point' and '29 RV sites with 30-amp' corrected (RA: 28 sites, 30/50 A; each of the three is gated per TravelOK).",
+  "SEASON (manual, confirmed year round): TravelOK 'camping available all year' + RA 'Open year round'.",
+  "OVERLAP (info): 673 'Lake Murray State Park' is the whole-park entry; see its result."
+ ]
+}

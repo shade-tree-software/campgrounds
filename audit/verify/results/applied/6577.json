@@ -1,0 +1,59 @@
+{
+ "id": 6577,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/lake-eufaula-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260052 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round'",
+  "okstateparks.reserveamerica.com campsiteSearch.do + campsitePaging.do for parkId 1260052 (174 units) and every campsiteDetails.do page (plain curl, 2026-12-04; loop/type labels cross-checked with audit/state_park_fees/ok_sites_2026-10-12.json): only two camping loops - 'Deep Fork' = 62 RV sites (45 'RV Semi Modern' at 30 or 30/50 A, 17 'RV Premium' at 30/50 A; every one 'Water Hookup: Y', none with sewer; Max Vehicle Length 20-50, only DF025 under 23 ft; 11 pull-through) + 47 tent sites, GIS centroid 35.39930,-95.58621; and 'Dog Wood' (35 full-hookup RV + 24 tent, centroid 35.40034,-95.62407 - entry 6588). Longhorn North/South and Hummingbird Beach now carry only yurts; Pickens Lake is the group camp; Black Jack and Hummingbird are shelters",
+  "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes (plain curl, 2026-12-04): Tue 1/12/2027 and 6/15/2027 - DF001 and DF023 (Semi Modern) $28.00, DF042 (Premium) $30.00 Per Night; Sat 6/19/2027 $30.00 / $32.00",
+  "https://www.travelok.com/state-parks/lake-eufaula-state-park (plain curl 2026-12-04): 'Park Office: 918-689-5311'; 'Campgrounds are open 24/7'; 'Comfort stations are scattered throughout the park'; 'a marina makes year-round fishing possible'; amenities 'Camp Store', 'Dump Station', 'Showers', 'Marina', 'Waterfront Sites'",
+  "Lake level: https://www.swt-wc.usace.army.mil/EUFA.lakepage.html (2026-12-04): 'Pool elevation is 580.72 feet on 04DEC2026'; 'Conservation Pool: 585.00'",
+  "3DEP (USGS EPQS) 2026-12-04: DF088 (35.40111,-95.58368) 614.7 ft -> 606.0 at 10 m, 591.3 at 15 m, 582.8 at 25 m (north); DF090 (35.40100,-95.58301) 610.6 -> 603.6 at 10 m, 588.9 at 15 m, 582.1 at 25 m",
+  "Esri World_Imagery 35.3993,-95.5865 (520 m) and 35.4008,-95.5838 (340 m) with the RA site points and the stored pin plotted, 2026-12-04: Deep Fork's RV sites 001-050 fill a wooded loop inland; the premium row 085-090 runs along the north shore under continuous tree canopy, ~20-25 m from the water. The stored pin 35.3985,-95.6124 sits at the Pickens Lake group camp circle between the two loops, 1.1 km from Dog Wood and 2.3 km from Deep Fork",
+  "trips.campground_references(6577) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": null},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do for the Deep Fork loop (Electricity 30 or 30/50, Water Y at all 62 RV sites, no sewer at any), read 2026-12-04; sewer exists only in the Dog Wood loop (entry 6588)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 109, "max_rig_ft": 50, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com campsite list and detail pages, Deep Fork loop (62 RV + 47 tent; Max Vehicle Length up to 50; 11 pull-throughs), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true, "camp_store": true},
+   "source": "https://www.travelok.com/state-parks/lake-eufaula-state-park (amenities 'Showers', 'Dump Station', 'Camp Store'), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "okstateparks.reserveamerica.com campgroundDetails.do parkId 1260052 ('Status: Open year round') + TravelOK 'Campgrounds are open 24/7', read 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 28,
+    "nightly_high": 30,
+    "currency": "USD",
+    "surcharges": {"premium_site": 2, "weekend": 2, "full_hookup": null},
+    "checked": "2027",
+    "note": "A night on weekdays: water and electric $28; premium water and electric $30. Saturday +$2. Same in January and June 2027; read 2026-12-04."
+   },
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes for DF001, DF023 and DF042 on 1/12/2027, 6/15/2027 and 6/19/2027, read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Deep Fork, the larger of Lake Eufaula State Park's two campgrounds, by the park marina near Checotah: water-and-electric sites in a wooded loop, with a premium row (085-090) along the north shore above the lake under trees, and tent sites to the south. The park's full-hookup loop, Dogwood, is a separate entry. --Claude",
+ "summary": "RA live: Lake Eufaula SP has two loops; proposed scope = Deep Fork (62 RV W/E 30-30/50 A + 47 tent; $28-30, Sat +$2; open year round), Dog Wood being 6588. RENAME + PIN MOVE (stored pin at the Pickens Lake group camp) -> 35.39930,-95.58621. Sewer cleared. Not waterfront kept; lakeview lead for 085-090 (bluff 8-9 m up under canopy). Phone 918-689-5311.",
+ "flags": [
+  "RENAME / SCOPE (overlap with 6588): ReserveAmerica's Lake Eufaula SP (parkId 1260052) has exactly two camping loops - Deep Fork (62 RV + 47 tent, centroid 35.39930,-95.58621, by the marina) and Dog Wood (35 FHU RV + 24 tent, centroid 35.40034,-95.62407, entry 6588), ~3.4 km apart on separate roads. This whole-park entry's note ('Dogwood ... plus Longhorn Loop and Hummingbird Beach (water/electric)') is out of date: Longhorn and Hummingbird Beach now hold only yurts. Proposed name: 'Lake Eufaula State Park - Deep Fork Campground'; this result's groups describe Deep Fork only.",
+  "PIN MOVE: stored 35.3985,-95.6124 sits at the Pickens Lake group-camp circle (RA 35.39825,-95.6143), 2.3 km from Deep Fork -> 35.39930,-95.58621 (centroid of RA's Deep Fork site points).",
+  "WATERFRONT (not waterfront kept; possible lakeview lead): stored evidence was read at the group-camp pin. At Deep Fork, Eufaula conservation pool 585.00 ft (USACE EUFA): the premium row DF085-DF090 (sold nightly, $30, 35 ft) runs ~20-25 m from the north shore under continuous canopy, pads 610.6-614.7 ft = 7.8-9 m above the pool over a steep bank (3DEP drops 15-20 ft between 10 and 15 m out) - a bluff view at best and not confirmable through the canopy (no site photos read). The interior loop 001-050 is well back. Replacement evidence: 'RA GIS + 3DEP + Esri imagery 2026-12-04: Deep Fork premium row 085-090 on a wooded bluff 8-9 m above the 585-ft pool, ~20-25 m back under canopy; rest of the loop inland -> not waterfront (lakeview unconfirmed through canopy)'.",
+  "HOOKUPS: stored sewer true (from note prose) is the Dog Wood loop's - no Deep Fork site has sewer -> cleared for this scope. If the rename is not taken, restore sewer true for the whole park.",
+  "PHONE: empty -> 918-689-5311 (TravelOK 'Park Office: 918-689-5311').",
+  "WEBSITE: the bare https://okstateparks.reserveamerica.com/ root -> https://okstateparks.reserveamerica.com/camping/lake-eufaula-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260052.",
+  "Site lengths (info): only DF025 posts under 23 ft (20 ft); every other Deep Fork RV site is 35-50 ft."
+ ]
+}

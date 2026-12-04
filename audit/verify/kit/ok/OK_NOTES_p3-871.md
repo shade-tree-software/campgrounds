@@ -1,0 +1,12 @@
+# p3-871 notes
+## 6731 DONE (lakefront confirmed 160/164/168/170; $18-22; phone 580-963-9031; fcfs some_sites; season 03-01..10-31)
+## 6827 DONE (lakeview holds; evidence was the pond; 52 spaces $25-30; laundry cleared; website add facility page)
+## 6725 DONE (lakefront holds BC west row 25-38; pin move 2 km -> 36.1298,-97.2178; 96 nightly excl horse camp; $35)
+## 6588 DONE (Dog Wood; pin 3.2 km; FHU $32-37; not wf holds; phone 918-689-5311)
+## 6577 DONE (rescope -> Deep Fork rename; pin to DF; $28-30; sewer cleared; lakeview lead 085-090 bluff)
+## 6586 DONE (lakefront kept borderline CB021/022 3.5 m up; 126 RV+89 tent; $28-32; phone 580-564-2566)
+## 6575 DONE (ER 63 RV; lakefront holds beach row; pin 660 m; $30-42; phone)
+## 6603 DONE (CC 28 RV; lakefront holds; pin 2.3 km; platform dup cleared)
+## 6592 DONE (MA 26 FHU; lakefront->lakeview; note counts wrong)
+## 6595 DONE (RT 25+18; lakefront kept borderline)
+## 673 DONE (umbrella; overlap/retire-or-rescope flag; ATV OHV flag; fees $30-46; phone)
