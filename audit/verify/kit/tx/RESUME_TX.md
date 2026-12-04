@@ -159,3 +159,4 @@ Batches applied:
 - TX lead 29 (2026-12-04): lenas-neighbour-lot SKIP - unnamed ~12-pad lot poured 2023-25, nothing on Google/RV Life/Good Sam/engines. Next id 15873.
 - TX lead 30 (2026-12-04): magnolia-beach-west-lot SKIP - the lot is Nuestro Ranchito RV park & dump: no website, 5 Google reviews, one 2024 camper rate ($25 / $450 month), lived-in on imagery. Lead 47 Magnolia Beach parks. Next id 15873.
 - TX lead 31 (2026-12-04): rockin-r-covington ADD 15873 - $45 by phone (RoverPass adds its own $5.10 channel fees - not counted since the park books by phone), 50 A full hookups, Google 5.0/13; worker-leaning, call-to-confirm caveat; not waterfront. Next id 15874.
+- TX lead 32 (2026-12-04): texarkana-rv-park SKIP - it is the Texarkana KOA Journey (koa.com booking), Google 3.8/546, RV Life 3.5*/205; otherwise $50 and ~41% nightly. Next id 15874.
