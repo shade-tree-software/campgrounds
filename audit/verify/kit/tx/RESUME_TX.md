@@ -23,7 +23,7 @@ Apply its hand-back:
 
 ## RESUME HERE
 
-Next id 15851. NEXT: TX lead 1.
+Next id 15852. NEXT: TX lead 1.
 
 **TX QUEUE COMPLETE 2026-12-03** (p3-779..p3-861 applied; queue.py --state TX reports 0). NOW: TX leads 1-41 in audit/verify/leads/tx_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/tx/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt, review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/tx/lead_apply.sh SLUG "<commit summary>" "- TX lead N (date): ... Next id M."`. Leads done are logged at the bottom of this file. Then OK, AR, then every remaining state (standing go-ahead). Open ask for AWH in asks.md: the five LCRA tent-only drops.
 
@@ -129,3 +129,4 @@ Batches applied:
 - p3-860 (2026-12-03): 6 applied, drops 14803 Oasis + 14815 Scuba Ranch + 7319 Tinkle + 14760 Town and Country + 7088 Turkey Bend (LCRA tent-only); 7320 -> state; phones x3; websites x2.
 - p3-861 (2026-12-03): 3 applied, drop 14808 Yellow Rose ($50, Google 4.0); 7334 lakefront->lakeview; phone 7339.
 - TX lead 1 (2026-12-03): jeter-rv-park SKIP - stale Good Sam/RV Life/Dyrt listings only (pre-1999 phone, one 2014 review), no Google place, empty gravel loop on 2018 + 2022 imagery; the city's live park is 7241 Heritage Trails. Next id 15851.
+- TX lead 2 (2026-12-03): hill-side-rv-hillsboro ADD 15851 - $45 all included, 30/50 A, Google 4.9/38; mostly-long-term caveat (one pad row full of residents on 2025 imagery, nightly share unmeasured); not waterfront; separate_from 14537 (KS name twin). Next id 15852.
