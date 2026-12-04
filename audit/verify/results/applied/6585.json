@@ -1,0 +1,51 @@
+{
+ "id": 6585,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.travelok.com/state-parks/greenleaf-state-park (TravelOK, plain curl 2026-12-04): 'Address: 12022 Greenleaf Rd Braggs, OK 74423 Reservation Call Center: 877-657-2757 Park Office: 918-487-5622'; 'the park features RV campsites, some with 50 amp electric and full hookups, as well as tent campsites. All RV and tent campsites must be reserved online. Additional amenities include ... seasonal marina with grill and heated fishing dock ... splash pad and miniature golf course ... swim area, amphitheater, discovery center, hiking trails'; 'Fishing boats with motors are allowed on Greenleaf Lake, but motorized watercraft, such as jet skis are prohibited'; amenities 'Dump Station / Elec. 30 Amp / Elec. 50 Amp / Full Hookups / ... Pull Thru Sites / Showers / Water Hookup / Waterfront Sites'; no closure alert shown",
+  "https://okstateparks.reserveamerica.com/camping/greenleaf-state-park/r/campsiteSearch.do?contractCode=OK&parkId=1260010 + campsitePaging.do startIdx 25-175 (ReserveAmerica, plain curl with a cookie jar, 2026-12-04): '179 site(s) found' - matches the repo cache audit/state_park_fees/ok_sites_2026-10-12.json (read 2026-10-12), which types them: Cypress Row RV Semi Modern 22 (25-50 ft) + 3 tent; Deer Run RV Modern 22 incl. DR016-Host (20-69 ft, full hookups) + RV Semi Modern 2 + 1 tent; Gobbler Ridge RV Semi Modern 42 (13-62 ft; 5 under 23 ft) + 12 tent + a reunion center; Playside RV Semi Modern 7 (20-75 ft) + 6 tent; Lakeview RV Semi Modern 1 (LV016) + 15 tent + a reunion center; Eagles Nest 10, Trailhead 15, Greenleaf House 2 tent; 16 cabins; 1 shelter; every site 'Near Water - no'",
+  "ReserveAmerica campsiteDetails.do, arrival 6/15/2027 (Tue), 1 night, 2026-12-04: CR001 'Electricity Hookup 30/50', water, 'Max Vehicle Length 37' Back-In, $28.00, GIS 35.62294,-95.16598; DR002 50 A, water + sewer, 28 ft, $32.00; DR021 30 A full hookup 69 ft $32.00; GR001 30 A 27 ft $28.00, GIS 35.62148,-95.17077; GR021 50 A 60 ft $28.00; LV016 50 A 49 ft $31.00, GIS 35.62381,-95.16312; PS003 30 A 75 ft $28.00; plus GIS for CR002-CR024 (12 more Cypress Row sites)",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (read 2026-10-12): Saturday 6/19/2027 +$2 on every RV type ($30 semi-modern, $33 Lakeview 50 A, $34 Deer Run full hookup)",
+  "Esri World_Imagery 450 m and 160 m half-width with the RA site points (2026-12-04, leaf-off): Cypress Row on the wooded lakeshore south of the marina; Deer Run/Playside north of the marina; Lakeview's one RV site at the marina lot; Gobbler Ridge ~600 m west on the same park road; the stored pin 35.6244,-95.1661 sits beside Deer Run",
+  "USGS 3DEP ImageServer getSamples (2026-12-04): lake surface 154.62 m (507.3 ft) at four points (no published pool elevation was read for this state-park lake, so the lidar surface stands for it); CR008 156.26 m, CR013 156.60 m, CR015 156.41 m, CR016 157.98 m (1.6-3.4 m above the water); water 21-26 m east of CR013/CR015; LV016 160.05 m",
+  "trip_data/trips.json scanned for campground_id/family_id 6585: no references (2026-12-04)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {
+    "count": 159,
+    "max_rig_ft": 75,
+    "pull_through": true
+   },
+   "source": "okstateparks.reserveamerica.com parkId 1260010 ('179 site(s) found' live 2026-12-04 = 95 public RV + 64 tent campsites, plus a host site, 16 cabins, 2 reunion centers and a shelter, per the ok_sites_2026-10-12.json typing; PS003/PS004 'Max Vehicle Length 75'; Cypress Row 'Pull-Through' sites), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "okstateparks.reserveamerica.com campsiteDetails (DR002 'Electricity Hookup: 50', 'Water Hookup: Y', 'Sewer Hookup: Y'; CR001 '30/50'), read 2026-12-04 + https://www.travelok.com/state-parks/greenleaf-state-park ('some with 50 amp electric and full hookups')",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "dump": true
+   },
+   "source": "https://www.travelok.com/state-parks/greenleaf-state-park (amenities 'Dump Station', 'Showers'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Lake park near Braggs with WPA-built stone cabins, a seasonal marina with a heated fishing dock, a splash pad, mini golf, a swim area and hiking trails; jet skis are not allowed on the lake. Cypress Row runs along the wooded lakeshore south of the marina; Deer Run has the full-hookup sites; Gobbler Ridge, the largest RV loop, is inland to the west. --Claude",
+ "summary": "RA live 179 units = 95 public RV + 64 tent campsites (+ host, 16 cabins, 2 reunion centers, shelter): count 100 -> 159, max_rig 75 added, pull-through; 50 A + full hookups at Deer Run confirmed; showers/dump (TravelOK). 6/15/2027 $28 (semi-modern) / $31 (LV016 50 A) / $32 (Deer Run FHU), stored fees confirmed. Lakeview holds (Cypress Row 1.6-2 m above the water ~20 m back but behind a shoreline tree band; RA 'Near Water - no' everywhere). Phone '' -> 918-487-5622.",
+ "flags": [
+  "PHONE: '' -> 918-487-5622 (TravelOK 'Park Office').",
+  "WATERFRONT (holds at lakeview; lakefront lead for Cypress Row named, unconfirmed): the RV sites nearest the water are Cypress Row CR008, CR013 and CR015 (GIS 35.62265,-95.16552 / 35.62244,-95.16534 / 35.62197,-95.16538; 25-45 ft back-in/pull-through sites a 23-ft rig fits), 1.6-2.0 m above the 154.62-m lidar lake surface and ~20-26 m from it - the kayak test would pass - but on leaf-off Esri each sits behind the shoreline tree band (CR015 beside a dense evergreen clump), and ReserveAmerica tags every site 'Near Water - no'. Under canopy with no open ground shown, the value can't go up -> stays lakeview. The stored evidence ('RV loops set ~100-150m back from lake cove ... no shoreline pads') understates Cypress Row's distance. Replacement evidence: 'RA GIS + 3DEP + leaf-off Esri 2026-12-04: Cypress Row CR008/CR013/CR015 1.6-2.0 m above the lake and ~20-26 m back, behind a continuous shoreline tree band; RA tags every site Near Water - no; marina-area LV016 5 m up -> lakeview'.",
+  "SITES (changed): stored 100 / '100 RV sites across seven loops' (note prose) -> ReserveAmerica sells 95 public RV sites (Cypress Row 22, Deer Run 23 public + host, Gobbler Ridge 42, Playside 7, Lakeview 1) and 64 tent sites; 88 RV sites post 23 ft or more (GR037-GR041 at 13-17 ft, DR003 and PS002 at 20 ft are too short). Eagles Nest and Trailhead are tent-only loops, not RV loops as the old note said.",
+  "FEES (confirmed, info): 6/15/2027 one night $28 (semi-modern W/E, 30 or 30/50 A), $31 (LV016, 50 A), $32 (Deer Run full hookup); Saturday +$2 (Oct 2026 cache) - matches the stored $28 base, $4 full-hookup and $2 weekend surcharges; not rewritten.",
+  "SPLIT (no): Gobbler Ridge sits ~600 m west of Deer Run/Cypress Row on the same park road and entrance - one entry.",
+  "STATUS (info): no alert on the TravelOK page 2026-12-04; the office closes Thanksgiving and Christmas Day only."
+ ]
+}

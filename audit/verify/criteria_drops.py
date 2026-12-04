@@ -1074,6 +1074,7 @@ DROPS = {
     6795: ("2026-12-04", "no live web presence, long-stay in character (private)", "p3-875, 2026-12-04: acrosstheroadrv.com returns 404 'ConnectYourDomain Error | Wix.com'; last capture (Wayback 2025-10-14) 'Daily rate Starting at $35 ... Weekly $220 ... Monthly Starting at $550', 'a small yard where tenants may add a deck'; Google 4.4 from 19 (under the 25 floor); ~40 RVs packed beside a mobile-home cluster. No stays."),
     6801: ("2026-12-04", "poor reviews with thin presence (private)", "p3-876, 2026-12-04: Buffalo RV Park has only a Hipcamp listing ($31 + $3.50 fee, read 2026-10-14) and a Google listing at 3.3 from 9 reviews ('no one is on staff here would not recommend'); no website. Under 4 stars + borderline presence = drop. No stays."),
     6762: ("2026-12-04", "Google under 4.0 with 25+ reviews (private)", "p3-877, 2026-12-04: Claremore RV Park (American Legion Post 14, 2135 OK-88) Google 3.8 from 90 reviews; review ~2 years old: 'Most people there are long-term or live there permanently. The pads are concrete, but they are extremely narrow.'; only a free 2023 Wix page, no rate or booking engine. No stays."),
+    6823: ("2026-12-04", "no live web presence or price (private)", "p3-878, 2026-12-04: Green Meadow RV Park has no website (stored link is a Facebook page: '170 followers - 15 were here'); Google 'Green Meadow Storage & RV Park' 3.7 from 3 reviews; no nightly rate anywhere (RV Life $$ only); Esri shows a storage-unit lot with ~6 RV pads. No stays."),
 }
 
 if __name__ == "__main__":
