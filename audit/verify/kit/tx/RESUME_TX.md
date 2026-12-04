@@ -152,3 +152,4 @@ Batches applied:
 - TX lead 22 (2026-12-03): ballinger-municipal-lake-rv ADD 15868 - city park, $20 W/E (FY2026 schedule), 22 numbered sites (3 out of order), FCFS, Mar 1-Nov 30; verifier's lakefront on sites 12/14/16/18 lowered to lakeview (water at 50-60 m). Next id 15869.
 - TX lead 23 (2026-12-03): brazos-trail-riesel SKIP (reviewer call, reversible) - the Riesel park is now Patriot RV Park - Waco SE: operator $60, Campspot $50 + $7 booking fee = $58.75 a night, mostly monthly. Lead 46 Patriot chain. Next id 15869.
 - TX lead 24 (2026-12-04): airport-landing-navasota SKIP - Campspot $69 a night flat on off-season dates, no gateway/GS. Next id 15869.
+- TX lead 25 (2026-12-04): western-rv-navasota SKIP (reviewer call, reversible) - $50/$55 undated, Google 4.0/16, 'man camp' reviews. Next id 15869.
