@@ -130,3 +130,4 @@ Batches applied:
 - p3-861 (2026-12-03): 3 applied, drop 14808 Yellow Rose ($50, Google 4.0); 7334 lakefront->lakeview; phone 7339.
 - TX lead 1 (2026-12-03): jeter-rv-park SKIP - stale Good Sam/RV Life/Dyrt listings only (pre-1999 phone, one 2014 review), no Google place, empty gravel loop on 2018 + 2022 imagery; the city's live park is 7241 Heritage Trails. Next id 15851.
 - TX lead 2 (2026-12-03): hill-side-rv-hillsboro ADD 15851 - $45 all included, 30/50 A, Google 4.9/38; mostly-long-term caveat (one pad row full of residents on 2025 imagery, nightly share unmeasured); not waterfront; separate_from 14537 (KS name twin). Next id 15852.
+- TX lead 3 (2026-12-03): levelland-rv-park-private SKIP - site now opdykewest.com, a manufactured home and RV park posting only monthly rates ($400 RV, home lots $250); tests 2 + 5 fail. Next id 15852.
