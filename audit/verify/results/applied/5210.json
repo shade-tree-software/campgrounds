@@ -1,0 +1,57 @@
+{
+ "id": 5210,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/234767 (plain curl 2026-12-05): 'LITTLE COON CREEK PARK', facility phone 870-385-7126, not deactivated; 'Little Coon Creek provides 10 campsites and a group picnic shelter; each site has water and 50-amp electric hookups available. Additional amenities include hot showers with restrooms, a boat ramp with a handicap accessible fishing pier, a playground and a dump station nearby.'; directions 'From US-59/71 at Grannis, Arkansas, turn east onto County Rd 3/Frachiseur Rd ... 5 miles'; notices 'Campers must register with the Big Coon Creek Park Attendant before staying.', 'A maximum of 2 Tents and 8 Occupants per site.', 'Check out time is by 5 p.m.', 'No ATV's/UTV's allowed.', 'This Area has the possiblity of flooding throughout the year. You may want to check lake levels before traveling.'; rules maxConsecutiveStay 14, maxStay 14 in a rolling 30 days, reservationCutOff 'Not Reservable' (0)",
+  "https://www.recreation.gov/api/camps/campgrounds/234767/rates (2026-12-05): Peak Season Mar 1-Oct 31 (2026, 2027, 2028) STANDARD ELECTRIC $23; 'First-come, First-served Season' Walk In Nov 1-Dec 31 and Jan 1-Feb 28 STANDARD ELECTRIC $14; group shelter $30",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:234767 + /api/camps/campgrounds/234767/campsites (2026-12-05): 10 STANDARD ELECTRIC sites 001-010, all reservable, Back-In, Drive-In, Electricity Hookup 50, Water Hookup Y, no sewer, Max Vehicle Length 70, RV/Trailer/Tent 70 ft, Proximity to Water 'N/A'; GS1 group shelter 'Lakefront'",
+  "audit/recgov_calendar.json (repo cache, checked 2026-10-20): June-October 2026 and March-June 2027 bookable; November 2026 every night closed; December-February not released",
+  "https://cwms-data.usace.army.mil/cwms-data/levels?office=SWL&level-id-mask=Gillham* (2026-12-05): Gillham Top of Conservation / Top of Normal 153.01 m (502.0 ft); Top of Flood 173.43 m (569.0 ft)",
+  "Esri World_Imagery with the rec.gov site points (34.2295,-94.2525, 250 m half-width, 2026-12-05) and USGS 3DEPElevation getSamples (2026-12-05): sites strung along a wooded creek valley SW of the lake arm; site points at 159.4-165.8 m (523-544 ft), lidar lake surface 153.6 m ~100 m+ NE of site 007",
+  "trips.campground_references(5210) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 14, "nightly_high": 23, "currency": "USD", "checked": "2026"},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234767/rates (Peak Season Mar 1-Oct 31 STANDARD ELECTRIC $23; First-come, First-served Season Nov-Feb $14; 2026-2028 tables), read 2026-12-05",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "max_stay_nights": 14,
+    "note": "Register with the Big Coon Creek park attendant before setting up. Checkout by 5 pm. Up to 8 people and 2 tents a site; no more than 14 nights in any 30 days. Recreation.gov carries a first-come winter rate (November-February) but showed November 2026 closed."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234767 (notices: register with the Big Coon Creek attendant, 2 tents / 8 occupants, check-out 5 p.m.; rules maxConsecutiveStay 14, maxStay 14 rolling 30 days) and /rates (First-come, First-served Season Nov-Feb), read 2026-12-05",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": null},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:234767 (Electricity Hookup 50 and Water Hookup Y at all 10 sites; no sewer hookup) and the facility description ('each site has water and 50-amp electric hookups'), read 2026-12-05",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 10, "max_rig_ft": 70, "pull_through": false},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:234767 (10 STANDARD ELECTRIC sites 001-010, all Back-In, Max Vehicle Length 70) and the description ('Little Coon Creek provides 10 campsites'), read 2026-12-05",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234767 ('hot showers with restrooms, a boat ramp with a handicap accessible fishing pier, a playground'), read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers campground on a wooded creek arm of Gillham Lake, 5 miles east of US-59/71 at Grannis on County Rd 3. The sites stand within the lake's flood pool and the Corps warns the area can flood at any time of year - check lake levels before going. Boat ramp with an accessible fishing pier and a group shelter at the lake. --Claude",
+ "summary": "rec.gov: 10 sites (not 9), 50 A + water, no sewer, 70 ft, all back-in; $23 Mar-Oct, $14 first-come Nov-Feb (stored 14-23 confirmed); register with the Big Coon Creek attendant; 14-night limit; showers/flush added. Not waterfront holds (sites 6-13 m above the 502-ft pool, lake 100 m+ off; only the group shelter is tagged Lakefront). Phone differs. Pin fine.",
+ "flags": [
+  "PHONE: stored 870-386-2401 -> 870-385-7126 (the rec.gov facility phone, 2026-12-05). The stored number appears on no page read.",
+  "WATERFRONT (not waterfront holds): every site's rec.gov Proximity to Water is 'N/A' (only the GS1 group shelter is 'Lakefront'); 3DEP puts the site points at 159.4-165.8 m against Gillham's 153.0 m (502 ft) normal pool, with the lidar lake surface 100 m+ NE of site 007. The site row follows a wooded creek valley (Little Coon Creek) whose bed sits ~159 m near sites 001-006; under canopy no creekside call can be made - lead only.",
+  "FLOOD: rec.gov notice 'This Area has the possiblity of flooding throughout the year' - the sites sit below Gillham's 569-ft (173.4 m) top of flood pool; written into the note.",
+  "SEASON: stored season (closes 10-31, derived) left as is. rec.gov sells March-October; its rate table also carries a first-come $14 walk-up season for November-February, but the repo calendar cache shows November 2026 closed and December-February unreleased - unclear whether the park stays open for walk-ups in winter. The 'Peak Season Mar 1-Oct 31' rate dates are not a campground season.",
+  "BOOKING: rec.gov rules field says reservationCutOff 'Not Reservable' while its calendar sells nights (curation_note 2026-11-08) - reservable kept true.",
+  "MILITARY: rec.gov rules carry militaryDiscount=1 - not written.",
+  "PIN: stored 34.2305,-94.2514 is at the rec.gov facility point, ~150 m NE of the site row (centroid ~34.2290,-94.2529) - fine.",
+  "UNREAD: swl.usace.army.mil Gillham Lake page (403 to plain curl in p3-892; not retried)."
+ ]
+}
