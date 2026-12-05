@@ -1,0 +1,50 @@
+{
+ "id": 5166,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232562 (2026-12-05): 'CRICKET CREEK', not deactivated, facility phone 870-426-3331, 20110 Boat Dock Rd, Omaha AR; 'Cricket Creek Campground offers 37 reservable campsites. Amenities like hot showers, drinking water, a dump station and electric hookups'; 'A full service marina is located on site'; 'a large, sandy swimming beach'; 'about 12 miles from Branson'; amenities Boat Ramp, Dump Station, Flush Toilets, Marina, Showers, Swimming; rules maxStay 14 nights 'Rolling 30 Days', minHolidayWeekendStay 3, minWeekendStay 0; notices: check-out 3:00 p.m., staffed booth hours vary, 14 days in any 30",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232562&size=200 (catalog, 2026-12-05): 36 sites (01-03, 05-37; no site 04), all STANDARD ELECTRIC, reservable, 'Electricity Hookup' 50, 'Water Hookup' Y, no sewer attribute; Max Vehicle Length 25-80 ft (RV equipment up to 75 ft at site 08); 31 back-in, 5 pull-through (33-37); no Proximity to Water tags; every site priced $25/night",
+  "https://www.recreation.gov/api/camps/campgrounds/232562/rates (2026-12-05): only a 'Peak Season' table, 2026-04-01..2026-09-15 and 2027-04-01..2027-09-14: STANDARD ELECTRIC $25",
+  "https://www.recreation.gov/api/camps/availability/campground/232562/month (2026-09, 2026-10, 2026-12; 2026-12-05): nights listed through 2026-09-14 only; October and December carry no availability rows",
+  "https://www.swl.usace.army.mil/Missions/Recreation/Lakes/Table-Rock-Lake/ (plain curl 2026-12-05): HTTP 403 - not read",
+  "Esri World_Imagery with the rec.gov site points (36.4840,-93.2930 350 m; 2026-12-05): rows 01-32 on a wooded ridge between two arms of the lake, the nearest (18-22) ~80-130 m from the north and south shores through continuous forest; pull-throughs 33-37 on a spur south of the park road, ~100 m+ from the south cove through trees; the stored pin (36.4839,-93.2911) is on the entrance road by the booth, ~320 m east of the site centroid (36.4843,-93.2946); a large private-looking RV park with a pool lies just south-east of the entrance (~36.4810,-93.2905)",
+  "trips.campground_references(5166) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 25, "nightly_high": 25, "currency": "USD", "checked": "2027", "note": "$25 a night at every site."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232562/rates (Peak Season 2026-04-01..09-15 and 2027-04-01..09-14: STANDARD ELECTRIC $25) and the catalog (every site $25), read 2026-12-05",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232562 ('Electricity Hookup' 50, 'Water Hookup' Y at all 36 sites), read 2026-12-05",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 36, "max_rig_ft": 75, "pull_through": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232562 (36 sites; RV equipment up to 75 ft at site 08; pull-throughs 33-37), read 2026-12-05 (the facility description says 37)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "potable_water": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232562 ('hot showers, drinking water, a dump station'; amenity 'Flush Toilets'), read 2026-12-05",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "min_stay": [{"nights": 3, "applies": "holiday"}], "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232562 (rules minHolidayWeekendStay 3, minWeekendStay 0, maxStay 14 'Rolling 30 Days'; every catalog site reservable), read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "USACE (Little Rock District) campground on a wooded point on the Long Creek arm of Table Rock Lake near Omaha, about 12 miles from Branson. The sites sit back in the trees, 80 m or more from the shore; the marina and a sandy swim beach are at either end of the park. --Claude",
+ "summary": "rec.gov record/catalog/rates (live): 36 sites (rec.gov text says 37), all 50 A + water, RV to 75 ft, 5 pull-throughs; fees 25 confirmed; showers/flush/water/dump; holiday 3-night min + 14-night limit added. Not waterfront holds. PIN ~320 m -> 36.4843,-93.2946. Season unset (rates and calendar run Apr 1-Sep 15).",
+ "flags": [
+  "PIN: stored 36.4839,-93.2911 is on the entrance road by the booth; the rec.gov site points centre at 36.4843,-93.2946, ~320 m west. Proposed location 36.4843,-93.2946.",
+  "WATERFRONT: not waterfront holds. The site rows sit on a forested ridge; the closest (18-22 at the west end, 33-37 on the south spur) are ~80-130 m from Table Rock Lake through continuous canopy, and rec.gov tags no site for water proximity. rec.gov's 'panoramic views of the lake' is marketing - no view is visible through the canopy on imagery.",
+  "SEASON (unset, not written): the only rate table is Peak Season April 1-September 15 (2026) / September 14 (2027), and the 2026 calendar lists nights through September 14 with nothing in October or December - consistent with an April 1-mid-September season, but no page states it (the SWL Table Rock page answered 403). Left for recgov_calendar.py.",
+  "SITES: count 37 (note prose) -> 36 from the catalog (no site 04); the facility text still says 37. max_rig_ft 75 added from the catalog.",
+  "PHONE 870-426-3331 confirmed (rec.gov facility phone). Note's 'RV Life mislabels it Bull Shoals' dropped as curation bookkeeping.",
+  "LEAD (unvetted, imagery only): a large RV park with a pool and long rows of RVs lies just south-east of the Cricket Creek entrance (~36.4810,-93.2905); nothing in campgrounds.json within 3 km. Not identified."
+ ]
+}
