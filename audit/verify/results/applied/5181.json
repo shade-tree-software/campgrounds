@@ -1,0 +1,48 @@
+{
+ "id": 5181,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10054678 (2026-12-05): 'Cherokee Campground (AR)', not deactivated, facility phone 'N/A'; 'This location is unstaffed. To speak with our main office for general information, please call: (501) 362-2416.'; 'This campground offers 30 sites, 16 of which have electrical hookups. Additional amenities include vault toilets, a dump station, and boat ramp.'; amenities Boat Ramp, Drinking Water, Dump Station; notices 'One wheeled camping unit and two tents or four tents are allowed per site. Maximum of 8 occupants per site.', 'ATV's, golf carts or off-road vehicles are prohibited'; rules maxStay 14 nights 'Rolling 30 Days', maxConsecutiveStay 14",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10054678 (catalog, 2026-12-05): 30 reservable sites - 16 STANDARD ELECTRIC (B05, B09-B15, C01-C08; RV/trailer lengths 34-64 ft, C06 lists no RV type) and 14 STANDARD NONELECTRIC (A01-A07, B01-B04, B06-B08; no equipment types listed); no Proximity to Water tags",
+  "https://www.recreation.gov/api/camps/campgrounds/10054678/rates (2026-12-05): Peak 05-15..09-14 (2026-2028): '30/20 AMP ELECTRIC' $24, 'STANDARD NONELECTRIC' $18 - no other rate period",
+  "https://cwms-data.usace.army.mil/cwms-data/levels?office=SWL&level-id-mask=Greers* (2026-12-05): GreersFerry_Dam 'Top of Conservation' seasonal 140.83-141.13 m (462-463 ft)",
+  "USGS EPQS 1-m lidar (2026-12-05): Loop C west-shore pads C03 145.77 m (24 m west 140.69 m = the pool line), C05 146.73 m (24 m west 140.73 m), C07 147.79 m (32 m west 140.49 m); Loop A A03: ground 8 m east 144.87 m, still 143.08 m 40 m east",
+  "Esri World_Imagery with the rec.gov site points (35.5536,-92.0765, 200 m half-width; 2026-12-05): the campground fills the tip of a peninsula; Loop C's sites (C01-C08) line the west shore 15-30 m from the water over an open-to-lightly-treed bank; Loop B is inland; Loop A sits on the east side behind trees; the pin (35.5545,-92.0762) is on the entrance road ~110 m from the site centroid",
+  "trips.campground_references(5181) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 18, "nightly_high": 24, "currency": "USD", "checked": "2027", "note": "$24 at the electric sites, $18 at the non-electric sites (May 15-September 14 rate period)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10054678/rates (Peak 05-15..09-14: '30/20 AMP ELECTRIC' $24, 'STANDARD NONELECTRIC' $18), read 2026-12-05",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10054678/rates (site type '30/20 AMP ELECTRIC') and the facility description ('30 sites, 16 of which have electrical hookups'), read 2026-12-05",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 30, "max_rig_ft": 64},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:10054678 (30 sites; RV/trailer max 64 ft at B05), read 2026-12-05",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "dump": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10054678 ('vault toilets, a dump station'; amenity Drinking Water), read 2026-12-05",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14, "note": "All 30 sites are reservable on recreation.gov. Stays are limited to 14 nights in any 30 days. The campground is unstaffed."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10054678 (maxStay 14 'Rolling 30 Days'; 'This location is unstaffed') and the catalog (every site reservable), read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "USACE (Little Rock District) campground at the tip of a peninsula on Greers Ferry Lake, a quieter, more primitive park. Loop C's electric sites line the west shore with open lake views; Loop B is inland and Loop A sits in the trees on the east side. --Claude",
+ "summary": "rec.gov record/catalog/rates (live): 30 sites (16 electric 30/20 A, 14 non-electric), RV to 64 ft; fees 18-24 confirmed; vault toilets, water, dump; 14-night limit added. WATERFRONT LEAD: lakefront -> lakeview (Loop C's shore row is 15-30 m from the water but 4.7-6.7 m above the 462-463 ft pool). Pin fine. Season unset.",
+ "flags": [
+  "WATERFRONT LEAD (downgrade; stored lakefront, not --AWH): lakefront -> lakeview. Loop C's west-shore pads are close (pool line 20-32 m) over an open-to-lightly-treed bank, but 1-m lidar puts them 4.7-6.7 m above Greers Ferry's 140.83-141.13 m (462-463 ft) top of conservation (C03 145.77 m, C05 146.73 m, C07 147.79 m) - fails the kayak test (pads 4-6 m up = view). Loop A's east side is still ~2 m above the pool 40 m out (A03 transect) and behind trees; Loop B is inland. The stored evidence ('loop sites within a pad-depth of shore on both sides') was a plan-view read only. Proposed evidence: 'rec.gov points + Esri + EPQS lidar 2026-12-05: Loop C shore row 20-32 m from the 462-ft pool but 4.7-6.7 m above it -> lakeview; A behind trees, B inland'.",
+  "FIT: the 14 non-electric sites (A01-A07, B01-B04, B06-B08) list no permitted equipment on rec.gov, and electric site C06 lists none but a 45-ft length - the 15 other electric sites take RVs/trailers 34-64 ft, so a 23-ft rig fits.",
+  "SEASON: the only rate period is 05-15..09-14 (2026-2028), suggesting a mid-May to mid-September season, but no statement found and the winter calendars carry no inventory - left unset.",
+  "PHONE: rec.gov facility phone is 'N/A'; stored 501-362-2416 is the Greers Ferry main office rec.gov names. Kept. The stored swl.usace.army.mil link answered 403 to plain curl in p3-892 (not retried)."
+ ]
+}

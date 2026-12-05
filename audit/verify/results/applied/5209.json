@@ -1,0 +1,51 @@
+{
+ "id": 5209,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232558 (2026-12-05): 'COSSATOT REEFS', not deactivated, phone 870-386-7261, 244 Reefs Park Road, Gillham; 'Cossatot Reefs offers 31 shady campsites, including a large group shelter. Hot showers, drinking water and flush toilets'; notices 'Check in with Gate House upon arrival', 'This Area has the possiblity of flooding throughout the year', 'Beware of sudden changes in water level below dam; if warning horn sounds twice, water will rise, if it sounds once, water will lower.', 'Bring extra water hose and electric cords to allow for longer distances from campsites', 'No ATV/UTV's Allowed'; rules maxStay 14 nights 'Rolling 30 Days', minHolidayWeekendStay 3, minWeekendStay 0 (soft)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232558 (catalog, 2026-12-05): 30 overnight sites - 28 STANDARD ELECTRIC (01-26, 28, 30) with 'Electricity Hookup' 30 and water at every one, 'Max Vehicle Length' 30-68 ft (equipment max_length fields read 0), all back-in, all reservable; 27 and 29 WALK TO tent-only; group shelter GS1 (day use) tagged 'Riverfront'",
+  "https://www.recreation.gov/api/camps/campgrounds/232558/rates (2026-12-05): Peak 03-01..10-31: STANDARD ELECTRIC $25 (one template $23), WALK TO $23; Transition 11-01..02-28: $14",
+  "https://www.recreation.gov/api/camps/availability/campground/232558/month (December 2026 and January 2027: every site 'Closed'), read 2026-12-05",
+  "https://cwms-data.usace.army.mil/cwms-data/levels?office=SWL&level-id-mask=Gillham* (2026-12-05): Gillham_Dam 'Top of Conservation' 153.01 m (502 ft)",
+  "USGS EPQS 1-m lidar (2026-12-05): site 28 pad 136.53 m, 8 m east 135.52, 24-40 m east 130.40-130.41 m (flat water surface); site 20 pad 135.64 m, 30 m east 131.84, 60 m east 129.69 m - the water beside the campground is ~22 m below Gillham Lake's pool, i.e. the Cossatot River below the dam",
+  "Esri World_Imagery with the rec.gov site points (34.2035,-94.2290, 330 m half-width; 2026-12-05, leaf-off): sites run north-south along the west bank of a ~25-40 m river channel in deciduous woods; sites 19-24 ~55-60 m and 25-30 ~25-35 m from the water through trees; sites 01-16 on a wooded slope further west; the stored pin (34.2067,-94.2313) is in the forest ~440 m NW of the site centroid (34.2029,-94.2285)",
+  "trips.campground_references(5209) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 14, "nightly_high": 25, "currency": "USD", "checked": "2027", "note": "$25 a night March-October ($23 at one site), $14 in the November-February rate period."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232558/rates (Peak 03-01..10-31 $25/$23; Transition 11-01..02-28 $14), read 2026-12-05",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30, "water": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:232558 ('Electricity Hookup' 30 and water hookup at all 28 electric sites), read 2026-12-05",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 30, "max_rig_ft": 68, "pull_through": false},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:232558 (30 overnight sites, 28 RV-capable; 'Max Vehicle Length' to 68 ft; all Back-In), read 2026-12-05",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "potable_water": true, "flush_toilets": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232558 ('Hot showers, drinking water and flush toilets'), read 2026-12-05",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "min_stay": [{"nights": 3, "applies": "holiday"}], "max_stay_nights": 14, "note": "Every site is reservable on recreation.gov; check in at the gate house on arrival. Stays are limited to 14 nights in any 30 days."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232558 (minHolidayWeekendStay 3; maxStay 14 'Rolling 30 Days'; gate-house notice) and the catalog (all sites reservable), read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "USACE campground on the Cossatot River just below Gillham Dam, not on the lake: shady sites in hardwoods along the river's west bank. The river can rise suddenly when the dam releases (a horn sounds twice), and the area can flood at any time of year. Some hookups sit well back from the pads, so bring an extra hose and electric cord. --Claude",
+ "summary": "rec.gov record/catalog/rates (live): 30 sites (28 RV, 30 A + water; 2 walk-to tent), RV to 68 ft, all back-in; electric 50 -> 30; fees 14-25 confirmed; showers/water/flush; holiday min + 14-night limit. Campground is BELOW Gillham Dam on the Cossatot River (lidar water 130.4 m vs 153 m pool) - not waterfront kept, riverview lead. PIN ~440 m off -> 34.2029,-94.2285. Phone conflict.",
+ "flags": [
+  "PIN: stored 34.2067,-94.2313 (the rec.gov facility point) sits in forest ~440 m NW of the sites. Proposed 34.2029,-94.2285 (centroid of the 28 RV sites from rec.gov).",
+  "WATERFRONT (stored not waterfront, kept) + EVIDENCE FIX: the campground is on the Cossatot River below Gillham Dam, not on the lake - lidar puts the water beside it at 130.4 m against Gillham's 153.01 m (502 ft) pool, and rec.gov warns of 'sudden changes in water level below dam'. Below-the-dam rule: judge the river. Channel ~25-40 m wide; the closest RV pads (25-30) are ~25-35 m back through deciduous woods and ~6 m above the water (site 28: 136.53 m vs 130.40 m) - fails the kayak test; sites 19-24 are ~55-60 m back. LEAD (no change): sites 25-30 may have a filtered riverview in leaf-off season; unconfirmed under canopy, so it stays down. The stored evidence ('nearest Gillham Lake cove ~250m+') measured to the wrong water. Proposed evidence: 'rec.gov points + Esri + EPQS lidar 2026-12-05: below Gillham Dam on the Cossatot River (water 130.4 m vs 153 m pool); pads 25-30 ~25-35 m back through hardwoods and ~6 m above the river -> not waterfront (riverview unconfirmed)'.",
+  "NAME: 'Cossatot Reefs (Gillham Lake)' - the campground is below the dam on the Cossatot River; reviewer may prefer 'Cossatot Reefs (below Gillham Dam)'.",
+  "HOOKUPS: stored electric 50 (RIDB-derived) -> 30; the current catalog shows 30 at every site.",
+  "PHONE: stored 870-386-2401; rec.gov facility record gives 870-386-7261. Neither confirmed by a second source (swl.usace.army.mil 403 to curl in p3-892) - reviewer to choose; rec.gov's is the facility's own listing.",
+  "SEASON (stored 03-01..11-30, note-prose 'Approximate', not changed): consistent with what was read - Peak rates 03-01..10-31, a Transition rate from November, and every site 'Closed' on the December 2026 and January 2027 calendars - but no page states the dates."
+ ]
+}
