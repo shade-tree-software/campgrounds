@@ -8,7 +8,7 @@ PRICE GATE (corrected 2026-12-04): reservation/booking fees are EXCLUDED; only m
 
 ## RESUME HERE
 
-Next id 15903. NEXT: p3-889.
+Next id 15903. NEXT: p3-890.
 
 **Resumed 2026-12-04 (AWH "continue with phase 7") after a pause at p3-878** (17 batches done, p3-862..878; ~141 OK entries still queued, then OK leads 1-13 in audit/verify/leads/ok_leads.txt, then AR). To restart: `SCRATCH=<scratchpad> audit/verify/kit/ok/build_batch.sh p3-879`, spawn ONE general-purpose agent with "Read and follow <scratchpad>/p3-879_agent.txt exactly..." plus the extra paragraph (own result files only; headless lock; apply.py dry run on its own; no app modules except trips.campground_references; NO git; no repo-tree writes; **if a site refuses plain curl use the headless browser under the lock - never hand-craft browser user agents in curl; keep each fetch ONE plain curl of one URL saved to a scratch file, parsed in a separate command; if the permission system refuses a command, don't route around it, report it**). Apply per batch: drops into criteria_drops.py (# Oklahoma phase 7 block) + `--apply` + mv results to applied/; `apply.py <kept> --apply`; post script via kit/post_head.py (pin/ph/web/wf + evidence appends); append waterfront_leads.md / criteria_followups.md / ok_leads.txt; commit_batch.sh.
 
@@ -51,3 +51,4 @@ Batches applied:
 - p3-886 (2026-12-05): 10 applied, drop 6848 Nichols Lake (no camping); 6622/6838/6662 -> lakeview, 6846 -> not waterfront; pins 6589 (1.4 km)/6835/6846; phones x6; leads 20-21 (splits).
 - p3-887 (2026-12-05): 9 applied, drops 6623 Caney Bend (ruling 4) + 14731 Creekside RV Ranch (long-stay/quality); 6625 pond -> not, 13716 -> lakeview; phone 6625; lead 22 (Fern split).
 - p3-888 (2026-12-05): 9 applied, drops 6855 Great Outdoors (presence) + 14724 Gibson (long-stay); 6624 -> lakeview + pin (5 km); 6861 -> not waterfront; phones 6861/13545; websites 6626/13545.
+- p3-889 (2026-12-05): 10 applied, drop 6859 Newberry Creek (vacation-home lots); 6858 -> lakeview; lakefront re-evidenced 13236/13237/13238/13239; phones 6858/13239.
