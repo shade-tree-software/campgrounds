@@ -72,3 +72,4 @@ Batches applied:
 - OK lead 14 (2026-12-05): +15919 Lake McMurtry East Side Recreation Area (City of Stillwater, 10 RV W/E, $35-40, reservation required, not waterfront, call to confirm fit); 6749 showers flagged in criteria_followups. Next id 15920.
 - OK lead 15 (2026-12-05): +15920 Lake Wister SP - Below Dam (8 RV 30 A W/E + 8 tent below the dam, $28, year-round, not waterfront - judged on the outlet channel; RA's park-wide 50-ft length treated as placeholder, call to confirm fit). Next id 15921.
 - OK lead 16 (2026-12-05): Tenkiller SP - NO SPLIT (north/south RV areas 0.80 km nearest / 0.91 km centre, joined by one park road S 4485; 6593 unchanged). Next id 15921.
+- OK lead 17 (2026-12-05): Fort Cobb Tent Hill - folded into 6618, renamed 'Fort Cobb State Park - Blackjack & Tent Hill' (41 -> 52 sites; 315 m from Blackjack, its road leaves Blackjack's fork); lakeview kept. Next id 15921.
