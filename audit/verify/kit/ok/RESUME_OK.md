@@ -8,7 +8,7 @@ PRICE GATE (corrected 2026-12-04): reservation/booking fees are EXCLUDED; only m
 
 ## RESUME HERE
 
-**OK QUEUE COMPLETE 2026-12-05** (p3-862..891 applied; queue.py --state OK reports 0). NOW: OK leads 1-23 in audit/verify/leads/ok_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/ok/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt (+ the batch extra rules: timeouts, no -A, one curl per command, no git), review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/ok/lead_apply.sh SLUG "<commit summary>" "- OK lead N (date): ... Next id M."`. Then AR (standing go-ahead).
+**OK COMPLETE 2026-12-05: queue AND leads 1-25 done; AR continues in audit/verify/kit/ar/RESUME_AR.md.** **OK QUEUE COMPLETE 2026-12-05** (p3-862..891 applied; queue.py --state OK reports 0). NOW: OK leads 1-23 in audit/verify/leads/ok_leads.txt, in order, ONE agent at a time: `SCRATCH=$S audit/verify/kit/ok/lead_build.sh N SLUG`, spawn one general-purpose agent to read and follow $S/lead-SLUG_prompt.txt (+ the batch extra rules: timeouts, no -A, one curl per command, no git), review its report (split leads: apply the parent's edits first, git add extra result files), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/ok/lead_apply.sh SLUG "<commit summary>" "- OK lead N (date): ... Next id M."`. Then AR (standing go-ahead).
 
 Next id 15929. NEXT: p3-892.
 
