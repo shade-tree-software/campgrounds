@@ -1,0 +1,51 @@
+{
+ "id": 6602,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/lake-wister-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260047 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round.'; loop 'Wards'; 'Information: (918)649-0525'",
+  "okstateparks.reserveamerica.com campsiteDetails.do for all 25 Wards sites (plain curl, 2026-12-04, one night Tue 1/12/2027): every site 'RV Semi Modern' $28.00; WD001-WD019 and WD022-WD025 'Electricity Hookup 30', 'Water Hookup Y', no sewer, Max Vehicle Length 50; WD020 'Electricity Hookup 50', Water Y, 'Sewer Hookup Y'; WD021 lists no hookups or length; GIS points 34.94258-34.94329, -94.74437 to -94.74709",
+  "audit/state_park_fees/ok_sites_2026-10-12.json (RA list read 2026-10-12): Wards = 25 'RV Semi Modern' (WD001-WD025; WD022-WD025 'Pull-Alongside'), every site 'Near Water - no'",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (read 2026-10-12): WD001 Tue 6/15/2027 $28, Sat 6/19/2027 $30",
+  "https://www.travelok.com/state-parks/lake-wister-state-park (plain curl 2026-12-04): 'All RV and tent sites must be reserved online.'; phone 918-649-0525; Dump Station listed; no alert posted",
+  "Esri World_Imagery 500 m frame at 34.9430,-94.7458 with the 25 RA GIS points (2026-12-04, summer): two small wooded clusters either side of a central lawn with a restroom/sand volleyball court; the lake shore is 150-250 m south beyond the park road, the boat-ramp lot and a wooded strip; the stored pin 34.9436,-94.7458 sits in the forest ~80-130 m north of the sites",
+  "trip_data/trips.json scanned for campground_id/family_id 6602: no references (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 28, "currency": "USD", "surcharges": {"weekend": 2}, "checked": "2027", "note": "A night on weekdays: water and electric $28 (one 50-amp full-hookup site, WD020, at the same price). Saturday +$2. Read 2026-12-04 (January 2027) and 2026-10-12 (June 2027)."},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes on 1/12/2027 (all 25 Wards sites $28), read 2026-12-04; Saturday 6/19/2027 WD001 $30 from ok_booking_rates_2026-10-12.jsonl",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 25, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com Wards loop (WD001-WD025; WD022-WD025 'Pull-Alongside'), ok_sites_2026-10-12.json and live detail pages 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do (23 sites 'Electricity Hookup 30' + 'Water Hookup Y'; WD020 'Electricity Hookup 50', Water Y, Sewer Y), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260047 ('Status: Open year round.') + one-night January 2027 quotes, read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260047 (Wards sites bookable online) + travelok.com ('All RV and tent sites must be reserved online'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Wards Landing area of Lake Wister State Park, on the north shore near the boat ramp: two wooded clusters of 30-amp water/electric sites around a central lawn, with one 50-amp full-hookup site (WD020) and a few pull-alongside sites. --Claude",
+ "summary": "RA live: 25 sites, all $28 (Sat +$2): 23 x 30 A water/electric, WD020 50 A full hookup, WD021 no data; pull-alongsides; open year round. Not waterfront holds (lake 150-250 m off behind road, ramp lot and woods). Pin ~80-130 m off in the forest (info). Phone '' -> 918-649-0525. Note rewritten.",
+ "flags": [
+  "PHONE: '' -> 918-649-0525 (RA 'Information: (918)649-0525' and travelok.com).",
+  "HOOKUPS (new): electric 50 (WD020 is a bookable 50-A full-hookup site at $28; the other 23 public sites are 30 A water/electric). Sewer at WD020 only - not written as a campground sewer value (one site; the old note's 'limited sewer').",
+  "NAME (info): RA calls the loop 'Wards'; stored 'Ward's Landing' left.",
+  "PIN (info): stored 34.9436,-94.7458 is in the forest ~80-130 m north of the sites; RA GIS centroid ~34.9429,-94.7457. Under 250 m - optional move.",
+  "WATERFRONT (info): not waterfront holds - every Wards site is 150-250 m from the lake behind the park road, the boat-ramp lot and a wooded strip; RA 'Near Water - no' on every site.",
+  "NOTE: old note's 'near the main entrance and dam', 'more spacious and less crowded than Victor', 'comfort station' and 'reservable online' had no source read; dropped. WD021 shows no hookups or length on RA (possibly the host pad).",
+  "MAX LENGTH (info): RA 'Max Vehicle Length 50' is uniform across the park - placeholder, not written."
+ ]
+}

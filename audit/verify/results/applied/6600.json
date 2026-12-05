@@ -1,0 +1,54 @@
+{
+ "id": 6600,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/lake-wister-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260047 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round.'; loops 'Below Dam Cabins Group Camp Area Lake Wister State Park Quarry Island Shelters Splash Pad Victor Landing Wards Wister Ridge'; '25679 US Hwy 270 Wister OK 74966 Phone Number: Information: (918)649-0525'",
+  "okstateparks.reserveamerica.com campsiteDetails.do (plain curl, 2026-12-04, one night Tue 1/12/2027): VL001/VL005/VL010/VL050/VL055/VL057 'RV Premium' $33.00 (Electricity Hookup 30/50, Water Y, Sewer Y, Max Vehicle Length 50, Camp Pad Composition Concrete); VL031 'RV Modern' $32.00 (30/50, W, S); VL011/VL015/VL020/VL025/VL030/VL035/VL040/VL045 'RV Semi Modern' $28.00 (30/50, Water Y, no sewer); GIS points e.g. VL015 34.93600,-94.77321, VL025 34.93573,-94.77564, VL040 34.93606,-94.77808, VL055 34.93762,-94.77782",
+  "audit/state_park_fees/ok_sites_2026-10-12.json (RA list read 2026-10-12): Victor Landing = 19 'RV Premium' (VL001-010, VL049-057; VL055 pull-through) + 2 'RV Modern' (VL031-032) + 36 'RV Semi Modern' (VL011-048; VL045/046/047 pull-through) + 3 'Tent' (VLT01-03); every site 'Near Water - no'; Max Vehicle Length 50 on every RV site in the park",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (read 2026-10-12): VL011 Tue 6/15/2027 $28, Sat 6/19/2027 $30; VL031 $32 / $34; VL001 $33 / $35",
+  "https://www.travelok.com/state-parks/lake-wister-state-park (plain curl 2026-12-04, 'Last Updated: December 4th'): 'five camping areas'; 'RV sites with full hook-ups or some with water and electric only, and tent sites. All RV and tent sites must be reserved online.'; phone 918-649-0525; amenities incl. Dump Station, Elec. 30 Amp, Elec. 50 Amp, Full Hookups; no alert posted",
+  "https://www.swt-wc.usace.army.mil/WIST.lakepage.html (USACE Tulsa District, plain curl 2026-12-04): 'Pool elevation is 472.91 feet on 04DEC2026'; Conservation Pool 478.00 ft; Flood Control Pool 502.50 ft",
+  "USGS 3DEP ImageServer getSamples (2026-12-04): lidar lake surface 145.35 m (476.9 ft) south of the point; RA GIS points VL011 153.21 m (502.6 ft), VL015 153.98 (505.2), VL020 153.94 (505.0), VL025 153.66 (504.1), VL030 153.34 (503.1), VL035 152.92 (501.7), VL040 152.02 (498.7), VL045 153.19 (502.6); open slope below VL015 at ~20 m 150.52 m (493.8 ft), at ~35 m 146.85 m (481.8 ft); below VL025 at ~45 m 148.45 m",
+  "Esri World_Imagery 600 m frame at 34.9362,-94.7755 with 15 RA GIS points (2026-12-04, summer): Victor Landing fills a point with water W and S; the south row (VL011-VL025) sits at the top of an open grass-and-sand slope to the lake, the west end (VL035-VL045) under scattered oaks; the stored pin 34.9348,-94.7750 lies in open water ~120 m off the south shore",
+  "trip_data/trips.json scanned for campground_id/family_id 6600: no references (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 33, "currency": "USD", "surcharges": {"full_hookup": 4, "weekend": 2}, "checked": "2027", "note": "A night on weekdays: 30/50-amp water and electric $28; full hookups $32; premium full hookups $33. Saturday +$2. Read 2026-12-04 (January 2027) and 2026-10-12 (June 2027)."},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes on 1/12/2027 (Semi Modern $28, VL031 Modern $32, Premium $33), read 2026-12-04; Saturday 6/19/2027 +$2 from ok_booking_rates_2026-10-12.jsonl",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 60, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com Victor Landing loop: 57 RV (19 Premium + 2 Modern + 36 Semi Modern) + 3 tent; pull-throughs VL045, VL046, VL047, VL055 (ok_sites_2026-10-12.json; sampled live 2026-12-04)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do (Premium/Modern 'Electricity Hookup 30/50', 'Water Hookup Y', 'Sewer Hookup Y'; Semi Modern 30/50 + water), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260047 ('Status: Open year round.') + one-night January 2027 quotes, read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260047 (Victor Landing sites bookable online) + travelok.com ('All RV and tent sites must be reserved online'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Victor Landing, the largest campground at Lake Wister State Park, fills a point on the lake: the south row sits at the top of an open grassy slope down to a sand shore, and the west end is under scattered oaks. --Claude",
+ "summary": "RA live: 57 RV (21 FHU 30/50 A at $32-33, 36 W/E 30/50 A at $28; Sat +$2) + 3 tent; pull-throughs; open year round. WATERFRONT DOWN lakefront -> lakeview: shore-row pads 7-8 m above the 478 ft conservation pool, edge ~35-45 m out. PIN in the lake -> 34.9363,-94.7756. Phone '' -> 918-649-0525. Note rewritten.",
+ "flags": [
+  "WATERFRONT DOWN (lakefront -> lakeview): measured to the top of the conservation pool, 478.00 ft (145.69 m; USACE Tulsa District WIST lake page, 2026-12-04; pool that day 472.91 ft; lidar water 476.9 ft). The shore-row sites VL011 (34.93597,-94.77258), VL015 (34.93600,-94.77321), VL020 (34.93607,-94.77379) and VL025 (34.93573,-94.77564), all sold nightly ($28 W/E), sit at 502.6-505.2 ft, i.e. 7.4-8.3 m above the conservation pool; the open grass/sand slope falls 494 ft at ~20 m and 482 ft at ~35 m, so the 478 ft edge is ~40-45 m out. VL035/VL040 at the west end are 6.3-7.1 m up under scattered oaks. RA marks every site 'Near Water - no'. Fails the kayak test (KY lesson: pads 4-6 m above = view); the view is open -> lakeview. The stored evidence ('pads within ~50 m of shore') was read without heights. Replacement evidence: 'RA GIS + 3DEP + USACE 2026-12-04: shore row VL011/VL015/VL020/VL025 7.4-8.3 m above the 478 ft conservation pool, edge ~40-45 m out down an open grass/sand slope -> lakeview (kayak test fails)'.",
+  "PIN MOVE: stored 34.9348,-94.7750 is in open water ~120 m off the south shore (~175 m from the loop centre). Recommend 34.9363,-94.7756 (centroid of the RA GIS points), elevation ~153 m (stored 145).",
+  "PHONE: '' -> 918-649-0525 (RA 'Information: (918)649-0525' and travelok.com).",
+  "HOOKUPS: electric 30 -> 50 (every Victor RV site is 30/50 A). SITES: 57 -> 60 counts the 3 tent sites; only 21 of the 57 RV sites have full hookups - the old note's '57 modern sites (30-amp electric, water, sewer)' and 'only full-hookup area' were wrong (Quarry Island's RV Modern sites and Wards' WD020 also carry sewer).",
+  "FEES: stored $28-28 -> $28-33 (premium full hookups $33). The fees note's card-fee / parking-pass / senior-military text was state:OK policy boilerplate and is dropped from the entry.",
+  "MAX LENGTH (info): RA posts 'Max Vehicle Length 50' on every RV site in the park - a uniform placeholder, not written.",
+  "SCOPE / LEAD (info): Lake Wister SP has five camping areas on RA: Victor Landing (6600), Wards (6602), Quarry Island (6622), Wister Ridge (15 tent sites only) and Below Dam (8 'RV Semi Modern' 30-A water/electric sites BD001-BD008 + 8 tent sites BDT01-08, $28 June 2027). Below Dam has no DB entry - a lead (judge it on the Poteau River below the dam, not the lake).",
+  "FACILITIES (info): stored showers true (note prose) not confirmed or contradicted by RA or travelok - left."
+ ]
+}
