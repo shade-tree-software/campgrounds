@@ -1097,6 +1097,7 @@ DROPS = {
     # Arkansas phase 7
     5256: ("2026-12-05", "no live web presence or current price (private; RoverPass-only)", "p3-892, 2026-12-05: no operator website (stored link is an unclaimed RoverPass page, 'Claim my Campground'; Google's website link goes to a removed arkansas.com listing; Hipcamp 'Coming soon', unverified); no rate dated 2024+ anywhere; Campendium: '6 long term sites with FHU and 29 short term sites with electric only', a 2018 review 'we were in some for overnight and workers'. Google 4.4 (count hidden), RV Life 16 reviews (newest 2022). No stays."),
     5257: ("2026-12-05", "no live web presence or price (private)", "p3-893, 2026-12-05: no website (Google 'Add website'), no booking listing, no posted rate anywhere; Google 4.6 on ~13 reviews (under the 25-review presence route), RV Life 1 review (2024); stored note calls it a short- and long-term park on a hobby farm. No stays."),
+    14667: ("2026-12-05", "long-stay lots in an apartment/storage complex, no nightly rate (private)", "p3-895, 2026-12-05: myredvalley.com is 'Apartments, RV Lots and Storage' ('Red Valley Apartments, Mini Storage & RV Lodge'); residents 'Pay Rent Online' and file maintenance requests, availability is an AppFolio home-rental search; no RV rate of any kind (nightly or otherwise). Google 4.2. Long-stay test 2 fails. No stays."),
 }
 
 if __name__ == "__main__":
