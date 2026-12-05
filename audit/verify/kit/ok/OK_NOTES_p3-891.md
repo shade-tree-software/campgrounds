@@ -1,0 +1,11 @@
+# OK_NOTES p3-891 (2026-12-05)
+- 6683 done: lakeview holds, FCFS, year-round
+- 13548 done: lakeview holds
+- 14728 done: $50 at gate, workforce lean
+- 6684 done: lakefront lead 16-21,25-28
+- 13546 done: pin move 800m
+- 13244 done
+- 6853 done: presence weak, lakefront down lead
+- 13679 done: lakefront lead 3-5,14-16
+- 14722 done
+- apply.py dry run: 9 results ready, 9 note rewrites, no !! (2026-12-05)

@@ -1,0 +1,50 @@
+{
+ "id": 13244,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233668 (plain HTTP 2026-12-05): 'WASHUNGA BAY', phone 580-762-5611, 9400 Lake Road, Ponca City; 'Washunga Bay Campground offers 24 campsites with modern amenities like electric hookups, drinking water and flush toilets. A boat ramp provides easy access to the lake.'; directions 'From Kaw City, Oklahoma, travel nearly 3 miles east on Highway 11, turn north onto County Road. Follow signs for about 5 miles'; amenities 'Accessible Boat Dock', 'Boat Ramp', 'Dump Station', 'Showers'; notices 'Reserve your campsite through Recreation.gov', 'Sites 54 and 55 are subject to flooding', 'One tent and one RV or two tents per campsite'; rules maxStay 14 nights (rolling 30 days), minWeekendStay 0",
+  "https://www.recreation.gov/api/camps/campgrounds/233668/rates (2026-12-05): Peak Mar 15-Nov 29 (2025-2027; 2028 to Nov 30): STANDARD ELECTRIC $26, one coded variant $28",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233668 (catalog, 2026-12-05): 37 STANDARD ELECTRIC sites (01-19, 043-053, 056-062), all reservable, Water 'Y', Electricity Hookup 30 on all, Max Vehicle Length 60 on all, Back-in; permitted equipment on every site: Boat, Car, Caravan/Camper Van, Fifth Wheel, Hammock, Horse, Large Tent, Pickup Camper, Pop up, Small Tent, Tent, Trailer, Vehicle - no RV/Motorhome type; coordinates only for 043-062. trip_data/ridb_campsites.json (fetched 2026-10-20) instead lists Electricity 50 at 01-19 and 060-062, 30 at the rest",
+  "https://www.recreation.gov/api/camps/availability/campground/233668/month (2026-12-05): December 2026 no availability rows; sites open from 15 March 2027",
+  "https://www.swt-wc.usace.army.mil/KAWL.lakepage.html (2026-12-05): Kaw Lake conservation pool 1010.00 ft, flood-control pool 1044.50 ft; 1010.53 ft on 05DEC2026",
+  "Esri World_Imagery with the catalog points (36.7912,-96.8410, 650 m half-width, 2026-12-05): sites 043-053 and 056-059 on a loop under scattered trees south-west of the bay, 060-062 by the entrance road; a shore loop on the point to the north-east and a road to a cul-de-sac to the north (01-19 unplotted, probably there); rec.gov facility point (36.79215,-96.84535) is on the access road ~750 m W",
+  "USGS 3DEPElevation getSamples transects east from the plotted sites, 2026-12-05 (ft): 056 1031.7 -> 1010.0 at 100 m; 051 1029.1 -> 1010.2 at 130 m; 053 1028.2 -> 1009.6 at 130 m; the point loop 1020.7 -> 1010.3 at 40 m",
+  "trips.campground_references(13244) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 26, "nightly_high": 28, "currency": "USD", "checked": "2027",
+    "note": "Electric sites $26 a night ($28 for one coded site type); rates loaded mid-March to late November."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233668/rates (2026 and 2027 Peak tables, Mar 15-Nov 29), read 2026-12-05",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233668 ('Reserve your campsite through Recreation.gov'; maxStay 14 nights rolling 30 days; all 37 sites reservable), read 2026-12-05",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 37, "max_rig_ft": null, "pull_through": false,
+    "note": "rec.gov posts 60 ft on every site, a uniform figure that reads as a placeholder; all sites are back-in."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233668 (37 sites, Max Vehicle Length 60 on all, Driveway Entry Back-in in the 2026-10-20 RIDB cache), read 2026-12-05",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": true, "showers": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233668 ('drinking water and flush toilets'; amenities 'Showers', 'Dump Station'), read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers campground on Washunga Bay, Kaw Lake, northeast of Ponca City (from Kaw City about 3 miles east on OK-11, then 5 miles north). The mapped sites sit under scattered trees 100-130 m back from the water and well above it. Boat ramp and accessible dock. recreation.gov lists trailers, fifth wheels and camper vans but no motorhome type on any site, and no real lengths - call the Kaw Lake project office to confirm the fit. --Claude",
+ "summary": "rec.gov: 37 reservable back-in electric+water sites (description says 24), $26/$28 Mar 15-Nov 29, 14-night limit, showers, flush toilets, water, dump; fees/booking/sites/facilities now manual; uniform 60-ft max_rig cleared as placeholder. Amperage conflict (live 30 A on all vs RIDB cache 50 A at 22) - hookups left. No motorhome equipment type listed (fit question, caveat). Not waterfront holds. Pin fine.",
+ "flags": [
+  "FIT (caveat, reviewer look): every one of the 37 sites permits Trailer, Fifth Wheel, Caravan/Camper Van, Pickup Camper and Pop up but no RV/Motorhome type; Max Vehicle Length is a uniform 60 ft (placeholder). The notice says 'One tent and one RV ... per campsite', so RVs are expected; trailers up to 60 ft fit, so a 23-ft motorhome physically fits. Note carries a call line. max_rig_ft 60 (derived from note prose) cleared as a placeholder.",
+  "HOOKUPS (left as stored, electric 50): the live rec.gov search API gives Electricity Hookup 30 on all 37 sites; the RIDB cache (fetched 2026-10-20) gave 50 A at 01-19 and 060-062. The two rec.gov sources disagree - not changed; reviewer may set 30.",
+  "SITES: catalog 37 vs the facility description's '24 campsites' - wrote the catalog's 37. The notice about flooding at sites 54 and 55 refers to sites no longer in the catalog (043-053, 056-062 run around them) - dropped from the note.",
+  "SEASON (left unset): rates load Mar 15-Nov 29; December 2026 has no availability; sites open from 15 March 2027. No page states a season.",
+  "WATERFRONT (not waterfront holds): judged against Kaw's 1010.00-ft conservation pool (swt-wc KAWL). Plotted sites 043-059 are 1028-1032 ft (5.5-6.6 m above pool) and 100-130 m from the pool line under scattered trees. Sites 01-19 carry no coordinates; if they are on the north-east point loop (~1020 ft, ~40 m from the water) they could be a view or better - unplaced, so no change (lead only).",
+  "PIN: fine - on the 043-058 loop. The rec.gov facility point (36.79215,-96.84535) is on the access road ~750 m W.",
+  "WEBSITE/PHONE: rec.gov 233668 and 580-762-5611 confirmed.",
+  "UNREAD: swt.usace.army.mil Kaw Lake page (403 to plain curl in earlier OK batches; not retried). rec.gov shows no closure notice."
+ ]
+}
