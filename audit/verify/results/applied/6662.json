@@ -1,0 +1,54 @@
+{
+ "id": 6662,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233586 (plain curl 2026-12-05): 'PLATTER FLATS'; '26 family campsites with electrical/water hookups, 35 equestrian sites with hookups, and 3 equestrian tent sites without hookups ... flush and vault toilets, showers and drinking water. A dump station, boat ramp and dock are located on-site'; notices 'Entrance gates are open from 6 a.m.-10 p.m.', 'Sites A1-A38 are available for equestrian camping, but a horse is not required to camp on these sites', 'During winter months, one frost-free hydrant is available ... individual water hookups are shut off annually after November', 'Some sites in Platter will be closed during the off season ... Park will be fully open starting April 1st.'; facility_phone 580-434-5864",
+  "https://www.recreation.gov/api/camps/campgrounds/233586/rates (2026-12-05): Peak 2026-04-01..11-30 and 2027-04-01..11-30: STANDARD ELECTRIC $28, the second standard template $30, EQUESTRIAN ELECTRIC $28/$30, EQUESTRIAN NONELECTRIC $20; Non-Peak Dec 2026 and Jan-Mar 2027: $15 / $16",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233586 (catx.py, 2026-12-05): 65 overnight sites - loop B (B01-B26) 26 STANDARD ELECTRIC, loop A (A01-A39) 36 EQUESTRIAN ELECTRIC + 3 EQUESTRIAN NONELECTRIC + 1 standard; Electricity Hookup 30 on 44, 50 on 19; Water Hookup Y on 65; Max Vehicle Length 30-65 ft; all reservable except A39",
+  "https://www.swt-wc.usace.army.mil/DENI.lakepage.html (Lake Texoma, plain curl 2026-12-05): Conservation Pool '* 618.32' ('Project has seasonal conservation pool'); 'Pool elevation is 617.29 feet on 04DEC2026'",
+  "USGS 3DEPElevation getSamples transects toward the water from loop B pads, 2026-12-05 (lidar water 618.4 ft): B14 640.1 ft -> 632.7 at 15 m -> 618.4 at 25 m; B15 639.2 -> 628.7 at 15 m -> 618.4 at 25 m; B17 640.8 -> 618.4 at 45 m; B19 629.4 -> 624.7 at 10 m -> 619.8 at 15 m -> 618.4 at 20 m; B20 627.1 -> 623.3 at 10 m -> 620.9 at 15 m -> 618.4 at 20 m; B21 636.0 -> 618.4 at 50 m; B22 637.6 -> 618.6 at 50 m; B23 638.8 -> 625.3 at 70 m",
+  "Esri World_Imagery with rec.gov site points (33.9232,-96.5460 at 260 m half-width, 2026-12-05, leaf-off): loop B on a point in the NW with an open lawn at its north end above the shore, B19-B26 under oaks on the west side; loop A across a cove to the east in oak woods; stored pin 33.92163,-96.54765 is at the entrance road ~190 m from the all-site centroid (33.92298,-96.54569) and ~280 m from loop B",
+  "trips.campground_references(6662) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 30, "currency": "USD", "checked": "2027", "note": "April through November: electric sites $28-30 (equestrian non-electric $20). December to March: $15-16. Read 2026-12-05 (2026 and 2027 rate seasons)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233586/rates (Peak 2026/2027-04-01..11-30 $28/$30; Non-Peak Dec-Mar $15/$16), read 2026-12-05",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233586 (Electricity Hookup 50 on 19 sites; Water Hookup Y on 65), read 2026-12-05",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 65, "max_rig_ft": 65},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233586 (65 overnight sites; Max Vehicle Length up to 65 ft), read 2026-12-05",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "vault_toilets": true, "showers": true, "potable_water": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233586 ('flush and vault toilets, showers and drinking water. A dump station'), read 2026-12-05",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov"},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233586 (64 of 65 overnight sites reservable), read 2026-12-05",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "Some sites close in the off-season; fully open from April 1. Individual water hookups are shut off after November, with one frost-free hydrant for filling tanks."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233586 (notices: off-season partial closure, 'fully open starting April 1st', winter frost-free hydrant) + rate seasons covering every month, read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "Corps campground on the east side of Lake Texoma. The family loop (B) sits on a wooded point whose north end is an open lawn above the water, with the boat ramp and dock beside it; the equestrian loop (A1-A38, where a horse is not required) lies in oak woods across a cove to the east. Gates open 6 a.m.-10 p.m. --Claude",
+ "summary": "rec.gov 233586: 26 family (B) + 39 equestrian-loop (A) sites = 65 (count 61 -> 65), 30/50 A + water, to 65 ft; $15-30 (high 28 -> 30); flush/vault/showers/water/dump; season year_round confirmed with off-season partial closure. Lakefront -> lakeview: north-lawn pads 6+ m above the 618.32-ft pool, only B20 ~2.6 m at ~20 m (single site = lead). Phone '' -> 580-434-5864. Equestrian loop is its own loop (keep).",
+ "flags": [
+  "WATERFRONT (recommend lakefront -> lakeview; stored --Claude): Texoma conservation pool 618.32 ft (seasonal; swt-wc). The open north-lawn pads stand on a bluff: B14 640.1 ft = 6.6 m above pool, the bank falling 7 m in 10 m (~35 deg) to the water at ~25 m; B15 6.3 m; B17 6.8 m at ~45 m. West side under oaks: B21 5.3 m / 50 m, B22 5.8 m / 50 m, B23 6.2 m / 70 m+, B19 3.4 m / 20 m with a 30% bank. Only B20 (40 ft, 33.92405,-96.54809) comes close: 2.65 m above pool, water at ~20 m (~8 deg average, 15% at the foot) under scattered oaks - a single site, so LEAD only (lakefront if one fitting site is enough). Loop A is in woods back from a cove (A23-A25 non-electric tent/equestrian). Stored evidence ('dots ~30-50m to water') did not measure the bluff. Replacement evidence: 'rec.gov site points + 3DEP + Esri 2026-12-05: loop B north-lawn pads 6.3-6.8 m above the 618.32-ft pool on a ~35 deg bank, west pads 3.4-6.2 m; only B20 2.65 m at ~20 m (one site) -> lakeview'.",
+  "PHONE: empty -> 580-434-5864 (rec.gov facility_phone).",
+  "HORSES (keep, no caveat needed beyond the note): the equestrian sites A1-A38 form their own loop across a cove from family loop B ('a horse is not required'); the horse-camp-beside-a-general-campground case, not mixed loops.",
+  "PIN (info): stored 33.92163,-96.54765 is at the entrance road, ~190 m from the all-site centroid 33.92298,-96.54569 and ~280 m from family loop B (centroid ~33.9240,-96.5472). Under 250 m to the overall centroid; move to loop B only if the entry is meant to describe the family loop.",
+  "FEES: nightly_high 28 -> 30 (the second standard electric template); low 15 (Dec-Mar) confirmed."
+ ]
+}

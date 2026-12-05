@@ -1,0 +1,53 @@
+{
+ "id": 6622,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/lake-wister-state-park/r/campsiteDetails.do?siteId=4233..4239&contractCode=OK&parkId=1260047 (plain curl per site, 2026-12-05): QI001-QI005 'RV Modern', Electricity Hookup 30, Water Y, Sewer Y, Max Vehicle Length 50, Camp Pad Composition Concrete, GIS 34.94347-34.94350,-94.71913..-94.71968; QI006-QI007 'RV Semi Modern', Electricity Hookup '30/50', Water Y, Max Vehicle Length 50, Concrete, GIS 34.94439,-94.72415 and 34.94420,-94.72411; park header 'Status: Open year round'",
+  "https://okstateparks.reserveamerica.com/camping/lake-wister-state-park/r/campsiteDetails.do?siteId=4233&contractCode=OK&parkId=1260047&arvdate=1/13/2027&lengthOfStay=1 (2026-12-05): QI001 'A' (available) every night Jan 13-26 2027; 'Camping Fees (1 night) $32.00 Per Night'; siteId=4238 arvdate=1/16/2027 (Saturday): QI006 '$30.00 Per Night'",
+  "audit/state_park_fees/ok_sites_2026-10-12.json + ok_booking_rates_2026-10-12.jsonl (read 2026-10-12): Quarry Island = QI001-QI005 RV Modern + QI006-QI007 RV Semi Modern + QIT01-QIT24 Tent (max 12 ft) + 2 shelters; June 2027 weekday RV Modern $32 / Semi Modern $28, Saturday $34 / $30; every QI site 'Near Water - no'",
+  "https://www.travelok.com/state-parks/lake-wister-state-park (plain curl 2026-12-05): Park Office 918-649-0525; 'RV sites with full hook-ups or some with water and electric only, and tent sites. All RV and tent sites must be reserved online'; amenities 'Dump Station', 'Elec. 30 Amp', 'Elec. 50 Amp', 'Full Hookups'; no alert posted",
+  "https://www.swt-wc.usace.army.mil/WIST.lakepage.html (plain curl 2026-12-05): Wister Conservation Pool 478.00 ft; 'Pool elevation is 472.91 feet on 04DEC2026'",
+  "USGS 3DEPElevation getSamples transects due south, 2026-12-05: QI001 (34.94350,-94.71913) 512.7 ft -> 500.1 at 10 m -> 489.8 at 20 m -> 478.9 at 35 m; QI005 (34.94347,-94.71968) 517.0 ft -> 501.0 at 10 m -> 488.3 at 25 m -> 478.1 at 50 m",
+  "Esri World_Imagery with the RA site points (34.9440,-94.7215 at 450 m and 34.9437,-94.7210 at 200 m half-width, 2026-12-05; lake near full): Quarry Island is a narrow wooded spit west of the dam embankment; QI001-QI005 sit in a small lot on the spit's south edge above a brushy, partly wooded bank; QI006-QI007 sit ~470 m west among trees by the day-use lawn, ~75-85 m from either shore with the park road between; stored pin 34.94376,-94.71832 is ~80 m east of QI001 (RV-site centroid 34.9437,-94.7208, ~225 m)",
+  "trips.campground_references(6622) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 28,
+    "nightly_high": 28,
+    "currency": "USD",
+    "surcharges": {"full_hookup": 4, "weekend": 2},
+    "checked": "2027",
+    "note": "Water and electric sites $28 a night, full-hookup sites $32; Saturday nights $2 more. Same in January and June 2027 (booking site, read 2026-10-12 and 2026-12-05)."
+   },
+   "source": "https://okstateparks.reserveamerica.com/camping/lake-wister-state-park/r/campsiteDetails.do?siteId=4233&contractCode=OK&parkId=1260047&arvdate=1/13/2027 ($32 RV Modern weekday) + siteId=4238 arvdate=1/16/2027 ($30 RV Semi Modern Saturday), read 2026-12-05; ok_booking_rates_2026-10-12.jsonl (June 2027 $28/$32 weekday, $30/$34 Saturday)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://okstateparks.reserveamerica.com/camping/lake-wister-state-park/r/campsiteDetails.do?siteId=4238&contractCode=OK&parkId=1260047 (QI006 'Electricity Hookup: 30/50', Water Y) + siteId=4233 (QI001 30 A, Water Y, Sewer Y), read 2026-12-05",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 31, "max_rig_ft": 50},
+   "source": "okstateparks.reserveamerica.com parkId 1260047 Quarry Island loop: QI001-QI007 RV (Max Vehicle Length 50, live per-site pages 2026-12-05) + QIT01-QIT24 tent (ok_sites_2026-10-12.json)",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "opens": null, "closes": null, "note": null},
+   "source": "https://okstateparks.reserveamerica.com/camping/lake-wister-state-park/r/campsiteDetails.do?siteId=4233&contractCode=OK&parkId=1260047&arvdate=1/13/2027 ('Status: Open year round'; QI001 available every night Jan 13-26 2027), read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "Quarry Island Campground on a narrow spit beside the Wister dam at Lake Wister State Park. The five full-hookup sites sit together near the base of the spit, about 10 m above the lake's south arm with a filtered view through the shore brush; the two water/electric sites are about 470 m west among trees by the day-use lawn. Tent sites fill the rest of the spit. --Claude",
+ "summary": "Live RA per-site pages: 5 full-hookup (30 A) + 2 W/E (30/50 A) RV sites, all 50 ft concrete, + 24 tent = 31; $28-32 weekday +$2 Sat (Jan + Jun 2027) confirmed; season derived Mar-Nov -> year_round (RA 'Open year round', January available); hookups/sites written. Lakefront -> lakeview (pads 10.5-12 m above the 478-ft conservation pool on a ~40% bank). Phone '' -> 918-649-0525. Lead: Below Dam loop (not in DB). Pin OK (~80 m from QI001-005).",
+ "flags": [
+  "WATERFRONT (recommend lakefront -> lakeview; stored value is --Claude, not --AWH): Wister conservation pool 478.00 ft (swt-wc WIST lake page). 3DEP from the full-hookup pads: QI001 (34.94350,-94.71913) 512.7 ft = 10.5 m above pool, reaching 478.9 ft only at ~35 m, dropping 12.6 ft in the first 10 m (~38%); QI005 (34.94347,-94.71968) 517.0 ft = 11.9 m above pool, reaching pool at ~50 m. A 10-12 m bank fails the kayak test (2-3.7 m at ~30 deg is already a view); Esri shows brush and trees on that bank with open water beyond. QI006/QI007 (W/E) are ~75-85 m from either shore with the park road and day-use lawn between. RA tags every QI site 'Near Water - no'. The stored evidence ('pads at the high-water shoreline') did not measure the bank height. Replacement evidence: 'RA per-site GIS + 3DEP + Esri 2026-12-05: QI001-QI005 pads 10.5-12 m above the 478-ft conservation pool, the bank reaching pool at 35-50 m (~38% at the top), brushy/wooded; QI006-007 75-85 m back behind the park road -> lakeview (filtered view down the bank)'.",
+  "PHONE: empty -> 918-649-0525 (TravelOK 'Park Office'; the 877-657-2757 line is the statewide reservation call center).",
+  "SEASON: derived 03-01..11-30 ('Approximate', from note prose) -> year_round true: the RA header reads 'Status: Open year round' and QI001 shows available every night 13-26 January 2027.",
+  "LEAD (not in DB): Lake Wister State Park 'Below Dam' loop - 8 RV Semi Modern (30 A, water, 50 ft, gravel) + 8 tent sites on RA parkId 1260047 (BD001 GIS 34.93851,-94.71560), ~600 m south of Quarry Island below the dam (river, not lake). No DB entry within ~5 km other than 6600 Victor Landing, 6602 Ward's Landing and this one. A tailwater loop: judge water on the Poteau River.",
+  "PIN: stored 34.94376,-94.71832 is ~80 m east of the full-hookup group (QI001-005, ~34.9435,-94.7194) on the spit's access road; the seven RV sites' centroid is 34.9437,-94.7208 (~225 m). Under the 250 m threshold - no move needed; 34.9435,-94.7194 would sit on the main RV group.",
+  "INFO: fees.note's card-fee / no-reservation-fee / parking-pass / senior-military text was state:OK policy-row boilerplate and is dropped from the entry per the OK brief."
+ ]
+}
