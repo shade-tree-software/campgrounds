@@ -1,0 +1,75 @@
+{
+ "id": 13241,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233619 (plain HTTP 2026-12-05): 'SANDY COVE', facility phone 580-274-3576; 'Though none of the campsites are adjacent to the lake, Sandy Cove is a very popular destination. It offers 35 family sites and one day-use group picnic shelter, all with electrical hookups. Amenities include flush and pit toilets, showers, drinking water and a large swim beach.'; 'nestled in a woodland of blackjack oak and post oak trees'; 'located on the north end of Canton Dam ... just 5 miles from the town of Canton'; notices: 'There are no sewer hookups at this campground. Water hookups are available with the use of Y's but no individual water hookups. Water hoses of 100 ft. may be required', '2-night minimum required during the annual Walleye Rodeo (starts the Thursday after Mother's day in May)', 'Maximum of two tents per campsite, or one RV and one tent per campsite', 'Gate house hours are 11 a.m. - 9 p.m (May 1 to Labor Day) ...', 'There is no trailer dump station in this campground. The closest trailer dump station is in the Canadian campground, approximately 3 miles away', 'Campground is closed from November through March.'; rules maxStay 14 nights rolling 30 days",
+  "https://www.recreation.gov/api/camps/campgrounds/233619/rates (2026-12-05): STANDARD ELECTRIC $22 Peak Apr 1-Sep 30 (2026 and 2027), $24 'Off Peak' Oct 1-31 2026",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233619 (catalog, 2026-12-05): 35 STANDARD ELECTRIC campsites (001-021, 024-037; 34 reservable, 020 not), 30-amp, RV/Trailer/Tent, Max Vehicle Length 20-40 ft (009 20; 015, 017 23; 001, 007, 010, 016 25; the rest 35-40), 021 the only pull-through; plus a day-use group shelter",
+  "Esri World_Imagery (2026-10 sweep evidence) and the catalog points: loop in oak woods behind the dam embankment",
+  "trips.campground_references(13241) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 22,
+    "nightly_high": 24,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "$22 a night April-September, $24 in October (the table's 'Off Peak')."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233619/rates (2026 and 2027 tables), read 2026-12-05",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "max_stay_nights": 14,
+    "note": "2-night minimum during the Walleye Rodeo (starts the Thursday after Mother's Day in May). Site 020 is not reservable."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233619 (notices; maxStay 14 nights) and the campsite catalog (020 reservable false), read 2026-12-05",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 35,
+    "max_rig_ft": 40,
+    "pull_through": true
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233619 (35 campsites, 20-40 ft, 021 pull-through; the 42-ft figure belongs to the day-use group shelter), read 2026-12-05",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "vault_toilets": true,
+    "potable_water": true,
+    "dump": false
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233619 ('flush and pit toilets, showers, drinking water'; 'There is no trailer dump station in this campground'), read 2026-12-05",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "04-01",
+    "closes": "10-31",
+    "note": null
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233619 (notice 'Campground is closed from November through March.'), read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers campground at the north end of Canton Dam, 5 miles from Canton, in blackjack and post oak shade near a large swim beach; none of the sites are on the lake. Water comes from shared hydrants (bring a Y and up to 100 ft of hose); the nearest dump station is at Canadian campground, about 3 miles away on the south side of the lake. --Claude",
+ "summary": "rec.gov: 35 sites 30 A, 20-40 ft (stored 42 -> 40; 42 was the group shelter), one pull-through, showers/flush+pit toilets/drinking water, no dump, closed Nov-Mar (season now manual 04-01..10-31), $22 Apr-Sep / $24 Oct, 14-night limit, 2-night Walleye Rodeo minimum in booking.note. Not waterfront holds ('none of the campsites are adjacent to the lake'). Hookups (reported) left.",
+ "flags": [
+  "WATERFRONT (not waterfront holds): rec.gov says 'none of the campsites are adjacent to the lake'; the stored evidence (loop in oak woods behind the dam embankment, 150-250 m from the lake) stands.",
+  "HOOKUPS (reported, left alone): the catalog marks every site Water Hookup 'Y' but the notice says 'no individual water hookups' (shared hydrants with Y's) - the stored water false (reported) agrees with the notice.",
+  "FEES: the October 'Off Peak' rate ($24) is higher than the April-September 'Peak' ($22) in the rec.gov table - written as read. No 2027 October rate loaded yet.",
+  "MIN STAY: the Walleye Rodeo 2-night minimum fits none of the min_stay 'applies' values (always/weekend/holiday/summer) - kept in booking.note.",
+  "PHONE: 580-274-3576 confirmed (rec.gov facility phone).",
+  "PIN: fine (on the loop, ~20 m from the site centroid 36.10561,-98.56899).",
+  "UNREAD: swt.usace.army.mil Canton Lake page not fetched (403 to plain curl in earlier OK batches); rec.gov shows no closure notice beyond the seasonal one."
+ ]
+}

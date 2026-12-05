@@ -1,0 +1,67 @@
+{
+ "id": 13712,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10158169 (plain HTTP 2026-12-05): 'Sandy Park', facility phone 580-762-5611; 'Sandy Park Campground offers 12 campsites with modern amenities like electric hookups, drinking water and flush toilets. A boat ramp provides easy access to the Arkansas River.'; 'Sandy Park Campground is located just below the Kaw Lake Dam. This campground is rural, quiet, wooded, and provides both sunny and shaded sites.'; trails text (Eagle View Hiking Trail, Five Fingers Equestrian Trail along the eastern shore); notices 'Reserve your campsite through Recreation.gov', 'One tent and one camper or two tents per campsite'; rules: minWeekendStay 0 (soft) - no minimum; address 9400 Lake Rd., Ponca City",
+  "https://www.recreation.gov/api/camps/campgrounds/10158169/rates (2026-12-05): 30Amp Electric $22, Peak Season Apr 1-Oct 30 (2026 and 2027 tables; no other season loaded)",
+  "https://www.recreation.gov/api/camps/campgrounds/10158169/campsites and /api/search/campsites?fq=asset_id:10158169 (2026-12-05): 12 STANDARD ELECTRIC sites 1-12, all reservable, RV/Trailer/Fifth Wheel/Horse/Tent permitted with NO length stated (max_length 0 on every type); trip_data/ridb_campsites.json (2026-10-20): Electricity Hookup 30, Water Hookup 'Yes', Back-in at all 12",
+  "Esri World_Imagery with the site points (36.6942,-96.9230, 250 m half-width, 2026-12-05): a small wooded loop off the access road below the dam; no water within 250 m",
+  "audit/recgov_calendar.json (repo cache, 2026-10-20): October 2026 and April 2027 open; November-March unknown",
+  "trips.campground_references(13712) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 22,
+    "nightly_high": 22,
+    "currency": "USD",
+    "checked": "2027"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10158169/rates (30Amp Electric $22, 2026 and 2027 tables), read 2026-12-05",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10158169 (notice 'Reserve your campsite through Recreation.gov'; all 12 sites reservable), read 2026-12-05",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": true
+   },
+   "source": "recreation.gov campsite catalog for 10158169 (Electricity Hookup 30, Water Hookup 'Yes' at all 12 sites; rate type '30Amp Electric'), read 2026-12-05",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 12,
+    "max_rig_ft": null,
+    "pull_through": false
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10158169/campsites (12 back-in sites; no length stated for any equipment type), read 2026-12-05",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "potable_water": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10158169 ('drinking water and flush toilets'), read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "Small, quiet Corps of Engineers campground in the woods just below Kaw Lake Dam, east of Ponca City; a boat ramp reaches the Arkansas River below the dam. Site lengths are not posted - call the Kaw Lake office to confirm a 23-ft rig fits. The Eagle View hiking trail and Five Fingers equestrian trail run along the lake's east shore; deer, turkey and fall waterfowl. --Claude",
+ "summary": "rec.gov: 12 back-in sites, 30 A + water, drinking water, flush toilets, $22 Apr-Oct (2026/2027); groups now manual. No site length posted anywhere - unsourced '40-60 ft' / max_rig 60 cleared, call-to-confirm caveat in note. Not waterfront holds (no water within 250 m). Pin fine. Phone confirmed.",
+ "flags": [
+  "FIT (caveat, not a drop): rec.gov posts no length for any site (equipment max_length 0 throughout; no 'Max Vehicle Length' attribute) - the stored '40-60 ft' and max_rig_ft 60 have no source and are cleared. RV and trailer equipment are permitted on every site; borderline-keep with a call line in the note (default ruling: missing information -> 'call to confirm').",
+  "WATERFRONT (not waterfront holds): below-the-dam campground judged on the Arkansas River; no water within 250 m of the pads in the imagery.",
+  "SEASON (left unset): only an April-October rate is loaded; no page states a season; calendar cache shows Nov-Mar unknown.",
+  "PHONE: 580-762-5611 confirmed (rec.gov facility phone, Kaw Lake office).",
+  "PIN: fine (on site 3, ~5 m from the site centroid 36.69412,-96.92353).",
+  "UNREAD: swt.usace.army.mil Kaw Lake page not fetched (403 to plain curl in earlier OK batches); rec.gov shows no closure notice."
+ ]
+}

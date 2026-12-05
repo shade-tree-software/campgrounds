@@ -1,0 +1,55 @@
+{
+ "id": 13680,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10040033 (plain HTTP 2026-12-05): 'Oak Ridge (Ok)'; 'Oak Ridge is a small campground located just south of the City of Eufaula.'; 'For facility specific information, please call (918) 799-5843.'; facilities '1 Vault type toilet Boat Launching ramp No shower facility'; notice: 'A volunteer is located in the park ... Eufaula Project Office 918-799-5843 Gates open at 6AM and close at 10PM Check out Time 4PM, Check in Time 6PM ... Camping is limited to 14 consecutive days within any 30 day period ... Each campsite may not have its own water spigot, some share with adjacent sites consequently you may need extra hose'; address 53 Oak Ridge Rec Rd., Eufaula",
+  "https://www.recreation.gov/api/camps/campgrounds/10040033/rates (2026-12-05): Electric only $26 Peak Mar 1-Nov 30 and $12 Non-Peak Dec 1-Feb 28 (2026, 2027 and 2028 tables); Primitive tent-only $16 / $12",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10040033 and /api/camps/campgrounds/10040033/campsites (2026-12-05): 13 sites - 8 STANDARD ELECTRIC (1-8; 7 reservable, 6 not), RV/Trailer/Fifth Wheel permitted; Max Vehicle Length stated only at 1 (20 ft) and 2 (25 ft), no length at 3-8; 5 TENT ONLY NONELECTRIC (9-12 tagged 'Lakefront', 13 not reservable); trip_data/ridb_campsites.json (2026-10-20): Electricity Hookup 30 at 1-8, Water Hookup 'No', all Back-in",
+  "https://www.swt-wc.usace.army.mil/EUFA.lakepage.html (2026-12-05): top of conservation pool 585.00 ft, flood-control pool 597.00 ft; 580.68 ft on 05DEC2026",
+  "Esri World_Imagery with the catalog points (35.2152,-95.6020, 170 m half-width, 2026-12-05): electric sites 1-8 in a small wooded loop between US-69 and the boat-ramp cove; tent sites 9-12 on the separate point south of the cove",
+  "USGS 3DEPElevation getSamples, 2026-12-05 (ft): site 6 597.4 -> 586.4 at 18 m -> 584.2 at 23 m; site 5 597.8 -> 586.8 at 22 m -> 584.2 at 28 m; pads 1-4 599-608, 7-8 615-616",
+  "audit/recgov_calendar.json (repo cache, 2026-10-20): open October-November 2026 and March-April 2027; December-February unknown",
+  "trips.campground_references(13680) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 12, "nightly_high": 26, "currency": "USD", "checked": "2027",
+    "note": "Electric sites $26 a night March-November, $12 December-February."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10040033/rates (2026-2028 tables), read 2026-12-05",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14,
+    "note": "Site 6 (electric) and tent site 13 are not reservable. Check-in 6 pm, check-out 4 pm; gates open 6 am-10 pm."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:10040033 (sites 6 and 13 reservable false) and the facility notice ('Camping is limited to 14 consecutive days'; 'Check out Time 4PM, Check in Time 6PM'), read 2026-12-05",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30, "water": false},
+   "source": "recreation.gov campsite catalog for 10040033 (Electricity Hookup 30, Water Hookup 'No' at sites 1-8; trip_data/ridb_campsites.json 2026-10-20) and the facility notice on shared spigots, read 2026-12-05",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 13, "max_rig_ft": null, "pull_through": false,
+    "note": "Eight electric sites; rec.gov states a length only for site 1 (20 ft) and site 2 (25 ft). Five tent-only sites."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10040033/campsites (13 sites; RV max length 20 at site 1, 25 at site 2, none at 3-8; all Back-in), read 2026-12-05",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "showers": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10040033 ('1 Vault type toilet', 'No shower facility'), read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "Small Corps of Engineers campground on Eufaula Lake just south of Eufaula, right off US-69 (road noise). The eight electric sites sit under trees on the slope above the boat-ramp cove, about 4 m above the water; the lakeside sites on the point are tent-only. Only site 2 has a posted length a 23-ft rig fits (25 ft), so call the Eufaula project office to confirm another site. Boat ramp; volunteer host. Some sites share a water spigot - bring extra hose. --Claude",
+ "summary": "rec.gov: 8 electric (30 A, no water at site) + 5 tent-only, back-in, vault toilet, no showers, 14-night limit; fees 12/12 -> 12/26 ($26 Mar-Nov); unsourced max_rig 55 cleared (only 20 and 25 ft posted); lakeview holds (sites 5-6 ~3.8 m above the 585-ft pool at 21-25 m under trees). Pin fine. Phone confirmed.",
+ "flags": [
+  "FIT (caveat, not a drop): rec.gov posts a length only for site 1 (20 ft) and site 2 (25 ft); sites 3-8 carry no length. The stored 'sites 3 and 8 run 50-55 ft' and max_rig_ft 55 have no source in the catalog or the cached RIDB record - cleared. A 23-ft rig fits site 2 on the posting; the note says to call. Default ruling 1 (one public fitting site keeps the entry).",
+  "WATERFRONT (lakeview holds): judged against Eufaula's 585.00-ft top of conservation pool (swt-wc EUFA page). The nearest electric pads, 6 and 5, are ~597.5 ft - 3.8 m above pool - with the pool line 21-25 m off down a wooded slope; the rest are 4-9 m higher. Fails the kayak test (over 3.7 m, under canopy) -> view. Tent sites 9-12 on the point are the 'Lakefront' ones and take no rig. Evidence update: '3DEP + Esri 2026-12-05: electric sites 5-6 ~3.8 m above the 585-ft pool at 21-25 m through trees; lakefront-tagged sites are tent-only -> lakeview'.",
+  "FEES: stored 12/12 was the winter rate only; the summer electric rate is $26 (Mar-Nov).",
+  "SEASON (left unset): no page states one; calendar cache shows Oct-Nov 2026 and Mar-Apr 2027 open, Dec-Feb unknown, and a Dec-Feb rate is loaded.",
+  "PHONE: 918-799-5843 confirmed (rec.gov contact line, Eufaula Project Office).",
+  "PIN: fine - ~60 m from the electric sites' centroid (35.21576,-95.60230).",
+  "UNREAD: swt.usace.army.mil Eufaula Lake page not fetched (403 to plain curl in earlier OK batches); rec.gov shows no closure notice."
+ ]
+}
