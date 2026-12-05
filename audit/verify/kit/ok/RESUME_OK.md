@@ -63,3 +63,4 @@ Batches applied:
 - OK lead 5 (2026-12-05): Great Plains SP split - +15911 Otter Creek (10 RV, lakefront on OC049-052); 6581 renamed Mountain Shade, lakefront -> lakeview (earned only at Otter Creek). Next id 15912.
 - OK lead 6 (2026-12-05): Great Salt Plains SP split - +15912 Sandy Beach (27 RV above the dam, not waterfront); 6582 renamed River Road (riverview kept). Sandy Beach West tent area and equestrian Nathan Boone left out. Next id 15913.
 - OK lead 7 (2026-12-05): Quartz Mountain SP split - +15913 Cottonwood (37 RV on the north shore, not waterfront, ATV-area noise caveat, closed Dec-Feb, opens 03-01); 6715 notes point to it. 'Lakeview Campground (Temporarily Closed)' since ~2021 left out. Next id 15914.
+- OK lead 8 (2026-12-05): Robbers Cave Pine Trails - SKIP, out of scope (campground inside the 250-acre ATV riding area, no amenities of its own; AWH 2026-11-10 ATV-trail rule); 6580 sites note reworded. Next id 15914.
