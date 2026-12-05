@@ -71,3 +71,4 @@ Batches applied:
 - OK lead 13 (2026-12-05): Water-Zoo Campground, Clinton - SKIP on quality (Google 3.4, RV Life 3.5/13 with Oct/Sep 2026 1-stars: 'rundown mobile home park', no office; water park closed for renovations). Passes price ($39.59) - reversible, result holds the add. Next id 15919.
 - OK lead 14 (2026-12-05): +15919 Lake McMurtry East Side Recreation Area (City of Stillwater, 10 RV W/E, $35-40, reservation required, not waterfront, call to confirm fit); 6749 showers flagged in criteria_followups. Next id 15920.
 - OK lead 15 (2026-12-05): +15920 Lake Wister SP - Below Dam (8 RV 30 A W/E + 8 tent below the dam, $28, year-round, not waterfront - judged on the outlet channel; RA's park-wide 50-ft length treated as placeholder, call to confirm fit). Next id 15921.
+- OK lead 16 (2026-12-05): Tenkiller SP - NO SPLIT (north/south RV areas 0.80 km nearest / 0.91 km centre, joined by one park road S 4485; 6593 unchanged). Next id 15921.
