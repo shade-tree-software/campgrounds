@@ -1,0 +1,13 @@
+# AR notes p3-893 (2026-12-05)
+- 5165 done: LF holds (2.0-3.3 m, gentle); 44 sites; 2-28; Apr1-Oct30; phone 479-253-5828
+- 5179 done: WF lead lakefront->lakeview (high-water imagery; 2.2-3.8 m); pin 455 m -> 35.5880,-92.1832; $24-36; 55 sites
+- 5283 done: $40 1-4 ppl, RoverPass; G 4.7, RVL 4.5/14; passes
+- 5259 done: $40; no showers; G 4.9 RVL 5/58; lead Sunny Ridge RV Park Ozark
+- 5257 done: DROP CANDIDATE presence/price (no site, G 4.6 ~13)
+- 5324 done: borderline drop test2 (no rate, long-stay leaning); G ~38
+- 5272 done: presence via Google 41, $ tier; count cleared; website aggregator->empty
+- 5327 done: $45; phone -> 870-340-7585; 22 FHU
+- 5306 done: $36; LONG-STAY borderline (most stay months/years); phone 870-499-1608; rename
+- 5130 done: WF lead LF->lakeview; pin in lake -> 35.2925,-93.2041; fees high 50.4; lead Dardanelle area 18 B
+- 5135 done: fees high 50.4; max 60; NF holds; pin ok
+- apply.py dry run: 11 results ready, no !!

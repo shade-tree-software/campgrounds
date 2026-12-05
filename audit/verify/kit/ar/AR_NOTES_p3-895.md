@@ -1,0 +1,13 @@
+# AR notes p3-895 (2026-12-05)
+- 5194 done: WF lead LF->lakeview (loop road); fees 20-22; season 03-01..12-15; 60 sites max 50
+- 5198 done: confirmed FCFS scan&pay $10, 12 sites, NW holds
+- 5236 done: WF UPGRADE lead lakeview->lakefront A3-A5 (1.5-2.2 m, 20 m lawn); count 77; fees 22-26; min stays
+- 5127 done: lakeview holds; pin 890 m pool->Loop A 35.1281,-92.9155; count 145; fees 26-50.4; E rally lead
+- 5302 done: $38 passes; 13 sites; phone -> 870-368-4485; G 5.0
+- 5315 done: $30-35 passes; phone -> 870-242-2048; extra_person; G 4.7
+- 5280 done: no rate; BORDERLINE cabins-first (RV afterthought); G 4.8
+- 5322 done: OHV drop candidate (own 7-mi ATV track); pin 2.9 km -> 35.8216,-93.6094; rates undated
+- 5263 done: DROP CANDIDATE test 2 (long-term leaning, no rate/engine); G 4.7; phone conflict
+- 14667 done: DROP CANDIDATE residential RV lodge, no rate; website -> myredvalley.com; G 4.2
+- 5285 done: Campspot dead since 2025-03 -> phone; status uncertain flag; WF lead (Campspot Waterfront); GS park
+- apply.py dry run: 11 ready, 10 note rewrites, no '!!'. No browser left running.

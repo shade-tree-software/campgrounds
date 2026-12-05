@@ -1,0 +1,12 @@
+- 5274 done: renamed Mockingbird Mountain; $50 passes at line; long-stay drop candidate; G 4.5
+- 51 done: fees confirmed + extra_person; AWH RF agrees (34-37); phone 870-706-7539; G 4.7
+- 5307 done: $30 passes; phone booking + 3-night holiday min; 53 sites; max_rig cleared; G 4.7
+- 5308 done: $35/$36 passes; facilities; G 4.6; note unchanged
+- 5145 done: 29 sites, max 107, all back-in; LV kept; note trimmed
+- 5217 done: 72 sites; LV holds (B east 4.2 m above 578-ft pool); fees 22
+- 5187 done: 71 sites (44 RV); NW confirmed; pin 400 m -> 34.2574,-93.1994; fees 20
+- 5173 done: 48 sites; fees 24-26; LF->LV lead (12-13 ~3 m above pool)
+- 5181 done: 30 sites; LF->LV lead (C row 4.7-6.7 m above 462-ft pool); fees 18-24
+- 5209 done: below Gillham Dam (river); E 50->30; pin 440 m -> 34.2029,-94.2285; phone conflict
+- 5252 done: 82 sites; reservation-only 2027; pin 1.4 km -> 36.0742,-92.5587; NW holds (re-measured)
+- apply.py dry run: 11 ready, 9 note rewrites, no '!!'. No browser left running.

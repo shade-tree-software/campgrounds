@@ -1,0 +1,13 @@
+# AR notes p3-896 (2026-12-05)
+- 5162 done: 23 sites (24th=shelter), fees 22-28, NW holds, pin 360 m -> 36.3926,-93.8802
+- 5281 done: $25 passes; 60 RV sites; ParkWithUs; 5-ton bridge route caveat; G 4.7
+- 5325 done: $35 passes; 21 sites; phone -> 800-817-6148; G 4.9; monthly limited
+- 5337 done: $32.50 passes (capture 10-13); 21 PT sites; G 4.9 complex-wide
+- 5253 done: 42 sites; fees 0-20; all reservable; NW holds
+- 5146 done: LF holds w/ caveat Area A cove sites ~9-12; max 65; 45 sites
+- 5303 done: no op site; G 4.1; RVL 4.5/11 $$; 12 sites; age-policy conflict; no rate
+- 5188 done: LV holds; 48 sites; $24; season unset
+- 5231 done: RF->riverview lead; 85 sites; fees 24-26
+- 14662 done: $40 passes; monthly marketed caveat; phone booking; G 4.8
+- 5213 done: LF->lakeview lead (4.7-6.7 m above pool); phone conflict; fees 14-25
+- apply.py dry run: 11 ready, 10 note rewrites, no '!!'. No browser left running.

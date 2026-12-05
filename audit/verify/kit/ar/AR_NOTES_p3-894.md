@@ -1,0 +1,13 @@
+# AR notes p3-894 (2026-12-05)
+- 5131 done: WF lead LF->lakeview (pads 6-14 m above 578 ft pool); fees 48.3-50.4; 93 sites; class D 16 ft
+- 5358 done: fees 16-31.2; 37 sites; pin day-use (RV loop ~330 m SE unconfirmed)
+- 5210 done: 10 sites, NW holds, phone -> 870-385-7126, fees 14-23 confirmed
+- 5220 done: LF holds A 8/10/11/12 (1.0-1.3 m); season Mar1-Sep30; max 40
+- 5243 done: WF lead LF->lakeview (2.6-4.6 m, tree belt); season Mar1-Dec1; fcfs never; pin 230 m optional
+- 5229 done: LF holds A/D rims; phone -> 870-548-2291; count 67
+- 5153 done: WF lead LF->lakeview (3.7-5 m steep bank); count 17; max 70
+- 5154 done: NW holds; count 14; max 60; dropped 25ft aggregator line
+- 5316 done: $35 passes; phone -> (870) 405-2620; G 5.0 count hidden; RVL 5/2; long-stay passes
+- 5138 done: 18 sites, max 75, fees confirmed
+- 5151 done: 34 sites, 24 ft recommend (keep caveat), dump false
+- apply.py dry run: 11 results ready, no !!

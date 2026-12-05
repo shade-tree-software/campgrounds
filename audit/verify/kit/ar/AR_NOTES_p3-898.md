@@ -1,0 +1,12 @@
+# AR notes p3-898 (2026-12-05)
+- 5128 done: 52 sites, max 70, pin 300 m -> 34.0293,-93.6670, fees confirmed
+- 5166 done: 36 sites, $25, pin 320 m -> 36.4843,-93.2946, NW holds, season unset; lead RV park SE of entrance
+- 5143 done: LF holds at A/B peninsula tips; fees 26-39.6; 100 sites; season YR added
+- 5195 done: fees 18-22 (16 tent-only), 24 sites, YR w/ winter subset, NW holds
+- 5175 done: 211 sites, fees 18-36, pin 700 m -> 35.5279,-92.0007, NW holds (bluffs), winter M/N
+- 5340 done: 33 sites, fees confirmed (tax incl), season 4/15-10/15 manual, ParkWithUs, note fix lake side not below dam
+- 5164 done: WF lead riverview->NW (6-8 m bench, photos no river); season YR; PARK loop points in empty forest; fees confirmed; 58 sites
+- 5144 done: 24 sites, fees 33-50.4, max 68, NW holds, pin 210 m optional
+- 5132 done: LF holds south row/end loop (2.4-3.3 m above 408-ft pool, 15-21 m); fees 26-50.4; 113 sites; max 88
+- 14658 done: no op site; G 4.2 (count hidden); RVL 8.25/10 13 rev $$ last $40; presence on Oct Google-rule; no groups
+- 5284 done: $47/$52 borderline gate (52 on reservations page), RVL 4.5/567, G 4.6; booking request form -> phone; no restrooms

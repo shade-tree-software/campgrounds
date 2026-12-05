@@ -1,0 +1,12 @@
+# AR notes p3-892 (2026-12-05)
+- 5200 done: lakefront holds 006-010; count 22; phone 870-388-9556
+- 5201 done: WF lead lakefront->lakeview (3.3-4.9 m); pin in lake -> 33.79723,-93.96526; phone 870-287-7118
+- 5208 done: NW holds; phone 870-385-7126; amps conflict
+- 5240 done: NW holds; season May1-Nov1; count 46; pin at entrance (optional move)
+- 5133 done: WF lead riverfront->riverview (5.7 m); fees high 50.4; website arkansas.com
+- 5278 done: $45, phone booking, passes
+- 5291 done: $50 at gate; Google temp closed (seasonal?)
+- 14665: cmausa.org 403 (Azure gateway) to curl AND headless browser; Wayback fetch DENIED by permission system -> no result file. Capture 2026-10-15 in audit/price_research/note_priced_2026-10-15/browser*.jsonl: $30/$180/$495, 20/30/50A FHU, pull-through+back-in, office 870-389-6560. Google 'CMA Iron Mountain RV Office' 4.4 (count hidden), RV Life 5* 15 rev (last 2026-07-31) $$ 75 sites
+- 5282 done: OHV staging flag; no rates
+- 5270 done: $35
+- 5256 done: drop candidate presence/long-stay; pond->NW lead
