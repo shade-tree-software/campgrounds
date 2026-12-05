@@ -1,0 +1,92 @@
+{
+ "id": 5165,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/234651 (plain curl 2026-12-05): 'DAM SITE LAKE CAMPGROUND', facility phone (479) 253-5828, not deactivated; 'Dam Site Lake Campground has large campsites with plenty of shade and room for activities, and is steps away from the lake shore. Fire rings, picnic areas, drinking water and flush toilets'; amenities Dump Station, Showers, Paved Roads, Paved Sites, Playground; notices 'Check-in is at 4:00 p.m. ... Check out time is 1:00 p.m.', 'Campsites can accommodate one RV and one tent, or three tents.', 'There is a $5 area use fee per vehicle for non-campers.', 'No off-road vehicles or golf carts are permitted.', 14 days in any 30 at Beaver Lake; rules maxConsecutiveStay 14, minWeekendStay 2 (soft), minHolidayWeekendStay 3, reservationCutOff 0",
+  "https://www.recreation.gov/api/camps/campgrounds/234651/rates (2026-12-05): only a Peak season is priced, April 1 - October 30 in 2026, 2027 and 2028: STANDARD ELECTRIC- 30 AMP $22, STANDARD ELECTRIC- 50 AMP $24, STANDARD ELECTRIC - 50 amp and Water $26, WATER FRONT 50 AMP $28 (a '50 AMP W WATER & SEWER' $29 key exists but no site uses it in Peak)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:234651 (catalog, 2026-12-05): 44 STANDARD ELECTRIC overnight sites (002-048 less 031/035/039, which /campsites lists as 'Not Reservable Management') + 1 group shelter; permitted RV/Trailer lengths 15-60 ft, 35 sites take an RV of 23 ft+ (002, 005, 006, 007, 025, 029, 046, 047, 048 are capped at 15-20 ft); electric 50 A at 013-048, 30 A at 002-011; water hookup at 012-046; no sewer; pull-throughs 032-040; rec.gov 'Lakefront' tag on most shore sites",
+  "https://www.recreation.gov/api/camps/campgrounds/234651/campsites (2026-12-05): site points and peak fee template per site ($22: 005-008; $24: 002-004, 009-011, 016-018, 047, 048; $26: 012-015, 019-025, 027-029, 032, 033, 037, 041-046; $28 'WATER FRONT': 026, 030, 034, 036, 038, 040)",
+  "audit/recgov_calendar.json (repo cache, checked 2026-10-20): bookable June 20 - October 30 2026 and April - June 2027; November 2026 - March 2027 not offered",
+  "https://cwms-data.usace.army.mil/cwms-data/levels?office=SWL&level-id-mask=Beaver* (2026-12-05): Beaver_Dam Top of Conservation 341.507 m (1120.43 ft NGVD29) October-April, 341.812 m (1121.43 ft) May-September",
+  "Esri World_Imagery with the catalog points (36.4205,-93.8580, 380 m half-width, 2026-12-05): campground on a small island-peninsula joined by a causeway, loops of mown grass with scattered trees; shore sites 013-030/032-040 sit at the island's edge with open grass and bare rock down to the water (lake drawn down in the image); 002-012 on the east shore below a wooded ridge",
+  "USGS 3DEPElevation ImageServer getSamples, 5-m transects outward from 18 sites (2026-12-05; metres): pads 343.8-345.1 (013, 016, 017, 022, 026, 030, 032, 040, 010, 011), crossing the 341.8-m summer pool 10-29 m out on slopes of ~8-17% (steepest 5-m step ~34% at 013, 26% at 010); 024/034 cross at ~37-39 m; 025 346.5, 003/004 345.8-346.3 (pool at 30-38 m), 006/008 347.4-349.8 (bluff); lidar water 339.0 (drawn down)",
+  "trips.campground_references(5165) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 22,
+    "nightly_high": 28,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "$22 for a 30-amp site, $24 for a 50-amp site, $26 for 50 amp with water, $28 for the six 'water front' 50-amp sites. Non-campers pay a $5 day-use fee per vehicle."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234651/rates (Peak tables 2026-2028) and /campsites (fee template per site), read 2026-12-05",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "min_stay": [
+     {"nights": 2, "applies": "weekend"},
+     {"nights": 3, "applies": "holiday"}
+    ],
+    "max_stay_nights": 14,
+    "note": "Check-in 4 pm with the camp host, check-out 1 pm. One RV and one tent, or three tents, per site. No more than 14 nights in any 30 at Beaver Lake. The weekend minimum is marked soft on recreation.gov and may be relaxed for a same-day booking."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234651 (rules minWeekendStay 2 soft, minHolidayWeekendStay 3, maxConsecutiveStay 14; notices), read 2026-12-05",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": null
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:234651 (Electricity Hookup 50 at 013-048, 30 at 002-011; Water Hookup at 012-046; no sewer hookup on any site), read 2026-12-05",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 44,
+    "max_rig_ft": 60,
+    "pull_through": true
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:234651 (44 overnight STANDARD ELECTRIC sites; permitted RV length to 60 ft at 027; Pull-Through at 032-040), read 2026-12-05",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "showers": true,
+    "potable_water": true,
+    "dump": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234651 ('drinking water and flush toilets'; amenities Showers, Dump Station), read 2026-12-05",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "opens": "04-01",
+    "closes": "10-30",
+    "note": "recreation.gov prices and sells sites only April 1 - October 30 (2026-2028 rate tables)."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/234651/rates (only a Peak season, April 1 - October 30, 2026-2028) and audit/recgov_calendar.json (nothing offered November 2026 - March 2027), read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers campground on a small island-peninsula at the west end of Beaver Dam, reached by a causeway; the lake-side twin of Dam Site River below the dam. The island loops are open mown grass with scattered shade, and most of the outer sites look straight onto the lake. Sites 002, 005-007, 025, 029 and 046-048 are posted for rigs of 15-20 ft. No-smoking park. --Claude",
+ "summary": "rec.gov: 44 sites (not 48), 35 take a 23-ft+ RV (to 60 ft), 50 A at 013-048 / 30 A at 002-011, water at 012-046, no sewer (cleared), pull-throughs 032-040; showers, flush, dump; $22-28 (low 24 -> 22); season Apr 1 - Oct 30; weekend 2 (soft) / holiday 3 / 14 nights. Lakefront holds (island shore sites 2.0-3.3 m above the 1121.4-ft summer pool, 10-29 m over open gentle slopes). Phone empty -> 479-253-5828. Pin fine.",
+ "flags": [
+  "WATERFRONT (lakefront holds, reversible): judged against Beaver Lake's top of conservation pool, 341.81 m (1121.43 ft NGVD29) May-September and 341.51 m (1120.43 ft) October-April (CWMS SWL levels). 3DEP transects: 013 (36.42183,-93.85869) 343.9 m, pool line ~12 m east; 016 (36.42238,-93.85892) 343.8, ~19 m; 017 (36.42252,-93.85937) 344.0, ~16 m; 022 (36.42298,-93.86183) 344.7, ~19 m; 026 (36.42110,-93.86140) 344.3, ~29 m; 030 (36.42060,-93.86090) 344.7, ~26 m; 032 344.7-345.1, ~28 m; 040 (36.42120,-93.85880) 343.9, ~19 m; 010 (36.41899,-93.85613) 344.4, ~10 m; 011 344.8, ~20 m. Pads 2.0-3.3 m above summer pool, but the ground falls on gentle ~8-17% open grass/bare-rock slopes (steepest 5-m step 34% at 013), no road or treeline between, so a kayak can be walked down - not the 'high and steep (~30 deg)' bank of the view rule. All are ordinary reservable sites sold by the night (026/030/034/036/038/040 are rec.gov's 'WATER FRONT' $28 class). If the reviewer reads the 2-m pad-height line strictly, sites 013, 016, 017 and 040 (2.0-2.2 m) still pass. Not on-water: 006/008 (347-350 m, bluff above the east shore), 003/004 (~4 m up, 30-38 m), 025 (4.7 m). Imagery was taken at low water (lidar water 339.0 m) - the bare band is drawdown. Evidence update: '3DEP + Esri + CWMS 2026-12-05: island shore pads 013/016/017/022/026/030/032/040 2.0-3.3 m above the 1121.4-ft summer pool, pool line 12-29 m over open 8-17% grass/rock slopes -> lakefront'.",
+  "COUNT: 48 -> 44 (catalog 002-048; 031, 035 and 039 are 'Not Reservable Management' (host/staff) sites and 001 does not exist). 9 sites are capped at 15-20 ft (named in the note); 35 take 23 ft+.",
+  "HOOKUPS: stored sewer absent - none on any site (rec.gov has a '50 AMP W WATER & SEWER' rate key but no site uses it); written sewer null for clarity.",
+  "FEES: stored low 24 -> 22 ($22 30-amp class; site 008 of that class takes a 36-ft RV, so a 23-ft rig can book the $22 rate).",
+  "SEASON: added April 1 - October 30 from the rate tables and calendar (nothing sold November-March).",
+  "PHONE: empty -> 479-253-5828 (rec.gov facility phone).",
+  "MILITARY: rec.gov rules carry militaryDiscount=1 - not written (a rule value is not a discount claim).",
+  "PIN: fine - stored 36.4210,-93.8578 sits at the causeway head ~110 m east of the all-site centroid (36.4211,-93.8590).",
+  "UNREAD: swl.usace.army.mil Beaver Lake campground page (not fetched - the district pages answered 403 to plain curl in p3-892); 'no-smoking park' in the stored note is not on rec.gov - kept, unconfirmed."
+ ]
+}
