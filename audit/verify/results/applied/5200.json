@@ -1,0 +1,94 @@
+{
+ "id": 5200,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/251361 (plain curl 2026-12-05): 'BEARD'S BLUFF PARK (AR)', facility phone 870-388-9556; 'The campground contains lake side campsites as well as those not located directly on the lake but with a lake view. Flush toilets, showers, and potable water are located throughout the campground. The facility also offers one centrally located sewage dump station. Campsites are equipped with picnic tables, grills, fire rings, 30/50 amp electricity, water hydrants, and lantern poles.'; 'Beard's Bluff is located 13 miles east of Ashdown on State Highway 32'; notices 'Overflow camping directed to Beard's Lake, Saratoga Landing, and Paraloma Park.', 'For more information, please call Beard's Bluff Park at (870) 388-9556 or the MIllwood Lake Project Office at (870) 898-3343.', 'Off-road vehicles including ATVs, UTVs, and golf carts are not allowed in the park.'; rules maxConsecutiveStay 14, maxStay 28 in a rolling 30 days, minWeekendStay 2, minHolidayWeekendStay 3; not deactivated",
+  "https://www.recreation.gov/api/camps/campgrounds/251361/rates (2026-12-05): STANDARD ELECTRIC $25 all year; STANDARD NONELECTRIC $18 Peak Mar 1-Oct 31, $12 Off Peak Nov 1-Feb 28 (2026, 2027, 2028 tables); a coded STANDARD ELECTRIC variant (legacy id 391437 = site 024) $45 Peak / $21 Off Peak",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:251361 (catalog, 2026-12-05): 22 sites 003-024, 21 STANDARD ELECTRIC (50 A + water at every one) + 1 STANDARD NONELECTRIC (023), all reservable, RV/Tent/Trailer permitted, no lengths stated; pull-throughs 006, 007, 016, 017, 021; no sewer on any site; rec.gov 'Lakefront' tags on 006, 010, 014 (and two unplotted)",
+  "https://www.recreation.gov/api/camps/campgrounds/251361/campsites (2026-12-05): site points, check-in 4:00 PM / check-out 3:00 PM",
+  "https://cwms-data.usace.army.mil/cwms-data/levels?office=SWL&level-id-mask=MILL* (2026-12-05): Millwood_Dam Top of Conservation / Top of Normal 79.00416 m NGVD29 (259.2 ft)",
+  "Esri World_Imagery with the catalog points (33.7027,-93.9400, 150 m half-width, 2026-12-05): the west row 006-010 along the riprap shore on open grass, nothing but the riprap between pads and water; the inner loop 011-021 and the north spur 003-005/023/024 under forest",
+  "USGS 3DEPElevation getSamples transects west from 006, 007, 010 (2026-12-05; ft NAVD88): 006 263.5 -> 260.1 at 10 m -> lidar water 258.8 at 15 m; 007 263.3 -> 259.4 at 20 m -> 258.8 at 25 m; 010 263.2 -> 261.8 at 5 m -> 258.8 at 10 m",
+  "audit/recgov_calendar.json (repo cache, checked 2026-10-20): sites bookable every month June 2026-February 2027; March-May 2027 not yet released",
+  "trips.campground_references(5200) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 12,
+    "nightly_high": 45,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "$25 for an electric site all year; non-electric $18 March-October, $12 November-February. Site 024 is priced $45 March-October and $21 November-February."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251361/rates (2026-2028 tables), read 2026-12-05",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "min_stay": [
+     {
+      "nights": 2,
+      "applies": "weekend"
+     },
+     {
+      "nights": 3,
+      "applies": "holiday"
+     }
+    ],
+    "max_stay_nights": 14,
+    "note": "Check-in 4 pm, check-out 3 pm. No more than 28 nights in any 30 days. Overflow campers are sent to Beard's Lake, Saratoga Landing and Paraloma Park."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251361 (rules minWeekendStay 2, minHolidayWeekendStay 3, maxConsecutiveStay 14, maxStay 28 rolling 30 days; overflow notice) and /campsites (check-in/out), read 2026-12-05",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": null
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:251361 (Electricity Hookup 50 and Water Hookup Y at all 21 electric sites; no sewer hookup on any site; description '30/50 amp electricity, water hydrants'), read 2026-12-05",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 22,
+    "pull_through": true
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:251361 (22 campsites 003-024; Driveway Entry Pull-Through at 006, 007, 016, 017, 021; no lengths stated), read 2026-12-05",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "showers": true,
+    "potable_water": true,
+    "dump": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251361 ('Flush toilets, showers, and potable water are located throughout the campground ... one centrally located sewage dump station'), read 2026-12-05",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "audit/recgov_calendar.json (recreation.gov availability for 251361, fetched 2026-09-20/10-20: sites bookable every night June 2026-February 2027), read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers campground on Millwood Lake, 13 miles east of Ashdown on AR-32 just past the dam. The west row (006-010) sits on open grass along the riprap shore; the inner loop and the north spur are under forest. Site lengths are not posted - call the park to confirm the fit. Birding overlook; alligators live in the lake. --Claude",
+ "summary": "rec.gov: 22 sites (21 electric 50 A + water, 1 non-electric), no sewer anywhere (stored sewer true cleared), count 28 -> 22, flush toilets, showers, dump, $25 electric all year / $12-18 non-electric / site 024 $45 peak; weekend 2 / holiday 3 / 14-night rules; year-round per the calendar. Lakefront holds on 006-010 (pads ~1.2-1.4 m above the 259.2-ft pool, water 10-25 m over open grass and riprap). Phone -> park's own 870-388-9556. Pin fine.",
+ "flags": [
+  "WATERFRONT (lakefront holds): judged against Millwood's 259.2-ft (79.004 m NGVD29) top of conservation pool (CWMS levels, SWL). The west-row pads 006, 007, 008 and 010 sit at 263.2-263.5 ft (3DEP), ~1.2-1.3 m above pool; open grass then riprap falls to the lidar water (258.8 ft, at about normal pool) 10-25 m off (006 ~15 m, 007 ~25 m, 010 ~10 m). No road between those pads and the shore on Esri imagery. All are ordinary reservable electric sites, sold by the night. rec.gov also tags 014 'Lakefront', but 014 plots on the inner loop ~100 m from the shore - the tag is loose. Evidence update: '3DEP + Esri + CWMS 2026-12-05: west-row pads 006/007/008/010 ~1.3 m above the 259.2-ft pool, open grass and riprap to the water 10-25 m off, no road between -> lakefront'.",
+  "FIT (caveat, not a drop): rec.gov states no length for any site; RV and trailer permitted on every site, five pull-throughs. Note carries a call line.",
+  "FEES: rec.gov prices site 024 (coded variant 391437) at $45 March-October and $21 November-February, against $25 for every other electric site - written as nightly_high 45 since it is what rec.gov sells; may be a data-entry oddity (stored note's '1 full hookup' has no support in the catalog - no site has sewer).",
+  "COUNT: 28 -> 22 (catalog 003-024; no sites 001-002 exist; stored note's 'three'/'28' and '1 full hookup' unsupported).",
+  "PHONE: 870-898-3343 -> 870-388-9556 (rec.gov facility phone and notice: 'please call Beard's Bluff Park at (870) 388-9556 or the MIllwood Lake Project Office at (870) 898-3343').",
+  "MILITARY: rec.gov rules carry militaryDiscount=1 - not written (a rule value is not a discount claim).",
+  "PIN: fine - stored point is in the woods ~40 m east of sites 019/020, ~60 m from the all-site centroid (33.7030,-93.9395).",
+  "UNREAD: swl.usace.army.mil Millwood Lake page (403 Access Denied to plain curl); Wayback 'Temporarily Offline' 2026-12-05. rec.gov shows no closure."
+ ]
+}
