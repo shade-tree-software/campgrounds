@@ -1,0 +1,55 @@
+{
+ "id": 6591,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/fort-cobb-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260032 - the live read (curl with a cookie jar) was REFUSED by the permission system 2026-12-04 and not retried; the repo caches were used instead",
+  "audit/state_park_fees/ok_sites_2026-10-12.json (ReserveAmerica parkId 1260032 site list, read 2026-10-12): 393 units; RV sites by loop - Blackjack 41, Catfish Cove 89 (56 Semi Modern, 32 Premium, 1 Modern; 5 pull-through; shortest 25 ft), Deer Run 73 (41 Semi Modern, 10 Premium, 22 Modern), Eagles Nest 25 Premium, Sunset Cove 40 (34 Semi Modern, 3 Premium, 3 Modern; 6 pull-through; shortest 30 ft), Tent Hill 11 Semi Modern; tent areas Caddo Hill 30, Cove Road 43, Flagpole 7, Goose Feather 8, Tent Hill 15",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (RA campsiteDetails one-night quotes 6/15/2027 Tuesday and 6/19/2027 Saturday, read 2026-10-12): Catfish Cove CC001 Semi Modern $30/$32 (30 A, water), CC075 Modern $32/$34 (30/50, water, sewer), CC023 Premium $36/$38; Sunset Cove 5C007 Semi Modern $30/$32 (30/50, Pull-Through 80 ft), 5C010 Modern $32/$34 (30/50, sewer), 5C022 Premium $36/$38; Deer Run $30-38; Eagles Nest EN001 Premium full hookup $38/$40",
+  "https://www.travelok.com/state-parks/fort-cobb-state-park (plain curl 2026-12-04): 'Fort Cobb State Park has 279 RV sites, 34 have full-hookups, 102 tent sites and five cabins available for online reservations'; amenities 'Dump Station', 'Elec. 30 Amp', 'Elec. 50 Amp', 'Full Hookups', 'Restrooms', 'Showers', 'Marina'; 'Sunset Cove Marina offers boat and boating equipment rentals, boat slip rentals, a convenience store, fuel and a restaurant'; 18-hole golf course; 'Park Office: 405-643-2249'; no alerts shown",
+  "https://www.travelok.com/state-parks/fort-cobb-state-park/maps-and-resources (2026-12-04): separate campground maps for Sunset Cove, Eagle's Nest, White Catfish Cove, Blackjack, Deer Run and the tent areas; park map FCSP.pdf (documents/5/5958) puts Blackjack, Deer Run, Eagle's Nest and Tent Hill on the west side off the 'West Campground Entrance' (CR 1270) and White's Catfish Cove, Caddo Hill, Cove Road and Sunset Cove on the east side; 'WHITE CATFISH COVE NUMBERED MAP 1-10-2019' (documents/5/5450): Catfish #1 (sites 1-36) and Catfish #2 (37-89), the spurs of 22-35 and 56-66 running east toward the lake",
+  "https://d1pk12b7bb81je.cloudfront.net/okdataengine/appmedia/documents/1/1883/Ft_Cobb.pdf (OWRB 'Lakes of Oklahoma', cited by p3-870 for 6618): Fort Cobb normal elevation 1,342.0 ft",
+  "USGS 3DEPElevation ImageServer getSamples 2026-12-04, ESE transects from RV pads on Catfish Cove's east-shore road (pads located on Esri imagery; lidar water 1341.6-1343.4 ft): 35.17782,-98.44613 1353.5 ft -> 1344.7 at 25 m -> 1342.5 at 35 m; 35.17728,-98.44620 1350.8 -> 1344.3 at 15 m -> 1341.6 at 20 m; 35.17702,-98.44622 1350.0 -> 1343.8 at 10 m -> 1342.9 at 15 m; 35.17668,-98.44652 1350.0 -> 1345.8 at 20 m -> 1343.2 at 25 m; 35.17630,-98.44659 1348.3 -> 1344.7 at 10 m -> 1343.5 at 15 m",
+  "Esri World_Imagery (35.1760,-98.4440 at 700 m and 35.1772,-98.4462 at 200 m half-width, 2026-12-04): Catfish Cove's camping loops on the west shore of the lake's NE arm; along the east-shore road RVs stand on open red dirt/grass east of the road with scattered bank trees and open gaps to the water 10-25 m away; Sunset Cove's loops by the marina ~850 m south; the stored pin 35.17830,-98.44620 sits at the north end of Catfish Cove's shore road",
+  "trips.campground_references(6591) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 129, "pull_through": true},
+   "source": "audit/state_park_fees/ok_sites_2026-10-12.json (RA parkId 1260032, read 2026-10-12): Catfish Cove 89 RV + Sunset Cove 40 RV sites (the east-side campgrounds this entry's pin and evidence describe; see the SCOPE flag); 5 + 6 'Pull-Through'",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (RA site pages read 2026-10-12: CC075 and 5C010 'Electricity Hookup 30/50', 'Water Hookup Y', 'Sewer Hookup Y') + https://www.travelok.com/state-parks/fort-cobb-state-park ('Elec. 50 Amp', 'Full Hookups'), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true},
+   "source": "https://www.travelok.com/state-parks/fort-cobb-state-park (amenities 'Showers', 'Restrooms', 'Dump Station'), read 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 30,
+    "nightly_high": 38,
+    "currency": "USD",
+    "surcharges": {"full_hookup": 2, "premium_site": 6, "weekend": 2},
+    "checked": "2027",
+    "note": "Catfish Cove and Sunset Cove, a night on weekdays: water and electric $30; full hookups $32; premium water and electric $36. Saturday +$2. June 2027 nights, read 2026-10-12."
+   },
+   "source": "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (RA one-night quotes for CC001, CC075, CC023, 5C007, 5C010, 5C022 on 6/15/2027 and 6/19/2027), read 2026-10-12",
+   "method": "manual"
+  }
+ },
+ "note": "East side of Fort Cobb State Park: White's Catfish Cove campground on the west shore of the lake's north-east arm, and Sunset Cove beside the marina about 850 m south. Catfish Cove's east-shore row sits 2-3.5 m above the lake and 10-25 m from it, with scattered bank trees. Marina with boat rentals, store and restaurant; 18-hole golf course in the park. --Claude",
+ "summary": "Rescoped to the east-side campgrounds the pin and evidence describe (Catfish Cove 89 + Sunset Cove 40 = 129 RV sites; Blackjack is 6618, Deer Run/Eagle's Nest 6609); 30/50 A FHU, 11 pull-throughs, $30-38 (June 2027, from the 2026-10-12 RA cache - live RA refused); showers/flush/dump. Lakefront holds on Catfish Cove's east-shore row (1.9-3.5 m above the 1,342-ft pool, 10-25 m; reversible). Phone '' -> 405-643-2249. Rename + split/overlap flags.",
+ "flags": [
+  "SCOPE / OVERLAP (Fort Cobb lesson): the park's 279 RV sites (TravelOK) are in six RA loops - Blackjack 41 (= entry 6618 'Fort Cobb State Park - Blackjack Campground', not re-described here), Tent Hill 11 RV, Deer Run 73, Eagles Nest 25, Catfish Cove 89, Sunset Cove 40. Stored 6591 claimed the whole park (count 279, 'Catfish, Sunset, Eagle's Nest, Deer Run and Blackjack coves'), overlapping 6618 entirely (Blackjack's 41) and 6609 entirely (Deer Run + Eagles Nest 98, plus Blackjack again). This result narrows 6591 to the east side, where its pin and its stored waterfront evidence sit: Catfish Cove + Sunset Cove, 129 RV sites. Proposed name: 'Fort Cobb State Park - Catfish Cove & Sunset Cove'. After that, the three entries partition the RV sites except Tent Hill's 11 (a separate loop ~380 m east of Blackjack, not named in any entry - attach it to 6618 or leave it out). If the reviewer prefers 6591 to stay the whole park, the stored count 279 is right (TravelOK 2026-12-04) and nightly_high would be $40 (Eagles Nest premium full hookup, Saturday) - and 6609/6618 are then duplicates of parts of it.",
+  "SPLIT CANDIDATE (east side): Sunset Cove (40 RV, by the marina, centre ~35.1708,-98.4483 from imagery) is ~850 m south of Catfish Cove (pin 35.17830,-98.44620), each with its own TravelOK campground map and RA loop on separate park roads (per the park map and imagery). Under the default ruling that agency-named campgrounds stay separate even under 1 km, Sunset Cove could be its own entry: 40 RV sites (34 Semi Modern, 3 Premium, 3 Modern full hookup; 6 pull-through), $30-38, 30/50 A. Booking link is the park's RA page (parkId 1260032, loop Sunset Cove).",
+  "WATERFRONT (lakefront holds, reversible; stored value is --Claude, not --AWH): Fort Cobb normal pool 1,342.0 ft (OWRB). Catfish Cove's east-shore road carries RV pads on its lake side (the spurs of sites ~22-30 and ~56-66 on the TravelOK numbered map); 3DEP at five pads located on imagery: 1348.3-1353.5 ft = 1.9-3.5 m above the pool, reaching it in 10-25 m over 7-13 degree slopes of open red dirt/grass with scattered bank trees and gaps (e.g. 35.17630,-98.44659: 1348.3 -> 1343.5 ft at 15 m; 35.17702,-98.44622: 1350.0 -> 1342.9 at 15 m). The lower ones pass the kayak test; the higher north end (3.5 m) is borderline, like 6633. CAVEAT: the RA per-site GIS could not be read (permission refusal), so the site numbers come from matching the map to imagery - a reviewer may re-check them against RA's site points. Replacement evidence: 'Esri + 3DEP 2026-12-04: Catfish Cove east-shore row (map sites ~22-30, ~56-66) pads 1.9-3.5 m above the 1,342.0-ft normal pool, 10-25 m from it over open ground with scattered bank trees -> lakefront (reversible)'. Representative point 35.17630,-98.44659.",
+  "PHONE: empty -> 405-643-2249 (TravelOK 'Park Office: 405-643-2249'; the page also lists 405-643-2398).",
+  "FEES: nightly_high 30 -> 38 (premium site on a Saturday, east side); the stored fees.note's tax/card-fee/parking/discount boilerplate belongs to the state:OK row and was dropped.",
+  "UNREAD: live ReserveAmerica (campgroundDetails/campsiteSearch/site pages, GIS points and the season page) - the cookie-jar curl was refused by the permission system and not retried; counts, hookups and rates come from the repo caches dated 2026-10-12 (cited by name). Season left as stored (year_round, derived).",
+  "PIN (info): stored 35.17830,-98.44620 sits at the north end of Catfish Cove's shore road - fine for the narrowed scope."
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": 6609,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/fort-cobb-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260032 - live read (curl with a cookie jar) REFUSED by the permission system 2026-12-04, not retried; repo caches used",
+  "audit/state_park_fees/ok_sites_2026-10-12.json (RA parkId 1260032 site list, read 2026-10-12): Deer Run 73 RV sites (41 RV Semi Modern, 10 RV Premium, 22 RV Modern; 4 pull-through; one site at 20 ft, the rest 25 ft+), Eagles Nest 25 RV Premium (one at 20 ft) + a premium shelter; Blackjack 41 RV (entry 6618)",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (RA one-night quotes 6/15/2027 Tuesday and 6/19/2027 Saturday, read 2026-10-12): Deer Run DR001 Semi Modern $30/$32 (30 A, water), DR008 Modern $32/$34 (30/50, water, sewer), DR052 Premium $36/$38 (30/50, water); Eagles Nest EN001 Premium $38/$40 (30/50, water, sewer, 65 ft), EN002 Premium $38 (30/50, water)",
+  "https://www.travelok.com/state-parks/fort-cobb-state-park (plain curl 2026-12-04): amenities 'Showers', 'Restrooms', 'Dump Station', 'Elec. 50 Amp', 'Full Hookups'; 'Park Office: 405-643-2249'; no alerts",
+  "TravelOK campground maps (maps-and-resources page, 2026-12-04): 'Reservation Map Deer Run (4)' (documents/5/5815) - sites 1-73 in loops west of the shore road, 'COMFORT STATION LAUNDRY', 'PLAYGROUND', sites 52-61 and 62-71 on the lake side; 'FortCobbEaglesNestnumbered' (documents/3/3998) - sites 1-25 on a single loop, 2-11 on the lake side of the inner road; park map FCSP.pdf - both off the west side with Blackjack and Tent Hill",
+  "https://d1pk12b7bb81je.cloudfront.net/okdataengine/appmedia/documents/1/1883/Ft_Cobb.pdf (OWRB, cited by p3-870): Fort Cobb normal elevation 1,342.0 ft",
+  "USGS 3DEPElevation ImageServer getSamples 2026-12-04 (pads located on Esri imagery; lidar water 1341.7-1343.4 ft): Eagles Nest east row, ESE transects - 35.16582,-98.47075 1357.3 ft -> 1349.0 at 24 m -> 1342.6 at 42 m; 35.16620,-98.47051 1358.2 -> 1342.4 at 48 m; 35.16647,-98.47021 1359.6 -> 1343.6 at 42 m; 35.16664,-98.47000 1359.6 -> 1349.1 at 18 m -> 1342.8 at 30 m. Deer Run east row, east transects - 35.17254,-98.47190 1352.4 -> 1346.1 at 18 m -> 1341.8 at 24 m; 35.17218,-98.47190 1356.5 -> 1341.7 at 48 m; 35.17189,-98.47178 1352.4 -> 1342.1 at 24 m. Stored pin 35.16650,-98.46950: 1342.4 ft (the lake surface)",
+  "Esri World_Imagery (35.1700,-98.4715 at 650 m; 35.1663,-98.4710 and 35.1722,-98.4724 at 170 m half-width, 2026-12-04): Deer Run's loops sit under scattered-to-dense oaks along the west shore; Eagle's Nest is an open grassy point ~700 m south with its east-side pads behind a belt of bank trees 25-40 m from the water; the stored pin is ~25 m out in the lake east of Eagle's Nest",
+  "trips.campground_references(6609) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 98, "pull_through": true},
+   "source": "audit/state_park_fees/ok_sites_2026-10-12.json (RA parkId 1260032, read 2026-10-12): Deer Run 73 + Eagles Nest 25 RV sites (Blackjack's 41 belong to entry 6618); 4 Deer Run sites 'Pull-Through'",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (RA site pages read 2026-10-12: DR008 and EN001 'Electricity Hookup 30/50', 'Water Hookup Y', 'Sewer Hookup Y')",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true},
+   "source": "TravelOK Deer Run reservation map (documents/5/5815: 'COMFORT STATION LAUNDRY') + https://www.travelok.com/state-parks/fort-cobb-state-park ('Showers', 'Restrooms'), read 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 30,
+    "nightly_high": 40,
+    "currency": "USD",
+    "surcharges": {"full_hookup": 2, "premium_site": 6, "weekend": 2},
+    "checked": "2027",
+    "note": "Deer Run, a night on weekdays: water and electric $30; full hookups $32; premium water and electric $36. Eagle's Nest (all premium) $38. Saturday +$2. June 2027 nights, read 2026-10-12."
+   },
+   "source": "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (RA one-night quotes for DR001, DR008, DR052, EN001, EN002 on 6/15/2027 and 6/19/2027), read 2026-10-12",
+   "method": "manual"
+  }
+ },
+ "note": "West side of Fort Cobb State Park: Deer Run campground along the shore under scattered oaks, with a comfort station, laundry and playground, and Eagle's Nest on an open grassy point about 700 m south, whose east-side sites look over the lake from about 5 m up through a belt of bank trees. --Claude",
+ "summary": "Scope narrowed to Deer Run (73 RV) + Eagle's Nest (25 RV) = 98 sites (Blackjack is 6618); 30/50 A, FHU on Deer Run's 22 Modern + some Eagle's Nest, $30-40 (June 2027, 2026-10-12 RA cache - live RA refused); showers/flush/laundry. WATERFRONT lakefront -> lakeview lead (Eagle's Nest pads 4.6-5.3 m above the 1,342-ft pool, Deer Run ~3.2 m under trees; site numbers unconfirmed). Pin in the lake -> Eagle's Nest. Phone '' -> 405-643-2249. Split candidate DR/EN.",
+ "flags": [
+  "SCOPE / OVERLAP (Fort Cobb lesson): stored name 'West Shore Coves (Deer Run / Eagle's Nest / Blackjack)' includes Blackjack, which is entry 6618 ('Fort Cobb State Park - Blackjack Campground', 41 RV sites) - overlap = all 41 Blackjack sites. This result takes Blackjack out: proposed name 'Fort Cobb State Park - Deer Run & Eagle's Nest', count 98. The whole-park entry 6591 overlapped this one too; its result narrows it to the east side (Catfish Cove + Sunset Cove). Tent Hill's 11 RV sites (west side, ~380 m east of Blackjack, ~450 m north of Deer Run's first site) are named by no entry.",
+  "SPLIT CANDIDATE: Deer Run (73 RV; centre ~35.1722,-98.4722 from imagery; RA DR001 35.17457,-98.47235 per p3-870) and Eagle's Nest (25 RV premium; centre ~35.1662,-98.4706) are ~680 m apart, each with its own TravelOK campground map and RA loop and its own loop road. Under the agency-separate default ruling either could be its own entry. Same booking page (RA parkId 1260032, loops 'Deer Run' / 'Eagles Nest').",
+  "WATERFRONT LEAD lakefront -> lakeview (default down; stored value is --Claude, not --AWH): Fort Cobb normal pool 1,342.0 ft (OWRB). Eagle's Nest's lake-side row (map sites 2-11): 3DEP at four pads located on imagery is 1357.3-1359.6 ft, 4.6-5.3 m above the pool, which they reach in 30-48 m through a belt of bank trees (35.16664,-98.47000: 1359.6 -> 1349.1 at 18 m -> 1342.8 at 30 m) - a view, like Blackjack (6618, 3-5 m, lakeview). Deer Run's lake-side row (map sites ~52-61) sits ~3.2 m above the pool with water ~24 m away (35.17254,-98.47190: 1352.4 -> 1341.8 ft at 24 m) under scattered-to-dense oaks - borderline at best, and the site numbers could not be tied to RA's GIS points (permission refusal), so no named site carries it. Stored evidence ('several occupied pads within ~30m of shoreline') was read at the stored pin, which is in the lake. Replacement evidence: '3DEP + Esri 2026-12-04: Eagle's Nest lake-side pads 4.6-5.3 m above the 1,342.0-ft normal pool, 30-48 m back behind bank trees; Deer Run lake-side row ~3.2 m above, ~24 m back under oaks -> lakeview'. Re-check Deer Run 52-61 with RA site points if wanted.",
+  "PIN MOVE: 35.16650,-98.46950 -> 35.1662,-98.4706 (~105 m WSW; the stored pin is on the lake surface, 3DEP 1342.4 ft, ~25 m off Eagle's Nest's shore; the new point is the middle of Eagle's Nest's loop, 3DEP 1357.4 ft). If the reviewer prefers the larger Deer Run loop, use ~35.1722,-98.4722.",
+  "PHONE: empty -> 405-643-2249 (TravelOK 'Park Office: 405-643-2249').",
+  "FEES: nightly_high 30 -> 40 (Eagle's Nest premium full hookup EN001 on a Saturday); booking/tax/card-fee/parking/discount boilerplate in the stored fees.note belongs to the state:OK row and was dropped.",
+  "FIT (info): one Deer Run site and one Eagle's Nest site are listed at 20 ft; all others 25 ft+.",
+  "UNREAD: live ReserveAmerica pages (site list, per-site GIS, today's rates and alerts) - refused by the permission system; values come from the repo caches dated 2026-10-12. Season stays as stored (manual)."
+ ]
+}

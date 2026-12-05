@@ -1,0 +1,50 @@
+{
+ "id": 6666,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10035081 (plain curl 2026-12-04): 'Cowlington Point contains 38 campsites, two boat ramps along with courtesy docks, a playground, volleyball court and group picnic site.'; 'Cowlington Point sits along the shady banks of Robert S. Kerr Reservoir'; 'For facility specific information, please call (918) 487-5252.'; notices: 'Camping is limited to 14 consecutive days within any 30 day period', 'Each campsite may not have its own water spigot, some share with adjac[ent]', 'All campsites are same day reservable, please check for availability before setting up on a campsite ... a Gate Attendant is on duty (Thursday-Tuesday 4PM - 10PM)'; amenities list empty",
+  "https://www.recreation.gov/api/camps/campgrounds/10035081/rates (2026-12-04): Peak 2026-03-01..10-31 and 2027-04-01..10-31: 30 Amp Electric and Water $23, 50 Amp $25, Primitive $16; Off Peak 2027-03-01..03-31: 30 Amp $21, 50 Amp $23, Primitive $14, 'Winter Camp Fee' $10 (the Off Peak template of sites 18 and 20-38)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10035081 (catx.py, 2026-12-04): 37 overnight sites - 01-18 on the 50 Amp template (south loop), 20-29 and 33-35 '30 Amp Electric and Water' (north loop), 30-32 and 36-38 'STANDARD NONELECTRIC' Primitive; equipment RV/Trailer/Fifth Wheel etc. on all; no site 19; every site reservable; no lengths posted",
+  "USGS 3DEPElevation ImageServer getSamples 2026-12-04 (lidar water surface 459.5 ft): site 07 465.7 ft -> 462.6 at 24 m -> 459.5 at 32 m (ESE); 08 466.8 -> 461.1 at 24 m -> 459.5 at 32 m; 09 467.5 -> 459.5 at 32 m; 10 467.2 -> 463.0 at 8 m -> 459.5 at 16 m; 11 466.3 -> 460.7 at 8 m; north loop 30 467.7 -> 459.5 at 32 m; 31 476.2; 32 471.7 -> 460.4 at 16 m; 28 474.4; 24 468.3 -> 459.6 at 48 m",
+  "Esri World_Imagery with the rec.gov site points (35.3191,-94.8264 at 260 m and 35.3172,-94.8254 at 140 m half-width, 2026-12-04): two loops ~250 m apart on one park road - south loop 01-18 on a point with docks, north loop 20-35 under trees on a cove; site 07 stands on open mown grass running ~30 m SE to a clean shoreline with a dock; site 08 looks east across open grass, with a reed/aquatic-plant fringe along the NE shore in front of 09-11; the stored pin 35.31650,-94.82680 is in the south loop's west side ~50 m from site 01",
+  "trips.campground_references(6666) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 10,
+    "nightly_high": 25,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "April-October: 50-amp $25, 30-amp with water $23, primitive $16. March 2027: $23 / $21 / $14, and the north-loop and primitive sites (18, 20-38) on a $10 winter camp fee. Read 2026-12-04."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10035081/rates (2026-27 rate seasons) + per-site fee templates from the campsite search, read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:10035081 (sites 01-18 on the '50 Amp' template; 20-29 and 33-35 '30 Amp Electric and Water'), read 2026-12-04; rec.gov notes some sites share a spigot with the neighbouring site",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 37},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:10035081 (37 overnight sites: 18 at 50 A, 13 at 30 A with water, 6 primitive; the description says 38), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14, "note": "Every site can be reserved on recreation.gov up to the day of arrival - check availability before setting up. 14 nights in any 30 days."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10035081 (notices 'All campsites are same day reservable, please check for availability before setting up on a campsite'; 'Camping is limited to 14 consecutive days within any 30 day period'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Corps campground on Robert S. Kerr Reservoir (the Arkansas River navigation pool) about 10 miles south of Sallisaw, in two shaded loops about 250 m apart: the south loop's 50-amp sites reach out onto an open grassy point with docks, where sites 07 and 08 sit about 2 m above the water and 30 m from it; the north loop's 30-amp sites sit higher under trees on a cove. Two boat ramps with courtesy docks, playground. --Claude",
+ "summary": "rec.gov: 37 sites (18 at 50 A, 13 at 30 A + water, 6 primitive), all reservable incl. same day, 14-night limit; $23-25 peak, $10 winter camp fee in March 2027; fees confirmed 10-25; count 38 -> 37. Lakefront HOLDS on south-loop sites 07 and 08 (1.9-2.2 m above the 459.5-ft lidar pool, ~30 m open grass). Phone '' -> 918-487-5252. Old note's '15-amp' and '3 non-electric' were wrong (rewritten).",
+ "flags": [
+  "WATERFRONT (lakefront holds on two sites, reversible): measured against the lidar water surface 459.5 ft (the Kerr navigation pool is held near-constant; no USACE pool page was read - swt-wc has no Kerr lake page). South-loop site 07 (50-amp, reservable by the night) is 465.7 ft, 1.9 m above the water, which it reaches in ~30 m across open mown grass to a clean shoreline with a dock (465.7 -> 462.6 at 24 m -> 459.5 at 32 m); site 08 466.8 ft, 2.2 m above, open grass, ~30 m (the NE shore in front of 09-11 carries a reed/aquatic-plant fringe, so they don't count; 10/11 are 2.1-2.3 m above a short 8-16 m bank). Gentle slope, passes the kayak test. Only a few sites earn it, so the note names 07 and 08. The north loop (20-35) is under trees, 2.5-5 m up - view at best. Replacement evidence: 'rec.gov site points + Esri + 3DEP 2026-12-04: south-loop sites 07 and 08 on an open grassy point, pads 1.9-2.2 m above the 459.5-ft pool and ~30 m from a clean shore with a dock; north loop under trees -> lakefront (two sites)'. Representative point 07 35.31744,-94.82520.",
+  "PHONE: empty -> 918-487-5252 (rec.gov 'For facility specific information, please call (918) 487-5252').",
+  "SITES: stored 38 (note prose) -> 37 from the catalog (no site 19); the description says 38. The old note's '32 with 15-amp electric, 3 non-electric' was wrong: 18 sites are 50-amp, 13 30-amp, 6 primitive.",
+  "UNVERIFIED (info): stored facilities (flush/vault toilets, showers, dump) rest on note prose; rec.gov's current description and amenity list name none of them - left as stored (derived).",
+  "SEASON (info, not written): rate seasons run March-October, with a 'Winter Camp Fee' only in March; nothing states winter operation.",
+  "LAYOUT (info): the two loops are ~250 m apart on one park road and one rec.gov facility - one campground, not a split."
+ ]
+}

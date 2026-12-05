@@ -1,0 +1,53 @@
+{
+ "id": 6681,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10169585 (plain curl 2026-12-04): 'Winding Stair Campground (OK)'; 'Developed RV/Tent campsites, paved roadway and campsites, vault toilets. Currently there is not water available at the campground. No electricity available at campground.'; 'The campground is open year-round and serves as a trailhead for the Ouachita National Recreation Trail.'; 'This location is available on a first-come, first served basis only ... you can pay for your campsite(s) with cash, check, money order, or by scanning a QR code using the Recreation.gov mobile app'; 'For facility specific information, please call (918) 653-2991.'; active notices 'Currently, no water is available at the campground.' and the first-come notice",
+  "https://www.recreation.gov/api/camps/campgrounds/10169585/rates (2026-12-04): 'First-come, First-served Season' Walk In 2026-03-01..2026-11-30, 2027-03-01..2027-11-30 and 2028-03-01..2028-11-30: Scan and Pay Single $8, Scan and Pay Double $14, Tent Only $3",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10169585 (catx.py, 2026-12-04): 24 units, all 'STANDARD NONELECTRIC', none reservable, no Max Vehicle Length posted, water 'No': sites 01-23 plus 'Backpackers Camp -Tent Only Scan & Pay'; site centroid 34.71498,-94.67596",
+  "https://www.fs.usda.gov/r08/ouachita/recreation/winding-stair-campground (plain curl 2026-12-04, 'Last updated March 27, 2026'): banner 'Site Closed - Closed for the season. The Backpacker's camp, located about 300 feet west of the main campground, is open year-round.'; 'Winding Stair Campground has 23 campsites with paved spurs, grills, fire rings, lantern poles and tent pads ... The campground amenities include three vault toilets'; fees 'Single Site: $8 per night / Double Site: $14 per night / Tent Site (Walk-in): $3'; 'Potable water is not available at this site.'; 'located on the Talimena Scenic Drive (Oklahoma State Highway 1), two miles west of US Highway 259 junction'; office 'Oklahoma Ranger District (South) ... Phone: (580) 494-6402'; no trailer or rig-length restriction stated",
+  "trips.campground_references(6681) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 8,
+    "nightly_high": 8,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "Single site $8 a night; double site $14; walk-in tent pads at the backpackers' camp $3. Read 2026-12-04 (2026 and 2027 rate seasons)."
+   },
+   "source": "https://www.fs.usda.gov/r08/ouachita/recreation/winding-stair-campground (fees) + https://www.recreation.gov/api/camps/campgrounds/10169585/rates (2026-03-01..11-30 and 2027-03-01..11-30: Single $8, Double $14, Tent Only $3), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10169585 ('No electricity available at campground'; 'Currently there is not water available'), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 23},
+   "source": "https://www.fs.usda.gov/r08/ouachita/recreation/winding-stair-campground ('23 campsites with paved spurs') + rec.gov catalog (sites 01-23 besides the backpackers' tent camp), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r08/ouachita/recreation/winding-stair-campground ('three vault toilets'; 'Potable water is not available at this site') + rec.gov notice 'Currently, no water is available at the campground', read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "platform": "none", "note": "First-come only; pay on arrival at the kiosk (cash, check or money order) or by Scan & Pay in the Recreation.gov app."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10169585 ('available on a first-come, first served basis only ... pay ... with cash, check, money order, or by scanning a QR code using the Recreation.gov mobile app'; every catalog unit non-reservable), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Mountain-top Ouachita NF campground on the crest of Winding Stair Mountain along the Talimena Scenic Drive (OK-1), beside the Emerald Vista overlook; a trailhead for the Ouachita National Recreation Trail. Paved, shaded spurs; a walk-in backpackers' camp about 300 ft west stays open year-round. --Claude",
+ "summary": "rec.gov + FS page: 23 paved non-electric first-come sites (Scan & Pay), $8 single/$14 double (2026-27), vault toilets, no water; fees/hookups/sites/facilities/booking confirmed manual; season conflict flagged (FS 'Closed for the season' vs rec.gov 'open year-round'); phone '' -> 918-653-2991; note cleaned.",
+ "flags": [
+  "SEASON (conflict, not written): the FS page today shows 'Site Closed - Closed for the season' (only the backpackers' camp 'is open year-round'), and rec.gov's walk-in rate season runs March 1 - November 30 (2026, 2027, 2028); rec.gov's own description still says 'The campground is open year-round'. Likely seasonal March-November, but no page states the dates, so season is left absent.",
+  "PHONE: empty -> 918-653-2991 (rec.gov 'For facility specific information, please call (918) 653-2991' - the Oklahoma Ranger District office at Heavener); the FS page lists the district's south office, (580) 494-6402.",
+  "ACCESS (info, keep): on the Talimena Scenic Drive (OK-1), 2 miles west of US-259; neither the FS page nor rec.gov posts a trailer/RV restriction or rig length. rec.gov posts no Max Vehicle Length on any site.",
+  "PIN (info): stored 34.7148,-94.6752 is ~70 m from the rec.gov site centroid 34.71498,-94.67596 - fine.",
+  "WEBSITE (info): both stored links are current (rec.gov 10169585; fs.usda.gov/r08/ouachita/recreation/winding-stair-campground)."
+ ]
+}
