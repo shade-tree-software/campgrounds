@@ -1,0 +1,50 @@
+{
+ "id": 6597,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/lake-murray-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260041 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round.'; loop list incl. Buzzard Roost; '376 matching site(s) found' (matches the 2026-10-12 list)",
+  "okstateparks.reserveamerica.com campsiteDetails.do (plain curl, 2026-12-04, one night Tue 1/12/2027): BR001 $40.00 (Electricity 30/50, Water Y, Sewer Y, 50 ft Back-In, GIS 34.05636,-97.09397); BR007 $40.00 (FHU, 60 ft, 34.05545,-97.09387); BR015 $40.00 (FHU, 50 ft, 34.05484,-97.09278); BR020 $36.00 (30/50, Water Y, no sewer, 50 ft, 34.05397,-97.09232); BR024 $36.00 (30/50, Water Y, no sewer, 45 ft, 34.05373,-97.09196); BR029 $36.00 (30/50, Water Y, no sewer, 50 ft Pull-Through, 34.05349,-97.09106)",
+  "audit/state_park_fees/ok_sites_2026-10-12.json (RA list read 2026-10-12): Buzzard Roost 29 'RV Premium' (BR001-BR031; 40-65 ft, pull-throughs BR008, BR018, BR029; BR017 no electric/length) + 19 'Tent Premium' + 9 'Tent'; every site 'Near Water - no'",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (read 2026-10-12): BR001 Tue 6/15/2027 $40, Sat 6/19/2027 $46",
+  "USGS 3DEP ImageServer getSamples (lidar), 2026-12-04: lidar water surface in the cove 227.21 m (745.4 ft); BR020 pad 759.2 ft = 4.2 m above it, 747.3 ft at 16 m, water at ~30 m; BR024 760.2 ft = 4.5 m above, 754.6 at 16 m, 746.4 at 24 m; BR015 772.3 ft, water at ~64 m",
+  "Esri World_Imagery 500 m frame at 34.0549,-97.0925 with the RA GIS points, 2026-12-04 (summer): Buzzard Roost loop on a slope between the park road and a long cove south of the marina; the shore row of RVs sits behind a continuous band of trees along the cove",
+  "trip_data/trips.json scanned for campground_id/family_id 6597: no references (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 36, "nightly_high": 40, "currency": "USD", "surcharges": {"full_hookup": 4, "weekend": 6}, "checked": "2027", "note": "A night on weekdays: 30/50-amp water and electric $36; full hookups $40. Saturday +$6. Read 2026-12-04 (January 2027) and 2026-10-12 (June 2027)."},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes on 1/12/2027 (BR020/BR024/BR029 $36, BR001/BR007/BR015 $40), read 2026-12-04; Saturday 6/19/2027 BR001 $46 from ok_booking_rates_2026-10-12.jsonl",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 57, "max_rig_ft": 65, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com Buzzard Roost loop (29 RV Premium + 28 tent sites; Max Vehicle Length up to 65 ft; pull-throughs BR008, BR018, BR029) per the 2026-10-12 list (ok_sites_2026-10-12.json), park total re-read live 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do (BR001/BR007/BR015 'Electricity Hookup 30/50', 'Water Hookup Y', 'Sewer Hookup Y'; BR020/BR024/BR029 30/50 + water), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260041 ('Status: Open year round.') + one-night January 2027 quotes, read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260041 (Buzzard Roost sites bookable online), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Buzzard Roost Campground at the SW end of Lake Murray State Park, just south of the marina: the RV loop runs down a wooded slope to a long cove, with tent sites alongside and a boat ramp. --Claude",
+ "summary": "RA live: 29 RV sites (30/50 A; some FHU) + 28 tent; $36 W/E / $40 FHU weekdays, Sat +$6; year-round. WATERFRONT DOWN lakefront -> lakeview: shore row 4.2-4.5 m above the cove's water behind a tree band; RA 'Near Water - no'. Pin within the loop. Note cleaned.",
+ "flags": [
+  "WATERFRONT DOWN (lakefront -> lakeview): measured to the lidar water surface in the cove, 745.4 ft (227.21 m; no published Lake Murray pool figure was read - at a pool up to ~1.5 m higher the pads would still be 2.7-3 m up). The shore-row sites BR020 (34.05397,-97.09232) and BR024 (34.05373,-97.09196), both 30/50-A water/electric sites sold nightly at $36, sit 4.2 and 4.5 m above the water with the edge 16-30 m out down a bank lined by a continuous band of trees (summer imagery); RA marks every Buzzard Roost site 'Near Water - no'. That fails the kayak test (KY lesson: pads 4-6 m above = view). The stored evidence ('open apron to water; reviews confirm most sites on the water') is not borne out by the lidar or the imagery. Replacement evidence: 'RA GIS + 3DEP + Esri 2026-12-04: shore row BR020/BR024 4.2-4.5 m above the cove water, edge 16-30 m out behind a continuous tree band; RA Near Water - no on all sites -> lakeview'.",
+  "FEES: stored $40-40 'premium full hookups' -> $36-40: the water/electric RV Premium sites (e.g. BR020, BR024, BR029) are $36 on weekdays; full hookups $40.",
+  "SITES: count 57 (29 RV + 28 tent) replaces the note's '30+ RV sites plus 50+ tent sites'. BR017 is typed RV Premium but lists no electric or length (likely the host pad).",
+  "PIN (info): stored 34.0537,-97.0922 is ~110 m from the centroid of six sampled RA sites (34.0546,-97.0927), at the cove end of the loop - fine.",
+  "SCOPE (info): one of seven per-campground Lake Murray entries; whole-park entry 673 overlaps it (open ask in asks.md).",
+  "NOTE: 'typically open year-round, reservable online' and 'dump station' (no source read) dropped; site counts moved to the field."
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": 6738,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://jwponca.com/ (stored website, 2026-12-04): https fails the TLS handshake (curl exit 35; the 2026-10-16 capture in audit/price_research/private_2026-10-16 logged ERR_SSL_VERSION_OR_CIPHER_MISMATCH); http answers 404 'Domain configuration pending | Kinsta WordPress Hosting' - the domain no longer carries the park",
+  "https://bigchiefrvpark.com/ (operator, plain curl 2026-12-04): 'Big Chief RV Park & Motel', '3150 W North Ave Ponca City, OK, 74601', 'Phone Number 580-718-0008'; 'Formerly known as Big Chief RV Park & Cabins, we are proud to be under new ownership'; 'Whether you are staying for a night or planning an extended visit'; 'Proud Good Sam Partner - Members enjoy 10% off nightly stays!'; guest reviews on the page name the park 'J.W. West' (2024-10-07: 'looking for a place to stay for a couple of months for work. We found J.W. West') and mention monthly stays",
+  "https://bigchiefrvpark.com/rates/ (plain curl 2026-12-04): RV sites 'Nightly $30 Per Night', 'Weekly $130 Per Week', 'Monthly $299 Per Month - electricity charged separately and a $100 electricity deposit'; 'Whether you're stopping in for a night, settling in for a week, or staying long-term'; amenities 'Spacious Pull-Thru Pads', 'Free High-speed Wi-Fi', '55 Channel Cable TV Hookups', 'On-Site Laundry', 'Propane Services', 'Pet Park Area', 'Fire Rings', 'Swimming Pool'; cabins $150 a night",
+  "https://bigchiefrvpark.com/park-details/ (plain curl 2026-12-04): '70 Spacious Sites', 'Pull-Thru Sites - Easy access with generous sizes up to 40 x 120 ft', 'Gravel Pads', 'Easy access, full hookups, and plenty of room for big rigs and slide-outs', 'Restrooms & Showers', 'Laundry Facilities'; motel rooms 'workforce friendly and perfect for contractors and long-term guests'",
+  "https://bigchiefrvpark.com/reservations/ + booking engine https://rvbt.bigchiefrvpark.com/guests/ (2026-12-04): the engine's /guests/ path redirects to a guest login page; the headless browser (pw.py under the lock) could not open the site's Book Now modal - nightly share unmeasured",
+  "Google Maps (gm.py headless, under the browser lock, 2026-12-04): search 'Junction West RV Park Ponca City OK' returns 'Big Chief RV Park and Motel', 3150 W North Ave, Ponca City, OK 74601, phone +1 580-718-0008, website bigchiefrvpark.com, 4.6 stars from 64 reviews, point 36.67878,-97.12449",
+  "trip_data/goodsam_parks.json (Good Sam directory cache, fetched 2026-10-02): 'Big Chief RV Park & Motel', Ponca City OK, gs true, military true, phone 5807180008, 36.6794,-97.12339",
+  "Esri World_Imagery 520 m frame at 36.6798,-97.1238, 2026-12-04: rows of gravel pull-throughs south of W North Ave with ~40 RVs, cabins along the north edge; the stored pin sits on the driveway at the road, ~240 m NE of the site rows' centre",
+  "trip_data/trips.json scanned for campground_id/family_id 6738: no references (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026", "note": "RV site $30 a night, $130 a week; monthly $299 plus metered electricity and a $100 electricity deposit."},
+   "source": "https://bigchiefrvpark.com/rates/ ('Nightly $30 Per Night', 'Weekly $130 Per Week', 'Monthly $299 Per Month - electricity charged separately and a $100 electricity deposit'), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 70, "pull_through": true},
+   "source": "https://bigchiefrvpark.com/park-details/ ('70 Spacious Sites'; 'Pull-Thru Sites - Easy access with generous sizes up to 40 x 120 ft'), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"water": true, "sewer": true},
+   "source": "https://bigchiefrvpark.com/park-details/ ('Easy access, full hookups'), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": true},
+   "source": "https://bigchiefrvpark.com/park-details/ ('Restrooms & Showers', 'Laundry Facilities') + /rates/ ('Free High-speed Wi-Fi', 'On-Site Laundry'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://bigchiefrvpark.com/reservations/"},
+   "source": "https://bigchiefrvpark.com/reservations/ (Book Now booking modal, RV Business Tech engine at rvbt.bigchiefrvpark.com), read 2026-12-04",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"good_sam": true, "note": "Good Sam members get 10% off nightly stays."},
+   "source": "Good Sam directory (trip_data/goodsam_parks.json, fetched 2026-10-02: 'Big Chief RV Park & Motel' gs true) + https://bigchiefrvpark.com/ ('Proud Good Sam Partner - Members enjoy 10% off nightly stays!'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "RV park and motel on 30 acres on W North Ave at the west edge of Ponca City, formerly Junction West and then Big Chief RV Park & Cabins: gravel pull-through sites, cabins and motel rooms, a swimming pool, dog park, propane and cable TV hookups. Weekly and monthly stays are sold too, and the motel markets to work crews. --Claude",
+ "summary": "Renamed Big Chief RV Park & Motel (jwponca.com dead; bigchiefrvpark.com, same phone/address). $30 nightly (weekly $130, monthly $299+elec); 70 pull-through full-hookup sites; Good Sam Park; Google 4.6/64. Price gate passes. Long-stay leaning, nightly share unmeasured. Pin at the road ~240 m off -> 36.6792,-97.1240. Note rewritten.",
+ "flags": [
+  "NAME: 'Junction West Ponca City RV Park' -> 'Big Chief RV Park & Motel' (operator site, Google Maps and Good Sam directory all use it; reviews on the operator page still call it J.W. West; the operator says it was 'Formerly known as Big Chief RV Park & Cabins' and is under new ownership).",
+  "WEBSITE: https://jwponca.com/ -> https://bigchiefrvpark.com/ (jwponca.com fails TLS over https and serves a Kinsta 'Domain configuration pending' 404 over http).",
+  "PRICE GATE (passes): cheapest RV night $30 (operator rates page, read 2026-12-04); Good Sam Park (directory gs true; operator '10% off nightly stays'); Google 4.6 from 64 reviews; RV Life 4*/$$ stored.",
+  "LONG-STAY (info, borderline): monthly RV rate $299 + electricity is posted beside the nightly and weekly rates; the motel is marketed as 'workforce friendly and perfect for contractors and long-term guests'; reviews quoted on the operator page describe stays 'for a couple of months for work' and 'the ease of being able to stay monthly'. Test 2 passes (posted $30 nightly rate and a booking engine); no age rule, no lot sales, no closure. Nightly share NOT measured: the engine's /guests/ page is a login, and the Book Now modal did not open in the headless helper. Imagery shows ~40 RVs on the pull-through rows. The operator does market overnight stops ('staying for a night', Good Sam nightly discount). Read as keep with the long-term caveat in the note; reviewer may want an occupancy check.",
+  "PIN MOVE (borderline, ~240 m): stored 36.68080,-97.12301 sits on the driveway at W North Ave; the site rows centre ~36.6792,-97.1240 (Good Sam directory point 36.6794,-97.12339, Google 36.67878,-97.12449). Recommend 36.6792,-97.1240.",
+  "SITES: the stored note's '~130+ sites' is wrong - the operator says 70. Stored hookups.electric 50 (note prose) left - the operator says 'big rigs' and 'full hookups' but gives no amperage.",
+  "DISCOUNTS (info): the Good Sam directory also flags military true; not written (operator page silent).",
+  "PHONE (info): (580) 718-0008 confirmed (operator, Google, Good Sam)."
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": 6610,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/lake-murray-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260041 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round.'; loops incl. Tipps Point; '376 matching site(s) found' (matches the 2026-10-12 list)",
+  "okstateparks.reserveamerica.com campsiteDetails.do (plain curl, 2026-12-04, one night Tue 1/12/2027): RV Semi Modern TP001 $30.00 (Electricity 30, Water Y, 35 ft Back-In, GIS 34.08259,-97.09651), TP010 $30 (34.08194,-97.09604), TP017 $30 (34.08133,-97.09560); RV Premium TP019 $36.00 (30 A, Water Y, 50 ft Pull-Through, 34.08094,-97.09495), TP024 $36 (34.07985,-97.09408), TP025 $36 (34.07969,-97.09396), TP026 $36 (34.07928,-97.09365), TP027 $36 (34.07909,-97.09352)",
+  "audit/state_park_fees/ok_sites_2026-10-12.json (RA list read 2026-10-12): Tipps Point 18 'RV Semi Modern' (TP001-TP017, 35 ft Back-In) + 9 'RV Premium' (TP019-TP027, 50-60 ft Pull-Through) + 13 'Tent' + 5 'Tent Premium' + 8 'Overflow' (TP029-TP036, 30 ft, no price quoted)",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (read 2026-10-12): TP001 Tue 6/15/2027 $30, Sat 6/19/2027 $32; TP019 6/15/2027 $36, Sat 6/19/2027 $42; TP020 $36 (60 ft)",
+  "https://www.travelok.com/state-parks/lake-murray-state-park (plain curl 2026-12-04): '580-223-4044' first of the park numbers; 'Six campgrounds are open 24 hours a day, and Elephant Rock, Cedar Cove and Tipps Point are gated.'; 'bath and shower houses'; no closure alert",
+  "USGS 3DEP ImageServer getSamples (lidar), 2026-12-04, transects ENE from the RA GIS points: lidar water surface 227.21 m (745.4 ft); TP010 772.9 ft (not down to water in 45 m); TP017 765.2 ft; TP019 757.3 ft, water at ~40 m; TP025 754.4 ft (2.7 m above), 746.7 at 15 m, water at ~20 m; TP027 751.3 ft (1.8 m above), 746.1 at 10-15 m, water at 20 m",
+  "Esri World_Imagery 840 m frame at 34.0822,-97.0962 (clouds over the north half and the stored pin), 280 m frame at 34.0805,-97.0950 and 260 m frame at 34.0795,-97.0938, 2026-12-04: Tipps Point is a long, narrow wooded peninsula; the RV sites line a gravel spine road; a tree/brush fringe runs along the east bank beside the semi-modern and northern premium sites; the tip (TP026-TP027) is sandy and more open, with a tree clump at the point",
+  "trip_data/trips.json scanned for campground_id/family_id 6610: no references (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 36, "currency": "USD", "surcharges": {"premium_site": 6, "weekend": 2}, "checked": "2027", "note": "A night on weekdays: 30-amp water and electric back-ins $30; premium pull-throughs $36. Saturday +$2 on the back-ins, +$6 on the premium sites. Read 2026-12-04 (January 2027) and 2026-10-12 (June 2027)."},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes on 1/12/2027 (TP001/TP010/TP017 $30; TP019/TP024-TP027 $36), read 2026-12-04; Saturday 6/19/2027 TP001 $32, TP019 $42 from ok_booking_rates_2026-10-12.jsonl",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 45, "max_rig_ft": 60, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com Tipps Point (18 RV Semi Modern 35 ft back-ins, 9 RV Premium 50-60 ft pull-throughs, 18 tent sites; 8 unpriced Overflow sites not counted) per the 2026-10-12 list (ok_sites_2026-10-12.json); site pages re-read live 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30, "water": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do (every sampled RV site 'Electricity Hookup 30', 'Water Hookup Y'), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260041 ('Status: Open year round.') + one-night January 2027 quotes, read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260041 (Tipps Point sites bookable online), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Gated campground strung along a long, narrow wooded peninsula on the west side of Lake Murray State Park, off Hwy 77S. Back-in sites (35 ft) fill the inland half; pull-throughs line the spine road out to the sandy tip, with the lake through the trees on both sides. --Claude",
+ "summary": "RA live: 18 back-in (35 ft) + 9 pull-through (50-60 ft) RV sites, all 30 A water/electric, + 18 tent; $30 / $36 weekdays, Sat +$2/+$6; year-round; gated (TravelOK). Lakeview holds, with an UPGRADE LEAD on tip sites TP026/TP027. PIN MOVE ~650 m: 34.08542,-97.09886 -> 34.0806,-97.0948. Note rewritten.",
+ "flags": [
+  "PIN MOVE (~650 m): stored 34.08542,-97.09886 sits on the mainland NW of the peninsula (under cloud in the imagery), ~380 m from the nearest site (TP001) and ~650 m from the centroid of eight sampled RA site points. Recommend 34.0806,-97.0948 (the spine road among the RV sites, between TP019 and TP024).",
+  "WATERFRONT (lakeview holds; UPGRADE LEAD): the semi-modern back-ins TP001-TP017 stand 7-11 m above the lidar water surface (745.4 ft) and the northern premium sites (TP019, TP024, TP025) sit behind a tree/brush fringe on the east bank. The tip sites, both 30-A water/electric pull-throughs sold nightly at $36, are close and low: TP027 (34.07909,-97.09352) is 1.8 m above the lidar water with the edge ~10-20 m out, and TP026 (34.07928,-97.09365) is ~18 m from the east waterline. The available Esri frame is soft and shows shrubs and a tree clump at the point, so open ground could not be confirmed; the value stays down at lakeview. A clearer image or a site photo showing an open bank at TP026/TP027 would support lakefront under the few-clear-sites rule. No published Lake Murray pool figure was read; heights are to the lidar water surface. Replacement evidence: 'RA GIS + 3DEP + Esri 2026-12-04: back-ins 7-11 m above the water; premium sites behind an east-bank tree fringe; tip sites TP026/TP027 10-20 m and ~1.8 m above the water but the bank is not clearly open -> lakeview'.",
+  "FEES: stored $30-30 -> $30-36 (the nine premium pull-throughs are $36 on weekdays). The stored fees note's card fee / parking pass / senior-military discount lines are policy-row items and are left out of the rewrite.",
+  "SITES: count 45 (27 RV + 18 tent); the 8 'Overflow' sites (TP029-TP036, 30 ft, no price quoted) are not counted. The stored note's 'back-in ... best for rigs up to ~30 ft' was wrong: back-ins are 35 ft, and the premium sites are 50-60 ft pull-throughs.",
+  "BOOKING (info): stored booking.platform 'reserveamerica' left as stored (the agency policy row covers the platform).",
+  "PHONE (info): 580-223-4044 confirmed (TravelOK park page, first of three park numbers).",
+  "SCOPE (info): one of seven per-campground Lake Murray entries; whole-park entry 673 overlaps it (open ask in asks.md).",
+  "NOTE: '30-amp electric', 'hot showers, modern restrooms ... dump station', 'Reservable online via ReserveAmerica' (field repeats) and 'picnic pavilion' (no source read) dropped; 'gated' confirmed by TravelOK."
+ ]
+}

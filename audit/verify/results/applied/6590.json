@@ -1,0 +1,55 @@
+{
+ "id": 6590,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/honey-creek-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260016 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round.'; loops Honey Creek, Raccoon Ridge, Squirrel Hollow; '94 site(s) found'; 'The 38-acre park is open year-round. All RV and tent sites must be reserved online. The park also features a seasonal outdoor pool, picnic facilities, a dump station, two shelters and four comfort stations with showers.'; 'a fishing dock and fish cleaning station, as well as a lighted boat ramp and courtesy dock'",
+  "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes (plain curl, 2026-12-04) for Tue 1/12/2027: RR002 Raccoon Ridge 'RV Semi Modern' $28.00 (Electricity Hookup 30, Water Hookup Y, Back-In, Max Vehicle Length 50, GIS 36.57467,-94.78388); 5H001 Squirrel Hollow 'RV Premium' $33.00 (Electricity Hookup 30/50, Water Hookup Y, Max Vehicle Length 50, GIS 36.57519,-94.78459)",
+  "audit/state_park_fees/ok_sites_2026-10-12.json (RA site list read 2026-10-12; live total 94 matches): Raccoon Ridge 31 'RV Semi Modern', Squirrel Hollow 20 'RV Premium', Honey Creek 41 'Tent', 2 shelters; RV lengths 30-80 ft incl. 8 pull-throughs; every RV site 'Near Water - no'",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (read 2026-10-12): Tue 6/15/2027 RR002 $28, 5H001 $33; Sat 6/19/2027 RR002 $30, 5H001 $35",
+  "https://www.travelok.com/state-parks/honey-creek-area-at-grand-lake-state-park (plain curl, 2026-12-04): 'Park Office: 918-786-9447'; 'Campground is open daily year-round.'; amenities Pool Outdoor, Pull Thru Sites, Showers, RV Sites, Tent Sites",
+  "Esri World_Imagery 600 m frame at 36.5750,-94.7840 with the RA GIS points, 2026-12-04: the RV loops sit in oak woods in the interior of the point, 100+ m from the wooded shore",
+  "trip_data/trips.json scanned for campground_id/family_id 6590: no references (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 33, "currency": "USD", "surcharges": {"premium_site": 5, "weekend": 2}, "checked": "2027", "note": "A night on weekdays: water and electric (Raccoon Ridge) $28; 30/50-amp premium (Squirrel Hollow) $33. Saturday +$2. Read 2026-12-04 for January 2027 and 2026-10-12 for June 2027."},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes RR002 $28 / 5H001 $33 on 1/12/2027, read 2026-12-04; June 2027 weekday and Saturday prices from ok_booking_rates_2026-10-12.jsonl",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 92, "max_rig_ft": 80, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260016 ('94 site(s) found', live 2026-12-04) with the 2026-10-12 site list (ok_sites_2026-10-12.json): 31 RV Semi Modern + 20 RV Premium + 41 Tent overnight sites, plus 2 shelters; Max Vehicle Length up to 80 ft, 8 pull-throughs",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do (5H001 'Electricity Hookup: 30/50', RR002 '30'; 'Water Hookup: Y' at both), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true},
+   "source": "https://okstateparks.reserveamerica.com/camping/honey-creek-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260016 ('a dump station, two shelters and four comfort stations with showers'), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.travelok.com/state-parks/honey-creek-area-at-grand-lake-state-park ('Campground is open daily year-round.') + RA 'Status: Open year round.', read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260016 ('All RV and tent sites must be reserved online'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Honey Creek Area of Grand Lake State Park, on Grand Lake at the south edge of Grove. The Raccoon Ridge (water and electric) and Squirrel Hollow (30/50-amp) RV loops sit in oak woods in the interior of the point; the Honey Creek loop holds the tent sites. Seasonal outdoor pool, fishing dock, fish-cleaning station and lighted boat ramp. --Claude",
+ "summary": "RA live: 51 RV sites (31 W/E 30 A + 20 premium 30/50 A, to 80 ft) + 41 tent; $28 W/E / $33 premium weekdays, Sat +$2; year-round. Not waterfront holds (RA 'Near Water - no' on all; loops in the wooded interior). Pin on the loops. Phone '' -> 918-786-9447. Note cleaned (tent count 100 -> 41).",
+ "flags": [
+  "PHONE: '' -> 918-786-9447 (travelok.com 'Park Office'; the 877-657-2757 line is the statewide reservation call center).",
+  "WATERFRONT (not waterfront holds): RA marks every RV site 'Near Water - no'; the RV loops sit under oak canopy in the interior of the point, 100+ m from a wooded shore with the day-use docks. No pool measurement needed. Replacement evidence: 'RA site list (Near Water - no on all 51 RV sites) + RA GIS + Esri 2026-12-04: Raccoon Ridge/Squirrel Hollow loops in the wooded interior, 100+ m from the shore -> not waterfront'.",
+  "SITES: stored count 49 (note prose) -> 92 overnight sites (51 RV + 41 tent; the RA list also carries 2 shelters). Stored note's '100 tent sites' was wrong (41).",
+  "FEES: stored nightly_high 28 -> 33 (the $33 premium sites are a 30/50-amp RV type a 23-ft rig books).",
+  "NOTE: '49 RV sites on concrete pads with 30/50-amp electric (no sewer) plus 100 tent sites ... dump station ... year-round, reservable online' dropped (field repeats or wrong); stored hookups.sewer false (note prose) left as is - the RA site pages list no sewer hookup but say nothing explicit.",
+  "PIN (info): stored 36.57520,-94.78380 is ~60 m from RR002 and ~70 m from 5H001, in the middle of the two RV loops - fine."
+ ]
+}

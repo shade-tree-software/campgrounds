@@ -1,0 +1,51 @@
+{
+ "id": 6596,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://okstateparks.reserveamerica.com/camping/lake-murray-state-park/r/campgroundDetails.do?contractCode=OK&parkId=1260041 (plain curl with a cookie jar, 2026-12-04): 'Status: Open year round.'; loops incl. Martins Landing and Martins Landing Tent Area 1-3; '376 matching site(s) found' (matches the 2026-10-12 list)",
+  "okstateparks.reserveamerica.com campsiteDetails.do (plain curl, 2026-12-04, one night Tue 1/12/2027): MS003 $39.00 (Electricity 30/50, Water Y, Sewer Y, 55 ft Pull-Through, GIS 34.08680,-97.05053); MS010 $37.00 (30/50, Water Y, no sewer, 40 ft, 34.08698,-97.04949); MS015 $37 (30/50 + water, 50 ft, 34.08751,-97.04926); MS017 $37 (50 ft, 34.08743,-97.04968); MS020 $37 (50 ft, 34.08755,-97.05004); MS022 $37 (60 ft, 34.08750,-97.05042); MS024 $37 (45 ft, 34.08744,-97.05059); MS026 $37 (60 ft Pull-Through, 34.08743,-97.05098); MS029 $37 (50 ft, 34.08751,-97.05124); tent site MS039 (Tent Area 1) $18, 34.08595,-97.05117",
+  "audit/state_park_fees/ok_sites_2026-10-12.json (RA list read 2026-10-12): Martins Landing 25 'RV Premium' sites (40-60 ft; pull-throughs incl. MS003, MS018, MS026) + Martins Landing Tent Area 1/2/3 with 15/5/4 tent sites",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (read 2026-10-12): MS003 Tue 6/15/2027 $39, Sat 6/19/2027 $45; MS008 6/15/2027 $39",
+  "USGS 3DEP ImageServer getSamples (lidar), 2026-12-04, transects due north from the RA GIS points: lidar water surface 227.21 m (745.4 ft); MS020 756.3 ft (3.3 m above it), 753.5 at 18-24 m, 748.6 at 30 m, water at 48 m; MS022 756.9, 752.2 at 24-30 m, 745.6 at 42 m; MS029 755.9, 750.7 at 36 m, 746.0 at 48 m; MS015 750.4 (1.5 m above), 747.3 at 24 m, water at 42 m; MS017/MS024/MS026 water at 54-60 m",
+  "Esri World_Imagery 270 m and 400 m frames at 34.0877,-97.0503 / 34.0872,-97.0503 with the RA GIS points, 2026-12-04 (summer, lake high): the RV loop fills a mowed, scattered-tree point on the north shore; RVs on the outer edge of the north loop road sit 15-25 m from the waterline over open grass; the GIS points (which plot on the inside of the road) are 28-44 m from the waterline (MS020 ~28 m, MS029 ~33 m, MS022 ~35 m); the tent area lies ~150 m SW across the point",
+  "trip_data/trips.json scanned for campground_id/family_id 6596: no references (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 37, "nightly_high": 39, "currency": "USD", "surcharges": {"full_hookup": 2, "weekend": 6}, "checked": "2027", "note": "A night on weekdays: 30/50-amp water and electric $37; full hookups $39. Saturday +$6. Read 2026-12-04 (January 2027) and 2026-10-12 (June 2027)."},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do one-night quotes on 1/12/2027 (MS010/MS015/MS017/MS020/MS022/MS024/MS026/MS029 $37, MS003 $39), read 2026-12-04; Saturday 6/19/2027 MS003 $45 from ok_booking_rates_2026-10-12.jsonl",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 49, "max_rig_ft": 60, "pull_through": true},
+   "source": "okstateparks.reserveamerica.com Martins Landing (25 RV Premium, Max Vehicle Length 40-60 ft, pull-throughs MS003/MS018/MS026) + Martins Landing Tent Area 1-3 (24 tent sites) per the 2026-10-12 list (ok_sites_2026-10-12.json); site pages re-read live 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "okstateparks.reserveamerica.com campsiteDetails.do (MS003 'Electricity Hookup 30/50', 'Water Hookup Y', 'Sewer Hookup Y'; the other RV sites 30/50 + water), read 2026-12-04",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260041 ('Status: Open year round.') + one-night January 2027 quotes, read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true},
+   "source": "okstateparks.reserveamerica.com parkId 1260041 (Martins Landing sites bookable online), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Martin's Landing Campground on a mowed, open point on the north shore of Lake Murray, with the RV loop running along the water and tent areas set back on the point; boat ramp and fishing dock. --Claude",
+ "summary": "RA live: 25 RV sites (30/50 A; MS003 FHU) + 24 tent; $37 W/E / $39 FHU weekdays, Sat +$6; year-round. Lakefront holds: north-row sites MS020/MS022/MS029 on an open mowed point, ~2 m above the summer waterline 28-35 m out. Pin within ~45 m of the sites' centroid. Note cleaned.",
+ "flags": [
+  "WATERFRONT (lakefront holds): north shore row, all 30/50-A water/electric sites sold nightly at $37: MS020 (34.08755,-97.05004) ~28 m from the summer-imagery waterline, MS029 (34.08751,-97.05124) ~33 m, MS022 (34.08750,-97.05042) ~35 m, over open mowed grass with scattered trees; RVs on the outer edge of the loop road sit 15-25 m from the water. Heights: no published Lake Murray pool figure was read; the lidar water surface is 745.4 ft (227.21 m), 42-48 m out, and the pads are 3.2-3.5 m above it - but the imagery waterline lies ~20 m closer, where the lidar ground is ~749-750 ft, so the pads stand ~2 m above the high-water line over a gentle grass bank (kayak test passes). RA's 'Near Water - no' is on every one of the park's 376 sites and says nothing. Replacement evidence: 'RA GIS + 3DEP + Esri 2026-12-04: north-row MS020/MS022/MS029 28-35 m from the summer waterline over an open mowed grass bank, pads ~2 m above it (3.2-3.5 m above the lower lidar water 42-48 m out) -> lakefront'.",
+  "FEES: stored $39-39 'premium full hookups' -> $37-39: most Martins Landing sites are water/electric at $37 on weekdays; MS003 (full hookups) $39. The stored fees note's card fee / parking pass / senior-military discount lines are policy-row items and are left out of the rewrite.",
+  "SITES: count 49 (25 RV + 24 tent in three tent areas on the same point, e.g. MS039 at 34.08595,-97.05117) replaces the note's '50+ tent sites'.",
+  "HOOKUPS (info): only MS003 among nine sampled sites lists sewer; sewer true kept (some sites).",
+  "PIN (info): stored 34.08700,-97.05050 is ~45 m from the centroid of nine sampled RA sites (34.0874,-97.0503) - fine.",
+  "SCOPE (info): one of seven per-campground Lake Murray entries; whole-park entry 673 overlaps it (open ask in asks.md).",
+  "NOTE: '(50-amp/water)', 'dump station, showers' and 'reservable online' (field repeats) dropped."
+ ]
+}
