@@ -1,0 +1,48 @@
+{
+ "id": 13716,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10092282 (plain curl 2026-12-05): Beaver Point, phone 580-766-2701, not deactivated; 'Beaver Point offers 16 campsites. Other amenities include a vault restroom and boat ramp.'; 'set along the eastern shores of the lake ... Sand dunes line the shores'; 'doesn't need electric and water hook-ups. Campsites are available on a first-come, first-serve basis only. Visitors are required to physically arrive at the campground to purchase and claim a site ... pay ... by scanning our QR code using the Recreation.gov mobile app'; 'a swimming beach is available just down the road'; notice 'Campsites are $15 per night ... Each campsite is limited to 1 wheeled camping unit and 1 tent, or 2 tents. Camping is limited to 14 days within any 30 day period.'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10092282 (catalog, 2026-12-05): 16 STANDARD NONELECTRIC sites, Water Hookup 'No' on all, no Max Vehicle Length, and NO permitted-equipment list on any site; per-site coordinates 36.54299-36.54392,-99.55335..-99.55488",
+  "https://www.swt-wc.usace.army.mil/FSUP.lakepage.html (plain curl 2026-12-05): Conservation Pool 2004.00 ft; 'Pool elevation is 2003.15 feet on 04DEC2026'",
+  "USGS 3DEPElevation getSamples transects due W from the catalog points, 2026-12-05: site 11 (36.543505,-99.554798) 2007.0 ft -> 2004.6 at 25 m -> water surface 2002.8 at 30 m; site 13 2006.7 -> 2004.5 at 35 m; site 14 2006.8 -> 2004.3 at 35 m; site 9 2007.1 -> 2003.5 at 20 m",
+  "Esri World_Imagery with the catalog points (36.5436,-99.5545 at 200 m and 36.5435,-99.5551 at 120 m half-width, 2026-12-05): open grass loop between the lake (W) and the dam embankment (NE); sites 1-8 on the inner/east side with shade shelters; sites 9-14 are back-ins on the inside of the loop road, which runs along the shore between them and the water (pads ~15 m from the road, water ~20-25 m); sites 15-16 east of the loop; stored pin 36.54373,-99.55459 is within ~40 m of the site centroid",
+  "trips.campground_references(13716) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "checked": "2026"},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10092282 (notice 'Campsites are $15 per night'), read 2026-12-05",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14, "note": "First come, first served: claim a site in person and pay by scanning the site's QR code in the Recreation.gov app (Scan & Pay); cell service may be limited."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10092282 ('Campsites are available on a first-come, first-serve basis only ... Scan & Pay'; 'Camping is limited to 14 days within any 30 day period'), read 2026-12-05",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10092282 ('doesn't need electric and water hook-ups') + catalog (16 STANDARD NONELECTRIC, Water Hookup No), read 2026-12-05",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 16},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10092282 ('Beaver Point offers 16 campsites'), read 2026-12-05",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10092282 ('a vault restroom and boat ramp'), read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "Low-cost Corps of Engineers campground on the east shore of Fort Supply Lake in northwest Oklahoma, on the lake side of the dam embankment. Open, grassy sites around a loop, the inner ones with shade shelters; sites 9-14 back onto the shoreline loop road, about 20-25 m from the water. Boat ramp; a swim beach down the road. Sand dunes line the shore. --Claude",
+ "summary": "rec.gov: 16 non-electric FCFS Scan & Pay sites, $15, 14-day limit, vault toilet; groups now manual, booking.note added. Lakefront -> lakeview recommended: sites 9-14 sit only ~0.9 m above the 2004-ft pool and 20-25 m from it, but the campground's own loop road runs between them and the shore. Note corrected ('below the dam embankment' -> lake side). Pin, phone and website fine.",
+ "flags": [
+  "WATERFRONT (recommend lakefront -> lakeview; stored value is --Claude, not --AWH): Fort Supply conservation pool 2004.00 ft (swt-wc FSUP page; 2003.15 on 2026-12-04). The west sites 9-14 are ~2007 ft (about 0.9 m above pool) and the water is 20-35 m away over a gentle bank (3DEP), which would pass the kayak test - BUT on Esri the campground's own gravel loop road runs along the shore between every one of those back-in pads and the water (pads ~15 m from the road). Per the 2026-11-01 rulings (a campground's own loop road between sites and water blocks on-water) that is lakeview. The stored evidence ('~20 m from the shore across an open, unused grass apron') missed the road. Replacement evidence: 'rec.gov catalog points + 3DEP + Esri 2026-12-05: sites 9-14 ~0.9 m above the 2004-ft conservation pool, water 20-35 m W, but the campground loop road runs along the shore between the pads and the water -> lakeview (open view across the road)'. Reversible if AWH reads the shoreline road as part of the apron.",
+  "FIT (info): the rec.gov catalog gives no permitted-equipment list and no vehicle length on any of the 16 sites; the facility notice allows '1 wheeled camping unit' a site and the sites are open grass with gravel spurs off the loop. Stored inclusion evidence (open grass, nothing constraining length) stands.",
+  "NOTE: the stored note said 'below the dam embankment'; the campground is on the LAKE side of the embankment, at pool level (pads ~2007 ft vs a 2004-ft pool), so the below-the-dam rule does not apply - corrected in the proposed note.",
+  "INFO: rec.gov lists 'Horse Stalls' among the facility amenities; nothing on the page or imagery shows horse facilities at the loop - left out.",
+  "UNREAD: swt.usace.army.mil Fort Supply Lake page (the district pages answer 403 / Akamai; Wayback refused by the permission system). Season unset: no campground season statement read."
+ ]
+}
