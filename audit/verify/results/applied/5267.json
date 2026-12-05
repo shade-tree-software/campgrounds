@@ -1,0 +1,35 @@
+{
+ "id": 5267,
+ "checked": "2026-12-05",
+ "sources": [
+  "Google Maps (headless browser, default UA, under the lock, 2026-12-05): 'Dub'l R RV Park', RV park, 4.5 stars (review count hidden in the limited view), 21286 US 49, Brinkley, AR 72021, phone +1 870-589-0850, no website; point 34.86418,-91.19492; hotel panel 'Contact this property for rates and availability'",
+  "audit/price_research/roverpass_ops_2026-10-14/google_2026-10-14.json (Google Maps read 2026-10-14): rating 4.5 from 126 reviews, phone +18705890850, no site",
+  "audit/price_research/roverpass_tier_2026-10-14.jsonl (RoverPass API read 2026-10-14): listing 35008 'Dub'l R RV Park', 21286 Highway 49, Brinkley, phone (870) 589-0850, isBookable false, canUseAccommodationNightly false (unclaimed - not a booking channel); audit/price_research/private_2026-10-16/pages_AR.jsonl: the RoverPass page shows only '(1) Review', 'Claim my Campground', amenities Dump Station, Laundry Facilities",
+  "trip_data/rvlife_AR.json (RV Life index cache 2026-10-03): 'Dub'l R RV Park', Brinkley, commercial, 4.0 stars, 81 reviews, $$ (price 2), rate 36, 15 sites",
+  "Web search 2026-12-05: no operator website or Facebook page found; directories disagree on the site count (Campendium '11 RV camping spots with water, sewer, 30/50 amp'; RV Life 15; the stored note 17); https://www.arkansas.com/accommodations/dubl-r-rv-park (plain curl) now 404",
+  "audit/price_research/gateways.py 34.8639,-91.1951 (2026-12-05): none within 40 km (Memphis 109 km); Good Sam directory (trip_data/goodsam_parks.json): not listed",
+  "trips.campground_references(5267) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": null, "water": null, "sewer": null},
+   "source": "No operator page exists (Google Maps lists no website, the RoverPass listing is unclaimed, the arkansas.com listing is gone; searched 2026-12-05). The stored 50 A / water / sewer were derived from note prose resting only on directory listings, which disagree with each other, so they are cleared.",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": null, "pull_through": null},
+   "source": "Same as hookups: the stored 17 sites / pull-throughs rest only on directory listings (Campendium 11, RV Life 15, note 17); no operator page exists (2026-12-05).",
+   "method": "manual"
+  }
+ },
+ "note": "Privately owned RV park on US 49 south of I-40 at Brinkley, about halfway between Little Rock and Memphis; used as an overnight stop. No website: call ahead for rates and space. --Claude",
+ "summary": "No operator website or booking engine (RoverPass unclaimed, isBookable false). Presence passes on Google (4.5, 126 reviews in the 2026-10-14 read, phone 870-589-0850); price passes on RV Life $$ (4.0/81, rate 36 aggregator). Cleared directory-only hookups/site counts. No long-stay signal found. Not waterfront; pin fine.",
+ "flags": [
+  "PRESENCE / PRICE (private): no operator site, no Facebook page found, RoverPass listing unclaimed (isBookable false - not a booking channel). Passes the corrected presence rule on Google Maps (open, 4.5 stars, 126 reviews in the 2026-10-14 read - count hidden live 2026-12-05 - phone 870-589-0850) and the price indicator on RV Life $$ (4.0 stars on 81 reviews; aggregator rate $36). No posted nightly rate anywhere; no gateway within 40 km (Memphis 109 km); not a Good Sam Park.",
+  "LONG-STAY: nothing found suggesting a long-stay park (no monthly/seasonal wording, no age rule; listings describe an overnight stop off I-40). Review text unreadable (Google limited view; RV Life loads reviews by script) - the nightly share is unmeasured. If AWH treats it as long-stay in character, test 2 (no posted nightly rate, no booking site) would fail.",
+  "WEBSITE: stored https://www.roverpass.com/c/dub-l-r-rv-park-brinkley-ar/ is an unclaimed aggregator listing - no operator page exists to replace it; suggest clearing website (or keep it only as a locator).",
+  "PHONE 870-589-0850 confirmed (Google Maps, RoverPass).",
+  "CLEARED: hookups electric 50 / water / sewer and sites count 17 / pull_through - derived from note prose resting on directories that disagree (Campendium 11 sites, RV Life 15).",
+  "PIN 34.8639,-91.1951 is ~35 m from Google's point (34.86418,-91.19492) - fine. Not waterfront holds (no water nearby)."
+ ]
+}

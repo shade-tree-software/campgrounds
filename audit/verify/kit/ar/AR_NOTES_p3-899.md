@@ -1,0 +1,12 @@
+- 5218 done: LF->lakeview (pads 4.4-5.5 m above 176.17 pool), 67 sites, $24, max 70, season unset
+- 5134 done: fees 48.3-50.4 (low was horse camp), count 83, max 60, web -> arkansas.com slug devils-den-state-park
+- 5350 done: RF->riverview (riprap ~5.7 m), fees 40-50 RMS, 61, max 14
+- 5267 done: no op site; G 4.5/126 (Oct); RVL 4.0/81 $$; cleared hookups/sites
+- 5276 done: $40/200/500, 96, workforce long-stay reviewer call, pond->lakefront lead (12-acre lake)
+- 5251 done: 40 sites, showers true, creekside holds west row, $34
+- 5289 done: $45 (c)2026 passes, G 4.8, RVL 4.5/181, pin 120 m optional
+- 5287 done: $45-70 passes, max 45, YR, campspot /book/ link
+- 5287 ok after pool removed
+- 5178 done: fees 18-36, 114, pin 470 m -> 35.5037,-92.0716, NW holds, season unset
+- 5174 done: LF->lakeview (only site 36 passes), 29 sites, season 05-01..09-30, phone conflict 425-2700
+- 15397 done: LV holds, price $50 (Oct quote), YR, 46 ft, Google 4.6

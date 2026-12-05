@@ -1,0 +1,41 @@
+{
+ "id": 5134,
+ "checked": "2026-12-05",
+ "sources": [
+  "https://www.arkansasstateparks.com/parks/devils-den-state-park -> 301 to https://www.arkansas.com/state-parks/explore/parks/devils-den-state-park (plain curl 2026-12-05): 'The park offers 107 campsites (45 Class AAA, 24 Class D [no hookups], 6 bike-in [tent only], and 24 sites with hookups in the horse camp that includes a bathhouse and access to the horse trails'; site types 'Class AAA - Water/50 Amp/Sewer', 'Horse Camp - Devil's Den: Please call the park directly to make a reservation at the horse camp. 479-761-3325', 'Class D Hike-in Site', 'Class D - No Hookups'; hours 'Campground/Picnic Area: Open all year'; notice 'Devil's Den Trail is closed for repairs'; contact 479-761-3325, 11333 West Arkansas Hwy. 74, West Fork",
+  "https://reserve.arkansasstateparks.com/devils-den/camping (plain curl 2026-12-05): HTTP 405 human-verification wall - unread live; not solved",
+  "audit/state_park_fees/ar_calendar_2026-10-12.json (the park's Calendar View read 2026-10-12, nights 2026-10-13..27 and 2027-06-15..29): 45 'Campsite' 52-97 rv-tent, maxrv 60, water+sewer, 20/30/50 A, all Back-In, $48.30-50.40 (2027-06: $50.40); 24 'Equestrian Site' 98-121 rv-tent, water, 20/30/50 A, no sewer, $33.00-39.60; 24 'Primitive' tent-only $16.00-19.20; 8 'Hike-In' and 6 'Bike-In' tent-only $16.00-19.20; 1 Group Area",
+  "audit/state_park_fees/ar_fees_2026-10-12.json (same read): '$33.00-39.60 for water-and-electric sites; $48.30-50.40 for full-hookup sites ... Arkansas residents 62+ pay half Sunday-Thursday and 25% less on weekends; out-of-state 62+ 25% less Sunday-Thursday'",
+  "Esri World_Imagery (35.7801,-94.2515, 600 m and 300 m half-widths; 2026-12-05): park core by Lake Devil and Lee Creek under canopy; individual loops not resolvable and no per-site coordinates available",
+  "trips.campground_references(5134) = [] (2026-12-05)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 48.3, "nightly_high": 50.4, "currency": "USD", "checked": "2027", "note": "$48.30-50.40 for a Class AAA full-hookup site, the only sites that take an RV outside the horse camp; the price changes by site and night, plus tax and a reservation fee. The horse camp's 24 water-and-electric sites ($33.00-39.60) are booked by phone, and the tent-only Class D, hike-in and bike-in sites run $16.00-19.20. Arkansas residents 62+ pay half Sunday-Thursday and 25% less on weekends; out-of-state 62+ 25% less Sunday-Thursday."},
+   "source": "audit/state_park_fees/ar_calendar_2026-10-12.json and ar_fees_2026-10-12.json (reserve.arkansasstateparks.com/devils-den/camping Calendar View read 2026-10-12, nights 2026-10-13..27 and 2027-06-15..29: 45 'Campsite' rv-tent full-hookup $48.30-50.40; 'Equestrian Site' $33.00-39.60); live calendar walled 2026-12-05",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.arkansas.com/state-parks/explore/parks/devils-den-state-park ('Class AAA - Water/50 Amp/Sewer'), read 2026-12-05; calendar cache 2026-10-12 (data-amps 20/30/50, water and sewer true at Campsites 52-97)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 83, "max_rig_ft": 60, "pull_through": false},
+   "source": "audit/state_park_fees/ar_calendar_2026-10-12.json (45 Campsite + 24 Primitive + 8 Hike-In + 6 Bike-In outside the horse camp; data-maxrv 60 and Back-In at every Campsite) and https://www.arkansas.com/state-parks/explore/parks/devils-den-state-park ('107 campsites ... 24 sites with hookups in the horse camp'), read 2026-12-05",
+   "method": "manual"
+  }
+ },
+ "note": "CCC-era park in the Lee Creek valley. Only the Class AAA sites take an RV; the Class D, hike-in and bike-in sites are tent-only, and the horse camp (its own bathhouse, by the horse trails) is booked by phone. Approach via AR-170 from West Fork rather than the tight AR-74 switchbacks. --Claude",
+ "summary": "arkansas.com park page (live) + reservation-calendar cache 2026-10-12 (live calendar walled): fees 33-39.6 -> 48.3-50.4 (the stored low was the horse camp's water/electric sites); RV sites are the 45 Class AAA FHU 50 A, max 60 ft, all back-in; count 135 -> 83 (107 incl. the 24-site horse camp); season YR holds; not waterfront holds; pin unverifiable under canopy.",
+ "flags": [
+  "FEES: 33-39.6 -> 48.3-50.4. The stored $33.00-39.60 'water-and-electric' tier is the horse camp (calendar 'Equestrian Site' 98-121; the park page says 'Please call the park directly to make a reservation at the horse camp'). Outside the horse camp the only RV sites are the 45 Class AAA full-hookup sites (Campsite 52-97) at $48.30-50.40; Class D, hike-in and bike-in are tent-only. Rates are the 2026-10-12 calendar cache: the live calendar (reserve.arkansasstateparks.com) answered 405 human verification on 2026-12-05.",
+  "SITES: count 135 (note prose) -> 83 non-equestrian sites (45 Class AAA + 24 Class D + 8 hike-in + 6 bike-in). The park page says '107 campsites' including the 24-site horse camp (its own list of 45 + 24 + 6 + 24 omits the 8 hike-in sites). max_rig_ft 60 (data-maxrv at every Class AAA site); no pull-throughs outside the horse camp (horse sites 115 and 119 are pull-throughs).",
+  "HORSE CAMP: 24 equestrian sites with their own bathhouse, booked by phone - a separate horse area, so not a horse-rule problem for the entry; left out of fees and count.",
+  "NOTE: stored note's '135 modern sites', 'Loop D electric+water' and 'hookup-loop cap ~40-44 ft' are contradicted by the park page and the calendar (no electric-and-water loop outside the horse camp; maxrv 60) - rewritten.",
+  "WEBSITE: https://www.arkansasstateparks.com/parks/devils-den-state-park now 301-redirects to https://www.arkansas.com/state-parks/explore/parks/devils-den-state-park - replace the first line with that (slug unchanged: devils-den-state-park). Keep https://reserve.arkansasstateparks.com/devils-den/camping.",
+  "PHONE 479-761-3325 confirmed (park page).",
+  "WATERFRONT: not waterfront holds (stored evidence: loops on benches above Lee Creek with road/trees between; Lake Devil is ringed by cabins/day use).",
+  "PIN 35.7801,-94.2515 sits in the park core east of Lake Devil; the loops could not be placed under canopy and no per-site coordinates were readable (reservation site walled) - not verified."
+ ]
+}

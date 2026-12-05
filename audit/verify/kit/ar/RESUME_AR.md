@@ -6,7 +6,7 @@ Kit (built 2026-12-05 from kit/ok/): ar_head.txt (state brief), mkpara_ar.py, ag
 
 ## RESUME HERE
 
-NEXT: p3-899. Next id 15929.
+NEXT: p3-900. Next id 15929.
 Per batch: `SCRATCH=$S audit/verify/kit/ar/build_batch.sh p3-NNN`, spawn ONE general-purpose agent with "Read and follow $S/p3-NNN_agent.txt exactly" (+ the extra paragraph from RESUME_OK.md), apply as in RESUME_OK.md (drops into criteria_drops.py under an `# Arkansas phase 7` block + --apply + mv results to applied/; apply.py <kept> --apply; post script via kit/post_head.py; append waterfront_leads.md / criteria_followups.md / ar_leads.txt), then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/ar/commit_batch.sh p3-NNN "<resume line>" "<commit subject>"`.
 
 ## Batches
@@ -17,3 +17,4 @@ Per batch: `SCRATCH=$S audit/verify/kit/ar/build_batch.sh p3-NNN`, spawn ONE gen
 - p3-896 (2026-12-05): 11 of 11, no drops; 5231 riverfront->riverview, 5213 lakefront->lakeview, 5146 lakefront on Area A cove sites; pin 5162.
 - p3-897 (2026-12-05): 11 of 11; drop 5274 (Mockingbird Mountain, long-term living); 5173/5181 lakefront->lakeview; pins 5252/5209/5187/51.
 - p3-898 (2026-12-05): 11 of 11, no drops; 5164 riverview->not waterfront; Daisy/DeGray lakefront hold on named rows; pins 5128/5166/5175/5340/5144; lead 4.
+- p3-899 (2026-12-05): 11 of 11, no drops; 5218/5174 lakefront->lakeview, 5350 riverfront->riverview; Devil's Den fees to the FHU sites; pins 5178/5276/5289.
