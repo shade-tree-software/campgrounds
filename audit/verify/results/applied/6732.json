@@ -1,0 +1,54 @@
+{
+ "id": 6732,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.texomashores.com/ and /rv-sites/ (operator, plain curl 2026-12-04): 'Texoma Shores Resort'; 'Private Cabins, Wooden suites, Glamping sites & RV spots'; 'Just steps from the lake, our RV sites offer beautiful water views'; 'each spacious site offers full hook-ups for water, electricity, and sewage'; 'restrooms with hot showers, picnic tables, fire pits, Wi-Fi, a private fishing pier, boat ramp, dog park'; '50% off your 1st month ENTER: TexomaRV50'; no nightly rate posted; '16022 Cumberland Cove Rd. Madill, OK 73446 (580) 795-3828'",
+  "https://www.texomashores.com/faq/ (plain curl 2026-12-04): 'We typically require a two-night minimum stay during peak seasons'; 'non-refundable pet fee of $59 per stay'; 'Check-in is from 3:00 PM, and check-out is by 11:00 AM'",
+  "https://www.texomashores.com/book-now/ (headless browser, default settings, under the lock, 2026-12-04): OwnerRez booking/inquiry widget listing 'RV1 (30 amp)' ... 'RV33' (33 RV sites, 30 or 50 amp) beside cabins, glamping tents and hotel rooms; it asks for name, email and phone before 'Book Now' and showed no quote for scripted dates - rate unread",
+  "https://www.hipcamp.com/en-US/land/oklahoma-texoma-shores-resort-rv-spots-7rvhmnj8 (headless browser 2026-12-04; the operator's Hipcamp listing): 'Texoma Shores Resort RV Spots'; '3 sites'; 'Lake Front RV Site 1', 'Lake Front RV Site 5', 'Lake Front RV Site 6', each '$60 / night'; 'Electrical, water, and sewage hookups are available at all sites'; '24 hours access to hot showers', '24 hours access to a laundry room'; 'we cannot guarantee a particular site number'",
+  "Google Maps (headless browser, default settings, under the lock, 2026-12-04; limited view): 'Texoma Shores Resort - RV Park on Lake Texoma' 4.4, typed 'Resort hotel' (shared with the cabins/hotel rooms), texomashores.com, (580) 795-3828, point 34.05649,-96.58417 - review count hidden (unread)",
+  "https://www.campendium.com/texoma-shores-resort (plain curl 2026-12-04): '1 review'; 'From $70'",
+  "audit/private_gap_price_check.jsonl (sweep record, undated): texomashores.com FHU campsites 'starts at $40 per night' - that line is no longer on the operator site",
+  "Esri World_Imagery 760 m and 320 m frames at 34.0552,-96.5847 / 34.0522,-96.5838 (2026-12-04, leaf-off): a gravel pull-through grid centred ~34.0539,-96.5852 (the stored pin is on its north edge), about 60-80 m west of a cove behind trees and the entry road; a separate loop with picnic tables on a point to the south-east with a fishing pier; cabins on the slope to the north-east",
+  "python3 audit/price_research/gateways.py 34.0543,-96.5852 (2026-12-04): 'none within 40 km; nearest: Dallas 143 km'",
+  "trip_data/trips.json scanned for 6732: no references (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 60, "nightly_high": 60, "currency": "USD", "checked": "2026", "note": "Lake-front RV sites $60 a night on the park's Hipcamp listing (before Hipcamp's service fee); the park's own site posts no RV rate and its booking form gives no quote. Read 2026-12-04."},
+   "source": "https://www.hipcamp.com/en-US/land/oklahoma-texoma-shores-resort-rv-spots-7rvhmnj8 ('Lake Front RV Site 1/5/6 ... $60 / night'), read 2026-12-04",
+   "method": "reported"
+  },
+  "sites": {
+   "values": {"count": 33},
+   "source": "https://www.texomashores.com/book-now/ (OwnerRez widget property list 'RV1 (30 amp)' through 'RV33'), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.texomashores.com/rv-sites/ ('full hook-ups for water, electricity, and sewage') + book-now widget ('RV10 (50 amp)', 'RV1 (30 amp)'), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "wifi": true},
+   "source": "https://www.texomashores.com/rv-sites/ ('restrooms with hot showers', 'Free high-speed Wi-Fi'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://www.texomashores.com/book-now/", "note": "The park's own booking form (OwnerRez) lists every RV site; the lake-front sites are also sold on Hipcamp. A two-night minimum applies in peak seasons (dates not given)."},
+   "source": "https://www.texomashores.com/book-now/ + /faq/ ('We typically require a two-night minimum stay during peak seasons'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Lake resort on a cove of Lake Texoma's Washita arm east of Madill, with cabins, glamping tents and hotel rooms besides the RV sites. Most RV sites are in a gravel pull-through grid 60-80 m back from the cove behind trees; the park also sells a few 'Lake Front' RV sites. Its own site posts no RV rate: call the park to confirm the nightly price. --Claude",
+ "summary": "Operator: 33 RV sites (RV1-RV33, 30/50 A full hookups), OwnerRez booking/inquiry form, 2-night peak minimum, monthly promo; no RV rate posted. Hipcamp $60 lake-front sites, Campendium 'From $70'. PRICE GATE drop candidate ($60, no gateway). Google 4.4 (count unread). Not waterfront left (lead: operator lake-front sites). Pin fine. Name lead. Note rewritten.",
+ "flags": [
+  "DROP CANDIDATE (price gate): the only current RV rates are $60 a night (the park's own Hipcamp listing, 'Lake Front RV Site 1/5/6', before Hipcamp's fee, read 2026-12-04) and Campendium's 'From $70'. The operator site posts no RV rate (the sweep's 'starts at $40 per night' line is gone) and its OwnerRez form gives no quote without name/email/phone - the cheapest grid site's rate is UNREAD. No gateway within 40 km (gateways.py: Dallas 143 km); not a Good Sam Park (stored good_sam false); no member discount posted. Google 4.4 (count hidden in the limited view - unread; the listing is typed 'Resort hotel' and shared with the cabins and hotel rooms); Campendium 1 review; Yelp count not read. Reviewer may want a phone call for the grid rate (580) 795-3828.",
+  "LONG-STAY (info): the RV page leads with '50% off your 1st month' (code TexomaRV50) - monthly stays are marketed, but nightly sites are sold (Hipcamp, own booking form) and there is no age rule, lot sale or seasonal-preferred wording; nightly share not measurable.",
+  "WATERFRONT LEAD (not waterfront left): the operator says 'Just steps from the lake, our RV sites offer beautiful water views' and Hipcamp sells 'Lake Front RV Site 1/5/6'. Imagery: the RV grid (centre ~34.0539,-96.5852) is 60-80 m from the cove behind a tree line and the entry road; a separate loop on the point to the south-east (~34.0522,-96.5832) has picnic tables and a pier but no visible RV pads or pedestals. The lake-front sites could not be placed, so nothing is raised.",
+  "NAME: stored 'Texoma Shore Resort' -> 'Texoma Shores Resort' (operator site, Google, TravelOK).",
+  "PIN (info): stored 34.0543,-96.5852 is on the north edge of the RV grid (~45 m from its centre) - fine. Google's point 34.05649,-96.58417 is the office by the road.",
+  "PHONE/WEBSITE (info): (580) 795-3828 and texomashores.com confirmed.",
+  "FACILITIES (info): stored laundry/dump (note prose) not on the operator's current pages; Hipcamp mentions a laundry room - left as stored."
+ ]
+}
