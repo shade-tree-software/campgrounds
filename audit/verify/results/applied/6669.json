@@ -1,0 +1,57 @@
+{
+ "id": 6669,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233511 (plain curl 2026-12-04): 'HIGHWAY 9 LANDING'; 'Highway 9 Landing Campground offers 80 campsites spread out along the lake shore, along with one large reservable group picnic shelter ... A boat ramp, playground and nearby marina'; 'A sandy swimming beach located at the campground'; notice 'Dumpstation is located at Highway 9 North Campground. South and East campers will need to utilize that campground to empty tanks.'; rules maxStay 14 nights 'Rolling 30 Days'; facility_phone '918-799-5843'; physical address 123 Highway 9 Rec Area Rd., Eufaula",
+  "https://www.recreation.gov/api/camps/campgrounds/233511/rates (2026-12-04): Peak Season 2026-04-01..2026-11-30 and 2027-04-01..2027-11-30: 'STANDARD NONELECTRIC' $16, 'STANDARD ELECTRIC' $26, 'STANDARD ELECTRIC u20' (the 50-amp North sites' template) $30; Non-Peak 2026-12-01..12-31 and 2027-01-01..03-31: the Off Peak templates every overnight site carries are $12",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233511 (catx.py, 2026-12-04): 74 units = 73 overnight + group shelter PS1; 63 STANDARD ELECTRIC (51 at 30 A, 16 at 50 A counting the FCFS N27-N30 that carry a 30 A attribute; 62 with Water Hookup Y) and 10 STANDARD NONELECTRIC; FCFS (not reservable): E06, E08, N27-N30, S08, S23 and one more nonelectric; loops North (N01-N36), South (S01-S33) and East (E01-E08) on both sides of SH-9; Max Vehicle Length 12-70 ft (S05 70 ft); site N35 (17 ft) tagged 'Proximity to Water: Lakefront'",
+  "https://www.recreation.gov/api/camps/availability/campground/233511/month (2026-11, 2026-12 and 2027-01, read 2026-12-04): late November 2026 39 sites 'Closed' and the rest 'Not Reservable'; every site 'Closed' for all of December 2026 and January 2027",
+  "https://www.swt-wc.usace.army.mil/EUFA.lakepage.html (plain curl 2026-12-04): Conservation Pool 585.00 ft, Flood Control Pool 597.00 ft; 'Pool elevation is 580.69 feet on 04DEC2026'",
+  "USGS 3DEPElevation ImageServer getSamples transects 2026-12-04 (lidar water surface 580.7 ft): N27 35.24384,-95.49325 594.5 ft -> 585.2 at 20 m -> 580.7 at 35 m (W); N30 35.24306,-95.49355 592.5 -> 584.6 at 15 m (W); S05 35.23804,-95.49168 595.1 -> 584.0 at 20 m (S); S04 35.23813,-95.49148 591.3 -> 586.0 at 15 m; S17 35.23753,-95.49353 602.3 -> 585.2 at 35 m; S20 35.23656,-95.49412 600.8 -> 586.1 at 50 m; S21 35.23643,-95.49434 602.0 -> 584.6 at 35 m",
+  "Esri World_Imagery with the rec.gov site points plotted (35.2397,-95.4912 at 450 m; 35.2380,-95.4920 and 35.2433,-95.4930 at 110 m half-width, 2026-12-04; the image shows the lake above conservation pool): N27-N30 stand outside the North loop road on an open sandy/grass apron along the west shore; S04/S05 sit at the South loop's shore edge on open ground with a few trees; the other South-tip sites (S17-S22) sit on a wooded point; the stored pin 35.24106,-95.49172 is by the group shelter between the North loop and SH-9, ~150 m from the overnight-site centroid",
+  "trips.campground_references(6669) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 16,
+    "nightly_high": 30,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "April through November: sites without electric $16, electric $26, the 50-amp sites in the North loop $30. The rate table also carries a $12 off-peak rate for December to March, but the booking calendar shows every site closed in December 2026 and January 2027. Read 2026-12-04 (2026 and 2027 rate seasons)."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233511/rates (Peak 2026-04-01..11-30 and 2027-04-01..11-30: nonelectric $16, electric $26, electric u20 $30; Off Peak $12) + /month availability (Dec 2026, Jan 2027 all Closed), read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233511 ('Electricity Hookup' 30 or 50, 'Water Hookup' Y on 62 sites), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 73, "max_rig_ft": 70},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233511 (73 overnight sites; S05 Max Vehicle Length 70 ft), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233511 (notice: 'Dumpstation is located at Highway 9 North Campground'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233511 (most sites reservable; E06, E08, N27-N30, S08, S23 first-come) + /api/camps/campgrounds/233511 rules (maxStay 14 nights, rolling 30 days), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Eufaula Lake campground where Highway 9 crosses the lake, with North, South and East loops on both sides of the highway. First-come site N27 and reservable S05 sit on open ground about 3 m above the normal pool and roughly 20 m from it; most other sites are set back or under trees. Sandy swim beach, boat ramp and playground, with a marina nearby; the dump station is in the North loop. --Claude",
+ "summary": "rec.gov 233511: 73 overnight sites (63 electric 30/50 A with water, 10 nonelectric; 8 FCFS), $16-30 Apr-Nov 2026/2027 (fees low 12 -> 16, high 26 -> 30; $12 off-peak table but calendar Closed Dec-Jan); max_rig 70; dump; max stay 14. Lakefront holds narrowly on N27 (FCFS, 35 ft) and S05 (reservable, 70 ft): ~3 m above the 585-ft pool, 585 ft reached in 18-20 m over open ground (reversible). Phone '' -> 918-799-5843. Pin fine.",
+ "flags": [
+  "WATERFRONT (lakefront holds, reversible; stored value is --Claude, not --AWH): Eufaula conservation pool 585.00 ft (swt-wc EUFA lake page; 580.69 ft on 2026-12-04). Two sites a 23-ft rig can use stand on open ground at the shore: N27 (first-come, 35 ft, 30 A/water; 35.24384,-95.49325) at 594.5 ft = 2.9 m above pool, reaching 585 ft in ~20 m over an open sandy/grass apron outside the North loop road; S05 (reservable, 70 ft, 30 A/water; 35.23804,-95.49168) at 595.1 ft = 3.1 m above pool, 585 ft in ~18 m over open ground with a few trees. Both are gentle slopes (~8-10 degrees), so they pass the kayak test the way 6633's 3.4-3.8 m row did, but only narrowly. N28-N30 and S04 sit lower (1.9-2.3 m) and closer but are 20-ft sites; N35 (rec.gov 'Lakefront' tag) is a 17-ft site. Most other sites are 4-5 m up and 35-50 m back or under trees. Stored evidence ('sites reach -95.4962 at waterline') was read on flood-stage imagery; replacement: 'rec.gov site points + 3DEP + Esri 2026-12-04: N27 (FCFS) and S05 pads 2.9-3.1 m above the 585.00-ft conservation pool, 18-20 m from it over open apron -> lakefront (narrow, reversible)'. If a reviewer reads 3 m as a view, the call is lakeview.",
+  "PHONE: empty -> 918-799-5843 (rec.gov facility_phone).",
+  "FEES: nightly_high 26 -> 30 (the 50-amp North-loop template 'STANDARD ELECTRIC u20' is $30 in the 2026 and 2027 peak seasons); nightly_low 12 -> 16 (the $12 is the off-peak template for Dec-Mar, and the calendar shows every site Closed in December 2026 and January 2027, so it is not a night anyone can book now).",
+  "SEASON (unwritten): rec.gov rate seasons run Peak April 1 - November 30 with an off-peak Dec-Mar table, but the availability calendar shows all 74 units 'Closed' for December 2026 and January 2027 (39 already Closed from late November). Whether the campground (or a loop) stays open first-come in winter is not stated anywhere read - season left unset; swt.usace.army.mil's Eufaula page was not read.",
+  "SITES (info): rec.gov's description says 80 campsites; the catalog lists 73 overnight units (count written from the catalog). 'Proximity to Water: Lakefront' appears on N35 only (a 17-ft site).",
+  "NAME/LOCATION (info): the stored note said 'near Stigler'; rec.gov's physical address is 123 Highway 9 Rec Area Rd., Eufaula (the mailing address is in Stigler). Loops are within ~650 m of each other in one rec.gov facility - not a split."
+ ]
+}

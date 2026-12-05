@@ -1,0 +1,51 @@
+{
+ "id": 6673,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233589 (plain curl 2026-12-04): 'PORUM LANDING'; 'Porum Landing Campground offers 49 campsites spread out along the lake shore, along with one large reservable group picnic shelter ... A boat ramp, playground and nearby marina'; notice 'October-March there are no gate attendants on duty, a volunteer will make rounds and check in/out campers. If you need assistance please call the Eufaula Project Office 918-799-5843'; rules maxStay 14 nights 'Rolling 30 Days'; facility_phone '918-799-5843'; physical address 114101 S 4285 Loop, Porum",
+  "https://www.recreation.gov/api/camps/campgrounds/233589/rates (2026-12-04): Peak Season 2026-04-01..11-30 and 2027-04-01..11-30: 'STANDARD NONELECTRIC' $16, 'STANDARD ELECTRIC' $26, 'STANDARD ELECTRIC u20' (the 50-amp sites) $30; Non-Peak 2026-12-01..12-31 and 2027-01-01..03-31: every overnight site's Off Peak template $12",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233589 (catx.py, 2026-12-04): 47 units = 46 overnight (44 STANDARD ELECTRIC - 22 at 50 A, 22 at 30 A; 2 STANDARD NONELECTRIC 42 and 44) + group shelter PS1; all reservable, all 'Water Hookup' Y; Max Vehicle Length 12-50 ft (44 = 50 ft, 36 = 45 ft); one electric site permits only tent/trailer; overnight-site centroid 35.35660,-95.39211",
+  "https://www.recreation.gov/api/camps/availability/campground/233589/month (2026-12, read 2026-12-04): all 47 units 'Closed' online for December 2026",
+  "https://www.swt-wc.usace.army.mil/EUFA.lakepage.html (plain curl 2026-12-04): Eufaula Conservation Pool 585.00 ft; 'Pool elevation is 580.69 feet on 04DEC2026'",
+  "USGS 3DEPElevation ImageServer getSamples transects 2026-12-04 (lidar water 580.7 ft): site 29 (23 ft) 35.35575,-95.39105 594.7 ft -> 586.2 at 25 m -> 584.5 at 30 m (S); site 30 (22 ft) 595.7 -> 585.5 at 25 m; site 14 (35 ft) 600.0 -> 585.7 at 25 m -> 584.6 at 30 m; site 15 (25 ft) 602.5 -> 585.6 at 35 m; site 24 (40 ft) 603.7 -> 584.6 at 45 m; site 40 (25 ft) 598.2 -> 585.0 at 35 m",
+  "Esri World_Imagery with rec.gov site points (35.3566,-95.3922 at 280 m half-width, 2026-12-04; image at low water with the beach exposed): the loop road runs around a wooded centre; sites 14-15, 24-31 and 38-42 sit outside it along the south shore on open grass/sand with scattered trees; stored pin 35.3566,-95.3918 is ~27 m from the site centroid",
+  "trips.campground_references(6673) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 12,
+    "nightly_high": 30,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "April through November: sites without electric $16, electric $26, 50-amp sites $30. December to March every site is $12. Read 2026-12-04 (2026 and 2027 rate seasons)."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233589/rates (Peak 2026-04-01..11-30 / 2027-04-01..11-30: $16, $26, $30; Non-Peak Dec-Mar Off Peak templates $12 on every overnight site) + notice 'October-March ... a volunteer will make rounds and check in/out campers', read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233589 (22 sites 'Electricity Hookup' 50, 22 at 30; 'Water Hookup' Y on every site), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 46, "max_rig_ft": 50},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233589 (46 overnight sites; site 44 Max Vehicle Length 50 ft), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233589 (every overnight site reservable) + /api/camps/campgrounds/233589 rules (maxStay 14, rolling 30 days), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "Eufaula Lake campground on the south shore of a point near Porum, with a playground and boat ramp and a marina nearby. The loop road circles a wooded centre; the shore-side sites (14-15, 24-31, 38-42) stand on open grass and sand above the water, site 29 lowest and closest at about 3 m above the normal pool. From October to March no gate attendant is on duty and a volunteer checks campers in. --Claude",
+ "summary": "rec.gov 233589: 46 overnight sites (44 electric 30/50 A, all with water), $16-30 Apr-Nov and $12 Dec-Mar (fees low 12 kept, high 26 -> 30); max_rig 50; max stay 14; count 49 -> 46. Lakefront holds narrowly on site 29 (23 ft, 3.0 m above the 585-ft pool, pool ~28 m over open ground; 22-ft site 30 similar) - other shore sites 4-5.7 m up = view; reversible. Phone '' -> 918-799-5843. Pin fine.",
+ "flags": [
+  "WATERFRONT (lakefront holds narrowly, reversible; stored value is --Claude, not --AWH): Eufaula conservation pool 585.00 ft. 3DEP from the shore-row sites: site 29 (Max Vehicle Length 23 ft, 30 A; 35.35575,-95.39105) 594.7 ft = 3.0 m above pool, reaching 585 ft in ~28 m over a ~6 degree open grass/sand slope with scattered trees; site 30 (22 ft) 3.1 m, ~26 m. The longer shore sites are higher: 14 (35 ft) 4.6 m / ~27 m, 40 (25 ft) 4.0 m / ~35 m, 15 (25 ft) 5.3 m / ~37 m, 24 (40 ft) 5.7 m / ~44 m - views. So the on-water value rests on one 23-ft site (plus a 22-ft one); if the reviewer wants more than that, the call is lakeview. Stored evidence ('peninsula loop sites with open sandy apron along S shore') was read on low-water imagery. Replacement: 'rec.gov site points + 3DEP + Esri 2026-12-04: site 29 (23 ft) pad 3.0 m above the 585.00-ft conservation pool, ~28 m over open ground; other shore sites 4-5.7 m up and 27-44 m back -> lakefront (narrow, one site; reversible)'.",
+  "PHONE: empty -> 918-799-5843 (rec.gov facility_phone, Eufaula Project Office).",
+  "FEES: nightly_high 26 -> 30 (50-amp template); nightly_low 12 confirmed as the Dec-Mar off-peak rate (the notice says a volunteer checks campers in from October to March, but the online calendar shows December 2026 'Closed', so winter nights may be first-come only - not stated).",
+  "SEASON (unwritten): no statement of the campground's season; the October-March volunteer notice implies winter operation, while the online calendar is 'Closed' for December 2026. Left unset.",
+  "SITES: count 49 -> 46 (rec.gov description says 49; the catalog lists 46 overnight units). Stored facilities (showers, flush toilets, dump - derived from note prose) are not stated on rec.gov; left alone, unverified."
+ ]
+}

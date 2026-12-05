@@ -1,0 +1,46 @@
+{
+ "id": 6616,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.travelok.com/state-parks/spavinaw-area-at-grand-lake-state-park (plain curl 2026-12-04): 'Nestled on the western end of Spavinaw Lake below the spillway ... Clean turquoise water flows through a stream located below the lake's spillway'; 'Camping facilities in the park include RV and tent sites that must be reserved online. There is a comfort station nearby ... one large, covered shelter ... shallow water in the swimming area'; 'Park Office: 918-435-8066'; no alerts shown",
+  "audit/state_park_fees/ok_sites_2026-10-12.json (ReserveAmerica parkId 1260014, read 2026-10-12): 'Spavinaw RV Area' 25 RV (8 RV Semi Modern, 17 RV Premium; 35-40 ft, back-in), 'Spavinaw' 17 tent sites, 1 shelter; every unit 'Near Water - no'",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (RA one-night quotes Tue 6/15/2027 and Sat 6/19/2027, read 2026-10-12): RV002/RV003 RV Semi Modern $28/$30, 30 A, water; RV005/RV006 RV Premium $33/$35, 30 A, water",
+  "https://okstateparks.reserveamerica.com/camping/spavinaw-state-park/r/campsiteDetails.do?siteId=5871&contractCode=OK&parkId=1260014 (plain curl, one page each, 2026-12-04; also siteIds 5859, 5863, 5867, 5875, 5879, 5883): GIS RV005 36.38497,-95.05387; RV009 36.38433,-95.05360; RV013 36.38323,-95.05313 (30 A, water, 35 ft back-in); RV017 36.38330,-95.05185; RV021 36.38339,-95.05126; RV025 36.38282,-95.05021 ('Electricity Hookup 30/50', 40 ft); tent TT018 36.38364,-95.05281",
+  "Esri World_Imagery with those points (36.3832,-95.0517 at 220 m and 36.3832,-95.0525 at 130 m half-width, 2026-12-04): the campground's gravel loop road runs along the creek side of the whole camping area; every RV point plotted lies inside it on open mowed grass with scattered trees; beyond the road a sand/gravel strip runs 20-40 m to Spavinaw Creek, whose wetted channel at the camp is roughly 17-25 m wide; RV013, the westernmost RV point, is ~50 m from the water with the road between; stored pin 36.38339,-95.05214 is inside the RV loop",
+  "trips.campground_references(6616) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 42, "max_rig_ft": 40},
+   "source": "audit/state_park_fees/ok_sites_2026-10-12.json (RA parkId 1260014: 25 RV + 17 tent sites; RV lengths 35-40 ft), read 2026-10-12; RV025 'Max Vehicle Length 40' (RA site page, 2026-12-04)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://okstateparks.reserveamerica.com/camping/spavinaw-state-park/r/campsiteDetails.do?siteId=5883&contractCode=OK&parkId=1260014 (RV025 'Electricity Hookup 30/50', 'Water Hookup Y'), read 2026-12-04",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 28,
+    "nightly_high": 35,
+    "currency": "USD",
+    "surcharges": {"premium_site": 5, "weekend": 2},
+    "checked": "2027",
+    "note": "A night on weekdays: water and electric $28; premium water and electric $33. Saturday +$2. June 2027 nights, read 2026-10-12."
+   },
+   "source": "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (RA one-night quotes RV002, RV003, RV005, RV006 on 6/15/2027 and 6/19/2027), read 2026-10-12",
+   "method": "manual"
+  }
+ },
+ "note": "Spavinaw Area of Grand Lake State Park, on open mowed grass with scattered trees below the Spavinaw Lake spillway. The campground road runs between the sites and Spavinaw Creek, with a sand and gravel strip beyond it to the water; the creek's shallow swimming area draws families. --Claude",
+ "summary": "RA 1260014: 25 RV (8 Semi Modern + 17 Premium, 35-40 ft) + 17 tent = 42 (count 26 -> 42), 30/50 A (electric 30 -> 50), water; $28-35 (June 2027 cache; high 28 -> 35). WATERFRONT creekside -> riverview lead (loop road between every RV point and the creek, ~50 m). Phone '' -> 918-435-8066. Pin fine.",
+ "flags": [
+  "WATERFRONT LEAD creekside -> riverview (default down; stored value is --Claude, not --AWH): RA per-site GIS for RV005, RV009, RV013, RV017, RV021, RV025 (and tent TT018) all plot inside the campground's own gravel loop road, which follows the creek side of the camping area; beyond the road a 20-40 m sand/gravel strip runs to Spavinaw Creek (wetted channel ~17-25 m at the camp, so creek-sized). Under the 2026-11-01 rulings the campground's own loop road blocks on-water, so the RV sites earn a view at best: the creek is visible over open grass and the strip -> riverview (the view-only value for streams). The stored evidence ('westernmost RV pad on grassy bench with an open unused sandy apron ~30-40 m to Spavinaw Creek') omitted the road. Replacement evidence: 'RA site GIS + Esri 2026-12-04: every RV site inside the loop road; road + 20-40 m sand strip to Spavinaw Creek (~17-25 m wide); RV013 ~50 m from the water -> riverview'. Not every one of the 25 RV sites was located (6 of 25 read); none of those sit outside the road.",
+  "PHONE: empty -> 918-435-8066 (TravelOK 'Park Office').",
+  "HOOKUPS: electric 30 -> 50 (RV025 on RA: 'Electricity Hookup 30/50'; the other RV sites read are 30 A).",
+  "SITES: count 26 -> 42 (RA: 25 RV + 17 tent).",
+  "FEES: nightly_high 28 -> 35 (premium site, Saturday); tax/card-fee/parking/discount boilerplate dropped (state:OK row).",
+  "UNREAD: live RA availability/season pages (cookie-jar searches not used per the session rules); rates and counts from the 2026-10-12 caches. Stored showers (derived from note prose): TravelOK says only 'a comfort station nearby' - left alone, unverified. Season left as stored (year_round, derived)."
+ ]
+}

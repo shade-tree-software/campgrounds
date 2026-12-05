@@ -8,13 +8,13 @@ PRICE GATE (corrected 2026-12-04): reservation/booking fees are EXCLUDED; only m
 
 ## RESUME HERE
 
-Next id 15903. NEXT: p3-885.
+Next id 15903. NEXT: p3-886.
 
 **Resumed 2026-12-04 (AWH "continue with phase 7") after a pause at p3-878** (17 batches done, p3-862..878; ~141 OK entries still queued, then OK leads 1-13 in audit/verify/leads/ok_leads.txt, then AR). To restart: `SCRATCH=<scratchpad> audit/verify/kit/ok/build_batch.sh p3-879`, spawn ONE general-purpose agent with "Read and follow <scratchpad>/p3-879_agent.txt exactly..." plus the extra paragraph (own result files only; headless lock; apply.py dry run on its own; no app modules except trips.campground_references; NO git; no repo-tree writes; **if a site refuses plain curl use the headless browser under the lock - never hand-craft browser user agents in curl; keep each fetch ONE plain curl of one URL saved to a scratch file, parsed in a separate command; if the permission system refuses a command, don't route around it, report it**). Apply per batch: drops into criteria_drops.py (# Oklahoma phase 7 block) + `--apply` + mv results to applied/; `apply.py <kept> --apply`; post script via kit/post_head.py (pin/ph/web/wf + evidence appends); append waterfront_leads.md / criteria_followups.md / ok_leads.txt; commit_batch.sh.
 
 Permission-system refusals (2026-12-04): auto mode refused curl with spoofed browser UAs, a captcha-walled Firefly search, a few bundled fetch+parse pipelines and some Campspot/Okmulgee fetches; plain single curls of public pages (rec.gov API, RA) work. Entries read from 2026-10 caches instead of live are listed in criteria_followups.md (p3-876, p3-878) for a later live re-read.
 
-Open asks for AWH from this run: Lake Murray SP 673 scope (asks.md); tribal-enterprise ownership (6685 WinStar, 6672 Echota kept private); Red Barn 6747 price unread; Fort Cobb overlap 6591/6609/6618; LCRA resolved (tent only, drops stand).
+Open asks for AWH from this run: Lake Murray SP 673 scope (asks.md); tribal-enterprise ownership (6685 WinStar, 6672 Echota kept private); Red Barn 6747 price unread; Fort Cobb overlap RESOLVED p3-884 by scope (6591 Catfish+Sunset, 6609 Deer Run+Eagle's Nest, 6618 Blackjack; Tent Hill = lead 17); LCRA resolved (tent only, drops stand).
 
 **Quickest restart** (S = the session scratchpad):
 
@@ -47,3 +47,4 @@ Batches applied:
 - p3-882 (2026-12-04): 9 applied, drops 6824 Rustic RV Ranch (closed) + 6710 Route 66 Elk City (long-stay); 6619 renamed Snowdale Park (GRDA, FCFS, policy_ref none); 6754 renamed Broken Bow RV Park (Rodeway Inn) + own website; pin 6606; phones x5.
 - p3-883 (2026-12-04): 10 applied, drop 6732 Texoma Shores (price); 6647 -> not waterfront; 6640/6633 lakefront re-evidenced; 6802 relabelled duplicate of 6779; rename Click RV Park; pin 6836; phones x5; website 6695; lead 16.
 - p3-884 (2026-12-04): 11 applied, no drops; Fort Cobb scope split (6591 Catfish+Sunset, 6609 Deer Run+Eagle's Nest, Blackjack 6618); 6652/6609 -> lakeview, 6641 -> riverview; pin 6609; phones x9; websites 6719/14710/6832/6641; lead 17 (Tent Hill).
+- p3-885 (2026-12-04): 10 applied, drop 6682 Guy Sandy (indefinite closure); 6616 creekside -> riverview; 6673 -> lakeview; 6601 renamed Beavers Bend Hochatown Area; pins 6601 (2.2 km)/6572/6837/6611; phones x9; website 6837; leads 18-19 (splits).

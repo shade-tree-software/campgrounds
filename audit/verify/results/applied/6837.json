@@ -1,0 +1,49 @@
+{
+ "id": 6837,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.paulsvalley.com/booking-portal (City of Pauls Valley, plain curl 2026-12-04): 'Lakes & Camping Booking Portal ... Pauls Valley City Lake - Reserve City Lake Site'; 'Camping / RV Permits: Customers will be charged 100% of the fee at the time of reservation'; 'Check-In Time 4:00PM-8:00PM ... Arrivals after 8:00PM will not be allowed'; 'Check-Out Time 11:00AM'; cancellation 'Over 31-Days ... Full Refund minus a $5 booking fee per site, per night', '30-Days or less ... Half Refund', '10-Days or less ... No Refunds'; '$250.00 Environmental Cleanup Fee if site is damages are assessed'; city hall '(405) 238-3308'",
+  "https://www.paulsvalley.com/city-lake-reservations (plain curl 2026-12-04): embeds the city's Checkfront booking page https://pauls-valley.checkfront.com/reserve/",
+  "https://pauls-valley.checkfront.com/reserve/ (headless browser under the lock, default user agent, category 'City Lake', read 2026-12-04): 'City Lake RV Site #1' through '#22' each '$28.00 USD From'; 'City Lake Primitive Campsite' x6 at '$12.00 per night' (one SOLD OUT); 'City Lake Pavilion $25.00 per day'",
+  "https://www.travelok.com/listings/view.profile/id.5767 (plain curl 2026-12-04): 'This 750-acre lake was constructed in 1954 ... There are 22 full and partial RV hookups available with 20/30/50 amp, water, grills and tables, as well as six primitive camping areas. Facilities include restrooms, showers, dump and sewer, boat ramps, fishing docks, picnic areas, outdoor grills and a pavilion. City permits are required'; amenities 'Dump Station', 'Elec. 30 Amp', 'Elec. 50 Amp', 'Full Hookups', 'Restrooms', 'Showers', 'Water Hookup'; phones '405-207-6630', '405-238-5531'",
+  "Esri World_Imagery (34.7700,-97.2070 at 450 m and 34.7712,-97.2082 at 150 m half-width, 2026-12-04): the camping area is a set of gravel loops and open dirt pads among oak clumps on the lake's west shore, with a gravel shore road running north-south between every loop and a 20-30 m grass strip to the water (two fishing docks); individual RV hookup pads can't be told apart; stored pin 34.7688,-97.2070 sits on the shore road ~290 m south of the loops",
+  "trips.campground_references(6837) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 28, "currency": "USD", "checked": "2026", "note": "RV hookup sites $28 a night; primitive campsites $12. Paid in full when booked. City booking page, read 2026-12-04."},
+   "source": "https://pauls-valley.checkfront.com/reserve/ ('City Lake RV Site #1'-'#22' $28.00; 'City Lake Primitive Campsite' $12.00 per night), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://pauls-valley.checkfront.com/reserve/", "note": "Booked through the city's online booking page (Checkfront), paid in full. Check-in 4-8 p.m. (no arrivals after 8 p.m.), check-out 11 a.m. Cancellation more than 31 days out refunds all but a $5 booking fee per site per night; 30 days or less, half; 10 days or less, nothing."},
+   "source": "https://www.paulsvalley.com/booking-portal (camping/RV permit terms) + https://pauls-valley.checkfront.com/reserve/, read 2026-12-04",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.travelok.com/listings/view.profile/id.5767 ('22 full and partial RV hookups available with 20/30/50 amp, water'; amenity 'Full Hookups'), read 2026-12-04",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 28},
+   "source": "https://pauls-valley.checkfront.com/reserve/ (22 'City Lake RV Site' items + 6 'City Lake Primitive Campsite' items), read 2026-12-04",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true},
+   "source": "https://www.travelok.com/listings/view.profile/id.5767 ('Facilities include restrooms, showers, dump and sewer'), read 2026-12-04",
+   "method": "manual"
+  }
+ },
+ "note": "City-run campground on the west shore of Pauls Valley City Lake (750 acres): gravel loops among oak clumps, with a shore road and grass strip between the camping loops and the water, two fishing docks and boat ramps. City fishing, boating and hunting permits are sold separately. --Claude",
+ "summary": "City of Pauls Valley via its Checkfront booking page: 22 RV hookup sites $28 + 6 primitive $12 (2026-12-04); 20/30/50 A, water, full hookups; showers/restrooms/dump (TravelOK). Booking/hookups/sites/facilities/fees written. Lakeview holds (shore road between loops and water). Pin ~290 m south of the loops -> 34.7712,-97.2085. Website -> city booking portal; phone '' -> 405-207-6630.",
+ "flags": [
+  "WEBSITE: https://www.travelok.com/listings/view.profile/id.5767 (tourism listing) -> https://www.paulsvalley.com/booking-portal (City of Pauls Valley lake booking portal); booking.url carries https://pauls-valley.checkfront.com/reserve/.",
+  "PHONE: empty -> 405-207-6630 (first number on the TravelOK listing; it also gives 405-238-5531; City Hall on paulsvalley.com is 405-238-3308). Which line is the lake office was not stated.",
+  "PIN: stored 34.7688,-97.2070 sits on the shore road south of the camping area; the loops centre on ~34.7712,-97.2085 (Esri, loops visible; individual hookup pads not identifiable) - ~290 m. Elevation would need re-reading.",
+  "WATERFRONT: lakeview holds (stored --Claude). A gravel shore road runs between every camping loop and the lake, with a 20-30 m grass strip beyond it; the loops are 45-60 m from the water. Without a site map the hookup pads can't be placed, so nothing earns an on-water value. Normal-pool elevation was not found; lidar was not needed for the call.",
+  "SEASON: not stated on any city or TravelOK page - left unset. The Checkfront page showed RV sites 'AVAILABLE' when read in December.",
+  "INFO: the old --Claude note's '20/30/50-amp' and counts now live in fields; the 'six primitive areas' are the six $12 primitive campsites on the booking page."
+ ]
+}

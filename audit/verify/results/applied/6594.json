@@ -1,0 +1,56 @@
+{
+ "id": 6594,
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.travelok.com/state-parks/twin-bridges-area-at-grand-lake-state-park (plain curl 2026-12-04): 'RV sites, Lake Huts and tent sites are available for camping. Lighted boat ramps, picnic areas, multiple playgrounds ...'; 'Campsites range from RV sites, which include water, electric and dump station. The dump station is located behind the park office. Tent sites are available, both primitive and with electric. The park also offers one-room Lake Huts'; amenities 'Dump Station', 'Elec. 30 Amp', 'Elec. 50 Amp', 'Pull Thru Sites', 'Restrooms', 'Showers', 'Water Hookup'; 'Park Office: 918-325-6070'; no alerts shown",
+  "audit/state_park_fees/ok_sites_2026-10-12.json (ReserveAmerica parkId 1260017, read 2026-10-12): 117 units - RV Semi Modern: Anglers Paradise 17, Eagle Bluff 10, Echo Hollow 12 (4 pull-through), Gopher Valley 10, Squirrel Trail 1, Woody Hill 13 = 63 RV; tent: Anglers Paradise 3, Eagle Bluff 11, Gopher Valley 9, Squirrel Trail 8, Woody Hill 13 = 44; 5 huts, 5 shelters; RV lengths to 60 ft; every unit 'Near Water - no'",
+  "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (RA one-night quotes Tue 6/15/2027 and Sat 6/19/2027, read 2026-10-12): Anglers Paradise AP001/AP002 RV Semi Modern $33/$35, 50 A, water; Eagle Bluff, Echo Hollow, Gopher Valley, Squirrel Trail and Woody Hill RV Semi Modern $28/$30, 30 A, water; Lake Hut $55",
+  "https://okstateparks.reserveamerica.com/camping/twin-bridges-state-park/r/campsiteDetails.do?siteId=6068&contractCode=OK&parkId=1260017 (plain curl, one page each, 2026-12-04; also siteIds 6089, 6111, 6123, 6161): GIS AP001 36.79908,-94.75491 ('Electricity Hookup 50', water); EB001 36.80129,-94.75516; EH001 36.80248,-94.75526; GV001 36.80202,-94.75764; WH001 36.80413,-94.75826",
+  "Esri World_Imagery with those points (36.8015,-94.7565 at 350 m half-width, 2026-12-04; image at high water): the camping loops fill the wooded neck between the Neosho River (west) and Grand Lake's Spring River arm (east), with a continuous treeline on both shores; Anglers Paradise sits south of the US-60 bridge on a point; stored pin 36.80210,-94.75700 is in the Gopher Valley loop",
+  "USGS 3DEPElevation ImageServer getSamples 2026-12-04 (lidar water 743.2 ft): AP001 760.0 ft (5.1 m above the water), still 751.6 ft 80 m SSE; EH001 828.4 ft (on the bluff)",
+  "trips.campground_references(6594) = [] (2026-12-04)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 107, "max_rig_ft": 60, "pull_through": true},
+   "source": "audit/state_park_fees/ok_sites_2026-10-12.json (RA parkId 1260017: 63 RV + 44 tent sites; RV lengths to 60 ft; 4 pull-through in Echo Hollow), read 2026-10-12",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "https://okstateparks.reserveamerica.com/camping/twin-bridges-state-park/r/campsiteDetails.do?siteId=6068&contractCode=OK&parkId=1260017 (AP001 'Electricity Hookup 50', 'Water Hookup Y'), read 2026-12-04; TravelOK 'Elec. 50 Amp'",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true},
+   "source": "https://www.travelok.com/state-parks/twin-bridges-area-at-grand-lake-state-park ('The dump station is located behind the park office'; amenities 'Restrooms', 'Showers'), read 2026-12-04",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"fcfs": null},
+   "source": "audit/state_park_fees/ok_sites_2026-10-12.json (RA parkId 1260017 lists the tent sites as reservable units) + https://www.travelok.com/state-parks/twin-bridges-area-at-grand-lake-state-park (no first-come wording), read 2026-12-04; the derived 'some_sites' (tent sites first-come, from note prose) is cleared so the state:OK row's 'never' applies",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 28,
+    "nightly_high": 35,
+    "currency": "USD",
+    "surcharges": {"weekend": 2},
+    "checked": "2027",
+    "note": "A night on weekdays: water and electric $28; Anglers Paradise's 50-amp sites $33. Saturday +$2. June 2027 nights, read 2026-10-12."
+   },
+   "source": "audit/state_park_fees/ok_booking_rates_2026-10-12.jsonl (RA one-night quotes for AP001, AP002, EB001, EH001, GV001, 5T001, WH001 on 6/15/2027 and 6/19/2027), read 2026-10-12",
+   "method": "manual"
+  }
+ },
+ "note": "Twin Bridges Area of Grand Lake State Park, on the wooded neck where the Neosho and Spring rivers meet at the head of Grand Lake; Anglers Paradise sits on its own point south of the US-60 bridge. Treelines screen the water from the loops. Lighted boat ramps, playgrounds and one-room Lake Huts; bait and tackle at the gift shop. --Claude",
+ "summary": "RA 1260017: 63 RV (6 loops) + 44 tent = 107 (count 60 -> 107), 30/50 A, water, to 60 ft, pull-throughs; $28-35 (June 2027 cache); showers/restrooms/dump; fcfs some_sites cleared (tent sites reservable). Not waterfront holds. Phone '' -> 918-325-6070. Pin fine.",
+ "flags": [
+  "PHONE: empty -> 918-325-6070 (TravelOK 'Park Office').",
+  "SITES: count 60 -> 107 (RA: 63 RV + 44 tent; the stored note's '100 tent sites' is not supported - RA lists 44 tent units plus 5 Lake Huts).",
+  "BOOKING: fcfs 'some_sites' (note prose: tent sites first-come) cleared - RA sells the tent sites by reservation and TravelOK gives no first-come wording.",
+  "WATERFRONT: not waterfront holds. Anglers Paradise's AP001 is 5.1 m above the lidar water (743.2 ft) and the water is more than 80 m away; Echo Hollow sits on a bluff (EH001 828 ft); treelines line both shores. TravelOK's 'Waterfront Sites' amenity tag is park-wide and RA marks every unit 'Near Water - no'.",
+  "UNREAD: live RA availability/season pages (cookie-jar searches not used per the session rules); counts/rates from the 2026-10-12 caches, coordinates from five single RA site pages. Season left as stored (year_round, derived)."
+ ]
+}
