@@ -8,7 +8,7 @@ PRICE GATE (corrected 2026-12-04): reservation/booking fees are EXCLUDED; only m
 
 ## RESUME HERE
 
-Next id 15903. NEXT: p3-881.
+Next id 15903. NEXT: p3-882.
 
 **Resumed 2026-12-04 (AWH "continue with phase 7") after a pause at p3-878** (17 batches done, p3-862..878; ~141 OK entries still queued, then OK leads 1-13 in audit/verify/leads/ok_leads.txt, then AR). To restart: `SCRATCH=<scratchpad> audit/verify/kit/ok/build_batch.sh p3-879`, spawn ONE general-purpose agent with "Read and follow <scratchpad>/p3-879_agent.txt exactly..." plus the extra paragraph (own result files only; headless lock; apply.py dry run on its own; no app modules except trips.campground_references; NO git; no repo-tree writes; **if a site refuses plain curl use the headless browser under the lock - never hand-craft browser user agents in curl; keep each fetch ONE plain curl of one URL saved to a scratch file, parsed in a separate command; if the permission system refuses a command, don't route around it, report it**). Apply per batch: drops into criteria_drops.py (# Oklahoma phase 7 block) + `--apply` + mv results to applied/; `apply.py <kept> --apply`; post script via kit/post_head.py (pin/ph/web/wf + evidence appends); append waterfront_leads.md / criteria_followups.md / ok_leads.txt; commit_batch.sh.
 
@@ -43,3 +43,4 @@ Batches applied:
 - p3-878 (2026-12-04): 10 applied, drop 6823 Green Meadow (no presence); 6709 -> lakeview; pin 6769; phones x3; website 6770. PAUSED here by AWH.
 - p3-879 (2026-12-04): 11 applied, no drops; 6645/6639/6597 -> lakeview; 6596 lakefront held; pins 6645/6738/6610; phones x4; websites 6639/6738; rename Big Chief RV Park & Motel; lead 14.
 - p3-880 (2026-12-04): 8 applied, drops 6802 Little Elm (presence) + 14717 Lincoln + 6774 Lake Valley (long-stay, on the fence); 6600 -> lakeview; 6674/6839 re-evidenced; pins 6839 (1.3 km)/6600 (in the lake); phones x4; lead 15.
+- p3-881 (2026-12-04): 8 applied, drops 6746 Pecan Creek (workforce) + 6785 RV Station Colbert + 6727 Pine Tree (presence); 6654 -> lakefront (B36-38, D84-86); 6668 -> lakeview; pins 6676/6668; phones x5; website 6790.
