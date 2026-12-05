@@ -80,3 +80,4 @@ Batches applied:
 - OK lead 22 (2026-12-05): Beavers Bend Fern - ADD as 15925 (11 W/E 30 A sites, 2.3 km nearest / 2.5 km centroid on its own road across the river; not waterfront); 14049 rescoped to Acorn/Buckeye/Cypress/Pine Ridge (112 sites). Next id 15926.
 - Patoka recheck (IN, AWH 'Split it' 2026-12-05): Fishermen Campground ADD as 15926 (82 primitive drive-in sites, $14; lakefront on F075/F076); 792 electric campground lakefront -> lakeview, 443 sites, fees $43 base. Next id 15927.
 - OK lead 23 (2026-12-05): Sweetwater Forge Campground - ADD as 15927 (private, $40 ParkWithUs/OutReserve, 30 sites 50 A FHU, ~1/3 monthly; new, under construction; not waterfront). Next id 15928.
+- OK lead 24 (2026-12-05): Chandler RV Park, 340960 OK-66 - SKIP (presence: no website/booking, Google 4.9 from 14, RV Life unclaimed); not 15918 (3.95 km, city-run); 405-588-8748 belongs to this park, not the city park. Next id 15928.
