@@ -1924,3 +1924,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 5276 Gator Den RV Park (p3-899, 2026-12-05): stored pond, but the lake is ~12 acres (~5 ha) - lakefront by size; west-lot shore row ~33.2558,-92.6663 to 33.2585,-92.6668, pads 44.5 m vs lake 43.7 m, 8-12 m away; no site numbers published, so not upgraded (never upgrade without named sites).
 - 5174 Henderson Park (p3-899): site 36 alone passes (1.9 m, 24 m over open grass) - one site, lead only.
 - 5178 Heber Springs (p3-899): D55/D57 2.1-2.3 m above pool, 36-48 m out under trees - lead only.
+- 5136 Lake Charles SP (p3-900, 2026-12-05): park page 'many spots right on the water'; east-loop tip (36.06767,-91.14797, ~map sites 47-50) pads ~2 m up, water ~12 m off, under canopy, not tied to site numbers - site photos would settle a lakefront caveat.
+- 5176 John F. Kennedy (p3-900): B17-B20 and C11 may be riverview (B17-B20 tagged Riverfront but 5.6 m above the Little Red behind a wooded bank).
+- 5163 Indian Creek (p3-900): sites 016/017 come near the lakefront threshold - possible lakefront-with-caveat if AWH wants.

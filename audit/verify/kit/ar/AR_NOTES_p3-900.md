@@ -1,0 +1,12 @@
+# p3-900 notes
+- 5163 done: LF->lakeview (pads 3.3-6.3 m over 341.81), 33 sites 30A, $22, season 05-01..09-30, phone ''->479-656-3145
+- 5206 done: LF holds loops 1-2 (0.5-1.4 m), split cand ridge loop 1.46 km, pin -> 34.14865,-94.12097, fees 23-25, phone -> 870-286-3214
+- 5176 done: NW holds (B17-20 5.6 m over river, treed), fees 24-36, 67 sites, pin 650 m -> 35.5109,-91.9926, phone -> 501-250-0481
+- 5219 done: LF held narrowly on D 57/59 (tags were tent-only), 30A, water null, season 05-01..09-30, 58 sites
+- 5167 done: LV holds (bluff 32-35 m), 78 sites/70 units, 20-26, YR w/ A,D closed Nov-Mar, pin 330 m -> 36.3732,-92.5500
+- 5169 done: LF holds (B12/B13/E15/B10 1.6-2.4 m), 75/62 units, 24-26, season 04-01..10-31
+- 5147 done: RV holds re-measured at real loop (~60 m, 5 m up), pin 1.3 km -> 35.6275,-91.3142, fees cache 33-39.6, web -> arkansas.com explore slug jacksonport-state-park
+- 5126 done: LF holds Camp C (lidar 0.7-1.8 m), fees 26-50.4, count 76, max 50, pin ~800 m -> 34.4330,-92.9128
+- 5136 done: LV holds + LF lead (page 'right on the water'), fees 26-50.4, max 70, pin in water -> 36.0680,-91.1498
+- 15398 done: keep; gateway HSNP 4 km over $62.83; FHU 50, max 70, yr-round (Wayback); koa.com Cloudflare-walled; Google count hidden
+- 5279 done: keep; fees 42-49 operator page (+$5 person over 4, +$5 vehicle); campspot book link; RVL 4.5/82, price_level 3 now

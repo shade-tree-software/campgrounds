@@ -1,0 +1,48 @@
+{
+ "id": 15398,
+ "checked": "2026-12-06",
+ "sources": [
+  "https://koa.com/campgrounds/hot-springs-national-park/ and /reserve/ (headless browser, default user agent, 2026-12-06): Cloudflare 'Just a moment... Performing security verification' - unread live; not solved",
+  "https://web.archive.org/web/20251218082958/https://koa.com/campgrounds/hot-springs-national-park/ (Wayback capture 2025-12-18, plain curl 2026-12-06): 'Hot Springs National Park KOA Holiday', 838 McClendon Road, 1-501-624-5912; 'Open All Year'; 'Max RV Pull-Thru Length: 85 Feet'; amenities '50 Max Amp', '70' Max Length', 'Wi-Fi', 'Pool (5/29 - 10/3)' (the text above says 'open from May 1st to September 30th'), 'Propane ($)', 'Kamping Kitchen', 'Pavilion', 'Dog Park'; 'Clean restrooms and showers'; ways to stay 'RV Sites, Lodging, Tent Sites, Extended Stays'; reviews dated Nov-Dec 2025 (winter stays); entrance note: 'the right-hand turn from the Access Road (East Grand Ave) onto McClendon Road ... can cause some RVs to drag. A wide turn may help ... can use the alternate route below'",
+  "audit/koa_backlog_2026-10-19/quotes.jsonl + verdicts.json (koa.com booking form read 2026-10-19 through the one-browser driver, one night from 2027-05-18, RV, 2 adults, 23-ft motorhome): seven RV site types, all '50/30/20 Amps, Full Hookups' - Back In $62.83, Pull Thru $67.98, Back In Paw Pen $78.28, Back In Patio $78.28, Back In KOA Patio Paw Pen $83.43, Pull Thru Patio $98.88, Pull Thru KOA Patio (no price); one type answered 'Your equipment is under the 32 ft minimum length for this site'; verdict 'pass (gateway)', Good Sam false",
+  "audit/price_research/gateways.py 34.50748,-93.00661 (2026-12-06): 'Hot Springs NP (national park, 4 km)'",
+  "RV Life Algolia park index (plain curl GET 2026-12-06, objectID 227, /regions/arkansas/hot-springs/hot-springs-national-park-koa-227): star_rating 4.5 on 363 ratings, price_level 3, 72 sites, closed 0, affiliations FMCA, KOA",
+  "Google Maps (headless browser, default user agent, 2026-12-06): 'Hot Springs National Park KOA Holiday', 838 McClendon Rd, Hot Springs, AR 71901, phone +1 501-624-5912, website koa.com/campgrounds/hot-springs-national-park/, place 34.50718,-93.00647; rating and review count hidden in the limited view - unread",
+  "Esri World_Imagery (34.50748,-93.00661, 400 m half-width, 2026-12-06): the pin is inside the KOA's wooded terraced loops (pool and office at the south edge) between US-70/270 and McClendon Road; no water in frame",
+  "trips.campground_references(15398) = [] (2026-12-06)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "audit/koa_backlog_2026-10-19/quotes.jsonl (every RV site type '50/30/20 Amps, Full Hookups', koa.com read 2026-10-19); https://web.archive.org/web/20251218082958/https://koa.com/campgrounds/hot-springs-national-park/ ('50 Max Amp')",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"max_rig_ft": 70, "pull_through": true},
+   "source": "https://web.archive.org/web/20251218082958/https://koa.com/campgrounds/hot-springs-national-park/ ('70' Max Length'; 'Max RV Pull-Thru Length: 85 Feet'), read 2026-12-06; koa.com quotes 2026-10-19 (Pull Thru site types)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "wifi": true},
+   "source": "https://web.archive.org/web/20251218082958/https://koa.com/campgrounds/hot-springs-national-park/ ('Clean restrooms and showers', 'Wi-Fi'), read 2026-12-06",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://web.archive.org/web/20251218082958/https://koa.com/campgrounds/hot-springs-national-park/ ('Open All Year'; camper reviews dated November-December 2025), read 2026-12-06",
+   "method": "manual"
+  }
+ },
+ "note": "KOA Holiday in wooded terraced loops beside US-70/270 a few minutes from downtown Hot Springs, with a pool. Most sites are back-ins on the terraces; the pull-throughs are on the lower level. The right turn from the East Grand Ave access road onto McClendon Road can drag a long rear overhang; the KOA posts an alternate route. --Claude",
+ "summary": "koa.com walled (Cloudflare) live; Wayback 2025-12-18 + the 2026-10-19 booking-form capture: fees 62.83-98.88 confirmed (over US$50, passes on the Hot Springs NP gateway, 4 km); FHU 50 A; max 70 ft, pull-throughs; year-round; showers/wifi. RV Life 4.5 on 363; Google count hidden (limited view). Not waterfront confirmed; pin fine; phone confirmed. KEEP.",
+ "flags": [
+  "PRICE GATE: cheapest RV night $62.83 (Back In, full hookups, 2027-05-18, koa.com read 2026-10-19; live koa.com answered Cloudflare's challenge to the headless browser 2026-12-06, so no newer quote). Over US$50; passes on the gateway rule - gateways.py: Hot Springs NP (national park) 4 km. Good Sam false (stored discounts unchanged).",
+  "GOOGLE: listing found (open, phone 501-624-5912, koa.com website, 838 McClendon Rd) but the limited view hid the rating and review count - unread. RV Life 4.5 stars on 363 ratings (price_level 3, 72 sites) stands as support; the 2026-10-19 verdict also recorded 4.5 on 354.",
+  "LONG-STAY: KOA Holiday selling nightly RV sites through koa.com; 'Extended Stays' is one option among RV/Lodging/Tent - nightly-first, all five tests pass.",
+  "SITES: max_rig_ft 70 from the amenity line '70' Max Length'; the same page also says 'Max RV Pull-Thru Length: 85 Feet' - 70 taken as the general figure. One site type (likely the KOA Patio pull-through, unpriced) answered 'Your equipment is under the 32 ft minimum length for this site' for a 23-ft motorhome; the other six types quoted, so a 23-ft rig fits.",
+  "POOL dates conflict on the same page: 'May 1st to September 30th' in the text vs 'Pool (5/29 - 10/3)' in the amenity list - left out of the fields.",
+  "ACCESS: KOA's own page warns the right turn onto McClendon Road 'can cause some RVs to drag' and gives an alternate route - a 23-ft class-C rig with a modest overhang should be fine; kept in the note.",
+  "WATERFRONT: not waterfront confirmed (imagery: wooded loops between the highway and McClendon Road, no water). PIN fine (Google place 34.50718,-93.00647 is 35 m off).",
+  "PHONE 501-624-5912 confirmed (Google, KOA page). WEBSITE https://koa.com/campgrounds/hot-springs-national-park/ unchanged (Google's link)."
+ ]
+}
