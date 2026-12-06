@@ -1,0 +1,14 @@
+# AR_NOTES p3-907 (2026-12-06)
+- 5155 done: $17-26, 184 sites, YR (winter loop 060-075/091-125), lakefront holds (018/020/046/048/024 1.3-1.8 m), pin -> 36.2831,-94.0262 (273 m)
+- 5207 done: $18, 12 sites, YR, riverfront->riverview (3.1-3.7 m bank), phone -> 870-286-3214, pin -> 34.1408,-94.0924 (789 m)
+- 5185 done: $20, 68 sites, Mar1-Nov30, lakefront->lakeview (7.2 m+), pin -> 34.2279,-93.1167, split question (1.19 km, lean no)
+- 5293 done: DROP CANDIDATE reviews (RV Life 3.84/5 on 31, Google 3.9); lakefront holds; phone ''->501-767-4400; rates 2019
+- 5266 done: $50 confirmed (at the line; HSNP 31 km), long-term adults section caveat, Google 4.3, RV Life 178/4.15, pin -> 34.4802,-92.7183
+- 5193 done: $20-22, 105 sites, YR (Weston Point winter), lakefront holds, OHV cycle trail caveat (flag)
+- 5137 done: $42-50.40 confirmed, 78 sites (70 FHU), YR, not wf, website -> arkansas.com/.../lake-chicot-state-park
+- 5152 done: $26-31.20, 7 sites (5 RV), YR, lakeview holds (agency wording; sites 6/7 by ramp = lead), website -> arkansas.com
+- 5150 done: $26-39.60, 29 sites, YR, not wf confirmed, website -> arkansas.com
+- 5294 done: $32-45, 33 sites, Bookmysites, not wf, Google 4.2/RV Life 47 4.17, 24/33 occupied tonight (share unmeasured)
+- 5158 done: $17-26, 48 sites (68->48), YR (01-34), lakefront->lakeview (3.2-5.4 m steep), pin -> 36.4125,-93.8951 (425 m, wrong peninsula), split question 35-48 (1.61 km)
+- ALL 11 done; apply.py dry run: 11 ready, 0 '!!'. No browser left running.
+- Unread: SWL Beaver pages (403); reserve.arkansasstateparks.com live (cache 2026-10-12 used); Google review counts (limited view); Leisure Landing future-night occupancy (date picker failed).
