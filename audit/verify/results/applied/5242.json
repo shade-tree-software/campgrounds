@@ -1,0 +1,55 @@
+{
+ "id": 5242,
+ "checked": "2026-12-06",
+ "sources": [
+  "https://www.fs.usda.gov/r08/ozark-stfrancis/recreation/cove-lake-recreation-area (plain curl 2026-12-06, last updated July 6, 2026): 'Site Open'; 'A 160-acre mountain lake near Magazine Mountain ... Camp trailers allowed but no special facilities are available. Boat launching ramp. 36 family campsite units. 24 family picnic units. Bathhouse. Pavilion w/electricity'; Seasons of Use 'Year-round'; 'Campground, boat ramp, cabins, pavillion open year-round. Beach area open April to Labor Day'; 'Single Site: $15 per night'; 'Campground $15/site/day'; Mt. Magazine Ranger District (479) 963-3076; Lat/Long 35.22317,-93.62152; 'Negotiable by camping trailers'; Restrooms 'Flush toilet(s), vault toilet(s) in CG'; 'Potable water is available at this site'; forest alerts list nothing for Cove Lake",
+  "https://www.recreation.gov/api/camps/campgrounds/233834 (plain curl 2026-12-06): 'COVE LAKE RECREATION AREA', phone 479-963-6421, point 35.22444,-93.6225, not deactivated; 'The campground offers multiple single-family sites for tent or RV camping ... Accessible flush toilets, hot showers and drinking water are also provided'; notices 'Hookups are not available', 'First-come, first-served sites may be available', 'Off-road vehicles are prohibited in the campground'; amenities incl. Showers, Drinking Water, Boat Ramp, Swimming (no dump station listed); rule reservationCutOff 4",
+  "https://www.recreation.gov/api/camps/campgrounds/233834/rates (plain curl 2026-12-06): Peak Season 01-01..12-31 for 2024-2028: STANDARD NONELECTRIC $15; pavilion $35",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233834 (plain curl 2026-12-06): 36 STANDARD NONELECTRIC overnight sites (RV/Tent/Trailer), all back-in, Max Vehicle Length 30-68 ft; sites 001-020 reservable, 021-036 not reservable (first-come); only the Pavilion is tagged 'Lakefront'",
+  "https://www.recreation.gov/api/camps/availability/campground/233834/month (plain curl 2026-12-06): December 2026, January 2027 and March 2027 - sites 001-020 Available, 021-036 'Not Reservable' (no Closed nights)",
+  "Esri World_Imagery with the rec.gov site points (660 m frame, 2026-12-06): loops A (001-018) and B (019-036) on two wooded points on the south shore, continuous canopy; site centroid 35.22453,-93.62294",
+  "USGS 3DEPElevation getSamples (lidar transects from the shore-side site points, 2026-12-06; lidar water 303.21 m): 030 306.7 m, water at ~20 m (3.5 m up, ~35% bank); 029 308.4, water at ~15 m (5.2 m up); 008 308.5, water ~40 m (5.3 m up); 007 308.2, water ~65 m; 010 311.2, water ~65 m; 024 313.5 and 026 313.3, water at 25-35 m (10 m up)",
+  "trips.campground_references(5242) = [] (2026-12-06)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "checked": "2027"},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233834/rates (2026-2028: STANDARD NONELECTRIC $15) and the FS page ('Single Site: $15 per night'), read 2026-12-06",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233834 (notice 'Hookups are not available'; catalog: all 36 STANDARD NONELECTRIC), read 2026-12-06",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 36, "max_rig_ft": 68, "pull_through": false},
+   "source": "FS page ('36 family campsite units') and recreation.gov catalog 233834 (36 back-in sites, Max Vehicle Length 30-68 ft), read 2026-12-06",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": null},
+   "source": "recreation.gov 233834 ('Accessible flush toilets, hot showers and drinking water') and FS page ('Flush toilet(s), vault toilet(s) in CG', 'Bathhouse'), read 2026-12-06; neither page lists a dump station - the note-derived dump is cleared",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "FS page ('Seasons of Use: Year-round'; 'Campground, boat ramp, cabins, pavillion open year-round. Beach area open April to Labor Day') and the rec.gov calendar (December-March sites open), read 2026-12-06",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "fcfs": "some_sites", "note": "Sites 001-020 are reservable; sites 021-036 are first-come, first-served."},
+   "source": "recreation.gov catalog and calendar 233834 (001-020 reservable, 021-036 'Not Reservable'; notice 'First-come, first-served sites may be available'), read 2026-12-06",
+   "method": "manual"
+  }
+ },
+ "note": "Ozark NF (Mount Magazine Ranger District) campground on two wooded points on the south shore of 160-acre Cove Lake, at the foot of Mount Magazine south of Paris. Group pavilion with electricity, swim beach (April to Labor Day), boat ramp; concession boat rentals, cabins and mini golf in summer. --Claude",
+ "summary": "FS page + rec.gov: $15 confirmed (2026-2028); 36 sites, no hookups, max 68 ft; year-round; 001-020 reservable, 021-036 first-come (fcfs some_sites); flush toilets + showers; dump cleared (no page lists one). Not waterfront holds (shore sites 3.5-10 m above the lake under canopy); lakeview lead on 029/030. Pin ~200 m from the site centroid - fine.",
+ "flags": [
+  "WATERFRONT: not waterfront holds. Lidar from the rec.gov site points (lidar water 303.21 m on this small spillway lake): 030 3.5 m above the water ~20 m off down a ~35% bank, 029 5.2 m up at ~15 m, 008 5.3 m up at ~40 m, 024/026 ~10 m up, all under continuous oak/pine canopy - fails the kayak test. LEAD: 029/030 (first-come B-loop sites on the point) may have a filtered lake view - lakeview not proposed without site photos. The stored evidence (only the pavilion tagged Lakefront) still holds.",
+  "PHONE: stored 479-963-3076 is the Mt. Magazine Ranger District office (FS page); recreation.gov lists 479-963-6421 for the facility. Kept the district number; give 479-963-6421 if AWH prefers the facility line.",
+  "DUMP: the stored dump=true came from note prose; neither the FS page nor rec.gov lists a dump station - cleared.",
+  "PIN 35.2232,-93.6215 sits in the B loop by the FS page's point (35.22317,-93.62152), ~200 m from the centroid of all 36 sites (35.22453,-93.62294) - fine. Loop centroids: A 35.22562,-93.62439; B 35.22344,-93.62149.",
+  "WEBSITES confirmed (FS page live, 'Site Open'; rec.gov 233834 active)."
+ ]
+}

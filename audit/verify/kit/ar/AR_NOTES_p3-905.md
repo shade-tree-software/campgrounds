@@ -1,0 +1,12 @@
+# p3-905 notes
+- 5320 done: OHV DROP CANDIDATE (own 800-acre ORV park, $25/day riding fees; K River counter-case); $49/4 ppl confirmed; count 47 cleared; NW holds
+- 5268 done: DROP CANDIDATE presence/test 2 (no site, unclaimed RoverPass, full long-stay lot); derived cleared; phone ''->501-944-1927
+- 5230 done: $24-26, 33 sites, 50A, Mar1-Oct31 calendar, NW holds (pads 7.5-8 m up), RV lead A3-A7
+- 5345 done: LF->LV (front row ~6 m above Lake Chicot, 60-70 m), no county page, derived cleared, presence thin (Google+camper $25 5/26)
+- 5177 done: fees 18-29, 106 sites (146 incl mgmt), winter B+D01-13, NW holds, pin 410 m -> 35.5324,-92.3800
+- 5292 done: $60 daily (GS $55) Newbook, gateway Hot Springs NP 16 km passes, count cleared, pin 265 m -> 34.5423,-92.8790
+- 5242 done: $15, 36 sites (001-020 res, 021-036 FCFS), YR, dump cleared, NW holds, LV lead 029/030; phone note
+- 5338 done: website hijacked (spam since 2026-07) -> remove; YR/FHU/PT from 2026 captures; presence = Google only; pin 195 m
+- 5258 done: $35-40 confirmed, monthly by application, 8 nightly-only PT of ~49 -> caveat; count cleared; phone ''->479-632-0829
+- 5172 done: LF->LV (pads 6.2-8 m above 556.61 summer pool, road), fees 22-26, 69 sites, Apr1-Oct30
+- 5149 done: 26 sites/30A/water/60ft, fees stand (cache), pin 585 m -> 36.0427,-90.6620, website -> arkansas.com explore
