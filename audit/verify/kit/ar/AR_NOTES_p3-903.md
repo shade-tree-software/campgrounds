@@ -1,0 +1,13 @@
+# p3-903 notes
+- 5352 done: LF->riverview (Ark R Pool 4, not Lake Saracen; pads 5-6 m up, 47-57 m), $35 reported 5/26, FCFS, no sewer, presence thin (no city page)
+- 5330 done: $45 confirmed, long-term caveat, count/len cleared, Google unread
+- 5304 done: $50 Bonfire (Dec26/Jun27), 64 sites, ATV caveat, pond lead 71-75
+- 5288 done: $50+$3 Campspot fee confirmed (operator page says from $55), 35 FHU, G 4.8 (346), link /book/shadyoaks-ar
+- 5235 done: RF->riverview (pads 7-9 m over 338-ft pool), $22, 23 sites, phone ''->479-968-5008
+- 14661 done: no site; phone confirmed; count cleared; long-stay unknown
+- 5214 done: RV holds (pads ~54 m, ~1 m over 400-ft pool), $30, 9 FHU, winter 56-night rule, lead re bank sites
+- 5334 done: $45 (engine 45.36), PWU engine, sites cleared
+- 5286 done: DROP CANDIDATE presence (parked domain, ~3 Google reviews, no rate), pin shows no park
+- 5227 done: RF->riverview (pads 2.6-3.5 m up Pool 5), $26, 45 sites, min 2/3, phone ''->870-534-0451
+- 5225 done: fees 24-26, 47 sites, fcfs never, phone ->501-759-2005, NW holds, RV lead loop A
+- apply.py dry run: 11 results ready, 9 note rewrites, no !!

@@ -1,0 +1,55 @@
+{
+ "id": 5225,
+ "checked": "2026-12-06",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232721 (plain curl 2026-12-06): facility 'TOAD SUCK', phone 501-759-2005, point 35.0738889,-92.5447222, not deactivated, '93 Park Road, Bigelow'; 'Toad Suck provides 48 sites with electric and water hookups, plus five group picnic shelters. Additional amenities include hot showers, multiple playgrounds and a boat ramp'; 'situated on the Arkansas River'; notices 'ALL Campsites require a reservation prior to being occupied. There are no first come, first serve or walk-up sites available.', 'High water levels or storm damage may cause park closures'; rules maxStay 14 'Rolling 30 Days', weekend/holiday minimums 0",
+  "https://www.recreation.gov/api/camps/campgrounds/232721/rates (plain curl 2026-12-06): Peak Season 01-01..12-31 for 2026, 2027 and 2028: STANDARD ELECTRIC $26; a second STANDARD ELECTRIC template $24 (used by every loop-D site per /campsites fee_templates); group shelter $75",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232721 (plain curl 2026-12-06): 47 overnight electric sites (A01-A15, B01-B08, C01-C10, D01-D15 less D05 = 47 incl. one RV ELECTRIC) + 5 day-use shelters; Electricity 50 A at 33 sites, 30 A at 14 (all of loop D); Water Y at every overnight site; Max Vehicle Length 30-85 ft; RV permitted at every overnight site",
+  "https://www.recreation.gov/api/camps/campgrounds/232721/campsites (plain curl 2026-12-06): per-site points, centroid 35.07699,-92.5448; no proximity_water tags",
+  "https://www.recreation.gov/api/camps/availability/campground/232721/month (plain curl 2026-12-06): January 2027 loop A 'Closed' every night; loops B, C, D Available",
+  "Esri World_Imagery with the site points (35.0770,-92.5448, 400 m half-width, 2026-12-06): loop A sits on the Arkansas River ABOVE Toad Suck Lock and Dam (Pool 8), its east row A01-A08 ~25-33 m from the water behind a continuous strip of bank trees; loops B, C and D lie below the dam behind two tailwater ponds and a vegetated berm, ~60-150 m from the river; the stored pin is in loop B (~70 m from the centroid)",
+  "USGS 3DEPElevation getSamples (1-m lidar, 3-m transects due E from loop A, 2026-12-06; lidar water 80.37 m = 263.7 ft, Pool 8 above Toad Suck L&D): A01 84.92 ... 84.06 83.31 82.39 80.93 80.37 (water ~33 m, pad 4.6 m up); A03 84.50 ... 83.67 82.05 80.77 80.37; A05 84.70 ... 84.13 82.65 80.43 80.37; A07 84.55 ... 83.04 81.73 80.71 80.37 (water ~30-33 m, pads 4.2-4.6 m up)",
+  "trips.campground_references(5225) = [] (2026-12-06)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 24, "nightly_high": 26, "currency": "USD", "checked": "2027", "note": "Loop D (30-amp sites) $24; loops A, B and C $26."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232721/rates (2026-2028 Peak Season: STANDARD ELECTRIC $26 and a $24 template) and /campsites (every loop-D site uses the $24 template), read 2026-12-06",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "recreation.gov campsite catalog 232721 (Electricity 50 A at 33 sites, 30 A at 14; Water Y at every overnight site), read 2026-12-06",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 47, "max_rig_ft": 85},
+   "source": "recreation.gov campsite catalog 232721 (47 overnight electric sites; Max Vehicle Length 30-85 ft), read 2026-12-06",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232721 ('hot showers, multiple playgrounds and a boat ramp'), read 2026-12-06",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true, "note": "Loop A, above the dam, closes in winter (Closed every night in January 2027); loops B, C and D stay open."},
+   "source": "recreation.gov availability calendar 232721 (January 2027: A Closed, B/C/D Available) and rates (season 01-01..12-31), read 2026-12-06",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "fcfs": "never", "max_stay_nights": 14, "note": "Every site must be reserved before it is occupied; no walk-ups. No more than 14 nights in any 30."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232721 (notice 'ALL Campsites require a reservation prior to being occupied. There are no first come, first serve or walk-up sites available.'; rules maxStay 14 'Rolling 30 Days'), read 2026-12-06",
+   "method": "manual"
+  }
+ },
+ "note": "USACE (Little Rock District) campground at Toad Suck Lock and Dam on the Arkansas River near Conway/Bigelow. Loop A sits above the dam along a tree-lined bank; loops B, C and D are below it, behind two tailwater ponds. Five group shelters, playgrounds and a boat ramp; high water can close the park. --Claude",
+ "summary": "rec.gov record/rates/catalog/calendar: $26 (A/B/C) and $24 (loop D) -> fees 24-26; 47 overnight sites (stored 48), 50 A (30 A in D), water at all, max 85 ft; showers; year-round with loop A closed in winter; reservation-only (fcfs never), 14 in 30. Phone 501-340-1004 -> 501-759-2005 (rec.gov). Not waterfront holds; riverview LEAD on loop A's east row. Pin fine.",
+ "flags": [
+  "PHONE 501-340-1004 -> 501-759-2005 (rec.gov facility phone for Toad Suck).",
+  "WATERFRONT: not waterfront holds for the stored reading (loops B, C, D below the dam behind the tailwater ponds and a berm). LEAD: loop A, above the dam on Pool 8, was not covered by the stored evidence - its east row A01-A08 is ~30-33 m from the river behind a continuous strip of bank trees, pads 4.2-4.6 m above the water (lidar 80.37 m). That is never on-water (kayak test), but could be a riverview through the trees for A01-A08 if rec.gov site photos show the river; not checked, so no change proposed. Unsure stays down.",
+  "FEES: the stored $26 is the A/B/C rate; all 14 bookable loop-D sites (30 A, 50-75 ft; D05 is in the site list but not the catalog) are $24 - written as nightly_low.",
+  "SEASON: year_round confirmed with a note that loop A closes in winter (January 2027 calendar).",
+  "BOOKING: rec.gov notice says every site must be reserved - fcfs 'never' written."
+ ]
+}
