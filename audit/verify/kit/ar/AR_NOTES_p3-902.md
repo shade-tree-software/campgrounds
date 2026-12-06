@@ -1,0 +1,12 @@
+- 5180 done: LF->lakeview (pads 3.8-8.5 m over 140.5 m pool), fees 18-29, 96 sites sold (B/C MANAGEMENT), season 03-15..10-31
+- 5233 done: $26 YR, 41 sites (2 FCFS), NW holds (pads 15 m up, below dam), pin 480 m -> 35.2439,-93.1596
+- 5310 done: $29-33 (+$5 pp >4), 73 sites max 63, ResNexus, phone ''->870-200-9090, G 4.7, monthly/crew side noted
+- 5318 done: $50/2p confirmed (Branson 28 km), 43 FHU 30/50, YR, Firefly, G 4.7
+- 5228 done: RV holds on C-01..03 (3.2-4.2 m up), fees 22-26, 31 sites, phone ''->870-548-2291
+- 5211 done: LF->lakeview (pads 9-12 m up), fees 14-25, 37 sites (26 RV + 11 tent), season 03-01..12-01, phone ->870-642-6111
+- 5168 done: RV holds (4-7.5 m up), fees 24-26, 68 sites, YR, NAME -> Dam Quarry, phone ''->870-499-7216
+- 5140 done: fees 26-39.6 confirmed (cache), 41 sites (35 RV), dump, web->arkansas.com slug
+- 5226 done: RF->riverview (C pads 3.9-4.4 m up), $26, 24 sites, YR (C closed Dec-Feb), phone ''->870-479-3292
+- 5299 done: $49 (Campspot 3% fee + booking fee excluded) - 99, 2-night min, 66 RV, RF->riverview, G 4.6
+- 5171 done: LF holds on 042/044/049 (2.3-2.8 m), fees 22-26, 96 sites, season 04-01..10-31
+- apply.py dry run: 11 results ready, 11 note rewrites, no !!

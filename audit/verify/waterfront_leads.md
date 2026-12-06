@@ -1927,3 +1927,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 5136 Lake Charles SP (p3-900, 2026-12-05): park page 'many spots right on the water'; east-loop tip (36.06767,-91.14797, ~map sites 47-50) pads ~2 m up, water ~12 m off, under canopy, not tied to site numbers - site photos would settle a lakefront caveat.
 - 5176 John F. Kennedy (p3-900): B17-B20 and C11 may be riverview (B17-B20 tagged Riverfront but 5.6 m above the Little Red behind a wooded bank).
 - 5163 Indian Creek (p3-900): sites 016/017 come near the lakefront threshold - possible lakefront-with-caveat if AWH wants.
+- 5233 Old Post Road (p3-902): row B20-B38 possible riverview (pads ~15 m above the river elsewhere).
