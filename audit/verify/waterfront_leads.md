@@ -1934,3 +1934,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 5328 Beaver Lake RV Resort (p3-904): operator claims '44 lakefront acres' and a private cove - re-audit per the contrary-claims rule.
 - 5230 Cherokee Park (Arkansas River, p3-905): A3-A7 7.5-8 m above the river, 27-36 m down a ~40% bank - possible riverview with site photos.
 - 5242 Cove Lake (p3-905): sites 029/030 may have a filtered lake view (030 is 3.5 m up at ~20 m under canopy).
+- 5186 Edgewood (p3-906): site 29 alone 2.2 m above pool at 24 m - a single-site lakefront caveat if AWH wants one.

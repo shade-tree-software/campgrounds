@@ -1,0 +1,87 @@
+{
+ "id": 5215,
+ "checked": "2026-12-06",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233473 (plain curl 2026-12-06): 'Crystal Springs (AR)', facility_phone 501-991-3390, point 34.542507,-93.354369, not deactivated, 1330 N. Crystal Springs Rd, Royal; 'This location is unstaffed. To speak with our main office for general information, please call: (501) 767-2101'; 'The campground consists of 63 sites with electric and water hookups. There is also a reservable group campsite that includes electrical and water hookups ... a dump station, fish cleaning station, hot showers, boat ramp, playground and a swim beach'; notices: self check-in cards at the entrance, check-out 4 pm / in 6 pm, no off-road vehicles; rules minWeekendStay 2 'soft', minHolidayWeekendStay 3, maxStay 14 'Rolling 30 Days' (2026-04-17..09-30), maxConsecutiveStay 56 (2025-10-01..2026-04-16)",
+  "https://www.recreation.gov/api/camps/campgrounds/233473/rates (plain curl 2026-12-06): Non-Peak (Jan-Apr, Oct-Dec) and Peak (May-Sep) 2026-2028 alike: STANDARD ELECTRIC $24, a 'STANDARD ELECTRICu30...' variant $30, TENT ONLY NONELECTRIC $14, group $80, shelter $50",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233473 (plain curl 2026-12-06): 64 sites - 59 STANDARD ELECTRIC (RV/Tent/Trailer; 52 back-in, 7 pull-through; RV max length 30-60 ft by site; Max Vehicle Length field 0/2/20 = placeholder), 4 TENT ONLY ELECTRIC (13 and 18 tagged Lakefront), 1 GROUP STANDARD ELECTRIC; electric 50 A at 57, 30 A at 5; water hookup Y at 61",
+  "https://www.recreation.gov/api/camps/campgrounds/233473/campsites (plain curl 2026-12-06): per-site points; RV-type centroid 34.5434,-93.3540",
+  "https://www.recreation.gov/api/camps/availability/campground/233473/month?start_date=2027-01-01 (plain curl 2026-12-06): all 64 sites loaded for January 2027 (1920 Available, 64 Reserved)",
+  "https://cwms-data.usace.army.mil/cwms-data/levels?office=MVK&level-id-mask=Blakely* (plain curl 2026-12-06): Blakely (Lake Ouachita) Top of Conservation 176.174 m (578 ft), Top of Power 176.205 m, Top of Flood 180.442 m",
+  "USGS 3DEPElevation ImageServer getSamples (1-m lidar; 16 bearings x 4-m steps from each rec.gov site point, 2026-12-06; lidar water 173.64 m = winter drawdown): C loop 48 177.20 m (pool line 16 m NW), 47 177.42 m (16 m N), 52 177.69 m (16 m NNE), 53 178.34 m (24 m N); C-east 40-46 178.4-179.6 m (16-28 m); B peninsula 24-34 179.3-180.3 m (20-36 m); A peninsula 13-17 179.5-179.9 m (16-28 m)",
+  "Esri World_Imagery with the rec.gov site points (420 m and 120 m frames, leaf-off, 2026-12-06): loops on three peninsulas of a Lake Ouachita arm; C-loop sites 47, 48, 52, 53 at the head of a cove on open gravel/dirt with scattered trees and a small shore structure, the water ~10-20 m off; B loop (23-37) on an open-wooded peninsula tip; A loop (03-22) down the east peninsula",
+  "trips.campground_references(5215) = [] (2026-12-06)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 24,
+    "nightly_high": 24,
+    "currency": "USD",
+    "checked": "2027"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233473/rates (Peak and Non-Peak 2026-2028: STANDARD ELECTRIC $24), read 2026-12-06",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233473 ('63 sites with electric and water hookups') and the catalog (50 A at 57 sites, water hookup at 61), read 2026-12-06",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 64,
+    "max_rig_ft": 60,
+    "pull_through": true
+   },
+   "source": "rec.gov catalog 233473 (59 standard electric + 4 tent-only electric + 1 group; RV max length 30-60 ft by site, site 56 60 ft; 7 pull-through), read 2026-12-06",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "dump": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233473 ('a dump station, fish cleaning station, hot showers'; amenity 'Dump Station'), read 2026-12-06",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "recreation.gov 233473 rate table (Non-Peak Jan-Apr and Oct-Dec, Peak May-Sep, 2026-2028) and availability calendar (all 64 sites loaded for January 2027), read 2026-12-06",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "min_stay": [
+     {
+      "nights": 2,
+      "applies": "weekend"
+     },
+     {
+      "nights": 3,
+      "applies": "holiday"
+     }
+    ],
+    "max_stay_nights": 14,
+    "note": "The weekend 2-night minimum is a soft rule on recreation.gov and may be relaxed for a same-day booking. 14 nights in any 30 from mid-April through September; longer off-season stays (up to 56 consecutive nights) have been allowed. Unstaffed: campers fill in a self check-in card at the entrance."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233473 (rules minWeekendStay 2 'soft', minHolidayWeekendStay 3, maxStay 14 'Rolling 30 Days' 2026-04-17..09-30, maxConsecutiveStay 56 2025-10-01..2026-04-16; self check-in notice), read 2026-12-06",
+   "method": "manual"
+  }
+ },
+ "note": "USACE (Vicksburg District) campground on three wooded peninsulas of Lake Ouachita near Royal, with a marina nearby, swim beach, boat ramp, fish cleaning station and playground. C-loop sites 47, 48 and 52 sit at the head of a cove close to the water; most other shore sites look over the lake from banks 3-4 m above the normal pool. --Claude",
+ "summary": "rec.gov record/rates/catalog/calendar: $24 confirmed (2026-2028); 64 sites (59 RV electric + 4 tent + group), 50 A + water, RV 30-60 ft, 7 pull-through; year-round (January loaded); soft weekend 2 / holiday 3 / 14-night summer max; showers + dump. Lakefront HOLDS on C-loop 47/48/52 (1.0-1.5 m above the 578-ft pool, ~16 m, open ground). Phone 501-767-2101 -> 501-991-3390 (rec.gov facility). Pin fine.",
+ "flags": [
+  "WATERFRONT (lakefront holds, on named sites): judged against Lake Ouachita's 578-ft top of conservation, 176.17 m (CWMS Blakely). 1-m lidar puts C-loop sites 48 (34.54354,-93.35581) at 177.20 m, 47 (34.54369,-93.35567) at 177.42 m and 52 (34.54354,-93.35617) at 177.69 m - 1.0-1.5 m above full pool - with the pool line ~16 m off over open gravel/dirt with scattered trees at the head of a cove (leaf-off Esri). All three are ordinary reservable standard-electric sites (RV 35, 35, 45 ft) sold by the night. Site 53 is 2.2 m up at 24 m. Elsewhere the shore pads sit 2.3-4.1 m above the pool at 16-36 m (C-east 40-46, B peninsula 24-34, A peninsula 13-17) - views. The stored evidence ('RV pads ring peninsula with open apron ... many at waterline') measured no heights. Replacement evidence: 'C-loop 47/48/52 pads 1.0-1.5 m above the 578-ft (176.17 m) pool, pool line ~16 m over open ground (3DEP + rec.gov points + Esri 2026-12-06) -> lakefront on those sites; other shore rows 2.3-4.1 m up = view'. rec.gov's only Lakefront tags are on tent-only sites 13 and 18.",
+  "PHONE: 501-767-2101 -> 501-991-3390 (rec.gov facility phone; the record gives (501) 767-2101 as the lake's main office for general information).",
+  "FEES: a 'STANDARD ELECTRICu30' rate variant at $30 sits in every rec.gov season beside the $24 standard rate; the catalog types every RV site plainly STANDARD ELECTRIC, so the high stays $24 (which sites, if any, price at $30 could not be told).",
+  "SITES: the catalog's 'Max Vehicle Length' field (0/2/20 ft) is a placeholder - the per-equipment RV/Trailer lengths run 30-60 ft. max_rig_ft 60, count 64 (59 RV electric + 4 tent-only electric + 1 group).",
+  "PIN 34.5436,-93.3540 is ~25 m from the RV-site centroid (34.5434,-93.3540) - fine. WEBSITE https://www.recreation.gov/camping/campgrounds/233473 confirmed; mvk.usace.army.mil answered 403 to plain curl (unread)."
+ ]
+}

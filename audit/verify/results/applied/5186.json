@@ -1,0 +1,90 @@
+{
+ "id": 5186,
+ "checked": "2026-12-06",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233494 (plain curl 2026-12-06): 'EDGEWOOD', facility_phone 870-246-5501, point 34.25556,-93.185, not deactivated, 729 Channel Road, Arkadelphia; 'The campground provides 49 reservable campsites with electric hookups. Other amenities include flush toilets, heated showers, drinking water, swimming beach, playground and dump station'; notices: 'During the Non-Peak season certain campsites and loops will be closed. Reservations longer than 14 days will require an approved extension'; 14-days-in-30 project rule; amenities incl. Water Hookups, 'Waterfront Sites'; rules minWeekendStay 2 ('Ignore Holidays', not soft), minHolidayWeekendStay 3, maxStay 14 'Rolling 30 Days' 2027-04-17..09-30, maxConsecutiveStay 56 2026-10-01..2027-04-17",
+  "https://www.recreation.gov/api/camps/campgrounds/233494/rates (plain curl 2026-12-06): Non-Peak 03-01..04-30 and Peak 05-01..09-29 for 2026-2028: RV ELECTRIC, STANDARD ELECTRIC and TENT ONLY ELECTRIC $24; a 'STANDARD ELECTRICu22' variant $48 (the double site); no rate periods October-February",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233494 (plain curl 2026-12-06): 50 sites - 37 STANDARD ELECTRIC (36 reservable + site 01 not reservable), 9 RV ELECTRIC, 4 TENT ONLY ELECTRIC (21-24); RV/Trailer lengths 28-60 ft (double 46/47 84 ft); 06 and 07 pull-through, 03/08/30/32 parallel; 50 A at 44, 30 A at the tent sites; Water Hookup Yes at all 50; no Proximity to Water tags",
+  "https://www.recreation.gov/api/camps/campgrounds/233494/campsites (plain curl 2026-12-06): per-site points; RV-type centroid 34.25097,-93.18213",
+  "https://www.recreation.gov/api/camps/availability/campground/233494/month (plain curl 2026-12-06): October 2026 and January 2027 no inventory; March 2027 open from 03-01 (1352 Available, 167 Reserved); September 2026 nights sold through 09-29",
+  "https://cwms-data.usace.army.mil/cwms-data/levels?office=MVK&level-id-mask=DeGray* (plain curl 2026-12-06): DeGray Lake Top of Conservation = Top of Power 124.358 m (408 ft)",
+  "USGS 3DEPElevation ImageServer getSamples (1-m lidar, 16 bearings x 4-m steps from each rec.gov site point, 2026-12-06; lidar water 123.01 m): 29 126.57 m, pool line 24 m E; 25 128.02 m, 36 m S; 28 128.26 m, 48 m; 32 129.25 m, 48 m; 42 128.32 m, 56 m; 41 132.02 m, 76 m; 06 137.5 m, 68 m",
+  "Esri World_Imagery with the rec.gov site points (330 m and 150 m frames, 2026-12-06, drawn-down lake): loops on a pine-wooded peninsula 70 m+ back from the main lake to the north; south-cove sites 20/25/26/28 behind the buoyed swim beach; RV ELECTRIC site 29 alone ~25 m from the east cove through scattered pines",
+  "trips.campground_references(5186) = [] (2026-12-06)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 24,
+    "nightly_high": 24,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "$24 a night at every single site; the double site 46/47 is $48."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233494/rates (Non-Peak and Peak 2026-2028: RV ELECTRIC / STANDARD ELECTRIC $24, the u22 double variant $48), read 2026-12-06",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true
+   },
+   "source": "rec.gov catalog 233494 (Electricity Hookup 50 at 44 sites; Water Hookup Yes at all 50) and amenity 'Water Hookups', read 2026-12-06",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 50,
+    "max_rig_ft": 60,
+    "pull_through": true
+   },
+   "source": "rec.gov catalog 233494 (50 sites: 46 RV/standard electric + 4 tent-only; RV lengths 28-60 ft, the double 46/47 84 ft; sites 06 and 07 pull-through), read 2026-12-06",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "showers": true,
+    "potable_water": true,
+    "dump": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233494 ('flush toilets, heated showers, drinking water, swimming beach, playground and dump station'), read 2026-12-06",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "opens": "03-01",
+    "closes": "09-29"
+   },
+   "source": "recreation.gov 233494 rate seasons (Non-Peak 03-01..04-30, Peak 05-01..09-29, 2026-2028) and availability calendar (nights sold through 2026-09-29; no inventory October 2026 or January 2027; open from 2027-03-01), read 2026-12-06",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "min_stay": [
+     {
+      "nights": 2,
+      "applies": "weekend"
+     },
+     {
+      "nights": 3,
+      "applies": "holiday"
+     }
+    ],
+    "max_stay_nights": 14,
+    "note": "Stays over 14 nights need an approved extension from a ranger; some sites and loops close in the March-April non-peak season."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233494 (rules minWeekendStay 2, minHolidayWeekendStay 3, maxStay 14 'Rolling 30 Days'; notices on non-peak closures and extensions), read 2026-12-06",
+   "method": "manual"
+  }
+ },
+ "note": "USACE (Vicksburg District) campground on a pine-wooded peninsula of DeGray Lake north of Arkadelphia, with a sandy swim beach, boat ramp and playground. The lake shows through the pines from the south-cove sites near the beach and from site 29 by the east cove. --Claude",
+ "summary": "rec.gov record/rates/catalog/calendar: $24 confirmed (2026-2028; double $48); 50 sites (46 RV electric 50 A + water, 4 tent), 28-60 ft, 2 pull-through; season Mar 1-Sep 29 (rates + calendar); weekend 2 / holiday 3 minimums, 14-night max; flush/showers/water/dump. WATERFRONT lakefront -> lakeview (only site 29 is near the 408-ft pool line, 2.2 m up at 24 m; the rest 3.7 m+ up at 36-76 m). Pin, phone, website fine.",
+ "flags": [
+  "WATERFRONT DOWNGRADE lakefront -> lakeview. DeGray's top of conservation/power is 124.36 m (408 ft; CWMS). 1-m lidar from the rec.gov points: RV ELECTRIC site 29 (34.25015,-93.18279) 126.57 m, 2.2 m above pool, pool line ~24 m E through scattered pines - one site alone, not 'a few' (p3-888 rule), so it is a LEAD only; south-cove sites 25 (128.0 m, 36 m), 28 (128.3 m, 48 m), 20/26 sit behind the buoyed swim beach (day use) 3.7 m+ above the pool; 32/41/42 are 48-76 m off and 4-8 m up; the north side is 70 m+ of forest. The stored evidence ('standard-electric drive-in sites at south-cove sandy beach + an RV-electric site at east-cove shore, within a pad-depth') read the swim beach and drawdown sand as an apron. Replacement evidence: 'rec.gov points + 3DEP + CWMS 2026-12-06: only site 29 near the 408-ft (124.36 m) pool line (2.2 m up, 24 m, scattered pines); south-cove sites behind the swim beach 3.7 m+ up at 36 m+; rest 48 m+ in pines -> lakeview; lakefront lead on 29'.",
+  "SEASON: written 03-01..09-29 from the rate seasons and calendar (no stored season). Non-peak (March-April) closes some sites and loops.",
+  "SITES: site 01 is in the catalog but not reservable (no notice says why). max_rig_ft 60 (single sites; the double 46/47 takes 84 ft).",
+  "PIN 34.2510,-93.1823 is ~20 m from the RV-site centroid - fine (rec.gov facility point 34.25556,-93.185 is ~550 m N). PHONE 870-246-5501 = rec.gov facility phone, confirmed. WEBSITE https://www.recreation.gov/camping/campgrounds/233494 confirmed."
+ ]
+}

@@ -1,0 +1,11 @@
+- 5296 done: $21-28 Let's Camp (operator), 24 sites, YR, dump closed, pin 190 m ok
+- 5215 done: $24, 64 sites, YR, lakefront holds C 47/48/52, phone -> 501-991-3390
+- 14657 done: $48 confirmed (narrow pass), 18 RV+5 tent, pin -> 36.0201,-93.1767 (215 m, across hwy)
+- 5186 done: $24, 50 sites, Mar1-Sep29, LF->LV (lead 29), pin ok
+- 5341 done: no official RV page -> presence/ruling-4 drop lean; derived cleared; phone -> 870-881-4176
+- 5255 done: $20, 31 sites, YR, low-water slab caveat, phone ''->870-439-2502
+- 5343 done: $25 confirmed (Wayback), sewer+booking cleared, website -> /6514
+- 5331 done: $45 confirmed, C2C/RPI membership + full-timers flag, ATV caveat
+- 5301 done: $45 (Wayback 2026-06), 9 RV sites, count cleared, Firefly operator
+- 5332 done: DROP CANDIDATE (unclaimed RoverPass only, packed long-stay lot), derived cleared
+- 5157 done: lakefront holds on lidar (22/41 ~2.1 m, others 2.3-2.7 m gentle), pin -> 36.2415,-94.0360, winter loop 44-61
