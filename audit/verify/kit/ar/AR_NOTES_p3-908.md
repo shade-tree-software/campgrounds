@@ -1,0 +1,13 @@
+# AR_NOTES p3-908 (2026-12-06)
+- 5159 done: $24-26, 36 sites (42->36), May1-Sep30, lakefront holds (08/09/11/13 ~2 m, water 12-16 m), pin fine, LBN 35-48 relation reported
+- 5312 done: $45-50 confirmed (operator 2026), phone -> 501-701-3219, count/len cleared, Google 4.3 (count unread)
+- 15399 done: koa.com Cloudflare (unread), Wayback 2026-07-18: 50A FHU, 65 ft, YR; gateway Memphis 21 km; Google 4.1
+- 5314 done: no rate (Firefly reCAPTCHA), RV Life $$ stands; phone ''->870-285-2722; new owners; 42ft/wifi/dump cleared
+- 5313 done: $45 confirmed (own engine), 25 RV+7 tent, nightly share high, not wf confirmed, ATV caveat, phone -> 479-461-2109
+- 5326 done: RoverPass 404, $30 reported (RV Life 2024-26), residents caveat, presence borderline (Google count unread), phone ''->870-758-0133, pin nudge
+- 5212 done: $14-25, 36 sites, YR (27-36 winter), not wf (17-27 m up), phone -> 870-584-4161
+- 5329 done: no op site, $40-41 reported, GS, long-term residents caveat, not wf
+- 5254 done: $0-20, 31 sites (11-18 RV), YR, riverfront -> not wf (6 m wooded bank, ~20-29 m channel), phone ''->870-439-2502
+- 5191 done: $14-24, 62 sites, Mar1-Nov30, lakefront -> lakeview (40-52 m under pines)
+- 5156 done: $20-29, 108 sites, YR, not wf (13.5 m+), pin -> 36.3521,-94.0542 (449 m)
+- ALL 11 done; apply.py dry run: 11 ready, 0 '!!'. No browser left running.

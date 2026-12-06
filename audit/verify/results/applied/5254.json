@@ -1,0 +1,81 @@
+{
+ "id": 5254,
+ "checked": "2026-12-06",
+ "sources": [
+  "https://developer.nps.gov/api/v1/campgrounds?parkCode=buff (DEMO_KEY, plain curl 2026-12-06), record 'Ozark Campground' (url nps.gov/buff/planyourvisit/camping.htm): '31 drive-in and tent sites with no electrical amenities, but flush restrooms and water are available from approximately March 15 through November 14. All sites are available for reservation at recreation.gov ... same day and up to 6 months in advance between March 13 and November 15, 2026'; fee '$20.00 per site, per night with a total of 6 people ... Reservations are required ... No fees are charged during the winter when water systems are shut down and only the vault restroom is open (approximately November 15 - March 14)'; operating hours: 'All 31 sites are open to tents and 18 sites are suitable for RVs (no hookups). It is open year round'; rvInfo 'RVs and trailers are allowed. No hookups available', rvMaxLength 0, accessRoads 'Unpaved Roads - All vehicles OK in good weather'; amenities flush + vault toilets seasonal, potable water seasonal, showers None, dump station No; directions '1.5 miles off of Highway 7, at the end of County Road 129'; contact 870-439-2502",
+  "https://www.recreation.gov/api/camps/campgrounds/233120 (plain curl 2026-12-06): 'Ozark has 31 drive-up tent sites'; 'For facility specific information, please call (870) 439-2502'; notices 'Water and electricity will be turned off approximately November 15th to March 15th each year', 'The facility is available for camping free of charge outside of the reservation season'; rules maxConsecutiveStay 14, maxStay 30 nights each year; facility phone 870-861-2570 (Steel Creek Ranger Station)",
+  "https://www.recreation.gov/api/camps/campgrounds/233120/rates (2026-12-06): Peak 2026-03-13..11-15, 2027-03-15..11-14: Standard Nonelectric $20, Tent Only Nonelectric $20",
+  "https://www.recreation.gov/api/camps/campgrounds/233120/campsites (2026-12-06): 12 STANDARD NONELECTRIC (1, 3, 4, 5, 15-21 permit RV; site 2 trailer but not RV) and 19 TENT ONLY NONELECTRIC sites (6-14, 22-31); no lengths posted",
+  "Esri World_Imagery exports at 36.0638,-93.1600 (230 m) and 36.0644,-93.1605 (110 m), 2026-12-06: the loop is a mown field inside a bend of the Buffalo; RV sites 15-21 sit on the field edge with a continuous riparian tree belt, then a gravel bar, between them and the channel (wetted width ~20-29 m at the sites)",
+  "USGS 3DEP lidar rays (8 bearings x 4 m to 60 m) from sites 19, 20, 21 (2026-12-06): pads 245.2-245.6 m; ground falls ~6 m within 16-24 m to the bar/river level 239.3-239.5 m (about 35-40% through the tree belt)",
+  "trips.campground_references(5254) = [] (2026-12-06)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 0,
+    "nightly_high": 20,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "$20 a site (up to 6 people) from about March 15 to November 14; free in winter, when the water is off and only the vault toilet is open."
+   },
+   "source": "NPS campground record (developer.nps.gov, Ozark Campground fees) and https://www.recreation.gov/api/camps/campgrounds/233120/rates, read 2026-12-06",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "NPS campground record ('RVs and trailers are allowed. No hookups available') and recreation.gov ('no electrical amenities or water hookups'), read 2026-12-06",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 31
+   },
+   "source": "NPS campground record ('All 31 sites are open to tents and 18 sites are suitable for RVs') and recreation.gov catalog (31 overnight sites), read 2026-12-06",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "vault_toilets": true,
+    "potable_water": true,
+    "showers": false,
+    "dump": false
+   },
+   "source": "NPS campground record amenities (Flush Toilets - seasonal, Vault Toilets - seasonal, potable water seasonal, showers None, dump station No), read 2026-12-06",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/233120",
+    "window_opens_days": 180,
+    "max_stay_nights": 14,
+    "note": "Reservations are required from about March 15 to November 14 (same day up to 6 months ahead); in winter the campground is free and first-come. No more than 30 nights a year."
+   },
+   "source": "NPS campground record (reservationInfo, fees) and https://www.recreation.gov/api/camps/campgrounds/233120 (maxConsecutiveStay 14, maxStay 30 each year; 'free of charge outside of the reservation season'), read 2026-12-06",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "NPS campground record ('It is open year round, restroom and water system in the campground are closed in the winter (November 15 - March 15)'), read 2026-12-06",
+   "method": "manual"
+  }
+ },
+ "note": "National Park Service campground in a bend of the Buffalo River below the Highway 7 bridge, at the end of 1.5 miles of gravel road (County Road 129) that the park rates fine for all vehicles in good weather. Sites ring a mown field; the RV-capable ones (1, 3-5, 15-21) are no-hookup gravel pads, and the riverside sites to the west are tent-only. The Buffalo River Trail starts behind site 31. No cell service. --Claude",
+ "summary": "NPS API + rec.gov: 31 sites (NPS: 18 RV-suitable; rec.gov catalog permits RVs on 11, trailers on 12), no hookups/showers/dump; $20 Mar 15-Nov 14 reservation-only, free first-come in winter (fees 0 -> 0-20); open all year; 14 consecutive / 30 a year. Riverfront FAILS: RV sites 19-21 sit ~6 m above the river bar on a ~35-40% wooded bank, tree belt between, channel ~20-29 m (creek-sized) -> not waterfront. Phone '' -> 870-439-2502.",
+ "flags": [
+  "WATERFRONT riverfront -> not waterfront (recommend): the closest RV sites 19 (36.064574,-93.160357), 20 (36.064309,-93.160691) and 21 (36.064151,-93.160831) are 245.2-245.6 m (lidar); the ground drops ~6 m within 16-24 m through a continuous riparian tree belt to the gravel bar / river level 239.3-239.5 m. The wetted Buffalo here is ~20-29 m wide (creek-sized by the 30 m rule), so riverfront fails on width, creekside fails (6 m over a ~35-40% wooded bank is not an easy walk down, Honeymoon Flat/Caledonia line), and the canopy hides the water from the pads on the imagery (no view evidence). Same call as the Buffalo precedents 5253/5255 (not waterfront behind a wooded strip). Tent-only sites 22-31 are the riverside ones.",
+  "RV FIT: NPS says '18 sites are suitable for RVs (no hookups)' with no length limit (rvMaxLength 0); the rec.gov catalog permits 'RV' on 11 sites (1, 3, 4, 5, 15-21) and 'Trailer' also on site 2, with no lengths. rec.gov's description still calls them 'drive-up tent sites'. Access: NPS 'Unpaved Roads - All vehicles OK in good weather' - no RV warning, keep.",
+  "PHONE: stored '' -> 870-439-2502 (rec.gov 'For facility specific information, please call (870) 439-2502'; NPS contact). rec.gov's facility phone field is 870-861-2570 (Steel Creek Ranger Station).",
+  "BOOKING: in season every site is reservation-only on rec.gov; winter is free first-come - no single fcfs value fits (Devils Garden rule), described in booking.note.",
+  "PIN 36.0648,-93.1594 sits at site 15 on the loop, ~120 m from the site centroid - fine. WEBSITE nps.gov/buff/planyourvisit/camping.htm is the NPS record's own url - fine."
+ ]
+}
