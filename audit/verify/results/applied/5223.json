@@ -1,0 +1,50 @@
+{
+ "id": 5223,
+ "checked": "2026-12-06",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233098 (plain curl 2026-12-06): facility 'MAUMELLE', USACE, phone 501-868-9477, point 34.8294444,-92.4319444, not deactivated; 'Maumelle Campground offers 128 spacious campsites with electric hookups, along with eight large group picnic shelters. Amenities include a dock, hot showers, a boat ramp and playground'; 'set on the McClellan-Kerr Arkansas River Navigation System'; notices: 'Sites listed under the \"Medical\" loop are reserved for UAMS convalescing patients. Reservations MUST be approved by your physician and prearranged with Park Rangers', 14-days-in-30 CFR 327.7(b), 'High water levels or storm damage may cause park closures'; rules maxConsecutiveStay 14, minHolidayWeekendStay 3, minWeekendStay 0 (soft); amenities Dump Station, Showers, River Access, Playground",
+  "https://www.recreation.gov/api/camps/campgrounds/233098/rates (plain curl 2026-12-06): 2026 and 2027 Peak Season rows - STANDARD ELECTRIC $28, D/E-loop and standard-electric variants $30, one variant $32, group shelter $75",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233098 (catx.py, 2026-12-06): 143 sites - 135 overnight STANDARD/RV ELECTRIC (loops A 20, B 37, C 11, D 12, E 32, F 18 = 125 public, plus Medical 10) and 8 day-use group shelters; electric 50 A at 88 sites, 30 A at 37; water Y at 125; no sewer; Max Vehicle Length 44-100 ft on the public sites (A17 100 ft; C01/C02 20 ft), 4 pull-throughs",
+  "https://www.recreation.gov/api/camps/campgrounds/233098/campsites (plain curl 2026-12-06): per-site points and proximity_water - only B37 tagged 'Riverfront'; every other site untagged",
+  "https://www.recreation.gov/api/camps/availability/campground/233098/month?start_date=2027-01-01 (plain curl 2026-12-06): January 2027 sites Available/Reserved across the campground (open in winter)",
+  "Esri World_Imagery with the rec.gov site points (34.8310,-92.4322 450 m; 34.8298,-92.4280 130 m; leaf-off, 2026-12-06): loop B's outer row (B26-B37) lines the Arkansas River bank on the river side of the loop road, with a belt of trees on the bank; loop A's A15-A18 sit ~50 m back from the shore; the pin is inside the campground (site centroid 34.8310,-92.4322, ~70 m east)",
+  "USGS 3DEPElevation ImageServer getSamples, 1-m lidar, 10-m transects NE from site points (2026-12-06; lidar water surface 75.59 m): B30 79.19/79.08/78.10/76.11/75.59 (water at ~40 m); B29 79.22/79.18/78.07/76.19/75.59; B28 79.15/79.12/76.19/75.59 (water ~30 m); B31 79.06/78.85/78.50/77.00/75.59; B34 78.94/79.08/78.82/77.42/75.59; B37 pad 79.40. Murray Lock and Dam (pool 7) normal pool 249 ft NGVD = 75.9 m (USACE navigation pool figure, not re-read live this session; the lidar water surface 75.59 m agrees within 0.3 m)",
+  "trips.campground_references(5223) = [] (2026-12-06)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 32, "currency": "USD", "checked": "2027", "note": "Electric sites $28-32 a night by site (most $28-30); the group picnic shelters are day use."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233098/rates (2026 and 2027 Peak Season: STANDARD ELECTRIC $28, variants $30 and $32), read 2026-12-06",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "recreation.gov campsite catalog 233098 (Electricity Hookup 50 at 88 sites, 30 at 37; Water Hookup Y at 125 sites), read 2026-12-06",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 135, "max_rig_ft": 100, "pull_through": true},
+   "source": "recreation.gov campsite catalog 233098 (135 overnight electric sites incl. 10 Medical-loop sites; Max Vehicle Length up to 100 ft at A17; 4 Pull-Through), read 2026-12-06",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233098 ('hot showers'; amenities 'Dump Station', 'Showers'), read 2026-12-06",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14, "min_stay": [{"nights": 3, "applies": "holiday"}], "note": "The 10 Medical-loop sites are for UAMS convalescing patients only, with physician approval arranged with the park rangers; other bookings there are cancelled."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233098 (rules maxConsecutiveStay 14, minHolidayWeekendStay 3; notice 'Sites listed under the \"Medical\" loop are reserved for UAMS convalescing patients'), read 2026-12-06",
+   "method": "manual"
+  }
+ },
+ "note": "USACE (Little Rock District) campground on the Arkansas River's Murray Lock & Dam pool on the west side of Little Rock, near Pinnacle Mountain State Park; dock, boat ramp and playground. Loop B's outer row (B26-B37) lines a wooded bank about 3 m above the river. The Medical loop is for UAMS patients only. --Claude",
+ "summary": "rec.gov record/rates/catalog: fees 28-30 -> 28-32 (2026/2027 rows); 135 overnight electric sites (128 -> 135; 10 Medical-loop sites restricted to UAMS patients), 50 A, water, max 100 ft, 4 pull-throughs; showers, dump; holiday 3-night min, 14-night max. Year-round holds (Jan 2027 bookable). WATERFRONT riverfront -> riverview recommended (bank row pads 3.2-3.8 m above the pool behind a tree belt, water 30-40 m out). Phone '' -> 501-868-9477. Pin fine.",
+ "flags": [
+  "WATERFRONT: riverfront -> riverview recommended (unsure goes down). The Arkansas River here is a wide navigation pool. Loop B's outer row B26-B37 is on the river side of the loop road (no road between), but 1-m lidar puts those pads at 78.9-79.4 m, 3.0-3.8 m above the 249 ft (75.9 m) normal pool (lidar water 75.59 m), with the bank falling ~3 m over the last 10-20 m to water 30-40 m from the pads, and a continuous belt of trees on the bank in the leaf-off imagery. B37, rec.gov's only 'Riverfront' tag, is 3.8 m up. That fails the kayak test (pads 1-2 m above a gentle bank) and the open-ground test; a river view through the trees stands. Replacement evidence: 'Loop B outer row B26-B37 on a wooded bank; pads 3.0-3.8 m above the 75.9 m Murray pool (3DEP 1-m lidar), water 30-40 m out behind a tree belt (Esri imagery 2026-12-06) - riverview.'",
+  "PHONE '' -> 501-868-9477 (recreation.gov facility phone).",
+  "SITES: count 128 -> 135. rec.gov's description says 128; the catalog has 135 overnight electric sites, 10 of them the Medical loop reserved for UAMS convalescing patients (125 public). C01/C02 are capped at 20 ft. max_rig_ft written 100 (A17's catalog length; next longest 90 at C08) - drop to 90 if 100 looks like a typo.",
+  "INCLUSION EVIDENCE cites 'recreation.gov/232098' - the facility is 233098 (typo in the stored evidence).",
+  "WEBSITE https://www.recreation.gov/camping/campgrounds/233098 confirmed. The district's swl.usace.army.mil lake page was not read (it 403s plain curl in this round)."
+ ]
+}

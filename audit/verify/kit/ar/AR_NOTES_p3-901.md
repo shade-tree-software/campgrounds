@@ -1,0 +1,13 @@
+# p3-901 notes
+- 5241 done: fees 15-40 rec.gov (FS 15/20/30-35), 38 sites 30/50, YR, FCFS S&P, NW holds
+- 14653 done: DROP cand, Google 'Permanently closed', RVL closed, no groups
+- 5273 done: $35-40 undated live, extra_person 5, count cleared, military, OHV noise caveat, G 4.6
+- 5223 done: RF->riverview (B26-B37 3.0-3.8 m), fees 28-32, 135 sites, max 100, phone ''->501-868-9477
+- 5305 done: $40 reported (Google official-site price), 27 FHU 30/50, ResNexus, season cleared, G 4.9
+- 5269 done: 40-50, OHV ride-from-camp flag (keep w/ caveat), Peek, G 4.9
+- 5142 done: LF holds shore row by bathhouse (1.9-2.1 m), fees 26-50.4, 45, max 69, web->arkansas.com
+- 5148 done: RV holds (7.5 m up, 50 m), fees 42-50.4, 23, max cleared, YR manual, web->arkansas.com
+- 5309 done: 39-45 kept +$2 pp, YR, campspot book url, phone ''->870-269-3758, monthly side noted
+- 5321 done: $39 (+8, max 6), YR, phone booking, OHV ride-in/out + $5 day-use trail access flag
+- 5348 done: 8 RV sites 25-30, 30/50, RecDesk, phone->870-845-7405, max cleared
+- apply.py dry run: 11 results ready, 10 note rewrites, no !!
