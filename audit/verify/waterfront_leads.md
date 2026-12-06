@@ -1931,3 +1931,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 5304 Shadow Mountain (p3-903): premium sites 71-75 ('Lakeside RV Campsites', $60) on the east bank of a ~1.3 ha pond on the operator's 2026-09 map; lidar ~3 m over 21 m to water at 303.08 m - possible pond (pads may post-date imagery).
 - 5214 Stephens Park (p3-903): a rig at the loop's bank end ~22 m from Lake Hamilton on a gentle bank, ~1.1 m above full pool; no rec.gov site coordinates to name the site - possible lakefront on that site.
 - 5225 Toad Suck (p3-903): loop A east row A01-A08 above the dam, 30-33 m from the river behind bank trees, 4.2-4.6 m up - riverview if rec.gov site photos show the river.
+- 5328 Beaver Lake RV Resort (p3-904): operator claims '44 lakefront acres' and a private cove - re-audit per the contrary-claims rule.

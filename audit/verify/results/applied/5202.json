@@ -1,0 +1,55 @@
+{
+ "id": 5202,
+ "checked": "2026-12-06",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/250013 (plain curl 2026-12-06): 'WHITE CLIFFS PARK', phone 870-287-4253, point 33.765,-94.0586111 (~500 m N of the sites), not deactivated, 3664 Hwy 317 South; 'White Cliffs Campground offers 25 paved sites with water and electricity, flush toilets, showers, and a trailer dump station ... boat ramp, bank-fishing access, a playground and adjacent protected natural area with hiking trail'; 'located on the east bank of the Little River feeding into Millwood Lake'; notices 'Alligators are present in the Little River flowing near White Cliffs Park', 'Off road vehicles including UTVs, ATVs, and golf carts are not allowed', 'For more information call White Cliffs Park at 870-287-4253'; rules maxStay 28 'Rolling 30 Days', maxConsecutiveStay 14, minWeekendStay 2 ('Ignore Holidays'), minHolidayWeekendStay 3 (no 'soft' flag)",
+  "https://www.recreation.gov/api/camps/campgrounds/250013/rates (plain curl 2026-12-06): Peak Season 01-01..12-31 for 2025-2028: RV ELECTRIC $25; template RV ELECTRIC-358117 $45, which the campsites record assigns to site 12 only",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:250013 (plain curl 2026-12-06): 25 STANDARD ELECTRIC overnight sites (RV/Tent), Electricity 50 A and Water at all, Max Vehicle Length 60 ft at all (uniform), 22 Back-In + 3 Pull-Through",
+  "https://www.recreation.gov/api/camps/campgrounds/250013/campsites (plain curl 2026-12-06): per-site points, centroid 33.76055,-94.05873; proximity_water 'Riverfront' on all 25 sites",
+  "https://www.recreation.gov/api/camps/availability/campground/250013/month?start_date=2027-01-01 (plain curl 2026-12-06): January 2027 680 site-nights Available, 33 Reserved, 62 Not Reservable",
+  "Esri World_Imagery with the site points (300 m and 120 m half-width, 2026-12-06): the Little River runs ~60-70 m wide west of the campground; sites 04-10 sit 55-70 m from the open river behind a dense wooded bank belt ~40-50 m deep; sites 13-20 lie 100 m+ from the river south of the entrance road; sites 21-25 on open lawn on the east side",
+  "USGS 3DEPElevation getSamples (lidar, 3-m transects west, 2026-12-06; hydro-flattened water 79.01 m = Millwood normal pool 259.2 ft): site 05 80.89 m, flattened water from ~18 m (1.9 m up); site 07 81.28 m, water from ~27 m (2.3 m up); site 09 81.10 m, water from ~27 m (2.1 m up); site 12 80.68 m, water from ~48 m - the flattened water edge lies inside the wooded belt, i.e. flooded timber/bottomland, not open river",
+  "trips.campground_references(5202) = [] (2026-12-06)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 25, "nightly_high": 45, "currency": "USD", "checked": "2027", "note": "$25 a night; site 12 is on a separate $45 rate template."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/250013/rates (2025-2028 Peak Season 01-01..12-31: RV ELECTRIC $25; RV ELECTRIC-358117 $45, assigned to site 12 in /campsites fee_templates), read 2026-12-06",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "recreation.gov campsite catalog 250013 (Electricity 50 and Water at all 25 sites), read 2026-12-06",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 25, "pull_through": true},
+   "source": "recreation.gov campsite catalog 250013 (25 STANDARD ELECTRIC overnight sites, 3 Pull-Through) and facility description '25 paved sites', read 2026-12-06",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/250013 ('flush toilets, showers, and a trailer dump station'), read 2026-12-06",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "recreation.gov availability calendar 250013 (January 2027 sites Available) and rates (season 01-01..12-31, 2025-2028), read 2026-12-06",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "max_stay_nights": 14, "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}], "note": "No more than 14 nights in a row or 28 in any 30."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/250013 (rules maxConsecutiveStay 14, maxStay 28 'Rolling 30 Days', minWeekendStay 2, minHolidayWeekendStay 3), read 2026-12-06",
+   "method": "manual"
+  }
+ },
+ "note": "USACE campground on the east bank of the Little River where it feeds Millwood Lake, by the White Cliffs chalk bluff and a protected natural area with a hiking trail. Sites 04-10 back onto a wooded strip along the river; sites 13-20 sit in woods south of the entrance road. Alligators live in the river. --Claude",
+ "summary": "rec.gov record/rates/catalog/calendar: fees 25 -> 25-45 (site 12 alone on a $45 template); 25 sites, 50 A + water, 3 pull-throughs, uniform 60-ft placeholder length; year-round; reservable, weekend 2 / holiday 3 minimums, 14 consecutive / 28 in 30. WATERFRONT riverfront -> riverview recommended (wooded bank belt 40-50 m between pads and the open river). Phone and pin fine.",
+ "flags": [
+  "WATERFRONT: riverfront -> riverview recommended (unsure goes down). The Little River here is ~60-70 m wide (a river), and rec.gov tags all 25 sites 'Riverfront', but on Esri imagery the nearest pads (04-10) are 55-70 m from the open river behind a dense wooded bank belt ~40-50 m deep; 3DEP's hydro-flattened water (79.01 m = the 259.2-ft normal pool) reaches 18-27 m from sites 05/07/09 only through that wooded belt (flooded timber/bottomland), with pads 1.9-2.3 m above it. That is no open apron to the river, so riverfront is not earned; the river shows through the trees at best. Sites 13-25 are farther back. Replacement evidence: 'Sites 04-10 sit 55-70 m from the ~65-m Little River behind a dense wooded bank belt 40-50 m deep (pads 1.9-2.3 m above the 259.2-ft pool, which reaches into the flooded timber 18-27 m out); rec.gov Riverfront tags on every site are loose (Esri imagery + 3DEP + rec.gov site points 2026-12-06) - riverview.' A rec.gov site photo showing open water from 05-09 could support keeping riverfront for those sites.",
+  "FEES: 25 -> 25-45. rec.gov assigns site 12 alone to a $45 template (RV ELECTRIC-358117) although its attributes match the other 24 sites - possibly a data error; a reviewer may prefer to leave the high at 25.",
+  "SITES: rec.gov's Max Vehicle Length is a uniform 60 ft on all 25 sites (placeholder) - not written to max_rig_ft.",
+  "BOOKING: rec.gov's weekend 2-night and holiday 3-night minimums carry no 'soft' flag - written to booking.min_stay.",
+  "PHONE 870-287-4253 confirmed (rec.gov notice and facility phone). Pin 33.7613,-94.0590 sits by site 05, ~90 m from the site centroid 33.76055,-94.05873 - fine. rec.gov's own facility point (33.765,-94.0586) is ~500 m north of the sites."
+ ]
+}

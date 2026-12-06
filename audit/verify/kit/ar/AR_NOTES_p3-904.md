@@ -1,0 +1,13 @@
+# p3-904 notes
+- 5295 done: DROP CANDIDATE test 2 (site advertises only Monthly & Long Term; no nightly rate/engine); live TLS broken, Wayback 2026-04; phone -> 479-325-4768
+- 5129 done: fees 26-50.4, count 65 (+31-site separate equestrian camp), LV -> NW (canopy, evidence read at wrong pin); pin on Lake Austell day-use; camp loops not located
+- 5238 done: LF -> LV (pads 8-13 m over 384-ft pool, 70-95 m, loop road); fees 24-26; winter only 17-31; max stay 28
+- 5202 done: RF -> RV (wooded belt 40-50 m to open Little River), fees 25-45 (site 12 $45 template), min 2/3, max 14
+- 5224 done: RF holds F-04/06/08/09 (1.8-2.3 m, 32-39 m), $26, 21 sites, phone ''->501-961-1332
+- 5141 done: confirmed 39 sites, 42-50.4, max 65, PT, NW stays
+- 5139 done: confirmed 40 sites, 42-50.4, max 60, PT, showers, YR (2011 brochure); pin not checked vs loop
+- 5189 done: LF -> LV (08/09 3.0-3.4 m over 408 pool), $24, 87 sites, winter 42-87, min 2/3
+- 5205 done: LF -> LV (pads ~50 m across park road), $23, 8 sites, no length on rec.gov (fit caveat)
+- 5328 done: $35 Campspot (Mar+Jul 2027), 11/70 nightly (~16%) keep w/ caveat, Campspot 4.0 (12), WF lead; glamping lead
+- 5339 done: DROP CANDIDATE presence (no city page; directories + 2021 review w/ full-timers), count 30 cleared, website remove
+- apply.py dry run: 11 results ready, 11 note rewrites, no !!
