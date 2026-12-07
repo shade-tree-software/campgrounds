@@ -46,3 +46,4 @@ Per batch: `SCRATCH=$S audit/verify/kit/ar/build_batch.sh p3-NNN`, spawn ONE gen
 - Lead 4 (2026-12-07): SKIP - the pool park by 5166 is Cricket Creek RV Estates, a gated community of deeded RV lots sold on MLS with HOA dues; sells no nights. Next id 15931.
 - Lead 5 (2026-12-07): NO SPLIT - Jefferson Ridge ridge loop is 0.76 km from loop 2 on the same park road, one rec.gov campground; 5206 pin moved out of the cove (34.14945,-94.11882, 163.1 m), note no longer relies on height. Next id 15931.
 - Lead 6 (2026-12-07): ADDED Beaver Lake Glamping & RV Resort 15931 (formerly Hide A Way; one park under three names; Newbook $39.01-49.04; 84 FHU sites; not waterfront, ~210 m through forest; borderline long-stay caveat). Next id 15932.
+- Lead 7 (2026-12-07): SKIP - Heber Springs RV Park: own domain now spam, tourism listing withdrawn, Facebook only, no current rate (RV Life camper rates 2017-22). Next id 15932.
