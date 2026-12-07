@@ -1958,3 +1958,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10893 Black Canyon (p3-916): unplotted first-come sites on the north edge may be riverside; need photos.
 - 11055 Archie Knowles (p3-916): a dated camper photo of an open path to Knowles Creek would restore creekside.
 - 10819 Bull Prairie Lake (p3-917): rec.gov 'Waterfront Sites' amenity; site 27 (44.97553,-119.66517) ~20 m and 26 (44.97543,-119.66545) ~40 m from shore under trees - photos needed for lakefront/lakeview.
+- 10643 Henry Rierson Spruce Run (p3-918): stored evidence wrong; ODF 2025 map puts loop D (D28-D32) between the road and the Nehalem (~20-35 m wide), ~30-60 m under forest: re-audit for riverview/riverfront.
+- 10949 Elderberry Flat (p3-918): BLM mentions creek access and names site 10.
+- 10598 Harris Beach (p3-918): per-site photos of the southern A/D loops might show a filtered ocean view (coastal shore by the sightline rule).
+- 10806 Gone Creek (p3-918): optional re-pin to 45.11266,-121.77568 (~240 m).

@@ -1,0 +1,43 @@
+{
+ "id": 10598,
+ "checked": "2026-12-07",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=58 (plain curl 2026-12-07): 'Year-round Camping - Some camp loops close for the winter'; '65 full-hookup sites; 29 electrical sites with water; 54 tent sites with water nearby; 6 yurts (3 pet-friendly; one accessible) RESERVATIONS REQUIRED; Hiker/biker camp'; 'Flush toilets and hot showers'; 'RV dump station' ($10 dump fee, once per stay for registered campers); advisory effective Oct 12, 2026: 'The C Loop men's shower building is currently closed for maintenance. Campers are welcome to use the showers in the A, B, or D Loops.'; 'Open for camping year round'; 'Call for park info: Harris Beach MU office: 541-469-0224'",
+  "https://oregonstateparks.reserveamerica.com/camping/harris-beach-state-park/r/campsiteDetails.do?siteId=5943&contractCode=OR&parkId=405331&arvdate=1/12/2027&lengthOfStay=1 (plain curl with a cookie jar, 2026-12-07): A32, 'Status: Open year round'; calendar from Tue Jan 12, 2027: residents $36 weeknights / $53 weekend nights (non-residents $45 / $67)",
+  "audit/state_park_fees/or_booking_rates_2026-10-12.jsonl (read 2026-10-12): Tue 6/15/2027 resident A32 STANDARD (50 A + water) $57, A15 STANDARD - FULL (50 A, water, sewer) $60, tent sites $33",
+  "audit/state_park_fees/or_sites_2026-10-12.json (read 2026-10-12): parkId 405331 - STANDARD - FULL 63, STANDARD 28 + 1 ADA, HOST 2, TENT 54, YURT 6; RV-site driveways 15-55 ft; every site 'Near Water - no'",
+  "Esri World_Imagery 660 m and 1 km frames (2026-12-07): the A-D loops in spruce/shore-pine forest on the slope west of US-101, north of the park's beach road; the beach and sea stacks 80-250 m south-west past that road and a shrubby forested slope; no open sightline to the water from the loops on imagery; the stored pin sits on the park-office lawn ~200 m NE of the loops"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 36, "nightly_high": 57, "currency": "USD", "nonresident": {"type": "multiplier", "factor": 1.25, "applies_to": "total"}, "reservation_fee": 10, "surcharges": null, "checked": "2027", "note": "Electric-and-water sites for Oregon residents: $36 on a January 2027 weeknight and $53 on winter weekends; $57 any night in June 2027. Full-hookup sites cost $3 more ($60 in June). Non-residents pay 25% more. Plus the $10 reservation fee."},
+   "source": "https://oregonstateparks.reserveamerica.com/camping/harris-beach-state-park/r/campsiteDetails.do?siteId=5943&contractCode=OR&parkId=405331 (Jan 2027 calendar, read 2026-12-07) and or_booking_rates_2026-10-12.jsonl (June 2027 A32 $57, A15 $60; read 2026-10-12)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=58 ('65 full-hookup sites; 29 electrical sites with water') and ReserveAmerica A15/A32 (Electricity Hookup 50, Water Y, Sewer Y on A15), read 2026-12-07",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 148, "max_rig_ft": 55},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=58 (65 full hookup + 29 electric/water + 54 tent sites; 6 yurts not counted) and or_sites_2026-10-12.json (RV driveways up to 55 ft), read 2026-12-07",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=58 ('Flush toilets and hot showers'; 'RV dump station'), read 2026-12-07",
+   "method": "manual"
+  }
+ },
+ "note": "Oregon State Parks campground in Sitka spruce and shore pine on the slope west of US-101 at the north edge of Brookings. The park road and short trails lead down to Harris Beach's sand, sea stacks and tidepools; Bird Island, a tufted-puffin breeding site, lies offshore, and the south end of the Samuel H. Boardman corridor is three miles north. Hiker/biker camp and yurts. --Claude",
+ "summary": "OPRD page + live ReserveAmerica Jan 2027 + caches: 65 FHU + 29 E/W + 54 tent (count 85 -> 148), 50 A, up to 55 ft; fees $57 -> $36-57 (winter weeknights cheaper; stored surcharges weekend 0 / full_hookup 3 cleared, +$3 full hookup in the note); flush, showers, dump confirmed. Coastal inland confirmed (no sightline proven). Phone 541-469-2021 -> 541-469-0224. Season (manual) untouched. Pin ~200 m off - fine.",
+ "flags": [
+  "FEES: stored $57-57 with surcharges {weekend: 0, full_hookup: 3} -> $36-57 and surcharges cleared: ReserveAmerica (A32, read 2026-12-07) shows $36 resident on January 2027 weeknights and $53 on weekends, so weekend 0 was wrong; the +$3 full-hookup difference (A15 $60 vs A32 $57 in June 2027) is in fees.note.",
+  "WATERFRONT coastal inland CONFIRMED (re-judged for a view as the 2026-11-28 migration asked): ReserveAmerica marks every site 'Near Water - no'; on Esri imagery the loops sit in continuous spruce/shore-pine forest north of the park's beach road, 80-250 m from the beach with a shrubby forested slope between - no open sightline to the ocean can be shown, and no official site photo of a water view was found. The walk to Harris Beach is on park road/trail only, well under a mile, with US-101 behind the campground, not between -> coastal inland. Lead: RA per-site photos of the southernmost A/D-loop sites could show a filtered ocean view (would earn coastal shore under the few-sites rule).",
+  "PHONE: stored 541-469-2021 -> 541-469-0224 (park page: 'Call for park info: Harris Beach MU office: 541-469-0224').",
+  "SITES: count 85 (note-derived RV-only estimate) -> 148 = 65 full hookup + 29 electric/water + 54 tent (OPRD); yurts (6) and the hiker/biker camp not counted. max_rig_ft 55 from the 2026-10-12 site list.",
+  "STATUS: C Loop men's shower building closed for maintenance (advisory effective 2026-10-12) - partial, no status written. SEASON (manual) not touched: the page still says year-round camping with some loops closing for winter.",
+  "Pin 42.0698,-124.3085 sits on the park-office lawn ~200 m NE of the loop centroid (~42.0680,-124.3106) - under 250 m, fine. Websites confirmed. No duplicate in the DB (Riverside RV 11105 and Sea Bird RV 11106 are 3.4-4 km away in Brookings)."
+ ]
+}

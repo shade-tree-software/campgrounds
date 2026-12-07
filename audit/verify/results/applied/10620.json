@@ -1,0 +1,63 @@
+{
+ "id": 10620,
+ "checked": "2026-12-07",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=13 (plain curl 2026-12-07): 'Seasonal Camping (first-come, first-served): 18 tent sites with water nearby; Paved parking at all sites (can accommodate self-contained RVs); Restrooms with flush toilets; ... Grande Ronde River rafting access'; 'Universal Access: One site is accessible'; 'Open for camping May 1 - Oct 1'; 'This park is currently a first come first serve campground. You must be physically at the park to get an empty site. At this time, you can't reserve sites for camping.'; advisory effective Oct 11, 2026: 'The eastern day-use parking area at Hilgard Junction State Park is open, but water has been turned off and the bathrooms are closed for the winter season.'; 'Call for info: 800-551-6949 / Call for park info: 541-983-2277'",
+  "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2FNortheast_Oregon_Brochure_2020%28web%29111053.pdf (OPRD Northeast Oregon brochure, 2020, read 2026-12-07): 'a riverside park shaded by cottonwoods, willow trees, and ponderosa pine. Read about the adventures of the early settlers in the park's Oregon Trail interpretive shelter'; '18 primitive sites with water nearby (1 ADA-accessible); Paved parking at all sites (can accommodate self-contained RVs); Restrooms with flush toilets'",
+  "OpenStreetMap via Overpass (2026-12-07): way tourism=camp_site / leisure=park 'Hilgard Junction State Park' (operator OPRD) centred 45.34141,-118.23202, plus a parking way at 45.34175,-118.23466 - both on the NORTH bank of the Grande Ronde between the river and the I-84 / OR-244 interchange",
+  "Esri World_Imagery 320 m and 300 m frames (2026-12-07): the campground is a paved lane with grass sites along the north bank, from the pin east to a small loop at ~45.3411,-118.2310 below the exit-252 ramps; the Grande Ronde here is ~15-25 m of open water (50 m scale bar); the east loop sits ~10-20 m from the water over open grass, the western grass sites ~25-40 m with a patchy willow fringe; the stored waterfront_evidence point (45.3405,-118.2335) is on the forested SOUTH bank, where there is no campground"
+ ],
+ "groups": {
+  "season": {
+   "values": {
+    "opens": "05-01",
+    "closes": "10-01"
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=13 ('Open for camping May 1 - Oct 1'), read 2026-12-07",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always"
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=13 ('This park is currently a first come first serve campground. You must be physically at the park to get an empty site. At this time, you can't reserve sites for camping.'), read 2026-12-07",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=13 ('18 tent sites with water nearby') and the OPRD Northeast Oregon brochure ('18 primitive sites with water nearby'), read 2026-12-07",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 18
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=13 ('18 tent sites with water nearby ... Paved parking at all sites (can accommodate self-contained RVs)'), read 2026-12-07",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "vault_toilets": null,
+    "potable_water": true
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=13 ('Restrooms with flush toilets'; 'water nearby'), read 2026-12-07",
+   "method": "manual"
+  }
+ },
+ "note": "Oregon State Parks campground on the north bank of the Grande Ronde River, just off I-84 at exit 252 west of La Grande, shaded by cottonwoods, willows and ponderosa pine, with river rafting access and an Oregon Trail interpretive shelter. OPRD lists the sites as primitive tent sites, but every site has paved parking that OPRD says can take a self-contained RV. Interstate traffic passes close above the campground. --Claude",
+ "summary": "OPRD park page + 2020 NE brochure + OSM + imagery: season '' -> May 1-Oct 1 (OPRD now posts dates; the stored manual season.note 'OPRD publishes no camping dates' is now wrong - flagged for a human to clear); FCFS only confirmed; 18 primitive sites with paved RV parking, no hookups; flush toilets (stored vault_toilets derived -> cleared), water. Phone 800-551-6949 -> 541-983-2277. Waterfront riverfront -> creekside recommended (river ~15-25 m wide at the camp). Fees left as stored (statewide range, rate posted at park).",
+ "flags": [
+  "WATERFRONT riverfront -> creekside RECOMMENDED (size rule: under ~30 m of open water is creekside). The campground is on the NORTH bank between the river and the I-84/OR-244 interchange (OSM camp_site way centred 45.34141,-118.23202; imagery), not where the stored evidence puts it: 'satellite at 45.3405,-118.2335: campsites on open grassy bench along north bank' - that point is in the forest on the south bank. On Esri imagery the Grande Ronde is ~15-25 m wide here; the small east loop (~45.3411,-118.2310) sits ~10-20 m from the water over open grass and the western grass sites ~25-40 m with a patchy willow fringe. No OPRD site map exists, so no site numbers can be named; if named sites are required to keep any on-water value, the fallback is not waterfront. Replacement evidence: 'OSM camp_site + Esri 2026-12-07: paved lane and grass sites on the N bank between the river and the exit-252 ramps; river ~15-25 m wide; east loop ~45.3411,-118.2310 ~10-20 m from the water over open grass -> creekside (no site map, numbers unknown)'.",
+  "SEASON (stored manual 2026-10-20: year_round false, note 'First-come, first-served; OPRD publishes no camping dates.'): the park page now reads 'Open for camping May 1 - Oct 1'. opens 05-01 / closes 10-01 written (new keys, no clash); apply.py refuses to touch the manual note, which is now WRONG - a human should clear season.note (the first-come part is in booking).",
+  "FACILITIES: stored vault_toilets true (note-derived) is contradicted - 'Restrooms with flush toilets' (park page and brochure) -> flush_toilets true, vault_toilets cleared. The old note's 'vault toilets' and 'back-in' were also dropped (no OPRD source for back-in).",
+  "PHONE: stored 800-551-6949 (OPRD statewide info line) -> 541-983-2277 ('Call for park info: 541-983-2277').",
+  "CRITERIA, keep: OPRD calls them '18 tent sites' / 'primitive sites', but adds 'Paved parking at all sites (can accommodate self-contained RVs)'; no length posted. The brochure's other column says 19 sites (#7 ADA) - 18 written from the current park page.",
+  "PIN 45.34180,-118.23520 sits on the campground's paved lane - fine (OSM camp_site centre is ~185 m east). The OPRD map link (45.34027,-118.238888) points at the access road beside the sewage lagoons SW of the bridge - don't use it. Website fine. FEES left as stored ($20-33 statewide primitive/tent range; the nightly rate is posted at the park). No duplicate within 5 km."
+ ]
+}
