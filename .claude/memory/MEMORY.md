@@ -164,3 +164,4 @@
 - [Android Auto companion app](project_android_auto_app.md) — 2026-12-07: next stops + campgrounds in the car, opens Maps/Waze; site side built (/api/…
 - [No real private coords in repo](feedback_no_real_private_coords_in_repo.md) — tests/fixtures use made-up coords/names; grep the outgoing diff before pushing
 - [Roadside stops need no restrooms](feedback_roadside_no_restrooms_needed.md) — a nice place to park a 23-ft rig and stretch is enough; EKKO has its own restroom (AWH 2026-12-07)
+- [Open items 2026-12-07](project_open_items_2026_12_07.md) — end-of-session state: phase 7 paused at OR p3-921, calls AWH owes, unanswered offers, roadside I-95 adds

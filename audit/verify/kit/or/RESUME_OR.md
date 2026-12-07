@@ -3,7 +3,7 @@
 Queued 2026-12-07: 629 entries (380 federal, 114 local, 79 private, 56 state). Order and go-ahead (AWH 2026-11-29): after AR (COMPLETE 2026-12-07), every remaining state in succession, no per-state ask, ONE agent at a time, until AWH says stop. Oregon is first by queue size.
 
 ## PAUSED 2026-12-07 after p3-920 (AWH: "stop the phase 7 work after the current batch")
-Resume at p3-921 with the per-batch recipe below (574 OR entries still queued, including 11033 River Bend, unread in p3-920). Then the OR leads in audit/verify/leads/or_leads.txt (fish-lake-rogue, howard-prairie-county, silver-fox-rv). Open calls for AWH: Corral Creek 10873 (Bly RD 541-353-2427), Caddo River 14664 (870-356-5336 / 870-828-4993). Unpushed since 8afeac8b: p3-919, p3-920.
+Resume at p3-921 with the per-batch recipe below (574 OR entries still queued, including 11033 River Bend, unread in p3-920). Then the OR leads in audit/verify/leads/or_leads.txt (fish-lake-rogue, howard-prairie-county, silver-fox-rv). Check on resume: 11100 Howard Prairie's new pin recorded 1424 m elevation vs a shore at ~1381 m (pin or elevation slightly off). Open calls for AWH: Corral Creek 10873 (Bly RD 541-353-2427), Caddo River 14664 (870-356-5336 / 870-828-4993). Unpushed since 8afeac8b: p3-919, p3-920.
 
 Kit (built 2026-12-07 from kit/ar/): or_head.txt (state brief), mkpara_or.py, agent_prompt_template.txt, lessons.txt (TX/OK/AR lessons + an OR-start line), build_batch.sh, commit_batch.sh, lead_build.sh / lead_template.txt / lead_apply.sh (leads in audit/verify/leads/or_leads.txt), apply_parent_edits.py. Next id 15933.
 
