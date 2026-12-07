@@ -77,9 +77,11 @@ def _share_client():
 
 
 # Login-exempt endpoints (see `_require_login_globally`) are the same for every
-# visitor, logged in or not; `logout` would end the session mid-crawl.
+# visitor, logged in or not; `logout` would end the session mid-crawl. `car_data`
+# answers only to a per-phone key (401 without one, session or not), which
+# tests/test_car_data.py pins.
 _EXEMPT = {"login", "logout", "service_worker", "offline", "sw_reset", "share_login",
-           "serve_tile", "serve_pmtiles", "static"}
+           "serve_tile", "serve_pmtiles", "static", "car_data"}
 
 
 def _url_for_rule(rule):

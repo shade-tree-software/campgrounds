@@ -226,6 +226,32 @@
       <tr><td colspan="3" style="text-align:center; padding: 1rem; color: var(--gray);">Loading…</td></tr>
     </tbody>
   </table>
+
+  <h2 class="share-heading">Car App Keys</h2>
+  <p class="share-hint">One key per phone running the Android Auto app. It lets the app download the
+    roadside stops, campgrounds and trip plans (never home or family locations). Create a key, open the
+    setup link on the phone, and revoke the key here if the phone is lost.</p>
+
+  <div class="add-form">
+    <h3>Create Key</h3>
+    <div class="form-row">
+      <input type="text" id="new-car-label" placeholder="Label (e.g. Andrew's Pixel)" autocomplete="off">
+      <button class="btn btn-add" onclick="createCarKey()" title="Create a key for one phone and copy its setup link.">Create Key</button>
+    </div>
+  </div>
+
+  <table class="users-table">
+    <thead>
+      <tr>
+        <th>Label</th>
+        <th>Last used</th>
+        <th class="col-actions">Actions</th>
+      </tr>
+    </thead>
+    <tbody id="car-tbody">
+      <tr><td colspan="3" style="text-align:center; padding: 1rem; color: var(--gray);">Loading…</td></tr>
+    </tbody>
+  </table>
 </div>
 {% endblock %}
 
@@ -576,7 +602,76 @@ function revokeShareLink(token, label) {
     });
 }
 
+// ── Car app keys ───────────────────────────────────────────────────────────
+// The setup link opens the phone app (it registers the ekkoauto:// scheme) and
+// hands it this site's address and the key, so nothing is typed on the phone.
+function carSetupUrl(key) {
+  return 'ekkoauto://pair?server=' + encodeURIComponent(location.origin) + '&key=' + encodeURIComponent(key);
+}
+
+function loadCarKeys() {
+  fetch('/api/device-keys')
+    .then(r => r.json())
+    .then(keys => {
+      const tbody = document.getElementById('car-tbody');
+      if (!keys.length) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color: var(--gray);">No car app keys</td></tr>';
+        return;
+      }
+      tbody.innerHTML = keys.map(k => `
+        <tr>
+          <td>${escapeHtml(k.label || '(no label)')}</td>
+          <td>${escapeHtml(k.last_used || 'never')}</td>
+          <td class="col-actions">
+            <button class="btn btn-save" onclick="copyCarSetup('${escapeAttr(k.key)}')" title="Copy the setup link. Open it on the phone (e.g. send it in a text) and the app saves this site and key.">Copy Setup Link</button>
+            <button class="btn btn-danger" onclick="revokeCarKey('${escapeAttr(k.key)}', '${escapeAttr(k.label || '')}')" title="Delete this key. The phone's next download is refused.">Revoke</button>
+          </td>
+        </tr>`).join('');
+    });
+}
+
+function createCarKey() {
+  const label = document.getElementById('new-car-label').value.trim();
+  fetch('/api/device-keys', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ label }),
+  })
+    .then(r => r.json())
+    .then(d => {
+      if (d.error) { toast(d.error); return; }
+      document.getElementById('new-car-label').value = '';
+      copyCarSetup(d.key);
+      loadCarKeys();
+    });
+}
+
+function copyCarSetup(key) {
+  const url = carSetupUrl(key);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(
+      () => toast('Setup link copied. Open it on the phone.', 'success'),
+      () => prompt('Copy this setup link:', url)
+    );
+  } else {
+    prompt('Copy this setup link:', url);
+  }
+}
+
+function revokeCarKey(key, label) {
+  const who = label ? `"${label}"` : 'this key';
+  if (!confirm(`Revoke ${who}? That phone's app will stop getting updates.`)) return;
+  fetch('/api/device-keys/' + encodeURIComponent(key), { method: 'DELETE' })
+    .then(r => r.json())
+    .then(d => {
+      if (d.error) { toast(d.error); return; }
+      toast('Key revoked.', 'success');
+      loadCarKeys();
+    });
+}
+
 loadUsers();
 loadShareLinks();
+loadCarKeys();
 </script>
 {% endblock %}

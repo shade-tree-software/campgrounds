@@ -389,6 +389,9 @@ PHOTO_PEOPLE_FILE = os.path.join(TRIP_DATA_DIR, "photo_people.json")
 # Deleting a token here is the revoke: load_user re-checks this file every
 # request, so the visitor's session dies immediately.
 SHARE_TOKENS_FILE = os.path.join(TRIP_DATA_DIR, "share_tokens.json")
+# Per-phone keys for the Android Auto companion app (admin-issued, revocable);
+# see "Car app data" below. Gitignored with the rest of trip_data/.
+DEVICE_KEYS_FILE = os.path.join(TRIP_DATA_DIR, "device_keys.json")
 # Append-only access log: one JSON object per line (JSONL), written by
 # _log_access. Deliberately NOT a json dict like the files above — those are
 # read-modify-write, which on every request would be both slow and a
@@ -1361,9 +1364,11 @@ def _require_login_globally():
     # login page. Gating it instead stashed ?next=/logout, which meant the next
     # successful login redirected straight back into logout — a self-inflicted
     # loop you could never log in through.
+    # car_data authenticates by its own per-phone key (no session on a phone
+    # app), and refuses without one, so it skips the login redirect.
     elif request.endpoint in ('login', 'logout', 'service_worker', 'offline',
                               'sw_reset', 'share_login', 'serve_tile',
-                              'serve_pmtiles', None):
+                              'serve_pmtiles', 'car_data', None):
         return None
     if not current_user.is_authenticated:
         # full_path (not path) so a query string survives the round trip — e.g.
@@ -6147,6 +6152,139 @@ def api_share_link_delete(token):
     if token in links:
         del links[token]
         _save_json(SHARE_TOKENS_FILE, links)
+    return jsonify({"ok": True})
+
+
+# ── Car app data (Android Auto companion) ────────────────────────────────────
+#
+# The phone app lists the next roadside stops and campgrounds while driving and
+# hands the chosen one to the car's navigation app. It has no browser session,
+# so it authenticates with a per-phone key an admin issues on the Users page
+# (`Authorization: Bearer <key>`), revocable at any time. What it receives is
+# what the campground map already shows any logged-in user, plus the trip
+# plans' route points, which contributors see on /plans. It never receives the
+# home address, family locations or visit history: a plan's home legs start and
+# end at the plan's public `route_anchor`, and a plan without one has no legs
+# from or to home.
+
+_CAR_CAMPGROUND_DROP = frozenset({"location", "climate", "visit_count"})
+
+
+def _car_key_record():
+    """(key, record) for the request's bearer key, or (None, None)."""
+    auth = request.headers.get("Authorization", "")
+    key = auth[7:].strip() if auth.startswith("Bearer ") else ""
+    if not key:
+        return None, None
+    keys = _load_json(DEVICE_KEYS_FILE)
+    rec = keys.get(key)
+    return (key, rec) if isinstance(rec, dict) else (None, None)
+
+
+def _car_plans():
+    """Each plan's driving legs as points the app can route between."""
+    out = []
+    for slug, plan in trip_plans.list_plans(TRIP_PLANS_DIR):
+        checked = trip_plans.check_plan(plan, _locations_by_id(), _load_policies())
+        anchor = trip_plans._via_points([plan.get("route_anchor")])
+        prev = anchor[0] if anchor else None
+        legs = []
+        for s in checked["stops"]:
+            live = s.get("entry") or {}
+            pt = trip_plans._via_points([live.get("location") or s.get("location")])
+            if not pt:
+                prev = None
+                continue
+            legs.append({"date": s.get("date"), "day": s.get("day"),
+                         "from": prev, "via": s.get("via_points") or [],
+                         "to": pt[0], "name": live.get("name") or s.get("name"),
+                         "campground_id": live.get("id"), "nights": s.get("nights")})
+            prev = pt[0]
+        end = plan.get("end") or {}
+        if anchor and prev and end.get("date"):
+            legs.append({"date": end.get("date"), "day": end.get("day"), "from": prev,
+                         "via": checked["end_via_points"], "to": anchor[0],
+                         "name": "Home", "campground_id": None, "nights": None})
+        out.append({"slug": slug, "title": plan.get("title") or slug,
+                    "depart": plan.get("depart"), "return": plan.get("return"),
+                    "legs": legs})
+    return out
+
+
+@app.route('/api/car/data')
+def car_data():
+    """Everything the car app needs, in one gzipped JSON, revalidated by ETag."""
+    key, rec = _car_key_record()
+    if not key:
+        return jsonify({"error": "A valid device key is required."}), 401
+    plan_mtimes = []
+    for slug, _ in trip_plans.list_plans(TRIP_PLANS_DIR):
+        plan_mtimes.append(f"{slug}:{_file_mtime_ns(os.path.join(TRIP_PLANS_DIR, slug + '.json'))}")
+    etag = '"' + hashlib.sha256("|".join(
+        [str(_file_mtime_ns(p)) for p in _MAP_ETAG_INPUTS]
+        + plan_mtimes).encode()).hexdigest()[:32] + '"'
+    today = date.today().isoformat()
+    if rec.get("last_used") != today:
+        # One write a day per phone at most: enough to see which keys are live.
+        keys = _load_json(DEVICE_KEYS_FILE)
+        if key in keys:
+            keys[key]["last_used"] = today
+            _save_json(DEVICE_KEYS_FILE, keys)
+    if request.if_none_match.contains(etag.strip('"')):
+        return Response(status=304, headers={"ETag": etag})
+    camps = []
+    for m in _map_marker_rows(_load_campgrounds()):
+        try:
+            lat, lng = (float(x) for x in str(m.get("location", "")).split(","))
+        except ValueError:
+            continue
+        d = {k: v for k, v in m.items() if k not in _CAR_CAMPGROUND_DROP}
+        d["lat"], d["lng"] = lat, lng
+        camps.append(d)
+    roadside = [{k: v for k, v in r.items() if k != "maps_url"} for r in _load_roadside()]
+    resp = jsonify({"generated": datetime.now().isoformat(timespec="seconds"),
+                    "roadside": roadside, "campgrounds": camps,
+                    "plans": _car_plans()})
+    resp.headers["ETag"] = etag
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
+@app.route('/api/device-keys')
+def api_device_key_list():
+    denied = _require_admin()
+    if denied:
+        return denied
+    keys = _load_json(DEVICE_KEYS_FILE)
+    out = [{"key": k, "label": v.get("label", ""), "created": v.get("created", ""),
+            "last_used": v.get("last_used")} for k, v in keys.items()]
+    out.sort(key=lambda x: x["created"], reverse=True)
+    return jsonify(out)
+
+
+@app.route('/api/device-keys', methods=['POST'])
+def api_device_key_create():
+    denied = _require_admin()
+    if denied:
+        return denied
+    label = ((request.get_json() or {}).get('label') or '').strip()
+    key = secrets.token_urlsafe(24)
+    keys = _load_json(DEVICE_KEYS_FILE)
+    keys[key] = {"label": label, "created": datetime.now().isoformat(timespec='seconds')}
+    _save_json(DEVICE_KEYS_FILE, keys)
+    return jsonify({"ok": True, "key": key, "label": label})
+
+
+@app.route('/api/device-keys/<key>', methods=['DELETE'])
+def api_device_key_delete(key):
+    """Revoke a phone's key; its next data request is refused."""
+    denied = _require_admin()
+    if denied:
+        return denied
+    keys = _load_json(DEVICE_KEYS_FILE)
+    if key in keys:
+        del keys[key]
+        _save_json(DEVICE_KEYS_FILE, keys)
     return jsonify({"ok": True})
 
 

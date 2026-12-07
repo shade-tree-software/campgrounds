@@ -161,3 +161,4 @@
 - [Age-restricted = note line](feedback_age_restricted_note_line.md) — AWH 2026-12-01: 55+/adults-only never a drop on its own; 22 AZ parks restored; kit templates fixed
 - [Tribal-run parks are private](feedback_tribal_parks_private.md) — AWH 2026-12-05: tribe/tribal-enterprise operator = ownership private (6750, 6776 switched)
 - [Borderline ATV/price/long-stay: keep](feedback_borderline_atv_price_longstay_keep.md) — AWH 2026-12-07: borderline on ATV activity, price or long-term share = keep with caveat, don't ask; real off-road parks, rates well over, mostly residential still drop
+- [Android Auto companion app](project_android_auto_app.md) — 2026-12-07: next stops + campgrounds in the car, opens Maps/Waze; site side built (/api/car/data, phone keys), app in android-auto/ via GitHub Actions

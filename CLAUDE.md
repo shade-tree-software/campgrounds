@@ -332,6 +332,10 @@ Single mobile breakpoint at `max-width: 700px`; trips map has an extra `max-widt
 - `GET /api/access-log` — page-view + auth-transition history
 - `GET /s/<token>` — share-link login (login-exempt; honors `?next=` through `_safe_next`)
 
+### Car app (Android Auto companion, AWH 2026-12-07)
+- `GET /api/car/data` — login-exempt, authenticated instead by a per-phone key (`Authorization: Bearer <key>`, 401 without a valid one). One gzipped JSON (~450 KB) with the roadside stops, every campground's marker fields as `lat`/`lng` (no `climate`, no `visit_count`), and each trip plan's driving legs (`from`/`via`/`to` points; the home legs start and end at the plan's public `route_anchor`, and a plan without one has none). **Never the home address or family locations.** Revalidated by ETag; stamps the key's `last_used` at most once a day. Pinned by `tests/test_car_data.py`.
+- `GET/POST /api/device-keys`, `DELETE /api/device-keys/<key>` — admin-only key management, stored in gitignored `trip_data/device_keys.json` and shown on the Users page ("Car App Keys"). "Copy Setup Link" gives `ekkoauto://pair?server=<origin>&key=<key>`, which the phone app registers.
+
 ### Weather Finder (Open-Meteo forecast search)
 - `GET /campgrounds/weather` — the page (contributor-only via `_require_campground_view_page()` + `_require_contributor_page()`)
 - `GET /api/weather-finder/lookup?q=<name>` — contributor-only campground name search backing the by-name forecast lookup. Matched server-side and capped at 20, prefix matches first; `/api/campgrounds` would mean shipping ~12.9k rows to the browser to type into
