@@ -1,0 +1,50 @@
+{
+ "id": 10843,
+ "checked": "2026-12-07",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10364978 (read 2026-12-07): 'OlloKot Campground'; facility_rules scanAndPay 'S&P Only'; 'Ollokot CG has 13 sites all of which have picnic table, fire rings and parking areas'; 'The campground also has a well for drinking water and vault toilets. Primary use season is June to September'; fee 'Single unit campsites = $15.00/night ... A self-service fee station is located at the campground ... Please be prepared to pay with CASH or CHECK'; 'Advisory: The Hells Canyon Scenic Byway is usually closed by snow from late October through late May or early June'; amenities 'Drinking Water (hand pump)', 'Vault Toilets', 'River Access'; campsites API: 13 STANDARD NONELECTRIC sites 1-13, no lengths or coordinates; media API empty",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/ollokot-campground (read 2026-12-07; last updated August 20, 2026): 'Not maintained in the off-season.'; 'old growth ponderosa pine forest along the Wild and Scenic Imnaha River'; 'Seasons of Use June - September'; 'Single Site: $15 per night'; 'Vault toilet(s)'; 'Potable water is available at this site. Seasonally available.' Forest alerts listed: Anthony Fire Area Closure and McCully Fire Closure (order 06-16-01-26-14, Whitman Ranger District, the McCully Fire perimeter in the Elkhorns) - neither covers the Imnaha",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/offices (read 2026-12-07): 'Wallowa Mountains Office / Address: 201 East Second Street Joseph, OR 97846 / Phone: (541) 426-5546'",
+  "Esri World_Imagery 4326 exports (2026-12-07): the Imnaha at the FR 39 bridge is a ~8-13 m wetted channel (creek-sized) lined by a continuous riparian conifer belt; the campground spur runs north from FR 39 just east of the bridge into open old-growth ponderosa, its clearings ~40-60 m east of the river behind that belt; Blackhorse Campground (10773) is the separate loop south of FR 39. Stored pin 45.15080,-116.87680 is at the entrance on FR 39, ~125 m south of the clearings (fine)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always", "note": "Pay at the self-service fee station (cash or check) or by recreation.gov Scan & Pay."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364978 (facility rule scanAndPay 'S&P Only'; 'A self-service fee station is located at the campground ... CASH or CHECK'), read 2026-12-07",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "checked": "2026"},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/ollokot-campground ('Single Site: $15 per night') and recreation.gov 10364978 ('Single unit campsites = $15.00/night'), read 2026-12-07",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 13},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364978 ('Ollokot CG has 13 sites'; campsites API sites 1-13), read 2026-12-07",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364978/campsites (all 13 STANDARD NONELECTRIC; water from a hand-pump well), read 2026-12-07",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/ollokot-campground ('Vault toilet(s)'; 'Potable water is available at this site. Seasonally available.') and recreation.gov ('Drinking Water (hand pump)'), read 2026-12-07",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "06-01", "closes": "09-30", "note": "June - September; not maintained in the off-season, and the Hells Canyon Scenic Byway (FR 39) is usually snow-closed from late October to late May or early June."},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/ollokot-campground ('Seasons of Use June - September'; 'Not maintained in the off-season') and recreation.gov 10364978 ('Primary use season is June to September'; byway advisory), read 2026-12-07",
+   "method": "manual"
+  }
+ },
+ "note": "Wallowa-Whitman National Forest campground in old-growth ponderosa pine beside the Wild and Scenic Imnaha River, on the paved Hells Canyon Scenic Byway (Forest Road 39) just east of the Imnaha bridge; Blackhorse Campground is across the road. Water from a hand-pump well. --Claude",
+ "summary": "FS + rec.gov: $15, 13 sites, no hookups, vault toilets + hand-pump water, June-September; rec.gov is Scan & Pay only -> reservable false / fcfs always (was inheriting reservable). Phone 541-426-5546 confirmed (Wallowa Mountains Office). WATERFRONT riverview -> not waterfront RECOMMENDED (creek-sized Imnaha behind a riparian belt). Pin fine. No closure.",
+ "flags": [
+  "WATERFRONT riverview -> not waterfront RECOMMENDED (default down): on Esri imagery the Imnaha at the camp is a ~8-13 m wetted channel (creek-sized, so the on-water value could only ever be creekside), lined by a continuous riparian conifer belt; the campground spur's clearings sit ~40-60 m east of the channel behind that belt in old-growth ponderosa. recreation.gov has no site coordinates or photos, and no page shows a site looking onto the water, so no view can be confirmed. The stored evidence ('loop ~50-60m west of the river ... river visible across open/scattered-tree ground') has the river on the wrong side (the loop is EAST of the river) and does not mention the riparian belt. Replacement evidence: 'Esri 2026-12-07: Imnaha ~8-13 m wide (creek-sized) under a continuous riparian conifer belt; camp clearings ~40-60 m east of it in old-growth ponderosa; no rec.gov site points or photos -> not waterfront (view unconfirmed)'. Reversible: if AWH prefers to keep a view on 'along the Wild and Scenic Imnaha River', riverview stands.",
+  "BOOKING: recreation.gov lists the campground as Scan & Pay only (facility rule 'S&P Only', every site paid on arrival at a self-service fee station) -> reservable false, platform none, fcfs always (the entry was inheriting the federal row's reservable).",
+  "PHONE 541-426-5546 confirmed: FS 'Wallowa Mountains Office ... 201 East Second Street Joseph ... (541) 426-5546', the same address recreation.gov gives as the campground's mailing address. Website links (FS page + rec.gov 10364978) fine.",
+  "STATUS: open seasonally; the forest's two current closure orders (Anthony Fire, McCully Fire) are in the Whitman Ranger District, not the Imnaha. No max rig length is published (recreation.gov lists none; FR 39 is paved). Not a duplicate: Blackhorse 10773 (629 m) is the separate FS campground across FR 39; Coverdale 10848 6 km."
+ ]
+}

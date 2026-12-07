@@ -11,3 +11,4 @@ Per batch: `SCRATCH=$S audit/verify/kit/or/build_batch.sh p3-NNN` (then sed '(12
 - p3-917 (2026-12-07): 11 of 11, no drops; 10605 fees fixed (E Loop $36-57); 11111 Crown Point kept borderline (parked website removed, Google phone); pin 11083 600 m; Corral Creek 10873 call pending (Bly RD).
 - p3-918 (2026-12-07): 11 of 11, no drops; 10930 riverfront->not, 11093 coastal shore->inland (OHV caveat), 10620 riverfront->creekside; Harris Beach 148 sites $36-57; 4 phones; lead Fish Lake (Rogue).
 - p3-919 (2026-12-07): 11 of 11, no drops; 11100 Howard Prairie not->lakefront (W3-W7, repinned 600 m); 10812/10609 riverfront->riverview (10609 repinned 1.8 km); 11085 riverfront->not; Stub Stewart fees $39-61; lead Howard Prairie county camps.
+- p3-920 (2026-12-07): 10 of 11 (11033 unread, still queued), no drops; 10843/11123 riverview->not, 10868 not->riverview, 11089 riverfront->riverview; Oak Fork repinned 401 m. PAUSED here (AWH 2026-12-07): resume at p3-921.

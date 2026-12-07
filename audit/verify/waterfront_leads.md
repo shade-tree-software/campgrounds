@@ -1963,3 +1963,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10598 Harris Beach (p3-918): per-site photos of the southern A/D loops might show a filtered ocean view (coastal shore by the sightline rule).
 - 10806 Gone Creek (p3-918): optional re-pin to 45.11266,-121.77568 (~240 m).
 - 10780 Hoodview (p3-919): sites 035-037 a lakefront lead but under canopy; photos needed.
+- 10868 Pringle Falls (p3-920): site 4 ~17 m from the Deschutes behind a thin tree band - riverfront lead if a photo shows it open.
+- 11027 Promontory (p3-920): PGE map puts sites 33-41 on the reservoir side under canopy - lakeview lead.
