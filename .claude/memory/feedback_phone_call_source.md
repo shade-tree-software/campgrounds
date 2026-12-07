@@ -1,6 +1,6 @@
 ---
 name: feedback-phone-call-source
-description: "AWH 2026-11-11 - a phone answer from the operator is a valid curation source; dialmcp place_call available, but each call waits for AWH's go-ahead"
+description: "AWH 2026-11-11 - a phone answer from the operator is a valid curation source; since 2026-12-07 AWH places calls (remind with number + questions at office hours), no dialmcp"
 metadata:
   node_type: memory
   type: feedback
@@ -22,3 +22,5 @@ time. AWH said 2026-11-11 to wait until they say when to try the FIRST call (pla
 5649), and confirm each call with AWH before dialling. Offer AWH the listen_url.
 
 **Phone menus (2026-11-12):** the first call (J.F. Jacobson 13342, Madison City Hall 320-598-7373) failed twice: dialmcp's answering-machine detection reads an automated menu ("press 2 for a clerk") as voicemail and hangs up. An objective spelling out menu navigation and "not voicemail" was REFUSED by its screen as a possible bypass of a government office's channels. Don't keep rewording past a refusal. AWH then called Madison and Renville County Public Works (Lake Allie 5651) directly: both went to voicemail even via the clerk option, so the detection was right - small offices just don't always answer. Retry another day; a voicemail answer from dialmcp is not a service failure.
+
+**AWH 2026-12-07: AWH places the calls now.** "Cancel the call about Wah-Sha-She. When it is a reasonable time to call, remind me with the phone number and all the details and I will place the call." Same for Booneville and El Dorado. So don't dial: during the office's hours give AWH the number, who answers, and the exact questions, then record the answers AWH reports (dated, in curation_note).
