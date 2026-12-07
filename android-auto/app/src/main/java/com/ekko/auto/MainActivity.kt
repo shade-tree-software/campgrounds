@@ -3,6 +3,7 @@ package com.ekko.auto
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -53,6 +54,7 @@ class MainActivity : Activity() {
     private lateinit var list: LinearLayout
     private lateinit var reverseBtn: Button
     private lateinit var info: TextView
+    private lateinit var navBtn: Button
 
     private val listener = object : LocationListener {
         override fun onLocationChanged(location: Location) = onLocation(location)
@@ -84,6 +86,9 @@ class MainActivity : Activity() {
         buttons.addView(reverseBtn, weight)
         buttons.addView(refreshBtn, LinearLayout.LayoutParams(0, dp(64), 1f))
         root.addView(buttons)
+        navBtn = Button(this).apply { textSize = 16f; setOnClickListener { pickNavApp() } }
+        root.addView(navBtn, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(52)))
+        showNavApp()
         list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(8), 0, dp(8)) }
         info = TextView(this).apply { textSize = 13f; setPadding(0, dp(16), 0, dp(16)); alpha = 0.7f }
         val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -217,12 +222,44 @@ class MainActivity : Activity() {
         if (moved > 400f) draw()
     }
 
+    private fun showNavApp() {
+        navBtn.text = "Navigate with: " + NAV_LABELS[NAV_KEYS.indexOf(Prefs(this).navApp).coerceAtLeast(0)]
+    }
+
+    private fun pickNavApp() {
+        val current = NAV_KEYS.indexOf(Prefs(this).navApp).coerceAtLeast(0)
+        AlertDialog.Builder(this).setTitle("Navigate with")
+            .setSingleChoiceItems(NAV_LABELS, current) { d, which ->
+                Prefs(this).navApp = NAV_KEYS[which]; showNavApp(); d.dismiss()
+            }.show()
+    }
+
+    /**
+     * Open a stop in the chosen app. Google Maps and Waze get links that start
+     * turn-by-turn directions straight away; "default" sends a plain map link to
+     * whatever app the phone uses for those, and "ask" shows the chooser each time.
+     */
     private fun navigate(p: Place) {
-        val uri = Uri.parse("geo:${p.lat},${p.lng}?q=${p.lat},${p.lng}(${Uri.encode(p.name)})")
+        val geo = Intent(Intent.ACTION_VIEW,
+            Uri.parse("geo:${p.lat},${p.lng}?q=${p.lat},${p.lng}(${Uri.encode(p.name)})"))
+        val intent = when (Prefs(this).navApp) {
+            "gmaps" -> Intent(Intent.ACTION_VIEW, Uri.parse("google.navigation:q=${p.lat},${p.lng}"))
+                .setPackage("com.google.android.apps.maps")
+            "waze" -> Intent(Intent.ACTION_VIEW, Uri.parse("https://waze.com/ul?ll=${p.lat},${p.lng}&navigate=yes"))
+                .setPackage("com.waze")
+            "ask" -> Intent.createChooser(geo, "Navigate with")
+            else -> geo
+        }
         try {
-            startActivity(Intent(Intent.ACTION_VIEW, uri))
+            startActivity(intent)
         } catch (e: ActivityNotFoundException) {
-            status = "No navigation app is installed."
+            // The chosen app isn't installed: fall back to the phone's own choice.
+            try {
+                startActivity(geo)
+                status = "That navigation app isn't installed; used the phone's default."
+            } catch (e2: ActivityNotFoundException) {
+                status = "No navigation app is installed."
+            }
             draw()
         }
     }
@@ -287,5 +324,7 @@ class MainActivity : Activity() {
     companion object {
         // Five roadside stops plus tonight's campground and two others.
         private const val PHONE_ROWS = 8
+        private val NAV_KEYS = arrayOf("default", "ask", "gmaps", "waze")
+        private val NAV_LABELS = arrayOf("Phone's default", "Ask each time", "Google Maps", "Waze")
     }
 }

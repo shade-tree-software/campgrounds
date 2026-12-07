@@ -10,7 +10,10 @@ In a car without Android Auto, open EKKO Stops on the phone (in a mount). It sho
 picked the same way, in large type on a dark screen: up to five roadside stops, then tonight's
 planned campground and a couple of others within about two hours. Tap a row to open it in the
 navigation app (Google Maps or Waze, whichever answers a map link). **Reverse** and **Refresh**
-sit above the list. The screen stays on while the app is in front and the list updates every
+sit above the list. **Navigate with** picks the app a tap opens: the phone's default map
+app, a chooser every time, or Google Maps / Waze directly (those two start turn-by-turn
+directions at once; if the chosen one isn't installed, the phone's default is used). The
+setting is for the phone screen; on the Android Auto screen a tap goes to the car's navigation app. The screen stays on while the app is in front and the list updates every
 ~400 m; the app does nothing in the background, so keep it open.
 
 ## How "next" is decided

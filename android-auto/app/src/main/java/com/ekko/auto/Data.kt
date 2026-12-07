@@ -58,6 +58,10 @@ class Prefs(context: Context) {
     var fetchedAt: Long
         get() = sp.getLong("fetchedAt", 0L)
         set(v) = sp.edit().putLong("fetchedAt", v).apply()
+    /** Phone screen only: "default" (the phone's map-link app), "ask", "gmaps" or "waze". */
+    var navApp: String
+        get() = sp.getString("navApp", "default") ?: "default"
+        set(v) = sp.edit().putString("navApp", v).apply()
     val configured: Boolean get() = !server.isNullOrBlank() && !key.isNullOrBlank()
 }
 
