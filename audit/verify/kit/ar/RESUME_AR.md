@@ -47,3 +47,4 @@ Per batch: `SCRATCH=$S audit/verify/kit/ar/build_batch.sh p3-NNN`, spawn ONE gen
 - Lead 5 (2026-12-07): NO SPLIT - Jefferson Ridge ridge loop is 0.76 km from loop 2 on the same park road, one rec.gov campground; 5206 pin moved out of the cove (34.14945,-94.11882, 163.1 m), note no longer relies on height. Next id 15931.
 - Lead 6 (2026-12-07): ADDED Beaver Lake Glamping & RV Resort 15931 (formerly Hide A Way; one park under three names; Newbook $39.01-49.04; 84 FHU sites; not waterfront, ~210 m through forest; borderline long-stay caveat). Next id 15932.
 - Lead 7 (2026-12-07): SKIP - Heber Springs RV Park: own domain now spam, tourism listing withdrawn, Facebook only, no current rate (RV Life camper rates 2017-22). Next id 15932.
+- Lead 8 (2026-12-07): SKIP - Indian Springs RV Park, El Dorado: own page posts $60/day plus tax (RV Life last rate $60), no gateway within 40 km, not a Good Sam Park; also long-stay leaning. Next id 15932.
