@@ -1,0 +1,9 @@
+# Oregon phase 7 - resume notes
+
+Queued 2026-12-07: 629 entries (380 federal, 114 local, 79 private, 56 state). Order and go-ahead (AWH 2026-11-29): after AR (COMPLETE 2026-12-07), every remaining state in succession, no per-state ask, ONE agent at a time, until AWH says stop. Oregon is first by queue size.
+
+Kit (built 2026-12-07 from kit/ar/): or_head.txt (state brief), mkpara_or.py, agent_prompt_template.txt, lessons.txt (TX/OK/AR lessons + an OR-start line), build_batch.sh, commit_batch.sh, lead_build.sh / lead_template.txt / lead_apply.sh (leads in audit/verify/leads/or_leads.txt), apply_parent_edits.py. Next id 15933.
+
+Per batch: `SCRATCH=$S audit/verify/kit/or/build_batch.sh p3-NNN` (then sed '(12 entries)' -> '(11 entries)' in $S/p3-NNN_prompt.txt), spawn ONE general-purpose agent with "Read and follow $S/p3-NNN_agent.txt exactly" + the extra-rules paragraph (own result files only; one headless browser under flock + timeout 180; dry-run apply only; no git; no UA override; one URL per curl, one command per Bash call; report refusals; NED elevation for pin moves; new phone/operator; the 2026-12-07 height/borderline rules). Apply: drops -> criteria_drops.py `# Oregon phase 7` block + --apply + mv results to applied/; `python3 -I audit/verify/apply.py --apply <kept>`; post script via kit/post_head.py (pin/ph/web/wf/save; wf refuses --AWH entries); append waterfront_leads.md / criteria_followups.md / leads/or_leads.txt; then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/or/commit_batch.sh p3-NNN "<resume line>" "<commit subject>"`.
+
+## Batches
