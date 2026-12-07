@@ -1,0 +1,11 @@
+- 14664 done: rates restructured; non-renter W/E $45 min (floor reading) vs $70 additive -> call; 30A no sewer/dump; camping.com engine; Google 4.4; wf lead (river ~32-45 m, 'RV River sites')
+- 13683 done: $18-24, 48 sites max77, May15-Sep14 new, PIN 505 m -> 35.4641,-92.1520 (NED 144.4), not wf -> lakefront rec on A11-A12 (~30 m to 141.1 m pool, photos)
+- 13158 done: $20-22, 49 sites 50A water 10 sewer, max48, Mar1-Dec15, fcfs never; lakefront CONFIRMED on Cowhide 2 45-48 (46 at 167.25 vs 167.03); borderline split 925 m noted
+- 5357 done: $25 (55+/winter $15 in note), 36 sites 30/50 water, laundry/dump, YR, max stay 28; max_rig 40 cleared; lakeview confirmed (40-50 m thru hardwoods)
+- 13520 done: no official page; presence Google (870-415-9635) + RV Life 3* last rev 2024-06; hookups/sites/dump re-sourced reported; not wf kept; phone 364-6136 -> 415-9635
+- 14663 done: $30 nightly / $385 monthly; FHU 50; Hipcamp 2 sites of ~15 (~13%) -> keep w/ mostly long-term line; Google 4.9
+- 5355 done: Campspot not taking reservations Dec26/May27 (status watch, lease 3-yr from Dec 2023); fees kept; PIN 300 m -> 35.5688,-92.2940 (154.0); phone 6030->6011
+- 13159 done: $22-26, 63 sites 30A max40, Apr1-Oct30, wknd2/hol3; lakefront -> lakeview (rec.gov 'most no view'; 33 at 178 vs pool 169.7, 60 m+)
+- 13521 done: Campspot river-front RV $49 (May 27) / 36.75 (Oct 26), 50A+water, 7 RV sites listed, count 45 cleared; riverfront confirmed (~70 m, photo); phone -> 870-856-2356; Campspot 3.3/62
+- 13160 done: $24-26, 37 sites 50A/30A water, max50, Apr1-Oct30, wknd2/hol3; lakefront CONFIRMED on B01-B02 (~42 m to 201.78 pool, photo)
+- 13161 done: $18-24, 26 sites (21x30A, no water), max75, May15-Sep14, hol3; lakeview -> not waterfront (A11/A12 80-90 m back, 14-16 m up, road between, photos no lake)

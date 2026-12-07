@@ -1947,3 +1947,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 5192 Ozan Point (p3-912): MVK map puts sites 41-47 and 20-28 at the shore, 3.7-5 m above the 408-ft pool under pine canopy; not waterfront -> lakeview possible.
 - 13162 Oakland Park (p3-912): north sites 4-5 ~55-60 m from the pool line.
 - 5248 Horsehead Lake (p3-912): open shore clearings 1.5-2.2 m above the water at 35.5656-35.5666,-93.6391, no site tied to them.
+- 14664 Caddo River Camping (p3-913): sells 'RV River sites' on a 32-45 m wide river; no site placeable on imagery.
+- 5355 Fairfield Bay (p3-913): shore-road sites 30-40 m from the water under trees, no site numbers.
