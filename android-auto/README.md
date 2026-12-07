@@ -1,0 +1,46 @@
+# EKKO Stops: Android Auto companion
+
+A sideloaded Android Auto app. On the car screen it lists the next roadside stops, tonight's
+planned campground and a couple of other campgrounds within about two hours. Tap one and the
+car's navigation app (Google Maps or Waze, whichever is the default) takes you there.
+
+## How "next" is decided
+
+1. **Plan day:** when a trip plan has a driving day dated today and the car is within 3 km of
+   that day's road line, stops are ordered by where they fall further along the line. Times are
+   OSRM's road times; a stop off the route adds its detour at about 30 mph.
+2. **No plan, or off the plan's line:** the direction of the last ~1.5 km driven at road speed
+   (over ~20 mph). It survives stops, so a gas station or parking lot doesn't scramble it, and
+   expires after 20 minutes without road-speed driving. Stops within 50° of that direction count.
+3. **No recent road-speed travel:** the nearest stops in every direction, each with an arrow.
+
+**Reverse** on the car screen flips "ahead" (for when you've turned around). **Refresh** re-downloads.
+
+The road line for a plan day is fetched from the public OSRM server using the plan's own points
+(its public route anchor, via points and stops), never the phone's position.
+
+## Data
+
+`GET /api/car/data` on the site, with a per-phone key (`Authorization: Bearer`). The app keeps the
+last download for dead zones and re-checks when the car screen opens if the copy is over an hour
+old (a 304 costs almost nothing). The response never includes the home address or family
+locations.
+
+## Install
+
+1. Download `ekko-stops.apk` from the repo's **car-app-latest** release on the phone and install
+   it (allow installs from the browser when asked).
+2. Turn on Android Auto developer mode (Android Auto settings → tap *Version* ten times), then in
+   its developer settings turn on **Unknown sources**.
+3. On the site, Users → **Car App Keys** → Create Key, then **Copy Setup Link**. Open that link on
+   the phone (text it to yourself); the app saves the site and key and downloads the data.
+4. Allow location when asked.
+
+## Build
+
+GitHub Actions (`.github/workflows/android-auto.yml`) builds on every push that touches
+`android-auto/`. There is no local build: the dev box has no Java or Android SDK.
+
+**Signing:** with no secrets set, each build gets a new debug key, so an update means uninstalling
+first. To update in place, add repo secrets `EKKO_KEYSTORE_B64` (a base64 PKCS12 keystore),
+`EKKO_KEYSTORE_PASSWORD`, `EKKO_KEY_ALIAS` and `EKKO_KEY_PASSWORD`.

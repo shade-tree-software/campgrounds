@@ -1,0 +1,60 @@
+# Builds the EKKO Stops Android Auto app (android-auto/) and publishes the APK
+# as the "car-app-latest" release, so the phone can download it from one fixed
+# link. The APK holds no secrets: the site address and key arrive later by the
+# setup link on the Users page.
+name: Car app
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "android-auto/**"
+      - ".github/workflows/android-auto.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      # Optional fixed signing key (repo secrets). Without it each build is signed
+      # with a fresh debug key, and installing an update means uninstalling first.
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.EKKO_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/ekko.p12"
+            echo "EKKO_KEYSTORE=$RUNNER_TEMP/ekko.p12" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build
+        env:
+          EKKO_KEYSTORE_PASSWORD: ${{ secrets.EKKO_KEYSTORE_PASSWORD }}
+          EKKO_KEY_ALIAS: ${{ secrets.EKKO_KEY_ALIAS }}
+          EKKO_KEY_PASSWORD: ${{ secrets.EKKO_KEY_PASSWORD }}
+        run: gradle -p android-auto assembleRelease --no-daemon --stacktrace
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android-auto/app/build/outputs/apk/release/app-release.apk ekko-stops.apk
+          gh release delete car-app-latest --yes --cleanup-tag || true
+          gh release create car-app-latest ekko-stops.apk \
+            --title "EKKO Stops (car app) build ${{ github.run_number }}" \
+            --notes "Sideload build from ${{ github.sha }}. Install on the phone, then open the setup link from the site's Users page." \
+            --target "${{ github.sha }}" --prerelease

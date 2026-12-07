@@ -1,0 +1,116 @@
+package com.ekko.auto
+
+/** One line on the car screen. `place` null = an information row. */
+class Entry(val title: String, val text: String, val place: Place?)
+
+class Result(val mode: String, val entries: List<Entry>)
+
+/**
+ * Picks the next stops. Order of trust: today's plan route (when the car is
+ * within 3 km of it), then the remembered direction of travel, then every
+ * direction with an arrow. `reverse` flips "ahead" for a car going back.
+ */
+object Ranker {
+    private const val MI = 1609.344
+    private const val ROADSIDE_OFF_M = 3 * MI          // a stop up to 3 mi off the route
+    private const val CAMP_OFF_M = 5 * MI              // a campground up to 5 mi off
+    private const val CAMP_HORIZON_S = 2 * 3600.0      // campgrounds within about two hours
+    private const val ROAD_FACTOR = 1.3                // road miles per straight-line mile
+    private const val ROAD_SPEED = 24.6                // ~55 mph, m/s, off-plan estimate
+    private const val DETOUR_SPEED = 13.4              // ~30 mph to reach a stop off the route
+
+    class PlanState(val leg: Leg, val route: Route,
+                    val roadside: List<Route.OnRoute>, val camps: List<Route.OnRoute>)
+
+    fun rank(snap: Snapshot, lat: Double, lng: Double, heading: Double?, reverse: Boolean,
+             plan: PlanState?, rows: Int): Result {
+        val roadsideRows = maxOf(2, rows - 3)
+        plan?.let { ps ->
+            val here = ps.route.project(lat, lng)
+            if (here.offM <= 3000) return planRank(ps, here, reverse, rows, roadsideRows)
+        }
+        if (heading != null) {
+            val dir = if (reverse) (heading + 180) % 360 else heading
+            return coneRank(snap, lat, lng, dir, rows, roadsideRows, plan?.leg)
+        }
+        return allRank(snap, lat, lng, rows, roadsideRows, plan?.leg)
+    }
+
+    private fun miles(m: Double) = if (m < 10 * MI) String.format("%.1f mi", m / MI) else "${Math.round(m / MI)} mi"
+
+    private fun minutes(s: Double): String {
+        val min = Math.round(s / 60).toInt()
+        return if (min < 60) "~$min min" else "~${min / 60} h ${min % 60} min"
+    }
+
+    private fun entry(p: Place, distM: Double, etaS: Double, extra: String?, tonight: Boolean): Entry {
+        val title = (if (p.camp) (if (tonight) "Tonight: " else "Camp: ") else "") + p.name
+        val bits = listOfNotNull(miles(distM), minutes(etaS), extra, p.detail.ifBlank { null })
+        return Entry(title, bits.joinToString(" · "), p)
+    }
+
+    private fun pad(list: MutableList<Entry>, rows: Int, why: String): List<Entry> {
+        while (list.size < rows) list.add(Entry(if (list.isEmpty()) "No stops found" else "—", why, null))
+        return list.take(rows)
+    }
+
+    private fun planRank(ps: PlanState, here: Route.Proj, reverse: Boolean, rows: Int, roadsideRows: Int): Result {
+        val dir = if (reverse) -1 else 1
+        fun ahead(o: Route.OnRoute) = (o.alongM - here.alongM) * dir > 150
+        fun eta(o: Route.OnRoute) = Math.abs(o.alongS - here.alongS) + o.offM / DETOUR_SPEED
+        fun dist(o: Route.OnRoute) = Math.abs(o.alongM - here.alongM) + o.offM
+        val road = ps.roadside.filter { ahead(it) }.sortedBy { (it.alongM - here.alongM) * dir }
+            .take(roadsideRows).map {
+                entry(it.place, dist(it), eta(it), if (it.offM > 400) "${miles(it.offM)} off route" else null, false)
+            }
+        val tonightId = if (!reverse) ps.leg.campgroundId else null
+        val camps = ps.camps.filter { ahead(it) && !it.place.closed && eta(it) <= CAMP_HORIZON_S }
+            .sortedBy { eta(it) }
+        val picked = ArrayList<Entry>()
+        camps.firstOrNull { it.place.id == tonightId }?.let { picked.add(entry(it.place, dist(it), eta(it), null, true)) }
+        camps.filter { it.place.id != tonightId }.take(if (picked.isEmpty()) 3 else 2)
+            .forEach { picked.add(entry(it.place, dist(it), eta(it), null, false)) }
+        val all = (road + picked).toMutableList()
+        val label = (if (reverse) "Back along " else "Plan ") + (ps.leg.day?.let { "day $it" } ?: "route")
+        return Result(label, pad(all, rows, "Nothing else along today's route"))
+    }
+
+    private fun coneRank(snap: Snapshot, lat: Double, lng: Double, dir: Double,
+                         rows: Int, roadsideRows: Int, leg: Leg?): Result {
+        fun inCone(p: Place) = Geo.angleDiff(Geo.bearing(lat, lng, p.lat, p.lng), dir) <= 50
+        val road = snap.roadside.asSequence()
+            .map { it to Geo.meters(lat, lng, it.lat, it.lng) }
+            .filter { (p, d) -> d in 300.0..(100 * MI) && inCone(p) }
+            .sortedBy { it.second }.take(roadsideRows)
+            .map { (p, d) -> entry(p, d * ROAD_FACTOR, d * ROAD_FACTOR / ROAD_SPEED, null, false) }.toList()
+        val maxCampM = CAMP_HORIZON_S * ROAD_SPEED / ROAD_FACTOR
+        val camps = snap.camps.asSequence().filter { !it.closed }
+            .map { it to Geo.meters(lat, lng, it.lat, it.lng) }
+            .filter { (p, d) -> d in 300.0..maxCampM && inCone(p) }
+            .sortedBy { it.second }.toList()
+        val picked = ArrayList<Entry>()
+        leg?.campgroundId?.let { id ->
+            camps.firstOrNull { it.first.id == id }?.let { (p, d) ->
+                picked.add(entry(p, d * ROAD_FACTOR, d * ROAD_FACTOR / ROAD_SPEED, null, true)) }
+        }
+        camps.filter { it.first.id != leg?.campgroundId }.take(if (picked.isEmpty()) 3 else 2)
+            .forEach { (p, d) -> picked.add(entry(p, d * ROAD_FACTOR, d * ROAD_FACTOR / ROAD_SPEED, null, false)) }
+        return Result("Heading " + Geo.compass(dir).substringAfter(' '),
+            pad((road + picked).toMutableList(), rows, "Nothing else ahead within range"))
+    }
+
+    private fun allRank(snap: Snapshot, lat: Double, lng: Double, rows: Int, roadsideRows: Int, leg: Leg?): Result {
+        fun e(p: Place, d: Double, tonight: Boolean) = entry(p, d * ROAD_FACTOR, d * ROAD_FACTOR / ROAD_SPEED,
+            Geo.compass(Geo.bearing(lat, lng, p.lat, p.lng)), tonight)
+        val road = snap.roadside.map { it to Geo.meters(lat, lng, it.lat, it.lng) }
+            .filter { it.second >= 300 }.sortedBy { it.second }.take(roadsideRows).map { e(it.first, it.second, false) }
+        val maxCampM = CAMP_HORIZON_S * ROAD_SPEED / ROAD_FACTOR
+        val camps = snap.camps.filter { !it.closed }.map { it to Geo.meters(lat, lng, it.lat, it.lng) }
+            .filter { it.second in 300.0..maxCampM }.sortedBy { it.second }
+        val picked = ArrayList<Entry>()
+        leg?.campgroundId?.let { id -> camps.firstOrNull { it.first.id == id }?.let { picked.add(e(it.first, it.second, true)) } }
+        camps.filter { it.first.id != leg?.campgroundId }.take(if (picked.isEmpty()) 3 else 2)
+            .forEach { picked.add(e(it.first, it.second, false)) }
+        return Result("All directions", pad((road + picked).toMutableList(), rows, "Nothing else within range"))
+    }
+}
