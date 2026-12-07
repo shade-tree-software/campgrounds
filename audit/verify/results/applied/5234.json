@@ -1,0 +1,56 @@
+{
+ "id": 5234,
+ "checked": "2026-12-06",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232672 (plain curl 2026-12-06): 'PINEY BAY', phone 479-885-3029, point 35.39944,-93.31444, not deactivated, 189 Private Road 2720, London; 'Piney Bay offers 68 reservable campsites, all equipped with electric hookups, along with a large group picnic shelter. Campers enjoy hot showers, two boat ramps, a playground and a swim beach'; notice 'Two tents or one RV and one tent per campsite'; rules minWeekendStay 2 'Ignore Holidays' and minHolidayWeekendStay 3 (2008-2050), maxStay 14 rolling 30",
+  "https://www.recreation.gov/api/camps/campgrounds/232672/rates (plain curl 2026-12-06): Peak Season 03-01..10-31 in 2026, 2027, 2028: STANDARD ELECTRIC $22, the u18 template $24, the u20 template $26, STANDARD NONELECTRIC $16, group shelter $75",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232672 and /api/camps/campgrounds/232672/campsites (plain curl 2026-12-06): 91 overnight sites - 86 STANDARD ELECTRIC (A1-A2, B 29, D 4 at 50 A, E 12, F 4, G 35) and 5 tent-only NONELECTRIC (A3-A5, E07-E08); price_range $22 on E/F and 22 G sites (30 A), $24 on A1-A2, B and 13 G sites, $26 on D (50 A); water at A, B, D and 13 G sites; RV max length 22-80 ft (A1 80 ft; G03 and E12 22 ft); F4 pull-through; one G site 'Not Available'",
+  "https://www.recreation.gov/api/camps/availability/campground/232672/month (plain curl 2026-12-06): October 2026 nights through 10-31; no inventory November 2026-February 2027; March 2027 open from 03-01",
+  "https://cwms-data.usace.army.mil/cwms-data/levels?office=SWL&level-id-mask=*Dardanelle* (plain curl 2026-12-06): LD10_Dardanelle Top of Normal 103.02 m (338 ft), Top of Operating 103.08 m",
+  "USGS 3DEPElevation getSamples (lidar transects from the rec.gov site points toward the shore, 2026-12-06; lidar water 102.88 m): E01 104.47 m (1.45 m above 103.02 m normal pool, pool line ~20 m NW), E03 107.4 (4.3 m, ~28 m), E06 105.7 (2.7 m, ~20 m), E09 106.0 (3.0 m, ~20 m), E11 105.9 (2.8 m, ~17 m); D01 105.5 (2.4 m, ~24 m), D03 105.0 (2.0 m, ~14 m); B north row B15 104.6, B17 105.0, B19 104.0, B21 104.6, B25 104.7, B28 106.3 (1.0-3.3 m up, 16-28 m)",
+  "Esri World_Imagery 1.1 km and 240 m frames with the site points (2026-12-06): loop E's sites stand between its road and the shore on open grass under scattered trees, 15-25 m from the water; loop D's four sites sit by the ramp on the shore; loop B's north row backs onto a wooded shore fringe; G is a wooded interior loop; the swim beach and ramp lot lie between G and the shore",
+  "trips.campground_references(5234) = [] (2026-12-06)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 22, "nightly_high": 26, "currency": "USD", "checked": "2027", "note": "30-amp sites in loops E, F and most of G $22; A, B and the water-hookup G sites $24; 50-amp loop D $26. Tent-only sites (A3-A5, E07-E08) $16."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232672/rates with each site's price_range in the catalog (Peak Season 03-01..10-31, 2026-2028), read 2026-12-06",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "recreation.gov campsite catalog 232672 (Electricity Hookup 50 on D, 30 elsewhere; Water Hookup on A, B, D and 13 G sites), read 2026-12-06",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 91, "max_rig_ft": 80, "pull_through": true},
+   "source": "recreation.gov campsite catalog 232672 (91 overnight sites: 86 electric + 5 tent-only; RV max length to 80 ft at A1; F4 pull-through), read 2026-12-06; the facility description still says 68",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232672 ('Campers enjoy hot showers'), read 2026-12-06",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "03-01", "closes": "10-31", "note": null},
+   "source": "recreation.gov 232672 availability calendar (October 2026 nights through the 31st; no inventory November 2026-February 2027; March 2027 open from the 1st) and the rate season 03-01..10-31 (2026-2028), read 2026-12-06",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}], "max_stay_nights": 14, "note": "One RV and one tent, or two tents, per site. No more than 14 nights in any 30."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232672 (rules minWeekendStay 2, minHolidayWeekendStay 3, maxStay 14 rolling 30; notice), read 2026-12-06",
+   "method": "manual"
+  }
+ },
+ "note": "USACE (Little Rock District) campground on the Piney Bay arm of Lake Dardanelle near London. Loop E's sites line the shore on open grass, loop D's four 50-amp sites sit by the ramp, and loop B's north row backs onto the wooded shore; G is a wooded interior loop. Two boat ramps, swim beach, playground, group shelter. --Claude",
+ "summary": "rec.gov record/rates/catalog/calendar: fees 22 -> 22-26; count 68 -> 91 (86 electric + 5 tent-only), 50 A (loop D), water at most loops, max 80 ft, F4 pull-through; season Mar 1-Oct 31 confirmed (derived -> manual); weekend 2 / holiday 3 minimums, 14 in 30; showers confirmed. Lakefront CONFIRMED on loop E (E01-E06, E09-E11, E13: 1.5-4.3 m above the 338-ft pool, 17-28 m, open grass) and D (D01-D04). Phone '' -> 479-885-3029. Pin 74 m from the site centroid.",
+ "flags": [
+  "WATERFRONT lakefront CONFIRMED. Lake Dardanelle top of normal pool 103.02 m (338 ft, CWMS SWL). Loop E's RV sites stand between their road and the shore on open grass with scattered trees: E01 1.45 m above pool ~20 m from it, E06 2.7 m ~20 m, E09 3.0 m ~20 m, E11 2.8 m ~17 m, E03 4.3 m ~28 m (E07/E08 are tent-only, E12 is a 22-ft site); loop D's D01-D04 sit 2.0-2.4 m up, 14-24 m from the water by the ramp. Loop B's north row (B15-B28) is 1.0-3.3 m up, 16-28 m back, behind a wooded fringe. Replacement evidence: 'Loop E RV sites E01-E06, E09-E11, E13 1.5-4.3 m above the 338-ft pool, 17-28 m over open grass between the loop road and the shore; D01-D04 2-2.4 m up, 14-24 m (3DEP + rec.gov site points + Esri 2026-12-06) - lakefront.'",
+  "PHONE: '' -> 479-885-3029 (recreation.gov facility phone).",
+  "SITES: stored count 68 (note prose, matching rec.gov's own description '68 reservable campsites') -> 91 overnight sites in the live catalog (86 electric, 5 tent-only; 90 reservable, one G site 'Not Available'). 21 RV sites are not in the stored count; the description looks outdated.",
+  "FEES: stored $22 was only the cheapest tier; $24 and $26 (50 A) sites added as the high.",
+  "BOOKING: rec.gov weekend 2-night and holiday 3-night minimums live (2008-2050) - recorded in min_stay.",
+  "PIN 35.3985,-93.3170 sits by the G loop entrance, 74 m from the centroid of the 88 located site points (35.39811,-93.31634) - fine. Loop E/F (centroid ~35.3972,-93.3225) lies ~600 m W of G on the same park road - one rec.gov facility, not a split."
+ ]
+}

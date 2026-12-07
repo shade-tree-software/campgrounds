@@ -1938,3 +1938,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 5152 Lake Frierson SP (p3-907): brochure map draws RV sites 6 and 7 beside the boat ramp - possible lakefront, hidden under trees.
 - 5150 Lake Poinsett SP (p3-907): old brochure says 'overlooking the lake'; pads ~125 m through woods - contrary-claim lead.
 - 5160 Rocky Branch, Beaver Lake (p3-909): UPGRADE LEAD not waterfront -> lakefront (stored evidence read at the wrong pin, now moved 857 m): east-loop sites 009-013 and 016 (012 36.342874,-93.933447; 016 36.343761,-93.933468) 1.7-2.9 m above full pool (341.81 m), 15-20 m over open banks; 007/008 lakeside but capped at 22 ft; 014/015/017 face the buoyed swim area. For AWH with the Hickory Creek (5157) height question.
+- 5216 Tompkins Bend (p3-910): B19/B20 come closest (B20 2.5 m up at ~24 m through a pine strip) - lakefront only if a site photo shows an open path to the water.

@@ -1,0 +1,11 @@
+- 5170 done: fees 26-26 (BLOO $24 template unused), 28 sites, 50A, May1-Sep29, lakeview confirmed (6.6-13 m), pin fine
+- 5347 done: count 23, dump; riverview -> not wf (11.7 m up, 64-88 m woods); phone ''->479-997-1321
+- 5161 done: $22, 26 sites, 30A, max 43 (5 sites <=20 ft), May1-Sep14, not wf confirmed (bluff), pin fine
+- 5311 done: fees 34-56.10 (E-only $25 not motorhome), count 64->32, Google 4.7, admin fee 2.99% question, long-stay pass
+- 14660 done: $35-37 confirmed, 47 sites, phone booking, name -> William O. Darby RV Community, Google 4.5, share unmeasured
+- 5262 done: $40 confirmed, 11 PT, 50A FHU, YR, phone, Google 4.8, long-term contracts caveat
+- 5234 done: fees 22-26, 91 sites (68->91), 50A, Mar1-Oct31, lakefront confirmed (E row, D), phone ''->479-885-3029
+- 5216 done: $24, 75 sites (77->75), 50A, YR, lakeview confirmed (B20 2.5 m/24 m through trees, lead)
+- 5349 done: DROP CANDIDATE closed since 2023-03-31 tornado (until further notice), status temp closed; phone city 501-791-8538/8537
+- 5237 done: fees 24-26, 33 sites, YR (17-34 closed Dec-Feb), 42 in 60, not wf confirmed
+- 5344 done: $25-40, 50A FHU, website -> grandmaraiscampground.com, phone 870-951-0469, pin move 284 m to 33.0578,-92.1467, not wf
