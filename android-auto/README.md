@@ -60,6 +60,11 @@ locations.
 GitHub Actions (`.github/workflows/android-auto.yml`) builds on every push that touches
 `android-auto/`. There is no local build: the dev box has no Java or Android SDK.
 
-**Signing:** with no secrets set, each build gets a new debug key, so an update means uninstalling
-first. To update in place, add repo secrets `EKKO_KEYSTORE_B64` (a base64 PKCS12 keystore),
-`EKKO_KEYSTORE_PASSWORD`, `EKKO_KEY_ALIAS` and `EKKO_KEY_PASSWORD`.
+**Signing (fixed key since 2026-12-07):** builds are signed with one release key kept in the repo
+secrets `EKKO_KEYSTORE_B64` (base64 PKCS12, alias `ekko`), `EKKO_KEYSTORE_PASSWORD`,
+`EKKO_KEY_ALIAS` and `EKKO_KEY_PASSWORD`, so each new build installs over the last. The first
+build with it still needs one uninstall, because builds 1-3 were signed with throwaway debug keys.
+The only other copy is on the dev box, outside the repo: `~/.config/ekko/ekko-stops-release.p12`
+and its `.password` file. **Keep a backup of those two files** — if the key is lost, the next
+build signs with a new one and every phone has to uninstall again. Never commit them. Without
+the secrets, the workflow falls back to a debug key.
