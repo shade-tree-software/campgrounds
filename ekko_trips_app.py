@@ -5703,12 +5703,20 @@ def plan_detail(slug):
     home = None
     if home_cfg.get("home_lat") is not None and home_cfg.get("home_long") is not None:
         home = [home_cfg["home_lat"], home_cfg["home_long"]]
+    # A public place near home (the plan's `route_anchor`, "lat,lng") that the
+    # browser may send to the router in home's stead, so the legs to and from
+    # home draw on roads without the address leaving the page. It lives in the
+    # plan, not home.json, because plans reach PA by plan-pa.sh and home.json
+    # can't be written there.
+    anchor = trip_plans._via_points([plan.get("route_anchor")]) if home else []
     return render_template('trip_plan.html', title=plan.get("title") or 'Plan',
                            active_nav='plans', is_admin=current_user.is_admin,
                            plan=plan, slug=slug, stops=checked["stops"],
                            end_findings=checked["end_findings"],
                            end_label=checked["end_label"],
-                           summary=checked["summary"], home=home)
+                           summary=checked["summary"], home=home,
+                           route_anchor=anchor[0] if anchor else None,
+                           end_vias=checked["end_via_points"])
 
 
 # ── Photo move between stays/events ───────────────────────────────────────

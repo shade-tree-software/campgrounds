@@ -139,6 +139,12 @@ class TestLoading(unittest.TestCase):
         self.assertEqual(out[0]["via_points"], [[34.5203, -106.2434], [34.6006, -105.2075]])
         self.assertEqual(out[1]["via_points"], [])
 
+    def test_end_via_points(self):
+        plan = _plan(_stop(1, "2027-10-01", 1))
+        self.assertEqual(trip_plans.check_plan(plan, {})["end_via_points"], [])
+        plan["end"] = {"via": ["36.0,-79.8", "bad"]}
+        self.assertEqual(trip_plans.check_plan(plan, {})["end_via_points"], [[36.0, -79.8]])
+
     def test_slugs_cannot_escape(self):
         d = tempfile.mkdtemp()
         for bad in ("../users", "..", "a/b", "", ".hidden"):

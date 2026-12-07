@@ -167,6 +167,8 @@
 {% block scripts %}
 <script>
 const HOME = {{ home | tojson }};
+const ANCHOR = {{ route_anchor | tojson }};
+const END_VIAS = {{ end_vias | tojson }};
 // Each stop's position: the live database entry's pin when it still exists,
 // else the plan's own copy (a dropped entry still draws where it was).
 const LIVE = {{ stops | map(attribute='entry') | list | tojson }};
@@ -227,26 +229,32 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
   if (bounds.length) map.fitBounds(bounds, { padding: [24, 24] });
 
   // Straight dashed legs first, replaced by road geometry when OSRM answers.
-  // Home's legs stay straight on purpose: routing them would send the home
-  // address to a third-party server, and the out-and-back drive is the one
-  // nobody needs drawn.
+  // The router never sees the home address: with a route anchor (a public
+  // place near home, the plan's `route_anchor`) the home legs are routed from
+  // it, the first stop's and the end's vias included, and only the short hop
+  // from home to the anchor stays a dashed line. Without one the home legs
+  // stay straight, as before.
   const stopPts = STOPS.filter(Boolean);
   const dashed = { pane: 'routePane', color: '#002868', weight: 2.5, opacity: .7, dashArray: '6 6' };
+  const routedHome = !!(HOME && ANCHOR && stopPts.length);
   if (HOME && stopPts.length) {
-    L.polyline([HOME, stopPts[0]], dashed).addTo(map);
-    L.polyline([stopPts[stopPts.length - 1], HOME], dashed).addTo(map);
+    if (routedHome) {
+      L.polyline([HOME, ANCHOR], dashed).addTo(map);
+    } else {
+      L.polyline([HOME, stopPts[0]], dashed).addTo(map);
+      L.polyline([stopPts[stopPts.length - 1], HOME], dashed).addTo(map);
+    }
   }
-  if (stopPts.length < 2) return;
   // A stop's via points are the roads the plan chose on the leg INTO it
   // (otherwise OSRM draws its own fastest line, e.g. through Albuquerque).
-  // The first stop's leg comes from home, which stays straight, so its vias
-  // are not used.
-  const pts = [];
+  const pts = routedHome ? [ANCHOR] : [];
   STOPS.forEach((pt, i) => {
     if (!pt) return;
     if (pts.length) pts.push(...VIAS[i]);
     pts.push(pt);
   });
+  if (routedHome) pts.push(...END_VIAS, ANCHOR);
+  if (pts.length < 2) return;
   const straight = L.polyline(pts, dashed).addTo(map);
 
   // The public OSRM demo server, called from the browser like the campground
@@ -263,12 +271,14 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     if (hit) { draw(JSON.parse(hit)); return; }
   } catch (e) { /* storage off: just fetch */ }
   status.textContent = 'Fetching road route…';
-  fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=simplified&geometries=geojson`)
+  fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`)
     .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
     .then(j => {
       const g = j.routes && j.routes[0] && j.routes[0].geometry;
       if (!g) throw new Error(j.code || 'no route');
-      const lines = g.coordinates.map(([lng, lat]) => [lat, lng]);
+      // Full geometry (a simplified line cuts across bends at road zoom),
+      // rounded to ~1 m so the sessionStorage copy stays small.
+      const lines = g.coordinates.map(([lng, lat]) => [+lat.toFixed(5), +lng.toFixed(5)]);
       try { sessionStorage.setItem(cacheKey, JSON.stringify(lines)); } catch (e) { /* full or off */ }
       draw(lines);
     })

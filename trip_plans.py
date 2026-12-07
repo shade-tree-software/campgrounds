@@ -258,6 +258,7 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
         miles += end["miles"]
     end_date = _parse_date(end.get("date"))
     return {"stops": stops_out, "end_findings": end_findings,
+            "end_via_points": _via_points(end.get("via")),
             "end_label": day_label(end_date) if end_date else None,
             "summary": {**counts, "nights": sum(s["nights"] for s in stops_out),
                         "miles": round(miles)}}
