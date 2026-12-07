@@ -1957,3 +1957,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 14890 Cougar Lane Lodge & RV (p3-916, via dropped duplicate 11097): RV units 65-80 m from the Rogue waterline, ~50 m from the gravel-bar edge, with a track across the bar: riverview evidence vs stored not waterfront.
 - 10893 Black Canyon (p3-916): unplotted first-come sites on the north edge may be riverside; need photos.
 - 11055 Archie Knowles (p3-916): a dated camper photo of an open path to Knowles Creek would restore creekside.
+- 10819 Bull Prairie Lake (p3-917): rec.gov 'Waterfront Sites' amenity; site 27 (44.97553,-119.66517) ~20 m and 26 (44.97543,-119.66545) ~40 m from shore under trees - photos needed for lakefront/lakeview.

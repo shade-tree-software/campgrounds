@@ -1,0 +1,43 @@
+{
+ "id": 10605,
+ "checked": "2026-12-07",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=24 (plain curl 2026-12-07): 'High above the canyon near the park entrance is the Crooked River Campground'; 'Crooked River Campground (E Loop): Middle and South Loop are open seasonally (March through October). The North Loop is open year-round. 91 electrical sites with water. Flush toilets and hot showers'; Deschutes River Campground (A, B, C Loops) is the park's other campground ('A and C Loop: 87 full hookup sites'); 'RV dump station (E Loop)', '$10 fee to use the dump station ... Registered state park camping guests only need to pay once per stay'; extra vehicle $10 a night beyond the campsite vehicle and a tow vehicle; advisory effective Sep 28, 2026 'Seasonal closures are in effect: ... Crooked River Campground Middle Loop, South Loop'; 'Call for park info: 541-546-3412'",
+  "https://oregonstateparks.reserveamerica.com/camping/cove-palisades-state-park/r/campsiteDetails.do?siteId=6666&contractCode=OR&parkId=402446&arvdate=1/12/2027&lengthOfStay=1 (plain curl with a cookie jar, 2026-12-07): E27, E Loop, 'Status: Open year round'; Tue Jan 12, 2027: Residents $36.00, Non-Residents $45.00 ('Displayed price is a base rate, weekend dates may affect actual rate'), calendar showing $53/$67 on the weekend nights; 'Reservation Fees $10.00'; Electricity Hookup 50, Water Hookup Y, Driveway Paved, Back-In, Driveway Length 52, Max Vehicle Length 52",
+  "audit/state_park_fees/or_booking_rates_2026-10-12.jsonl and or_booking_rates_saturday_2026-10-12.jsonl (read 2026-10-12): E Loop E27/E39 resident $57 on Tue 6/15/2027 and Sat 6/19/2027 (50 A + water); A23/C22 (A and C Loops = Deschutes River Campground) $60 full hookup",
+  "audit/state_park_fees/or_sites_2026-10-12.json (read 2026-10-12): parkId 402446 E Loop = 91 site rows (84 STANDARD, 4 ADA STANDARD, 3 HOST SITE), all Back-In, 32-52 ft, every one 'Near Water - no'",
+  "Esri World_Imagery 1.2 km frame (2026-12-07): the E Loop on the open plateau east of the canyon rim; Lake Billy Chinook's Crooked River arm ~400 m west and far below a basalt cliff; the stored pin sits on the loop's west road"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 36, "nightly_high": 57, "currency": "USD", "nonresident": {"type": "multiplier", "factor": 1.25, "applies_to": "total"}, "reservation_fee": 10, "surcharges": null, "checked": "2027", "note": "Electric-and-water sites (50 A) for Oregon residents: $36 on a January 2027 weeknight and $53 on winter weekends; $57 any night in June 2027. Non-residents pay 25% more. Plus the $10 reservation fee."},
+   "source": "https://oregonstateparks.reserveamerica.com/camping/cove-palisades-state-park/r/campsiteDetails.do?siteId=6666&contractCode=OR&parkId=402446 (Jan 12, 2027 quote, read 2026-12-07) and or_booking_rates_2026-10-12.jsonl (E Loop June 2027 $57, read 2026-10-12)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": false},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=24 ('91 electrical sites with water') and ReserveAmerica E27 (Electricity Hookup 50, Water Hookup Y, no sewer), read 2026-12-07",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 91, "max_rig_ft": 52},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=24 ('91 electrical sites with water') and ReserveAmerica E27 (Max Vehicle Length 52; E Loop 32-52 ft in or_sites_2026-10-12.json), read 2026-12-07",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=24 ('Flush toilets and hot showers'; 'RV dump station (E Loop)'), read 2026-12-07",
+   "method": "manual"
+  }
+ },
+ "note": "Crooked River Campground (the E Loop) at The Cove Palisades State Park, on the open plateau near the park entrance, high above the Crooked River arm of Lake Billy Chinook - about 400 m from the canyon rim and far above the water. The Crooked River Rim Trail starts nearby, and a quarter-mile wetland nature trail loops through the campground. Swim beaches, boat ramps and the marina are down in the canyon. Blue-green algae blooms can occur on the lake, most often April to September. --Claude",
+ "summary": "OPRD park page + ReserveAmerica (live Jan 2027 quote) + 2026-10-12 caches: 91 electric+water sites (50 A, no sewer; hookups now manual), back-in 32-52 ft (max 50 -> 52); fees $60 -> $36-57 (the stored $60 was the Deschutes River Campground's A/C full-hookup rate; E Loop is $57 in June and $36 on winter weeknights, weekends dearer, so weekend surcharge 0 cleared); flush toilets, showers, dump (E Loop). Not waterfront confirmed. Season (manual) untouched. Pin, phone, websites fine.",
+ "flags": [
+  "FEES CORRECTION: the stored $60 'full hookups' came from A Loop / C Loop quotes - those loops are the Deschutes River Campground (10606). Crooked River is the E Loop: 50 A electric + water, no sewer, $57 resident in June 2027 (Tue and Sat alike), $36 on a January 2027 weeknight and $53 on winter weekends (ReserveAmerica E27). surcharges {weekend: 0} cleared because winter weekends cost more.",
+  "HOOKUPS: stored water true / sewer false kept; electric 50 added. The old fees note's 'full hookups' was wrong for this loop.",
+  "WATERFRONT not waterfront CONFIRMED: ReserveAmerica marks all 91 E Loop sites 'Near Water - no'; on Esri the loop is ~400 m from the rim of the Crooked River arm and far above it behind a basalt cliff. Stored evidence agrees.",
+  "SEASON (manual, not touched): stored year_round with the loop note matches the park page (North Loop year-round, Middle/South March-October; the Sep 28, 2026 advisory closes Middle and South Loops for winter).",
+  "SPLIT: none to propose - the park's other campground, Deschutes River (A, B, C Loops), is already its own entry 10606, 1.7 km west in the canyon.",
+  "Pin 44.54060,-121.25680 sits on the E Loop's west road (~80 m from the loop centre) - fine. Phone 541-546-3412 and both links confirmed."
+ ]
+}

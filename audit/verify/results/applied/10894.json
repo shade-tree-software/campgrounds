@@ -1,0 +1,53 @@
+{
+ "id": 10894,
+ "checked": "2026-12-07",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10165170 (plain curl 2026-12-07): 'Blue Pool', not deactivated; 'This 24-site campground is conveniently located adjacent to Oregon State Highway 58 in an old growth forest alongside Salt Creek ... A large picnic area along the creek'; notices 'Single campsite capacity: 6 persons, 2 vehicles, 2 tents', check-in 2:00 pm / check-out 11:00 am, customer service 801-226-3564; scanAndPay rule on; amenities vault toilets, picnic tables",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10165170 (plain curl 2026-12-07): 23 numbered sites 001-023 plus a 'Standard' Scan and Pay placeholder; 003-007 TENT ONLY NONELECTRIC (Car/Tent only); the other 18 STANDARD NONELECTRIC permitting RV, Fifth Wheel, Caravan/Camper Van, Tent; reservable 001-007, 009, 012, 013, 016, 018, 020, 021, 023; not reservable 008, 010, 011, 014, 015, 017, 019, 022; no lengths, no proximity tags, no per-site coordinates (the RIDB cache trip_data/ridb_campsites.json, fetched 2026-10-20, also has no lengths)",
+  "https://www.recreation.gov/api/camps/campgrounds/10165170/rates (plain curl 2026-12-07): Single Nonelectric $23, Double Nonelectric $44, Tent Only (Walk-in) $23 in every Peak Season 2023-2028 (2027: 05-22..09-28)",
+  "https://www.fs.usda.gov/r06/willamette/recreation/blue-pool-campground-middle-fork-ranger-district (plain curl 2026-12-07, last updated September 29, 2026): 'Site Closed - Closed for the 2026 season and will reopen in the spring of 2027'; 'This 24-site campground and day use area'; 'Seasons of Use May - September'; 'Camping is not allowed more than 14 days in a 60 day period'; 'Single Site: $23 per night; Double Site: $46 per night; Additional Vehicle Fee: $10 per vehicle per night; Day Use: $10'; Scan and Pay; Vault toilet(s); 'Potable water is available'; Middle Fork Ranger Station (541) 782-2283; lat/long 43.70916667,-122.2975",
+  "Esri World_Imagery 500 m frame centred on the stored pin (plain curl 2026-12-07): the campground road and pads under continuous conifer canopy between OR-58 (north) and Salt Creek (~10-15 m wide, southwest); the pin sits on the campground road"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 23, "nightly_high": 23, "currency": "USD", "extra_vehicle": {"amount": 10, "per": "night"}, "checked": "2027", "note": "Single sites $23 a night (recreation.gov and the Forest Service agree); double sites $44 on recreation.gov ($46 on the Forest Service page). Extra vehicles $10 a night each."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10165170/rates (Single Nonelectric $23, 2026-2028) and the FS page fee list, read 2026-12-07",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:10165170 (every site typed NONELECTRIC), read 2026-12-07",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 24},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/blue-pool-campground-middle-fork-ranger-district ('This 24-site campground') and the recreation.gov description, read 2026-12-07",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/blue-pool-campground-middle-fork-ranger-district ('Vault toilet(s)', 'Potable water is available at this site'), read 2026-12-07",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "09-30", "note": "Approximate: the Forest Service gives 'May - September'; recreation.gov sells 2027 nights May 22 - September 28."},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/blue-pool-campground-middle-fork-ranger-district ('Seasons of Use May - September'), read 2026-12-07",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14, "note": "15 sites book on recreation.gov; 008, 010, 011, 014, 015, 017, 019 and 022 are first-come with Scan and Pay. No more than 14 days in any 60."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:10165170 (per-site reservable flags) and the FS page ('not allowed more than 14 days in a 60 day period'), read 2026-12-07",
+   "method": "manual"
+  }
+ },
+ "note": "Willamette National Forest campground in old-growth forest beside Salt Creek, directly off OR-58 about 9 miles east of Oakridge. A large grassy picnic area runs along the creek. McCredie Hot Springs day-use area is half a mile east; its pools can be very hot. Sites 003-007 are walk-in tent sites; no site lengths are published, so call the Middle Fork Ranger Station to confirm a 23-ft rig fits. --Claude",
+ "summary": "rec.gov record/catalog/rates + FS page: 24 sites (catalog 001-023: 18 RV/standard, 003-007 tent-only), $8-22 -> $23 single (both sources) + $10 extra vehicle, vault + water, no electric; season May-Sep (new, approximate), 15 reservable + 8 first-come Scan and Pay, 14 days in 60. Not waterfront confirmed (canopy). No length published - unverified-fit caveat. Pin, phone, websites fine.",
+ "flags": [
+  "WATERFRONT not waterfront CONFIRMED: Salt Creek (~10-15 m wide, a creek) runs along the southwest side, but the loop and pads are under continuous conifer canopy and rec.gov tags no site and plots no site; the agency prose puts the picnic area, not campsites, 'along the creek'. No basis for creekside.",
+  "FIT: no site or spur length is published anywhere (rec.gov catalog has none; RIDB cache none; FS page silent). 18 sites permit RV/Fifth Wheel. The old note's 'smaller RVs' has no source and was removed; the new note says call to confirm fit.",
+  "FEES: $8-22 stored (old rate table read) -> $23 single; rec.gov double $44 vs FS double $46.",
+  "SITES: FS and rec.gov prose say 24 sites; the rec.gov catalog lists 23 numbered sites (001-023), 5 of them tent-only walk-ins.",
+  "STATUS: FS 'Site Closed - Closed for the 2026 season and will reopen in the spring of 2027' is the ordinary seasonal closure.",
+  "Pin 43.70967,-122.29989 sits on the campground road (Esri) - fine; the FS/rec.gov point 43.70917,-122.2975 is ~200 m ESE in forest. Phone 541-782-2283 (Middle Fork Ranger Station) and both websites confirmed. Concessionaire line 801-226-3564. No duplicate within 3 km."
+ ]
+}
