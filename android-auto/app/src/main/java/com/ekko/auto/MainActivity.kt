@@ -1,43 +1,96 @@
 package com.ekko.auto
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Typeface
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
 import android.net.Uri
 import android.os.Bundle
-import android.view.Gravity
+import android.os.Handler
+import android.os.Looper
+import android.util.TypedValue
+import android.view.View
+import android.view.WindowManager
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import java.text.DateFormat
+import java.time.LocalDate
 import java.util.Date
+import java.util.concurrent.Executors
 
 /**
- * The phone side: pairing (the ekkoauto://pair link from the site's Users page),
- * the location permission the car screen needs, and a manual refresh. Everything
- * else happens on the car screen.
+ * The phone screen. With no Android Auto in the car, the same list the car
+ * screen shows: the next roadside stops, tonight's planned campground and a
+ * couple of others within about two hours, picked by Ranker exactly as the car
+ * screen picks them. Tap a stop to open it in the navigation app. The screen
+ * stays on while the app is in front; the app does nothing in the background.
+ *
+ * Also the setup screen: the ekkoauto://pair link from the site's Users page
+ * lands here, and the location permission is asked for here.
  */
 class MainActivity : Activity() {
+    private val io = Executors.newSingleThreadExecutor()
+    private val main = Handler(Looper.getMainLooper())
+    private val travel = Travel()
+    private var here: Location? = null
+    private var lastRanked: Location? = null
+    private var reverse = false
+    private var plan: Ranker.PlanState? = null
+    private var planKey: String? = null
+    private var busy = false
+    private var status: String? = null
+
+    private lateinit var title: TextView
+    private lateinit var statusView: TextView
+    private lateinit var list: LinearLayout
+    private lateinit var reverseBtn: Button
     private lateinit var info: TextView
-    private lateinit var status: TextView
+
+    private val listener = object : LocationListener {
+        override fun onLocationChanged(location: Location) = onLocation(location)
+        override fun onProviderEnabled(provider: String) {}
+        override fun onProviderDisabled(provider: String) {}
+        @Deprecated("Platform callback, unused")
+        override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+    }
+
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val pad = (16 * resources.displayMetrics.density).toInt()
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(pad, pad * 2, pad, pad)
+            setPadding(dp(16), dp(20), dp(16), dp(8))
         }
-        root.addView(TextView(this).apply { text = "EKKO Stops"; textSize = 24f })
-        info = TextView(this).apply { textSize = 16f; setPadding(0, pad, 0, pad) }
-        root.addView(info)
-        root.addView(Button(this).apply {
-            text = "Refresh data now"
-            setOnClickListener { refresh() }
-        })
-        status = TextView(this).apply { textSize = 15f; setPadding(0, pad, 0, 0); gravity = Gravity.START }
-        root.addView(status)
+        title = TextView(this).apply { textSize = 24f; setTypeface(typeface, Typeface.BOLD); text = "EKKO Stops" }
+        root.addView(title)
+        statusView = TextView(this).apply { textSize = 15f; setPadding(0, dp(4), 0, dp(8)) }
+        root.addView(statusView)
+        val buttons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        reverseBtn = Button(this).apply {
+            text = "Reverse"; textSize = 18f
+            setOnClickListener { reverse = !reverse; text = if (reverse) "Ahead" else "Reverse"; draw() }
+        }
+        val refreshBtn = Button(this).apply { text = "Refresh"; textSize = 18f; setOnClickListener { refresh() } }
+        val weight = LinearLayout.LayoutParams(0, dp(64), 1f)
+        buttons.addView(reverseBtn, weight)
+        buttons.addView(refreshBtn, LinearLayout.LayoutParams(0, dp(64), 1f))
+        root.addView(buttons)
+        list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(8), 0, dp(8)) }
+        info = TextView(this).apply { textSize = 13f; setPadding(0, dp(16), 0, dp(16)); alpha = 0.7f }
+        val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        body.addView(list)
+        body.addView(info)
+        root.addView(ScrollView(this).apply { addView(body) },
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
         handle(intent)
     }
@@ -47,9 +100,54 @@ class MainActivity : Activity() {
         handle(intent)
     }
 
+    override fun onStart() {
+        super.onStart()
+        startLocation()
+        busy = true
+        draw()
+        io.execute {
+            DataStore.loadCached(applicationContext)
+            val prefs = Prefs(applicationContext)
+            if (prefs.configured && System.currentTimeMillis() - prefs.fetchedAt > 3600_000L)
+                status = DataStore.refresh(applicationContext)
+            loadPlan()
+            main.post { busy = false; draw() }
+        }
+    }
+
     override fun onResume() {
         super.onResume()
-        show()
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        try { getSystemService(LocationManager::class.java).removeUpdates(listener) } catch (e: Exception) {}
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        io.shutdown()
+    }
+
+    private fun hasLocation() =
+        checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    @SuppressLint("MissingPermission")
+    private fun startLocation() {
+        if (!hasLocation()) return
+        val lm = getSystemService(LocationManager::class.java)
+        for (provider in listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)) {
+            try {
+                lm.requestLocationUpdates(provider, 4000L, 20f, listener, Looper.getMainLooper())
+                lm.getLastKnownLocation(provider)?.let { if (here == null) here = it }
+            } catch (e: Exception) { /* provider off */ }
+        }
     }
 
     private fun handle(intent: Intent?) {
@@ -62,13 +160,14 @@ class MainActivity : Activity() {
                 prefs.server = server
                 prefs.key = key
                 prefs.etag = null
-                status.text = "Paired with $server."
+                status = "Paired with $server."
                 refresh()
             } else {
-                status.text = "That setup link is incomplete. Copy it again from the Users page."
+                status = "That setup link is incomplete. Copy it again from the Users page."
+                draw()
             }
         }
-        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+        if (!hasLocation()) {
             requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,
                 Manifest.permission.ACCESS_COARSE_LOCATION), 1)
         }
@@ -76,28 +175,117 @@ class MainActivity : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        show()
+        startLocation()
+        draw()
     }
 
     private fun refresh() {
-        status.text = "Downloading…"
-        Thread {
-            val msg = DataStore.refresh(applicationContext)
-            runOnUiThread { status.text = msg; show() }
-        }.start()
+        if (!Prefs(this).configured) { draw(); return }
+        busy = true
+        status = "Downloading…"
+        draw()
+        io.execute {
+            status = DataStore.refresh(applicationContext)
+            planKey = null
+            loadPlan()
+            main.post { busy = false; draw() }
+        }
     }
 
-    private fun show() {
-        val prefs = Prefs(this)
-        val located = checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-        val snap = DataStore.snapshot
-        info.text = buildString {
-            append(if (prefs.configured) "Site: ${prefs.server}\n" else "Not paired yet: on the site, open Users → Car App Keys → Copy Setup Link, and open that link on this phone.\n")
-            append(if (located) "Location: allowed\n" else "Location: not allowed (the car screen needs it)\n")
-            if (prefs.fetchedAt > 0) append("Last checked: ${DateFormat.getDateTimeInstance().format(Date(prefs.fetchedAt))}\n")
-            if (snap != null) append("Saved: ${snap.roadside.size} roadside stops, ${snap.camps.size} campgrounds, ${snap.legs.size} plan days\n")
-            append("\nOn the car screen, EKKO Stops lists the next stops. Tap one to open it in your navigation app.")
+    /** Today's plan leg and its road line, measured against the stops once (off the main thread). */
+    private fun loadPlan() {
+        val snap = DataStore.snapshot ?: return
+        val leg = snap.legs.firstOrNull { it.date == LocalDate.now().toString() }
+        if (leg == null) { plan = null; planKey = null; return }
+        val key = leg.date + leg.name
+        if (key == planKey && plan != null) return
+        val route = Route.forLeg(applicationContext, leg)
+        plan = route?.let {
+            Ranker.PlanState(leg, it, it.near(snap.roadside, 3 * 1609.344), it.near(snap.camps, 5 * 1609.344))
         }
-        if (snap == null) Thread { DataStore.loadCached(applicationContext); runOnUiThread { if (DataStore.snapshot != null) show() } }.start()
+        planKey = key
+    }
+
+    private fun onLocation(loc: Location) {
+        val prev = here
+        if (prev != null && loc.accuracy > 200 && loc.provider == LocationManager.NETWORK_PROVIDER &&
+            prev.provider == LocationManager.GPS_PROVIDER) return
+        here = loc
+        travel.add(loc)
+        // Re-rank after ~400 m of movement, as the car screen does.
+        val moved = lastRanked?.distanceTo(loc) ?: Float.MAX_VALUE
+        if (moved > 400f) draw()
+    }
+
+    private fun navigate(p: Place) {
+        val uri = Uri.parse("geo:${p.lat},${p.lng}?q=${p.lat},${p.lng}(${Uri.encode(p.name)})")
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (e: ActivityNotFoundException) {
+            status = "No navigation app is installed."
+            draw()
+        }
+    }
+
+    private fun row(entry: Entry): View {
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), dp(14), dp(12), dp(14))
+            val tv = TypedValue()
+            theme.resolveAttribute(android.R.attr.selectableItemBackground, tv, true)
+            setBackgroundResource(tv.resourceId)
+        }
+        box.addView(TextView(this).apply {
+            text = entry.title; textSize = 21f; setTypeface(typeface, Typeface.BOLD)
+        })
+        box.addView(TextView(this).apply { text = entry.text; textSize = 17f; setPadding(0, dp(2), 0, 0) })
+        entry.place?.let { p -> box.isClickable = true; box.setOnClickListener { navigate(p) } }
+        return box
+    }
+
+    private fun divider(): View = View(this).apply {
+        setBackgroundColor(0x33888888)
+        layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(1))
+    }
+
+    private fun message(text: String) {
+        list.addView(TextView(this).apply { this.text = text; textSize = 18f; setPadding(0, dp(12), 0, dp(12)) })
+    }
+
+    private fun draw() {
+        val prefs = Prefs(this)
+        val snap = DataStore.snapshot
+        val loc = here
+        list.removeAllViews()
+        statusView.text = status ?: ""
+        title.text = "EKKO Stops"
+        when {
+            !prefs.configured -> message("Not set up yet. On the site, open Users → Car App Keys → Copy Setup Link, and open that link on this phone.")
+            !hasLocation() -> message("Allow location so EKKO Stops can tell which stops are ahead.")
+            snap == null -> message(if (busy) "Loading…" else "No data yet: connect to the internet and tap Refresh.")
+            loc == null -> message("Waiting for a location fix…")
+            else -> {
+                lastRanked = loc
+                val result = Ranker.rank(snap, loc.latitude, loc.longitude, travel.bearing(), reverse, plan, PHONE_ROWS)
+                title.text = "Next stops · " + result.mode
+                val real = result.entries.filter { it.place != null }
+                val shown = if (real.isEmpty()) result.entries.take(1) else real
+                shown.forEachIndexed { i, e ->
+                    if (i > 0) list.addView(divider())
+                    list.addView(row(e))
+                }
+            }
+        }
+        info.text = buildString {
+            if (prefs.configured) append("Site: ${prefs.server}\n")
+            if (prefs.fetchedAt > 0) append("Data checked: ${DateFormat.getDateTimeInstance().format(Date(prefs.fetchedAt))}\n")
+            if (snap != null) append("${snap.roadside.size} roadside stops, ${snap.camps.size} campgrounds, ${snap.legs.size} plan days saved\n")
+            append("Keep this screen open while driving; it stays on and updates as you go. With Android Auto, the same list is on the car screen.")
+        }
+    }
+
+    companion object {
+        // Five roadside stops plus tonight's campground and two others.
+        private const val PHONE_ROWS = 8
     }
 }

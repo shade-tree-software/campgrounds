@@ -1,8 +1,17 @@
 # EKKO Stops: Android Auto companion
 
-A sideloaded Android Auto app. On the car screen it lists the next roadside stops, tonight's
+A sideloaded Android Auto app that also works on the phone alone. On the car screen (or the phone) it lists the next roadside stops, tonight's
 planned campground and a couple of other campgrounds within about two hours. Tap one and the
 car's navigation app (Google Maps or Waze, whichever is the default) takes you there.
+
+## On the phone alone
+
+In a car without Android Auto, open EKKO Stops on the phone (in a mount). It shows the same list,
+picked the same way, in large type on a dark screen: up to five roadside stops, then tonight's
+planned campground and a couple of others within about two hours. Tap a row to open it in the
+navigation app (Google Maps or Waze, whichever answers a map link). **Reverse** and **Refresh**
+sit above the list. The screen stays on while the app is in front and the list updates every
+~400 m; the app does nothing in the background, so keep it open.
 
 ## How "next" is decided
 
