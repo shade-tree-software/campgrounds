@@ -1,0 +1,50 @@
+{
+ "id": 5203,
+ "checked": "2026-12-07",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10068584 (plain curl 2026-12-07): 'Paraloma Park', phone 870-898-3343, point 33.788993,-94.010749, not deactivated; 'Paraloma Park offers 30 paved sites with water and electricity, flush toilets, showers, and a trailer dump station. Area amenities also include a boat ramp, a playground, and fishing pier'; 'located directly on Millwood Lake with lake views from most of the campsites. The surrounding landscape is flat, low land areas with dense timber'; notice 'Alligators are present in Millwood Lake ... Off-road vehicles including ATVs, UTVs, and golf carts are not allowed ... call White Cliffs Park at (870) 287-4253 or the Millwood Lake Project Office at (870) 898-3343'; rules maxConsecutiveStay 14, maxStay 28 rolling 30",
+  "https://www.recreation.gov/api/camps/campgrounds/10068584/rates (plain curl 2026-12-07): StandardElectric $18 in every listed period (Peak 03-01..05-31, Non-Peak 09-01..11-30, 2026-2028)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10068584 (plain curl 2026-12-07): 30 STANDARD ELECTRIC sites 1-30, Electric 50, Water Yes at all, every site tagged 'Lakefront', no lengths; sites 1 and 26-30 non-reservable, the other 24 reservable; $18 at all",
+  "https://www.recreation.gov/api/camps/availability/campground/10068584/month for 2026-12, 2027-01 and 2027-04 (plain curl 2026-12-07): no inventory December-January; April 2027 24 sites Available and 6 'Not Reservable' every night",
+  "https://corpslakes.erdc.dren.mil/visitors/status.cfm?state=AR (plain curl 2026-12-07, updated 12/4/26): Millwood Lake (870) 898-3343 - PARALOMA PARK area, campground and ramp icons green ('Open' in the legend)",
+  "https://cwms-data.usace.army.mil/cwms-data/levels?office=SWL&level-id-mask=*Millwood* (plain curl 2026-12-07): Millwood_Dam Top of Conservation / Top of Normal 79.00 m (259.2 ft)",
+  "Esri World_Imagery 400 m frame with the 30 site points (2026-12-07): sites on open grass with scattered trees; the paved park road runs between the south-east sites (1-8) and the lake, which is shallow and full of standing timber and aquatic growth behind a tree fringe; the west loop (12-30) is 100 m+ from water behind woods",
+  "USGS EPQS 3DEP 2026-12-07: site 5 82.36 m (3.4 m above the 259.2-ft pool); 33.7830,-94.0076 ~40 m south, beyond the park road and fringe, 78.89 m (lidar water)",
+  "trips.campground_references(5203) = [] (2026-12-07)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 18, "nightly_high": 18, "currency": "USD", "checked": "2027", "note": "Every site $18 a night (recreation.gov 2026-2028)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10068584/rates (StandardElectric $18, 2026-2028) and catalog price $18 at all 30, read 2026-12-07",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "recreation.gov 10068584 ('30 paved sites with water and electricity'; catalog Electric 50, Water Yes at all 30), read 2026-12-07",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 30},
+   "source": "recreation.gov 10068584 ('30 paved sites'; catalog 1-30), read 2026-12-07",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10068584 ('flush toilets, showers, and a trailer dump station'), read 2026-12-07",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14, "note": "24 sites reservable; 1 and 26-30 are first-come. No more than 14 nights in a row or 28 in any 30."},
+   "source": "recreation.gov 10068584 catalog (1 and 26-30 non-reservable) and April 2027 calendar (24 Available, 6 'Not Reservable' each night); rules maxConsecutiveStay 14, maxStay 28 rolling 30; read 2026-12-07",
+   "method": "manual"
+  }
+ },
+ "note": "USACE (Little Rock District) campground on the north arm of Millwood Lake at Paraloma, on open grass in flat, timbered bottomland; the park road runs between the sites and the shallow, stump-filled lake. Boat ramp, fishing pier and playground. Alligators live in the lake; no ATVs, UTVs or golf carts. --Claude",
+ "summary": "rec.gov record/rates/catalog/calendar: $18, 30 sites 50 A + water, flush/showers/dump confirmed; booking FCFS-always -> reservable with 6 first-come sites (1, 26-30), 14 / 28-in-30. WATERFRONT lakefront -> lakeview recommended (park road + fringe between the pads and the water; nearest site 5 ~40 m). Season left as stored (CorpsLakes shows it open in December). Pin fine. Phone fine.",
+ "flags": [
+  "WATERFRONT DOWNGRADE lakefront -> lakeview. rec.gov tags all 30 sites 'Lakefront', but its own description says 'lake views from most of the campsites'. On the site points over 2026 Esri imagery, the paved park road runs between the south-east sites (1-8) and the lake, with a tree fringe beyond it; the nearest pad, site 5 (82.36 m, 3.4 m above Millwood's 259.2-ft / 79.00 m pool), is ~40 m from lidar water with the road and the fringe between - a road between pads and water blocks on-water. The west loop (12-30) sits 100 m+ back behind woods. The stored evidence ('angled RV pads on open grass running to the shoreline, ~30-50 m apron') missed the road. Replacement evidence: 'Park road and a tree fringe between sites 1-8 and the lake; site 5 ~40 m from water, 3.4 m above the 79.00 m pool; west loop 100 m+ back (rec.gov points + 3DEP + Esri, 2026-12-07) - lakeview.'",
+  "BOOKING CHANGE: stored reservable false / fcfs always (sweep note prose) -> reservable on recreation.gov with 6 first-come sites (1, 26-30); the April 2027 calendar sells the other 24.",
+  "SEASON: left as stored (year_round true, derived). No inventory December-January on the calendar and the rate table lists only Mar-May and Sep-Nov periods, but the CorpsLakes status page (updated 2026-12-04) shows the Paraloma campground open now - winter is likely walk-up only. No page states the season outright.",
+  "Phone 870-898-3343 (rec.gov facility phone, Millwood Lake Project Office) confirmed. Website rec.gov 10068584 fine. No site lengths in the catalog; sites are paved (fit unknown but no warning)."
+ ]
+}

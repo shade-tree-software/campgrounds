@@ -1943,3 +1943,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 5190 Shouse Ford (p3-911): sites 57 (1.0 m up), 54, 52 (1.5 m) 13-20 m from DeGray pool but under full pine canopy - lakefront only with a site photo showing open ground.
 - 5182 Narrows (p3-911): C14/C17 closest (2.9-3.4 m at ~15 m, canopy).
 - 5199 Arrowhead Point (p3-911): lakeview kept on weak evidence (pads 3.2-5.8 m up, 35-57 m through woods) - default-down answer is not waterfront.
+- 5197 Laurel Creek (p3-912): lakefront on sites 18-21 likely (open grass at the 548-ft pool level by the causeway-base turnaround), held at lakeview because the MVK map is schematic; a dated photo of 18-21 would settle it.
+- 5192 Ozan Point (p3-912): MVK map puts sites 41-47 and 20-28 at the shore, 3.7-5 m above the 408-ft pool under pine canopy; not waterfront -> lakeview possible.
+- 13162 Oakland Park (p3-912): north sites 4-5 ~55-60 m from the pool line.
+- 5248 Horsehead Lake (p3-912): open shore clearings 1.5-2.2 m above the water at 35.5656-35.5666,-93.6391, no site tied to them.

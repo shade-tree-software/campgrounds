@@ -1,0 +1,11 @@
+- 5356 done: 6.78-31.25 confirmed, 31 FHU 50A, season 1st wknd Apr-Oct31, phone booking, lakeview confirmed (15.8 m over 917 ft, wooded bluff)
+- 5248 done: $15 Mar1-Nov1 FCFS S&P confirmed, count/max cleared, lakefront -> lakeview (no site numbers), phone 754-8864 -> 754-2864
+- 13167 done: closed since 2026-07-02 waterline (dated alert), $20 YR, 18 sites/30, lakefront -> lakeview (28-43 m canopy), phone ''->479-442-3527, add FS link
+- 5197 done: count 15->24, $0-5 YR FCFS (MVK wayback), PIN 840 m -> 34.1866,-93.7066, not wf -> lakefront rec (18-21 turnaround @ pool), website gateway->MVK
+- 5346 done: no official page/Google listing, last dyrt review 2021 ($35) -> PRESENCE drop candidate (call 479-969-8550); pin on a house, maybe 35.1549,-93.8071
+- 5183 done: $18, 31 sites, vault+water, May15-Sep14 new, FCFS; PIN 1.85 km -> 35.5831,-92.2186; lakefront -> lakeview
+- 13168 done: still closed (rec.gov + corpslakes 12/4/26 day use only), $19 30 sites 50A max50, riverfront kept on B07 (sand-bar apron, 7 m bank caveat)
+- 13162 done: $24-26, 30 sites 50A/water, max45, May1-Sep29 new, lakefront -> lakeview (loop road; 4-5 ~55-60 m to 661-662 ft pool), pin/phone fine
+- 5192 done: $10, 50 sites, flush+water, Mar1-Nov30 new, FCFS, lakeview LEAD (map 41-47/20-28 at shore), elev 144 vs 129
+- 13699 done: $22-24, 14 sites 30A (water 12), max 64, May1-Sep29 new, not wf confirmed, phone ''->870-425-2700
+- 5203 done: $18, 30 sites 50A/water, flush/showers/dump; booking -> reservable + 6 FCFS (1,26-30); lakefront -> lakeview (road between); season left
