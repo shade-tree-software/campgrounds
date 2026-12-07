@@ -1955,7 +1955,8 @@ function passesNonRatingFilters(cg) {
 }
 
 function markerVisible(cg) {
-  return passesNonRatingFilters(cg) && schemaVisible(cg) && (showClosed || !cg.closed);
+  return passesNonRatingFilters(cg) && schemaVisible(cg) && (showClosed || !cg.closed)
+    && (!window.cgPlanNear || window.cgPlanNear(cg));
 }
 
 // Apply the master campground toggle: re-evaluate marker visibility and show or
@@ -4218,6 +4219,158 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
     cgFitPopup(rec.marker.getPopup());   // re-rendered rows start unfitted
     applyVisibility();
   }
+})();
+</script>
+{% endif %}
+{% if plan_overlay %}
+<style>
+  .cg-plan-box { background: #fff; border-radius: 10px; box-shadow: 0 1px 6px rgba(0,0,0,.3);
+    padding: .45rem .6rem; font-size: .85rem; max-width: 300px; line-height: 1.35; }
+  .cg-plan-box .t { font-weight: 700; color: var(--navy, #002868); }
+  .cg-plan-box a { color: var(--navy, #002868); }
+  .cg-plan-box .near { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; }
+  .cg-plan-box .near button { border: 1px solid #c7cdd8; background: #fff; border-radius: 999px;
+    padding: .1rem .5rem; font-size: .8rem; cursor: pointer; }
+  .cg-plan-box .near button.on { background: var(--navy, #002868); color: #fff; border-color: var(--navy, #002868); }
+  .cg-plan-box .msg { color: #666; font-size: .78rem; margin-top: .2rem; min-height: 1em; }
+  @media (max-width: 700px) { .cg-plan-box { max-width: 220px; font-size: .8rem; } }
+</style>
+<script>
+// A trip plan drawn over the campgrounds (?plan=<slug>, contributors only):
+// numbered stops, the plan's road line, and a "near the route" filter that
+// hides campgrounds farther than N miles from the line, so alternatives along
+// the way stand out. The line is asked of OSRM through exactly the points the
+// plan page uses (anchor, vias, stops), so both pages share one cached copy,
+// and home itself is never sent: without a route anchor the home legs are
+// simply not drawn here.
+(function () {
+  const PLAN = {{ plan_overlay | tojson }};
+  if (!PLAN || !PLAN.stops.length) return;
+  map.createPane('planPane');
+  map.getPane('planPane').style.zIndex = 390;   // under the campground dots' popups, over tiles
+  const layer = L.layerGroup().addTo(map);
+  const stopIds = new Set(PLAN.stops.map(s => s.id).filter(id => id != null));
+
+  PLAN.stops.forEach(s => {
+    const bg = s.problem ? '#bf0a30' : '#002868';
+    const icon = L.divIcon({
+      className: '',
+      html: `<div style="width:24px;height:24px;border-radius:50%;background:${bg};color:#fff;font:700 11px/20px system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);">${s.day}</div>`,
+      iconSize: [24, 24], iconAnchor: [12, 12],
+    });
+    const nights = s.nights ? ` · ${s.nights} night${s.nights !== 1 ? 's' : ''}` : '';
+    L.marker(s.location, { icon, zIndexOffset: 1100 })
+      .bindTooltip(`Day ${s.day}: ${escapeHtml(s.name || '')}${nights}`)
+      .on('click', () => { if (s.id != null) cgFlyToCamp(s.id); })
+      .addTo(layer);
+  });
+  layersControl.addOverlay(layer, '🧭 Plan');
+  map.fitBounds(PLAN.stops.map(s => s.location).concat(HOME ? [HOME] : []), { padding: [30, 30] });
+
+  const pts = PLAN.anchor ? [PLAN.anchor] : [];
+  PLAN.stops.forEach(s => { if (pts.length) pts.push(...s.via); pts.push(s.location); });
+  if (PLAN.anchor) pts.push(...PLAN.end_via, PLAN.anchor);
+
+  // The box: plan name, a way back, and the near-route chips.
+  const box = L.control({ position: 'bottomleft' });
+  box.onAdd = () => {
+    const d = L.DomUtil.create('div', 'cg-plan-box');
+    d.innerHTML = `<div class="t">🧭 ${escapeHtml(PLAN.title)}</div>`
+      + `<a href="/plans/${encodeURIComponent(PLAN.slug)}">Plan page</a>`
+      + `<div class="near">Near route: <button data-mi="0" class="on">All</button>`
+      + `<button data-mi="5">5 mi</button><button data-mi="10">10 mi</button><button data-mi="25">25 mi</button></div>`
+      + `<div class="msg"></div>`;
+    L.DomEvent.disableClickPropagation(d);
+    L.DomEvent.disableScrollPropagation(d);
+    return d;
+  };
+  box.addTo(map);
+  const boxEl = box.getContainer();
+  const msg = boxEl.querySelector('.msg');
+  const chips = [...boxEl.querySelectorAll('.near button')];
+  chips.forEach(b => b.disabled = true);
+
+  // Distance from every campground to the line, once, through a coarse grid of
+  // the line's segments (~0.25 deg cells), so 14k dots against a full-detail
+  // line stays quick: a dot only measures the segments in its own and the
+  // neighbouring cells. Anything past the farthest chip is just "far".
+  const CELL = 0.25, MAX_MI = 25;
+  let offMi = null;
+  function measure(line) {
+    const grid = new Map();
+    const key = (a, b) => a + ',' + b;
+    for (let i = 1; i < line.length; i++) {
+      const [la1, lo1] = line[i - 1], [la2, lo2] = line[i];
+      const r0 = Math.floor(Math.min(la1, la2) / CELL), r1 = Math.floor(Math.max(la1, la2) / CELL);
+      const c0 = Math.floor(Math.min(lo1, lo2) / CELL), c1 = Math.floor(Math.max(lo1, lo2) / CELL);
+      for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+        const k = key(r, c); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(i);
+      }
+    }
+    offMi = new Map();
+    markers.forEach(({ cg }) => {
+      const [lat, lng] = (cg.location || '').split(',').map(parseFloat);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+      const r = Math.floor(lat / CELL), c = Math.floor(lng / CELL);
+      const segs = new Set();
+      for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+        const g = grid.get(key(r + dr, c + dc)); if (g) g.forEach(i => segs.add(i));
+      }
+      if (!segs.size) return;
+      let best = Infinity;
+      segs.forEach(i => {
+        const d = distToPolylineMi(lat, lng, [line[i - 1], line[i]]);
+        if (d < best) best = d;
+      });
+      if (best <= MAX_MI) offMi.set(cg.id, best);
+    });
+  }
+
+  let corridor = 0;
+  chips.forEach(b => b.addEventListener('click', () => {
+    corridor = +b.dataset.mi;
+    chips.forEach(x => x.classList.toggle('on', x === b));
+    window.cgPlanNear = corridor
+      ? (cg => stopIds.has(cg.id) || (offMi.has(cg.id) && offMi.get(cg.id) <= corridor))
+      : null;
+    applyVisibility();
+    msg.textContent = corridor
+      ? `${[...offMi.values()].filter(d => d <= corridor).length.toLocaleString()} campgrounds within ${corridor} mi (other filters still apply)`
+      : '';
+  }));
+
+  const dashed = { pane: 'planPane', color: '#002868', weight: 2.5, opacity: .7, dashArray: '6 6' };
+  if (pts.length < 2) { msg.textContent = 'Only one stop: nothing to route.'; return; }
+  const straight = L.polyline(pts, dashed).addTo(layer);
+  const draw = (line) => {
+    straight.remove();
+    L.polyline(line, { pane: 'planPane', color: '#002868', weight: 4, opacity: .75, interactive: false }).addTo(layer);
+    measure(line);
+    chips.forEach(b => b.disabled = false);
+    msg.textContent = '';
+  };
+  const coords = pts.map(([lat, lng]) => `${lng.toFixed(5)},${lat.toFixed(5)}`).join(';');
+  const cacheKey = 'planRoute:' + coords;
+  try {
+    const hit = sessionStorage.getItem(cacheKey);
+    if (hit) { draw(JSON.parse(hit)); return; }
+  } catch (e) { /* storage off: fetch */ }
+  msg.textContent = 'Fetching road route…';
+  fetch(`${OSRM_BASE}${coords}?overview=full&geometries=geojson`)
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+    .then(j => {
+      const g = j.routes && j.routes[0] && j.routes[0].geometry;
+      if (!g) throw new Error(j.code || 'no route');
+      const line = g.coordinates.map(([lng, lat]) => [+lat.toFixed(5), +lng.toFixed(5)]);
+      try { sessionStorage.setItem(cacheKey, JSON.stringify(line)); } catch (e) { /* full or off */ }
+      draw(line);
+    })
+    .catch(() => {
+      // Measure against the straight legs so the filter still works, roughly.
+      measure(pts);
+      chips.forEach(b => b.disabled = false);
+      msg.textContent = 'Road route unavailable: straight lines between stops.';
+    });
 })();
 </script>
 {% endif %}

@@ -5169,9 +5169,16 @@ def campgrounds_map():
     mode = request.args.get('color')
     if mode not in {m["key"] for m in modes}:
         mode = modes[0]["key"]
+    # ?plan=<slug>: draw a trip plan over the campgrounds (contributors only, as
+    # the plan pages are; never the campgrounds-only role or a share link).
+    plan_overlay = None
+    if request.args.get('plan') and not cg_only and _is_contributor():
+        plan_overlay = _plan_map_overlay(request.args['plan'])
 
-    # `mode`, `is_admin` and the role all change the rendered output, so all vary the tag.
-    etag = _map_etag(mode, is_admin, cg_only)
+    # `mode`, `is_admin`, the role and the plan all change the rendered output,
+    # so all vary the tag (the plan by its file's mtime too).
+    etag = _map_etag(mode, is_admin, cg_only,
+                     plan_overlay and (plan_overlay["slug"], plan_overlay["mtime"]))
     if request.if_none_match.contains(etag.strip('"')):
         return Response(status=304, headers={"ETag": etag})
 
@@ -5201,9 +5208,44 @@ def campgrounds_map():
         active_nav='campmap',
         is_admin=is_admin,
         campgrounds_only=cg_only,
+        plan_overlay=plan_overlay,
     ))
     resp.headers["ETag"] = etag
     return resp
+
+
+def _plan_map_overlay(slug):
+    """What the campground map needs to draw one trip plan, or None.
+
+    Each stop is placed at the live entry's pin when it still exists, else the
+    plan's own copy, exactly as the plan page places it, and the road line is
+    asked of the router through the same points (anchor, vias, stops), so the
+    two pages share one sessionStorage copy of the line. Home never goes to the
+    router: without a `route_anchor` the home legs are left undrawn here.
+    """
+    plan = trip_plans.load_plan(TRIP_PLANS_DIR, slug)
+    if plan is None:
+        return None
+    checked = trip_plans.check_plan(plan, _locations_by_id(), _load_policies())
+    stops = []
+    for s in checked["stops"]:
+        live = s.get("entry") or {}
+        pt = trip_plans._via_points([live.get("location") or s.get("location")])
+        if not pt:
+            continue
+        stops.append({"day": s.get("day"), "name": live.get("name") or s.get("name"),
+                      "id": live.get("id"), "nights": s.get("nights"),
+                      "date": s.get("date"), "location": pt[0],
+                      "via": s.get("via_points") or [],
+                      "problem": any(f["level"] == "problem" for f in s["findings"])})
+    anchor = trip_plans._via_points([plan.get("route_anchor")])
+    try:
+        mtime = os.path.getmtime(os.path.join(TRIP_PLANS_DIR, slug + ".json"))
+    except OSError:
+        mtime = 0
+    return {"slug": slug, "title": plan.get("title") or slug, "mtime": mtime,
+            "stops": stops, "end_via": checked["end_via_points"],
+            "anchor": anchor[0] if anchor else None}
 
 
 # Marker and popup fields a "Campgrounds only" viewer never receives: the

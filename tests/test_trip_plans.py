@@ -224,6 +224,19 @@ class TestAccess(unittest.TestCase):
                     self.assertFalse(r.headers["Location"].split("?")[0]
                                      .startswith("/plans"))
 
+    def test_plan_overlay_on_campground_map_is_contributor_only(self):
+        r = _client("uploader").get("/campgrounds/map?plan=test-plan")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(b"const PLAN =", r.data)
+        self.assertNotIn(b"const PLAN =", _client("uploader").get("/campgrounds/map?plan=missing").data)
+        # A plain viewer and the campgrounds-only role (even with can_upload)
+        # get the ordinary map: the plan is silently ignored.
+        for user in ("viewer", "camper"):
+            with self.subTest(user=user):
+                r = _client(user).get("/campgrounds/map?plan=test-plan")
+                self.assertEqual(r.status_code, 200)
+                self.assertNotIn(b"const PLAN =", r.data)
+
     def test_not_on_the_campgrounds_only_allowlist(self):
         self.assertFalse({"plans_list", "plan_detail"} & A.CAMPGROUNDS_ONLY_ENDPOINTS)
 
