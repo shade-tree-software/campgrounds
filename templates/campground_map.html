@@ -4233,6 +4233,10 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
     padding: .1rem .5rem; font-size: .8rem; cursor: pointer; }
   .cg-plan-box .near button.on { background: var(--navy, #002868); color: #fff; border-color: var(--navy, #002868); }
   .cg-plan-box .msg { color: #666; font-size: .78rem; margin-top: .2rem; min-height: 1em; }
+  .plan-date-label { background: rgba(255,255,255,.92); border: 1px solid #c7cdd8; border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.25); color: #002868; font: 600 11px/1.2 system-ui, sans-serif;
+    padding: 1px 5px; white-space: nowrap; }
+  .plan-date-label::before { display: none; }
   @media (max-width: 700px) { .cg-plan-box { max-width: 220px; font-size: .8rem; } }
 </style>
 <script>
@@ -4246,6 +4250,14 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
 (function () {
   const PLAN = {{ plan_overlay | tojson }};
   if (!PLAN || !PLAN.stops.length) return;
+  function planDateLabel(iso, nights) {
+    // "Tue Dec 29", plus the night count when a stop is longer than one night.
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    const s = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '');
+    return nights > 1 ? `${s} · ${nights} nights` : s;
+  }
   map.createPane('planPane');
   map.getPane('planPane').style.zIndex = 390;   // under the campground dots' popups, over tiles
   const layer = L.layerGroup().addTo(map);
@@ -4262,6 +4274,10 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
     L.marker(s.location, { icon, zIndexOffset: 1100 })
       .bindTooltip(`Day ${s.day}: ${escapeHtml(s.name || '')}${nights}`)
       .on('click', () => { if (s.id != null) cgFlyToCamp(s.id); })
+      .addTo(layer);
+    const label = planDateLabel(s.date, s.nights);
+    if (label) L.marker(s.location, { icon: L.divIcon({ className: '', iconSize: [0, 0] }), interactive: false, keyboard: false })
+      .bindTooltip(label, { permanent: true, direction: 'right', offset: [12, 0], className: 'plan-date-label' })
       .addTo(layer);
   });
   layersControl.addOverlay(layer, '🧭 Plan');

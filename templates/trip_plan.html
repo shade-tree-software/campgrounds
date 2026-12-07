@@ -77,6 +77,10 @@
   .day-links { margin-top: .35rem; font-size: .8rem; display: flex; flex-wrap: wrap; gap: .25rem .8rem; }
   .day-links a { color: var(--navy-light); }
 
+  .plan-date-label { background: rgba(255,255,255,.92); border: 1px solid #c7cdd8; border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.25); color: #002868; font: 600 11px/1.2 system-ui, sans-serif;
+    padding: 1px 5px; white-space: nowrap; }
+  .plan-date-label::before { display: none; }
   @media (max-width: 700px) {
     .plan-page { margin-top: .75rem; }
     #plan-map { height: 300px; }
@@ -180,6 +184,17 @@ const STOPS = {{ stops | map(attribute='location') | list | tojson }}.map((loc, 
   return Number.isFinite(lat) && Number.isFinite(lng) ? [lat, lng] : null;
 });
 const DAYS = {{ stops | map(attribute='day') | list | tojson }};
+const DATES = {{ stops | map(attribute='date') | list | tojson }};
+const NIGHTS = {{ stops | map(attribute='nights') | list | tojson }};
+function planDateLabel(iso, nights) {
+  // "Tue Dec 29", plus the night count when a stop is longer than one night.
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!m) return '';
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  const s = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '');
+  return nights > 1 ? `${s} · ${nights} nights` : s;
+}
+
 const VIAS = {{ stops | map(attribute='via_points') | list | tojson }};
 const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs => {
   const ls = fs.map(f => f.level);
@@ -219,6 +234,12 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     });
     const card = document.getElementById('stop-' + i);
     const name = card ? card.querySelector('.day-name').textContent.trim() : '';
+    // The date sits beside each stop all the time (AWH 2026-12-07), on its own
+    // non-interactive marker so the stop's hover tooltip keeps working.
+    const label = planDateLabel(DATES[i], NIGHTS[i]);
+    if (label) L.marker(pt, { icon: L.divIcon({ className: '', iconSize: [0, 0] }), interactive: false, keyboard: false })
+      .bindTooltip(label, { permanent: true, direction: 'right', offset: [12, 0], className: 'plan-date-label' })
+      .addTo(map);
     L.marker(pt, { icon, zIndexOffset: 800 }).addTo(map)
       .bindTooltip(`Day ${DAYS[i]}: ${name.replace(/[<>&]/g, '')}`)
       .on('click', () => {
