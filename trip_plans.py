@@ -136,6 +136,61 @@ def _season_check(values, nights):
     return ("problem", f"Closed on {len(shut)} of {len(nights)} nights (season {span})")
 
 
+# Default driving limits (AWH 2026-12-07): 360 mi / 7.6 h a day, with a long
+# day of up to 460 mi / 8.8 h allowed once in any 5 driving days when it is
+# needed to reach an acceptable campground, never on the first day out of home
+# or the last day back. A plan's own `constraints` override any of these.
+DEFAULT_LIMITS = {"max_miles_per_day": 360, "max_drive_hours_per_day": 7.6,
+                  "long_day": {"max_miles": 460, "max_drive_hours": 8.8, "one_in_days": 5}}
+
+
+def _limits(plan):
+    cons = dict(DEFAULT_LIMITS)
+    cons.update({k: v for k, v in (plan.get("constraints") or {}).items() if v is not None})
+    return cons
+
+
+def _leg_findings(legs, cons):
+    """{leg index: [findings]} for the driving days in order.
+
+    legs: [(miles, hours)] for every drive, first day out to the drive home.
+    A day over the normal limit is a LONG day: fine (an info line) when it is
+    within the long-day limit, not the first or last drive, and no other long
+    day falls within `one_in_days` driving days of it; otherwise a warning.
+    """
+    max_mi, max_h = cons.get("max_miles_per_day"), cons.get("max_drive_hours_per_day")
+    long = cons.get("long_day") or {}
+    out, last_long = {}, None
+    num = lambda v: isinstance(v, (int, float))
+    for k, (mi, h) in enumerate(legs):
+        over = [(v, cap, u) for v, cap, u in ((mi, max_mi, "mi"), (h, max_h, "h"))
+                if num(v) and num(cap) and v > cap]
+        if not over:
+            continue
+        fig = " / ".join(f"{v:g} {u}" for v, u in ((mi, "mi"), (h, "h")) if num(v))
+        if not long:
+            out[k] = [{"level": "warn", "text": f"Over the {cap:g} {u} daily limit ({v:g} {u})"}
+                      for v, cap, u in over]
+            continue
+        lmi, lh, every = long.get("max_miles"), long.get("max_drive_hours"), long.get("one_in_days") or 5
+        too_long = [(v, cap, u) for v, cap, u in ((mi, lmi, "mi"), (h, lh, "h"))
+                     if num(v) and num(cap) and v > cap]
+        if too_long:
+            f = {"level": "warn", "text": "Over even the long-day limit (" + ", ".join(
+                f"{cap:g} {u}" for _, cap, u in too_long) + f"): {fig}"}
+        elif k == 0:
+            f = {"level": "warn", "text": f"Long day ({fig}) on the first day out of home: not allowed"}
+        elif k == len(legs) - 1:
+            f = {"level": "warn", "text": f"Long day ({fig}) on the drive home: not allowed"}
+        elif last_long is not None and k - last_long < every:
+            f = {"level": "warn", "text": f"Long day ({fig}) within {every} driving days of another"}
+        else:
+            f = {"level": "info", "text": f"Long day ({fig}): the one allowed in {every} driving days"}
+        last_long = k
+        out[k] = [f]
+    return out
+
+
 def check_plan(plan, entries_by_id, policies=None, today=None):
     """The plan's stops with live findings attached.
 
@@ -147,13 +202,15 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
     """
     policies = policies or {}
     today = today or date.today()
-    cons = plan.get("constraints") or {}
-    max_mi = cons.get("max_miles_per_day")
-    max_h = cons.get("max_drive_hours_per_day")
+    cons = _limits(plan)
+    raw_stops = plan.get("stops") or []
+    end = plan.get("end") or {}
+    leg_f = _leg_findings([(s.get("miles"), s.get("drive_hours")) for s in raw_stops]
+                          + ([(end.get("miles"), end.get("drive_hours"))] if end else []), cons)
     stops_out = []
     prev_serviced = True        # leaving home with empty tanks and a full fresh tank
     counts = {"problem": 0, "warn": 0, "unknown": 0}
-    for raw in plan.get("stops") or []:
+    for si, raw in enumerate(raw_stops):
         stop = dict(raw)
         findings = []
         arrive = _parse_date(stop.get("date"))
@@ -172,12 +229,7 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
             stop["leave_label"] = day_label(leave)
 
         # Driving limits (the plan's own figures for the leg INTO this stop).
-        for key, cap, unit in (("miles", max_mi, "mi"), ("drive_hours", max_h, "h")):
-            val = stop.get(key)
-            if isinstance(val, (int, float)) and isinstance(cap, (int, float)):
-                if val > cap:
-                    findings.append({"level": "warn",
-                                     "text": f"Over the {cap:g} {unit} daily limit ({val:g} {unit})"})
+        findings.extend(leg_f.get(si, []))
 
         if stop.get("needs_route"):
             findings.append({"level": "unknown",
@@ -256,26 +308,22 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
             }
         stop["findings"] = findings
         for f in findings:
-            counts[f["level"]] += 1
+            if f["level"] in counts:
+                counts[f["level"]] += 1
         stops_out.append(stop)
 
-    end = plan.get("end") or {}
-    end_findings = []
-    for key, cap, unit in (("miles", max_mi, "mi"), ("drive_hours", max_h, "h")):
-        val = end.get(key)
-        if isinstance(val, (int, float)) and isinstance(cap, (int, float)) and val > cap:
-            end_findings.append({"level": "warn",
-                                 "text": f"Over the {cap:g} {unit} daily limit ({val:g} {unit})"})
+    end_findings = list(leg_f.get(len(raw_stops), [])) if end else []
     if end.get("needs_route"):
         end_findings.append({"level": "unknown", "text": "Drive home not recalculated yet"})
     for f in end_findings:
-        counts[f["level"]] += 1
+        if f["level"] in counts:
+            counts[f["level"]] += 1
     miles = sum(s.get("miles") or 0 for s in stops_out
                 if isinstance(s.get("miles"), (int, float)))
     if isinstance(end.get("miles"), (int, float)):
         miles += end["miles"]
     end_date = _parse_date(end.get("date"))
-    return {"stops": stops_out, "end_findings": end_findings,
+    return {"stops": stops_out, "end_findings": end_findings, "limits": cons,
             "end_via_points": _via_points(end.get("via")),
             "end_label": day_label(end_date) if end_date else None,
             "summary": {**counts, "nights": sum(s["nights"] for s in stops_out),

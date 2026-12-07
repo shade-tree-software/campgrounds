@@ -5760,7 +5760,7 @@ def plan_detail(slug):
                            active_nav='plans', is_admin=current_user.is_admin,
                            plan=plan, slug=slug, stops=checked["stops"],
                            end_findings=checked["end_findings"],
-                           end_label=checked["end_label"],
+                           end_label=checked["end_label"], limits=checked["limits"],
                            summary=checked["summary"], home=home,
                            route_anchor=anchor[0] if anchor else None,
                            end_vias=checked["end_via_points"],

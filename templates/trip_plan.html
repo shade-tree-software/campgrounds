@@ -74,6 +74,8 @@
   .day-findings li.warn::before { content: '▲'; font-size: .7rem; top: .1rem; }
   .day-findings li.unknown { color: var(--gray); }
   .day-findings li.unknown::before { content: '?'; }
+  .day-findings li.info { color: var(--gray); }
+  .day-findings li.info::before { content: '↑'; }
   .day-links { margin-top: .35rem; font-size: .8rem; display: flex; flex-wrap: wrap; gap: .25rem .8rem; }
   .day-links a { color: var(--navy-light); }
 
@@ -121,11 +123,11 @@
     {% if not (summary.problem or summary.warn or summary.unknown) %}<span class="flag-chip ok">No issues found</span>{% endif %}
   </div>
 
-  {% set c = plan.constraints or {} %}
+  {% set c = limits %}
   <div class="plan-brief">
     {% if plan.shape %}<h3>Route</h3><p>{{ plan.shape }}</p>{% endif %}
     {% if c %}<h3>Limits</h3>
-    <p>{% if c.max_miles_per_day %}{{ c.max_miles_per_day }} mi{% endif %}{% if c.max_miles_per_day and c.max_drive_hours_per_day %} or {% endif %}{% if c.max_drive_hours_per_day %}{{ c.max_drive_hours_per_day }} h{% endif %} driving a day{% if c.dump_and_water %}; dump + potable water {{ c.dump_and_water }}{% endif %}{% if c.hookups %}; hookups {{ c.hookups }}{% endif %}.</p>
+    <p>{% if c.max_miles_per_day %}{{ c.max_miles_per_day }} mi{% endif %}{% if c.max_miles_per_day and c.max_drive_hours_per_day %} or {% endif %}{% if c.max_drive_hours_per_day %}{{ c.max_drive_hours_per_day }} h{% endif %} driving a day{% if c.long_day and c.long_day.max_miles %} (a long day of up to {{ c.long_day.max_miles }} mi or {{ c.long_day.max_drive_hours }} h once in {{ c.long_day.one_in_days }} driving days when needed, never the first day out or the drive home){% endif %}{% if c.dump_and_water %}; dump + potable water {{ c.dump_and_water }}{% endif %}{% if c.hookups %}; hookups {{ c.hookups }}{% endif %}.</p>
     {% if c.avoid %}<ul>{% for a in c.avoid %}<li>Avoid: {{ a }}</li>{% endfor %}</ul>{% endif %}
     {% endif %}
     {% if plan.cautions %}<h3>Cautions</h3><ul>{% for x in plan.cautions %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
@@ -156,9 +158,9 @@
         <span class="day-name">{% if e %}<a href="/campgrounds/map?focus={{ e.id }}">{{ e.name }}</a>{% else %}{{ s.name }}{% endif %}</span>
         <span class="day-state">{{ (e and e.state) or s.state or '' }}</span>
       </div>
-      {% set c = plan.constraints or {} %}
+      {% set c = limits %}
       <div class="day-leg">
-        {% if s.miles is not none %}<span{% if c.max_miles_per_day and s.miles > c.max_miles_per_day %} class="over"{% endif %}>{{ fmt_num(s.miles) }} mi</span>{% endif %}{% if s.drive_hours is not none %} · <span{% if c.max_drive_hours_per_day and s.drive_hours > c.max_drive_hours_per_day %} class="over"{% endif %}>{{ fmt_num(s.drive_hours) }} h</span>{% endif %}{% if s.route %} · {{ s.route }}{% endif %}
+        {% if s.miles is not none %}<span{% if c.max_miles_per_day and s.miles > c.max_miles_per_day and 'warn' in levels %} class="over"{% endif %}>{{ fmt_num(s.miles) }} mi</span>{% endif %}{% if s.drive_hours is not none %} · <span{% if c.max_drive_hours_per_day and s.drive_hours > c.max_drive_hours_per_day and 'warn' in levels %} class="over"{% endif %}>{{ fmt_num(s.drive_hours) }} h</span>{% endif %}{% if s.route %} · {{ s.route }}{% endif %}
       </div>
       <div class="day-facts">
         {% for key, label in (('dump', 'Dump'), ('potable_water', 'Water')) %}
@@ -189,7 +191,8 @@
     {% endfor %}
     {% set end = plan.end or {} %}
     {% if end %}
-    <li class="day-card home{% if end_findings %} has-warn{% endif %}" id="day-end">
+    {% set end_levels = end_findings | map(attribute='level') | list %}
+    <li class="day-card home{% if 'problem' in end_levels %} has-problem{% elif 'warn' in end_levels %} has-warn{% endif %}" id="day-end">
       <div class="day-head"><span class="day-num">⌂</span><span class="day-date">{{ end_label or end.date or '' }}</span><span class="day-name">Home</span></div>
       <div class="day-leg">{% if end.miles is not none %}{{ fmt_num(end.miles) }} mi{% endif %}{% if end.drive_hours is not none %} · {{ fmt_num(end.drive_hours) }} h{% endif %}{% if end.route %} · {{ end.route }}{% endif %}</div>
       {% if end_findings %}<ul class="day-findings">{% for f in end_findings %}<li class="{{ f.level }}">{{ f.text }}</li>{% endfor %}</ul>{% endif %}
