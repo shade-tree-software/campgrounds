@@ -1939,3 +1939,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 5150 Lake Poinsett SP (p3-907): old brochure says 'overlooking the lake'; pads ~125 m through woods - contrary-claim lead.
 - 5160 Rocky Branch, Beaver Lake (p3-909): UPGRADE LEAD not waterfront -> lakefront (stored evidence read at the wrong pin, now moved 857 m): east-loop sites 009-013 and 016 (012 36.342874,-93.933447; 016 36.343761,-93.933468) 1.7-2.9 m above full pool (341.81 m), 15-20 m over open banks; 007/008 lakeside but capped at 22 ft; 014/015/017 face the buoyed swim area. For AWH with the Hickory Creek (5157) height question.
 - 5216 Tompkins Bend (p3-910): B19/B20 come closest (B20 2.5 m up at ~24 m through a pine strip) - lakefront only if a site photo shows an open path to the water.
+- 13255 Buck Creek, Bull Shoals (p3-911): UPGRADE LEAD not waterfront -> lakeview on A09 (36.487313,-92.795363; 3.1 m up at 30 m over open grass), A11 (3.9 m at 35 m), A12, A13 - all look straight out over the lake.
+- 5190 Shouse Ford (p3-911): sites 57 (1.0 m up), 54, 52 (1.5 m) 13-20 m from DeGray pool but under full pine canopy - lakefront only with a site photo showing open ground.
+- 5182 Narrows (p3-911): C14/C17 closest (2.9-3.4 m at ~15 m, canopy).
+- 5199 Arrowhead Point (p3-911): lakeview kept on weak evidence (pads 3.2-5.8 m up, 35-57 m through woods) - default-down answer is not waterfront.

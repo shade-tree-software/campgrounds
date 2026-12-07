@@ -1,0 +1,57 @@
+{
+ "id": 5190,
+ "checked": "2026-12-06",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233630 (plain curl 2026-12-06): 'SHOUSE FORD', phone 870-246-5501, point 34.28944,-93.26778, not deactivated, 729 Channel Road, Arkadelphia; 'Shouse Ford provides reservable modern campsites with electric hookups. The campground come with flush toilets, hot showers, water, two swimming beaches, an amphitheater and a boat ramp'; amenities incl. Dump Station, Flush Toilets, Showers, Playground, Waterfront Sites, Paved Sites; notices 'Check-Out time is 1:00 pm and Check-In time is 3:00 pm', 'During the Non-Peak season certain campsites and loops will be closed', 'One tent and one RV or two tents are allowed per campsite', 'No off-road vehicles permitted', 14 days in 30 limit; rules minWeekendStay 2 'Ignore Holidays' and minHolidayWeekendStay 3 (2008-2050), maxStay 14 rolling 30 (2027-04-17..09-30), maxConsecutiveStay 56 (2026-10-01..2027-04-17)",
+  "https://www.recreation.gov/api/camps/campgrounds/233630/rates (plain curl 2026-12-06): Non-Peak 03-01..04-30 and Peak 05-01..09-29, 2026-2028: every RV ELECTRIC and STANDARD ELECTRIC type $20",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233630 (plain curl 2026-12-06): 100 overnight sites (19 RV ELECTRIC, 81 STANDARD ELECTRIC), all 50 A, price_range $20, RV max length 21-75 ft (site 64 21 ft, the rest 23 ft+), no water/sewer attribute, no proximity_water tags; campsite 53129 (site 54) and 53222 (site 52): Shade 'Full'",
+  "https://www.recreation.gov/api/camps/availability/campground/233630/month for 2026-12, 2027-02, 2027-03 (plain curl 2026-12-06): no inventory in December or February; March 2027 open from 03-01 with 98-100 sites",
+  "https://web.archive.org/web/20261017040856/https://www.mvk.usace.army.mil/Missions/Recreation/DeGray-Lake/ (Wayback capture 2026-10-17; the live page answers 403 to plain curl): 'Arlie Moore is the only Corps of Engineers campground open from December 1 thru February 28th'; 'Shouse Ford - 99 campsites ($16) Amenities: electricity at each site, sanitary waste disposal station, showers, flush toilets, swim beach and boat launch'; 'Shouse Ford Campground MAP Address: 252 Chinook Court, Amity, AR 71921'",
+  "https://cwms-data.usace.army.mil/cwms-data/levels?office=MVK&level-id-mask=*DeGray* (plain curl 2026-12-06): Degray Lake Top of Conservation = Top of Power 124.36 m (408 ft)",
+  "USGS 3DEPElevation getSamples (lidar transects from the rec.gov site points to the shore, 2026-12-06; lidar water 123.0 m, ~1.4 m below pool): 57 125.4 m (1.0 m above the 124.36 m pool, pool line ~20 m E), 54 125.9 (1.5 m, ~13 m S), 52 125.9 (1.5 m, ~14 m), 23 126.5 (2.1 m, ~12 m), 56 127.0 (2.6 m, ~24 m), 73 127.2 (2.8 m, ~18 m), 19/20 126.8-127.2 (2.4-2.8 m, ~28 m), 74 128.9 (4.5 m, ~21 m), 64/65 128.5-129.4 (4-5 m, 36 m+)",
+  "Esri World_Imagery 800 m and 240 m frames with the site points (leaf-off, 2026-12-06): the campground covers a point with a west loop (1-48, 71-99) and an east lobe (49-70); the east lobe's south and east sites (52, 54, 56, 57) stand under a continuous pine canopy that runs to a bare drawdown sand band; the beach-side sites 19-24 face the swim beach",
+  "trips.campground_references(5190) = [] (2026-12-06)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2027", "note": "Every site $20 a night (recreation.gov 2026-2028)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233630/rates (all electric types $20, Non-Peak and Peak 2026-2028) and catalog price_range 20 at all 100 sites, read 2026-12-06",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50},
+   "source": "recreation.gov campsite catalog 233630 (Electricity Hookup 50 at all 100 overnight sites), read 2026-12-06",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 100, "max_rig_ft": 75},
+   "source": "recreation.gov campsite catalog 233630 (100 overnight sites; RV max length 21-75 ft), read 2026-12-06; the MVK lake page says 99",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233630 ('flush toilets, hot showers'; amenity Dump Station) and the MVK DeGray Lake page ('sanitary waste disposal station, showers, flush toilets', Wayback 2026-10-17), read 2026-12-06",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "03-01", "closes": "11-30"},
+   "source": "https://web.archive.org/web/20261017040856/https://www.mvk.usace.army.mil/Missions/Recreation/DeGray-Lake/ ('Arlie Moore is the only Corps of Engineers campground open from December 1 thru February 28th') with the recreation.gov 233630 calendar (no inventory December-February; open from 2027-03-01), read 2026-12-06",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}], "max_stay_nights": 14, "note": "No more than 14 nights in any 30 without a ranger's extension. Some sites and loops close in March-April. Check-in 3 pm, check-out 1 pm; call the campground if arriving more than 24 hours late or the reservation is cancelled. One RV and one tent, or two tents, per site."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233630 (rules minWeekendStay 2, minHolidayWeekendStay 3, maxStay 14 rolling 30; notices), read 2026-12-06",
+   "method": "manual"
+  }
+ },
+ "note": "USACE (Vicksburg District) campground on a pine-covered point in a northwest-arm cove of DeGray Lake, near Amity. The east lobe's south-shore sites (52-57) and the beach-side sites (19-24) sit closest to the water. Two swim beaches, amphitheater, playground, boat ramp. No off-road vehicles. --Claude",
+ "summary": "rec.gov record/rates/catalog/calendar + MVK lake page (Wayback 2026-10-17): $20 confirmed; count 100 (new), 50 A, max 75; flush/showers/dump; season Mar 1-Nov 30 (new); weekend 2 / holiday 3 minimums, 14-in-30. Lakeview CONFIRMED (52/54/57 1.0-1.5 m above the 408-ft pool at 13-20 m but under full pine canopy - lead). Pin 48 m. Phone fine.",
+ "flags": [
+  "WATERFRONT lakeview CONFIRMED, with a LEAD. Against DeGray's top of conservation/power pool (124.36 m / 408 ft, CWMS MVK): sites 57 (1.0 m above pool, pool line ~20 m E), 54 (1.5 m, ~13 m) and 52 (1.5 m, ~14 m) pass the kayak-test height on a gentle slope, and 23 is 2.1 m up at ~12 m; but the east lobe is under a continuous pine canopy running to the sand (Esri, leaf-off) and rec.gov rates 54 and 52 'Shade: Full' with no proximity tag, so under the brief's canopy rule they are a view. A site photo from 52, 54 or 57 showing open ground to the water would support lakefront for those sites. Replacement evidence: 'Sites 57 1.0 m, 54/52 1.5 m above the 408-ft pool at 13-20 m, 23 2.1 m at 12 m, under full pine canopy to a drawdown sand band (3DEP + rec.gov points + Esri, 2026-12-06) - lakeview; open ground at 52/54/57 unshown.'",
+  "SEASON: new opens 03-01 / closes 11-30 rests on the MVK lake page (Wayback 2026-10-17, the live page 403s) saying only Arlie Moore is open December-February; rec.gov loads rates only for 03-01..09-29, so October-November nights may be first-come or partly closed (the 'certain campsites and loops will be closed' notice) - unconfirmed.",
+  "FEES: MVK lake page still lists 'Shouse Ford - 99 campsites ($16)'; recreation.gov charges $20 at every site 2026-2028 - rec.gov written.",
+  "HOOKUPS: the MVK page lists only 'electricity at each site' for Shouse Ford where it says 'electricity and water at each site' for Edgewood and Alpine Ridge, and the rec.gov catalog has no water attribute - water at sites is probably absent but left unset (no page says no).",
+  "SITES: site 64's posted RV length is 21 ft; the other 99 are 23 ft or longer.",
+  "PIN 34.2898,-93.2687 is 48 m from the centroid of the 100 site points (34.29003,-93.26914) - fine. Phone 870-246-5501 = rec.gov facility phone. The MVK page gives the address as 252 Chinook Court, Amity; rec.gov says 729 Channel Road, Arkadelphia. The rec.gov militaryDiscount rule is not written."
+ ]
+}

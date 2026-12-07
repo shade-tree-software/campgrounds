@@ -1,0 +1,12 @@
+# p3-911 notes
+- 5239 done: fees 24-26, 38 sites 50A, YR (13-38 closed late Nov-Feb), riverfront -> riverview (6-7 m up, 22-32 m channel), pin 70 m ok
+- 5182 done: $24, 57 sites (58->57), 30A, May15-Sep14, lakefront -> lakeview (C14/C17 2.9-3.4 m, canopy), pin 256 m -> 35.5647,-92.1984
+- 5190 done: $20, 100 sites, 50A, Mar1-Nov30 (MVK wayback), lakeview confirmed (52/54/57 1-1.5 m under full pine canopy - lead), pin 48 m
+- 5342 done: RV $38.50 YR, 30A W/S, 4 RV sites to 30 ft (E sites 20-ft only), count 21, FareHarbor 1-14 nights, military code; not wf kept
+- 5199 done: $10-22 (May1-Sep15, free off season), 24 sites, FHU site 24, YR (closes 09-13 cleared), FCFS scan&pay, lakeview kept weakly, pin ~370 m -> 34.2450,-93.8017 (imagery)
+- 13519 done: $40-50, 42 sites (34 RV+8 tent), max 65, 50A, Mar1-Nov30 (YR wrong), Staylist; riverfront confirmed; bridge 9'5"/5 t (62W/187N route) note fixed
+- 5354 done: $25/day, 18 sites (30->18), W+E (FHU/50A cleared), max 90, YR, RecDesk reservable + drop box; long-stay flagged, share unmeasured
+- 5246 done: free, no water/electric, vault, YR, FCFS (no rec.gov/RIDB); CRITERIA FS now 'Big Brushy Creek Day Use' (camping only on trail page); website/name proposals
+- 13285 done: $15, 17 sites/25 ft (tent-only catalog caveat), YR w/ high water, booking -> false/always (groups only reservable), creekside confirmed, 2027 renovation watch
+- 13169 done: $18, 21 sites 30/50A+W, flush/showers/water, YR (South Loop closed Dec-Feb), rec.gov 28-night max; WF lakefront -> lakeview (S Loop 6-7 m up, 70-80 m); length still unpublished
+- 13255 done: $24-26, 38 sites 50A+W max 36, showers, season 05-01..10-30, rec.gov 14/30, military confirmed; WF not -> lakeview lead (A09/A11/A12/A13)
