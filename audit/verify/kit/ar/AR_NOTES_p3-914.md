@@ -1,0 +1,12 @@
+# AR_NOTES p3-914
+- 5196 done: 12 sites vault, $0-5 YR FCFS (reservable fixed), showers/dump cleared, PIN ~1 km -> 34.1687,-93.7296 (173.8) tentative, not wf kept + lead (1-4 east shore), website gateway->MVK
+- 13163 done: $24-26 (dbl 05 $48), 30 sites 50A/water max70 PT, Mar1-Oct31 new, 42/60; lakeview CONFIRMED (10 photo; 05 ~48 m 7 m up bank)
+- 5245 done: $15 +$3 veh, flush/showers, YR new, FCFS S&P; count 27 cleared; phone 667-2191->754-2864; potable conflict; not wf kept, creekside lead
+- 13164 done: $23-26, 20 sites 50A water(14) max78 PT, YR (PROJ closed winter), 42/60; riverfront -> riverview (7-8 m steep bank, 009 photo)
+- 5204 done: $18, 17 sites 50A water, flush/showers, 14 / 28-in-30; lakefront -> lakeview (85 m, photo 15); phone 898-3343 -> 898-2111 (rec.gov; caveat); season left
+- 5244 done: $15-25, 53 sites FHU50 max32, Apr15-Nov30 new, fcfs some->never (FS disagrees), 14/30; lakefront -> lakeview (A08 road between, A09 trees); creekside lead C05/C06
+- 13165 done: $18-29, 81 sites (+grp) 30A max84 PT, May15-Sep14 new, hol3, 14/30; lakefront -> lakeview (E behind ramp lot, F10 ~60 m, G01 trees)
+- 5249 done: $15-20, E30 no W/S/dump, flush+vault, potable; count 25->23; phone ''->479-667-2191; FR1501 rebuild caveat; not wf confirmed
+- 5250 done: CLOSED rest of 2026 (alert 7/24/26) -> temporarily_closed; season MemDay-LabDay (5/31-9/6 2027); $15, 13 sites no hookups; phone ''->963-3076; lakeview kept + lakefront lead (FS photos unnamed)
+- 5184 done: $18-24, 70 sites 30A no W/S, max88, May15-Sep14 new, hol3 14/30; PIN ~640 m -> 35.5445,-92.2729 (153.6 m); lakefront -> NOT wf (A13/A14 ~62 m through woods, rocky drop), lakeview lead
+- 5247 done: fees 24->26 ($52 doubles), 28 sites W+E 50/30, max72 PT, Mar1-Dec1 new, 42/60; lakefront -> NOT wf (flood imagery; pool 45-60 m+ through wooded bottom); elev 118->110

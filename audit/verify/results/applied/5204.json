@@ -1,0 +1,52 @@
+{
+ "id": 5204,
+ "checked": "2026-12-07",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10052246 (plain curl 2026-12-07): 'Saratoga Park', facility phone 870-898-2111, no facility point (0,0), physical address AR-234, Saratoga; 'Saratoga Campground offers 17 paved sites with water and electric hookups, flush toilets, and showers. Area amenities also include two boat ramps, fishing dock, fishing pier, pavilion, and bank fishing access'; 'located in a dense grove of hardwood trees on the east side of Millwood Lake ... shaded with campsite views looking out across Millwood Lake'; notices 'Alligators are present in Millwood Lake', 'Off road vehicles are not allowed', 'For more info contact the Millwood Project Office at 870-898-3343'; rules maxConsecutiveStay 14, maxStay 28 'Rolling 30 Days'; amenities Boat Ramp, Electric Hookups, Fishing Dock, Fishing Pier, Flush Toilets, Paved Sites, Showers, Water Hookups",
+  "https://www.recreation.gov/api/camps/campgrounds/10052246/rates (plain curl 2026-12-07): $18 in every listed period - Peak 03-01..05-31 and Off Peak 09-01..11-30, 2021-2028 (no June-August or December-February rows)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10052246 (plain curl 2026-12-07): 17 overnight STANDARD ELECTRIC sites (1-17), all reservable, Water Hookup Yes, every one tagged 'Proximity to Water: Lakefront'; points rounded to 4 decimals; no length or equipment fields",
+  "trip_data/ridb_campsites.json (RIDB catalog cache fetched 2026-10-20): all 17 sites 'Electricity Hookup: 50', 'Water Hookup: Yes'",
+  "https://www.recreation.gov/api/camps/availability/campground/10052246/month (plain curl 2026-12-07): December 2026 all 17 'Not Available'; April 2027 all 17 Available",
+  "https://corpslakes.erdc.dren.mil/visitors/status.cfm?state=AR (plain curl 2026-12-07, 'Updated: 12/4/26'): Millwood Lake (870) 898-3343 - SARATOGA area, campground and boat-ramp icons green (Open)",
+  "https://cwms-data.usace.army.mil/cwms-data/levels?office=SWL&level-id-mask=*Millwood* (plain curl 2026-12-07): Millwood Dam top of conservation 79.00 m (259.2 ft)",
+  "Esri World_Imagery 400 m frame with the 17 catalog points (2026-12-07, summer): one loop under dense hardwoods ~80-100 m back from the shore; an open lawn with scattered trees runs from the loop's southwest end (15-17) to the water",
+  "USGS 3DEP getSamples 2026-12-07: site 15 80.87 m, falling gently to 79.0 m ~85 m west and the lidar water surface 78.89 m at ~90 m",
+  "rec.gov site photos (cdn.recreation.gov 2020-08 uploads, read 2026-12-07): site 15 looks across open grass and scattered trees to the lake; site 14 shows only woods",
+  "trips.campground_references(5204) = [] (2026-12-07)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 18, "nightly_high": 18, "currency": "USD", "checked": "2027", "note": "All 17 sites $18 (recreation.gov 2026-2028)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10052246/rates ($18 Peak and Off Peak, 2026-2028), read 2026-12-07",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true},
+   "source": "RIDB campsite catalog for 10052246 (cached in trip_data/ridb_campsites.json, fetched 2026-10-20: Electricity Hookup 50 and Water Hookup Yes at all 17) and recreation.gov's description ('17 paved sites with water and electric hookups'), read 2026-12-07",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 17},
+   "source": "recreation.gov campsite catalog 10052246 (17 overnight sites) and description ('17 paved sites'), read 2026-12-07",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10052246 ('flush toilets, and showers'; amenities Flush Toilets, Showers), read 2026-12-07",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14, "note": "No more than 14 consecutive nights, or 28 in any 30."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10052246 (rules maxConsecutiveStay 14, maxStay 28 Rolling 30 Days; all 17 sites reservable, bookable in April 2027), read 2026-12-07",
+   "method": "manual"
+  }
+ },
+ "note": "USACE campground in a dense hardwood grove on the east side of Millwood Lake, about 2 miles from Saratoga off Highway 32. The loop sits back in the trees; from the southwest end (sites 15-17) open lawn runs down to the shore. Two boat ramps, fishing dock and pier, pavilion. Alligators live in the lake. --Claude",
+ "summary": "rec.gov record/rates/catalog + RIDB cache: $18 confirmed, 17 sites 50 A + water, flush toilets + showers, reservable with 14-night / 28-in-30 limits. Lakefront -> LAKEVIEW recommended (loop 80-100 m back in the trees; nearest pad 15 ~85 m from the 259.2-ft pool over lawn, photo shows the lake). Season left unset (rate table Mar-May / Sep-Nov only, CorpsLakes shows it open 12/4/26). Phone: rec.gov facility number differs.",
+ "flags": [
+  "WATERFRONT DOWNGRADE RECOMMENDED lakefront -> lakeview (checked hard). The stored evidence deferred to rec.gov's 'Lakefront' tag on all 17 sites, which is loose here: plotted on Esri imagery, the loop sits under dense hardwoods 80-100 m back from the shore. The nearest pad, 15, is 80.9 m (3DEP), with Millwood's 259.2-ft (79.00 m) top of conservation (CWMS SWL) ~85 m west across a gentle open lawn - too far for on-water. The rec.gov photo of site 15 shows the lake across that lawn, so lakeview stands (15-17). Replacement evidence: 'Loop 80-100 m back under hardwoods; nearest pad 15 at 80.9 m with the 259.2-ft pool ~85 m off over lawn; site 15 rec.gov photo shows the lake - lakeview (rec.gov points + 3DEP + Esri, 2026-12-07).'",
+  "PHONE (per the batch rule, rec.gov facility phone given): 870-898-3343 -> 870-898-2111. Caveat: rec.gov's own notice and the CorpsLakes status page name 870-898-3343 as the Millwood Project Office, so the stored number is the office line and 898-2111 is the facility's listed number.",
+  "SEASON left unset: rec.gov's rate table carries only Mar 1-May 31 and Sep 1-Nov 30 periods (every year 2021-2028) and December 2026 shows 'Not Available', but the CorpsLakes status page (updated 12/4/26) shows Saratoga's campground open now - winter and summer may be walk-up rather than closed (same pattern as Paraloma 5203). No page states a season.",
+  "Pin 33.7394,-93.9194 sits in the loop among the site points - fine. Website rec.gov 10052246 fine."
+ ]
+}

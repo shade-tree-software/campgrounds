@@ -1949,3 +1949,8 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 5248 Horsehead Lake (p3-912): open shore clearings 1.5-2.2 m above the water at 35.5656-35.5666,-93.6391, no site tied to them.
 - 14664 Caddo River Camping (p3-913): sells 'RV River sites' on a 32-45 m wide river; no site placeable on imagery.
 - 5355 Fairfield Bay (p3-913): shore-road sites 30-40 m from the water under trees, no site numbers.
+- 5196 Pikeville (p3-914): USACE campsite map draws sites 1-4 along the east shore; pads under canopy, unconfirmed.
+- 5250 Spring Lake (p3-914): FS 2022 photos "Campsite with Lake View" show tables right above the water, no site numbers; lakefront lead.
+- 5184 Sugar Loaf / 5247 Sunlight Bay (p3-914): lakeview leads (sites ~60 m through woods).
+- 5244 Shady Lake (p3-914): C05/C06 creekside lead (Saline Creek ~18 m).
+- 5245 Redding (p3-914): creekside lead on the Mulberry River (22-39 m wide here).
