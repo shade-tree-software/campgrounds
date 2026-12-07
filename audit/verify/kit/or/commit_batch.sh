@@ -13,7 +13,7 @@ N,line,NX,D=sys.argv[1:]
 p='audit/verify/kit/or/RESUME_OR.md'; t=open(p).read().rstrip('\n')+'\n'+f'- {N} ({D}): {line}\n'
 t=re.sub(r'NEXT: p3-\d+\.', f'NEXT: {NX}.', t, count=1); open(p,'w').write(t)
 PY
-git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/ar audit/verify/leads/or_leads.txt
+git add campgrounds.json campgrounds_audit.json audit/verify/criteria_drops.py audit/verify/removals.json audit/verify/results/applied audit/verify/criteria_followups.md audit/verify/waterfront_leads.md audit/verify/asks.md audit/verify/kit/or audit/verify/leads/or_leads.txt
 git commit -q -m "$3
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>${CLAUDE_SESSION_URL:+
