@@ -440,8 +440,18 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     if (done) location.reload();
   })();
 
+  // Undo reloads the page (the whole plan may have changed); when it was used
+  // from edit mode, come back in edit mode at the same map view.
+  const RESUME_KEY = 'planEdit:' + SLUG;
   undoBtn.addEventListener('click', async () => {
-    try { await api('POST', `/api/plans/${encodeURIComponent(SLUG)}/undo`, {}); location.reload(); }
+    try {
+      await api('POST', `/api/plans/${encodeURIComponent(SLUG)}/undo`, {});
+      if (editing) {
+        const c = map.getCenter();
+        try { sessionStorage.setItem(RESUME_KEY, JSON.stringify({ lat: c.lat, lng: c.lng, zoom: map.getZoom() })); } catch (e) { /* private mode */ }
+      }
+      location.reload();
+    }
     catch (e) { window.toast(e.message, 'error'); }
   });
 
@@ -469,7 +479,7 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     try { await saveLeg(leg, vias, r); } catch (e) { window.toast(e.message, 'error'); hint.textContent = ''; return; }
     LEG_VIAS[leg] = vias;
     drawLeg(leg, r);
-    if (r) hint.textContent = 'Click a line to add a waypoint; drag a waypoint to move it, click it to remove it.';
+    if (r) hint.textContent = 'Click a line to add a waypoint; drag a waypoint to move it, or click it and choose Remove.';
   }
   function drawLeg(leg, r) {
     if (legLayers[leg]) legLayers[leg].remove();
@@ -523,8 +533,15 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
       try { r = await routeLeg(leg, LEG_VIAS[leg]); } catch (e) { /* dashed */ }
       drawLeg(leg, r);
     }
-    hint.textContent = 'Click a line to add a waypoint; drag a waypoint to move it, click it to remove it.';
+    hint.textContent = 'Click a line to add a waypoint; drag a waypoint to move it, or click it and choose Remove.';
   });
+  (() => {
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(RESUME_KEY) || 'null'); sessionStorage.removeItem(RESUME_KEY); } catch (e) { /* none */ }
+    if (!saved) return;
+    map.setView([saved.lat, saved.lng], saved.zoom, { animate: false });
+    editBtn.click();
+  })();
 
   // Replace a night's campground: nearby ones first, or search by name.
   document.querySelectorAll('.replace-btn').forEach(btn => {
