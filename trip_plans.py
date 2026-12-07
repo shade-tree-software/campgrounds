@@ -196,6 +196,12 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
         if cg_id is not None and entry is None:
             findings.append({"level": "problem",
                              "text": "No longer in the campground database (dropped?)"})
+        elif entry is not None and entry.get("kind") == "family":
+            # A relative's house: never hand its pin onward. The pages, the
+            # campground map and the car app send a stop's point to a public
+            # router, so a family stop is placed (and routed) only at the plan's
+            # own `location`, which must be a public point nearby (a town centre).
+            stop["entry"] = {"id": entry.get("id"), "name": entry.get("name"), "kind": "family"}
         elif entry is not None:
             resolved = campground_schema.resolve(entry, policies)
             val = lambda g: (resolved.get(g) or {}).get("values") or {}

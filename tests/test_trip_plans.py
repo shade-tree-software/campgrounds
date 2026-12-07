@@ -122,6 +122,16 @@ class TestChecks(unittest.TestCase):
         self.assertEqual(_levels(out["stops"][1]),
                          [("warn", "First-come, first-served only")])
 
+    def test_family_stop_never_carries_the_house_pin(self):
+        fam = {"id": 5, "kind": "family", "name": "Aunt", "location": "41.5000,-95.5000",
+               "driveway_location": "41.5001,-95.5001"}
+        stop = _stop(1, "2027-07-03", 5, nights=2)
+        stop["location"] = "41.6000,-95.6000"                     # a public point nearby
+        out = self.check(_plan(stop), [fam])["stops"][0]
+        self.assertEqual(out["entry"], {"id": 5, "name": "Aunt", "kind": "family"})
+        self.assertEqual(out["findings"], [])
+        self.assertNotIn("41.50", json.dumps(out))
+
     def test_summary_counts_and_miles(self):
         out = self.check(_plan(_stop(1, "2027-10-01", 99, nights=2)), [])
         self.assertEqual(out["summary"]["nights"], 2)

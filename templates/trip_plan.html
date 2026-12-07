@@ -154,7 +154,7 @@
         <span class="day-num">{{ s.day }}</span>
         <span class="day-date">{{ s.arrive_label or s.date }}{% if s.nights > 1 %} – {{ s.leave_label }} · {{ s.nights }} nights{% endif %}</span>
         <span class="day-name">{% if e %}<a href="/campgrounds/map?focus={{ e.id }}">{{ e.name }}</a>{% else %}{{ s.name }}{% endif %}</span>
-        <span class="day-state">{{ (e.state if e else s.state) or '' }}</span>
+        <span class="day-state">{{ (e and e.state) or s.state or '' }}</span>
       </div>
       {% set c = plan.constraints or {} %}
       <div class="day-leg">
