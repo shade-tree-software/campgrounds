@@ -1962,3 +1962,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10949 Elderberry Flat (p3-918): BLM mentions creek access and names site 10.
 - 10598 Harris Beach (p3-918): per-site photos of the southern A/D loops might show a filtered ocean view (coastal shore by the sightline rule).
 - 10806 Gone Creek (p3-918): optional re-pin to 45.11266,-121.77568 (~240 m).
+- 10780 Hoodview (p3-919): sites 035-037 a lakefront lead but under canopy; photos needed.
