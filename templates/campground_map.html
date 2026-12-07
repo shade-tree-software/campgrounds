@@ -911,6 +911,16 @@
         if it's free AND hands out travel info.</span></label>
     </div>
     <div class="rs-field">
+      <label for="rs-direction">One-way highway stop?</label>
+      <select id="rs-direction">
+        <option value="">No: reachable from either direction</option>
+        <option value="N">Northbound side only</option>
+        <option value="S">Southbound side only</option>
+        <option value="E">Eastbound side only</option>
+        <option value="W">Westbound side only</option>
+      </select>
+    </div>
+    <div class="rs-field">
       <label for="rs-notes">Notes</label>
       <textarea id="rs-notes"></textarea>
     </div>
@@ -1514,6 +1524,10 @@ function roadsidePopupHtml(s) {
   popup += s.visitor_center
     ? `<br><span style="color:#1565c0;font-size:.85em;font-weight:600;">&#8505; Visitor center &middot; travel info, maps &amp; brochures</span>`
     : `<br><span style="color:#2e7d32;font-size:.85em;font-weight:600;">Picnic / stretch-break stop</span>`;
+  if (s.direction) {
+    const side = {N: 'Northbound', S: 'Southbound', E: 'Eastbound', W: 'Westbound'}[s.direction];
+    popup += `<br><span style="color:#b26a00;font-size:.85em;font-weight:600;">${side} side only</span>`;
+  }
   popup += distanceAndRouteLine(s.lat, s.lng);
   if (s.rating) {
     popup += `<br><span style="color:#555;font-size:.85em;">&#9733; ${s.rating}`;
@@ -3886,6 +3900,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   window.rsOpenModal = function(mode, id) {
     FIELD_IDS.forEach(f => setField(f, ''));
     visitorBox().checked = false;
+    document.getElementById('rs-direction').value = '';
     const delBtn = document.getElementById('rs-delete-btn');
     if (mode === 'edit') {
       const rec = roadsideById.get(id);
@@ -3897,6 +3912,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
       setField('notes', s.notes); setField('phone', s.phone); setField('website', s.website);
       setField('google_maps_url', s.maps_url);
       visitorBox().checked = !!s.visitor_center;
+      document.getElementById('rs-direction').value = s.direction || '';
       document.getElementById('rs-modal-title').textContent = 'Edit roadside stop';
       delBtn.style.display = '';
     } else {
@@ -3933,6 +3949,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
       notes: getField('notes'), phone: getField('phone'),
       website: getField('website'), google_maps_url: getField('google_maps_url'),
       visitor_center: visitorBox().checked,
+      direction: document.getElementById('rs-direction').value,
     };
     const saveBtn = document.getElementById('rs-save-btn');
     saveBtn.disabled = true;

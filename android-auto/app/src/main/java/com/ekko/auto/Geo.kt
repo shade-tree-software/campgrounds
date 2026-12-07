@@ -77,6 +77,16 @@ class Route(val pts: List<DoubleArray>, val cumM: DoubleArray, val cumS: DoubleA
         return Proj(best, m, s)
     }
 
+    /** Compass heading of the line around `alongM` (over ~300 m), in the line's own direction. */
+    fun bearingAt(alongM: Double): Double {
+        var i = 1
+        while (i < cumM.size - 1 && cumM[i] < alongM) i++
+        var a = i - 1; var b = i
+        while (a > 0 && cumM[i] - cumM[a] < 150) a--
+        while (b < cumM.size - 1 && cumM[b] - cumM[i] < 150) b++
+        return Geo.bearing(pts[a][0], pts[a][1], pts[b][0], pts[b][1])
+    }
+
     /** Every place within `maxOffM` of the line, with where along it it falls. */
     fun near(places: List<Place>, maxOffM: Double): List<OnRoute> {
         var minLat = 90.0; var maxLat = -90.0; var minLng = 180.0; var maxLng = -180.0

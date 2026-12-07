@@ -45,9 +45,21 @@ object Ranker {
 
     private fun entry(p: Place, distM: Double, etaS: Double, extra: String?, tonight: Boolean): Entry {
         val title = (if (p.camp) (if (tonight) "Tonight: " else "Camp: ") else "") + p.name
-        val bits = listOfNotNull(miles(distM), minutes(etaS), extra, p.detail.ifBlank { null })
+        val bits = listOfNotNull(miles(distM), minutes(etaS), extra, sideLabel(p), p.detail.ifBlank { null })
         return Entry(title, bits.joinToString(" · "), p)
     }
+
+    private fun sideLabel(p: Place) = when (p.side) {
+        "N" -> "NB side"; "S" -> "SB side"; "E" -> "EB side"; "W" -> "WB side"; else -> null
+    }
+
+    /**
+     * A one-way highway stop serving the other carriageway (AWH 2026-12-07): its
+     * traffic runs more than `limit` degrees from the way you'll be going there.
+     * Stops without a side are reachable either way and never hidden.
+     */
+    private fun wrongSide(p: Place, travel: Double, limit: Double): Boolean =
+        p.serves != null && Geo.angleDiff(travel, p.serves) > limit
 
     private fun pad(list: MutableList<Entry>, rows: Int, why: String): List<Entry> {
         while (list.size < rows) list.add(Entry(if (list.isEmpty()) "No stops found" else "—", why, null))
@@ -59,7 +71,9 @@ object Ranker {
         fun ahead(o: Route.OnRoute) = (o.alongM - here.alongM) * dir > 150
         fun eta(o: Route.OnRoute) = Math.abs(o.alongS - here.alongS) + o.offM / DETOUR_SPEED
         fun dist(o: Route.OnRoute) = Math.abs(o.alongM - here.alongM) + o.offM
-        val road = ps.roadside.filter { ahead(it) }.sortedBy { (it.alongM - here.alongM) * dir }
+        // On the plan the route's own heading at the stop is known, so the test is tight.
+        fun travelAt(o: Route.OnRoute) = (ps.route.bearingAt(o.alongM) + if (reverse) 180.0 else 0.0) % 360
+        val road = ps.roadside.filter { ahead(it) && !wrongSide(it.place, travelAt(it), 90.0) }.sortedBy { (it.alongM - here.alongM) * dir }
             .take(roadsideRows).map {
                 entry(it.place, dist(it), eta(it), if (it.offM > 400) "${miles(it.offM)} off route" else null, false)
             }
@@ -80,7 +94,9 @@ object Ranker {
         fun inCone(p: Place) = Geo.angleDiff(Geo.bearing(lat, lng, p.lat, p.lng), dir) <= 50
         val road = snap.roadside.asSequence()
             .map { it to Geo.meters(lat, lng, it.lat, it.lng) }
-            .filter { (p, d) -> d in 300.0..(100 * MI) && inCone(p) }
+            // Off the plan only the car's heading is known and the road may bend before
+            // the stop, so only a clearly opposite carriageway (over 120 degrees) is hidden.
+            .filter { (p, d) -> d in 300.0..(100 * MI) && inCone(p) && !wrongSide(p, dir, 120.0) }
             .sortedBy { it.second }.take(roadsideRows)
             .map { (p, d) -> entry(p, d * ROAD_FACTOR, d * ROAD_FACTOR / ROAD_SPEED, null, false) }.toList()
         val maxCampM = CAMP_HORIZON_S * ROAD_SPEED / ROAD_FACTOR

@@ -15,6 +15,13 @@ sit above the list. The screen stays on while the app is in front and the list u
 
 ## How "next" is decided
 
+**Wrong side of the highway.** Interstate rest areas and welcome centers that serve one
+direction carry that direction in the site's data; the app leaves out the one serving the
+other carriageway (on a plan day by the route's heading at the stop, otherwise by the car's
+heading, allowing for bends) and labels the rest "NB side", "EB side" and so on. Town parks and
+anything else without a direction are offered either way. In "All directions" mode nothing is
+hidden; the label tells you which side it's on.
+
 1. **Plan day:** when a trip plan has a driving day dated today and the car is within 3 km of
    that day's road line, stops are ordered by where they fall further along the line. Times are
    OSRM's road times; a stop off the route adds its detour at about 30 mph.

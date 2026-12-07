@@ -2562,6 +2562,14 @@ def _roadside_view(s):
         "lat": s.get("latitude"),
         "lng": s.get("longitude"),
         "visitor_center": bool(s.get("visitor_center")),
+        # One-way highway stops (AWH 2026-12-07): `direction` is the signed
+        # direction of the carriageway the stop serves (N/S/E/W, absent = usable
+        # from either way); `bearing` the actual compass heading of that traffic,
+        # measured from the road, since signing and heading can differ by 90 deg
+        # (I-70 "East" runs south at Crystal Spring). The car app hides a stop
+        # whose traffic runs against you.
+        "direction": s.get("direction"),
+        "bearing": s.get("bearing"),
         "notes": s.get("notes"),
         "rating": s.get("rating"),
         "rating_count": s.get("rating_count"),
@@ -6696,6 +6704,26 @@ _ROADSIDE_OPT_FIELDS = ("town", "state", "notes",
                         "website", "phone", "google_maps_url")
 
 
+_ROADSIDE_DIRECTIONS = ("N", "S", "E", "W")
+
+
+def _apply_roadside_direction(entry, data):
+    """Store a stop's one-way `direction` from the form ('' = either way).
+
+    A measured `bearing` only stays valid while neither the direction nor the
+    location changes; otherwise it is dropped and the app falls back to the
+    direction letter's nominal heading."""
+    old = entry.get("direction")
+    if "direction" in data:
+        d = (data.get("direction") or "").strip().upper()[:1]
+        if d in _ROADSIDE_DIRECTIONS:
+            entry["direction"] = d
+        else:
+            entry.pop("direction", None)
+    if entry.get("direction") != old:
+        entry.pop("bearing", None)
+
+
 @app.route('/api/roadside', methods=['POST'])
 def api_create_roadside():
     denied = _require_admin()
@@ -6722,6 +6750,7 @@ def api_create_roadside():
     # (far more common) "ordinary stretch-break stop" and the file stays clean.
     if data.get("visitor_center"):
         entry["visitor_center"] = True
+    _apply_roadside_direction(entry, data)
     for k in ("notes", "website", "phone", "google_maps_url"):
         v = (data.get(k) or "").strip()
         if v:
@@ -6752,7 +6781,10 @@ def api_update_roadside(stop_id):
         ll = _parse_latlng(data.get("location"))
         if not ll:
             return jsonify({"error": "Invalid location"}), 400
+        if [target.get("latitude"), target.get("longitude")] != list(ll):
+            target.pop("bearing", None)
         target["latitude"], target["longitude"] = ll
+    _apply_roadside_direction(target, data)
     for k in _ROADSIDE_OPT_FIELDS:
         if k in data:
             v = (data.get(k) or "").strip()

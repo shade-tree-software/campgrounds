@@ -17,6 +17,10 @@ data class Place(
     /** Short second-line detail: "Welcome center · Sylvania, GA" or "$30 · lakefront · W/E". */
     val detail: String,
     val closed: Boolean = false,
+    /** One-way highway stop: the signed side it serves (N/S/E/W), null = either way. */
+    val side: String? = null,
+    /** Compass heading of the traffic it serves: measured from the road, else the side's nominal heading. */
+    val serves: Double? = null,
 )
 
 /** One driving day of a trip plan. `from` is null when the plan has no route anchor. */
@@ -121,6 +125,8 @@ object DataStore {
     private fun point(a: JSONArray?): DoubleArray? =
         if (a == null || a.length() < 2) null else doubleArrayOf(a.getDouble(0), a.getDouble(1))
 
+    private val NOMINAL = mapOf("N" to 0.0, "E" to 90.0, "S" to 180.0, "W" to 270.0)
+
     fun parse(text: String): Snapshot {
         val root = JSONObject(text)
         val roadside = ArrayList<Place>()
@@ -131,8 +137,12 @@ object DataStore {
                 val where = listOf(o.optString("town", ""), o.optString("state", ""))
                     .filter { it.isNotBlank() && it != "null" }.joinToString(", ")
                 val kind = if (o.optBoolean("visitor_center")) "Welcome center" else "Roadside stop"
+                val side = if (o.isNull("direction")) null else o.optString("direction").takeIf { it in NOMINAL }
+                val serves = if (side == null) null
+                    else if (o.isNull("bearing")) NOMINAL[side] else o.optDouble("bearing", NOMINAL[side]!!)
                 roadside.add(Place(o.getInt("id"), o.getString("name"), o.getDouble("lat"),
-                    o.getDouble("lng"), false, listOf(kind, where).filter { it.isNotBlank() }.joinToString(" · ")))
+                    o.getDouble("lng"), false, listOf(kind, where).filter { it.isNotBlank() }.joinToString(" · "),
+                    side = side, serves = serves))
             }
         }
         val camps = ArrayList<Place>()

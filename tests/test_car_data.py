@@ -105,6 +105,16 @@ class TestCarData(unittest.TestCase):
         with open(A.DEVICE_KEYS_FILE) as f:
             self.assertTrue(json.load(f)["goodkey"]["last_used"].startswith("20"))
 
+    def test_one_way_stops_carry_their_direction(self):
+        stops = _get("goodkey").get_json()["roadside"]
+        one_way = [s for s in stops if s.get("direction")]
+        self.assertGreater(len(one_way), 50)
+        for s in one_way:
+            self.assertIn(s["direction"], ("N", "S", "E", "W"))
+            self.assertTrue(isinstance(s["bearing"], int) and 0 <= s["bearing"] < 360, s["name"])
+        # a park reachable from either way carries no direction
+        self.assertTrue(any(s.get("direction") is None for s in stops))
+
     def test_no_home_or_family(self):
         body = _get("goodkey").get_data(as_text=True)
         self.assertNotIn(str(HOME[0]), body)
@@ -147,3 +157,40 @@ class TestDeviceKeyApi(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRoadsideDirection(unittest.TestCase):
+    """The roadside form's one-way choice (AWH 2026-12-07), on a temporary copy
+    of roadside.json: stored only when set, and a measured bearing is dropped
+    when the direction or the location changes."""
+
+    def setUp(self):
+        self._saved = A.ROADSIDE_JSON
+        fd, A.ROADSIDE_JSON = tempfile.mkstemp(suffix=".json")
+        with os.fdopen(fd, "w") as f:
+            json.dump({"stops": [{"id": 1, "name": "Test Rest Area", "latitude": 40.0,
+                                  "longitude": -80.0, "direction": "E", "bearing": 95}]}, f)
+
+    def tearDown(self):
+        os.remove(A.ROADSIDE_JSON)
+        A.ROADSIDE_JSON = self._saved
+
+    def _raw(self):
+        with open(A.ROADSIDE_JSON) as f:
+            return {s["id"]: s for s in json.load(f)["stops"]}
+
+    def test_create_and_edit(self):
+        c = _client("admin")
+        r = c.post("/api/roadside", json={"name": "Park", "location": "41.0,-81.0", "direction": ""})
+        self.assertEqual(r.status_code, 200)
+        self.assertNotIn("direction", self._raw()[r.get_json()["id"]])
+        r = c.post("/api/roadside", json={"name": "WB stop", "location": "41.0,-81.0", "direction": "w"})
+        self.assertEqual(self._raw()[r.get_json()["id"]]["direction"], "W")
+        # an edit that leaves direction and place alone keeps the measured bearing
+        c.put("/api/roadside/1", json={"name": "Renamed", "location": "40.0,-80.0", "direction": "E"})
+        self.assertEqual(self._raw()[1]["bearing"], 95)
+        # moving the stop drops it; so does changing or clearing the direction
+        c.put("/api/roadside/1", json={"location": "40.001,-80.0"})
+        self.assertNotIn("bearing", self._raw()[1])
+        c.put("/api/roadside/1", json={"direction": ""})
+        self.assertNotIn("direction", self._raw()[1])
