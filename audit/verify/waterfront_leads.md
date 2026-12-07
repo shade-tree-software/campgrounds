@@ -1954,3 +1954,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 5184 Sugar Loaf / 5247 Sunlight Bay (p3-914): lakeview leads (sites ~60 m through woods).
 - 5244 Shady Lake (p3-914): C05/C06 creekside lead (Saline Creek ~18 m).
 - 5245 Redding (p3-914): creekside lead on the Mulberry River (22-39 m wide here).
+- 14890 Cougar Lane Lodge & RV (p3-916, via dropped duplicate 11097): RV units 65-80 m from the Rogue waterline, ~50 m from the gravel-bar edge, with a track across the bar: riverview evidence vs stored not waterfront.
+- 10893 Black Canyon (p3-916): unplotted first-come sites on the north edge may be riverside; need photos.
+- 11055 Archie Knowles (p3-916): a dated camper photo of an open path to Knowles Creek would restore creekside.

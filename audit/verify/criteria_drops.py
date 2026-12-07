@@ -1110,6 +1110,8 @@ DROPS = {
     5349: ("2026-12-07", "closed indefinitely (~32 months, no rebuild)", "rules review 2026-12-07 (AWH 2026-11-28 closure rule): Burns Park campground, North Little Rock, closed since the 2023-03-31 tornado; the city's last word was 'CLOSED until further notice' (2025-08 capture; the page is now 404), RV Life marks it closed, no reconstruction schedule found (p3-910). Re-add if the city reopens it."),
     5246: ("2026-12-07", "agency now lists it as day use", "rules review 2026-12-07 (default ruling 4: camping must be named by the managing agency): the Ouachita NF's own page is now 'Big Brushy Creek Day Use' (picnicking, fishing, hikes; 2025-10-28) and it is missing from the forest's camping list; only an older 2025-09 trail-complex page still names 'Big Brushy Campground' (p3-911). Re-add if the Mena-Oden district confirms camping."),
     5341: ("2026-12-07", "no live presence: phone out of service, no official page names the RV sites (local)", "AWH phone 2026-12-07: 870-881-4176 (the complex's listed number) is no longer in service; no city or county page describes RV sites or a rate (searched 2026-12-06), the only rate a 2023 camper report. No stays."),
+    # Oregon phase 7
+    11097: ("2026-12-07", "duplicate of 14890 Cougar Lane Lodge & RV (same park, same operator)", "p3-916, 2026-12-07: agnessrvpark.com and rogueriverrvpark.com 301 to cougarlane.com since May 2024; both use the same ResNexus account (UID E7431B97-...); Cougar Lane's Feb 2024 site: 'New for 2024: Online reservations will take place at www.agnessrvpark.com'. Pins 180 m apart. Riverview evidence (units 65-80 m from the Rogue across the gravel-bar track) logged as a waterfront lead for 14890. No stays."),
 }
 
 if __name__ == "__main__":
