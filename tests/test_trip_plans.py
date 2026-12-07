@@ -241,5 +241,176 @@ class TestAccess(unittest.TestCase):
         self.assertFalse({"plans_list", "plan_detail"} & A.CAMPGROUNDS_ONLY_ENDPOINTS)
 
 
+class TestEdits(unittest.TestCase):
+    """Swapping a night's campground and setting a leg (AWH 2026-12-07)."""
+
+    def plan(self):
+        a, b = _stop(1, "2027-10-01", 1), _stop(2, "2027-10-02", 2)
+        a["via"] = [{"name": "Clito Road", "location": "32.46,-81.66"}]
+        b["via"] = ["33.0,-81.0"]
+        b["note"] = "About camp 2"
+        p = _plan(a, b)
+        p["end"]["via"] = ["36.0,-79.8"]
+        p["totals"] = {"miles_approx": 650}
+        return p
+
+    def test_replace_keeps_dates_and_vias_and_flags_both_legs(self):
+        p = self.plan()
+        new = {"id": 7, "name": "New Camp", "state": "GA", "location": "32.7,-81.8",
+               "hookups": {"water": True, "sewer": True}}
+        trip_plans.replace_stop(p, 1, new, {}, today=TODAY)
+        stop, end = p["stops"][1], p["end"]
+        self.assertEqual((stop["campground_id"], stop["name"], stop["location"]), (7, "New Camp", "32.7,-81.8"))
+        self.assertEqual((stop["day"], stop["date"], stop["nights"]), (2, "2027-10-02", 1))
+        self.assertEqual((stop["dump"], stop["potable_water"]), (True, True))   # sewer + water hookups
+        self.assertNotIn("note", stop)
+        self.assertEqual(stop["replaced"], {"name": "Camp 2", "on": "2026-11-30"})
+        self.assertEqual(stop["via"], ["33.0,-81.0"])                           # the chosen roads stay
+        for rec in (stop, end):
+            self.assertTrue(rec["needs_route"])
+            self.assertIsNone(rec["miles"])
+        self.assertNotIn("needs_route", p["stops"][0])                          # the leg before is untouched
+        self.assertNotIn("miles_approx", p["totals"])                           # unknown until re-routed
+        out = trip_plans.check_plan(p, {7: new}, {}, today=TODAY)
+        self.assertIn(("unknown", "Drive into this stop not recalculated yet"), _levels(out["stops"][1]))
+        self.assertIn({"level": "unknown", "text": "Drive home not recalculated yet"}, out["end_findings"])
+
+    def test_unknown_services_stay_unknown(self):
+        p = self.plan()
+        trip_plans.replace_stop(p, 0, {"id": 8, "name": "X", "location": "33,-80"}, {}, today=TODAY)
+        self.assertEqual((p["stops"][0]["dump"], p["stops"][0]["potable_water"]), (None, None))
+
+    def test_replace_refuses_bad_requests(self):
+        p = self.plan()
+        for idx, entry in ((5, {"id": 8, "name": "X", "location": "33,-80"}),
+                           (0, None),
+                           (0, {"id": 8, "name": "X", "kind": "family", "location": "33,-80"}),
+                           (0, {"id": 8, "name": "X"}),
+                           (0, {"id": 1, "name": "Camp 1", "location": "33,-80"})):
+            with self.subTest(idx=idx, entry=entry):
+                with self.assertRaises(trip_plans.PlanEditError):
+                    trip_plans.replace_stop(p, idx, entry, {}, today=TODAY)
+
+    def test_set_leg_stores_figures_and_clears_the_flag(self):
+        p = self.plan()
+        trip_plans.replace_stop(p, 1, {"id": 7, "name": "N", "location": "32.7,-81.8"}, {}, today=TODAY)
+        trip_plans.set_leg(p, 1, [{"name": "Millen", "location": [32.80451, -81.94912]}],
+                           288.4, 6.912, "US-301 → GA-21", today=TODAY)
+        stop = p["stops"][1]
+        self.assertEqual(stop["via"], [{"name": "Millen", "location": "32.80451,-81.94912"}])
+        self.assertEqual((stop["miles"], stop["drive_hours"], stop["route"]), (288, 6.91, "US-301 → GA-21"))
+        self.assertNotIn("needs_route", stop)
+        trip_plans.set_leg(p, 2, [], 250, 5.0, "", today=TODAY)                 # the drive home
+        self.assertEqual(p["end"]["via"], [])
+        self.assertEqual(p["totals"]["miles_approx"], 200 + 288 + 250)
+
+    def test_set_leg_without_figures_leaves_it_flagged(self):
+        p = self.plan()
+        trip_plans.set_leg(p, 0, ["33.1,-80.1"], today=TODAY)
+        self.assertTrue(p["stops"][0]["needs_route"])
+        self.assertEqual(p["stops"][0]["via"], [{"name": "Waypoint", "location": "33.10000,-80.10000"}])
+
+    def test_set_leg_refuses_bad_input(self):
+        p = self.plan()
+        for leg, via, miles in ((9, [], 1), (0, "x", 1), (0, ["bad"], 1), (0, ["95,0"], 1),
+                                (0, ["33,-80"] * 41, 1), (0, [], 99999)):
+            with self.subTest(leg=leg, via=str(via)[:20], miles=miles):
+                with self.assertRaises(trip_plans.PlanEditError):
+                    trip_plans.set_leg(p, leg, via, miles, 5.0, today=TODAY)
+
+
+class TestEditApi(unittest.TestCase):
+    """The plan-edit endpoints: contributors only, versioned, undoable."""
+
+    ENTRIES = {1: {"id": 1, "name": "Camp 1", "location": "38.5,-110.0", "state": "UT"},
+               2: {"id": 2, "name": "Camp 2", "location": "38.6,-110.1", "state": "UT"},
+               3: {"id": 3, "name": "Far Camp", "location": "45.0,-90.0", "state": "WI"},
+               4: {"id": 4, "name": "Aunt's", "kind": "family", "location": "38.5,-110.0"}}
+
+    def setUp(self):
+        self._orig = A._locations_by_id
+        A._locations_by_id = lambda: dict(self.ENTRIES)
+        self.path = os.path.join(A.TRIP_PLANS_DIR, "edit-plan.json")
+        with open(self.path, "w") as f:
+            json.dump(_plan(_stop(1, "2027-10-01", 1), _stop(2, "2027-10-02", 1)), f)
+        self.addCleanup(lambda: setattr(A, "_locations_by_id", self._orig))
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(os.path.join(A.TRIP_PLANS_DIR, ".history"), ignore_errors=True)
+
+    def load(self):
+        with open(self.path) as f:
+            return json.load(f)
+
+    def test_replace_then_route_then_undo(self):
+        c = _client("uploader")
+        r = c.post("/api/plans/edit-plan/stops/1/campground", json={"campground_id": 2})
+        self.assertEqual(r.status_code, 200, r.data)
+        v = r.get_json()["version"]
+        self.assertTrue(r.get_json()["can_undo"])
+        self.assertEqual(self.load()["stops"][1]["campground_id"], 2)
+        r = c.put("/api/plans/edit-plan/legs/1", json={"via": [], "miles": 20, "drive_hours": .5,
+                                                       "route": "UT-24", "version": v})
+        self.assertEqual(r.status_code, 200, r.data)
+        self.assertEqual(self.load()["stops"][1]["miles"], 20)
+        # A stale version (another tab) is refused, nothing written.
+        r = c.put("/api/plans/edit-plan/legs/1", json={"via": [], "version": v})
+        self.assertEqual(r.status_code, 409)
+        self.assertEqual(self.load()["stops"][1]["miles"], 20)
+        # Re-routing the flagged leg completed the swap, so ONE Undo takes the
+        # whole swap back.
+        self.assertEqual(c.post("/api/plans/edit-plan/undo", json={}).status_code, 200)
+        self.assertEqual(self.load()["stops"][1]["campground_id"], 1)
+        self.assertEqual(self.load()["stops"][1]["miles"], 200)
+        self.assertEqual(c.post("/api/plans/edit-plan/undo", json={}).status_code, 400)
+
+    def test_a_waypoint_change_is_its_own_undo_step(self):
+        c = _client("admin")
+        r = c.put("/api/plans/edit-plan/legs/0", json={"via": ["38.4,-110.2"], "miles": 210,
+                                                       "drive_hours": 4.2, "route": "UT-24"})
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r.get_json()["can_undo"])
+        self.assertEqual(c.post("/api/plans/edit-plan/undo", json={}).status_code, 200)
+        self.assertNotIn("via", self.load()["stops"][0])
+
+    def test_page_shows_the_flag_and_the_replaced_name(self):
+        c = _client("admin")
+        c.post("/api/plans/edit-plan/stops/1/campground", json={"campground_id": 2})
+        r = c.get("/plans/edit-plan")
+        self.assertIn(b"Drive into this stop not recalculated yet", r.data)
+        self.assertIn(b"Replaced Camp 1", r.data)
+
+    def test_bad_campgrounds_are_refused(self):
+        c = _client("admin")
+        for cg in (4, 999, "x", None):
+            with self.subTest(cg=cg):
+                r = c.post("/api/plans/edit-plan/stops/0/campground", json={"campground_id": cg})
+                self.assertEqual(r.status_code, 400)
+        self.assertEqual(c.post("/api/plans/missing/stops/0/campground",
+                                json={"campground_id": 2}).status_code, 404)
+
+    def test_candidates_nearest_first_family_and_far_ones_left_out(self):
+        c = _client("uploader")
+        rows = c.get("/api/plans/edit-plan/candidates?stop=0").get_json()
+        self.assertEqual([r["id"] for r in rows], [2])          # not itself, not family, not 900 mi off
+        rows = c.get("/api/plans/edit-plan/candidates?stop=0&q=far").get_json()
+        self.assertEqual([r["id"] for r in rows], [3])          # by name, any distance
+
+    def test_only_contributors_may_edit(self):
+        share = A.app.test_client()
+        share.get("/s/" + TOKEN)
+        for label, c in (("viewer", _client("viewer")), ("camper", _client("camper")),
+                         ("share link", share)):
+            for method, url in (("post", "/api/plans/edit-plan/stops/0/campground"),
+                                ("put", "/api/plans/edit-plan/legs/0"),
+                                ("post", "/api/plans/edit-plan/undo"),
+                                ("get", "/api/plans/edit-plan/candidates?stop=0")):
+                with self.subTest(who=label, url=url):
+                    r = getattr(c, method)(url, json={"campground_id": 2, "via": []}) if method != "get" else c.get(url)
+                    self.assertEqual(r.status_code, 403)
+        self.assertEqual(self.load()["stops"][0]["campground_id"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

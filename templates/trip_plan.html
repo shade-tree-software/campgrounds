@@ -77,6 +77,25 @@
   .day-links { margin-top: .35rem; font-size: .8rem; display: flex; flex-wrap: wrap; gap: .25rem .8rem; }
   .day-links a { color: var(--navy-light); }
 
+  .plan-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin-top: 1rem; }
+  .plan-tools button, .day-links button, .replace-panel button {
+    border: 1px solid #c7cdd8; background: #fff; color: var(--navy); border-radius: 999px;
+    padding: .2rem .7rem; font-size: .82rem; cursor: pointer; }
+  .plan-tools button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .plan-tools .hint { font-size: .8rem; color: var(--gray); }
+  .plan-tools + #plan-map { margin-top: .5rem; }
+  .day-links button { padding: .05rem .55rem; font-size: .78rem; }
+  .day-replaced { font-size: .78rem; color: var(--gray); margin-top: .2rem; }
+  .replace-panel { margin-top: .5rem; border-top: 1px solid var(--gray-light); padding-top: .5rem; }
+  .replace-panel input { width: 100%; max-width: 360px; padding: .3rem .5rem; border: 1px solid #c7cdd8; border-radius: 6px; font-size: .9rem; }
+  .replace-list { list-style: none; padding: 0; margin: .4rem 0 0; max-height: 320px; overflow-y: auto; }
+  .replace-list li { display: flex; align-items: baseline; gap: .5rem; padding: .3rem 0; border-bottom: 1px solid #f0f1f4; font-size: .85rem; }
+  .replace-list .nm { font-weight: 600; color: var(--navy); }
+  .replace-list .meta { color: var(--gray); font-size: .78rem; flex: 1; }
+  .replace-list .closed { color: var(--red); }
+  .via-icon { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid #002868;
+    box-shadow: 0 1px 3px rgba(0,0,0,.4); box-sizing: border-box; cursor: grab; }
+  .leaflet-interactive.plan-leg-edit { cursor: copy; }
   .plan-date-label { background: rgba(255,255,255,.92); border: 1px solid #c7cdd8; border-radius: 6px;
     box-shadow: 0 1px 3px rgba(0,0,0,.25); color: #002868; font: 600 11px/1.2 system-ui, sans-serif;
     padding: 1px 5px; white-space: nowrap; }
@@ -113,6 +132,11 @@
     {% if plan.booking %}<h3>Booking</h3><p>{{ plan.booking }}</p>{% endif %}
   </div>
 
+  <div class="plan-tools">
+    <button type="button" id="edit-route">Edit route</button>
+    <button type="button" id="undo-btn"{% if not can_undo %} hidden{% endif %}>Undo last change</button>
+    <span class="hint" id="edit-hint"></span>
+  </div>
   <div id="plan-map"></div>
   <div class="plan-map-status" id="plan-map-status"></div>
   <p class="plan-cgmap"><a href="/campgrounds/map?plan={{ slug | urlencode }}">Show on the campground map</a> to see other campgrounds near the route.</p>
@@ -147,14 +171,20 @@
           {% if e.waterfront and e.waterfront != 'not waterfront' %}<span class="fact">{{ e.waterfront }}</span>{% endif %}
         {% endif %}
       </div>
+      {% if s.replaced %}<div class="day-replaced">Replaced {{ s.replaced.name }} ({{ s.replaced.on }})</div>{% endif %}
       {% if s.note %}<div class="day-note">{{ s.note }}</div>{% endif %}
       {% if s.findings %}<ul class="day-findings">{% for f in s.findings %}<li class="{{ f.level }}">{{ f.text }}</li>{% endfor %}</ul>{% endif %}
-      {% if e %}<div class="day-links">
-        {% if e.ownership == 'federal' %}<a href="/campgrounds/availability?cg={{ e.name | urlencode }}&state={{ e.state | urlencode }}">Availability</a>{% endif %}
+      <div class="day-links">
+        <button type="button" class="replace-btn" data-stop="{{ loop.index0 }}">Replace…</button>
+        {% if e %}{% if e.ownership == 'federal' %}<a href="/campgrounds/availability?cg={{ e.name | urlencode }}&state={{ e.state | urlencode }}">Availability</a>{% endif %}
         {% if e.booking_url %}<a href="{{ e.booking_url }}" target="_blank" rel="noopener">Book</a>{% endif %}
         {% if e.website %}<a href="{{ e.website.split('\n')[0] }}" target="_blank" rel="noopener">Website</a>{% endif %}
-        {% if e.phone %}<a href="tel:{{ e.phone }}">{{ e.phone }}</a>{% endif %}
-      </div>{% endif %}
+        {% if e.phone %}<a href="tel:{{ e.phone }}">{{ e.phone }}</a>{% endif %}{% endif %}
+      </div>
+      <div class="replace-panel" hidden>
+        <input type="search" placeholder="Search by name, or pick a nearby campground below" autocomplete="off">
+        <ul class="replace-list"></ul>
+      </div>
     </li>
     {% endfor %}
     {% set end = plan.end or {} %}
@@ -196,6 +226,12 @@ function planDateLabel(iso, nights) {
 }
 
 const VIAS = {{ stops | map(attribute='via_points') | list | tojson }};
+const SLUG = {{ slug | tojson }};
+let VERSION = {{ version | tojson }};
+const VIA_RAW = {{ stops | map(attribute='via', default=[]) | list | tojson }};
+const END_VIA_RAW = {{ (plan.end or {}).get('via') | tojson }};
+const NEEDS = {{ stops | map(attribute='needs_route', default=False) | list | tojson }};
+const END_NEEDS = {{ ((plan.end or {}).get('needs_route') or false) | tojson }};
 const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs => {
   const ls = fs.map(f => f.level);
   return ls.includes('problem') ? 'problem' : ls.includes('warn') ? 'warn' : '';
@@ -276,35 +312,262 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     pts.push(pt);
   });
   if (routedHome) pts.push(...END_VIAS, ANCHOR);
-  if (pts.length < 2) return;
-  const straight = L.polyline(pts, dashed).addTo(map);
+  let fullLine = null;
+  function drawFull() {
+    if (pts.length < 2) return;
+    const straight = L.polyline(pts, dashed).addTo(map);
+    fullLine = straight;
+    // The public OSRM demo server, called from the browser like the campground
+    // map's route tool. Cached per stop list so a reload doesn't re-ask it.
+    const coords = pts.map(([lat, lng]) => `${lng.toFixed(5)},${lat.toFixed(5)}`).join(';');
+    const cacheKey = 'planRoute:' + coords;
+    const draw = (lines) => {
+      if (fullLine !== straight) return;          // edit mode took over meanwhile
+      straight.remove();
+      fullLine = L.polyline(lines, { pane: 'routePane', color: '#002868', weight: 3.5, opacity: .8 }).addTo(map);
+      status.textContent = '';
+    };
+    try {
+      const hit = sessionStorage.getItem(cacheKey);
+      if (hit) { draw(JSON.parse(hit)); return; }
+    } catch (e) { /* storage off: just fetch */ }
+    status.textContent = 'Fetching road route…';
+    fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`)
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+      .then(j => {
+        const g = j.routes && j.routes[0] && j.routes[0].geometry;
+        if (!g) throw new Error(j.code || 'no route');
+        // Full geometry (a simplified line cuts across bends at road zoom),
+        // rounded to ~1 m so the sessionStorage copy stays small.
+        const lines = g.coordinates.map(([lng, lat]) => [+lat.toFixed(5), +lng.toFixed(5)]);
+        try { sessionStorage.setItem(cacheKey, JSON.stringify(lines)); } catch (e) { /* full or off */ }
+        draw(lines);
+      })
+      .catch(() => { status.textContent = 'Road route unavailable; showing straight lines between stops.'; });
+  }
+  drawFull();
 
-  // The public OSRM demo server, called from the browser like the campground
-  // map's route tool. Cached per stop list so a reload doesn't re-ask it.
-  const coords = pts.map(([lat, lng]) => `${lng.toFixed(5)},${lat.toFixed(5)}`).join(';');
-  const cacheKey = 'planRoute:' + coords;
-  const draw = (lines) => {
-    straight.remove();
-    L.polyline(lines, { pane: 'routePane', color: '#002868', weight: 3.5, opacity: .8 }).addTo(map);
-    status.textContent = '';
+  // ── Editing (AWH 2026-12-07) ───────────────────────────────────────────
+  // Leg i is the drive INTO stop i; leg STOPS.length is the drive home. Each
+  // leg is routed on its own here so a click on the line knows which leg it
+  // hit. The router sees the same public points as above (anchor, waypoints,
+  // stops), never home. The server stores what the browser sends.
+  const n = STOPS.length;
+  const hint = document.getElementById('edit-hint');
+  const undoBtn = document.getElementById('undo-btn');
+  const editBtn = document.getElementById('edit-route');
+  const toPt = v => {
+    const [lat, lng] = String(v.location || v).split(',').map(parseFloat);
+    return Number.isFinite(lat) && Number.isFinite(lng) ? [lat, lng] : null;
   };
-  try {
-    const hit = sessionStorage.getItem(cacheKey);
-    if (hit) { draw(JSON.parse(hit)); return; }
-  } catch (e) { /* storage off: just fetch */ }
-  status.textContent = 'Fetching road route…';
-  fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`)
-    .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
-    .then(j => {
-      const g = j.routes && j.routes[0] && j.routes[0].geometry;
-      if (!g) throw new Error(j.code || 'no route');
-      // Full geometry (a simplified line cuts across bends at road zoom),
-      // rounded to ~1 m so the sessionStorage copy stays small.
-      const lines = g.coordinates.map(([lng, lat]) => [+lat.toFixed(5), +lng.toFixed(5)]);
-      try { sessionStorage.setItem(cacheKey, JSON.stringify(lines)); } catch (e) { /* full or off */ }
-      draw(lines);
-    })
-    .catch(() => { status.textContent = 'Road route unavailable; showing straight lines between stops.'; });
+  const viaItems = raw => (Array.isArray(raw) ? raw : [])
+    .map(v => ({ name: (v && v.name) || 'Waypoint', pt: toPt(v) })).filter(v => v.pt);
+  const LEG_VIAS = VIA_RAW.map(viaItems).concat([viaItems(END_VIA_RAW)]);
+  const legEnds = leg => {
+    const from = leg === 0 ? (HOME ? ANCHOR : null) : STOPS[leg - 1];
+    const to = leg === n ? (HOME ? ANCHOR : null) : STOPS[leg];
+    return from && to ? [from, to] : null;
+  };
+  const legCard = leg => document.getElementById(leg === n ? 'day-end' : 'stop-' + leg);
+
+  async function api(method, url, body) {
+    const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' },
+                                 body: JSON.stringify(Object.assign({}, body, { version: VERSION })) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    VERSION = j.version;
+    undoBtn.hidden = !j.can_undo;
+    return j;
+  }
+
+  // "I 95;US 301" -> "I-95"; short connector steps are left out.
+  function roadSummary(route) {
+    const out = [];
+    (route.legs || []).forEach(l => (l.steps || []).forEach(st => {
+      const ref = String(st.ref || '').split(';')[0].trim();
+      // A numbered road counts from 3 km; a named local road only from 15 km.
+      if (st.distance < (ref ? 3000 : 15000)) return;
+      let r = ref || st.name || '';
+      r = r.replace(/^([A-Z]+) (\d+[A-Z]?)\b/, '$1-$2');
+      if (r && out[out.length - 1] !== r) out.push(r);
+    }));
+    return out.slice(0, 14).join(' → ');
+  }
+
+  async function routeLeg(leg, vias) {
+    const ends = legEnds(leg);
+    if (!ends) throw new Error('no route anchor');
+    const p = [ends[0], ...vias.map(v => v.pt), ends[1]];
+    const coords = p.map(([lat, lng]) => `${lng.toFixed(5)},${lat.toFixed(5)}`).join(';');
+    const key = 'planLeg:' + coords;
+    try { const hit = sessionStorage.getItem(key); if (hit) return JSON.parse(hit); } catch (e) { /* off */ }
+    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson&steps=true`);
+    if (!r.ok) throw new Error('router HTTP ' + r.status);
+    const j = await r.json();
+    const rt = j.routes && j.routes[0];
+    if (!rt) throw new Error(j.code || 'no route');
+    const out = {
+      line: rt.geometry.coordinates.map(([lng, lat]) => [+lat.toFixed(5), +lng.toFixed(5)]),
+      miles: Math.round(rt.distance / 1609.344),
+      hours: Math.round(rt.duration / 36) / 100,
+      route: roadSummary(rt),
+    };
+    try { sessionStorage.setItem(key, JSON.stringify(out)); } catch (e) { /* full */ }
+    return out;
+  }
+
+  async function saveLeg(leg, vias, r) {
+    const body = { via: vias.map(v => ({ name: v.name, location: `${v.pt[0].toFixed(5)},${v.pt[1].toFixed(5)}` })) };
+    if (r) Object.assign(body, { miles: r.miles, drive_hours: r.hours, route: r.route });
+    await api('PUT', `/api/plans/${encodeURIComponent(SLUG)}/legs/${leg}`, body);
+    const card = legCard(leg);
+    const el = card && card.querySelector('.day-leg');
+    if (el && r) el.textContent = `${r.miles} mi · ${r.hours} h${r.route ? ' · ' + r.route : ''}`;
+  }
+
+  // Legs a replaced campground left without figures: route and store them now.
+  (async function recalc() {
+    const todo = NEEDS.map((x, i) => x ? i : -1).filter(i => i >= 0);
+    if (END_NEEDS) todo.push(n);
+    if (!todo.length) return;
+    let done = 0;
+    for (const leg of todo) {
+      if (!legEnds(leg)) continue;
+      hint.textContent = `Recalculating ${leg === n ? 'the drive home' : 'day ' + DAYS[leg]}…`;
+      try { await saveLeg(leg, LEG_VIAS[leg], await routeLeg(leg, LEG_VIAS[leg])); done++; }
+      catch (e) { hint.textContent = 'Couldn’t recalculate: ' + e.message; return; }
+    }
+    if (done) location.reload();
+  })();
+
+  undoBtn.addEventListener('click', async () => {
+    try { await api('POST', `/api/plans/${encodeURIComponent(SLUG)}/undo`, {}); location.reload(); }
+    catch (e) { window.toast(e.message, 'error'); }
+  });
+
+  // Edit mode: per-leg lines you click to add a waypoint, and waypoint dots
+  // you drag to move or click to remove.
+  let editing = false;
+  const legLayers = [];
+  const viaIcon = L.divIcon({ className: '', html: '<div class="via-icon"></div>', iconSize: [12, 12], iconAnchor: [6, 6] });
+  const nearestIdx = (line, [lat, lng]) => {
+    let best = Infinity, bi = 0;
+    line.forEach(([a, b], i) => { const d = (a - lat) ** 2 + ((b - lng) * Math.cos(lat * Math.PI / 180)) ** 2; if (d < best) { best = d; bi = i; } });
+    return bi;
+  };
+  async function placeName([lat, lng]) {
+    try {
+      const j = await (await fetch(`/api/reverse-geocode?lat=${lat}&lng=${lng}`)).json();
+      const bits = [j.name, j.locale].filter(Boolean);
+      return [...new Set(bits)].join(', ') || 'Waypoint';
+    } catch (e) { return 'Waypoint'; }
+  }
+  async function changeLeg(leg, vias) {
+    hint.textContent = 'Rerouting…';
+    let r = null;
+    try { r = await routeLeg(leg, vias); } catch (e) { hint.textContent = 'Router unavailable; waypoint saved, distance will update later.'; }
+    try { await saveLeg(leg, vias, r); } catch (e) { window.toast(e.message, 'error'); hint.textContent = ''; return; }
+    LEG_VIAS[leg] = vias;
+    drawLeg(leg, r);
+    if (r) hint.textContent = 'Click a line to add a waypoint; drag a waypoint to move it, click it to remove it.';
+  }
+  function drawLeg(leg, r) {
+    if (legLayers[leg]) legLayers[leg].remove();
+    const g = L.layerGroup().addTo(map);
+    legLayers[leg] = g;
+    const ends = legEnds(leg);
+    const line = r ? r.line : [ends[0], ...LEG_VIAS[leg].map(v => v.pt), ends[1]];
+    const pl = L.polyline(line, { pane: 'routePane', color: '#002868', weight: 5, opacity: .75, className: 'plan-leg-edit',
+                                  dashArray: r ? null : '6 6' }).addTo(g);
+    pl.bindTooltip(leg === n ? 'Drive home' : `Day ${DAYS[leg]}`, { sticky: true });
+    pl.on('click', async (e) => {
+      const pt = [+e.latlng.lat.toFixed(5), +e.latlng.lng.toFixed(5)];
+      const at = nearestIdx(line, pt);
+      const vias = LEG_VIAS[leg].slice();
+      let k = vias.findIndex(v => nearestIdx(line, v.pt) > at);
+      if (k < 0) k = vias.length;
+      vias.splice(k, 0, { name: await placeName(pt), pt });
+      changeLeg(leg, vias);
+    });
+    LEG_VIAS[leg].forEach((v, k) => {
+      const m = L.marker(v.pt, { icon: viaIcon, draggable: true, zIndexOffset: 900 }).addTo(g);
+      m.bindTooltip(v.name);
+      m.on('dragend', async () => {
+        const ll = m.getLatLng(), pt = [+ll.lat.toFixed(5), +ll.lng.toFixed(5)];
+        const vias = LEG_VIAS[leg].slice();
+        vias[k] = { name: await placeName(pt), pt };
+        changeLeg(leg, vias);
+      });
+      m.on('click', () => {
+        const box = document.createElement('div');
+        box.innerHTML = `<strong></strong><br><button type="button">Remove waypoint</button>`;
+        box.querySelector('strong').textContent = v.name;
+        box.querySelector('button').addEventListener('click', () => {
+          map.closePopup();
+          changeLeg(leg, LEG_VIAS[leg].filter((_, x) => x !== k));
+        });
+        L.popup().setLatLng(v.pt).setContent(box).openOn(map);
+      });
+    });
+  }
+  editBtn.addEventListener('click', async () => {
+    if (editing) { location.reload(); return; }
+    editing = true;
+    editBtn.textContent = 'Done editing';
+    editBtn.classList.add('on');
+    if (fullLine) { fullLine.remove(); fullLine = null; }
+    hint.textContent = 'Loading each day’s route…';
+    for (let leg = 0; leg <= n; leg++) {
+      if (!legEnds(leg)) continue;
+      let r = null;
+      try { r = await routeLeg(leg, LEG_VIAS[leg]); } catch (e) { /* dashed */ }
+      drawLeg(leg, r);
+    }
+    hint.textContent = 'Click a line to add a waypoint; drag a waypoint to move it, click it to remove it.';
+  });
+
+  // Replace a night's campground: nearby ones first, or search by name.
+  document.querySelectorAll('.replace-btn').forEach(btn => {
+    const card = btn.closest('.day-card');
+    const panel = card.querySelector('.replace-panel');
+    const input = panel.querySelector('input');
+    const list = panel.querySelector('.replace-list');
+    const idx = +btn.dataset.stop;
+    let timer = null;
+    const money = c => c.nightly_low == null ? '' : `${c.currency === 'CAD' ? 'C$' : '$'}${c.nightly_low}`
+      + (c.nightly_high && c.nightly_high !== c.nightly_low ? `–${c.nightly_high}` : '');
+    const yn = (v, label) => v === true ? label + ' ✓' : v === false ? label + ' ✗' : label + ' ?';
+    async function load() {
+      list.innerHTML = '<li>Loading…</li>';
+      const q = input.value.trim();
+      try {
+        const rows = await (await fetch(`/api/plans/${encodeURIComponent(SLUG)}/candidates?stop=${idx}&q=${encodeURIComponent(q)}`)).json();
+        list.innerHTML = '';
+        if (!Array.isArray(rows) || !rows.length) { list.innerHTML = `<li>${q ? 'No campground by that name.' : 'Nothing within 60 mi.'}</li>`; return; }
+        rows.forEach(c => {
+          const li = document.createElement('li');
+          li.innerHTML = '<span class="nm"></span><span class="meta"></span><button type="button">Use</button>';
+          li.querySelector('.nm').textContent = `${c.name} (${c.state || ''})`;
+          const meta = [`${c.miles} mi away`, money(c), yn(c.dump, 'Dump'), yn(c.water, 'Water'),
+                        c.waterfront && c.waterfront !== 'not waterfront' ? c.waterfront : ''].filter(Boolean).join(' · ');
+          const m = li.querySelector('.meta');
+          m.textContent = meta;
+          if (c.closed) { const x = document.createElement('span'); x.className = 'closed'; x.textContent = ' · temporarily closed'; m.appendChild(x); }
+          li.querySelector('button').addEventListener('click', async () => {
+            if (!confirm(`Put ${c.name} in place of this night's campground? The drives in and out will be recalculated.`)) return;
+            try { await api('POST', `/api/plans/${encodeURIComponent(SLUG)}/stops/${idx}/campground`, { campground_id: c.id }); location.reload(); }
+            catch (e) { window.toast(e.message, 'error'); }
+          });
+          list.appendChild(li);
+        });
+      } catch (e) { list.innerHTML = '<li>Couldn’t load campgrounds.</li>'; }
+    }
+    btn.addEventListener('click', () => {
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) { load(); input.focus(); }
+    });
+    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 300); });
+  });
 })();
 </script>
 {% endblock %}

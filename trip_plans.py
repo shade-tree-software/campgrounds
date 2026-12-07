@@ -1,9 +1,13 @@
-"""Trip plans: read-only loading and live checks (AWH 2026-11-30, step 1).
+"""Trip plans: loading, live checks and small edits (AWH 2026-11-30 / 12-07).
 
 A plan is a JSON file in `trip_data/trip_plans/<slug>.json`, written by Claude
 in conversation (the first one is the fall 2027 Grand Canyon loop). The app
-only DISPLAYS a plan and checks it against the database as it stands today;
-turning a plan into a trip and editing one in the browser come later.
+displays a plan and checks it against the database as it stands today. Since
+2026-12-07 a contributor can also make two edits in the browser: swap a night's
+campground for another (`replace_stop`), and set the waypoints and figures of
+one driving leg (`set_leg`). The routing itself happens in the browser, as it
+does for drawing; these functions only validate and store what it sends.
+Turning a plan into a trip comes later.
 
 `trip_data/` is gitignored, and that is load-bearing: a plan carries exact
 future dates and starts from home, and this repo is public. A plan is copied
@@ -175,6 +179,10 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
                     findings.append({"level": "warn",
                                      "text": f"Over the {cap:g} {unit} daily limit ({val:g} {unit})"})
 
+        if stop.get("needs_route"):
+            findings.append({"level": "unknown",
+                             "text": "Drive into this stop not recalculated yet"})
+
         # Dump + potable water at least every other night.
         serviced = stop.get("dump") is True and stop.get("potable_water") is True
         if not serviced and not prev_serviced:
@@ -250,6 +258,8 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
         if isinstance(val, (int, float)) and isinstance(cap, (int, float)) and val > cap:
             end_findings.append({"level": "warn",
                                  "text": f"Over the {cap:g} {unit} daily limit ({val:g} {unit})"})
+    if end.get("needs_route"):
+        end_findings.append({"level": "unknown", "text": "Drive home not recalculated yet"})
     for f in end_findings:
         counts[f["level"]] += 1
     miles = sum(s.get("miles") or 0 for s in stops_out
@@ -262,3 +272,144 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
             "end_label": day_label(end_date) if end_date else None,
             "summary": {**counts, "nights": sum(s["nights"] for s in stops_out),
                         "miles": round(miles)}}
+
+
+# ── Edits (AWH 2026-12-07) ───────────────────────────────────────────────────
+#
+# Leg numbering: leg i (0 <= i < len(stops)) is the drive INTO stops[i], so it
+# lives on that stop (`via`, `miles`, `drive_hours`, `route`); leg len(stops) is
+# the drive home, on `plan["end"]`. A leg whose figures no longer match its
+# end points carries `needs_route: true` until the browser re-routes it.
+
+MAX_VIAS = 40
+
+
+class PlanEditError(ValueError):
+    """A request the plan can't take; the message is shown to the user."""
+
+
+def leg_record(plan, leg):
+    """The dict holding one leg's via and figures, or None if there's no such leg."""
+    stops = plan.get("stops") or []
+    if isinstance(leg, int) and 0 <= leg < len(stops):
+        return stops[leg]
+    end = plan.get("end")
+    if leg == len(stops) and isinstance(end, dict):
+        return end
+    return None
+
+
+def entry_services(entry, policies=None):
+    """(dump, potable_water) for a campground row: True, False or None (unknown).
+
+    A sewer hookup is as good as a dump station, and a water hookup as good as
+    a fill spigot. False only when the database says so outright; a group it
+    doesn't record stays None (absent is unknown, schema doc §2.2).
+    """
+    resolved = campground_schema.resolve(entry, policies or {})
+    fac = (resolved.get("facilities") or {}).get("values") or {}
+    hk = (resolved.get("hookups") or {}).get("values") or {}
+    dump = True if (fac.get("dump") is True or hk.get("sewer") is True) else (
+        False if fac.get("dump") is False else None)
+    water = True if (fac.get("potable_water") is True or hk.get("water") is True) else (
+        False if fac.get("potable_water") is False else None)
+    return dump, water
+
+
+def _needs_route(rec):
+    rec["needs_route"] = True
+    for k in ("miles", "drive_hours", "route"):
+        rec[k] = None
+
+
+def _retotal(plan, today):
+    plan["updated"] = today.isoformat()
+    totals = plan.get("totals")
+    if isinstance(totals, dict):
+        legs = [leg_record(plan, i) for i in range(len(plan.get("stops") or []) + 1)]
+        miles = [r.get("miles") for r in legs if r is not None]
+        if miles and all(isinstance(m, (int, float)) for m in miles):
+            totals["miles_approx"] = round(sum(miles))
+        else:
+            totals.pop("miles_approx", None)
+
+
+def replace_stop(plan, idx, entry, policies=None, today=None):
+    """Put campground `entry` in place of stops[idx], keeping its day, date and nights.
+
+    The legs into and out of it lose their figures and are flagged for the
+    browser to re-route; their waypoints stay, because they're the roads the
+    plan chose (AWH's Statesboro detour, say), and the map lets them be moved
+    or removed. The old stop's note described the old campground, so it goes.
+    """
+    today = today or date.today()
+    stops = plan.get("stops") or []
+    if not (isinstance(idx, int) and 0 <= idx < len(stops)):
+        raise PlanEditError("No such night in this plan")
+    if not entry or entry.get("kind", "campground") != "campground":
+        raise PlanEditError("Not a campground")
+    if not _via_points([entry.get("location")]):
+        raise PlanEditError("That campground has no map location")
+    stop = stops[idx]
+    if stop.get("campground_id") == entry.get("id"):
+        raise PlanEditError("That campground is already this night's stop")
+    old = stop.get("name")
+    stop["campground_id"] = entry.get("id")
+    stop["name"] = entry.get("name")
+    stop["state"] = entry.get("state")
+    stop["location"] = entry.get("location")
+    stop["dump"], stop["potable_water"] = entry_services(entry, policies)
+    stop.pop("note", None)
+    stop["replaced"] = {"name": old, "on": today.isoformat()}
+    for leg in (idx, idx + 1):
+        rec = leg_record(plan, leg)
+        if rec is not None:
+            _needs_route(rec)
+    _retotal(plan, today)
+    return plan
+
+
+def _clean_via(raw):
+    if not isinstance(raw, list):
+        raise PlanEditError("Waypoints must be a list")
+    if len(raw) > MAX_VIAS:
+        raise PlanEditError(f"At most {MAX_VIAS} waypoints on one day")
+    out = []
+    for item in raw:
+        name = ""
+        if isinstance(item, dict):
+            name = str(item.get("name") or "").strip()[:80]
+            item = item.get("location")
+        if isinstance(item, (list, tuple)) and len(item) == 2:
+            item = f"{item[0]},{item[1]}"
+        pt = _via_points([item])
+        if not pt:
+            raise PlanEditError("A waypoint has no valid location")
+        lat, lng = pt[0]
+        out.append({"name": name or "Waypoint", "location": f"{lat:.5f},{lng:.5f}"})
+    return out
+
+
+def set_leg(plan, leg, via, miles=None, drive_hours=None, route=None, today=None):
+    """Store one leg's waypoints and, when the browser routed it, its figures.
+
+    Figures sent together clear `needs_route`; a waypoint change sent without
+    them (the router was unreachable) leaves the leg flagged for next time.
+    """
+    today = today or date.today()
+    rec = leg_record(plan, leg)
+    if rec is None:
+        raise PlanEditError("No such leg in this plan")
+    rec["via"] = _clean_via(via)
+    routed = isinstance(miles, (int, float)) and isinstance(drive_hours, (int, float))
+    if routed:
+        if not (0 <= miles <= 3000 and 0 <= drive_hours <= 60):
+            raise PlanEditError("Implausible distance or time")
+        rec["miles"] = round(miles)
+        rec["drive_hours"] = round(drive_hours, 2)
+        rec["route"] = (str(route).strip()[:400] or None) if route else None
+        rec.pop("needs_route", None)
+    else:
+        _needs_route(rec)
+    _retotal(plan, today)
+    return plan

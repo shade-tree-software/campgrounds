@@ -5233,12 +5233,12 @@ def _plan_map_overlay(slug):
         return None
     checked = trip_plans.check_plan(plan, _locations_by_id(), _load_policies())
     stops = []
-    for s in checked["stops"]:
+    for i, s in enumerate(checked["stops"]):
         live = s.get("entry") or {}
         pt = trip_plans._via_points([live.get("location") or s.get("location")])
         if not pt:
             continue
-        stops.append({"day": s.get("day"), "name": live.get("name") or s.get("name"),
+        stops.append({"idx": i, "day": s.get("day"), "name": live.get("name") or s.get("name"),
                       "id": live.get("id"), "nights": s.get("nights"),
                       "date": s.get("date"), "location": pt[0],
                       "via": s.get("via_points") or [],
@@ -5763,7 +5763,194 @@ def plan_detail(slug):
                            end_label=checked["end_label"],
                            summary=checked["summary"], home=home,
                            route_anchor=anchor[0] if anchor else None,
-                           end_vias=checked["end_via_points"])
+                           end_vias=checked["end_via_points"],
+                           version=_plan_version(slug),
+                           can_undo=bool(_plan_history(slug)))
+
+
+# ── Trip plan edits (AWH 2026-12-07) ─────────────────────────────────────
+#
+# A contributor may swap a night's campground and set a leg's waypoints from
+# the plan page. The browser does the routing (as it does for drawing) and
+# sends the figures; `trip_plans` validates and stores them. Every write keeps
+# the file it replaces in trip_data/trip_plans/.history/<slug>/, which is what
+# Undo restores, and carries the plan's version (its file mtime) so two open
+# tabs can't silently overwrite each other. plan-pa.sh moves only <slug>.json,
+# and its hash guard refuses to push a local copy over one edited here.
+
+PLAN_HISTORY_KEEP = 50
+
+
+def _plan_file(slug):
+    return os.path.join(TRIP_PLANS_DIR, slug + ".json")
+
+
+def _plan_history_dir(slug):
+    return os.path.join(TRIP_PLANS_DIR, ".history", slug)
+
+
+def _plan_version(slug):
+    try:
+        return str(os.stat(_plan_file(slug)).st_mtime_ns)
+    except OSError:
+        return None
+
+
+def _plan_history(slug):
+    try:
+        return sorted(f for f in os.listdir(_plan_history_dir(slug)) if f.endswith(".json"))
+    except OSError:
+        return []
+
+
+def _save_plan(slug, plan, undo_step=True):
+    """Write a plan, keeping the copy it replaces for Undo.
+
+    `undo_step=False` is for the browser finishing an edit already recorded
+    (re-routing the legs a swap flagged), so one Undo takes back the whole swap.
+    """
+    path = _plan_file(slug)
+    hist = _plan_history_dir(slug)
+    if undo_step:
+        os.makedirs(hist, exist_ok=True)
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        shutil.copy2(path, os.path.join(hist, stamp + ".json"))
+        for old in _plan_history(slug)[:-PLAN_HISTORY_KEEP]:
+            try:
+                os.remove(os.path.join(hist, old))
+            except OSError:
+                pass
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(plan, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def _plan_for_edit(slug):
+    """(plan, None) for an editable plan, or (None, error response)."""
+    denied = _require_contributor()
+    if denied:
+        return None, denied
+    plan = trip_plans.load_plan(TRIP_PLANS_DIR, slug)
+    if plan is None:
+        return None, (jsonify({"error": "No such plan"}), 404)
+    sent = (request.get_json(silent=True) or {}).get("version")
+    if sent is not None and str(sent) != _plan_version(slug):
+        return None, (jsonify({"error": "This plan was changed in another tab or on another "
+                                        "machine. Reload the page and try again."}), 409)
+    return plan, None
+
+
+def _plan_saved(slug):
+    return jsonify({"ok": True, "version": _plan_version(slug),
+                    "can_undo": bool(_plan_history(slug))})
+
+
+@app.route('/api/plans/<slug>/stops/<int:idx>/campground', methods=['POST'])
+def api_plan_replace_stop(slug, idx):
+    """Swap night `idx`'s campground; both adjacent legs are flagged for re-routing."""
+    plan, err = _plan_for_edit(slug)
+    if err:
+        return err
+    try:
+        cg_id = int((request.get_json(silent=True) or {}).get("campground_id"))
+    except (TypeError, ValueError):
+        return jsonify({"error": "campground_id required"}), 400
+    entry = _locations_by_id().get(cg_id)
+    try:
+        trip_plans.replace_stop(plan, idx, entry, _load_policies())
+    except trip_plans.PlanEditError as e:
+        return jsonify({"error": str(e)}), 400
+    _save_plan(slug, plan)
+    return _plan_saved(slug)
+
+
+@app.route('/api/plans/<slug>/legs/<int:leg>', methods=['PUT'])
+def api_plan_set_leg(slug, leg):
+    """One leg's waypoints, plus its distance, time and roads when the browser routed it."""
+    plan, err = _plan_for_edit(slug)
+    if err:
+        return err
+    data = request.get_json(silent=True) or {}
+    rec = trip_plans.leg_record(plan, leg) or {}
+    # Re-routing a flagged leg with its waypoints unchanged only completes the
+    # swap that flagged it, so it isn't an Undo step of its own.
+    before = (bool(rec.get("needs_route")), json.dumps(rec.get("via") or []))
+    try:
+        trip_plans.set_leg(plan, leg, data.get("via", []), data.get("miles"),
+                           data.get("drive_hours"), data.get("route"))
+    except trip_plans.PlanEditError as e:
+        return jsonify({"error": str(e)}), 400
+    completes = before[0] and not rec.get("needs_route") and \
+        json.dumps(trip_plans._clean_via(json.loads(before[1]))) == json.dumps(rec.get("via"))
+    _save_plan(slug, plan, undo_step=not completes)
+    return _plan_saved(slug)
+
+
+@app.route('/api/plans/<slug>/undo', methods=['POST'])
+def api_plan_undo(slug):
+    """Put back the plan as it was before the last edit."""
+    plan, err = _plan_for_edit(slug)
+    if err:
+        return err
+    hist = _plan_history(slug)
+    if not hist:
+        return jsonify({"error": "Nothing to undo"}), 400
+    os.replace(os.path.join(_plan_history_dir(slug), hist[-1]), _plan_file(slug))
+    return _plan_saved(slug)
+
+
+@app.route('/api/plans/<slug>/candidates')
+def api_plan_candidates(slug):
+    """Campgrounds to put in place of night `stop`: nearest first, or by name with `q`."""
+    denied = _require_contributor()
+    if denied:
+        return denied
+    plan = trip_plans.load_plan(TRIP_PLANS_DIR, slug)
+    if plan is None:
+        return jsonify({"error": "No such plan"}), 404
+    stops = plan.get("stops") or []
+    try:
+        idx = int(request.args.get("stop", ""))
+        stop = stops[idx]
+    except (ValueError, IndexError):
+        return jsonify({"error": "No such night"}), 400
+    by_id = _locations_by_id()
+    live = by_id.get(stop.get("campground_id")) or {}
+    here = trip_plans._via_points([live.get("location") or stop.get("location")])
+    if not here:
+        return jsonify({"error": "This night has no location"}), 400
+    lat0, lng0 = here[0]
+    words = [w for w in (request.args.get("q") or "").lower().split() if w]
+    max_mi = 60 if not words else None
+    policies = _load_policies()
+    rows = []
+    for e in by_id.values():
+        if e.get("kind", "campground") != "campground" or e.get("id") == stop.get("campground_id"):
+            continue
+        if words and not all(w in (e.get("name") or "").lower() for w in words):
+            continue
+        pt = trip_plans._via_points([e.get("location")])
+        if not pt:
+            continue
+        mi = _haversine_m(lat0, lng0, pt[0][0], pt[0][1]) / 1609.344
+        if max_mi is not None and mi > max_mi:
+            continue
+        rows.append((mi, e))
+    rows.sort(key=lambda r: r[0])
+    out = []
+    for mi, e in rows[:30]:
+        resolved = campground_schema.resolve(e, policies)
+        fees = (resolved.get("fees") or {}).get("values") or {}
+        status = (resolved.get("status") or {}).get("values") or {}
+        dump, water = trip_plans.entry_services(e, policies)
+        out.append({"id": e["id"], "name": e.get("name"), "state": e.get("state"),
+                    "miles": round(mi, 1), "dump": dump, "water": water,
+                    "nightly_low": fees.get("nightly_low"), "nightly_high": fees.get("nightly_high"),
+                    "currency": fees.get("currency"), "waterfront": e.get("waterfront"),
+                    "closed": status.get("operating") == "temporarily_closed"})
+    return jsonify(out)
 
 
 # ── Photo move between stays/events ───────────────────────────────────────

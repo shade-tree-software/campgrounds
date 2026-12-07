@@ -1943,6 +1943,7 @@ function cgPopupHtml(cg) {
       + `<a onclick="cgQuickEdit(${cg.id})" style="font-size:.85em;cursor:pointer;">edit</a>`
       + `</span><div style="clear:both;"></div>`;
   }
+  if (window.cgPlanPopupExtra) popup += window.cgPlanPopupExtra(cg);
   return popup;
 }
 
@@ -4281,6 +4282,31 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
       .addTo(layer);
   });
   layersControl.addOverlay(layer, '🧭 Plan');
+
+  // "Put in plan": swap one of the plan's nights for the campground in this
+  // popup (AWH 2026-12-07), then go to the plan page, which recalculates the
+  // drives in and out of it.
+  window.cgPlanPopupExtra = (cg) => {
+    if (stopIds.has(cg.id)) return '';
+    const opts = PLAN.stops.map(s => `<option value="${s.idx}">Day ${s.day}: ${escapeHtml(s.name || '')}</option>`).join('');
+    return `<div class="cg-plan-use" style="margin-top:6px;padding-top:6px;border-top:1px solid #e3e6ec;font-size:.85em;">`
+      + `Put in plan instead of <select id="cg-plan-day-${cg.id}" style="max-width:190px;font-size:.95em;">${opts}</select> `
+      + `<button type="button" onclick="cgPlanUse(${cg.id})" style="font-size:.95em;">Replace</button></div>`;
+  };
+  window.cgPlanUse = async (id) => {
+    const sel = document.getElementById('cg-plan-day-' + id);
+    if (!sel) return;
+    const cg = (markers.find(m => m.cg.id === id) || {}).cg || {};
+    const label = sel.options[sel.selectedIndex].textContent;
+    if (!confirm(`Put ${cg.name || 'this campground'} in the plan instead of ${label}? The drives in and out will be recalculated on the plan page.`)) return;
+    try {
+      const r = await fetch(`/api/plans/${encodeURIComponent(PLAN.slug)}/stops/${sel.value}/campground`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ campground_id: id }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+      location.href = `/plans/${encodeURIComponent(PLAN.slug)}#stop-${sel.value}`;
+    } catch (e) { window.toast(e.message, 'error'); }
+  };
   map.fitBounds(PLAN.stops.map(s => s.location).concat(HOME ? [HOME] : []), { padding: [30, 30] });
 
   const pts = PLAN.anchor ? [PLAN.anchor] : [];
