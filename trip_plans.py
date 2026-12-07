@@ -136,12 +136,13 @@ def _season_check(values, nights):
     return ("problem", f"Closed on {len(shut)} of {len(nights)} nights (season {span})")
 
 
-# Default driving limits (AWH 2026-12-07): 360 mi / 7.6 h a day, with a long
-# day of up to 460 mi / 8.8 h allowed once in any 5 driving days when it is
-# needed to reach an acceptable campground, never on the first day out of home
-# or the last day back. A plan's own `constraints` override any of these.
-DEFAULT_LIMITS = {"max_miles_per_day": 360, "max_drive_hours_per_day": 7.6,
-                  "long_day": {"max_miles": 460, "max_drive_hours": 8.8, "one_in_days": 5}}
+# Default driving limits (AWH 2026-12-07): 7.6 h a day (no mileage cap), with
+# a long day of up to 8.8 h allowed once in any 5 driving days when it is
+# needed to reach an acceptable campground, never on the first day out of home,
+# the last day back, or a day that starts or ends at a family location. A
+# plan's own `constraints` override any of these.
+DEFAULT_LIMITS = {"max_drive_hours_per_day": 7.6,
+                  "long_day": {"max_drive_hours": 8.8, "one_in_days": 5}}
 
 
 def _limits(plan):
@@ -150,13 +151,14 @@ def _limits(plan):
     return cons
 
 
-def _leg_findings(legs, cons):
+def _leg_findings(legs, cons, family_legs=()):
     """{leg index: [findings]} for the driving days in order.
 
     legs: [(miles, hours)] for every drive, first day out to the drive home.
     A day over the normal limit is a LONG day: fine (an info line) when it is
     within the long-day limit, not the first or last drive, and no other long
-    day falls within `one_in_days` driving days of it; otherwise a warning.
+    day falls within `one_in_days` driving days of it, and it neither starts
+    nor ends at a family location (`family_legs`); otherwise a warning.
     """
     max_mi, max_h = cons.get("max_miles_per_day"), cons.get("max_drive_hours_per_day")
     long = cons.get("long_day") or {}
@@ -182,6 +184,8 @@ def _leg_findings(legs, cons):
             f = {"level": "warn", "text": f"Long day ({fig}) on the first day out of home: not allowed"}
         elif k == len(legs) - 1:
             f = {"level": "warn", "text": f"Long day ({fig}) on the drive home: not allowed"}
+        elif k in family_legs:
+            f = {"level": "warn", "text": f"Long day ({fig}) to or from a family visit: not allowed"}
         elif last_long is not None and k - last_long < every:
             f = {"level": "warn", "text": f"Long day ({fig}) within {every} driving days of another"}
         else:
@@ -205,8 +209,12 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
     cons = _limits(plan)
     raw_stops = plan.get("stops") or []
     end = plan.get("end") or {}
+    family = {k for k, s in enumerate(raw_stops)
+              if (entries_by_id.get(s.get("campground_id")) or {}).get("kind") == "family"}
+    family_legs = family | {k + 1 for k in family}     # the drive in and the drive out
     leg_f = _leg_findings([(s.get("miles"), s.get("drive_hours")) for s in raw_stops]
-                          + ([(end.get("miles"), end.get("drive_hours"))] if end else []), cons)
+                          + ([(end.get("miles"), end.get("drive_hours"))] if end else []),
+                          cons, family_legs)
     stops_out = []
     prev_serviced = True        # leaving home with empty tanks and a full fresh tank
     counts = {"problem": 0, "warn": 0, "unknown": 0}

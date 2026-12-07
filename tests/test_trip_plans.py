@@ -93,18 +93,17 @@ class TestChecks(unittest.TestCase):
 
     def test_long_days(self):
         e = {"id": 1, "name": "A", "season": {"year_round": True}}
-        legs = [(300, 6.0), (420, 8.5), (300, 6.0), (300, 6.0), (430, 8.0),
-                (300, 6.0), (300, 6.0), (300, 6.0), (300, 6.0), (440, 8.6), (500, 7.0)]
-        stops = [_stop(i + 1, f"2027-10-{i + 1:02d}", 1, miles=m, hours=h) for i, (m, h) in enumerate(legs)]
-        plan = {"title": "T", "stops": stops, "end": {"date": "2027-10-20", "miles": 380, "drive_hours": 7.0}}
+        hours = [6.0, 8.5, 7.0, 6.0, 8.0, 6.0, 6.0, 6.0, 6.0, 8.6, 9.0]
+        stops = [_stop(i + 1, f"2027-10-{i + 1:02d}", 1, miles=600, hours=h) for i, h in enumerate(hours)]
+        plan = {"title": "T", "stops": stops, "end": {"date": "2027-10-20", "miles": 380, "drive_hours": 7.7}}
         out = self.check(plan, [e])
         f = [[(x["level"], x["text"]) for x in s["findings"]] for s in out["stops"]]
-        self.assertEqual(f[0], [])                                   # 300 / 6.0 is inside 360 / 7.6
+        self.assertEqual(f[0], [])                                   # no mileage cap: 600 mi in 6 h is fine
         self.assertEqual(f[1][0][0], "info")                         # first long day: allowed
         self.assertEqual(f[4][0][0], "warn")                         # 3 driving days later: too soon
         self.assertIn("within 5 driving days", f[4][0][1])
         self.assertEqual(f[9][0][0], "info")                         # 5 driving days after the last one
-        self.assertEqual(f[10][0][0], "warn")                        # 500 mi is over even 460
+        self.assertEqual(f[10][0][0], "warn")                        # 9 h is over even 8.8
         self.assertIn("long-day limit", f[10][0][1])
         self.assertEqual(out["end_findings"][0]["level"], "warn")
         self.assertIn("drive home", out["end_findings"][0]["text"])  # never on the last day
@@ -112,10 +111,20 @@ class TestChecks(unittest.TestCase):
 
     def test_long_day_never_first(self):
         e = {"id": 1, "name": "A", "season": {"year_round": True}}
-        plan = {"title": "T", "stops": [_stop(1, "2027-10-01", 1, miles=400, hours=7.0)],
+        plan = {"title": "T", "stops": [_stop(1, "2027-10-01", 1, miles=400, hours=8.0)],
                 "end": {"date": "2027-10-02", "miles": 100, "drive_hours": 2}}
         out = self.check(plan, [e])
         self.assertIn("first day out of home", out["stops"][0]["findings"][0]["text"])
+
+    def test_long_day_never_to_or_from_family(self):
+        cg = {"id": 1, "name": "A", "season": {"year_round": True}}
+        fam = {"id": 5, "name": "Aunt", "kind": "family", "location": "41.5000,-95.5000"}
+        stops = [_stop(1, "2027-10-01", 1, hours=6), _stop(2, "2027-10-02", 5, hours=8.0),
+                 _stop(3, "2027-10-04", 1, hours=8.0), _stop(4, "2027-10-05", 1, hours=6)]
+        out = self.check({"title": "T", "stops": stops,
+                          "end": {"date": "2027-10-06", "drive_hours": 5}}, [cg, fam])
+        for k in (1, 2):                                             # the drive in and the drive out
+            self.assertIn("family visit", out["stops"][k]["findings"][0]["text"])
 
     def test_two_unserviced_nights_in_a_row(self):
         e = {"id": 1, "name": "A", "season": {"year_round": True}}

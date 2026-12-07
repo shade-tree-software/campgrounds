@@ -127,7 +127,7 @@
   <div class="plan-brief">
     {% if plan.shape %}<h3>Route</h3><p>{{ plan.shape }}</p>{% endif %}
     {% if c %}<h3>Limits</h3>
-    <p>{% if c.max_miles_per_day %}{{ c.max_miles_per_day }} mi{% endif %}{% if c.max_miles_per_day and c.max_drive_hours_per_day %} or {% endif %}{% if c.max_drive_hours_per_day %}{{ c.max_drive_hours_per_day }} h{% endif %} driving a day{% if c.long_day and c.long_day.max_miles %} (a long day of up to {{ c.long_day.max_miles }} mi or {{ c.long_day.max_drive_hours }} h once in {{ c.long_day.one_in_days }} driving days when needed, never the first day out or the drive home){% endif %}{% if c.dump_and_water %}; dump + potable water {{ c.dump_and_water }}{% endif %}{% if c.hookups %}; hookups {{ c.hookups }}{% endif %}.</p>
+    <p>{% if c.max_miles_per_day %}{{ c.max_miles_per_day }} mi{% endif %}{% if c.max_miles_per_day and c.max_drive_hours_per_day %} or {% endif %}{% if c.max_drive_hours_per_day %}{{ c.max_drive_hours_per_day }} h{% endif %} driving a day{% if c.long_day and c.long_day.max_drive_hours %} (a long day of up to {{ c.long_day.max_drive_hours }} h once in {{ c.long_day.one_in_days }} driving days when needed, never the first day out, the drive home, or a day to or from a family visit){% endif %}{% if c.dump_and_water %}; dump + potable water {{ c.dump_and_water }}{% endif %}{% if c.hookups %}; hookups {{ c.hookups }}{% endif %}.</p>
     {% if c.avoid %}<ul>{% for a in c.avoid %}<li>Avoid: {{ a }}</li>{% endfor %}</ul>{% endif %}
     {% endif %}
     {% if plan.cautions %}<h3>Cautions</h3><ul>{% for x in plan.cautions %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
