@@ -6378,7 +6378,10 @@ def _car_plans():
         legs = []
         for s in checked["stops"]:
             live = s.get("entry") or {}
-            pt = trip_plans._via_points([live.get("location") or s.get("location")])
+            # A family stop leaves at the plan's own public point: the car data
+            # never carries a family location (tests/test_car_data.py).
+            own = s.get("location") if live.get("kind") == "family" else None
+            pt = trip_plans._via_points([own or live.get("location") or s.get("location")])
             if not pt:
                 prev = None
                 continue
