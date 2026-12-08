@@ -319,7 +319,7 @@ Single mobile breakpoint at `max-width: 700px`; trips map has an extra `max-widt
 - `DELETE /api/campgrounds/<int:id>[?force=1]` — delete entry by id; **409 while any trip references it** (body carries `references`), `force=1` overrides
 - `GET /api/elevation?lat=X&lng=Y` — proxy to the Open-Meteo DEM, returns `{elevation_meters}` (matches the source every existing entry was pinned against; 502 on failure)
 - `GET /api/geocode?q=X` — proxy to Nominatim geocoding API, returns `[{name, lat, lon}]`; **502 on a failed lookup** (never an empty array — that made an outage look like "no such place")
-- `GET /api/reverse-geocode?lat=X&lng=Y` — nearest named entity + enclosing `locale`/`state`, plus the `on_road` flag detect-stops uses to auto-uncheck traffic pauses
+- `GET /api/reverse-geocode?lat=X&lng=Y[&quick=1]` — nearest named entity + enclosing `locale`/`state`, plus the `on_road` flag detect-stops uses to auto-uncheck traffic pauses. `quick=1` stops after the first Nominatim call (no POI fallbacks, which pause 1 s each and can reach Overpass): the plan page's waypoint clicks use it, since a highway's road and town are the label
 - `GET /api/nearby-places?lat=X&lng=Y[&radius=]` — up to ~20 named OSM POIs (Overpass; default 300 m, capped at 1000 m), backing the name-field dropdown on event/waypoint forms
 
 ### Roadside Stops (admin CRUD, edited inline on the campground map)

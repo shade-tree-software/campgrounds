@@ -7355,7 +7355,7 @@ def _overpass_nearest_named_poi(lat, lng, radius_m=POI_FALLBACK_MAX_M):
     return hits[0] if hits else None
 
 
-def _reverse_geocode(lat, lng):
+def _reverse_geocode(lat, lng, quick=False):
     """Reverse-geocode coords via Nominatim. Returns
     {name, locale, state, display_name} or an empty-strings dict on failure.
     Shared by /api/reverse-geocode and the stop-detection endpoint.
@@ -7381,7 +7381,11 @@ def _reverse_geocode(lat, lng):
     inherit the Nominatim addressdetails. Each tier's network call is
     paced with a 1-second sleep against the previous Nominatim call to
     stay under their 1 req/sec policy; Overpass is a separate service,
-    but we still pace it to be polite under detection's loop cadence."""
+    but we still pace it to be polite under detection's loop cadence.
+
+    `quick` stops after tier 1 (one call, ~1 s instead of up to ~15): for a
+    trip-plan waypoint clicked on a highway, the road and town ARE the
+    useful label, and the user is watching the map wait (AWH 2026-12-08)."""
     try:
         import urllib.request
         # zoom=18 ≈ building-level; addressdetails surfaces the
@@ -7419,7 +7423,7 @@ def _reverse_geocode(lat, lng):
         # bare house number, or had no real POI name (display_name
         # fallthrough — typically yields the road of an unnamed
         # adjacent feature like a bench or traffic sign).
-        if (primary_class == "highway"
+        if not quick and (primary_class == "highway"
                 or _looks_like_bare_number(name)
                 or not primary_name):
             # Stay under Nominatim's 1 req/sec policy when the fallback
@@ -7478,7 +7482,7 @@ def api_reverse_geocode():
         lng = float(request.args.get('lng', ''))
     except (TypeError, ValueError):
         return jsonify({"error": "lat and lng required"}), 400
-    return jsonify(_reverse_geocode(lat, lng))
+    return jsonify(_reverse_geocode(lat, lng, quick=request.args.get('quick') == '1'))
 
 
 # Default radius (metres) for /api/nearby-places. Wider than detect-stops'

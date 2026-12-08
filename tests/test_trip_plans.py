@@ -949,3 +949,25 @@ class TestLegSummaries(unittest.TestCase):
         p["end"].update(miles=120, drive_hours=2.0)
         legs = trip_plans.leg_summaries(p, trip_plans.check_plan(p, {}, {}))
         self.assertEqual([(x["from"], x["to"], x["miles"]) for x in legs], [("Home", "Home", 120)])
+
+
+class TestQuickReverseGeocode(unittest.TestCase):
+    """A waypoint clicked on a highway is named from one geocoder call: the
+    POI fallbacks pause a second each and can take 10 s+ (AWH 2026-12-08)."""
+
+    def test_quick_skips_the_fallbacks(self):
+        import io, urllib.request
+        body = json.dumps({"class": "highway", "type": "motorway", "name": "Interstate 40",
+                           "namedetails": {"name": "Interstate 40"},
+                           "address": {"town": "Testville", "ISO3166-2-lvl4": "US-ZZ"}}).encode()
+        calls = []
+        saved = (urllib.request.urlopen, A._nominatim_nearest_poi, A._overpass_nearest_named_poi)
+        urllib.request.urlopen = lambda req, timeout=None: io.BytesIO(body)
+        A._nominatim_nearest_poi = lambda *a: calls.append("poi")
+        A._overpass_nearest_named_poi = lambda *a: calls.append("overpass")
+        try:
+            r = _client("admin").get("/api/reverse-geocode?lat=35.1&lng=-110.1&quick=1").get_json()
+        finally:
+            urllib.request.urlopen, A._nominatim_nearest_poi, A._overpass_nearest_named_poi = saved
+        self.assertEqual((r["name"], r["locale"], r["state"]), ("Interstate 40", "Testville", "ZZ"))
+        self.assertEqual(calls, [])

@@ -660,18 +660,25 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     line.forEach(([a, b], i) => { const d = (a - lat) ** 2 + ((b - lng) * Math.cos(lat * Math.PI / 180)) ** 2; if (d < best) { best = d; bi = i; } });
     return bi;
   };
-  async function placeName([lat, lng]) {
+  // `quick`: one geocoder call, not the POI fallbacks (which pause a second
+  // each and can take 10 s or more on a highway). A waypoint's label is the
+  // road and town anyway.
+  async function placeName([lat, lng], quick) {
     try {
-      const j = await (await fetch(`/api/reverse-geocode?lat=${lat}&lng=${lng}`)).json();
+      const j = await (await fetch(`/api/reverse-geocode?lat=${lat}&lng=${lng}${quick ? '&quick=1' : ''}`)).json();
       const bits = [j.name, j.locale].filter(Boolean);
       return [...new Set(bits)].join(', ') || 'Waypoint';
     } catch (e) { return 'Waypoint'; }
   }
-  async function changeLeg(leg, vias) {
+  // `naming`: a waypoint's name still on its way; the route doesn't need it,
+  // so the two run side by side and only the save waits for both.
+  async function changeLeg(leg, vias, naming) {
     hint.textContent = 'Rerouting…';
     let r = null;
-    try { r = await routeLeg(leg, vias); } catch (e) { hint.textContent = 'Router unavailable; waypoint saved, distance will update later.'; }
-    try { await saveLeg(leg, vias, r); } catch (e) { window.toast(e.message, 'error'); hint.textContent = ''; return; }
+    const routing = routeLeg(leg, vias).then(x => { r = x; },
+      () => { hint.textContent = 'Router unavailable; waypoint saved, distance will update later.'; });
+    await Promise.all([routing, naming]);
+    try { await saveLeg(leg, vias, r); } catch (e) { window.toast(e.message, 'error'); hint.textContent = ''; drawLeg(leg, null); return; }
     LEG_VIAS[leg] = vias;
     drawLeg(leg, r);
     if (r) hint.textContent = 'Click a line to add a waypoint; drag a waypoint to move it, or click it and choose Remove.';
@@ -692,8 +699,12 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
       const vias = LEG_VIAS[leg].slice();
       let k = vias.findIndex(v => nearestIdx(line, v.pt) > at);
       if (k < 0) k = vias.length;
-      vias.splice(k, 0, { name: await placeName(pt), pt });
-      changeLeg(leg, vias);
+      // Show it at once; the name and the route follow.
+      const via = { name: 'Waypoint', pt };
+      vias.splice(k, 0, via);
+      L.marker(pt, { icon: viaIcon, interactive: false }).addTo(g);
+      hint.textContent = 'Adding a waypoint…';
+      changeLeg(leg, vias, placeName(pt, true).then(nm => { via.name = nm; }));
     });
     LEG_VIAS[leg].forEach((v, k) => {
       if (v.stop) return;                   // a planned stop is a star, edited from its day card
@@ -702,8 +713,10 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
       m.on('dragend', async () => {
         const ll = m.getLatLng(), pt = [+ll.lat.toFixed(5), +ll.lng.toFixed(5)];
         const vias = LEG_VIAS[leg].slice();
-        vias[k] = { name: await placeName(pt), pt };
-        changeLeg(leg, vias);
+        const via = { name: 'Waypoint', pt };
+        vias[k] = via;
+        hint.textContent = 'Moving the waypoint…';
+        changeLeg(leg, vias, placeName(pt, true).then(nm => { via.name = nm; }));
       });
       m.on('click', () => {
         const box = document.createElement('div');
