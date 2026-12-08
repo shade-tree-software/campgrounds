@@ -5774,7 +5774,9 @@ def plan_detail(slug):
                            route_anchor=anchor[0] if anchor else None,
                            end_vias=checked["end_via_points"],
                            end_door_hours=checked["end_door_hours"],
-                           door_rule=trip_plans.DOOR_TO_DOOR,
+                           end_wheel_hours=checked["end_wheel_hours"],
+                           door_rule=dict(trip_plans.DOOR_TO_DOOR,
+                                          wheel=trip_plans.WHEEL_PER_OSRM_H),
                            version=_plan_version(slug),
                            can_undo=bool(_plan_history(slug)))
 

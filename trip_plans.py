@@ -150,8 +150,20 @@ def _season_check(values, nights):
 # about 40 minutes either way. The old drive-hour keys still work when a plan
 # sets them (`max_drive_hours_per_day`, `long_day.max_drive_hours`).
 DOOR_TO_DOOR = {"base_h": 0.17, "per_osrm_h": 1.14}
+# Time actually at the wheel, from the same measurement: EKKO covers a route in
+# 0.89 of OSRM's car time (steady across years and road types). The plan files
+# keep OSRM's own hours (`drive_hours`); this is only how they are shown and
+# what a plan's `max_drive_hours_per_day` is checked against (AWH 2026-12-08).
+WHEEL_PER_OSRM_H = 0.89
 DEFAULT_LIMITS = {"max_total_hours_per_day": 8.5,
                   "long_day": {"max_total_hours": 10, "one_in_days": 5}}
+
+
+def wheel_hours(drive_hours):
+    """EKKO's expected time at the wheel, from OSRM's car drive hours."""
+    if not isinstance(drive_hours, (int, float)) or drive_hours <= 0:
+        return None
+    return round(WHEEL_PER_OSRM_H * drive_hours, 1)
 
 
 def door_to_door_hours(drive_hours):
@@ -171,8 +183,9 @@ def _leg_findings(legs, cons, family_legs=()):
     """{leg index: [findings]} for the driving days in order.
 
     legs: [(miles, hours)] for every drive, first day out to the drive home,
-    hours being OSRM's drive hours; each is also judged door to door
-    (`door_to_door_hours`) against the `*_total_hours` limits.
+    hours being OSRM's car hours. A day is judged by EKKO's time at the wheel
+    (`wheel_hours`) against the `*_drive_hours` limits and door to door
+    (`door_to_door_hours`) against the `*_total_hours` ones.
     A day over the normal limit is a LONG day: fine (an info line) when it is
     within the long-day limit, not the first or last drive, and no other long
     day falls within `one_in_days` driving days of it, and it neither starts
@@ -182,8 +195,8 @@ def _leg_findings(legs, cons, family_legs=()):
     every = long.get("one_in_days") or 5
     out, last_long = {}, None
     num = lambda v: isinstance(v, (int, float))
-    for k, (mi, h) in enumerate(legs):
-        t = door_to_door_hours(h)
+    for k, (mi, osrm_h) in enumerate(legs):
+        h, t = wheel_hours(osrm_h), door_to_door_hours(osrm_h)
         # (value, daily cap, long-day cap, unit) for each way a day is measured.
         measures = ((mi, cons.get("max_miles_per_day"), long.get("max_miles"), "mi"),
                     (h, cons.get("max_drive_hours_per_day"), long.get("max_drive_hours"), "h driving"),
@@ -249,6 +262,7 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
             nights = 1
         stop["nights"] = nights
         stop["via_points"] = _via_points(stop.get("via"))
+        stop["wheel_hours"] = wheel_hours(stop.get("drive_hours"))
         stop["door_hours"] = door_to_door_hours(stop.get("drive_hours"))
         night_dates = [arrive + timedelta(days=i) for i in range(nights)] if arrive else []
         stop["night_dates"] = [d.isoformat() for d in night_dates]
@@ -360,6 +374,7 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
     end_date = _parse_date(end.get("date"))
     return {"stops": stops_out, "end_findings": end_findings, "limits": cons,
             "end_via_points": _via_points(end.get("via")),
+            "end_wheel_hours": wheel_hours(end.get("drive_hours")),
             "end_door_hours": door_to_door_hours(end.get("drive_hours")),
             "end_label": day_label(end_date) if end_date else None,
             "summary": {**counts, "nights": sum(s["nights"] for s in stops_out),

@@ -86,10 +86,16 @@ class TestChecks(unittest.TestCase):
 
     def test_driving_limits(self):
         e = {"id": 1, "name": "A", "season": {"year_round": True}}
-        out = self.check(_plan(_stop(1, "2027-10-01", 1, miles=310, hours=6.5)), [e])
+        # A plan's own drive-hour cap is checked against EKKO's time at the
+        # wheel, 0.89 of OSRM's hours: 6.5 OSRM h is 5.8 h, under a 6 h cap.
+        out = self.check(_plan(_stop(1, "2027-10-01", 1, miles=290, hours=6.5)), [e])
+        self.assertEqual(_levels(out["stops"][0]), [])
+        self.assertEqual(out["stops"][0]["wheel_hours"], 5.8)
+        out = self.check(_plan(_stop(1, "2027-10-01", 1, miles=310, hours=7.0)), [e])
         texts = [t for _, t in _levels(out["stops"][0])]
         self.assertEqual(len(texts), 2)
         self.assertTrue(all("daily limit" in t for t in texts))
+        self.assertIn("(6.2 h driving)", texts[1])
 
     def test_long_days(self):
         e = {"id": 1, "name": "A", "season": {"year_round": True}}
@@ -123,7 +129,7 @@ class TestChecks(unittest.TestCase):
         self.assertEqual(_levels(out["stops"][0]), [])                 # 7.6 h door to door: a normal day
         f = out["stops"][1]["findings"][0]                            # 7.4 h driving = 8.6 h door to door
         self.assertEqual(f["level"], "info")
-        self.assertIn("8.6 h door to door", f["text"])
+        self.assertIn("6.6 h driving / 8.6 h door to door", f["text"])
         self.assertEqual(out["end_door_hours"], 4.7)
 
     def test_long_day_never_first(self):

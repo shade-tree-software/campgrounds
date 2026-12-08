@@ -18,6 +18,9 @@ object Ranker {
     private const val ROAD_FACTOR = 1.3                // road miles per straight-line mile
     private const val ROAD_SPEED = 24.6                // ~55 mph, m/s, off-plan estimate
     private const val DETOUR_SPEED = 13.4              // ~30 mph to reach a stop off the route
+    // EKKO covers a route in 0.89 of OSRM's car time, measured from its own GPS
+    // tracks (2022-2026, ~36,000 mi; AWH 2026-12-08). Stops are not included.
+    private const val EKKO_PER_OSRM = 0.89
 
     class PlanState(val leg: Leg, val route: Route,
                     val roadside: List<Route.OnRoute>, val camps: List<Route.OnRoute>)
@@ -77,7 +80,7 @@ object Ranker {
     private fun planRank(ps: PlanState, here: Route.Proj, reverse: Boolean, rows: Int, roadsideRows: Int): Result {
         val dir = if (reverse) -1 else 1
         fun ahead(o: Route.OnRoute) = (o.alongM - here.alongM) * dir > 150
-        fun eta(o: Route.OnRoute) = Math.abs(o.alongS - here.alongS) + o.offM / DETOUR_SPEED
+        fun eta(o: Route.OnRoute) = Math.abs(o.alongS - here.alongS) * EKKO_PER_OSRM + o.offM / DETOUR_SPEED
         fun dist(o: Route.OnRoute) = Math.abs(o.alongM - here.alongM) + o.offM
         // On the plan the route's own heading at the stop is known, so the test is tight.
         fun travelAt(o: Route.OnRoute) = (ps.route.bearingAt(o.alongM) + if (reverse) 180.0 else 0.0) % 360
