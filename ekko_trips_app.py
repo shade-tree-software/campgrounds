@@ -5146,6 +5146,7 @@ _MAP_ETAG_INPUTS = (
     os.path.join(os.path.dirname(__file__), "static", "campground-schema.js"),
     os.path.join(os.path.dirname(__file__), "templates", "campground_map.html"),
     os.path.join(os.path.dirname(__file__), "templates", "base.html"),
+    os.path.join(os.path.dirname(__file__), "trip_plans.py"),     # the route tool's EKKO time factors
     os.path.abspath(__file__),
 )
 
@@ -5222,6 +5223,13 @@ def campgrounds_map():
         is_admin=is_admin,
         campgrounds_only=cg_only,
         plan_overlay=plan_overlay,
+        # The route tool's times in EKKO's terms (AWH 2026-12-08): driving at
+        # its measured 0.89 of OSRM's car time, and door to door (usual stops
+        # included) once a route is 2 OSRM hours or more - shorter hops have
+        # too few stops for that figure to mean much. Not for campgrounds-only
+        # viewers: they drive their own rigs, so they get OSRM's plain time.
+        ekko_time=None if cg_only else dict(trip_plans.DOOR_TO_DOOR,
+                                            wheel=trip_plans.WHEEL_PER_OSRM_H, door_min_h=2),
     ))
     resp.headers["ETag"] = etag
     return resp

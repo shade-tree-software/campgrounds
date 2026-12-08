@@ -197,6 +197,10 @@
        buttons on a narrow phone; the Set button already says what to do, so
        drop just the aiming prompt (the routed distance/time message stays). */
     .cg-route-bar .cg-route-msg.aim { display: none; }
+    /* The routed result ("312 mi · ~5 hr 20 min driving · ~7 hr door to door")
+       wraps to two lines rather than being cut off with an ellipsis. */
+    .cg-route-bar:has(.cg-route-msg:not(.aim)) { border-radius: 1.1rem; }
+    .cg-route-bar .cg-route-msg:not(.aim) { white-space: normal; line-height: 1.25; }
   }
 
   /* Centre aim pin for the route tool's mobile flow: drag the map under the pin,
@@ -3038,6 +3042,23 @@ function routeCenterPoint() {
 window.cgRouteSetHere = function() { if (routeActive) handleRoutePoint(routeCenterPoint()); };
 
 const fmtRouteMiles = m => { const mi = m / 1609.344; return (mi < 10 ? mi.toFixed(1) : Math.round(mi)) + ' mi'; };
+// EKKO's time for an OSRM car duration (null for campgrounds-only viewers, who
+// get OSRM's own figure): driving at the measured 0.89 pace, plus door to door
+// with the usual stops for routes of 2+ OSRM hours (trip_plans.door_to_door_hours).
+const EKKO_TIME = {{ ekko_time | tojson }};
+function ekkoDriveSec(s) { return EKKO_TIME ? s * EKKO_TIME.wheel : s; }
+// Rounded to what the estimate can carry: driving over an hour to 5 min, door
+// to door (typically within ~40 min of the real day) to 15 min.
+const roundSec = (s, min) => Math.round(s / (min * 60)) * min * 60;
+function routeTimeText(s) {
+  if (!EKKO_TIME) return fmtRouteTime(s);
+  const h = s / 3600, drive = ekkoDriveSec(s);
+  let t = `~${fmtRouteTime(drive >= 3600 ? roundSec(drive, 5) : drive)} driving`;
+  if (h >= EKKO_TIME.door_min_h)
+    t += ` · ~${fmtRouteTime(roundSec((EKKO_TIME.base_h + EKKO_TIME.per_osrm_h * h) * 3600, 15))} door to door`;
+  return t;
+}
+
 function fmtRouteTime(s) {
   const min = Math.round(s / 60);
   if (min < 60) return min + ' min';
@@ -3147,7 +3168,7 @@ function showRouteResult(route) {
       + `onclick="cgToggleRouteList('${kind}')">${ROUTE_KINDS[kind].icon} ${n}</button>`;
   }
   routeBar.innerHTML =
-    `<span class="cg-route-msg">🚗 ${fmtRouteMiles(route.distance)} · ${fmtRouteTime(route.duration)}</span>`
+    `<span class="cg-route-msg">🚗 ${fmtRouteMiles(route.distance)} · ${routeTimeText(route.duration)}</span>`
     + btns
     + `<button class="cg-route-clear" onclick="cgClearRoute()">Clear</button>`;
   routeBar.classList.remove('hidden');
@@ -3278,8 +3299,8 @@ function renderRouteListPanel(kind) {
     // Driving distance + time to reach the item from the route start (A) — straight
     // out of the same /table matrix, no extra call.
     let leg = '';
-    if (legMi != null) leg = `${fmtMiles(legMi)} · ${fmtRouteTime(legSec)} from start`;
-    else if (legSec != null) leg = `${fmtRouteTime(legSec)} from start`;
+    if (legMi != null) leg = `${fmtMiles(legMi)} · ${fmtRouteTime(ekkoDriveSec(legSec))} from start`;
+    else if (legSec != null) leg = `${fmtRouteTime(ekkoDriveSec(legSec))} from start`;
     // Added cost of detouring there (real driving detour); straight-line fallback.
     const off = (detourMi != null)
       ? (detourMi < 0.3 ? 'on route' : `+${fmtMiles(detourMi)} detour`)
