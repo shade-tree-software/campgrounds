@@ -632,6 +632,22 @@ class TestEditApi(unittest.TestCase):
         self.assertEqual(legs[1]["via"], [[38.55, -110.05]])                       # routed through it
         self.assertIn(b"with 1 h at stops", c.get("/plans/edit-plan").data)
 
+    def test_campground_map_overlay_carries_stops_and_outings(self):
+        with open(self.path) as f:
+            p = json.load(f)
+        p["stops"][1]["nights"] = 2
+        p["stops"][0]["via"] = [{"name": "Museum", "location": "38.55,-110.05", "stop": True,
+                                 "minutes": 90, "url": "https://example.org/m"}]
+        p["stops"][1]["outings"] = [{"date": "2027-10-03", "miles": 9, "drive_hours": .3,
+                                     "places": [{"name": "Arch", "location": "38.62,-110.15", "stop": True}]}]
+        with open(self.path, "w") as f:
+            json.dump(p, f)
+        ov = A._plan_map_overlay("edit-plan")
+        self.assertEqual([(x["name"], x["when"], x["card"]) for x in ov["planned"]],
+                         [("Museum", "Day 1", "stop-0"), ("Arch", "Outing Sun Oct 3", "stop-1")])
+        self.assertEqual(ov["outings"], [{"label": "Sun Oct 3", "from": [38.5, -110.0],
+                                          "places": [[38.62, -110.15]]}])
+
     def test_page_shows_the_flag_and_the_replaced_name(self):
         c = _client("admin")
         c.post("/api/plans/edit-plan/stops/1/campground", json={"campground_id": 2})

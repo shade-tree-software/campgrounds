@@ -5260,6 +5260,20 @@ def _plan_map_overlay(slug):
                       "via": s.get("via_points") or [],
                       "problem": any(f["level"] == "problem" for f in s["findings"]),
                       "reserved": bool(s.get("reserved") and s.get("bookable"))})
+    # Planned stops and outing loops (AWH 2026-12-08), drawn as on the plan page.
+    def star(p, when, card):
+        return {"name": p["name"], "location": p["pt"], "minutes": p.get("minutes"),
+                "note": p.get("note"), "url": p.get("url"), "when": when, "card": card}
+    planned, outings = [], []
+    for i, s in enumerate(checked["stops"]):
+        planned += [star(p, f"Day {s.get('day')}", f"stop-{i}") for p in s.get("planned") or []]
+        home = next((x["location"] for x in stops if x["idx"] == i), None)
+        for o in s.get("outing_days") or []:
+            if not o["places"] or not home:
+                continue
+            planned += [star(p, f"Outing {o['label']}", f"stop-{i}") for p in o["places"]]
+            outings.append({"label": o["label"], "from": home, "places": [p["pt"] for p in o["places"]]})
+    planned += [star(p, "Drive home", "day-end") for p in checked["end_planned"]]
     anchor = trip_plans._via_points([plan.get("route_anchor")])
     try:
         mtime = os.path.getmtime(os.path.join(TRIP_PLANS_DIR, slug + ".json"))
@@ -5267,7 +5281,8 @@ def _plan_map_overlay(slug):
         mtime = 0
     return {"slug": slug, "title": plan.get("title") or slug, "mtime": mtime,
             "stops": stops, "end_via": checked["end_via_points"],
-            "anchor": anchor[0] if anchor else None}
+            "anchor": anchor[0] if anchor else None,
+            "planned": planned, "outings": outings}
 
 
 # Marker and popup fields a "Campgrounds only" viewer never receives: the

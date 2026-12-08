@@ -4321,6 +4321,50 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
       .bindTooltip(label, { permanent: true, direction: 'right', offset: [12, 0], className: 'plan-date-label' })
       .addTo(layer);
   });
+  // The plan's own stops (museums, viewpoints) and outing loops (AWH 2026-12-08):
+  // gold stars, each with a popup, and each outing drawn from the campground and back.
+  const starIcon = L.divIcon({ className: '', iconSize: [20, 20], iconAnchor: [10, 10],
+    html: '<div style="width:20px;height:20px;border-radius:50%;background:#c9a84c;border:2px solid #fff;box-sizing:border-box;box-shadow:0 1px 4px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><polygon fill="#fff" points="12,2 14.47,8.6 21.51,8.91 15.99,13.3 17.88,20.09 12,16.2 6.12,20.09 8.01,13.3 2.49,8.91 9.53,8.6"/></svg></div>' });
+  const fmtMin = m => [Math.floor(m / 60) ? Math.floor(m / 60) + ' h' : '', m % 60 ? m % 60 + ' min' : ''].filter(Boolean).join(' ');
+  (PLAN.planned || []).forEach(p => {
+    const stay = p.minutes ? ` · ${fmtMin(p.minutes)} there` : '';
+    const box = document.createElement('div');
+    box.innerHTML = `<strong></strong><div style="color:#666;font-size:.9em;"></div>`
+      + (p.note ? `<div style="white-space:pre-wrap;margin-top:4px;"></div>` : '')
+      + `<div style="margin-top:4px;">${/^https?:\/\//i.test(p.url || '') ? '<a target="_blank" rel="noopener">Link</a> · ' : ''}`
+      + `<a href="/plans/${encodeURIComponent(PLAN.slug)}#${p.card}">Plan page</a></div>`;
+    box.querySelector('strong').textContent = p.name;
+    box.querySelectorAll('div')[0].textContent = p.when + stay;
+    if (p.note) box.querySelectorAll('div')[1].textContent = p.note;
+    const link = box.querySelector('a[target]');
+    if (link) link.href = p.url;
+    L.marker(p.location, { icon: starIcon, zIndexOffset: 1050 })
+      .bindTooltip(`${escapeHtml(p.when)}: ${escapeHtml(p.name)}${stay}`)
+      .bindPopup(box)
+      .addTo(layer);
+  });
+  (PLAN.outings || []).forEach(o => {
+    const loop = [o.from, ...o.places, o.from];
+    const style = { pane: 'planPane', color: '#9a7414', weight: 3, opacity: .85 };
+    const straight = L.polyline(loop, Object.assign({ dashArray: '4 6' }, style)).addTo(layer);
+    const coords = loop.map(([lat, lng]) => `${lng.toFixed(5)},${lat.toFixed(5)}`).join(';');
+    const key = 'planLoop:' + coords;
+    const draw = line => {
+      straight.remove();
+      L.polyline(line, style).bindTooltip(`Outing ${escapeHtml(o.label)}`, { sticky: true }).addTo(layer);
+    };
+    try { const hit = sessionStorage.getItem(key); if (hit) { draw(JSON.parse(hit)); return; } } catch (e) { /* off */ }
+    fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`)
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+      .then(j => {
+        const g = j.routes && j.routes[0] && j.routes[0].geometry;
+        if (!g) throw new Error(j.code || 'no route');
+        const line = g.coordinates.map(([lng, lat]) => [+lat.toFixed(5), +lng.toFixed(5)]);
+        try { sessionStorage.setItem(key, JSON.stringify(line)); } catch (e) { /* full */ }
+        draw(line);
+      })
+      .catch(() => { /* the dashed loop stays */ });
+  });
   layersControl.addOverlay(layer, '🧭 Plan');
 
   // "Put in plan": swap one of the plan's nights for the campground in this
