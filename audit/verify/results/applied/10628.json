@@ -1,0 +1,45 @@
+{
+ "id": 10628,
+ "checked": "2026-12-08",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=8 (plain curl 2026-12-08): 'an oasis along the sparkling John Day River'; 'The park features a year-round picnic area and campground. The park's tall, willowy cottonwood trees provide shade ... A nature trail begins near the dump station and follows the tree-shaded riverbank, leading to a small pond'; 'From late October through March, weather permitting, water hookups at campsites are turned off. Water remains available at the RV dump station ... Restrooms, showers and electric hookups are available year-round. Note: Mosquitoes are especially active during May-July'; '31 electrical sites with water / Hot showers and flush toilets / RV dump station'; 'There is a $10 fee to use the dump station ... Registered state park camping guests only need to pay once per stay'; notice 'Effective Oct 21, 2026 Water has been turned off to campsites ... The bathroom and shower building in the campground will continue to have water through winter'; header 'Open for camping Mar 1 - Nov 30'; 'Call for park info: 541-932-4453'",
+  "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2FClyde_Holliday_Brochure_2020%28web%29105521.pdf (2020 map, read 2026-12-08): one loop of electric sites 1-30 west of the entrance plus 31 (134 ft) by the dump station; site lengths 37-86 ft; tepees and hiker/biker camp; the nature trail runs between the south row (sites 3, 5, 7, 9, 11, 13) and the John Day River",
+  "https://oregonstateparks.reserveamerica.com/camping/clyde-holliday-state-recreation-site/r/campsiteDetails.do?siteId=44931&contractCode=OR&parkId=405422&arvdate=01/12/2027&lengthOfStay=1 (site 025, plain curl 2026-12-08): 'Status: Open year round'; every night 12-25 Jan 2027 'Available' at $24 resident ($30 non-resident), weekends included; 'Electricity Hookup: 50 / Water Hookup: Y'; 'Driveway Surface: Paved / Driveway Entry: Back-In / Driveway Length: 80'; RA park point 44.2458333,-119.0513889 (~20 km off, not used)",
+  "audit/state_park_fees/or_sites_2026-10-12.json (parkId 405422, read 2026-10-12): STANDARD 29 (25-90 ft) + ADA STANDARD 1 + HOST SITE 1; 031 Pull-Through; or_booking_rates_2026-10-12.jsonl + _saturday: 15 and 19 June 2027 STANDARD $58",
+  "Esri World_Imagery export 2026-12-08 (700 m square): the loop sits in a cottonwood grove between US-26 and the John Day River; a continuous riparian tree belt 60-100 m wide separates the south row from the channel; the stored pin 44.41662,-119.08804 is at the entrance off US-26, ~110 m east of the loop centre"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 24, "nightly_high": 58, "currency": "USD", "checked": "2027", "note": "Oregon residents: water and electric sites $58 a night in June 2027 and $24 in January 2027 (site water is off from late October through March), weekends included. Dump station $10, once per stay for registered campers."},
+   "source": "https://oregonstateparks.reserveamerica.com/camping/clyde-holliday-state-recreation-site/r/campsiteDetails.do?siteId=44931&contractCode=OR&parkId=405422 (January 2027 calendar, read 2026-12-08), audit/state_park_fees/or_booking_rates_2026-10-12.jsonl + or_booking_rates_saturday_2026-10-12.jsonl (June 2027 quotes, read 2026-10-12) and https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=8 (dump fee), read 2026-12-08",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": false},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=8 ('31 electrical sites with water'; 'water hookups at campsites are turned off' late October-March) and ReserveAmerica site 025 ('Electricity Hookup: 50 / Water Hookup: Y'), read 2026-12-08",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 30, "max_rig_ft": 90, "pull_through": true},
+   "source": "audit/state_park_fees/or_sites_2026-10-12.json (29 STANDARD + 1 ADA public sites, 1 host site not counted; 031 Pull-Through; longest driveway 90 ft), read 2026-10-12; OPRD '31 electrical sites with water' (host included), read 2026-12-08",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=8 ('Hot showers and flush toilets / RV dump station'), read 2026-12-08",
+   "method": "manual"
+  }
+ },
+ "note": "Campground in a cottonwood grove beside the John Day River on US-26 between Mount Vernon and John Day, a base for the Strawberry Mountain Wilderness; a nature trail follows the tree-shaded riverbank to a small pond. Tepees and a hiker/biker camp. Mosquitoes are especially active May to July. Kam Wah Chung State Heritage Site is 6 miles east in John Day. --Claude",
+ "summary": "OPRD page + notice + 2020 map + RA (live Jan 2027 calendar, 2026-10-12 cache) + imagery: fees $58 flat -> $24-58; hookups water false -> 50 A water and electric (site water off late Oct-March); 30 sites, max 90 ft, one pull-through; flush/showers/dump ($10). Not waterfront confirmed (60-100 m riparian belt). Phone 800-551-6949 -> 541-932-4453. Season (manual) conflict: page header 'Mar 1 - Nov 30' vs year-round text and January bookings - flag. Pin OK.",
+ "flags": [
+  "SEASON CONFLICT (manual, not overwritten): stored year_round true (OPRD 'Year-round Camping', read 2026-10-20). On 2026-12-08 OPRD's page header says 'Open for camping Mar 1 - Nov 30', but the same page says 'The park features a year-round picnic area and campground' and 'Restrooms, showers and electric hookups are available year-round', and ReserveAmerica shows 'Status: Open year round' with every night 12-25 January 2027 'Available' at $24. Read as year-round camping with site water off in winter; the header looks like a template field. Left as is.",
+  "HOOKUPS: stored water false was wrong - every site has water and electric (50 A), but site water is turned off late October through March (notice of 2026-10-21; water stays at the dump station and the shower building).",
+  "PHONE: 800-551-6949 (statewide information line) -> 541-932-4453 ('Call for park info').",
+  "FEES: nightly_low 58 -> 24 (January 2027, every night); June 2027 $58 every night. Dump station $10 (once per stay for registered campers) - in the fees note.",
+  "SITES: count 30 (29 + 1 ADA; OPRD's 31 includes the host site); max_rig_ft 90; pull_through true (site 031, 134 ft on the map).",
+  "WATERFRONT not waterfront confirmed: the south row (3, 5, 7, 9, 11, 13) sits behind the nature trail and a continuous riparian tree belt 60-100 m wide before the John Day channel; no sightline shown.",
+  "PIN: stored 44.41662,-119.08804 is the entrance off US-26 (OPRD's own Google point 44.41646,-119.08800), ~110 m from the loop centre - kept.",
+  "NOTE rewritten: counts, hookups and booking moved to fields; river trail, tepees, mosquitoes and nearby heritage site kept."
+ ]
+}

@@ -1975,3 +1975,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 11019 Bastendorff Beach County Park (p3-923): beach 150-350 m from the loops by the park's own road, no highway between - coastal inland lead (kept not waterfront).
 - 10758 Breitenbush (p3-923): rec.gov tags 07, 09, 10, 11, 14, 15, 18, 20, 24 "Riverfront"; sites 15 (44.78027,-121.99118) and 14 (44.78041,-121.99188) ~20-30 m from the open channel, canopy hides the ground, no rec.gov photos - riverfront lead (kept riverview).
 - 10599 Alfred A. Loeb SP (p3-923): OPRD "Several campsites ... face the scenic river" but RA tags every site Near Water - no - riverview lead.
+- 10636 Cape Blanco SP (p3-924): the park's own "To Beach" trails run ~300-400 m from the loop to the beach, no view from the sites - coastal inland lead (kept not waterfront; OPRD closed southern beach access for ocean debris since 2026-11-17).
+- 10948 Chickahominy Reservoir (p3-924): lakefront kept but borderline on distance - western-loop spurs 50-60 m from the water line over open sagebrush (43.54663,-119.61457 / 43.54731,-119.61346); no published full-pool elevation.
