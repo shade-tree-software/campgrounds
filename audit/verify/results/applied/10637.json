@@ -1,0 +1,42 @@
+{
+ "id": 10637,
+ "checked": "2026-12-08",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=40 (plain curl 2026-12-08): 'one of the Oregon coast's highest headlands, which shelters an inviting, forest-ringed campground along Brush Creek. A trail from the campground leads under Highway 101 to a sandy beach beside the Brush Creek estuary'; 'A 5.5-mile hike to the 1,765-foot summit'; 'Year-round Camping'; '39 electrical sites with water (two with accessible design; five pull-through)'; '56 tent sites with water nearby'; 'Flush toilets with showers'; 'Hiker/biker camp'; 'Open for camping year round'; 'Call for park info: 541-332-6774'; no closure notice (only a firewood advisory)",
+  "https://oregonstateparks.reserveamerica.com/camping/humbug-mountain-state-park/r/campsiteDetails.do?siteId=17429&contractCode=OR&parkId=402388&arvdate=01/11/2027&lengthOfStay=1 (site 01, plain curl 2026-12-08): 'Status: Open year round'; 'Max Reservation Window: Tue Jun 08 2027'; 'Electricity Hookup: 50 / Water Hookup: Y'; 'Driveway Length: 48 / Max Vehicle Length: 48'; 11-24 January 2027 available at $33 resident / $41 non-resident Monday-Thursday and $55 / $69 Friday",
+  "audit/state_park_fees/or_sites_2026-10-12.json (parkId 402388, read 2026-10-12): loops 1-27 and 28-95; STANDARD 33 + ADA STANDARD 2 + HOST 4 (electric) and 56 TENT SITE; STANDARD driveways 33-95 ft, five pull-throughs (70 at 95 ft, 76 at 93 ft, 74 at 85 ft, 73, 75); every site 'Near Water - no'",
+  "audit/state_park_fees/or_booking_rates_2026-10-12.jsonl and or_booking_rates_saturday_2026-10-12.jsonl (read 2026-10-12): June 2027 STANDARD (50 A, water) $59 on Tuesday 15 and Saturday 19 June; TENT SITE $34",
+  "Esri World_Imagery exports 2026-12-08 (3 km, 1.3 km and 520 m squares): the two loops lie in the forested Brush Creek valley north of US-101 (west loop about 42.6885,-124.4415, east loop about 42.6900,-124.4365); the stored pin is in forest between them, ~150 m from the west loop; the ocean beach is ~200-300 m west of the west loop on the far side of US-101"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 33, "nightly_high": 59, "currency": "USD", "surcharges": null, "checked": "2027", "note": "Oregon residents: electric-and-water sites $33 Monday-Thursday and $55 Friday in January 2027, $59 every night in June 2027; tent sites $34 in June."},
+   "source": "https://oregonstateparks.reserveamerica.com/camping/humbug-mountain-state-park/r/campsiteDetails.do?siteId=17429&contractCode=OR&parkId=402388 (January 2027 calendar, read 2026-12-08) and audit/state_park_fees/or_booking_rates_2026-10-12.jsonl (June 2027 quotes, read 2026-10-12)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": false},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=40 ('39 electrical sites with water'; no full hookups) and ReserveAmerica site 01 ('Electricity Hookup: 50 / Water Hookup: Y'), read 2026-12-08",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 95, "max_rig_ft": 95, "pull_through": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=40 (39 electrical sites (five pull-through) + 56 tent sites), read 2026-12-08; audit/state_park_fees/or_sites_2026-10-12.json (longest driveway 95 ft, site 70 pull-through)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=40 ('Flush toilets with showers'), read 2026-12-08",
+   "method": "manual"
+  }
+ },
+ "note": "Oregon State Parks campground in the forested Brush Creek canyon at the foot of Humbug Mountain, one of the coast's highest headlands, just off US-101 south of Port Orford. A trail from the campground passes under US-101 to a sandy beach by the Brush Creek estuary; a 5.5-mile trail climbs the 1,765-ft summit, and the Oregon Coast Trail passes through. Hiker/biker camp. --Claude",
+ "summary": "OPRD page + ReserveAmerica (live Jan 2027 calendar + 2026-10-12 caches) + imagery: fees $59 -> $33-59 (off-season weekday $33, Jan Friday $55, June $59; weekend surcharge 0 cleared); 50 A water/electric, no sewer; sites 94 -> 95 (39 electric + 56 tent), max 95 ft, pull-throughs; flush toilets/showers. Year-round (manual) confirmed. Phone 800-452-5687 -> 541-332-6774. Not waterfront kept (US-101 between camp and beach; Brush Creek behind trees, RA 'Near Water - no'). Pin between the two loops, fine.",
+ "flags": [
+  "PHONE: stored 800-452-5687 (the statewide reservation line) -> 541-332-6774 (OPRD park page 'Call for park info').",
+  "FEES: stored $59/$59 with weekend surcharge 0 (June quotes) -> $33-59; off-season weekdays are much cheaper than weekends ($33 vs $55 in January 2027), so the stored 'weekend: 0' was wrong outside summer and is cleared.",
+  "WATERFRONT (not waterfront kept): the beach is ~200-300 m from the west loop but US-101 lies between (OPRD: the trail 'leads under Highway 101'), so neither coastal value applies; Brush Creek runs behind riparian trees and ReserveAmerica marks every site 'Near Water - no'.",
+  "PIN: stored 42.68880,-124.44000 is in forest between the west loop (~42.6885,-124.4415) and the east loop (~42.6900,-124.4365), ~150 m from the west loop - under 250 m, not moved. The ReserveAmerica page's own place point (42.6890,-124.4312) is ~720 m east in forest and should not be used.",
+  "SITES: stored 94 (note prose) -> 95 per OPRD (39 electrical + 56 tent; the hiker/biker camp is extra). Tent sites are for tents only; every electric site fits a 23-ft rig (shortest 33 ft)."
+ ]
+}

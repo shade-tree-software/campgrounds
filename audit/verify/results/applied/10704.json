@@ -1,0 +1,49 @@
+{
+ "id": 10704,
+ "checked": "2026-12-08",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/267083 (plain curl 2026-12-08): GORGE CAMPGROUND, facility_phone 541-323-1746 (concession email @Hoodoo.com); 'Gorge Campground can accommodate RV, trailer or tent-campers however water and electric hookups are not available. This is a no water facility'; 'the campground has vault toilets'; 'part of a chain of campgrounds one right after another that dot the upper portion of the Metolius River'; notice 'One RV with tow vehicle per single site ... Extra vehicle will be charged a per night fee and collected at the campground'; facility_rules maxConsecutiveStay 14, maxStay 28 'Each Year', minWeekendStay 0, reservationCutOff 3, hasTaxes 1",
+  "https://www.recreation.gov/api/camps/campgrounds/267083/rates (plain curl 2026-12-08): STANDARD NONELECTRIC $30, PREMIUM SITE $33, holiday +$2; Peak Season 2026-05-22 to 2026-09-26 and 2027-05-21 to 2027-09-25; First-come, First-served Season 2026-05-15 to 05-21, 2026-09-27 to 10-10, 2027-05-14 to 05-20 and 2027-09-26 to 10-09",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A267083 (catalog, 2026-12-08): 17 STANDARD NONELECTRIC sites, all RV/Tent/Trailer; 004, 006 and 007 not reservable; Max Vehicle Length 26-40 ft (eight at 40); 'Proximity to Water: Riverfront' on 012, 013, 014, 015 and 018",
+  "https://www.fs.usda.gov/r06/deschutes/recreation/gorge-campground (plain curl 2026-12-08): 'Site Closed' (off season); 'On the upper Metolius River'; 'Tentative Opening: May 15, 2026 - October 11, 2026'; 'This campground will become First Come, First Serve (FF on Recreation.gov) only starting September 27, until closing date'; 'Maximum site spur length is 40 feet'; 'Single Campsite Rate: $27/night / Premium Campsite Rate: $30/night'; 'One vehicle included with reservation - Each Additional Vehicle: $10.00'; 'Vault toilet(s)'; 'Potable water is not available at this site'; 'Phone: (541) 549-7700'; forest alerts list the Cabin Butte Area Closure and West Bend trail closures only",
+  "Esri World_Imagery export 2026-12-08 (300 m square on the site centroid 44.48536,-121.63920) with the 17 rec.gov site points: open ponderosa forest; the Metolius runs along the west side of the loop, ~15-20 m wide; sites 012, 013 and 014 are ~18-27 m from the channel, 015 ~33 m and 018 ~38 m, the ground between under pine crowns",
+  "USGS 3DEP EPQS (2026-12-08): 883.4 m at site 013 (44.48534,-121.63987), 882.3 m 12 m west, 881.3 m at the channel 25 m west - a gentle ~2 m fall, no drop-off"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 33, "currency": "USD", "surcharges": {"holiday": 2}, "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "tax": {"included": false}, "checked": "2027", "note": "$30 a night for a standard site and $33 for a premium site on recreation.gov (2026 and 2027 seasons), $2 more on holidays; the Forest Service page still posts $27/$30. One vehicle included; each additional vehicle $10 a night, paid at the campground."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267083/rates (2026 and 2027 Peak and first-come seasons, hasTaxes 1), read 2026-12-08; extra vehicle from https://www.fs.usda.gov/r06/deschutes/recreation/gorge-campground",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267083 ('water and electric hookups are not available'; all 17 sites STANDARD NONELECTRIC in the catalog), read 2026-12-08",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 17, "max_rig_ft": 40},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A267083 (17 sites, Max Vehicle Length 26-40) and the FS page ('Maximum site spur length is 40 feet'), read 2026-12-08",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/gorge-campground ('Vault toilet(s)'; 'Potable water is not available at this site') and recreation.gov ('This is a no water facility'), read 2026-12-08",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"url": "https://www.recreation.gov/camping/campgrounds/267083", "fcfs": "some_sites", "reserve_until": {"relative_to": "arrival", "offset_hours": -72}, "max_stay_nights": 14, "note": "Sites 004, 006 and 007 are first-come only; the others book on recreation.gov in the peak season until three days before arrival. The whole campground is first-come for the first week after opening (mid-May) and from late September to closing. Stays are limited to 14 consecutive nights and 28 nights a year."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A267083 (004/006/007 reservable False), recreation.gov facility_rules (reservationCutOff 3, maxConsecutiveStay 14, maxStay 28) and rate seasons ('First-come, First-served Season' 2026-05-15..05-21 and 09-27..10-10), read 2026-12-08",
+   "method": "manual"
+  }
+ },
+ "note": "Deschutes National Forest campground on the upper Metolius River near Camp Sherman, one of a chain of campgrounds along the river; fly-fishing for trout and kokanee, riverside trails. Run by a concessionaire. --Claude",
+ "summary": "rec.gov record/rates/catalog + FS page + imagery: fees $27-30 -> $30-33 (rec.gov 2026/2027; FS still $27/30), extra vehicle $10, holiday +$2; 17 sites (was 18), max 40 ft; no hookups, vault toilets, no water confirmed; booking: 004/006/007 first-come, cutoff 3 days, 14 nights. Phone 541-549-7700 -> 541-323-1746 (rec.gov). Season (manual) left; 2027 runs May 14-Oct 9. WATERFRONT LEAD riverview -> creekside (sites 012-014). Pin ~125 m from centroid, fine.",
+ "flags": [
+  "WATERFRONT LEAD riverview -> creekside (recommend, AWH to confirm): the Metolius at the campground is ~15-20 m wide on Esri imagery (under ~30 m, so creekside by size, never riverfront). recreation.gov tags 012, 013, 014, 015 and 018 'Riverfront' (all reservable, 30-40 ft vehicles). Plotted on imagery, 012/013/014 are ~18-27 m from the channel, 015 ~33 m, 018 ~38 m, in open ponderosa forest; 3DEP gives a gentle ~2 m fall from site 013 to the water over 25 m, no drop-off - an easy walk down (the Fall River 10677 precedent). The doubt: pine crowns cover the ground between, so imagery cannot show the bank itself, and no rec.gov site photos exist. Replacement evidence text if accepted: 'rec.gov 267083 site points (Riverfront tags 012-015/018) + Esri + 3DEP 2026-12-08: Metolius ~15-20 m wide; 012/013/014 ~18-27 m from the channel over open pine floor, ~2 m gentle fall -> creekside'.",
+  "PHONE: stored 541-549-7700 (Sisters Ranger District, still the FS page's contact) -> 541-323-1746 (recreation.gov facility phone, the concessionaire).",
+  "FEES CONFLICT: recreation.gov $30 standard / $33 premium (2026 and 2027) vs the FS page's $27/$30; rec.gov written.",
+  "SEASON (manual, not overwritten): stored 05-15..10-11 is the 2026 FS statement. recreation.gov's 2027 seasons run first-come from 2027-05-14, peak 05-21..09-25 and first-come 09-26..10-09 (last night) - the 2027 dates are a day earlier at each end. booking.season (manual, closes 09-26) matches 2026; 2027 peak closes 09-25.",
+  "SITES: stored 18 (note prose) -> 17 in the rec.gov catalog (no site 017). Max vehicle 26-40 ft; every site fits a 23-ft rig.",
+  "STATUS: open (the FS 'Site Closed' banner is the ordinary off-season close; the forest alerts name no closure at Gorge)."
+ ]
+}
