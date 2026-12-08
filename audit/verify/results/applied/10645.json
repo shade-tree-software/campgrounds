@@ -1,0 +1,73 @@
+{
+ "id": 10645,
+ "checked": "2026-12-08",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=151 (plain curl 2026-12-08; serverData.notices empty): 'The main campground has tent sites, RV spots and cabins. Bring your horse and stay in the horse campground'; '48 electrical sites with water (18+ sites open year-round) / 43 tent sites with water nearby (seasonal May-Oct.) / 14 cabins (7 pet friendly, open year-round) / Flush toilets and showers / ... Dump station'; 'Howard Creek Horse Camp (seasonal May-September) 5 primitive sites with horse stalls / Group site for 24 people and 12 horses'; 'There is a $10 fee to use the dump station ... Registered state park camping guests only need to pay once per stay'; 'Open for camping year round'; 'Call for park info: (503)873-8681'; 'Silver Falls has a very popular, small campground, which is usually full on summer evenings and nice weekends'; 'The development of a campground at the North Gateway has been put on hold'; 'North Falls Meeting Hall and the group camp area are currently closed due to construction'",
+  "https://oregonstateparks.reserveamerica.com/camping/silver-falls-state-park/r/campgroundDetails.do?contractCode=OR&parkId=402235 (plain curl 2026-12-08): 117 units - STANDARD 45, ADA STANDARD 3, TENT SITE 38, ADA TENT 4, CABIN 14, HORSE SITE 5, HORSE GROUP SITE 1, HOST SITE 3, PICNIC SHELTER 3, MEETING HALL 1; loops A, B, Group, Horse; alerts 'This park will charge a $10 Dump Station Fee starting March 30, 2026' and 'Each campsite fee includes parking for one vehicle ... extra vehicle is $10 per night. Only 1 RV permitted per site'",
+  "https://oregonstateparks.reserveamerica.com/camping/silver-falls-state-park/r/campsiteDetails.do?siteId=10871&contractCode=OR&parkId=402235&arvdate=01/12/2027&lengthOfStay=1 (site 026, loop B, plain curl 2026-12-08): 'Status: Open year round'; 'Electricity Hookup: 30 / Water Hookup: Y'; 'Driveway Surface: Paved / Driveway Entry: Back-In / Driveway Length: 83 / Max Vehicle Length: 83'; calendar 12-25 Jan 2027: $34 resident ($42 non-resident) Monday-Thursday nights, $50 ($63) Friday, Saturday and Sunday nights",
+  "audit/state_park_fees/or_sites_2026-10-12.json (read 2026-10-12): STANDARD/ADA STANDARD driveways 30-85 ft (A072-A081 30-54 ft, B002-B043 39-85 ft; longest 030 at 85 ft), all 'Back-In', every site 'Near Water - no'; audit/state_park_fees/or_booking_rates_2026-10-12.jsonl and or_booking_rates_saturday_2026-10-12.jsonl (read 2026-10-12): STANDARD and ADA STANDARD $53 a night (Electricity Hookup 30, Water Y) on 15 and 19 June 2027, TENT SITE $31",
+  "https://stateparks.oregon.gov/index.cfm?do=reserve.rates (plain curl 2026-12-08): 'Rates Effective May 1, 2026'; 'Rates include lodging tax'; '*Oregon Parks and Recreation Department charges out-of-state residents 25% more'; '**Seasonal rate changes include, from October 1 to April 30, weekday rates at a lower price than weekends'",
+  "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2F2024-silver-falls-map-board-web.103937.pdf (OPRD 2024 park map, read 2026-12-08): South Falls Campground loops between OR-214 and South Fork Silver Creek, south of the park administration/registration booth; Howard Creek horse camp is a separate area east of the creek",
+  "Esri World_Imagery exports (2026-12-08): stored pin 44.86877,-122.64799 sits in unbroken forest; the campground (restroom/playground clearing and the loops with spurs south of it, OR-214 to the west) centres near 44.8670,-122.6516. Google Maps place 'Campground - Silver Falls State Park' (headless browser, default UA, 2026-12-08) is at 44.86695,-122.65073, 69 m from that estimate"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 34,
+    "nightly_high": 53,
+    "currency": "USD",
+    "surcharges": {
+     "weekend": null
+    },
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 10,
+     "per": "night"
+    },
+    "tax": {
+     "included": true
+    },
+    "checked": "2027",
+    "note": "Electric (water and 30-amp) sites for Oregon residents: $53 a night in June 2027, every night; in January 2027, $34 Monday-Thursday nights and $50 Friday-Sunday nights. Tent sites (tents only) are $31 in June. The dump station costs $10, paid once per stay by registered campers."
+   },
+   "source": "https://oregonstateparks.reserveamerica.com/camping/silver-falls-state-park/r/campsiteDetails.do?siteId=10871&contractCode=OR&parkId=402235 (January 2027 calendar, read 2026-12-08), audit/state_park_fees/or_booking_rates_2026-10-12.jsonl (June 2027 quotes, read 2026-10-12), the ReserveAmerica park alerts ('extra vehicle is $10 per night'; '$10 Dump Station Fee') and https://stateparks.oregon.gov/index.cfm?do=reserve.rates ('Rates include lodging tax'), read 2026-12-08",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": true,
+    "sewer": false
+   },
+   "source": "https://oregonstateparks.reserveamerica.com/camping/silver-falls-state-park/r/campsiteDetails.do?siteId=10871&contractCode=OR&parkId=402235 ('Electricity Hookup: 30 / Water Hookup: Y', no sewer) and the OPRD park page ('48 electrical sites with water'), read 2026-12-08",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 91,
+    "max_rig_ft": 85
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=151 ('48 electrical sites with water' + '43 tent sites') read 2026-12-08, and audit/state_park_fees/or_sites_2026-10-12.json (RV driveways 30-85 ft, longest site 030 at 85 ft; site 026 page 'Max Vehicle Length: 83' read 2026-12-08)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "dump": true
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=151 ('Flush toilets and showers'; 'Dump station'), read 2026-12-08",
+   "method": "manual"
+  }
+ },
+ "note": "Oregon State Parks' South Falls Campground (A and B loops) in forest beside South Fork Silver Creek, about a kilometre south of South Falls and the Trail of Ten Falls; tent sites and cabins share the campground, and the Howard Creek Horse Camp is a separate area across the creek. Usually full on summer evenings and fine weekends. Pets are not allowed on the Canyon (Trail of Ten Falls), Winter Falls or Maple Ridge trails. --Claude",
+ "summary": "OPRD + ReserveAmerica: fees $53 -> $34-53 (Jan 2027 Mon-Thu $34, Fri-Sun $50; June $53), weekend 0 cleared, +$10 extra vehicle, tax included; W/E 30 A, no sewer; 91 sites (48 electric + 43 tent), driveways to 85 ft; showers, flush toilets, dump ($10). Season (manual, year-round for 18+ electric sites) consistent, untouched. Not waterfront confirmed. Pin ~300 m off -> 44.8670,-122.6512.",
+ "flags": [
+  "PIN: stored 44.86877,-122.64799 sits in unbroken forest east of the campground. OPRD's 2024 map board places South Falls Campground between OR-214 and South Fork Silver Creek; on Esri imagery the restroom/playground clearing and the loops with spurs south of it centre near 44.8670,-122.6516, and Google Maps' 'Campground - Silver Falls State Park' point is 44.86695,-122.65073 (69 m apart). Move to 44.8670,-122.6512 (~300 m WSW of the stored pin). Loops are under canopy and no per-site coordinates were readable, so this is the loop centre to ~50 m.",
+  "FEES: nightly_low 53 -> 34. ReserveAmerica's January 2027 calendar for electric site 026 shows $34 resident Monday-Thursday and $50 Friday-Sunday (both the 15-17 Jan MLK weekend and the plain 22-24 Jan weekend price Sunday at $50); June 2027 is $53 every night (2026-10-12 cache). The stored surcharges.weekend 0 is wrong off-season and is cleared. tax {included: true} from OPRD's 'Rates include lodging tax'. Non-resident 25% and the $10 reservation fee are the state:OR row's.",
+  "SITES: 91 = the park page's 48 electric + 43 tent sites (ReserveAmerica lists 45 STANDARD + 3 ADA STANDARD + 38 TENT + 4 ADA TENT = 90, site 042 typed STANDARD without electric). Cabins (14), the 5-site Howard Creek Horse Camp (explicitly separate, seasonal May-Sept) and the group area are not counted. max_rig_ft 85 is site 030's driveway; driveways vary 30-85 ft per site, so it is not a uniform placeholder.",
+  "SEASON (manual, untouched): stored year_round true with '18 or more of the electric sites stay open year-round; the tent sites are seasonal (May - October)' - matches the park page and site 026's 'Open year round'.",
+  "WATERFRONT not waterfront confirmed: every RV site 'Near Water - no' on ReserveAmerica; loops under canopy set back from South Fork Silver Creek.",
+  "NOTE: old note's showers/flush toilets/electric+water/'Reservable online' are now fields; rewritten. North Gateway campground development is on hold (OPRD) - not a lead. Phone 503-873-8681 confirmed ('Call for park info'). Websites fine."
+ ]
+}

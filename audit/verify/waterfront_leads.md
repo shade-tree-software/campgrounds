@@ -1965,3 +1965,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10780 Hoodview (p3-919): sites 035-037 a lakefront lead but under canopy; photos needed.
 - 10868 Pringle Falls (p3-920): site 4 ~17 m from the Deschutes behind a thin tree band - riverfront lead if a photo shows it open.
 - 11027 Promontory (p3-920): PGE map puts sites 33-41 on the reservoir side under canopy - lakeview lead.
+- 10953 Susan Creek (p3-921): sites 003 ~27 m, 002 ~32 m, 004 ~34 m from the North Umpqua behind conifers - riverview lead.
+- 10853 Topsy (p3-921): west edge (~42.1239,-122.0434, sites 1-4) ~70 m across the open old lakebed from the Klamath bank (~42.1241,-122.0441) - riverview lead.
+- 10892 Tyee (p3-921): sites 010 (43.484494,-123.483404), 007, 006, 005 are 25-32 m from the Umpqua behind a tree belt - riverview lead.
+- 10648 Ukiah-Dale (p3-921): west-loop spurs (~45.1238,-118.9740) 15-30 m from Camas Creek (~15 m wide) - creekside lead.
