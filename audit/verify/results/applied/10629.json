@@ -1,0 +1,49 @@
+{
+ "id": 10629,
+ "checked": "2026-12-08",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=142 (plain curl 2026-12-08): 'Set between the ocean and the bay, Nehalem Bay State Park is situated on a 4-mile sand spit. The campground sits among shore pines, just a sand dune away from the beach'; 'Work was completed Fall 2025 to add a new restroom and shower building, upgrade existing utilities'; 'Campground is open year-round and accepts reservations up to 6 months in advance'; '265 electrical sites with water'; '16 yurts (9 pet-friendly)'; 'Flush toilets with showers CAMPERS ONLY'; 'Horse camp with 17 primitive sites'; 'Hiker/biker camp'; 'Airport with 2,400' airstrip / Airport camp with primitive fly-in campsites'; 'RV dump station'; 'One extra vehicle per site'; '$10 fee to use the dump station'; 'Call for park info: 503-812-0650'",
+  "https://oregonstateparks.reserveamerica.com/camping/nehalem-bay-state-park/r/campsiteDetails.do?siteId=3474&contractCode=OR&parkId=402191&arvdate=01/11/2027&lengthOfStay=1 (plain curl 2026-12-08): 'Status: Open year round'; 'Electricity Hookup: 50 / Water Hookup: Y'; 'Driveway Surface: Paved / Driveway Entry: Back-In / Driveway Length: 47 / Max Vehicle Length: 47'; 11-24 January 2027 $37 resident / $47 non-resident Monday-Thursday, $55 / $69 Friday-Sunday",
+  "audit/state_park_fees/or_sites_2026-10-12.json (parkId 402191, read 2026-10-12): loops A-F 256 STANDARD + 8 ADA STANDARD (20-59 ft, all back-in), 16 YURT, 17 HORSE SITE, 9 host sites; every site 'Near Water - no'; audit/state_park_fees/or_booking_rates_2026-10-12.jsonl + _saturday: June 2027 STANDARD (50 A, no sewer) $59 on a Tuesday and a Saturday",
+  "Google Maps (headless browser, default UA, 2026-12-08): 'Nehalem Bay State Park', phone 800-551-6949 (the statewide info line), point 45.70863,-123.93151 in Manzanita, north of the park",
+  "Esri World_Imagery exports 2026-12-08: the stored pin 45.70349,-123.93412 is at the ocean day-use parking and entrance junction north of the camping loops; loops A-F run from ~45.7020 to ~45.6905 along -123.9365 to -123.9385, under shore pine, with the park's own vegetated foredune and dune strip (~150-200 m) between the west loops and the open Pacific beach, crossed by sand trails; no road or development between; the bay lies ~400 m east beyond the airstrip"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 37, "nightly_high": 59, "currency": "USD", "nonresident": {"type": "multiplier", "factor": 1.25, "applies_to": "total"}, "reservation_fee": 10, "surcharges": null, "checked": "2027", "note": "Oregon residents, electric-and-water sites: $37 Monday-Thursday and $55 Friday-Sunday in January 2027, $59 every night in June 2027; non-residents pay about 25% more. Plus the $10 reservation fee."},
+   "source": "https://oregonstateparks.reserveamerica.com/camping/nehalem-bay-state-park/r/campsiteDetails.do?siteId=3474&contractCode=OR&parkId=402191 (January 2027 calendar, read 2026-12-08) and audit/state_park_fees/or_booking_rates_2026-10-12.jsonl (June 2027 quotes with 'Reservation Fees $10.00', read 2026-10-12)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": false},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=142 ('265 electrical sites with water') and ReserveAmerica siteId 3474 ('Electricity Hookup: 50 / Water Hookup: Y'; no sewer attribute on any cached STANDARD site), read 2026-12-08",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 265, "max_rig_ft": 59, "pull_through": false},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=142 ('265 electrical sites with water'), read 2026-12-08; audit/state_park_fees/or_sites_2026-10-12.json (STANDARD sites 20-59 ft, all Back-In), read 2026-10-12",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=142 ('Flush toilets with showers CAMPERS ONLY'; 'RV dump station'), read 2026-12-08",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "reserveamerica", "url": "https://oregonstateparks.reserveamerica.com/camping/nehalem-bay-state-park/r/campgroundDetails.do?contractCode=OR&parkId=402191"},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=142 ('accepts reservations up to 6 months in advance'; 'Call for reservations: 800-452-5687') and the ReserveAmerica site page, read 2026-12-08",
+   "method": "manual"
+  }
+ },
+ "note": "Large Oregon State Parks campground among shore pines on the 4-mile sand spit between Nehalem Bay and the Pacific, south of Manzanita; the loops sit just behind the park's own foredune, with sand trails to the beach. Yurts, a horse camp, a hiker/biker camp and a fly-in camp beside the park's airstrip; a bayside day-use area has a boat ramp with seasonal docks. The dump station costs $10. --Claude",
+ "summary": "OPRD page + ReserveAmerica (live Jan 2027 calendar + 2026-10-12 caches) + Google + imagery: fees $59 -> $37-59 (winter weekday $37, weekend $55, June $59; non-resident ~25% more, $10 reservation fee); 50 A water/electric, no sewer (water false corrected); 265 sites, max 59 ft, back-in; showers/flush/dump; year-round confirmed. Phone 800-551-6949 -> 503-812-0650. Coastal shore kept (own foredune). PIN ~700 m -> 45.6965,-123.9372.",
+ "flags": [
+  "PIN: stored 45.70349,-123.93412 is the ocean day-use parking / entrance junction at the north end of the park, ~150 m from loop A and ~700 m from the middle of the camping loops (A-F run ~45.7020 to ~45.6905). Corrected point on the RV sites (loops C/D, between the foredune and the park road): 45.6965,-123.9372. Google's 'Nehalem Bay State Park' point 45.70863,-123.93151 is in Manzanita, further off.",
+  "PHONE: stored 800-551-6949 (OPRD statewide info line) -> 503-812-0650 (OPRD 'Call for park info'). Reservations 800-452-5687.",
+  "HOOKUPS: stored water false (derived) -> true: OPRD '265 electrical sites with water' and ReserveAmerica 'Water Hookup: Y'; electric 50 A; no sewer.",
+  "FEES: stored $59/$59 with weekend 0 -> $37-59: January 2027 weekdays $37, Friday-Sunday $55 (ReserveAmerica, read 2026-12-08); the weekend:0 surcharge held only in summer and is cleared.",
+  "WATERFRONT (coastal shore kept, rechecked): OPRD 'The campground sits among shore pines, just a sand dune away from the beach'; on imagery the west loops back directly onto the park's own vegetated foredune/dune strip (~150-200 m) with sand trails onto the open Pacific beach, no road or development between - the campground's own shore dunes. ReserveAmerica's 'Near Water - no' on every site doesn't outweigh this.",
+  "FIT: STANDARD sites 20-59 ft, all back-in; a handful (e.g. A26, F04 at 24 ft) are short, most fit a 23-ft rig easily.",
+  "PROJECT: OPRD's FAQ still describes a master-plan expansion (about 25 more sites and up to 20 cabins); the Fall 2025 restroom/utility work is done. Site count may rise."
+ ]
+}

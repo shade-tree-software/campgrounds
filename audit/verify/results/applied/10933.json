@@ -1,0 +1,74 @@
+{
+ "id": 10933,
+ "checked": "2026-12-08",
+ "sources": [
+  "https://www.fs.usda.gov/r06/ochoco/recreation/ochoco-divide-campground (plain curl 2026-12-08, 'Last updated September 17, 2026'): 'Resting at the top of the Ochoco Divide in a ponderosa pine forest and at an elevation of 4,700 ft.'; 'Ochoco Divide Group Site is located within Ochoco Divide Campground'; 'Seasons of Use May 15 - October 15'; 'There is a 14 day stay limit'; 'Camping: 50% discount for single site camping only with any of these passes: Interagency Senior, Interagency Access, Golden Age, or Golden Access'; 'Overnight Use: Single Site: $25 per night / Additional Vehicle Fee: $10 per night / Group site: Weekdays $75 Weekends $125' (an older line on the same page still reads '$20 single campsite/ $10 extra vehicle fee. $50 group site'); 'Latitude: 44.49929713 Longitude: -120.3867007'; 'Restrooms Vault toilet(s)'; 'Potable water is not available at this site'; 'Each campsite has one picnic table'; Supervisor's Office (541) 416-6500",
+  "https://www.recreation.gov/api/camps/campgrounds/233406 (plain curl 2026-12-08): the facility is 'OCHOCO DIVIDE GROUP SITE' only, facility_phone 541-351-1182; 'The group site is part of the main Ochoco Divide Campground. There is excellent quality drinking water throughout the main campground'; 'the campground is closed during winter'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A233406 (2026-12-08): one campsite, '001 OCHOCO DIVIDE GROUP SITE', GROUP STANDARD NONELECTRIC - the single sites are not on recreation.gov",
+  "Esri World_Imagery export 2026-12-08 (600 m square): campground loop roads in open ponderosa pine south of US-26 at the stored pin 44.49930,-120.38670 (an RV visible ~80 m north); no water nearby"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 25,
+    "nightly_high": 25,
+    "currency": "USD",
+    "extra_vehicle": {
+     "amount": 10,
+     "per": "night"
+    },
+    "checked": "2026",
+    "note": "Single sites $25 a night, half price with an Interagency Senior or Access pass. The group site is $75 on weekdays and $125 on weekends."
+   },
+   "source": "https://www.fs.usda.gov/r06/ochoco/recreation/ochoco-divide-campground ('Single Site: $25 per night / Additional Vehicle Fee: $10 per night'), page last updated 2026-09-17, read 2026-12-08",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://www.fs.usda.gov/r06/ochoco/recreation/ochoco-divide-campground (amenities list vault toilets and picnic tables only; 'Potable water is not available at this site') and the recreation.gov catalog (NONELECTRIC), read 2026-12-08",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "https://www.fs.usda.gov/r06/ochoco/recreation/ochoco-divide-campground ('Restrooms Vault toilet(s)'; 'Potable water is not available at this site'), last updated 2026-09-17, read 2026-12-08",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-15",
+    "closes": "10-15"
+   },
+   "source": "https://www.fs.usda.gov/r06/ochoco/recreation/ochoco-divide-campground ('Seasons of Use May 15 - October 15'), read 2026-12-08",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "none",
+    "fcfs": "always",
+    "max_stay_nights": 14,
+    "note": "Single sites are first-come, first-served; only the group site is reservable on recreation.gov."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233406 and its campsite catalog (only '001 OCHOCO DIVIDE GROUP SITE' is on recreation.gov) + https://www.fs.usda.gov/r06/ochoco/recreation/ochoco-divide-campground ('14 day stay limit'), read 2026-12-08",
+   "method": "manual"
+  }
+ },
+ "note": "Ochoco National Forest campground in ponderosa pine at the top of Ochoco Divide (4,700 ft), just off US-26 ~30 mi east of Prineville past the Ochoco Divide Sno-Park; a stop for cross-state cyclists, with trailheads at Bandit Springs about a mile away. No drinking water - bring your own. --Claude",
+ "summary": "FS page (updated 2026-09-17) + rec.gov record/catalog + imagery: fees none -> $25/night single site (+$10 vehicle; pass discount 50%); no hookups, vault toilets, no potable water; season May 15-Oct 15 (new); booking reservable true/fcfs some_sites -> single sites FCFS only (reservable false, fcfs always, 14-night limit); only the group site is on rec.gov. Phone 541-416-6500 -> 541-351-1182 (rec.gov). Not waterfront kept. Pin fine.",
+ "flags": [
+  "BOOKING: stored reservable true / fcfs some_sites (derived) -> reservable false, platform none, fcfs always: recreation.gov facility 233406 is 'OCHOCO DIVIDE GROUP SITE' with one campsite (the group site); the single RV sites are not bookable anywhere. The group-site reservation is in booking.note.",
+  "FEES: the FS page carries two fee blocks - 'Single Site: $25 per night' (structured, current) and an older '$20 single campsite ... $50 group site' line; $25 taken.",
+  "WATER CONFLICT: FS 'Potable water is not available at this site' (page updated 2026-09-17) vs recreation.gov 'There is excellent quality drinking water throughout the main campground' (older boilerplate) - FS taken; the note says bring water.",
+  "PHONE: stored 541-416-6500 (Ochoco NF Supervisor's Office, FS page footer) -> 541-351-1182 (recreation.gov facility phone, on the facility 233406 record - which covers the campground's group site; under the standing rule a differing rec.gov phone is given as the new value).",
+  "SITES (derived, left): no reachable page gives the site count or lengths (stored 25 / 40 ft / pull-through rest on old note prose); the FS 'View a map' link points back to the same page.",
+  "WATERFRONT (not waterfront kept): on the divide, no water in the imagery square."
+ ]
+}

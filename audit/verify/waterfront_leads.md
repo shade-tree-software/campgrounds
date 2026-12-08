@@ -1987,3 +1987,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 11024 Dufur City Park (p3-926): possibly creekside on Fifteenmile Creek; sites not located under trees.
 - 11029 Harbor Vista County Park (p3-927): North Jetty Beach ~1 km straight-line, 1.3-1.6 km by North Jetty Road, nothing between - coastal inland lead (right at the ~1 mile edge); the engine's "Waterview" tags on sites 2/11/12 aren't borne out.
 - 10613 Jessie M. Honeyman SP (p3-927): the open Oregon Dunes adjoin the west loops and H Loop has direct dune access, ocean ~2 mi across the dunes - RESOLVED 2026-12-08: AWH - 2 miles from the ocean is too far for a waterfront designation; stays not waterfront.
+- 11082 Lake Selmac (p3-928): CampLife tags RV-capable sites 041, 080, 083 "Water-front" but they're under canopy - lakefront lead (kept lakeview); see the split lead.
