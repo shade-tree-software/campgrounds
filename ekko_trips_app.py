@@ -420,7 +420,12 @@ def inject_trip_stats():
     # ones: base.html leaves the counts out for them, and nothing that isn't in
     # the context can be rendered by mistake.
     if current_user.is_authenticated and getattr(current_user, "campgrounds_only", False):
-        return {"is_campgrounds_only": True}
+        out = {"is_campgrounds_only": True}
+        slug = getattr(current_user, "plan_slug", None)
+        if slug:
+            plan = trip_plans.load_plan(TRIP_PLANS_DIR, slug)
+            out["plan_share_title"] = (plan or {}).get("title") or "Trip plan"
+        return out
     trips = [t for t in parse_trips() if not t.get("home_only")]
     overnight = sum(1 for t in trips if t["stays"])
     # is_day_trip(), matching the stats page — an empty placeholder trip has
@@ -1257,7 +1262,7 @@ def _check_home_config():
 
 class User(UserMixin):
     def __init__(self, username, password_hash, is_admin=False, can_upload=False,
-                 can_view_campgrounds=True, campgrounds_only=False):
+                 can_view_campgrounds=True, campgrounds_only=False, plan_slug=None):
         self.id = username
         self.username = username
         self.password_hash = password_hash
@@ -1275,7 +1280,11 @@ class User(UserMixin):
         # `_require_login_globally` and by the map scrubbing in
         # `campgrounds_map`/`api_campground_popup`. It overrides the other two
         # capabilities rather than combining with them; an admin never has it.
-        self.campgrounds_only = bool(campgrounds_only) and not is_admin
+        # A plan link (AWH 2026-12-08) is "Campgrounds only" with one trip plan
+        # drawn on the map, plus the family's home and family markers: it goes
+        # only to people the family trusts. Never on an account, only a share link.
+        self.plan_slug = plan_slug if (plan_slug and not is_admin) else None
+        self.campgrounds_only = (bool(campgrounds_only) or bool(self.plan_slug)) and not is_admin
         if self.campgrounds_only:
             self.can_upload = False
             self.can_view_campgrounds = True
@@ -1307,15 +1316,26 @@ def _save_user(username, password, is_admin=False, can_upload=False,
 SHARE_ID_PREFIX = "share:"
 
 
-def _make_share_user(token, trips_only=False, campgrounds_only=False):
+def _make_share_user(token, trips_only=False, campgrounds_only=False, plan=None):
     """Synthetic read-only user backing a share link (no admin, no upload).
     Its username is 'share:<token>', which never matches a photo uploader
     record and is rejected as a real username, so it stays purely a viewer.
     `trips_only` links additionally have Campgrounds-section access cleared;
-    `campgrounds_only` links see the campground map and nothing else."""
+    `campgrounds_only` links see the campground map and nothing else; a `plan`
+    link sees the campground map with that trip plan on it (AWH 2026-12-08)."""
     return User(SHARE_ID_PREFIX + token, "", is_admin=False, can_upload=False,
                 can_view_campgrounds=not trips_only,
-                campgrounds_only=campgrounds_only)
+                campgrounds_only=campgrounds_only, plan_slug=plan)
+
+
+def _share_user_from(token, rec):
+    return _make_share_user(token, rec.get("trips_only", False),
+                            rec.get("campgrounds_only", False), rec.get("plan"))
+
+
+def _plan_share_slug():
+    """The plan a plan-link guest sees, or None for everyone else."""
+    return getattr(current_user, "plan_slug", None) if current_user.is_authenticated else None
 
 
 @login_manager.user_loader
@@ -1327,8 +1347,7 @@ def load_user(username):
         token = username[len(SHARE_ID_PREFIX):]
         rec = _load_json(SHARE_TOKENS_FILE).get(token)
         if rec is not None:
-            return _make_share_user(token, rec.get("trips_only", False),
-                                    rec.get("campgrounds_only", False))
+            return _share_user_from(token, rec)
         return None
     users = _load_users()
     return users.get(username)
@@ -2219,8 +2238,7 @@ def share_login(token):
                     "is wrong on your end.",
             cta_href=None,
             hint='Have an account? <a href="/login">Sign in</a>'), 403
-    login_user(_make_share_user(token, rec.get("trips_only", False),
-                                rec.get("campgrounds_only", False)), remember=True)
+    login_user(_share_user_from(token, rec), remember=True)
     _log_access("share_login", extra={"label": rec.get("label") or ""})
     # ?next= wins when present, but messaging apps routinely strip query strings
     # off a pasted link — so fall back to the destination stored on the link at
@@ -5171,13 +5189,16 @@ def campgrounds_map():
         return denied
     is_admin = current_user.is_authenticated and current_user.is_admin
     cg_only = _is_campgrounds_only()
-    if cg_only:
+    plan_share = _plan_share_slug()
+    if cg_only and not plan_share:
         # Nothing of the family's: no home or family markers, no visit counts or
         # trip lists, and no Climate colouring — it is graded against home's
         # latitude and altitude, so 14k labelled dots would draw home's band.
         home, family = None, []
         modes = [m for m in COLOR_MODES if m["key"] != "climate"]
     else:
+        # A plan link (AWH 2026-12-08) is for people the family trusts: home and
+        # family markers stay, as does Climate. Its other limits are the role's.
         home, family = _map_config()
         modes = COLOR_MODES
     mode = request.args.get('color')
@@ -5186,20 +5207,25 @@ def campgrounds_map():
     # ?plan=<slug>: draw a trip plan over the campgrounds (contributors only, as
     # the plan pages are; never the campgrounds-only role or a share link).
     plan_overlay = None
-    if request.args.get('plan') and not cg_only and _is_contributor():
+    if plan_share:
+        plan_overlay = _plan_map_overlay(plan_share)       # its one plan, always
+    elif request.args.get('plan') and not cg_only and _is_contributor():
         plan_overlay = _plan_map_overlay(request.args['plan'])
 
     # `mode`, `is_admin`, the role and the plan all change the rendered output,
-    # so all vary the tag (the plan by its file's mtime too).
-    etag = _map_etag(mode, is_admin, cg_only,
+    # so all vary the tag (the plan by its file's mtime too; a plan link even
+    # when its plan is gone, since it still carries home and family).
+    etag = _map_etag(mode, is_admin, cg_only, "plan-link" if plan_share else "",
                      plan_overlay and (plan_overlay["slug"], plan_overlay["mtime"]))
     if request.if_none_match.contains(etag.strip('"')):
         return Response(status=304, headers={"ETag": etag})
 
     markers = _map_marker_rows(_load_campgrounds())
     if cg_only:
-        markers = [{k: v for k, v in m.items() if k not in _FAMILY_ONLY_MARKER_FIELDS}
-                   for m in markers]
+        # A plan link keeps `climate` (home is on its map anyway); visit counts
+        # go, with the trip lists they stand for.
+        drop = {"visit_count"} if plan_share else _FAMILY_ONLY_MARKER_FIELDS
+        markers = [{k: v for k, v in m.items() if k not in drop} for m in markers]
 
     resp = app.make_response(render_template(
         'campground_map.html',
@@ -5208,7 +5234,8 @@ def campgrounds_map():
         # Campgrounds-only viewers get no roadside stops at all (AWH 2026-11-09):
         # with none sent, the layer control doesn't offer the overlay, the search
         # doesn't list stops and the route tool shows no stops button.
-        roadside=[] if cg_only else _load_roadside(),
+        # A plan link gets them, off until switched on (as for everyone).
+        roadside=[] if (cg_only and not plan_share) else _load_roadside(),
         # Metadata only — labels and field order for the eight groups, ~5.8 KB
         # for the whole vocabulary rather than per entry. The VALUES still
         # arrive with the popup fetch (doc §8.4).
@@ -5223,12 +5250,13 @@ def campgrounds_map():
         is_admin=is_admin,
         campgrounds_only=cg_only,
         plan_overlay=plan_overlay,
+        plan_share=bool(plan_share),
         # The route tool's times in EKKO's terms (AWH 2026-12-08): driving at
         # its measured 0.89 of OSRM's car time, and door to door (usual stops
         # included) once a route is 2 OSRM hours or more - shorter hops have
         # too few stops for that figure to mean much. Not for campgrounds-only
         # viewers: they drive their own rigs, so they get OSRM's plain time.
-        ekko_time=None if cg_only else dict(trip_plans.DOOR_TO_DOOR,
+        ekko_time=None if (cg_only and not plan_share) else dict(trip_plans.DOOR_TO_DOOR,
                                             wheel=trip_plans.WHEEL_PER_OSRM_H, door_min_h=2),
     ))
     resp.headers["ETag"] = etag
@@ -5803,7 +5831,10 @@ def plan_detail(slug):
                            door_rule=dict(trip_plans.DOOR_TO_DOOR,
                                           wheel=trip_plans.WHEEL_PER_OSRM_H),
                            version=_plan_version(slug),
-                           can_undo=bool(_plan_history(slug)))
+                           can_undo=bool(_plan_history(slug)),
+                           plan_links=[{"token": t, "label": r.get("label") or ""}
+                                       for t, r in _load_json(SHARE_TOKENS_FILE).items()
+                                       if r.get("plan") == slug] if current_user.is_admin else [])
 
 
 # ── Trip plan edits (AWH 2026-12-07) ─────────────────────────────────────
@@ -6315,7 +6346,9 @@ def users_manage():
     denied = _require_admin_page()
     if denied:
         return denied
-    return render_template('users_manage.html', active_nav='users')
+    return render_template('users_manage.html', active_nav='users',
+                           plans=[{"slug": s, "title": p.get("title") or s}
+                                  for s, p in trip_plans.list_plans(TRIP_PLANS_DIR)])
 
 
 # ── Access log (admin-only) ────────────────────────────────────────────────
@@ -6486,7 +6519,10 @@ def api_share_link_list():
     out = [{"token": t, "label": i.get("label", ""),
             "next": i.get("next", "/"), "created": i.get("created", ""),
             "trips_only": i.get("trips_only", False),
-            "campgrounds_only": i.get("campgrounds_only", False)}
+            "campgrounds_only": i.get("campgrounds_only", False),
+            "plan": i.get("plan"),
+            "plan_title": ((trip_plans.load_plan(TRIP_PLANS_DIR, i["plan"]) or {}).get("title")
+                           if i.get("plan") else None)}
            for t, i in links.items()]
     out.sort(key=lambda x: x["created"], reverse=True)
     return jsonify(out)
@@ -6502,6 +6538,14 @@ def api_share_link_create():
     nxt = _safe_next(body.get('next'), default="/")
     campgrounds_only = bool(body.get('campgrounds_only'))
     trips_only = bool(body.get('trips_only')) and not campgrounds_only
+    # A plan link (AWH 2026-12-08): the campground map with one trip plan on it,
+    # plus home and family markers. It replaces the other two flags.
+    plan = body.get('plan') or None
+    if plan is not None:
+        if trip_plans.load_plan(TRIP_PLANS_DIR, str(plan)) is None:
+            return jsonify({"error": "No such plan"}), 400
+        campgrounds_only = trips_only = False
+        nxt = "/campgrounds/map"
     if campgrounds_only and nxt == "/":
         nxt = "/campgrounds/map"
     token = secrets.token_urlsafe(24)
@@ -6509,9 +6553,12 @@ def api_share_link_create():
     links[token] = {"label": label, "next": nxt, "trips_only": trips_only,
                     "campgrounds_only": campgrounds_only,
                     "created": datetime.now().isoformat(timespec='seconds')}
+    if plan is not None:
+        links[token]["plan"] = str(plan)
     _save_json(SHARE_TOKENS_FILE, links)
     return jsonify({"ok": True, "token": token, "label": label, "next": nxt,
-                    "trips_only": trips_only, "campgrounds_only": campgrounds_only})
+                    "trips_only": trips_only, "campgrounds_only": campgrounds_only,
+                    "plan": links[token].get("plan")})
 
 
 @app.route('/api/share-links/<token>', methods=['PUT'])
@@ -6528,6 +6575,8 @@ def api_share_link_update(token):
         return jsonify({"error": "Share link not found"}), 404
     body = request.get_json() or {}
     rec = links[token]
+    if rec.get("plan") and ('trips_only' in body or 'campgrounds_only' in body):
+        return jsonify({"error": "A plan link's access is fixed: make a new link instead"}), 400
     if 'trips_only' in body:
         rec['trips_only'] = bool(body.get('trips_only'))
         if rec['trips_only']:

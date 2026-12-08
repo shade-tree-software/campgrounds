@@ -220,9 +220,11 @@
     <button type="button" id="edit-route">Edit route</button>
     <button type="button" id="undo-btn"{% if not can_undo %} hidden{% endif %}>Undo last change</button>
     <button type="button" id="meta-btn">Name &amp; dates…</button>
+    {% if is_admin %}<button type="button" id="share-plan" title="A password-free link to the campground map with this plan on it, home and family markers included. Give it only to people you trust; revoke it on the Users page.">Share link…</button>{% endif %}
     <button type="button" id="delete-plan" class="danger">Delete plan</button>
     <span class="hint" id="edit-hint"></span>
   </div>
+  {% if plan_links %}<p class="empty-hint">Shared by {{ plan_links | length }} link{{ '' if plan_links | length == 1 else 's' }}: {{ plan_links | map(attribute='label') | map('default', '(no label)') | join(', ') }}. Manage them on the <a href="/admin/users">Users page</a>.</p>{% endif %}
   <div class="meta-panel" id="meta-panel" hidden>
     <label>Name<input type="text" id="meta-title" maxlength="120" value="{{ plan.title or '' }}"></label>
     <label>Leaving home<input type="date" id="meta-depart" value="{{ plan.depart or '' }}"></label>
@@ -996,6 +998,22 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     }
     try { await api('PUT', planUrl, body); location.reload(); }
     catch (e) { window.toast(e.message, 'error'); }
+  });
+  // A plan link (AWH 2026-12-08): the campground map with this plan on it.
+  const shareBtn = document.getElementById('share-plan');
+  if (shareBtn) shareBtn.addEventListener('click', async () => {
+    const label = prompt('Who is this link for? (a label, so you can revoke it later)\n\n'
+      + 'Anyone holding the link sees this plan on the campground map, with the home and family markers.');
+    if (label === null) return;
+    try {
+      const r = await fetch('/api/share-links', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ label: label.trim(), plan: SLUG }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.error) throw new Error(j.error || ('HTTP ' + r.status));
+      const url = `${location.origin}/s/${j.token}?next=${encodeURIComponent('/campgrounds/map')}`;
+      try { await navigator.clipboard.writeText(url); window.toast('Link copied: paste it into a message.', 'success'); }
+      catch (e) { prompt('Copy this link:', url); }
+    } catch (e) { window.toast(e.message, 'error'); }
   });
   document.getElementById('delete-plan').addEventListener('click', async () => {
     if (!confirm('Delete this plan? It is set aside, not erased, but it will disappear from the plans list.')) return;

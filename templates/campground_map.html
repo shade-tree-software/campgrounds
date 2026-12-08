@@ -1040,6 +1040,11 @@ const FAMILY = {{ family_locations | tojson }};
 const IS_ADMIN = {{ is_admin | tojson }};
 // A "Campgrounds only" viewer: the map is their whole app, so no links into pages they can't open.
 const CG_ONLY = {{ (campgrounds_only or false) | tojson }};
+// A plan link (AWH 2026-12-08): the plan is the map. Other campgrounds start
+// off (remembered separately from an ordinary visit to the map) and its
+// guests get no way to edit the plan or reach its page.
+const PLAN_SHARE = {{ (plan_share or false) | tojson }};
+const CAMPS_ON_KEY = PLAN_SHARE ? 'campgroundsOn:planLink' : 'campgroundsOn';
 
 // Remember legend / filter selections for the session: survives navigating away
 // from the map and back, and clears when the tab closes (sessionStorage).
@@ -1067,7 +1072,7 @@ const hiddenOwnerships = new Set(STORE.get('hiddenOwnerships', DEFAULT_HIDDEN_OW
 // Master campground on/off — lets the map show only the roadside stops. When off,
 // every campground marker leaves the map and the campground-only widgets (color
 // legend, quick filters, Filters panel) are hidden as irrelevant.
-let campgroundsOn = STORE.get('campgroundsOn', true);
+let campgroundsOn = STORE.get(CAMPS_ON_KEY, !PLAN_SHARE);
 
 const MODES_BY_KEY = Object.fromEntries(COLOR_MODES.map(m => [m.key, m]));
 // Color mode: explicit ?color in the URL wins, then the session, then the default.
@@ -1708,7 +1713,7 @@ locateControl.addTo(map);
 map.on('overlayadd overlayremove', (e) => {
   if (e.layer !== campgroundsToggleLayer) return;   // ignore the roadside overlay
   campgroundsOn = (e.type === 'overlayadd');
-  STORE.set('campgroundsOn', campgroundsOn);
+  STORE.set(CAMPS_ON_KEY, campgroundsOn);
   applyCampgroundsToggle();
 });
 
@@ -2792,7 +2797,7 @@ applyCampgroundsToggle();
 // a phone. So a session that ends with it off reopens on a map with no pins and
 // nothing on screen explaining why, which reads as a broken page rather than a
 // filter. Say so, with a one-tap way back.
-if (!campgroundsOn) {
+if (!campgroundsOn && !PLAN_SHARE) {
   window.toast('Campgrounds are hidden — showing roadside stops only.', 'info', {
     duration: 9000,
     actionLabel: 'Show them',
@@ -4331,8 +4336,10 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
     const box = document.createElement('div');
     box.innerHTML = `<strong></strong><div style="color:#666;font-size:.9em;"></div>`
       + (p.note ? `<div style="white-space:pre-wrap;margin-top:4px;"></div>` : '')
-      + `<div style="margin-top:4px;">${/^https?:\/\//i.test(p.url || '') ? '<a target="_blank" rel="noopener">Link</a> · ' : ''}`
-      + `<a href="/plans/${encodeURIComponent(PLAN.slug)}#${p.card}">Plan page</a></div>`;
+      + `<div style="margin-top:4px;">${[
+          /^https?:\/\//i.test(p.url || '') ? '<a target="_blank" rel="noopener">Link</a>' : '',
+          PLAN_SHARE ? '' : `<a href="/plans/${encodeURIComponent(PLAN.slug)}#${p.card}">Plan page</a>`,
+        ].filter(Boolean).join(' · ')}</div>`;
     box.querySelector('strong').textContent = p.name;
     box.querySelectorAll('div')[0].textContent = p.when + stay;
     if (p.note) box.querySelectorAll('div')[1].textContent = p.note;
@@ -4370,7 +4377,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   // "Put in plan": swap one of the plan's nights for the campground in this
   // popup (AWH 2026-12-07), then go to the plan page, which recalculates the
   // drives in and out of it.
-  window.cgPlanPopupExtra = (cg) => {
+  if (!PLAN_SHARE) window.cgPlanPopupExtra = (cg) => {
     if (stopIds.has(cg.id)) return '';
     // Replace a night, or (AWH 2026-12-08) add the campground as a new last night.
     const opts = PLAN.stops.map(s => `<option value="${s.idx}">instead of Day ${s.day}: ${escapeHtml(s.name || '')}</option>`).join('')
@@ -4409,7 +4416,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   box.onAdd = () => {
     const d = L.DomUtil.create('div', 'cg-plan-box');
     d.innerHTML = `<div class="t">🧭 ${escapeHtml(PLAN.title)}</div>`
-      + `<a href="/plans/${encodeURIComponent(PLAN.slug)}">Plan page</a>`
+      + (PLAN_SHARE ? '' : `<a href="/plans/${encodeURIComponent(PLAN.slug)}">Plan page</a>`)
       + `<div class="near">Near route: <button data-mi="0" class="on">All</button>`
       + `<button data-mi="5">5 mi</button><button data-mi="10">10 mi</button><button data-mi="25">25 mi</button></div>`
       + `<div class="msg"></div>`;

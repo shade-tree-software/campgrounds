@@ -147,6 +147,7 @@ Admins manage users at `/admin/users` (`templates/users_manage.html`) backed by 
 - `trips_only` links additionally have `can_view_campgrounds` cleared.
 - Unknown/revoked tokens render the login page with an explanatory error (403) rather than revealing anything.
 - The token IS the credential, so `_redact_path()` truncates it to an 8-char prefix before it reaches the access log.
+- **Plan links (AWH 2026-12-08)** carry `plan: <slug>` and land on the campground map with that trip plan drawn on it, **home and family markers included** (AWH: "I will only give it out to people I trust"). The guest is the `campgrounds_only` role (`User.plan_slug` forces it), so the default-deny allowlist keeps every other page and API closed and the popups' trip lists stay stripped; what differs is in `campgrounds_map`: home/family markers, Climate, roadside stops and EKKO route times are kept, visit counts are dropped, the overlay is always the link's plan (`_plan_share_slug()`), and the ETag carries "plan-link". On the map `PLAN_SHARE` starts other campgrounds off (remembered under its own key) with roadside stops off as always, and removes "Put in plan" and every "Plan page" link; the header and tab title are the plan's title. A plan's own stops and outings show; the user's own night notes (gate codes) are never in the overlay. Made from the plan page's admin-only **Share link…** button or the Users page's plan select; a plan link's access can't be toggled into another kind (400). Pinned by `TestPlanShareLink` in `tests/test_trip_plans.py`.
 
 ### Access Log
 

@@ -827,3 +827,97 @@ class TestPlansMadeOnThePageApi(unittest.TestCase):
         self.assertEqual(c.get(f"/plans/{slug}").status_code, 404)
         kept = os.listdir(os.path.join(A.TRIP_PLANS_DIR, ".deleted"))
         self.assertTrue(any(n.startswith(slug + ".") for n in kept))
+
+
+class TestPlanShareLink(unittest.TestCase):
+    """A share link that shows one trip plan on the campground map (AWH 2026-12-08):
+    the role's default-deny lock, but with home and family markers and the plan."""
+
+    FAKE_HOME = [10.5, 20.5]                       # made up: never real coordinates
+    FAKE_FAMILY = [{"id": 1, "label": "Aunt Test", "lat": 11.0, "lng": 21.0, "state": "ZZ"}]
+
+    def setUp(self):
+        saved = (A._map_config, A._locations_by_id)
+        A._map_config = lambda: (list(self.FAKE_HOME), list(self.FAKE_FAMILY))
+        A._locations_by_id = lambda: dict(TestEditApi.ENTRIES)
+        self.addCleanup(lambda: (setattr(A, "_map_config", saved[0]), setattr(A, "_locations_by_id", saved[1])))
+        path = os.path.join(A.TRIP_PLANS_DIR, "shared-plan.json")
+        p = _plan(_stop(1, "2027-10-01", 1))
+        p["title"] = "Fall Loop"
+        p["stops"][0]["user_note"] = "Gate code 4471"
+        with open(path, "w") as f:
+            json.dump(p, f)
+        self.addCleanup(lambda: os.path.exists(path) and os.remove(path))
+        with open(A.SHARE_TOKENS_FILE) as f:
+            self._tokens = f.read()
+        self.addCleanup(self._restore_tokens)
+
+    def _restore_tokens(self):
+        with open(A.SHARE_TOKENS_FILE, "w") as f:
+            f.write(self._tokens)
+
+    def make_link(self):
+        r = _client("admin").post("/api/share-links", json={"label": "Cousins", "plan": "shared-plan",
+                                                            "campgrounds_only": False, "trips_only": True})
+        self.assertEqual(r.status_code, 200, r.data)
+        return r.get_json()
+
+    def test_only_admins_make_one_and_only_for_a_real_plan(self):
+        self.assertEqual(_client("uploader").post("/api/share-links", json={"plan": "shared-plan"}).status_code, 403)
+        r = _client("admin").post("/api/share-links", json={"plan": "nope"})
+        self.assertEqual(r.status_code, 400)
+        link = self.make_link()
+        self.assertEqual((link["plan"], link["trips_only"], link["campgrounds_only"], link["next"]),
+                         ("shared-plan", False, False, "/campgrounds/map"))
+        rows = _client("admin").get("/api/share-links").get_json()
+        self.assertIn("Fall Loop", [x["plan_title"] for x in rows])
+        # Its access is fixed: no flipping it into a full-access link.
+        r = _client("admin").put("/api/share-links/" + link["token"], json={"campgrounds_only": False})
+        self.assertEqual(r.status_code, 400)
+
+    def test_the_guest_sees_the_plan_home_and_family_and_nothing_else(self):
+        token = self.make_link()["token"]
+        g = A.app.test_client()
+        r = g.get("/s/" + token)
+        self.assertEqual(r.status_code, 302)
+        page = g.get("/campgrounds/map")
+        self.assertEqual(page.status_code, 200)
+        html = page.get_data(as_text=True)
+        self.assertIn("const PLAN_SHARE = true;", html)
+        self.assertIn('"slug": "shared-plan"', html)
+        self.assertIn("Aunt Test", html)                                    # family markers
+        self.assertIn("10.5", html)                                         # home
+        self.assertIn("<h1><a href=\"/campgrounds/map\">Fall Loop</a></h1>", html)
+        self.assertNotIn("Gate code 4471", html)                            # the user's own notes stay private
+        import re
+        markup = re.sub(r"<script.*?</script>", "", html, flags=re.S)
+        self.assertNotIn('href="/plans', markup)                            # no way to the plan pages
+        self.assertIn("if (!PLAN_SHARE) window.cgPlanPopupExtra", html)     # and no editing from the map
+        # Every other page sends the guest back to the map; every API refuses.
+        for url in ("/", "/plans", "/plans/shared-plan", "/trips/1", "/campgrounds/availability"):
+            with self.subTest(url=url):
+                r = g.get(url)
+                self.assertEqual(r.status_code, 302)
+                self.assertIn("/campgrounds/map", r.headers["Location"])
+        self.assertEqual(g.post("/api/plans/shared-plan/stops", json={"campground_id": 2}).status_code, 403)
+        self.assertEqual(g.get("/api/plans/shared-plan/candidates?stop=0").status_code, 403)
+        # An ordinary campgrounds-only guest still gets neither home nor family.
+        with open(A.SHARE_TOKENS_FILE) as f:
+            links = json.load(f)
+        links["cgonlytoken00000000000000000000"] = {"label": "x", "next": "/campgrounds/map",
+                                                    "campgrounds_only": True}
+        with open(A.SHARE_TOKENS_FILE, "w") as f:
+            json.dump(links, f)
+        h = A.app.test_client()
+        h.get("/s/cgonlytoken00000000000000000000")
+        other = h.get("/campgrounds/map").get_data(as_text=True)
+        self.assertNotIn("Aunt Test", other)
+        self.assertIn("const PLAN_SHARE = false;", other)
+        self.assertNotEqual(page.headers["ETag"], h.get("/campgrounds/map").headers["ETag"])
+
+    def test_revoking_ends_it(self):
+        token = self.make_link()["token"]
+        g = A.app.test_client()
+        g.get("/s/" + token)
+        self.assertEqual(_client("admin").delete("/api/share-links/" + token).status_code, 200)
+        self.assertEqual(g.get("/campgrounds/map").status_code, 302)        # back to the login page

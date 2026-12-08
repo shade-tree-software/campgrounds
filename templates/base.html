@@ -21,7 +21,7 @@
 {# A "Campgrounds only" viewer (AWH 2026-11-07) sees nothing of the family: a
    neutral name everywhere the app names itself — tab title, link preview,
    header, home-screen icon — and the campground map as the whole nav. #}
-<title>{% if is_campgrounds_only %}Campgrounds{% else %}{% block title %}EKKOing Around{% endblock %}{% endif %}</title>
+<title>{% if is_campgrounds_only %}{{ plan_share_title or 'Campgrounds' }}{% else %}{% block title %}EKKOing Around{% endblock %}{% endif %}</title>
 {# Link previews. A share link pasted into iMessage/WhatsApp used to render as
    a bare URL — a relative's literal first impression of the app was an
    unexplained string of characters, which reads like something you shouldn't
@@ -814,7 +814,7 @@
   <div class="header-title">
     {% if current_user.is_authenticated %}<button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">&#9776;</button>{% endif %}
     {% if is_campgrounds_only %}
-    <h1><a href="/campgrounds/map">Campgrounds</a></h1>
+    <h1><a href="/campgrounds/map">{{ plan_share_title or 'Campgrounds' }}</a></h1>
     {% else %}
     <h1><a href="/">EKKOing Around</a></h1>
     <span class="site-subtitle">Hamilton family road trips</span>
