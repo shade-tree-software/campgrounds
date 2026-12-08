@@ -1994,3 +1994,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10728 Schwarz Park (p3-930): Row River ~20-30 m wide (below the dam rule); sites 003D-009 along the bank under continuous canopy - creekside lead.
 - 10706 Smiling River (p3-930): rec.gov tags 009-017 and 019-025 "Riverfront"; Metolius ~20-28 m wide, sites 35-55 m under pine - creekside lead (kept riverview).
 - 11156 Sawyer's Landing (p3-930): bayfront holds for the shore row only (centre ~44.6020,-124.0099); the lot across the road is bayview at best.
+- 10743 Trapper Creek (p3-931, now lakeview): sites 012/014/016/017/018 ~6-20 m from Odell Lake, path from 012 to the water - lakefront lead if the apron is open.
+- 10857 Sunset, Lake of the Woods (p3-931): rec.gov "lakefront views"; 033, 034, 048-050, 052 ~20-35 m from shore under canopy, photos show only a bright band - lakeview lead (kept not waterfront).
+- 11063 Toll Bridge Park (p3-931): county "Riverside" sites 63/65/67/69/71 on the East Fork Hood River (6-12 m) behind a trail and canopy - creekside lead.
