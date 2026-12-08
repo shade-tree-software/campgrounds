@@ -645,8 +645,11 @@ class TestEditApi(unittest.TestCase):
         ov = A._plan_map_overlay("edit-plan")
         self.assertEqual([(x["name"], x["when"], x["card"]) for x in ov["planned"]],
                          [("Museum", "Day 1", "stop-0"), ("Arch", "Outing Sun Oct 3", "stop-1")])
-        self.assertEqual(ov["outings"], [{"label": "Sun Oct 3", "from": [38.5, -110.0],
-                                          "places": [[38.62, -110.15]]}])
+        self.assertEqual([{k: o[k] for k in ("label", "from", "places")} for o in ov["outings"]],
+                         [{"label": "Sun Oct 3", "from": [38.5, -110.0], "places": [[38.62, -110.15]]}])
+        self.assertEqual((ov["outings"][0]["stats"]["miles"], ov["outings"][0]["stats"]["outing"]), (9, True))
+        # One day's figures per leg: the drives into both nights, then home.
+        self.assertEqual(len(ov["legs"]), 3)
 
     def test_page_shows_the_flag_and_the_replaced_name(self):
         c = _client("admin")
@@ -921,3 +924,28 @@ class TestPlanShareLink(unittest.TestCase):
         g.get("/s/" + token)
         self.assertEqual(_client("admin").delete("/api/share-links/" + token).status_code, 200)
         self.assertEqual(g.get("/campgrounds/map").status_code, 302)        # back to the login page
+
+
+class TestLegSummaries(unittest.TestCase):
+    """Each driving day's figures, for the route's tooltips (AWH 2026-12-08)."""
+
+    def test_one_per_leg_with_ekko_hours(self):
+        p = _plan(_stop(1, "2027-10-01", 1), _stop(2, "2027-10-02", 1))
+        p["stops"][0].update(miles=300, drive_hours=5.0)
+        p["stops"][1].update(miles=200, drive_hours=3.0,
+                             via=[{"name": "Museum", "location": "38.5,-110.0", "stop": True, "minutes": 90}])
+        p["end"].update(miles=400, drive_hours=6.0, route="I-70 E")
+        checked = trip_plans.check_plan(p, dict(TestEditApi.ENTRIES), {})
+        legs = trip_plans.leg_summaries(p, checked)
+        self.assertEqual(len(legs), 3)
+        self.assertEqual((legs[0]["from"], legs[0]["miles"], legs[0]["wheel"]), ("Home", 300, trip_plans.wheel_hours(5.0)))
+        self.assertEqual(legs[1]["stopMin"], 90)
+        self.assertEqual(legs[1]["door"], trip_plans.door_to_door_hours(3.0, 90))
+        self.assertEqual((legs[2]["to"], legs[2]["route"]), ("Home", "I-70 E"))
+        self.assertTrue(legs[0]["title"].startswith("Day 1"))
+
+    def test_a_day_trip_has_just_the_drive(self):
+        p = _plan()
+        p["end"].update(miles=120, drive_hours=2.0)
+        legs = trip_plans.leg_summaries(p, trip_plans.check_plan(p, {}, {}))
+        self.assertEqual([(x["from"], x["to"], x["miles"]) for x in legs], [("Home", "Home", 120)])

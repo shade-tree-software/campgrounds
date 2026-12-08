@@ -931,3 +931,33 @@ def set_stop_nights(plan, idx, nights, today=None):
     _redate(plan)
     plan["updated"] = today.isoformat()
     return plan
+
+
+def leg_summaries(plan, checked):
+    """Each driving day's figures for the map's tooltips (AWH 2026-12-08):
+    one per leg, the drive into each night then the drive home, from
+    `check_plan`'s output. Hours are EKKO's (driving 0.89 x OSRM; door to door
+    with the usual breaks and the time planned at the day's own stops)."""
+    out, prev = [], "Home"
+    for s in checked["stops"]:
+        name = (s.get("entry") or {}).get("name") or s.get("name")
+        head = f"Day {s['day']}" if s.get("day") else f"To {name}"
+        out.append({"title": head + (f" · {s['arrive_label']}" if s.get("arrive_label") else ""),
+                    "from": prev, "to": name, "miles": s.get("miles"), "wheel": s.get("wheel_hours"),
+                    "door": s.get("door_hours"), "stopMin": s.get("stop_minutes"), "route": s.get("route")})
+        prev = name
+    end = plan.get("end") or {}
+    if end:
+        head = f"Day {end['day']}" if end.get("day") else "Drive home"
+        out.append({"title": head + (f" · {checked['end_label']}" if checked.get("end_label") else ""),
+                    "from": prev, "to": "Home", "miles": end.get("miles"), "wheel": checked.get("end_wheel_hours"),
+                    "door": checked.get("end_door_hours"), "stopMin": checked.get("end_stop_minutes"),
+                    "route": end.get("route")})
+    return out
+
+
+def outing_summary(day):
+    """An outing day's figures, in `leg_summaries`' shape, for its loop's tooltip."""
+    return {"title": f"Outing {day['label']}", "from": None, "to": None, "outing": True,
+            "miles": day.get("miles"), "wheel": day.get("wheel_hours"), "door": day.get("door_hours"),
+            "stopMin": day.get("stop_minutes"), "route": day.get("route")}

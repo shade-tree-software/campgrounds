@@ -5,6 +5,7 @@
 {% block head_extra %}
 <link rel="stylesheet" href="{{ static_v('vendor/leaflet/leaflet.css') }}" />
 <script src="{{ static_v('vendor/leaflet/leaflet.js') }}"></script>
+<script src="{{ static_v('plan-legs.js') }}"></script>
 {% endblock %}
 
 {% block style %}
@@ -383,7 +384,12 @@ const END_VIA_RAW = {{ (plan.end or {}).get('via') | tojson }};
 const NEEDS = {{ stops | map(attribute='needs_route', default=False) | list | tojson }};
 // Days spent at a stop, with their outings (AWH 2026-12-08): places carry `pt`.
 const OUTINGS = {{ stops | map(attribute='outing_days') | list | tojson }}.map(days => days.map(o => ({
-  date: o.date, label: o.label, needs: o.needs_route, places: o.places.map(p => Object.assign({}, p, { stop: true })) })));
+  date: o.date, label: o.label, needs: o.needs_route, places: o.places.map(p => Object.assign({}, p, { stop: true })),
+  stats: { title: 'Outing ' + o.label, outing: true, miles: o.miles, wheel: o.wheel_hours, door: o.door_hours,
+           stopMin: o.stop_minutes, route: o.route } })));
+// Each day's figures for the route's tooltips: leg i is the drive into night i,
+// the last the drive home (trip_plans.leg_summaries).
+const LEG_STATS = {{ leg_stats | tojson }};
 const END_NEEDS = {{ ((plan.end or {}).get('needs_route') or false) | tojson }};
 const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs => {
   const ls = fs.map(f => f.level);
@@ -472,10 +478,19 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     pts.push(pt);
   });
   if (routedHome) pts.push(...END_VIAS, ANCHOR);
+  // The points the days run between, and which leg each piece is (AWH
+  // 2026-12-08): every day's stretch of the line carries its own figures.
+  const majors = [], pieceLeg = [];
+  if (routedHome) majors.push(ANCHOR);
+  STOPS.forEach((pt, i) => { if (!pt) return; if (majors.length) pieceLeg.push(i); majors.push(pt); });
+  if (routedHome) { majors.push(ANCHOR); pieceLeg.push(STOPS.length); }
+  const pieceStats = pieceLeg.map(i => LEG_STATS[i] || null);
+  // While a stop's location is being picked, a click on the route places it.
+  const legOpts = { passClick: () => pickMode };
   let fullLine = null;
   function drawFull() {
     if (pts.length < 2) return;
-    const straight = L.polyline(pts, dashed).addTo(map);
+    const straight = window.planLegLayers(map, pts, majors, pieceStats, dashed, legOpts).addTo(map);
     fullLine = straight;
     // The public OSRM demo server, called from the browser like the campground
     // map's route tool. Cached per stop list so a reload doesn't re-ask it.
@@ -484,7 +499,8 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     const draw = (lines) => {
       if (fullLine !== straight) return;          // edit mode took over meanwhile
       straight.remove();
-      fullLine = L.polyline(lines, { pane: 'routePane', color: '#002868', weight: 3.5, opacity: .8 }).addTo(map);
+      fullLine = window.planLegLayers(map, lines, majors, pieceStats,
+                                      { pane: 'routePane', color: '#002868', weight: 3.5, opacity: .8 }, legOpts).addTo(map);
       status.textContent = '';
     };
     try {
@@ -770,11 +786,13 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
       .bindTooltip(`Outing ${esc(o.label)}: ${esc(p.name)}${p.minutes ? ' · ' + fmtMin(p.minutes) : ''}`)
       .on('click', () => flashCard(el)));
     const pts = loopPts(i, o.places);
-    const straight = L.polyline(pts, { pane: 'routePane', color: OUTING_COLOR, weight: 2.5, opacity: .8, dashArray: '4 6' }).addTo(map);
+    const ends = [STOPS[i], STOPS[i]];
+    const straight = window.planLegLayers(map, pts, ends, [o.stats],
+      { pane: 'routePane', color: OUTING_COLOR, weight: 2.5, opacity: .8, dashArray: '4 6' }, legOpts).addTo(map);
     osrmRoute(pts).then(r => {
       straight.remove();
-      L.polyline(r.line, { pane: 'routePane', color: OUTING_COLOR, weight: 3, opacity: .85 }).addTo(map)
-        .bindTooltip(`Outing ${esc(o.label)}`, { sticky: true });
+      window.planLegLayers(map, r.line, ends, [o.stats],
+        { pane: 'routePane', color: OUTING_COLOR, weight: 3, opacity: .85 }, legOpts).addTo(map);
     }).catch(() => { /* the straight loop stays */ });
   }));
 

@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="{{ static_v('vendor/leaflet/leaflet.css') }}" />
 <script src="{{ static_v('vendor/leaflet/leaflet.js') }}"></script>
 <script src="{{ static_v('campground-schema.js') }}"></script>
+{% if plan_overlay %}<script src="{{ static_v('plan-legs.js') }}"></script>{% endif %}
 <script>L.Icon.Default.imagePath = "/static/vendor/leaflet/images/";</script>
 {% if is_admin %}<link rel="stylesheet" href="{{ static_v('map-picker.css') }}" />{% endif %}
 {% endblock %}
@@ -4353,12 +4354,14 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   (PLAN.outings || []).forEach(o => {
     const loop = [o.from, ...o.places, o.from];
     const style = { pane: 'planPane', color: '#9a7414', weight: 3, opacity: .85 };
-    const straight = L.polyline(loop, Object.assign({ dashArray: '4 6' }, style)).addTo(layer);
+    const loopOpts = { passClick: () => typeof routeActive !== 'undefined' && routeActive };
+    const straight = window.planLegLayers(map, loop, [o.from, o.from], [o.stats],
+                                          Object.assign({ dashArray: '4 6' }, style), loopOpts).addTo(layer);
     const coords = loop.map(([lat, lng]) => `${lng.toFixed(5)},${lat.toFixed(5)}`).join(';');
     const key = 'planLoop:' + coords;
     const draw = line => {
       straight.remove();
-      L.polyline(line, style).bindTooltip(`Outing ${escapeHtml(o.label)}`, { sticky: true }).addTo(layer);
+      window.planLegLayers(map, line, [o.from, o.from], [o.stats], style, loopOpts).addTo(layer);
     };
     try { const hit = sessionStorage.getItem(key); if (hit) { draw(JSON.parse(hit)); return; } } catch (e) { /* off */ }
     fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`)
@@ -4410,6 +4413,13 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   const pts = PLAN.anchor ? [PLAN.anchor] : [];
   PLAN.stops.forEach(s => { if (pts.length) pts.push(...s.via); pts.push(s.location); });
   if (PLAN.anchor) pts.push(...PLAN.end_via, PLAN.anchor);
+  // Each day's stretch of the line, with its figures (AWH 2026-12-08). A click
+  // on it belongs to the route tool while that is armed.
+  const majors = [], pieceStats = [];
+  if (PLAN.anchor) majors.push(PLAN.anchor);
+  PLAN.stops.forEach(s => { if (majors.length) pieceStats.push(PLAN.legs[s.idx] || null); majors.push(s.location); });
+  if (PLAN.anchor) { majors.push(PLAN.anchor); pieceStats.push(PLAN.legs[PLAN.legs.length - 1] || null); }
+  const legOpts = { passClick: () => typeof routeActive !== 'undefined' && routeActive };
 
   // The box: plan name, a way back, and the near-route chips.
   const box = L.control({ position: 'bottomleft' });
@@ -4481,10 +4491,11 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
 
   const dashed = { pane: 'planPane', color: '#002868', weight: 2.5, opacity: .7, dashArray: '6 6' };
   if (pts.length < 2) { msg.textContent = PLAN.stops.length ? 'Only one stop: nothing to route.' : 'Nothing to route yet.'; return; }
-  const straight = L.polyline(pts, dashed).addTo(layer);
+  const straight = window.planLegLayers(map, pts, majors, pieceStats, dashed, legOpts).addTo(layer);
   const draw = (line) => {
     straight.remove();
-    L.polyline(line, { pane: 'planPane', color: '#002868', weight: 4, opacity: .75, interactive: false }).addTo(layer);
+    window.planLegLayers(map, line, majors, pieceStats,
+                         { pane: 'planPane', color: '#002868', weight: 4, opacity: .75 }, legOpts).addTo(layer);
     measure(line);
     chips.forEach(b => b.disabled = false);
     msg.textContent = '';

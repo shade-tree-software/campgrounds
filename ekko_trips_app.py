@@ -5300,7 +5300,8 @@ def _plan_map_overlay(slug):
             if not o["places"] or not home:
                 continue
             planned += [star(p, f"Outing {o['label']}", f"stop-{i}") for p in o["places"]]
-            outings.append({"label": o["label"], "from": home, "places": [p["pt"] for p in o["places"]]})
+            outings.append({"label": o["label"], "from": home, "places": [p["pt"] for p in o["places"]],
+                            "stats": trip_plans.outing_summary(o)})
     planned += [star(p, "Drive home", "day-end") for p in checked["end_planned"]]
     anchor = trip_plans._via_points([plan.get("route_anchor")])
     try:
@@ -5310,7 +5311,9 @@ def _plan_map_overlay(slug):
     return {"slug": slug, "title": plan.get("title") or slug, "mtime": mtime,
             "stops": stops, "end_via": checked["end_via_points"],
             "anchor": anchor[0] if anchor else None,
-            "planned": planned, "outings": outings}
+            "planned": planned, "outings": outings,
+            # Each day's figures, by leg (the drive into night i; the last, home).
+            "legs": trip_plans.leg_summaries(plan, checked)}
 
 
 # Marker and popup fields a "Campgrounds only" viewer never receives: the
@@ -5832,6 +5835,7 @@ def plan_detail(slug):
                                           wheel=trip_plans.WHEEL_PER_OSRM_H),
                            version=_plan_version(slug),
                            can_undo=bool(_plan_history(slug)),
+                           leg_stats=trip_plans.leg_summaries(plan, checked),
                            plan_links=[{"token": t, "label": r.get("label") or ""}
                                        for t, r in _load_json(SHARE_TOKENS_FILE).items()
                                        if r.get("plan") == slug] if current_user.is_admin else [])
