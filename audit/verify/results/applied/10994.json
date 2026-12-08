@@ -1,0 +1,51 @@
+{
+ "id": 10994,
+ "checked": "2026-12-08",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10367813 (read 2026-12-08): 'Yellow Pine Campground (Wallowa-Whitman)'; facility_rules scanAndPay 'S&P Only'; 'Yellow Pine Campground has 21 campsites, each with a picnic table, fire ring and parking space'; 'The campground offers 21 campsites for both tents and small trailers and has five accessible campsites'; 'Primary Use Season is May to October'; amenities 'Drinking Water (peak season)', 'Self Pay Station', 'Vault Toilets'; facility_phone empty; facility point 44.529407,-118.312526",
+  "https://www.recreation.gov/api/camps/campgrounds/10367813/rates (read 2026-12-08): 'First-come, First-served Season' 2026-05-21..2026-10-31 and 2027-05-20..2027-10-31, WalkInStandardNonelectric $15",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367813 (read 2026-12-08): 21 sites 1-21, loop 'ScanAndPay', all STANDARD NONELECTRIC; no lengths, equipment or coordinates published",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/yellow-pine-campground (plain curl 2026-12-08): 'Current Conditions Not maintained in the off-season.'; 'The campground offers campsites for both tents and small trailers and has five accessible campsites'; 'Seasons of Use May - September'; 'Single Site: $15 per night ... A fee station is available at the campground'; 'Latitude: 44.529891 Longitude: -118.317279'; 'From Unity, Oregon head west on Highway 26 for 10.5 miles'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; Supervisor's Office '(541) 523-6391'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "checked": "2027"},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367813/rates (2026 and 2027 first-come seasons, $15) and the FS page ('Single Site: $15 per night'), read 2026-12-08",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always", "note": "First-come only: pay at the campground's fee station or with the Recreation.gov app (Scan & Pay); no site can be reserved."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367813 (facility_rules scanAndPay 'S&P Only'; every site in loop 'ScanAndPay') and the FS page ('A fee station is available at the campground'), read 2026-12-08",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 21},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367813 (sites 1-21) and the rec.gov description ('21 campsites'), read 2026-12-08",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367813 (all 21 sites STANDARD NONELECTRIC), read 2026-12-08",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/yellow-pine-campground ('Vault toilet(s)') and rec.gov amenities ('Vault Toilets'), read 2026-12-08",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "note": "Forest Service: 'May - September'; recreation.gov's first-come fee season runs late May to October 31 (2026: May 21 - Oct 31; 2027: May 20 - Oct 31). Not maintained off-season."},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/yellow-pine-campground ('Seasons of Use May - September'; 'Not maintained in the off-season') and the recreation.gov rate seasons, read 2026-12-08",
+   "method": "manual"
+  }
+ },
+ "note": "Wallowa-Whitman NF campground on US-26 (Journey Through Time Scenic Byway) about 10.5 miles west of Unity, beside Camp Creek among old-growth ponderosa pine; the largest of the three byway campgrounds, with five accessible sites and a barrier-free trail to Wetmore Campground. The Forest Service describes the sites as for tents and small trailers and publishes no lengths: call the Whitman Ranger District to confirm a 23-ft rig fits. --Claude",
+ "summary": "rec.gov (S&P Only) + FS: $15 confirmed; 21 nonelectric sites; vault toilets; season May-Sept (FS) / late May-Oct 31 (rec.gov fee season); booking reservable true -> false (Scan & Pay, first-come). 'Small trailers' wording kept as a caveat with a call line. Not waterfront kept. Phone '' -> 541-523-6391 (forest office on the FS page).",
+ "flags": [
+  "BOOKING: stored reservable true / platform recreation.gov (note prose 'Reservable on recreation.gov') -> reservable false, platform none, fcfs always: the rec.gov facility is 'S&P Only' (Scan & Pay), all 21 sites in loop 'ScanAndPay', and its only rate season is 'First-come, First-served Season'. Keep the rec.gov link in website (it is the Scan & Pay page).",
+  "CRITERIA (rig wording, keep with caveat per AWH default ruling 'best suited for small vehicles' = keep with a call-the-district line): both the FS page and rec.gov say 'campsites for both tents and small trailers' and neither gives a length; rec.gov publishes no per-site lengths or equipment. The old note's 'some sources cite up to ~30 ft' rests on aggregators. No review with a stated 23-ft+ rig was read. The note now carries the call line.",
+  "FACILITIES conflict (potable_water left as stored false): FS 'Potable water is not available at this site.' vs rec.gov amenity 'Drinking Water (peak season)'.",
+  "PHONE: '' -> 541-523-6391 (Wallowa-Whitman Supervisor's Office, the only number on the FS page; the Whitman Ranger District's own line was not read on any page). rec.gov facility_phone is empty.",
+  "WATERFRONT not waterfront kept: rec.gov publishes no site coordinates or water tags and Camp Creek is a small stream under canopy (stored evidence agrees). PIN fine (matches the FS point; rec.gov facility point ~380 m east)."
+ ]
+}

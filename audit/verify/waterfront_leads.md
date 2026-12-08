@@ -1969,3 +1969,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10853 Topsy (p3-921): west edge (~42.1239,-122.0434, sites 1-4) ~70 m across the open old lakebed from the Klamath bank (~42.1241,-122.0441) - riverview lead.
 - 10892 Tyee (p3-921): sites 010 (43.484494,-123.483404), 007, 006, 005 are 25-32 m from the Umpqua behind a tree belt - riverview lead.
 - 10648 Ukiah-Dale (p3-921): west-loop spurs (~45.1238,-118.9740) 15-30 m from Camas Creek (~15 m wide) - creekside lead.
+- 11187 Wallowa River RV Park (p3-922): west row ~25-35 m from the river across the loop road and a 10-20 m lawn - riverview lead (no site numbers published).
+- 11180 Whistle Stop (p3-922, dropped on presence): Powder River ~8-10 m wide, unnumbered boondock spots - creekside if ever restored.
+- 11175 Valley's Edge RV Park (p3-922): "premium spaces back up to the river" are monthly-only, behind a 25-40 m tree belt - no value.
