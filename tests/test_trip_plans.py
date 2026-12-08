@@ -103,11 +103,28 @@ class TestChecks(unittest.TestCase):
         self.assertEqual(f[4][0][0], "warn")                         # 3 driving days later: too soon
         self.assertIn("within 5 driving days", f[4][0][1])
         self.assertEqual(f[9][0][0], "info")                         # 5 driving days after the last one
-        self.assertEqual(f[10][0][0], "warn")                        # 9 h is over even 8.8
+        self.assertEqual(f[10][0][0], "warn")                        # 9 h driving = 10.4 h door to door, over even 10
         self.assertIn("long-day limit", f[10][0][1])
         self.assertEqual(out["end_findings"][0]["level"], "warn")
         self.assertIn("drive home", out["end_findings"][0]["text"])  # never on the last day
         self.assertEqual(out["summary"]["warn"], 3)
+
+    def test_limits_are_door_to_door(self):
+        """AWH 2026-12-08: 8.5 h door to door, a long day 10 h, stops included."""
+        self.assertEqual(trip_plans.door_to_door_hours(6.0), 7.0)      # 0.17 + 1.14 x 6
+        self.assertIsNone(trip_plans.door_to_door_hours(None))
+        e = {"id": 1, "name": "A", "season": {"year_round": True}}
+        plan = {"title": "T", "stops": [_stop(1, "2027-10-01", 1, hours=6.5),
+                                        _stop(2, "2027-10-02", 1, hours=7.4),
+                                        _stop(3, "2027-10-03", 1, hours=6.0)],
+                "end": {"date": "2027-10-04", "drive_hours": 4}}
+        out = self.check(plan, [e])
+        self.assertEqual(out["stops"][0]["door_hours"], 7.6)
+        self.assertEqual(_levels(out["stops"][0]), [])                 # 7.6 h door to door: a normal day
+        f = out["stops"][1]["findings"][0]                            # 7.4 h driving = 8.6 h door to door
+        self.assertEqual(f["level"], "info")
+        self.assertIn("8.6 h door to door", f["text"])
+        self.assertEqual(out["end_door_hours"], 4.7)
 
     def test_long_day_never_first(self):
         e = {"id": 1, "name": "A", "season": {"year_round": True}}
@@ -492,6 +509,8 @@ class TestEditApi(unittest.TestCase):
         r = c.get("/plans/edit-plan")
         self.assertIn(b"Drive into this stop not recalculated yet", r.data)
         self.assertIn(b"Replaced Camp 1", r.data)
+        self.assertIn(b"8.5 h door to door or 6 h driving or 300 mi a day", r.data)   # the limits line
+        self.assertIn(b"~4.7 h door to door", r.data)                   # the stop still routed (4 h)
 
     def test_bad_campgrounds_are_refused(self):
         c = _client("admin")

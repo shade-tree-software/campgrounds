@@ -141,8 +141,24 @@ def _season_check(values, nights):
 # needed to reach an acceptable campground, never on the first day out of home,
 # the last day back, or a day that starts or ends at a family location. A
 # plan's own `constraints` override any of these.
-DEFAULT_LIMITS = {"max_drive_hours_per_day": 7.6,
-                  "long_day": {"max_drive_hours": 8.8, "one_in_days": 5}}
+# The daily limit is DOOR TO DOOR (AWH 2026-12-08: "8.5 and 10, and see how it
+# works"), stops included, since that is the day you live. A plan's legs carry
+# OSRM's car-profile `drive_hours`; `door_to_door_hours` turns them into the
+# day's expected length with a rule measured from EKKO's own GPS tracks
+# (201 travel days, 2022-2026): EKKO drives at ~0.89 of OSRM's time but stops
+# for more than that saves, and the stops grow with the day. Typical miss is
+# about 40 minutes either way. The old drive-hour keys still work when a plan
+# sets them (`max_drive_hours_per_day`, `long_day.max_drive_hours`).
+DOOR_TO_DOOR = {"base_h": 0.17, "per_osrm_h": 1.14}
+DEFAULT_LIMITS = {"max_total_hours_per_day": 8.5,
+                  "long_day": {"max_total_hours": 10, "one_in_days": 5}}
+
+
+def door_to_door_hours(drive_hours):
+    """A day's expected length, stops included, from OSRM's car drive hours."""
+    if not isinstance(drive_hours, (int, float)) or drive_hours <= 0:
+        return None
+    return round(DOOR_TO_DOOR["base_h"] + DOOR_TO_DOOR["per_osrm_h"] * drive_hours, 1)
 
 
 def _limits(plan):
@@ -154,29 +170,34 @@ def _limits(plan):
 def _leg_findings(legs, cons, family_legs=()):
     """{leg index: [findings]} for the driving days in order.
 
-    legs: [(miles, hours)] for every drive, first day out to the drive home.
+    legs: [(miles, hours)] for every drive, first day out to the drive home,
+    hours being OSRM's drive hours; each is also judged door to door
+    (`door_to_door_hours`) against the `*_total_hours` limits.
     A day over the normal limit is a LONG day: fine (an info line) when it is
     within the long-day limit, not the first or last drive, and no other long
     day falls within `one_in_days` driving days of it, and it neither starts
     nor ends at a family location (`family_legs`); otherwise a warning.
     """
-    max_mi, max_h = cons.get("max_miles_per_day"), cons.get("max_drive_hours_per_day")
     long = cons.get("long_day") or {}
+    every = long.get("one_in_days") or 5
     out, last_long = {}, None
     num = lambda v: isinstance(v, (int, float))
     for k, (mi, h) in enumerate(legs):
-        over = [(v, cap, u) for v, cap, u in ((mi, max_mi, "mi"), (h, max_h, "h"))
-                if num(v) and num(cap) and v > cap]
+        t = door_to_door_hours(h)
+        # (value, daily cap, long-day cap, unit) for each way a day is measured.
+        measures = ((mi, cons.get("max_miles_per_day"), long.get("max_miles"), "mi"),
+                    (h, cons.get("max_drive_hours_per_day"), long.get("max_drive_hours"), "h driving"),
+                    (t, cons.get("max_total_hours_per_day"), long.get("max_total_hours"), "h door to door"))
+        over = [(v, cap, u) for v, cap, _, u in measures if num(v) and num(cap) and v > cap]
         if not over:
             continue
-        fig = " / ".join(f"{v:g} {u}" for v, u in ((mi, "mi"), (h, "h")) if num(v))
+        fig = " / ".join(f"{v:g} {u}" for v, u in ((mi, "mi"), (h, "h driving"), (t, "h door to door"))
+                         if num(v))
         if not long:
             out[k] = [{"level": "warn", "text": f"Over the {cap:g} {u} daily limit ({v:g} {u})"}
                       for v, cap, u in over]
             continue
-        lmi, lh, every = long.get("max_miles"), long.get("max_drive_hours"), long.get("one_in_days") or 5
-        too_long = [(v, cap, u) for v, cap, u in ((mi, lmi, "mi"), (h, lh, "h"))
-                     if num(v) and num(cap) and v > cap]
+        too_long = [(v, cap, u) for v, _, cap, u in measures if num(v) and num(cap) and v > cap]
         if too_long:
             f = {"level": "warn", "text": "Over even the long-day limit (" + ", ".join(
                 f"{cap:g} {u}" for _, cap, u in too_long) + f"): {fig}"}
@@ -228,6 +249,7 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
             nights = 1
         stop["nights"] = nights
         stop["via_points"] = _via_points(stop.get("via"))
+        stop["door_hours"] = door_to_door_hours(stop.get("drive_hours"))
         night_dates = [arrive + timedelta(days=i) for i in range(nights)] if arrive else []
         stop["night_dates"] = [d.isoformat() for d in night_dates]
         if night_dates:
@@ -338,6 +360,7 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
     end_date = _parse_date(end.get("date"))
     return {"stops": stops_out, "end_findings": end_findings, "limits": cons,
             "end_via_points": _via_points(end.get("via")),
+            "end_door_hours": door_to_door_hours(end.get("drive_hours")),
             "end_label": day_label(end_date) if end_date else None,
             "summary": {**counts, "nights": sum(s["nights"] for s in stops_out),
                         "miles": round(miles),
