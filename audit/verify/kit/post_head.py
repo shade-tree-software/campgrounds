@@ -12,7 +12,12 @@ def elev(lat,lng):
     for u,f in ((f'https://api.open-meteo.com/v1/elevation?latitude={lat}&longitude={lng}',lambda j:j['elevation'][0]),
                 (f'https://api.opentopodata.org/v1/ned10m?locations={lat},{lng}',lambda j:round(j['results'][0]['elevation'],1))):
         for t in range(2):
-            try: return f(json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=20)))
+            try:
+                e=f(json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=20)))
+                # Open-Meteo's ~90 m grid reads the ocean (0) at beach-backed pins
+                # (Beachside 10651, 2026-12-08): fall through to NED 10 m.
+                if e is not None and e > 0: return e
+                print('elev', e, 'from', u[:40], '- trying next source'); break
             except Exception as ex: print('elev retry',u[:40],ex)
     raise SystemExit('no elevation')
 def pin(i,old,lat,lng):
