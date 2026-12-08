@@ -43,9 +43,17 @@ object Ranker {
         return if (min < 60) "~$min min" else "~${min / 60} h ${min % 60} min"
     }
 
-    private fun entry(p: Place, distM: Double, etaS: Double, extra: String?, tonight: Boolean): Entry {
+    /**
+     * `toward` (all-directions list only) is the bearing from the car to the stop.
+     * Its arrow leads the distance, "↙ 1.2 mi SW", so it reads as "that way, this
+     * far" and can't be mistaken for the "NB side" carriageway label further on.
+     */
+    private fun entry(p: Place, distM: Double, etaS: Double, extra: String?, tonight: Boolean,
+                      toward: Double? = null): Entry {
         val title = (if (p.camp) (if (tonight) "Tonight: " else "Camp: ") else "") + p.name
-        val bits = listOfNotNull(miles(distM), minutes(etaS), extra, sideLabel(p), p.detail.ifBlank { null })
+        val dist = toward?.let { Geo.compass(it).split(' ').let { (arrow, point) -> "$arrow ${miles(distM)} $point" } }
+            ?: miles(distM)
+        val bits = listOfNotNull(dist, minutes(etaS), extra, sideLabel(p), p.detail.ifBlank { null })
         return Entry(title, bits.joinToString(" · "), p)
     }
 
@@ -117,7 +125,7 @@ object Ranker {
 
     private fun allRank(snap: Snapshot, lat: Double, lng: Double, rows: Int, roadsideRows: Int, leg: Leg?): Result {
         fun e(p: Place, d: Double, tonight: Boolean) = entry(p, d * ROAD_FACTOR, d * ROAD_FACTOR / ROAD_SPEED,
-            Geo.compass(Geo.bearing(lat, lng, p.lat, p.lng)), tonight)
+            null, tonight, toward = Geo.bearing(lat, lng, p.lat, p.lng))
         val road = snap.roadside.map { it to Geo.meters(lat, lng, it.lat, it.lng) }
             .filter { it.second >= 300 }.sortedBy { it.second }.take(roadsideRows).map { e(it.first, it.second, false) }
         val maxCampM = CAMP_HORIZON_S * ROAD_SPEED / ROAD_FACTOR

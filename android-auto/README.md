@@ -31,7 +31,9 @@ hidden; the label tells you which side it's on.
 2. **No plan, or off the plan's line:** the direction of the last ~1.5 km driven at road speed
    (over ~20 mph). It survives stops, so a gas station or parking lot doesn't scramble it, and
    expires after 20 minutes without road-speed driving. Stops within 50° of that direction count.
-3. **No recent road-speed travel:** the nearest stops in every direction, each with an arrow.
+3. **No recent road-speed travel:** the nearest stops in every direction. The arrow leads the
+   distance ("↙ 1.2 mi SW") and points from you to the stop; it says nothing about which side of
+   the road the stop serves (that's the "NB side" label).
 
 **Reverse** on the car screen flips "ahead" (for when you've turned around). **Refresh** re-downloads.
 
