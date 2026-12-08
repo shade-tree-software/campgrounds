@@ -477,8 +477,14 @@ class TestEditApi(unittest.TestCase):
         self.assertEqual(c.put("/api/plans/edit-plan/stops/9/booking", json={"reserved": True}).status_code, 400)
         self.assertEqual(c.put("/api/plans/edit-plan/stops/0/booking",
                                json={"reserved": False, "version": "1"}).status_code, 409)
+        # Both maps mark the reserved night: the plan page's markers and the
+        # plan overlay on the campground map.
+        self.assertIn(b"const RESERVED =", page)
+        overlay = A._plan_map_overlay("edit-plan")
+        self.assertEqual([s["reserved"] for s in overlay["stops"]], [True, False])
         self.assertEqual(c.post("/api/plans/edit-plan/undo", json={}).status_code, 200)
         self.assertNotIn("reserved", self.load()["stops"][0])
+        self.assertEqual([s["reserved"] for s in A._plan_map_overlay("edit-plan")["stops"]], [False, False])
 
     def test_page_shows_the_flag_and_the_replaced_name(self):
         c = _client("admin")

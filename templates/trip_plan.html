@@ -240,6 +240,8 @@ const STOPS = {{ stops | map(attribute='location') | list | tojson }}.map((loc, 
   return Number.isFinite(lat) && Number.isFinite(lng) ? [lat, lng] : null;
 });
 const DAYS = {{ stops | map(attribute='day') | list | tojson }};
+const RESERVED = {{ stops | map(attribute='reserved', default=False) | list | tojson }}
+  .map((r, i) => !!r && {{ stops | map(attribute='bookable') | list | tojson }}[i]);
 const DATES = {{ stops | map(attribute='date') | list | tojson }};
 const NIGHTS = {{ stops | map(attribute='nights') | list | tojson }};
 function planDateLabel(iso, nights) {
@@ -291,7 +293,9 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     const ring = LEVELS[i] === 'warn' ? '#c9a84c' : '#fff';
     const icon = L.divIcon({
       className: '',
-      html: `<div style="width:24px;height:24px;border-radius:50%;background:${bg};color:#fff;font:700 11px/20px system-ui,sans-serif;text-align:center;border:2px solid ${ring};box-shadow:0 1px 4px rgba(0,0,0,.4);">${DAYS[i]}</div>`,
+      // A reserved night wears a green check on its corner (AWH 2026-12-07).
+      html: `<div style="position:relative;width:24px;height:24px;border-radius:50%;background:${bg};color:#fff;font:700 11px/20px system-ui,sans-serif;text-align:center;border:2px solid ${ring};box-shadow:0 1px 4px rgba(0,0,0,.4);">${DAYS[i]}`
+        + (RESERVED[i] ? `<span style="position:absolute;right:-6px;top:-6px;width:14px;height:14px;border-radius:50%;background:#1d8a3e;border:1.5px solid #fff;box-sizing:border-box;color:#fff;font:700 9px/11px system-ui,sans-serif;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.4);">✓</span>` : '') + `</div>`,
       iconSize: [24, 24], iconAnchor: [12, 12],
     });
     const card = document.getElementById('stop-' + i);
@@ -303,7 +307,7 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
       .bindTooltip(label, { permanent: true, direction: 'right', offset: [12, 0], className: 'plan-date-label' })
       .addTo(map);
     L.marker(pt, { icon, zIndexOffset: 800 }).addTo(map)
-      .bindTooltip(`Day ${DAYS[i]}: ${name.replace(/[<>&]/g, '')}`)
+      .bindTooltip(`Day ${DAYS[i]}: ${name.replace(/[<>&]/g, '')}${RESERVED[i] ? ' · Reserved' : ''}`)
       .on('click', () => {
         if (!card) return;
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });

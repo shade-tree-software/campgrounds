@@ -5250,7 +5250,8 @@ def _plan_map_overlay(slug):
                       "id": live.get("id"), "nights": s.get("nights"),
                       "date": s.get("date"), "location": pt[0],
                       "via": s.get("via_points") or [],
-                      "problem": any(f["level"] == "problem" for f in s["findings"])})
+                      "problem": any(f["level"] == "problem" for f in s["findings"]),
+                      "reserved": bool(s.get("reserved") and s.get("bookable"))})
     anchor = trip_plans._via_points([plan.get("route_anchor")])
     try:
         mtime = os.path.getmtime(os.path.join(TRIP_PLANS_DIR, slug + ".json"))
