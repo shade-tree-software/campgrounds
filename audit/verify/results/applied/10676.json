@@ -1,0 +1,52 @@
+{
+ "id": 10676,
+ "checked": "2026-12-08",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/267555 (ELK LAKE CAMPGROUND, plain curl 2026-12-08; is_deactivated False): 'Elk Lake Campground can accommodate RV, trailer or tent-campers, however, electric hookups are not available ... The campground has drinking water and vault toilets available. This campground also features a boat ramp'; 'located on the north end of Elk Lake along the Cascade Lakes National Scenic Byway'; amenities 'Drinking Water (Hand Pump)', 'Vault Toilet', 'Boat Ramp', 'Day Use Area'; rules maxConsecutiveStay 14, maxStay 28 nights each year, min weekend/holiday stay 0; notice 'One RV with tow vehicle per single site ... Extra vehicle will be charged a per night fee and collected at the campground'; facility_phone 541-323-1746",
+  "https://www.recreation.gov/api/camps/campgrounds/267555/rates (2026-12-08): Peak Season 2026-05-29 to 2026-09-26 and 2027-05-28 to 2027-09-25, STANDARD NONELECTRIC $28 a night (the same $28 back to 2019)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A267555 (2026-12-08): 19 sites, all STANDARD NONELECTRIC permitting RV/Trailer/Tent; 16 reservable (001-004, 008-011 in Loop 1; 014-022 in Loop 2) and 3 first-come (005 40 ft, 006 30 ft, 007 30 ft); Max Vehicle Length 22-40 ft (only 011 is 22 ft); per-site coordinates",
+  "https://www.fs.usda.gov/r06/deschutes/recreation/elk-lake-campground (plain curl 2026-12-08, last updated 2026-09-28, off-season 'Site Closed' banner): 'Elk Lake Campground is an older style small hill side campground. It is on the north end of Elk Lake'; 'There is a boat launch area within this campground. Parking is extremely limited'; 'Swimming areas are closed to animals'; 'Tentative Opening: May 29, 2026 - September 27, 2026 ... This campground will be closing at noon on September 27, 2026'; 'Maximum site spur length is 36 feet'; 'The water system will be turned on in the month of May ... and will be turned off no later than September 30'; 'Single Campsite Rate: $25/night / One vehicle included with reservation - Each Additional Vehicle: $10.00'; Bend-Fort Rock RD (541) 383-5300; the linked campground map (fseprd684014.pdf) returns 404",
+  "Esri World_Imagery exports 2026-12-08 (400 m and 240 m squares) with the rec.gov site points: the loops sit on a pine hillside above the lake's north shore; site 010 is ~40 m from the waterline down an open sand slope where kayaks lie on the shore (the campground's beach / launch area); 011 ~44 m with trees between; 009 ~75 m; 017-019 ~60-70 m from the north-east cove through trees and the boat-launch area; the others 90 m+. Site centroid 43.97913,-121.80863, ~130 m from the stored pin (on the byway edge)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 28, "currency": "USD", "checked": "2027", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "note": "$28 a night on recreation.gov (2026 and 2027 seasons); the Forest Service page still posts $25. One vehicle included; each additional vehicle $10 a night, paid at the campground."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267555/rates (2027 Peak Season, read 2026-12-08); extra vehicle from https://www.fs.usda.gov/r06/deschutes/recreation/elk-lake-campground",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "url": "https://www.recreation.gov/camping/campgrounds/267555", "fcfs": "some_sites", "max_stay_nights": 14, "note": "16 sites are reservable on recreation.gov in season; sites 005, 006 and 007 are first-come. Stays are limited to 14 consecutive nights and 28 nights a year."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267555 (maxConsecutiveStay 14, maxStay 28) + /api/search/campsites (005-007 reservable False), read 2026-12-08",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267555 ('electric hookups are not available'; every site STANDARD NONELECTRIC), read 2026-12-08",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 19, "max_rig_ft": 40},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A267555 (19 sites; Max Vehicle Length up to 40 ft at site 005), read 2026-12-08; the FS page says 'Maximum site spur length is 36 feet'",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true, "note": "Hand-pump drinking water from May until September 30 at the latest."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267555 ('drinking water and vault toilets'; 'Drinking Water (Hand Pump)') and the FS page's water-system notice, read 2026-12-08",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "05-29", "closes": "09-27"},
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/elk-lake-campground ('Tentative Opening: May 29, 2026 - September 27, 2026'), read 2026-12-08; recreation.gov's 2027 peak season runs May 28-September 25",
+   "method": "manual"
+  }
+ },
+ "note": "Older, small hillside campground in pine on the north end of Elk Lake off the Cascade Lakes Scenic Byway, with views of South Sister and Mt. Bachelor. Boat launch in the campground (parking very limited); the Elk-Devils trail starts nearby. Most spurs are 24-36 ft; site 005 takes 40 ft. --Claude",
+ "summary": "recreation.gov 267555 (facility, rates, 19-site catalog) + FS page: fees $25 -> $28 (+$10 extra vehicle); sites 26 -> 19 (16 reservable, 005-007 first-come), max 40 ft; no hookups, vault toilets, seasonal hand-pump water; season May 29-Sep 27 (2026); 14/28-night limits. Phone 541-383-4000 -> 541-323-1746 (rec.gov). Lakefront -> lakeview (only site 010 within ~40 m of the water). Pin ~130 m, fine.",
+ "flags": [
+  "WATERFRONT DOWNGRADE lakefront -> lakeview: plotting the 19 rec.gov site points on imagery, only site 010 (reservable, 24 ft) is ~40 m from the waterline over an open sand slope - and that sand is the campground's used beach/launch area (kayaks on it; FS mentions swimming areas); 011 is ~44 m with trees between; 009 ~75 m; 017-019 ~60-70 m through trees and the launch area; the rest 90 m+. One close site is not 'a few', so the value goes down; site 010 stays a lakefront lead. The stored evidence ('RV sites ~30-40m from shore with open sandy beach apron' at 43.9787,-121.8078) described that beach corner. Replacement evidence text: 'rec.gov 267555 site points + Esri 2026-12-08: hillside loops above the north shore; only site 010 ~40 m from the water across the campground's beach/launch sand, 011 ~44 m through trees, others 60 m+ through pines -> lakeview (010 a lakefront lead)'.",
+  "PHONE: stored 541-383-4000 -> 541-323-1746 (recreation.gov facility phone, the concession). The FS page gives the Bend-Fort Rock Ranger District as (541) 383-5300.",
+  "FEES CONFLICT: recreation.gov $28 (2026 and 2027) vs the FS page's $25; rec.gov written.",
+  "SITES: stored count 26 (note prose) -> 19 per the rec.gov catalog; max length 40 ft (site 005, first-come) vs the FS page's 'Maximum site spur length is 36 feet'. Site 011 is listed at 22 ft (a 23-ft rig is over it); 18 of 19 sites take 24 ft+.",
+  "WEBSITE: the FS page's campground-map link (http://www.fs.usda.gov/Internet/FSE_DOCUMENTS/fseprd684014.pdf) is dead (404) - nothing to change in the entry."
+ ]
+}

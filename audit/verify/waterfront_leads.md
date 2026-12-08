@@ -1981,3 +1981,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10652 Cottonwood Canyon SP (p3-925): from the real loop (repinned ~790 m) the south-east spurs are ~50 m from the John Day across a trail and riparian band, sites unnumbered - riverfront lead (kept riverview).
 - 10653 Deschutes River SRA (p3-925): west pads ~30-35 m behind a poplar row; south-west corner A7/A9/A11 may be open grass at ~25-35 m - riverfront lead (kept riverview).
 - 11103 Crane Prairie Resort (p3-925): RV loops under canopy - lakeview lead (kept not waterfront).
+- 10676 Elk Lake (p3-926, now lakeview): site 010 ~40 m across used beach/launch sand - lakefront lead for that one site.
+- 10607 Detroit Lake SRA (p3-926): OPRD's map puts loops B, D, F, G, H on the shore but canopy hides the pads - lakeview lead.
+- 10616 Fort Stevens SP (p3-926): westernmost loops ~1-1.3 km from the beach by park trail (Loop H trail to the Peter Iredale), no highway/town/rail between - coastal inland lead, not measured from named sites.
+- 11024 Dufur City Park (p3-926): possibly creekside on Fifteenmile Creek; sites not located under trees.
