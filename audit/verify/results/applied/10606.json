@@ -1,0 +1,46 @@
+{
+ "id": 10606,
+ "checked": "2026-12-08",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=24 (plain curl 2026-12-08): 'The park offers two seasonal campgrounds. Deschutes River Campground is located in the canyon down the road from two swimming and boating areas along the Lower Deschutes River arm of Lake Billy Chinook. High above the canyon near the park entrance is the Crooked River Campground'; 'Deschutes River Campground (A, B, C Loops) / Open seasonally (May 9 through mid-Sep) / A and C Loop: 87 full hookup sites / B Loop: 93 tent sites with water nearby / Flush toilets and hot showers'; 'RV dump station (E Loop)'; '$10 fee to use the dump station ... Registered state park camping guests only need to pay once per stay'; general advisory 'Effective Sep 28, 2026 Seasonal closures are in effect: Group camp / Deschutes campground ...'; Tam-a-Lau Trail 'six miles round trip from the campground'; 'Call for park info: 541-546-3412'",
+  "https://oregonstateparks.reserveamerica.com/camping/cove-palisades-state-park/r/campsiteDetails.do?siteId=6587&contractCode=OR&parkId=402446&arvdate=05/25/2027&lengthOfStay=1 (site A23, plain curl 2026-12-08): 25 May-7 June 2027 every night '$60' resident / '$75' non-resident; 'Electricity Hookup: 50 / Water Hookup: Y / Sewer Hookup: Y / Driveway Surface: Paved / Driveway Entry: Back-In / Driveway Length: 48 / Max Vehicle Length: 40'; the same site's 27 April-10 May 2027 calendar shows every night 'X' (not available)",
+  "audit/state_park_fees/or_sites_2026-10-12.json (parkId 402446, read 2026-10-12): A Loop STANDARD - FULL 42 + ADA 1 + host 3, C Loop STANDARD - FULL 39 + host 2 (87 with hosts); A/C driveways 27-50 ft, 11 C-loop pull-throughs; B Loop TENT SITE 90 + ADA 1; every site 'Near Water - no'; or_booking_rates_2026-10-12.jsonl: June 2027 A23 / C22 / A44 full hookup $60 (50 A), B48 tent $33",
+  "Esri World_Imagery export 2026-12-08 (1.2 km square): the A/C loops sit among juniper on the canyon floor at the stored pin 44.5388,-121.2776, with the B loop ~300 m south-west; the Lower Deschutes arm of Lake Billy Chinook is ~450 m west beyond the park road and open slope; a dry basalt gorge lies east"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 60, "nightly_high": 60, "currency": "USD", "checked": "2027", "note": "Oregon residents: full-hookup sites $60 a night, every night from late May through June 2027. B-loop tent sites ($33) are for tents."},
+   "source": "https://oregonstateparks.reserveamerica.com/camping/cove-palisades-state-park/r/campsiteDetails.do?siteId=6587&contractCode=OR&parkId=402446 (25 May-7 June 2027 calendar, read 2026-12-08) and audit/state_park_fees/or_booking_rates_2026-10-12.jsonl (A/C loop June 2027 quotes, read 2026-10-12)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=24 ('A and C Loop: 87 full hookup sites') and ReserveAmerica site A23 ('Electricity Hookup: 50 / Water Hookup: Y / Sewer Hookup: Y'), read 2026-12-08",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 87, "max_rig_ft": 50, "pull_through": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=24 ('A and C Loop: 87 full hookup sites'; B-loop tent sites not counted) and audit/state_park_fees/or_sites_2026-10-12.json (A/C driveways 27-50 ft, 11 C-loop pull-throughs), read 2026-12-08 / 2026-10-12",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=24 ('Flush toilets and hot showers'), read 2026-12-08",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-09", "closes": "09-15", "note": "OPRD: 'Open seasonally (May 9 through mid-Sep)'; the close is approximate. The 2026 seasonal-closure notice took effect Sep 28."},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=24 ('Deschutes River Campground (A, B, C Loops) Open seasonally (May 9 through mid-Sep)'; advisory 'Effective Sep 28, 2026 Seasonal closures are in effect: ... Deschutes campground'), read 2026-12-08",
+   "method": "manual"
+  }
+ },
+ "note": "The canyon-floor campground of The Cove Palisades State Park, among juniper below basalt rims a short drive from two swimming and boating areas on the Lower Deschutes arm of Lake Billy Chinook; the Tam-a-Lau Trail climbs from the campground to the plateau. The B Loop holds the tent sites. The park's RV dump station is at the Crooked River Campground (E Loop) near the entrance ($10, once per stay for campers). --Claude",
+ "summary": "OPRD page + RA (live May 2027 calendar, 2026-10-12 cache) + Esri: fees $57 -> $60 (the stored $57 was the Crooked River E-loop W/E rate; A/C full hookups are $60 every night); 87 full-hookup sites, 50 A, driveways to 50 ft, pull-throughs; flush toilets and showers; season -> May 9 to mid-September (OPRD). Not waterfront confirmed (lake arm ~450 m west). Pin, phone, websites fine.",
+ "flags": [
+  "FEES: nightly 57 -> 60. The stored $57 came from E-loop quotes (E Loop is the Crooked River Campground, 10605). The A and C loops are full hookup, $60 resident every night late May-June 2027; RA shows $38 weekday / $57 weekend rates in late April but every night then is unavailable (campground opens May 9).",
+  "SEASON: derived 05-01/09-15 approx -> opens 05-09, closes 09-15 (OPRD 'May 9 through mid-Sep'; close approximate; the Sep 28, 2026 notice closed the campground for winter). RA's site page says 'Open year round' for the park record - OPRD's statement about this campground wins.",
+  "WATERFRONT not waterfront confirmed: on Esri the A/C loops sit on the canyon floor ~450 m east of the Lower Deschutes arm of Lake Billy Chinook beyond the park road; every RA site 'Near Water - no'. The stored evidence calls the loops 'on desert plateau' - they are in the canyon (OPRD), but the no-water conclusion holds. Replacement evidence text: 'Esri 2026-12-08 + OPRD: A/C loops on the canyon floor at 44.5388,-121.2776, ~450 m from the Lower Deschutes arm beyond the park road; RA Near Water - no -> not waterfront'.",
+  "FACILITIES: the dump station is at the Crooked River Campground's E Loop (10605), 1.7 km away - dump left unset here and named in the note.",
+  "NOTE rewritten: counts, hookups, rig length, season and booking moved to fields; setting, trail, tent loop and dump location kept."
+ ]
+}

@@ -1977,3 +1977,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10599 Alfred A. Loeb SP (p3-923): OPRD "Several campsites ... face the scenic river" but RA tags every site Near Water - no - riverview lead.
 - 10636 Cape Blanco SP (p3-924): the park's own "To Beach" trails run ~300-400 m from the loop to the beach, no view from the sites - coastal inland lead (kept not waterfront; OPRD closed southern beach access for ocean debris since 2026-11-17).
 - 10948 Chickahominy Reservoir (p3-924): lakefront kept but borderline on distance - western-loop spurs 50-60 m from the water line over open sagebrush (43.54663,-119.61457 / 43.54731,-119.61346); no published full-pool elevation.
+- 10735 Crescent Lake CG (p3-925, now lakeview): sites 040/042 ~45 m from the 4,847-ft full pool over open sand - lakefront lead if the sand isn't day-use beach.
+- 10652 Cottonwood Canyon SP (p3-925): from the real loop (repinned ~790 m) the south-east spurs are ~50 m from the John Day across a trail and riparian band, sites unnumbered - riverfront lead (kept riverview).
+- 10653 Deschutes River SRA (p3-925): west pads ~30-35 m behind a poplar row; south-west corner A7/A9/A11 may be open grass at ~25-35 m - riverfront lead (kept riverview).
+- 11103 Crane Prairie Resort (p3-925): RV loops under canopy - lakeview lead (kept not waterfront).
