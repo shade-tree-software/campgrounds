@@ -186,10 +186,11 @@ def _leg_findings(legs, cons, family_legs=()):
     hours being OSRM's car hours. A day is judged by EKKO's time at the wheel
     (`wheel_hours`) against the `*_drive_hours` limits and door to door
     (`door_to_door_hours`) against the `*_total_hours` ones.
-    A day over the normal limit is a LONG day: fine (an info line) when it is
-    within the long-day limit, not the first or last drive, and no other long
-    day falls within `one_in_days` driving days of it, and it neither starts
-    nor ends at a family location (`family_legs`); otherwise a warning.
+    A day over the normal limit is a LONG day, allowed when it is within the
+    long-day limit, not the first or last drive, and no other long day falls
+    within `one_in_days` driving days of it, and it neither starts nor ends at a
+    family location (`family_legs`). Every finding here is "info": the page
+    reports the limits, it doesn't enforce them (AWH 2026-12-08).
     """
     long = cons.get("long_day") or {}
     every = long.get("one_in_days") or 5
@@ -206,24 +207,29 @@ def _leg_findings(legs, cons, family_legs=()):
             continue
         fig = " / ".join(f"{v:g} {u}" for v, u in ((mi, "mi"), (h, "h driving"), (t, "h door to door"))
                          if num(v))
+        # Informational on the page (AWH 2026-12-08): a day past the limits is
+        # a choice the family may make once the plan is theirs, so it is noted,
+        # never counted as something to fix. When Claude DRAFTS a plan the same
+        # limits are strict (docs/pages.md, "Trip plans").
         if not long:
-            out[k] = [{"level": "warn", "text": f"Over the {cap:g} {u} daily limit ({v:g} {u})"}
+            out[k] = [{"level": "info", "text": f"Longer than the usual {cap:g} {u} a day ({v:g} {u})"}
                       for v, cap, u in over]
             continue
         too_long = [(v, cap, u) for v, _, cap, u in measures if num(v) and num(cap) and v > cap]
         if too_long:
-            f = {"level": "warn", "text": "Over even the long-day limit (" + ", ".join(
-                f"{cap:g} {u}" for _, cap, u in too_long) + f"): {fig}"}
+            text = "Longer than even a long day (" + ", ".join(
+                f"{cap:g} {u}" for _, cap, u in too_long) + f"): {fig}"
         elif k == 0:
-            f = {"level": "warn", "text": f"Long day ({fig}) on the first day out of home: not allowed"}
+            text = f"A long day ({fig}) on the first day out, which plans usually avoid"
         elif k == len(legs) - 1:
-            f = {"level": "warn", "text": f"Long day ({fig}) on the drive home: not allowed"}
+            text = f"A long day ({fig}) on the drive home, which plans usually avoid"
         elif k in family_legs:
-            f = {"level": "warn", "text": f"Long day ({fig}) to or from a family visit: not allowed"}
+            text = f"A long day ({fig}) to or from a family visit, which plans usually avoid"
         elif last_long is not None and k - last_long < every:
-            f = {"level": "warn", "text": f"Long day ({fig}) within {every} driving days of another"}
+            text = f"A second long day ({fig}) within {every} driving days"
         else:
-            f = {"level": "info", "text": f"Long day ({fig}): the one allowed in {every} driving days"}
+            text = f"A long day ({fig}), the one allowed in {every} driving days"
+        f = {"level": "info", "text": text}
         last_long = k
         out[k] = [f]
     return out

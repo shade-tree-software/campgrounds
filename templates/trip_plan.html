@@ -58,7 +58,7 @@
   .day-name a:hover { text-decoration: underline; }
   .day-state { color: var(--gray); font-size: .85rem; }
   .day-leg { font-size: .85rem; color: #333; margin-top: .25rem; }
-  .day-leg .over { color: #7a5a00; font-weight: 700; }
+  .day-leg .over { color: #7a5a00; }
   .day-facts { display: flex; flex-wrap: wrap; gap: .3rem .5rem; margin-top: .35rem; font-size: .8rem; }
   .fact { background: #f1f3f6; border-radius: 4px; padding: .05rem .4rem; color: #333; }
   .fact.yes { background: #e4f3e8; color: #1d6b34; }
@@ -141,7 +141,7 @@
   {% set c = limits %}
   <div class="plan-brief">
     {% if plan.shape %}<h3>Route</h3><p>{{ plan.shape }}</p>{% endif %}
-    {% if c %}<h3>Limits</h3>
+    {% if c %}<h3>Limits the plan was drafted to</h3>
     {% set lim = [] %}
     {% if c.max_total_hours_per_day %}{% set _ = lim.append(c.max_total_hours_per_day ~ ' h door to door') %}{% endif %}
     {% if c.max_drive_hours_per_day %}{% set _ = lim.append(c.max_drive_hours_per_day ~ ' h driving') %}{% endif %}
@@ -184,7 +184,7 @@
       </div>
       {% set c = limits %}
       <div class="day-leg">
-        {% if s.miles is not none %}<span{% if c.max_miles_per_day and s.miles > c.max_miles_per_day and 'warn' in levels %} class="over"{% endif %}>{{ fmt_num(s.miles) }} mi</span>{% endif %}{% if s.wheel_hours %} · <span{% if c.max_drive_hours_per_day and s.wheel_hours > c.max_drive_hours_per_day and 'warn' in levels %} class="over"{% endif %}>~{{ fmt_num(s.wheel_hours) }} h driving</span>{% endif %}{% if s.door_hours %} · <span{% if c.max_total_hours_per_day and s.door_hours > c.max_total_hours_per_day and 'warn' in levels %} class="over"{% endif %}>~{{ fmt_num(s.door_hours) }} h door to door</span>{% endif %}{% if s.route %} · {{ s.route }}{% endif %}
+        {% if s.miles is not none %}<span{% if c.max_miles_per_day and s.miles > c.max_miles_per_day %} class="over"{% endif %}>{{ fmt_num(s.miles) }} mi</span>{% endif %}{% if s.wheel_hours %} · <span{% if c.max_drive_hours_per_day and s.wheel_hours > c.max_drive_hours_per_day %} class="over"{% endif %}>~{{ fmt_num(s.wheel_hours) }} h driving</span>{% endif %}{% if s.door_hours %} · <span{% if c.max_total_hours_per_day and s.door_hours > c.max_total_hours_per_day %} class="over"{% endif %}>~{{ fmt_num(s.door_hours) }} h door to door</span>{% endif %}{% if s.route %} · {{ s.route }}{% endif %}
       </div>
       <div class="day-facts">
         {% for key, label in (('dump', 'Dump'), ('potable_water', 'Water')) %}

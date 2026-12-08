@@ -92,10 +92,12 @@ class TestChecks(unittest.TestCase):
         self.assertEqual(_levels(out["stops"][0]), [])
         self.assertEqual(out["stops"][0]["wheel_hours"], 5.8)
         out = self.check(_plan(_stop(1, "2027-10-01", 1, miles=310, hours=7.0)), [e])
-        texts = [t for _, t in _levels(out["stops"][0])]
-        self.assertEqual(len(texts), 2)
-        self.assertTrue(all("daily limit" in t for t in texts))
-        self.assertIn("(6.2 h driving)", texts[1])
+        found = _levels(out["stops"][0])
+        self.assertEqual(len(found), 2)
+        # Informational only (AWH 2026-12-08): noted, never "to check".
+        self.assertTrue(all(lv == "info" and t.startswith("Longer than the usual") for lv, t in found))
+        self.assertIn("(6.2 h driving)", found[1][1])
+        self.assertEqual(out["summary"]["warn"], 0)
 
     def test_long_days(self):
         e = {"id": 1, "name": "A", "season": {"year_round": True}}
@@ -105,15 +107,17 @@ class TestChecks(unittest.TestCase):
         out = self.check(plan, [e])
         f = [[(x["level"], x["text"]) for x in s["findings"]] for s in out["stops"]]
         self.assertEqual(f[0], [])                                   # no mileage cap: 600 mi in 6 h is fine
-        self.assertEqual(f[1][0][0], "info")                         # first long day: allowed
-        self.assertEqual(f[4][0][0], "warn")                         # 3 driving days later: too soon
+        # Every limit finding is informational on the page (AWH 2026-12-08);
+        # the wording carries which rule a day departs from.
+        self.assertIn("the one allowed in 5 driving days", f[1][0][1])  # first long day: allowed
+        self.assertIn("second long day", f[4][0][1])                  # 3 driving days later: too soon
         self.assertIn("within 5 driving days", f[4][0][1])
-        self.assertEqual(f[9][0][0], "info")                         # 5 driving days after the last one
-        self.assertEqual(f[10][0][0], "warn")                        # 9 h driving = 10.4 h door to door, over even 10
-        self.assertIn("long-day limit", f[10][0][1])
-        self.assertEqual(out["end_findings"][0]["level"], "warn")
-        self.assertIn("drive home", out["end_findings"][0]["text"])  # never on the last day
-        self.assertEqual(out["summary"]["warn"], 3)
+        self.assertIn("the one allowed", f[9][0][1])                  # 5 driving days after the last one
+        self.assertIn("Longer than even a long day", f[10][0][1])     # 9 h driving = 10.4 h door to door
+        self.assertIn("drive home", out["end_findings"][0]["text"])   # usually not on the last day
+        self.assertTrue(all(x[0] == "info" for day in f for x in day))
+        self.assertEqual(out["end_findings"][0]["level"], "info")
+        self.assertEqual(out["summary"]["warn"], 0)
 
     def test_limits_are_door_to_door(self):
         """AWH 2026-12-08: 8.5 h door to door, a long day 10 h, stops included."""
@@ -137,7 +141,7 @@ class TestChecks(unittest.TestCase):
         plan = {"title": "T", "stops": [_stop(1, "2027-10-01", 1, miles=400, hours=8.0)],
                 "end": {"date": "2027-10-02", "miles": 100, "drive_hours": 2}}
         out = self.check(plan, [e])
-        self.assertIn("first day out of home", out["stops"][0]["findings"][0]["text"])
+        self.assertIn("on the first day out", out["stops"][0]["findings"][0]["text"])
 
     def test_long_day_never_to_or_from_family(self):
         cg = {"id": 1, "name": "A", "season": {"year_round": True}}
