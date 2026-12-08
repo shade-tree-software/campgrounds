@@ -16,8 +16,10 @@ def elev(lat,lng):
                 e=f(json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=20)))
                 # Open-Meteo's ~90 m grid reads the ocean (0) at beach-backed pins
                 # (Beachside 10651, 2026-12-08): fall through to NED 10 m.
-                if e is not None and e > 0: return e
-                print('elev', e, 'from', u[:40], '- trying next source'); break
+                # Only Open-Meteo is second-guessed: NED's answer stands, so a real
+                # below-sea-level site (Death Valley, -58 m) still gets its value.
+                if 'open-meteo' not in u or (e is not None and e > 0): return e
+                print('elev', e, 'from Open-Meteo - trying NED'); break
             except Exception as ex: print('elev retry',u[:40],ex)
     raise SystemExit('no elevation')
 def pin(i,old,lat,lng):
