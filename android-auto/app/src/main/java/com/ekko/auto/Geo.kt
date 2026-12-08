@@ -60,21 +60,32 @@ class Route(val pts: List<DoubleArray>, val cumM: DoubleArray, val cumS: DoubleA
 
     val totalS: Double get() = cumS.last()
 
-    /** Nearest point on the line, in a local flat frame around the query point. */
-    fun project(lat: Double, lng: Double): Proj {
+    /**
+     * Nearest point on the line, in a local flat frame around the query point.
+     * With the car's `heading`, a stretch running the other way counts as 500 m
+     * further off: an outing that goes out and back on one road (AWH 2026-12-08)
+     * is then matched to the way the car is actually going. Ties keep the first
+     * stretch, so at a loop's campground the loop starts at its beginning.
+     */
+    fun project(lat: Double, lng: Double, heading: Double? = null): Proj {
         val kx = 111320.0 * cos(Math.toRadians(lat)); val ky = 110540.0
-        var best = Double.MAX_VALUE; var bi = 1; var bt = 0.0
+        var best = Double.MAX_VALUE; var bestD = 0.0; var bi = 1; var bt = 0.0
         for (i in 1 until pts.size) {
             val ax = (pts[i - 1][1] - lng) * kx; val ay = (pts[i - 1][0] - lat) * ky
             val bx = (pts[i][1] - lng) * kx; val by = (pts[i][0] - lat) * ky
             val dx = bx - ax; val dy = by - ay; val l2 = dx * dx + dy * dy
             val t = if (l2 > 0) max(0.0, min(1.0, -(ax * dx + ay * dy) / l2)) else 0.0
             val d = hypot(ax + t * dx, ay + t * dy)
-            if (d < best) { best = d; bi = i; bt = t }
+            var score = d
+            if (heading != null && l2 > 0 && d < best) {
+                val segBearing = (Math.toDegrees(atan2(dx, dy)) + 360) % 360
+                if (Geo.angleDiff(segBearing, heading) > 90) score += 500.0
+            }
+            if (score < best) { best = score; bestD = d; bi = i; bt = t }
         }
         val m = cumM[bi - 1] + bt * (cumM[bi] - cumM[bi - 1])
         val s = cumS[bi - 1] + bt * (cumS[bi] - cumS[bi - 1])
-        return Proj(best, m, s)
+        return Proj(bestD, m, s)
     }
 
     /** Compass heading of the line around `alongM` (over ~300 m), in the line's own direction. */

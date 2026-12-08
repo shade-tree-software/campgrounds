@@ -434,6 +434,84 @@ class TestEdits(unittest.TestCase):
                     trip_plans.set_leg(p, leg, via, miles, 5.0, today=TODAY)
 
 
+class TestStopsAndOutings(unittest.TestCase):
+    """Planned stops on a drive and outings on a day at camp (AWH 2026-12-08)."""
+
+    def plan(self):
+        a, b = _stop(1, "2027-10-01", 1, hours=5.0), _stop(2, "2027-10-02", 2, nights=3)
+        a["via"] = [{"name": "Clito Road", "location": "32.46,-81.66"},
+                    {"name": "Air Museum", "location": "32.5,-81.7", "stop": True, "minutes": 90,
+                     "note": "Closed Mondays", "url": "https://example.org/museum"}]
+        return _plan(a, b)
+
+    def test_stop_minutes_count_door_to_door(self):
+        out = trip_plans.check_plan(self.plan(), {}, {}, today=TODAY)
+        s0 = out["stops"][0]
+        self.assertEqual([p["name"] for p in s0["planned"]], ["Air Museum"])   # the bare waypoint isn't one
+        self.assertEqual(s0["stop_minutes"], 90)
+        self.assertEqual(s0["door_hours"], trip_plans.door_to_door_hours(5.0) + 1.5)
+        self.assertEqual(s0["wheel_hours"], trip_plans.wheel_hours(5.0))      # driving time unchanged
+
+    def test_stop_minutes_can_make_a_long_day(self):
+        p = self.plan()
+        p["constraints"] = {"max_total_hours_per_day": 8.5,
+                            "long_day": {"max_total_hours": 10, "one_in_days": 5}}
+        p["stops"][0]["drive_hours"] = 6.4          # 7.5 h door to door before the museum
+        p["stops"][0]["via"][1]["minutes"] = 120     # 9.5 h with it
+        f = trip_plans.check_plan(p, {}, {}, today=TODAY)["stops"][0]["findings"]
+        self.assertTrue(any(x["level"] == "info" and "2 h of it at planned stops" in x["text"] for x in f), f)
+
+    def test_clean_via_keeps_stop_fields_and_drops_bad_ones(self):
+        out = trip_plans._clean_via([
+            {"name": "Museum", "location": "32.5,-81.7", "stop": True, "minutes": "75",
+             "note": "  Tickets online  ", "url": "javascript:alert(1)"},
+            {"name": "Bend", "location": "32.4,-81.6", "minutes": 30, "note": "x"}])
+        self.assertEqual(out[0], {"name": "Museum", "location": "32.50000,-81.70000", "stop": True,
+                                  "minutes": 75, "note": "Tickets online"})   # no unsafe link
+        self.assertEqual(out[1], {"name": "Bend", "location": "32.40000,-81.60000"})  # a waypoint stays bare
+
+    def test_outing_days_and_set_outing(self):
+        p = self.plan()
+        days = trip_plans.check_plan(p, {}, {}, today=TODAY)["stops"][1]["outing_days"]
+        self.assertEqual([d["date"] for d in days], ["2027-10-03", "2027-10-04"])   # nights 2 and 3
+        self.assertEqual(trip_plans.check_plan(p, {}, {}, today=TODAY)["stops"][0]["outing_days"], [])
+        places = [{"name": "Falls", "location": "38.6,-110.2", "minutes": 60},
+                  {"name": "Overlook", "location": "38.7,-110.3"}]
+        trip_plans.set_outing(p, 1, "2027-10-03", places, 40, 1.0, "UT-24", today=TODAY)
+        rec = p["stops"][1]["outings"][0]
+        self.assertEqual([x["stop"] for x in rec["places"]], [True, True])       # every place is a stop
+        self.assertEqual((rec["miles"], rec["drive_hours"]), (40, 1.0))
+        day = trip_plans.check_plan(p, {}, {}, today=TODAY)["stops"][1]["outing_days"][0]
+        self.assertEqual(day["door_hours"], trip_plans.door_to_door_hours(1.0, 60))
+        for bad_day in ("2027-10-02", "2027-10-05", "nonsense"):                 # arrival day, after, junk
+            with self.subTest(day=bad_day), self.assertRaises(trip_plans.PlanEditError):
+                trip_plans.set_outing(p, 1, bad_day, places, today=TODAY)
+        with self.assertRaises(trip_plans.PlanEditError):
+            trip_plans.set_outing(p, 1, "2027-10-04", places * 6, today=TODAY)  # over 10 places
+        trip_plans.set_outing(p, 1, "2027-10-04", places[:1], today=TODAY)       # unrouted
+        self.assertTrue(p["stops"][1]["outings"][1]["needs_route"])
+        trip_plans.set_outing(p, 1, "2027-10-03", [], today=TODAY)
+        trip_plans.set_outing(p, 1, "2027-10-04", [], today=TODAY)
+        self.assertNotIn("outings", p["stops"][1])                                # removed entirely
+
+    def test_replacing_the_campground_reroutes_its_outings(self):
+        p = self.plan()
+        trip_plans.set_outing(p, 1, "2027-10-03", [{"name": "Falls", "location": "38.6,-110.2"}],
+                              40, 1.0, "UT-24", today=TODAY)
+        trip_plans.replace_stop(p, 1, {"id": 9, "name": "Other", "location": "38.9,-110.4"}, {}, today=TODAY)
+        rec = p["stops"][1]["outings"][0]
+        self.assertTrue(rec["needs_route"])
+        self.assertEqual(rec["places"][0]["name"], "Falls")                        # the places stay
+        out = trip_plans.check_plan(p, {}, {}, today=TODAY)
+        self.assertIn(("unknown", "Outing on Sun Oct 3 not routed yet"), _levels(out["stops"][1]))
+
+    def test_an_outing_off_the_stays_days_is_reported(self):
+        p = self.plan()
+        p["stops"][1]["outings"] = [{"date": "2027-11-01", "places": []}]
+        out = trip_plans.check_plan(p, {}, {}, today=TODAY)
+        self.assertIn(("unknown", "An outing dated 2027-11-01 isn't a day spent here"), _levels(out["stops"][1]))
+
+
 class TestEditApi(unittest.TestCase):
     """The plan-edit endpoints: contributors only, versioned, undoable."""
 
@@ -512,6 +590,47 @@ class TestEditApi(unittest.TestCase):
         self.assertEqual(c.post("/api/plans/edit-plan/undo", json={}).status_code, 200)
         self.assertNotIn("reserved", self.load()["stops"][0])
         self.assertEqual([s["reserved"] for s in A._plan_map_overlay("edit-plan")["stops"]], [False, False])
+
+    def test_outing_endpoint_routes_undoes_and_escapes(self):
+        with open(self.path) as f:
+            p = json.load(f)
+        p["stops"][1]["nights"] = 2
+        with open(self.path, "w") as f:
+            json.dump(p, f)
+        c = _client("uploader")
+        url = "/api/plans/edit-plan/stops/1/outings/2027-10-03"
+        places = [{"name": "Arch <script>", "location": "38.62,-110.15", "minutes": 45,
+                   "note": "Pay <b>here</b>", "url": "https://example.org/a"}]
+        r = c.put(url, json={"places": places, "miles": 22, "drive_hours": .6, "route": "UT-24"})
+        self.assertEqual(r.status_code, 200, r.data)
+        self.assertEqual(self.load()["stops"][1]["outings"][0]["miles"], 22)
+        page = c.get("/plans/edit-plan").data
+        self.assertIn(b"Arch &lt;script&gt;", page)
+        self.assertNotIn(b"Arch <script>", page)
+        self.assertNotIn(b"Pay <b>here</b>", page)
+        self.assertIn(b"22 mi round trip", page)
+        self.assertEqual(c.put("/api/plans/edit-plan/stops/1/outings/2027-10-02",
+                               json={"places": places}).status_code, 400)          # the arrival day
+        # The car app follows the loop on that day, from and back to the campground.
+        legs = [l for pl in A._car_plans() if pl["slug"] == "edit-plan" for l in pl["legs"]]
+        loop = [l for l in legs if l.get("outing")]
+        self.assertEqual(len(loop), 1)
+        self.assertEqual((loop[0]["date"], loop[0]["from"], loop[0]["to"]), ("2027-10-03", [38.5, -110.0], [38.5, -110.0]))
+        self.assertEqual(loop[0]["stops"][0]["minutes"], 45)
+        self.assertEqual(c.post("/api/plans/edit-plan/undo", json={}).status_code, 200)
+        self.assertNotIn("outings", self.load()["stops"][1])
+
+    def test_a_planned_stop_on_a_leg_reaches_the_car_app(self):
+        c = _client("admin")
+        r = c.put("/api/plans/edit-plan/legs/1", json={"via": [
+            {"name": "Museum", "location": "38.55,-110.05", "stop": True, "minutes": 60}],
+            "miles": 30, "drive_hours": .8, "route": "UT-24"})
+        self.assertEqual(r.status_code, 200, r.data)
+        legs = [l for pl in A._car_plans() if pl["slug"] == "edit-plan" for l in pl["legs"]]
+        self.assertEqual(legs[1]["stops"], [{"name": "Museum", "lat": 38.55, "lng": -110.05,
+                                             "minutes": 60, "note": None}])
+        self.assertEqual(legs[1]["via"], [[38.55, -110.05]])                       # routed through it
+        self.assertIn(b"with 1 h at stops", c.get("/plans/edit-plan").data)
 
     def test_page_shows_the_flag_and_the_replaced_name(self):
         c = _client("admin")

@@ -23,13 +23,16 @@ object Ranker {
     private const val EKKO_PER_OSRM = 0.89
 
     class PlanState(val leg: Leg, val route: Route,
-                    val roadside: List<Route.OnRoute>, val camps: List<Route.OnRoute>)
+                    val roadside: List<Route.OnRoute>, val camps: List<Route.OnRoute>) {
+        /** The day's planned stops (the route runs through them), where they fall along it. */
+        val planned: List<Route.OnRoute> = route.near(leg.stops, 3 * MI)
+    }
 
     fun rank(snap: Snapshot, lat: Double, lng: Double, heading: Double?, reverse: Boolean,
              plan: PlanState?, rows: Int): Result {
         val roadsideRows = maxOf(2, rows - 3)
         plan?.let { ps ->
-            val here = ps.route.project(lat, lng)
+            val here = ps.route.project(lat, lng, heading)
             if (here.offM <= 3000) return planRank(ps, here, reverse, rows, roadsideRows)
         }
         if (heading != null) {
@@ -53,7 +56,7 @@ object Ranker {
      */
     private fun entry(p: Place, distM: Double, etaS: Double, extra: String?, tonight: Boolean,
                       toward: Double? = null): Entry {
-        val title = (if (p.camp) (if (tonight) "Tonight: " else "Camp: ") else "") + p.name
+        val title = (if (p.camp) (if (tonight) "Tonight: " else "Camp: ") else if (p.planned) "Planned: " else "") + p.name
         val dist = toward?.let { Geo.compass(it).split(' ').let { (arrow, point) -> "$arrow ${miles(distM)} $point" } }
             ?: miles(distM)
         val bits = listOfNotNull(dist, minutes(etaS), extra, sideLabel(p), p.detail.ifBlank { null })
@@ -84,8 +87,11 @@ object Ranker {
         fun dist(o: Route.OnRoute) = Math.abs(o.alongM - here.alongM) + o.offM
         // On the plan the route's own heading at the stop is known, so the test is tight.
         fun travelAt(o: Route.OnRoute) = (ps.route.bearingAt(o.alongM) + if (reverse) 180.0 else 0.0) % 360
-        val road = ps.roadside.filter { ahead(it) && !wrongSide(it.place, travelAt(it), 90.0) }.sortedBy { (it.alongM - here.alongM) * dir }
-            .take(roadsideRows).map {
+        // The day's own planned stops lead (AWH 2026-12-08), up to two, then roadside stops.
+        val planned = ps.planned.filter { ahead(it) }.sortedBy { (it.alongM - here.alongM) * dir }.take(2)
+            .map { entry(it.place, dist(it), eta(it), null, false) }
+        val road = planned + ps.roadside.filter { ahead(it) && !wrongSide(it.place, travelAt(it), 90.0) }.sortedBy { (it.alongM - here.alongM) * dir }
+            .take(maxOf(1, roadsideRows - planned.size)).map {
                 entry(it.place, dist(it), eta(it), if (it.offM > 400) "${miles(it.offM)} off route" else null, false)
             }
         val tonightId = if (!reverse) ps.leg.campgroundId else null
@@ -96,7 +102,8 @@ object Ranker {
         camps.filter { it.place.id != tonightId }.take(if (picked.isEmpty()) 3 else 2)
             .forEach { picked.add(entry(it.place, dist(it), eta(it), null, false)) }
         val all = (road + picked).toMutableList()
-        val label = (if (reverse) "Back along " else "Plan ") + (ps.leg.day?.let { "day $it" } ?: "route")
+        val label = if (ps.leg.outing) (if (reverse) "Outing, reversed" else "Outing")
+            else (if (reverse) "Back along " else "Plan ") + (ps.leg.day?.let { "day $it" } ?: "route")
         return Result(label, pad(all, rows, "Nothing else along today's route"))
     }
 

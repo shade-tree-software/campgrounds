@@ -116,7 +116,46 @@
     box-shadow: 0 1px 3px rgba(0,0,0,.25); color: #002868; font: 600 11px/1.2 system-ui, sans-serif;
     padding: 1px 5px; white-space: nowrap; }
   .plan-date-label::before { display: none; }
+  /* Planned stops and outings (AWH 2026-12-08) */
+  .plan-stops { list-style: none; padding: 0; margin: .35rem 0 0; font-size: .85rem; }
+  .plan-stops li { margin: .2rem 0; padding-left: 1.3rem; position: relative; }
+  .plan-stops li::before { content: '★'; position: absolute; left: .1rem; color: #b8912f; }
+  .plan-stops .ps-name { font-weight: 600; color: #333; }
+  .plan-stops .ps-meta { color: var(--gray); }
+  .plan-stops .ps-note { color: #333; white-space: pre-wrap; max-width: 80ch; }
+  .plan-stops button { border: none; background: none; color: var(--navy-light); padding: 0 .2rem;
+    font-size: .78rem; cursor: pointer; text-decoration: underline; }
+  .outing-days { margin-top: .45rem; border-top: 1px dashed var(--gray-light); padding-top: .35rem; }
+  .outing-day { margin: .25rem 0; font-size: .85rem; }
+  .outing-day .od-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .5rem; }
+  .outing-day .od-date { font-weight: 600; color: var(--navy); }
+  .outing-day .od-figs { color: #333; }
+  .outing-day .od-figs.none { color: var(--gray); }
+  .outing-day button.add-outing-btn { border: 1px solid #c7cdd8; background: #fff; color: var(--navy);
+    border-radius: 999px; padding: .02rem .5rem; font-size: .75rem; cursor: pointer; }
+  .stop-editor { margin-top: .5rem; border-top: 1px solid var(--gray-light); padding-top: .5rem; max-width: 560px; }
+  .stop-editor .se-title { font-weight: 600; color: var(--navy); font-size: .88rem; margin-bottom: .3rem; }
+  .stop-editor input, .stop-editor textarea { width: 100%; padding: .3rem .5rem; border: 1px solid #c7cdd8;
+    border-radius: 6px; font: inherit; font-size: .88rem; box-sizing: border-box; }
+  .stop-editor textarea { min-height: 3.2rem; }
+  .stop-editor label { display: block; font-size: .78rem; color: var(--gray); margin-top: .35rem; }
+  .stop-editor .se-findrow { display: flex; gap: .4rem; align-items: center; }
+  .stop-editor .se-findrow input { flex: 1; }
+  .stop-editor .se-where { font-size: .78rem; color: var(--gray); margin-top: .25rem; }
+  .stop-editor .se-results { list-style: none; padding: 0; margin: .25rem 0 0; max-height: 220px; overflow-y: auto; }
+  .stop-editor .se-results li { padding: .25rem .3rem; border-bottom: 1px solid #f0f1f4; font-size: .83rem; cursor: pointer; }
+  .stop-editor .se-results li:hover, .stop-editor .se-results li:focus { background: #f1f3f6; }
+  .stop-editor .se-two { display: grid; grid-template-columns: 9rem 1fr; gap: 0 .6rem; }
+  .stop-editor .se-two > * { min-width: 0; }
+  .stop-editor .row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .stop-editor button { border: 1px solid #c7cdd8; background: #fff; color: var(--navy); border-radius: 999px;
+    padding: .2rem .7rem; font-size: .82rem; cursor: pointer; white-space: nowrap; }
+  .stop-editor button.se-save { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .stop-editor button.se-remove { color: var(--red); }
+  .plan-star { width: 20px; height: 20px; border-radius: 50%; background: #c9a84c; color: #fff; border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.4); box-sizing: border-box; font: 700 12px/16px system-ui, sans-serif; text-align: center; }
   @media (max-width: 700px) {
+    .stop-editor .se-two { grid-template-columns: 1fr; }
     .plan-page { margin-top: .75rem; }
     #plan-map { height: 300px; }
   }
@@ -124,6 +163,8 @@
 
 {% block content %}
 {% macro fmt_num(v) %}{{ '{:g}'.format(v) if v is number else v }}{% endmacro %}
+{% macro hm(m) %}{% set h = (m // 60) | int %}{% set mm = (m % 60) | int %}{{ (h ~ ' h') if h }}{{ ' ' if h and mm }}{{ (mm ~ ' min') if mm }}{% endmacro %}
+{% macro stop_list(items, attrs) %}{% if items %}<ul class="plan-stops">{% for p in items %}<li><span class="ps-name">{{ p.name }}</span>{% if p.minutes %} <span class="ps-meta">· {{ hm(p.minutes) }} there</span>{% endif %}{% if p.url %} · <a href="{{ p.url }}" target="_blank" rel="noopener">Link</a>{% endif %} <button type="button" class="ps-edit" {{ attrs | safe }} data-k="{{ loop.index0 }}">Edit</button>{% if p.note %}<div class="ps-note">{{ p.note }}</div>{% endif %}</li>{% endfor %}</ul>{% endif %}{% endmacro %}
 <div class="plan-page">
   <a class="plan-back" href="{{ url_for('plans_list') }}">‹ All plans</a>
   <h2>{{ plan.title or slug }}</h2>
@@ -184,8 +225,9 @@
       </div>
       {% set c = limits %}
       <div class="day-leg">
-        {% if s.miles is not none %}<span{% if c.max_miles_per_day and s.miles > c.max_miles_per_day %} class="over"{% endif %}>{{ fmt_num(s.miles) }} mi</span>{% endif %}{% if s.wheel_hours %} · <span{% if c.max_drive_hours_per_day and s.wheel_hours > c.max_drive_hours_per_day %} class="over"{% endif %}>~{{ fmt_num(s.wheel_hours) }} h driving</span>{% endif %}{% if s.door_hours %} · <span{% if c.max_total_hours_per_day and s.door_hours > c.max_total_hours_per_day %} class="over"{% endif %}>~{{ fmt_num(s.door_hours) }} h door to door</span>{% endif %}{% if s.route %} · {{ s.route }}{% endif %}
+        {% if s.miles is not none %}<span{% if c.max_miles_per_day and s.miles > c.max_miles_per_day %} class="over"{% endif %}>{{ fmt_num(s.miles) }} mi</span>{% endif %}{% if s.wheel_hours %} · <span{% if c.max_drive_hours_per_day and s.wheel_hours > c.max_drive_hours_per_day %} class="over"{% endif %}>~{{ fmt_num(s.wheel_hours) }} h driving</span>{% endif %}{% if s.door_hours %} · <span{% if c.max_total_hours_per_day and s.door_hours > c.max_total_hours_per_day %} class="over"{% endif %}>~{{ fmt_num(s.door_hours) }} h door to door{% if s.stop_minutes %} with {{ hm(s.stop_minutes) }} at stops{% endif %}</span>{% endif %}{% if s.route %} · {{ s.route }}{% endif %}
       </div>
+      {{ stop_list(s.planned, 'data-leg="' ~ loop.index0 ~ '"') }}
       <div class="day-facts">
         {% for key, label in (('dump', 'Dump'), ('potable_water', 'Water')) %}
           {% set v = s[key] %}<span class="fact {{ 'yes' if v is sameas true else ('no' if v is sameas false else 'unk') }}">{{ label }} {{ '✓' if v is sameas true else ('✗' if v is sameas false else '?') }}</span>
@@ -201,7 +243,23 @@
       {% if s.note %}<div class="day-note">{{ s.note }}</div>{% endif %}
       <div class="my-note"{% if not s.user_note %} hidden{% endif %}>{{ s.user_note or '' }}</div>
       {% if s.findings %}<ul class="day-findings">{% for f in s.findings %}<li class="{{ f.level }}">{{ f.text }}</li>{% endfor %}</ul>{% endif %}
+      {% if s.outing_days %}{% set si = loop.index0 %}
+      <div class="outing-days">
+        {% for o in s.outing_days %}
+        <div class="outing-day" data-stop="{{ si }}" data-date="{{ o.date }}">
+          <div class="od-head">
+            <span class="od-date">{{ o.label }}</span>
+            {% if o.places %}<span class="od-figs">Outing{% if o.miles is not none %}: {{ fmt_num(o.miles) }} mi round trip{% if o.wheel_hours %} · ~{{ fmt_num(o.wheel_hours) }} h driving{% endif %}{% if o.door_hours %} · ~{{ fmt_num(o.door_hours) }} h out{% if o.stop_minutes %} with {{ hm(o.stop_minutes) }} at stops{% endif %}{% endif %}{% if o.route %} · {{ o.route }}{% endif %}{% endif %}</span>
+            {% else %}<span class="od-figs none">At camp</span>{% endif %}
+            <button type="button" class="add-outing-btn" data-stop="{{ si }}" data-date="{{ o.date }}">{{ 'Add a place' if o.places else 'Plan an outing' }}</button>
+          </div>
+          {{ stop_list(o.places, 'data-stop="' ~ si ~ '" data-date="' ~ o.date ~ '"') }}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
       <div class="day-links">
+        <button type="button" class="add-stop-btn" data-leg="{{ loop.index0 }}">Add a stop</button>
         {% if s.bookable %}<label class="reserve-toggle"><input type="checkbox" class="reserve-box" data-stop="{{ loop.index0 }}"{% if s.reserved %} checked{% endif %}> Reserved</label>{% endif %}
         <button type="button" class="note-btn" data-stop="{{ loop.index0 }}">{{ 'Edit note' if s.user_note else 'Add note' }}</button>
         <button type="button" class="replace-btn" data-stop="{{ loop.index0 }}" data-reserved="{{ 'true' if s.reserved and s.bookable else '' }}" data-has-note="{{ 'true' if s.user_note else '' }}">Replace…</button>
@@ -225,11 +283,26 @@
     {% set end_levels = end_findings | map(attribute='level') | list %}
     <li class="day-card home{% if 'problem' in end_levels %} has-problem{% elif 'warn' in end_levels %} has-warn{% endif %}" id="day-end">
       <div class="day-head"><span class="day-num">⌂</span><span class="day-date">{{ end_label or end.date or '' }}</span><span class="day-name">Home</span></div>
-      <div class="day-leg">{% if end.miles is not none %}{{ fmt_num(end.miles) }} mi{% endif %}{% if end_wheel_hours %} · ~{{ fmt_num(end_wheel_hours) }} h driving{% endif %}{% if end_door_hours %} · ~{{ fmt_num(end_door_hours) }} h door to door{% endif %}{% if end.route %} · {{ end.route }}{% endif %}</div>
+      <div class="day-leg">{% if end.miles is not none %}{{ fmt_num(end.miles) }} mi{% endif %}{% if end_wheel_hours %} · ~{{ fmt_num(end_wheel_hours) }} h driving{% endif %}{% if end_door_hours %} · ~{{ fmt_num(end_door_hours) }} h door to door{% if end_stop_minutes %} with {{ hm(end_stop_minutes) }} at stops{% endif %}{% endif %}{% if end.route %} · {{ end.route }}{% endif %}</div>
+      {{ stop_list(end_planned, 'data-leg="' ~ (stops | length) ~ '"') }}
       {% if end_findings %}<ul class="day-findings">{% for f in end_findings %}<li class="{{ f.level }}">{{ f.text }}</li>{% endfor %}</ul>{% endif %}
+      <div class="day-links"><button type="button" class="add-stop-btn" data-leg="{{ stops | length }}">Add a stop</button></div>
     </li>
     {% endif %}
   </ol>
+  <div class="stop-editor" id="stop-editor" hidden>
+    <div class="se-title"></div>
+    <div class="se-findrow"><input type="search" class="se-q" placeholder="Find a place: museum, park, town…" autocomplete="off"><button type="button" class="se-pick">Pick on map</button></div>
+    <ul class="se-results"></ul>
+    <div class="se-where"></div>
+    <label>Name<input type="text" class="se-name" maxlength="80"></label>
+    <div class="se-two">
+      <label>Time there (hours)<input type="number" class="se-hours" min="0" max="24" step="0.25" inputmode="decimal"></label>
+      <label>Link<input type="url" class="se-url" maxlength="500" placeholder="https://…"></label>
+    </div>
+    <label>Note<textarea class="se-note" maxlength="500" placeholder="Hours, tickets, parking for a 23-ft rig…"></textarea></label>
+    <div class="row"><button type="button" class="se-save">Save</button><button type="button" class="se-remove">Remove</button><button type="button" class="se-cancel">Cancel</button></div>
+  </div>
 </div>
 {% endblock %}
 
@@ -268,6 +341,9 @@ let VERSION = {{ version | tojson }};
 const VIA_RAW = {{ stops | map(attribute='via', default=[]) | list | tojson }};
 const END_VIA_RAW = {{ (plan.end or {}).get('via') | tojson }};
 const NEEDS = {{ stops | map(attribute='needs_route', default=False) | list | tojson }};
+// Days spent at a stop, with their outings (AWH 2026-12-08): places carry `pt`.
+const OUTINGS = {{ stops | map(attribute='outing_days') | list | tojson }}.map(days => days.map(o => ({
+  date: o.date, label: o.label, needs: o.needs_route, places: o.places.map(p => Object.assign({}, p, { stop: true })) })));
 const END_NEEDS = {{ ((plan.end or {}).get('needs_route') or false) | tojson }};
 const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs => {
   const ls = fs.map(f => f.level);
@@ -399,8 +475,12 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     const [lat, lng] = String(v.location || v).split(',').map(parseFloat);
     return Number.isFinite(lat) && Number.isFinite(lng) ? [lat, lng] : null;
   };
+  // A planned stop keeps its own fields (stop, minutes, note, url) through every edit.
   const viaItems = raw => (Array.isArray(raw) ? raw : [])
-    .map(v => ({ name: (v && v.name) || 'Waypoint', pt: toPt(v) })).filter(v => v.pt);
+    .map(v => Object.assign({}, typeof v === 'object' ? v : {}, { name: (v && v.name) || 'Waypoint', pt: toPt(v) }))
+    .filter(v => v.pt);
+  const placeBody = v => Object.assign({ name: v.name, location: `${v.pt[0].toFixed(5)},${v.pt[1].toFixed(5)}` },
+    v.stop ? { stop: true, minutes: v.minutes || null, note: v.note || '', url: v.url || '' } : {});
   const LEG_VIAS = VIA_RAW.map(viaItems).concat([viaItems(END_VIA_RAW)]);
   const legEnds = leg => {
     const from = leg === 0 ? (HOME ? ANCHOR : null) : STOPS[leg - 1];
@@ -436,7 +516,10 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
   async function routeLeg(leg, vias) {
     const ends = legEnds(leg);
     if (!ends) throw new Error('no route anchor');
-    const p = [ends[0], ...vias.map(v => v.pt), ends[1]];
+    return osrmRoute([ends[0], ...vias.map(v => v.pt), ends[1]]);
+  }
+
+  async function osrmRoute(p) {
     const coords = p.map(([lat, lng]) => `${lng.toFixed(5)},${lat.toFixed(5)}`).join(';');
     const key = 'planLeg:' + coords;
     try { const hit = sessionStorage.getItem(key); if (hit) return JSON.parse(hit); } catch (e) { /* off */ }
@@ -456,26 +539,35 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
   }
 
   async function saveLeg(leg, vias, r) {
-    const body = { via: vias.map(v => ({ name: v.name, location: `${v.pt[0].toFixed(5)},${v.pt[1].toFixed(5)}` })) };
+    const body = { via: vias.map(placeBody) };
     if (r) Object.assign(body, { miles: r.miles, drive_hours: r.hours, route: r.route });
     await api('PUT', `/api/plans/${encodeURIComponent(SLUG)}/legs/${leg}`, body);
     const card = legCard(leg);
     const el = card && card.querySelector('.day-leg');
-    const door = r && r.hours > 0 ? Math.round((DOOR.base_h + DOOR.per_osrm_h * r.hours) * 10) / 10 : null;
+    const mins = vias.reduce((a, v) => a + (v.stop && v.minutes || 0), 0);
+    const door = r && r.hours > 0 ? Math.round((DOOR.base_h + DOOR.per_osrm_h * r.hours + mins / 60) * 10) / 10 : null;
     const wheel = r && r.hours > 0 ? Math.round(DOOR.wheel * r.hours * 10) / 10 : null;
     if (el && r) el.textContent = `${r.miles} mi${wheel ? ` · ~${wheel} h driving` : ''}${door ? ` · ~${door} h door to door` : ''}${r.route ? ' · ' + r.route : ''}`;
   }
 
   // Legs a replaced campground left without figures: route and store them now.
+  // Outings a replaced campground left unrouted are routed again from the new one.
   (async function recalc() {
     const todo = NEEDS.map((x, i) => x ? i : -1).filter(i => i >= 0);
     if (END_NEEDS) todo.push(n);
-    if (!todo.length) return;
+    const outTodo = [];
+    OUTINGS.forEach((days, i) => days.forEach(o => { if (o.places.length && o.needs && STOPS[i]) outTodo.push([i, o]); }));
+    if (!todo.length && !outTodo.length) return;
     let done = 0;
     for (const leg of todo) {
       if (!legEnds(leg)) continue;
       hint.textContent = `Recalculating ${leg === n ? 'the drive home' : 'day ' + DAYS[leg]}…`;
       try { await saveLeg(leg, LEG_VIAS[leg], await routeLeg(leg, LEG_VIAS[leg])); done++; }
+      catch (e) { hint.textContent = 'Couldn’t recalculate: ' + e.message; return; }
+    }
+    for (const [i, o] of outTodo) {
+      hint.textContent = `Recalculating the outing on ${o.label}…`;
+      try { await saveOuting(i, o.date, o.places, await osrmRoute(loopPts(i, o.places))); done++; }
       catch (e) { hint.textContent = 'Couldn’t recalculate: ' + e.message; return; }
     }
     if (done) location.reload();
@@ -499,6 +591,7 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
   // Edit mode: per-leg lines you click to add a waypoint, and waypoint dots
   // you drag to move or click to remove.
   let editing = false;
+  let pickMode = false;                     // a stop's location is being picked on the map
   const legLayers = [];
   const viaIcon = L.divIcon({ className: '', html: '<div class="via-icon"></div>', iconSize: [12, 12], iconAnchor: [6, 6] });
   const nearestIdx = (line, [lat, lng]) => {
@@ -532,6 +625,7 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
                                   dashArray: r ? null : '6 6' }).addTo(g);
     pl.bindTooltip(leg === n ? 'Drive home' : `Day ${DAYS[leg]}`, { sticky: true });
     pl.on('click', async (e) => {
+      if (pickMode) return;                 // the click places a stop being added
       const pt = [+e.latlng.lat.toFixed(5), +e.latlng.lng.toFixed(5)];
       const at = nearestIdx(line, pt);
       const vias = LEG_VIAS[leg].slice();
@@ -541,6 +635,7 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
       changeLeg(leg, vias);
     });
     LEG_VIAS[leg].forEach((v, k) => {
+      if (v.stop) return;                   // a planned stop is a star, edited from its day card
       const m = L.marker(v.pt, { icon: viaIcon, draggable: true, zIndexOffset: 900 }).addTo(g);
       m.bindTooltip(v.name);
       m.on('dragend', async () => {
@@ -583,6 +678,219 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     map.setView([saved.lat, saved.lng], saved.zoom, { animate: false });
     editBtn.click();
   })();
+
+  // ── Planned stops and outings (AWH 2026-12-08) ─────────────────────────
+  // A stop on a drive is a waypoint you get out at: inserted into the leg's
+  // waypoints where it falls along the route, so the day's miles and hours
+  // include the detour, and its time there counts toward door to door. An
+  // outing is a loop from the campground on a day spent there; with two or
+  // more places OSRM's trip service picks the loop's order.
+  const esc = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]);
+  const fmtMin = m => [Math.floor(m / 60) ? Math.floor(m / 60) + ' h' : '', m % 60 ? m % 60 + ' min' : ''].filter(Boolean).join(' ');
+  const flashCard = el => {
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  };
+  const starIcon = L.divIcon({ className: '', html: '<div class="plan-star">★</div>', iconSize: [20, 20], iconAnchor: [10, 10] });
+  const OUTING_COLOR = '#9a7414';
+  // Declarations, not consts: the on-load recalc above calls them first.
+  function loopPts(i, places) { return [STOPS[i], ...places.map(p => p.pt), STOPS[i]]; }
+  function outingUrl(i, day) { return `/api/plans/${encodeURIComponent(SLUG)}/stops/${i}/outings/${day}`; }
+  async function saveOuting(i, day, places, r) {
+    await api('PUT', outingUrl(i, day), Object.assign({ places: places.map(placeBody) },
+      r ? { miles: r.miles, drive_hours: r.hours, route: r.route } : {}));
+  }
+  // The loop's order, from OSRM's trip service (round trip from the campground).
+  async function tripOrder(i, places) {
+    if (places.length < 2) return places;
+    const coords = [STOPS[i], ...places.map(p => p.pt)].map(([lat, lng]) => `${lng.toFixed(5)},${lat.toFixed(5)}`).join(';');
+    const r = await fetch(`https://router.project-osrm.org/trip/v1/driving/${coords}?roundtrip=true&source=first&overview=false`);
+    if (!r.ok) throw new Error('router HTTP ' + r.status);
+    const j = await r.json();
+    if (!j.waypoints) throw new Error(j.code || 'no trip');
+    return places.map((p, k) => [j.waypoints[k + 1].waypoint_index, p]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  }
+
+  LEG_VIAS.forEach((vias, leg) => vias.forEach(v => {
+    if (!v.stop) return;
+    L.marker(v.pt, { icon: starIcon, zIndexOffset: 700 }).addTo(map)
+      .bindTooltip(`${leg === n ? 'Drive home' : 'Day ' + DAYS[leg]}: ${esc(v.name)}${v.minutes ? ' · ' + fmtMin(v.minutes) : ''}`)
+      .on('click', () => flashCard(legCard(leg)));
+  }));
+  OUTINGS.forEach((days, i) => days.forEach(o => {
+    if (!o.places.length || !STOPS[i]) return;
+    const el = document.querySelector(`.outing-day[data-stop="${i}"][data-date="${o.date}"]`);
+    o.places.forEach(p => L.marker(p.pt, { icon: starIcon, zIndexOffset: 700 }).addTo(map)
+      .bindTooltip(`Outing ${esc(o.label)}: ${esc(p.name)}${p.minutes ? ' · ' + fmtMin(p.minutes) : ''}`)
+      .on('click', () => flashCard(el)));
+    const pts = loopPts(i, o.places);
+    const straight = L.polyline(pts, { pane: 'routePane', color: OUTING_COLOR, weight: 2.5, opacity: .8, dashArray: '4 6' }).addTo(map);
+    osrmRoute(pts).then(r => {
+      straight.remove();
+      L.polyline(r.line, { pane: 'routePane', color: OUTING_COLOR, weight: 3, opacity: .85 }).addTo(map)
+        .bindTooltip(`Outing ${esc(o.label)}`, { sticky: true });
+    }).catch(() => { /* the straight loop stays */ });
+  }));
+
+  const editor = document.getElementById('stop-editor');
+  const ed = {};
+  ['title', 'q', 'pick', 'results', 'where', 'name', 'hours', 'url', 'note', 'save', 'remove', 'cancel']
+    .forEach(k => { ed[k] = editor.querySelector('.se-' + k); });
+  let edTarget = null, edPt = null, qTimer = null;
+  function showWhere() {
+    ed.where.textContent = edPt ? `Location: ${edPt[0].toFixed(5)}, ${edPt[1].toFixed(5)}`
+                                : 'No location yet: find it above, or pick it on the map.';
+  }
+  function closeEditor() { editor.hidden = true; pickMode = false; edTarget = null; }
+  // target: {kind: 'leg', leg, vi} or {kind: 'outing', stop, date, k}; vi / k null when adding.
+  function openEditor(target, host, item) {
+    edTarget = target; edPt = item ? item.pt.slice() : null; pickMode = false;
+    ed.title.textContent = item ? `Edit ${item.name}`
+      : target.kind === 'outing' ? 'Add a place to this day’s outing' : 'Add a stop on this drive';
+    ed.q.value = ''; ed.results.innerHTML = '';
+    ed.name.value = item ? item.name : '';
+    ed.hours.value = item && item.minutes ? +(item.minutes / 60).toFixed(2) : '';
+    ed.url.value = item ? (item.url || '') : '';
+    ed.note.value = item ? (item.note || '') : '';
+    ed.remove.hidden = !item;
+    ed.save.disabled = false;
+    showWhere();
+    host.appendChild(editor);
+    editor.hidden = false;
+    (item ? ed.name : ed.q).focus();
+  }
+  async function search() {
+    const q = ed.q.value.trim();
+    ed.results.innerHTML = '';
+    if (q.length < 3) return;
+    try {
+      const r = await fetch('/api/geocode?q=' + encodeURIComponent(q));
+      const rows = r.ok ? await r.json() : null;
+      if (!rows) { ed.results.innerHTML = '<li>Search unavailable right now.</li>'; return; }
+      if (!rows.length) { ed.results.innerHTML = '<li>Nothing found.</li>'; return; }
+      rows.slice(0, 8).forEach(row => {
+        const li = document.createElement('li');
+        li.textContent = row.name;
+        li.tabIndex = 0;
+        const choose = () => {
+          edPt = [+(+row.lat).toFixed(5), +(+row.lon).toFixed(5)];
+          if (!ed.name.value.trim()) ed.name.value = String(row.name).split(',')[0].trim().slice(0, 80);
+          ed.results.innerHTML = '';
+          showWhere();
+          map.setView(edPt, Math.max(map.getZoom(), 11));
+        };
+        li.addEventListener('click', choose);
+        li.addEventListener('keydown', e => { if (e.key === 'Enter') choose(); });
+        ed.results.appendChild(li);
+      });
+    } catch (e) { ed.results.innerHTML = '<li>Search unavailable right now.</li>'; }
+  }
+  ed.q.addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(search, 400); });
+  ed.pick.addEventListener('click', () => {
+    pickMode = true;
+    ed.where.textContent = 'Click the map where it is…';
+    document.getElementById('plan-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  map.on('click', async e => {
+    if (!pickMode) return;
+    pickMode = false;
+    edPt = [+e.latlng.lat.toFixed(5), +e.latlng.lng.toFixed(5)];
+    showWhere();
+    if (!ed.name.value.trim()) ed.name.value = (await placeName(edPt)).slice(0, 80);
+    editor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  ed.cancel.addEventListener('click', closeEditor);
+  const samePt = (a, b) => a && b && Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6;
+
+  async function saveLegStop(t, item) {
+    const vias = LEG_VIAS[t.leg].slice();
+    const old = t.vi != null ? vias[t.vi] : null;
+    if (old) vias.splice(t.vi, 1);
+    if (item && old && samePt(old.pt, item.pt)) {
+      vias.splice(t.vi, 0, item);           // same place, new details: keep its position
+    } else if (item) {
+      // Where it falls along the day's route decides its place among the waypoints.
+      let k = vias.length;
+      try {
+        const line = (await routeLeg(t.leg, vias)).line;
+        const at = nearestIdx(line, item.pt);
+        k = vias.findIndex(v => nearestIdx(line, v.pt) > at);
+        if (k < 0) k = vias.length;
+      } catch (e) { /* router down: it goes last, before the night's stop */ }
+      vias.splice(k, 0, item);
+    }
+    let r = null;
+    try { r = await routeLeg(t.leg, vias); } catch (e) { /* stored; routed on the next load */ }
+    await saveLeg(t.leg, vias, r);
+  }
+  async function saveOutingPlace(t, item) {
+    const day = OUTINGS[t.stop].find(o => o.date === t.date);
+    let places = day.places.slice();
+    const old = t.k != null ? places[t.k] : null;
+    let reorder = true;
+    if (old && item && samePt(old.pt, item.pt)) { places[t.k] = item; reorder = false; }
+    else {
+      if (old) places.splice(t.k, 1);
+      if (item) places.push(item);
+    }
+    let r = null;
+    if (places.length && STOPS[t.stop]) {
+      try {
+        if (reorder) places = await tripOrder(t.stop, places);
+        r = await osrmRoute(loopPts(t.stop, places));
+      } catch (e) { r = null; }
+    }
+    await saveOuting(t.stop, t.date, places, r);
+  }
+  ed.save.addEventListener('click', async () => {
+    if (!edTarget) return;
+    if (!edPt) { window.toast('Choose a location first: find it, or pick it on the map.', 'error'); return; }
+    const url = ed.url.value.trim();
+    if (url && !/^https?:\/\//i.test(url)) { window.toast('The link must start with https:// or http://', 'error'); return; }
+    const h = parseFloat(ed.hours.value);
+    const item = { name: ed.name.value.trim() || 'Stop', pt: edPt, stop: true,
+                   minutes: Number.isFinite(h) && h > 0 ? Math.round(h * 60) : null,
+                   note: ed.note.value.trim(), url };
+    ed.save.disabled = true;
+    hint.textContent = 'Saving and rerouting…';
+    try {
+      if (edTarget.kind === 'leg') await saveLegStop(edTarget, item);
+      else await saveOutingPlace(edTarget, item);
+      location.reload();
+    } catch (e) { window.toast(e.message, 'error'); ed.save.disabled = false; hint.textContent = ''; }
+  });
+  ed.remove.addEventListener('click', async () => {
+    if (!edTarget || !confirm('Remove this stop from the plan?')) return;
+    hint.textContent = 'Saving and rerouting…';
+    try {
+      if (edTarget.kind === 'leg') await saveLegStop(edTarget, null);
+      else await saveOutingPlace(edTarget, null);
+      location.reload();
+    } catch (e) { window.toast(e.message, 'error'); hint.textContent = ''; }
+  });
+  const toggleHere = (target, host, item) => {
+    if (!editor.hidden && editor.parentElement === host && JSON.stringify(edTarget) === JSON.stringify(target)) closeEditor();
+    else openEditor(target, host, item);
+  };
+  document.querySelectorAll('.add-stop-btn').forEach(btn => btn.addEventListener('click', () =>
+    toggleHere({ kind: 'leg', leg: +btn.dataset.leg, vi: null }, btn.closest('.day-card'), null)));
+  document.querySelectorAll('.add-outing-btn').forEach(btn => btn.addEventListener('click', () =>
+    toggleHere({ kind: 'outing', stop: +btn.dataset.stop, date: btn.dataset.date, k: null }, btn.closest('.outing-day'), null)));
+  document.querySelectorAll('.ps-edit').forEach(btn => btn.addEventListener('click', () => {
+    const k = +btn.dataset.k;
+    if (btn.dataset.leg != null) {
+      const leg = +btn.dataset.leg;
+      // The k-th planned stop's position among all of the leg's waypoints.
+      const vi = LEG_VIAS[leg].map((v, i) => v.stop ? i : -1).filter(i => i >= 0)[k];
+      if (vi == null) return;
+      toggleHere({ kind: 'leg', leg, vi }, btn.closest('.day-card'), LEG_VIAS[leg][vi]);
+    } else {
+      const i = +btn.dataset.stop, day = OUTINGS[i].find(o => o.date === btn.dataset.date);
+      if (!day || !day.places[k]) return;
+      toggleHere({ kind: 'outing', stop: i, date: day.date, k }, btn.closest('.outing-day'), day.places[k]);
+    }
+  }));
 
   // Replace a night's campground: nearby ones first, or search by name.
   document.querySelectorAll('.replace-btn').forEach(btn => {

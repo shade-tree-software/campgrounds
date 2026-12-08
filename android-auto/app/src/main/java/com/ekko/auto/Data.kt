@@ -21,9 +21,15 @@ data class Place(
     val side: String? = null,
     /** Compass heading of the traffic it serves: measured from the road, else the side's nominal heading. */
     val serves: Double? = null,
+    /** A stop the trip plan chose for the day (a museum, a viewpoint: AWH 2026-12-08). */
+    val planned: Boolean = false,
 )
 
-/** One driving day of a trip plan. `from` is null when the plan has no route anchor. */
+/**
+ * One day of a trip plan: a drive, or an outing that loops from the campground
+ * and back (`outing`). `from` is null when the plan has no route anchor.
+ * `stops` are the day's planned stops, which the route already runs through.
+ */
 data class Leg(
     val date: String,
     val day: Int?,
@@ -32,6 +38,8 @@ data class Leg(
     val to: DoubleArray,
     val name: String,
     val campgroundId: Int?,
+    val stops: List<Place> = emptyList(),
+    val outing: Boolean = false,
 )
 
 class Snapshot(
@@ -175,9 +183,29 @@ object DataStore {
                     val to = point(o.optJSONArray("to")) ?: continue
                     val via = ArrayList<DoubleArray>()
                     o.optJSONArray("via")?.let { v -> for (j in 0 until v.length()) point(v.getJSONArray(j))?.let(via::add) }
+                    val stops = ArrayList<Place>()
+                    o.optJSONArray("stops")?.let { arr ->
+                        for (j in 0 until arr.length()) {
+                            val st = arr.getJSONObject(j)
+                            if (st.isNull("lat") || st.isNull("lng")) continue
+                            val mins = if (st.isNull("minutes")) 0 else st.optInt("minutes")
+                            val stay = when {
+                                mins <= 0 -> null
+                                mins < 60 -> "$mins min there"
+                                mins % 60 == 0 -> "${mins / 60} h there"
+                                else -> "${mins / 60} h ${mins % 60} min there"
+                            }
+                            val note = if (st.isNull("note")) null else st.optString("note").lineSequence().first().take(60)
+                            // Negative ids: never a campground's, so "Tonight" can't match one.
+                            stops.add(Place(-(legs.size * 100 + j + 1), st.optString("name", "Stop"),
+                                st.getDouble("lat"), st.getDouble("lng"), false,
+                                listOfNotNull("Planned stop", stay, note).joinToString(" · "), planned = true))
+                        }
+                    }
                     legs.add(Leg(o.optString("date"), if (o.isNull("day")) null else o.optInt("day"),
                         point(o.optJSONArray("from")), via, to, o.optString("name"),
-                        if (o.isNull("campground_id")) null else o.optInt("campground_id")))
+                        if (o.isNull("campground_id")) null else o.optInt("campground_id"),
+                        stops, o.optBoolean("outing")))
                 }
             }
         }

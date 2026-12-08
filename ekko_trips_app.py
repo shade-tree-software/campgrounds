@@ -5783,6 +5783,8 @@ def plan_detail(slug):
                            end_vias=checked["end_via_points"],
                            end_door_hours=checked["end_door_hours"],
                            end_wheel_hours=checked["end_wheel_hours"],
+                           end_planned=checked["end_planned"],
+                           end_stop_minutes=checked["end_stop_minutes"],
                            door_rule=dict(trip_plans.DOOR_TO_DOOR,
                                           wheel=trip_plans.WHEEL_PER_OSRM_H),
                            version=_plan_version(slug),
@@ -5923,6 +5925,31 @@ def api_plan_stop_booking(slug, idx):
     except trip_plans.PlanEditError as e:
         return jsonify({"error": str(e)}), 400
     _save_plan(slug, plan)
+    return _plan_saved(slug)
+
+
+@app.route('/api/plans/<slug>/stops/<int:idx>/outings/<day>', methods=['PUT'])
+def api_plan_set_outing(slug, idx, day):
+    """A day's outing from night `idx`'s campground: its places in loop order, and
+    the loop's distance, time and roads when the browser routed it (AWH 2026-12-08).
+    An empty list of places removes the outing."""
+    plan, err = _plan_for_edit(slug)
+    if err:
+        return err
+    data = request.get_json(silent=True) or {}
+    rec = trip_plans.outing_record(plan, idx, day) or {}
+    # As with legs: routing an outing a swap flagged, places unchanged, finishes
+    # that swap rather than being an Undo step of its own.
+    before = (bool(rec.get("needs_route")), json.dumps(rec.get("places") or []))
+    try:
+        trip_plans.set_outing(plan, idx, day, data.get("places", []), data.get("miles"),
+                              data.get("drive_hours"), data.get("route"))
+    except trip_plans.PlanEditError as e:
+        return jsonify({"error": str(e)}), 400
+    after = trip_plans.outing_record(plan, idx, day) or {}
+    completes = before[0] and after and not after.get("needs_route") and \
+        before[1] == json.dumps(after.get("places") or [])
+    _save_plan(slug, plan, undo_step=not completes)
     return _plan_saved(slug)
 
 
@@ -6406,6 +6433,12 @@ def _car_key_record():
     return (key, rec) if isinstance(rec, dict) else (None, None)
 
 
+def _car_stops(planned):
+    """A day's planned stops (museums and the like) for the car app."""
+    return [{"name": p["name"], "lat": p["pt"][0], "lng": p["pt"][1],
+             "minutes": p.get("minutes"), "note": p.get("note")} for p in planned or []]
+
+
 def _car_plans():
     """Each plan's driving legs as points the app can route between."""
     out = []
@@ -6426,13 +6459,24 @@ def _car_plans():
             legs.append({"date": s.get("date"), "day": s.get("day"),
                          "from": prev, "via": s.get("via_points") or [],
                          "to": pt[0], "name": live.get("name") or s.get("name"),
-                         "campground_id": live.get("id"), "nights": s.get("nights")})
+                         "campground_id": live.get("id"), "nights": s.get("nights"),
+                         "stops": _car_stops(s.get("planned"))})
+            # A day spent here with an outing is a loop from the campground and
+            # back, so the app follows it as it does a driving day.
+            for o in s.get("outing_days") or []:
+                if o["places"]:
+                    legs.append({"date": o["date"], "day": s.get("day"), "from": pt[0],
+                                 "via": [p["pt"] for p in o["places"]], "to": pt[0],
+                                 "name": live.get("name") or s.get("name"),
+                                 "campground_id": live.get("id"), "nights": None,
+                                 "outing": True, "stops": _car_stops(o["places"])})
             prev = pt[0]
         end = plan.get("end") or {}
         if anchor and prev and end.get("date"):
             legs.append({"date": end.get("date"), "day": end.get("day"), "from": prev,
                          "via": checked["end_via_points"], "to": anchor[0],
-                         "name": "Home", "campground_id": None, "nights": None})
+                         "name": "Home", "campground_id": None, "nights": None,
+                         "stops": _car_stops(checked["end_planned"])})
         out.append({"slug": slug, "title": plan.get("title") or slug,
                     "depart": plan.get("depart"), "return": plan.get("return"),
                     "legs": legs})

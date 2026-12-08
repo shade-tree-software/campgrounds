@@ -28,7 +28,11 @@ hidden; the label tells you which side it's on.
 1. **Plan day:** when a trip plan has a driving day dated today and the car is within 3 km of
    that day's road line, stops are ordered by where they fall further along the line. Times are
    0.89 × OSRM's car times (EKKO's measured pace at the wheel, no stops); a stop off the route adds
-   its detour at about 30 mph.
+   its detour at about 30 mph. The day's own planned stops (a museum, a viewpoint, added on the plan
+   page) lead the list as "Planned: …", up to two, with the time planned there. A day spent at a
+   campground with an outing is followed the same way: the outing is a loop from the campground
+   and back, and the car's heading decides which way along it you're going when it uses the same
+   road out and back.
 2. **No plan, or off the plan's line:** the direction of the last ~1.5 km driven at road speed
    (over ~20 mph). It survives stops, so a gas station or parking lot doesn't scramble it, and
    expires after 20 minutes without road-speed driving. Stops within 50° of that direction count.

@@ -166,11 +166,73 @@ def wheel_hours(drive_hours):
     return round(WHEEL_PER_OSRM_H * drive_hours, 1)
 
 
-def door_to_door_hours(drive_hours):
-    """A day's expected length, stops included, from OSRM's car drive hours."""
+def door_to_door_hours(drive_hours, stop_minutes=0):
+    """A day's expected length from OSRM's car drive hours.
+
+    The measured rule already holds the usual breaks (stretch, bathroom, lunch,
+    fuel); `stop_minutes` is the time planned at the day's own stops (a museum,
+    a viewpoint), which it doesn't, so that is added on top (AWH 2026-12-08).
+    """
     if not isinstance(drive_hours, (int, float)) or drive_hours <= 0:
         return None
-    return round(DOOR_TO_DOOR["base_h"] + DOOR_TO_DOOR["per_osrm_h"] * drive_hours, 1)
+    return round(DOOR_TO_DOOR["base_h"] + DOOR_TO_DOOR["per_osrm_h"] * drive_hours
+                 + (stop_minutes or 0) / 60, 1)
+
+
+# ── Planned stops and outings (AWH 2026-12-08) ───────────────────────────────
+#
+# A museum or a viewpoint on the way is a waypoint you get out at: an item of
+# the leg's `via` carrying `"stop": true` and, optionally, `minutes` (time
+# planned there), `note` and `url`. Being a waypoint, the day's route, miles
+# and hours already run through it; its minutes count toward the day's door to
+# door figure. A day spent at a campground (a stop's second night onward) may
+# hold `outings`: [{"date", "places": [stop items], "miles", "drive_hours",
+# "route"}], routed as a loop from the campground and back. None of this is in
+# the campground database: it belongs to the one plan.
+
+MAX_STOP_MINUTES = 24 * 60
+MAX_OUTING_PLACES = 10
+
+
+def _stop_extras(item):
+    """The planned-stop fields of a via/outing item, cleaned; {} for a bare waypoint."""
+    out = {}
+    try:
+        m = int(round(float(item.get("minutes"))))
+    except (TypeError, ValueError):
+        m = None
+    if m is not None and 0 < m <= MAX_STOP_MINUTES:
+        out["minutes"] = m
+    note = str(item.get("note") or "").replace("\r\n", "\n").strip()[:500]
+    if note:
+        out["note"] = note
+    url = str(item.get("url") or "").strip()[:500]
+    if url.startswith(("https://", "http://")):
+        out["url"] = url
+    return out
+
+
+def planned_stops(raw):
+    """The stop items of a `via` or outing list, each with its point as `pt`."""
+    out = []
+    for item in raw if isinstance(raw, list) else []:
+        if not (isinstance(item, dict) and item.get("stop")):
+            continue
+        pt = _via_points([item])
+        if pt:
+            out.append({"name": item.get("name") or "Stop", "location": item.get("location"),
+                        "pt": pt[0], **_stop_extras(item)})
+    return out
+
+
+def stop_minutes(stops):
+    return sum(s.get("minutes") or 0 for s in stops)
+
+
+def _hm(minutes):
+    """90 -> '1 h 30 min', 45 -> '45 min', 120 -> '2 h'."""
+    h, m = divmod(int(minutes), 60)
+    return " ".join(x for x in (f"{h} h" if h else "", f"{m} min" if m else "") if x) or "0 min"
 
 
 def _limits(plan):
@@ -182,8 +244,9 @@ def _limits(plan):
 def _leg_findings(legs, cons, family_legs=()):
     """{leg index: [findings]} for the driving days in order.
 
-    legs: [(miles, hours)] for every drive, first day out to the drive home,
-    hours being OSRM's car hours. A day is judged by EKKO's time at the wheel
+    legs: [(miles, hours, stop minutes)] for every drive, first day out to the
+    drive home, hours being OSRM's car hours and the minutes the time planned at
+    the day's own stops (counted door to door, AWH 2026-12-08). A day is judged by EKKO's time at the wheel
     (`wheel_hours`) against the `*_drive_hours` limits and door to door
     (`door_to_door_hours`) against the `*_total_hours` ones.
     A day over the normal limit is a LONG day, allowed when it is within the
@@ -196,8 +259,8 @@ def _leg_findings(legs, cons, family_legs=()):
     every = long.get("one_in_days") or 5
     out, last_long = {}, None
     num = lambda v: isinstance(v, (int, float))
-    for k, (mi, osrm_h) in enumerate(legs):
-        h, t = wheel_hours(osrm_h), door_to_door_hours(osrm_h)
+    for k, (mi, osrm_h, stop_min) in enumerate(legs):
+        h, t = wheel_hours(osrm_h), door_to_door_hours(osrm_h, stop_min)
         # (value, daily cap, long-day cap, unit) for each way a day is measured.
         measures = ((mi, cons.get("max_miles_per_day"), long.get("max_miles"), "mi"),
                     (h, cons.get("max_drive_hours_per_day"), long.get("max_drive_hours"), "h driving"),
@@ -207,6 +270,8 @@ def _leg_findings(legs, cons, family_legs=()):
             continue
         fig = " / ".join(f"{v:g} {u}" for v, u in ((mi, "mi"), (h, "h driving"), (t, "h door to door"))
                          if num(v))
+        if stop_min:
+            fig += f", {_hm(stop_min)} of it at planned stops"
         # Informational on the page (AWH 2026-12-08): a day past the limits is
         # a choice the family may make once the plan is theirs, so it is noted,
         # never counted as something to fix. When Claude DRAFTS a plan the same
@@ -235,6 +300,34 @@ def _leg_findings(legs, cons, family_legs=()):
     return out
 
 
+def _outing_days(stop, night_dates):
+    """(one record per day spent at this stop, outings whose date isn't one).
+
+    The days are the stop's nights after the first (arrive, then stay put),
+    each with its outing places, loop figures and the day's estimates; a day
+    with no outing is listed too, so the page can offer one.
+    """
+    stored = {}
+    stray = []
+    days = [d.isoformat() for d in night_dates[1:]]
+    for o in stop.get("outings") or []:
+        if isinstance(o, dict) and o.get("date") in days:
+            stored[o["date"]] = o
+        elif isinstance(o, dict):
+            stray.append(o)
+    out = []
+    for iso in days:
+        o = stored.get(iso) or {}
+        places = planned_stops(o.get("places"))
+        mins = stop_minutes(places)
+        out.append({"date": iso, "label": day_label(date.fromisoformat(iso)), "places": places,
+                    "stop_minutes": mins, "miles": o.get("miles"), "route": o.get("route"),
+                    "needs_route": bool(o.get("needs_route")),
+                    "wheel_hours": wheel_hours(o.get("drive_hours")),
+                    "door_hours": door_to_door_hours(o.get("drive_hours"), mins)})
+    return out, stray
+
+
 def check_plan(plan, entries_by_id, policies=None, today=None):
     """The plan's stops with live findings attached.
 
@@ -252,8 +345,12 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
     family = {k for k, s in enumerate(raw_stops)
               if (entries_by_id.get(s.get("campground_id")) or {}).get("kind") == "family"}
     family_legs = family | {k + 1 for k in family}     # the drive in and the drive out
-    leg_f = _leg_findings([(s.get("miles"), s.get("drive_hours")) for s in raw_stops]
-                          + ([(end.get("miles"), end.get("drive_hours"))] if end else []),
+    leg_stops = [planned_stops(s.get("via")) for s in raw_stops]
+    end_stops = planned_stops(end.get("via")) if end else []
+    leg_f = _leg_findings([(s.get("miles"), s.get("drive_hours"), stop_minutes(ps))
+                           for s, ps in zip(raw_stops, leg_stops)]
+                          + ([(end.get("miles"), end.get("drive_hours"), stop_minutes(end_stops))]
+                             if end else []),
                           cons, family_legs)
     stops_out = []
     prev_serviced = True        # leaving home with empty tanks and a full fresh tank
@@ -268,8 +365,10 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
             nights = 1
         stop["nights"] = nights
         stop["via_points"] = _via_points(stop.get("via"))
+        stop["planned"] = leg_stops[si]
+        stop["stop_minutes"] = stop_minutes(leg_stops[si])
         stop["wheel_hours"] = wheel_hours(stop.get("drive_hours"))
-        stop["door_hours"] = door_to_door_hours(stop.get("drive_hours"))
+        stop["door_hours"] = door_to_door_hours(stop.get("drive_hours"), stop["stop_minutes"])
         night_dates = [arrive + timedelta(days=i) for i in range(nights)] if arrive else []
         stop["night_dates"] = [d.isoformat() for d in night_dates]
         if night_dates:
@@ -284,6 +383,16 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
         if stop.get("needs_route"):
             findings.append({"level": "unknown",
                              "text": "Drive into this stop not recalculated yet"})
+
+        # Days spent here (every night after the first): their outings, if any.
+        stop["outing_days"], stray = _outing_days(stop, night_dates)
+        for o in stray:
+            findings.append({"level": "unknown",
+                             "text": f"An outing dated {o.get('date')} isn't a day spent here"})
+        for o in stop["outing_days"]:
+            if o["places"] and o.get("needs_route"):
+                findings.append({"level": "unknown",
+                                 "text": f"Outing on {o['label']} not routed yet"})
 
         # Dump + potable water at least every other night.
         serviced = stop.get("dump") is True and stop.get("potable_water") is True
@@ -368,6 +477,7 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
         stops_out.append(stop)
 
     end_findings = list(leg_f.get(len(raw_stops), [])) if end else []
+    end_min = stop_minutes(end_stops)
     if end.get("needs_route"):
         end_findings.append({"level": "unknown", "text": "Drive home not recalculated yet"})
     for f in end_findings:
@@ -381,7 +491,8 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
     return {"stops": stops_out, "end_findings": end_findings, "limits": cons,
             "end_via_points": _via_points(end.get("via")),
             "end_wheel_hours": wheel_hours(end.get("drive_hours")),
-            "end_door_hours": door_to_door_hours(end.get("drive_hours")),
+            "end_door_hours": door_to_door_hours(end.get("drive_hours"), end_min),
+            "end_planned": end_stops, "end_stop_minutes": end_min,
             "end_label": day_label(end_date) if end_date else None,
             "summary": {**counts, "nights": sum(s["nights"] for s in stops_out),
                         "miles": round(miles),
@@ -488,6 +599,10 @@ def replace_stop(plan, idx, entry, policies=None, today=None):
         rec = leg_record(plan, leg)
         if rec is not None:
             _needs_route(rec)
+    # Outings loop from the campground, so theirs are re-routed from the new one.
+    for o in stop.get("outings") or []:
+        if isinstance(o, dict) and o.get("places"):
+            _needs_route(o)
     _retotal(plan, today)
     return plan
 
@@ -528,24 +643,36 @@ def set_stop_booking(plan, idx, reserved=None, user_note=None):
     return plan
 
 
-def _clean_via(raw):
+def _clean_via(raw, all_stops=False, limit=MAX_VIAS, what="waypoints on one day"):
+    """A leg's `via` (or an outing's places) as sent by the browser, cleaned.
+
+    A planned stop keeps `stop: true` and its `minutes` / `note` / `url`; a bare
+    waypoint is only a name and a point. `all_stops` makes every item a stop.
+    """
     if not isinstance(raw, list):
         raise PlanEditError("Waypoints must be a list")
-    if len(raw) > MAX_VIAS:
-        raise PlanEditError(f"At most {MAX_VIAS} waypoints on one day")
+    if len(raw) > limit:
+        raise PlanEditError(f"At most {limit} {what}")
     out = []
     for item in raw:
-        name = ""
+        name, extra, is_stop = "", {}, all_stops
         if isinstance(item, dict):
             name = str(item.get("name") or "").strip()[:80]
+            is_stop = is_stop or bool(item.get("stop"))
+            extra = _stop_extras(item) if is_stop else {}
             item = item.get("location")
         if isinstance(item, (list, tuple)) and len(item) == 2:
             item = f"{item[0]},{item[1]}"
         pt = _via_points([item])
         if not pt:
-            raise PlanEditError("A waypoint has no valid location")
+            raise PlanEditError("A stop has no valid location" if is_stop
+                                else "A waypoint has no valid location")
         lat, lng = pt[0]
-        out.append({"name": name or "Waypoint", "location": f"{lat:.5f},{lng:.5f}"})
+        rec = {"name": name or ("Stop" if is_stop else "Waypoint"), "location": f"{lat:.5f},{lng:.5f}"}
+        if is_stop:
+            rec["stop"] = True
+            rec.update(extra)
+        out.append(rec)
     return out
 
 
@@ -571,4 +698,57 @@ def set_leg(plan, leg, via, miles=None, drive_hours=None, route=None, today=None
     else:
         _needs_route(rec)
     _retotal(plan, today)
+    return plan
+
+
+def outing_record(plan, idx, day):
+    """The stored outing for stops[idx] on `day` ("YYYY-MM-DD"), or None."""
+    stops = plan.get("stops") or []
+    if not (isinstance(idx, int) and 0 <= idx < len(stops)):
+        return None
+    for o in stops[idx].get("outings") or []:
+        if isinstance(o, dict) and o.get("date") == day:
+            return o
+    return None
+
+
+def set_outing(plan, idx, day, places, miles=None, drive_hours=None, route=None, today=None):
+    """One day's outing from stops[idx]: its places, in loop order, and figures.
+
+    `day` must be a day spent there (a night after the first). An empty list of
+    places removes the outing. Figures sent with the places clear `needs_route`,
+    as `set_leg` does; without them the outing waits for the browser to route it.
+    """
+    today = today or date.today()
+    stops = plan.get("stops") or []
+    if not (isinstance(idx, int) and 0 <= idx < len(stops)):
+        raise PlanEditError("No such night in this plan")
+    stop = stops[idx]
+    arrive = _parse_date(stop.get("date"))
+    try:
+        nights = max(int(stop.get("nights") or 1), 1)
+    except (TypeError, ValueError):
+        nights = 1
+    days = [(arrive + timedelta(days=i)).isoformat() for i in range(1, nights)] if arrive else []
+    if day not in days:
+        raise PlanEditError("That isn't a day spent at this campground")
+    clean = _clean_via(places, all_stops=True, limit=MAX_OUTING_PLACES, what="places on one outing")
+    outings = [o for o in stop.get("outings") or [] if not (isinstance(o, dict) and o.get("date") == day)]
+    if clean:
+        rec = {"date": day, "places": clean}
+        routed = isinstance(miles, (int, float)) and isinstance(drive_hours, (int, float))
+        if routed:
+            if not (0 <= miles <= 3000 and 0 <= drive_hours <= 60):
+                raise PlanEditError("Implausible distance or time")
+            rec.update(miles=round(miles), drive_hours=round(drive_hours, 2),
+                       route=(str(route).strip()[:400] or None) if route else None)
+        else:
+            _needs_route(rec)
+        outings.append(rec)
+    outings.sort(key=lambda o: str(o.get("date")))
+    if outings:
+        stop["outings"] = outings
+    else:
+        stop.pop("outings", None)
+    plan["updated"] = today.isoformat()
     return plan
