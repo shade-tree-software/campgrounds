@@ -1,0 +1,55 @@
+{
+  "id": 10633,
+  "checked": "2026-12-08",
+  "sources": [
+    "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=149 (plain curl 2026-12-08): 'Year-round Camping'; '227 electrical sites with water / 60 tent sites / 27 yurts / 3 group tent camps / Hiker/Biker camp / Flush toilets and showers / Firewood for sale / RV dump station / One extra vehicle allowed per site'; 'There is a $10 fee to use the dump station ... Registered state park camping guests only need to pay once per stay'; 'We close our tent-only loops (H and I loops) after the summer season'; 'Open for camping year round'; 'Call for park info: 541-867-4715'; only alert a 2022 firewood advisory",
+    "https://stateparks.oregon.gov/index.cfm?do=reserve.rates (plain curl 2026-12-08): 'Rates Effective May 1, 2026'; 'Rates include lodging tax'; 'from October 1 to April 30, weekday rates at a lower price than weekends'",
+    "https://oregonstateparks.reserveamerica.com/camping/south-beach-state-park/r/campsiteDetails.do?siteId=4546&contractCode=OR&parkId=402165&arvdate=1/12/2027&lengthOfStay=1 (plain curl 2026-12-08, site A12 STANDARD): January 2027 calendar - Tue-Thu and Mon nights $38 resident / $47 non-resident, Fri-Sun nights $56 / $70",
+    "audit/state_park_fees/or_sites_2026-10-12.json and or_site_details_2026-10-12.jsonl and or_booking_rates_2026-10-12.jsonl (ReserveAmerica parkId 402165, read 2026-10-12): 227 STANDARD/ADA STANDARD sites in loops A-G, all back-in, 30-56 ft (223 with a posted length of 23 ft+), 'Electricity Hookup 30', 'Water Hookup Y', 'Full Hookup - no'; tent loops H and I; June 2027 quotes $60 standard, $34 tent",
+    "Esri World_Imagery export 2026-12-08 (1400 m square): loops A-I run north-north-east in shore-pine dune forest west of US-101 (the highway is east, not between camp and sea); the west edge of the loops is ~390 m from the foredune and ~450-500 m from the wet sand, across the park's own dune forest crossed by beach trails; a forest band blocks any sightline to the ocean; stored pin on loop A/B (fine)"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 38,
+        "nightly_high": 60,
+        "currency": "USD",
+        "surcharges": null,
+        "tax": {"included": true},
+        "checked": "2026",
+        "note": "Water-and-electric sites for Oregon residents: $38 on October-April weekday nights and $56 on Friday-Sunday nights (January 2027 calendar), $60 in June (2027 quotes); tent sites $34 in June. Rates include lodging tax."
+      },
+      "source": "https://oregonstateparks.reserveamerica.com/camping/south-beach-state-park/r/campsiteDetails.do?siteId=4546&contractCode=OR&parkId=402165&arvdate=1/12/2027&lengthOfStay=1 (Jan 2027: $38 weekdays, $56 Fri-Sun), read 2026-12-08; or_booking_rates_2026-10-12.jsonl (June 2027 $60 standard, $34 tent), read 2026-10-12; https://stateparks.oregon.gov/index.cfm?do=reserve.rates ('Rates include lodging tax'), read 2026-12-08",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30, "water": true, "sewer": false},
+      "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=149 ('227 electrical sites with water'), read 2026-12-08; or_site_details_2026-10-12.jsonl ('Electricity Hookup 30', 'Water Hookup Y'; 'Full Hookup - no'), read 2026-10-12",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 287, "max_rig_ft": 56, "pull_through": false},
+      "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=149 ('227 electrical sites with water / 60 tent sites'), read 2026-12-08; or_sites_2026-10-12.json (every site Back-In, standard sites 30-56 ft), read 2026-10-12",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "showers": true, "dump": true},
+      "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=149 ('Flush toilets and showers'; 'RV dump station'), read 2026-12-08",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=149 ('Year-round Camping'; 'Open for camping year round'), read 2026-12-08",
+      "method": "manual"
+    }
+  },
+  "note": "Oregon State Parks campground in shore-pine dune forest just south of Newport and the Yaquina Bay bridge, west of US-101, near the South Jetty and its paved Jetty Trail; 27 yurts, a hiker/biker camp, playground and disc golf. The beach is a walk of about a quarter mile on trails through the park's dunes. The tent loops (H and I) close after summer; tents may use open RV sites in winter. The dump station costs $10 a stay. --Claude",
+  "summary": "OPRD page + RA (live Jan 2027 calendar + 2026-10-12 cache): 227 W/E 30 A sites + 60 tent (count 255 -> 287), back-ins to 56 ft, flush/showers/dump, year-round; resident $38 off-season weekdays to $60 summer, tax included (low 60 -> 38, weekend 0 cleared). Coastal inland confirmed (beach ~400-500 m via the park's dune trails, no highway between, no ocean sightline). Phone -> park line 541-867-4715.",
+  "flags": [
+    "PHONE: stored 800-452-5687 is the statewide reservation line (policy row) -> 541-867-4715 ('Call for park info', OPRD park page).",
+    "FEES: stored nightly_low 60 and surcharges.weekend 0 were June-only; the live January 2027 calendar shows $38 weekdays and $56 Friday-Sunday for residents - low set to $38, the weekend surcharge object cleared (weekends cost more October-April), detail in fees.note.",
+    "WATERFRONT coastal inland confirmed: no RV site has the ocean in sight (a shore-pine forest band lies between the loops and the foredune) and the loops are not in open shore dunes; the beach is ~390 m to the foredune / ~450-500 m to the wet sand from the west edge of the loops on the park's own trails, with US-101 on the far (east) side - an easy walk under a mile with nothing between.",
+    "SITES: count 287 = 227 electrical + 60 tent sites (OPRD page); 3 group tent camps and 27 yurts not counted. Max 56 ft back-in (RA catalog cached 2026-10-12); all sites back-in.",
+    "No split: loops A-I are one contiguous campground on one park road."
+  ]
+}

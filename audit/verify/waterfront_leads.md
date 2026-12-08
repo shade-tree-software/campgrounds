@@ -1991,3 +1991,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10797 Page Springs (p3-929): Donner und Blitzen ~8-12 m wide; sites 7, 8, 12 ~20 m behind a patchy willow fringe - creekside lead for 8/12 if site photos show a way through (kept riverview).
 - 10865 Paulina Lake (p3-929): sites 36 (43.71302,-121.27199) and 38 (43.71282,-121.27234) ~40-45 m from shore under continuous canopy - lakeview lead (kept not waterfront; rec.gov "no beach access").
 - 11030 Port of Siuslaw (p3-929): the water is the Siuslaw estuary (~300 m) - by the vocabulary a bayview, not riverview; the 28 front-row "waterfront" sites have ~5 m grass + ~5 m path before the shore - bayfront possible if the path counts as unused ground (old evidence read it as a road); site numbers unread (JS map).
+- 10728 Schwarz Park (p3-930): Row River ~20-30 m wide (below the dam rule); sites 003D-009 along the bank under continuous canopy - creekside lead.
+- 10706 Smiling River (p3-930): rec.gov tags 009-017 and 019-025 "Riverfront"; Metolius ~20-28 m wide, sites 35-55 m under pine - creekside lead (kept riverview).
+- 11156 Sawyer's Landing (p3-930): bayfront holds for the shore row only (centre ~44.6020,-124.0099); the lot across the road is bayview at best.
