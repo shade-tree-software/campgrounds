@@ -27,7 +27,7 @@
 {% block content %}
 <div class="plans-page">
   <h2>Trip plans</h2>
-  <p class="plans-intro">Plans drafted with Claude, checked against the campground database as it stands today: closures, seasons, the daily driving limits and the dump-and-water rhythm. Read-only for now.</p>
+  <p class="plans-intro">Plans drafted with Claude, checked against the campground database as it stands today: closures, seasons, the daily driving limits and the dump-and-water rhythm.</p>
   {% if plans %}
   <ul class="plan-list">
     {% for row in plans %}{% set p = row.plan %}{% set s = row.summary %}
@@ -41,6 +41,7 @@
         {% if s.warn %}<span class="flag-chip warn">{{ s.warn }} to check</span>{% endif %}
         {% if s.unknown %}<span class="flag-chip unknown">{{ s.unknown }} unknown</span>{% endif %}
         {% if not (s.problem or s.warn or s.unknown) %}<span class="flag-chip ok">No issues found</span>{% endif %}
+        {% if s.bookable %}<span class="flag-chip {{ 'ok' if s.reserved == s.bookable else 'unknown' }}">{{ s.reserved }} of {{ s.bookable }} reserved</span>{% endif %}
       </div>
     </a></li>
     {% endfor %}

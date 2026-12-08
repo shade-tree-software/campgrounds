@@ -88,6 +88,20 @@
   .plan-tools + #plan-map { margin-top: .5rem; }
   .day-links button { padding: .05rem .55rem; font-size: .78rem; }
   .day-replaced { font-size: .78rem; color: var(--gray); margin-top: .2rem; }
+  .day-replaced .cancel { color: var(--red); font-weight: 600; }
+  .reserved-chip { font-size: .72rem; font-weight: 700; color: #1d6b34; background: #e4f3e8;
+    border-radius: 999px; padding: .05rem .5rem; align-self: center; }
+  .day-links .reserve-toggle { display: inline-flex; align-items: center; gap: .3rem; color: #333; cursor: pointer; }
+  .day-links .reserve-toggle input { width: auto; margin: 0; }
+  .my-note { font-size: .85rem; margin-top: .4rem; padding: .35rem .6rem; background: #fff8e1;
+    border-left: 3px solid var(--gold); border-radius: 4px; white-space: pre-wrap; max-width: 85ch; }
+  .note-panel { margin-top: .5rem; }
+  .note-panel textarea { width: 100%; max-width: 85ch; min-height: 4.5rem; padding: .35rem .5rem;
+    border: 1px solid #c7cdd8; border-radius: 6px; font: inherit; font-size: .88rem; box-sizing: border-box; }
+  .note-panel .row { display: flex; gap: .4rem; margin-top: .3rem; }
+  .note-panel button { border: 1px solid #c7cdd8; background: #fff; color: var(--navy); border-radius: 999px;
+    padding: .2rem .7rem; font-size: .82rem; cursor: pointer; }
+  .note-panel button.save { background: var(--navy); color: #fff; border-color: var(--navy); }
   .replace-panel { margin-top: .5rem; border-top: 1px solid var(--gray-light); padding-top: .5rem; }
   .replace-panel input { width: 100%; max-width: 360px; padding: .3rem .5rem; border: 1px solid #c7cdd8; border-radius: 6px; font-size: .9rem; }
   .replace-list { list-style: none; padding: 0; margin: .4rem 0 0; max-height: 320px; overflow-y: auto; }
@@ -121,6 +135,7 @@
     {% if summary.warn %}<span class="flag-chip warn">{{ summary.warn }} to check</span>{% endif %}
     {% if summary.unknown %}<span class="flag-chip unknown">{{ summary.unknown }} unknown</span>{% endif %}
     {% if not (summary.problem or summary.warn or summary.unknown) %}<span class="flag-chip ok">No issues found</span>{% endif %}
+    {% if summary.bookable %}<span class="flag-chip {{ 'ok' if summary.reserved == summary.bookable else 'unknown' }}">{{ summary.reserved }} of {{ summary.bookable }} reserved</span>{% endif %}
   </div>
 
   {% set c = limits %}
@@ -157,6 +172,7 @@
         <span class="day-date">{{ s.arrive_label or s.date }}{% if s.nights > 1 %} – {{ s.leave_label }} · {{ s.nights }} nights{% endif %}</span>
         <span class="day-name">{% if e %}<a href="/campgrounds/map?focus={{ e.id }}">{{ e.name }}</a>{% else %}{{ s.name }}{% endif %}</span>
         <span class="day-state">{{ (e and e.state) or s.state or '' }}</span>
+        {% if s.reserved and s.bookable %}<span class="reserved-chip">✓ Reserved</span>{% endif %}
       </div>
       {% set c = limits %}
       <div class="day-leg">
@@ -173,15 +189,22 @@
           {% if e.waterfront and e.waterfront != 'not waterfront' %}<span class="fact">{{ e.waterfront }}</span>{% endif %}
         {% endif %}
       </div>
-      {% if s.replaced %}<div class="day-replaced">Replaced {{ s.replaced.name }} ({{ s.replaced.on }})</div>{% endif %}
+      {% if s.replaced %}<div class="day-replaced">Replaced {{ s.replaced.name }} ({{ s.replaced.on }}){% if s.replaced.reserved %} · <span class="cancel">it was reserved: cancel that booking</span>{% endif %}{% if s.replaced.user_note %} · its note: {{ s.replaced.user_note }}{% endif %}</div>{% endif %}
       {% if s.note %}<div class="day-note">{{ s.note }}</div>{% endif %}
+      <div class="my-note"{% if not s.user_note %} hidden{% endif %}>{{ s.user_note or '' }}</div>
       {% if s.findings %}<ul class="day-findings">{% for f in s.findings %}<li class="{{ f.level }}">{{ f.text }}</li>{% endfor %}</ul>{% endif %}
       <div class="day-links">
-        <button type="button" class="replace-btn" data-stop="{{ loop.index0 }}">Replace…</button>
+        {% if s.bookable %}<label class="reserve-toggle"><input type="checkbox" class="reserve-box" data-stop="{{ loop.index0 }}"{% if s.reserved %} checked{% endif %}> Reserved</label>{% endif %}
+        <button type="button" class="note-btn" data-stop="{{ loop.index0 }}">{{ 'Edit note' if s.user_note else 'Add note' }}</button>
+        <button type="button" class="replace-btn" data-stop="{{ loop.index0 }}" data-reserved="{{ 'true' if s.reserved and s.bookable else '' }}" data-has-note="{{ 'true' if s.user_note else '' }}">Replace…</button>
         {% if e %}{% if e.ownership == 'federal' %}<a href="/campgrounds/availability?cg={{ e.name | urlencode }}&state={{ e.state | urlencode }}">Availability</a>{% endif %}
         {% if e.booking_url %}<a href="{{ e.booking_url }}" target="_blank" rel="noopener">Book</a>{% endif %}
         {% if e.website %}<a href="{{ e.website.split('\n')[0] }}" target="_blank" rel="noopener">Website</a>{% endif %}
         {% if e.phone %}<a href="tel:{{ e.phone }}">{{ e.phone }}</a>{% endif %}{% endif %}
+      </div>
+      <div class="note-panel" hidden>
+        <textarea maxlength="2000" placeholder="Gate code, when the gate closes, site number, check-in…">{{ s.user_note or '' }}</textarea>
+        <div class="row"><button type="button" class="save">Save note</button><button type="button" class="cancel">Cancel</button></div>
       </div>
       <div class="replace-panel" hidden>
         <input type="search" placeholder="Search by name, or pick a nearby campground below" autocomplete="off">
@@ -574,7 +597,10 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
           m.textContent = meta;
           if (c.closed) { const x = document.createElement('span'); x.className = 'closed'; x.textContent = ' · temporarily closed'; m.appendChild(x); }
           li.querySelector('button').addEventListener('click', async () => {
-            if (!confirm(`Put ${c.name} in place of this night's campground? The drives in and out will be recalculated.`)) return;
+            let ask = `Put ${c.name} in place of this night's campground? The drives in and out will be recalculated.`;
+            if (btn.dataset.reserved) ask += '\n\nThis night is marked Reserved: the booking at the old campground will need cancelling.';
+            if (btn.dataset.hasNote) ask += '\n\nYour note stays with the old campground (shown under "Replaced").';
+            if (!confirm(ask)) return;
             try { await api('POST', `/api/plans/${encodeURIComponent(SLUG)}/stops/${idx}/campground`, { campground_id: c.id }); location.reload(); }
             catch (e) { window.toast(e.message, 'error'); }
           });
@@ -587,6 +613,32 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
       if (!panel.hidden) { load(); input.focus(); }
     });
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 300); });
+  });
+
+  // Reserved box and the user's own note (AWH 2026-12-07). Each save is an
+  // Undo step; the page reloads so the counts and booking findings follow.
+  const bookingUrl = idx => `/api/plans/${encodeURIComponent(SLUG)}/stops/${idx}/booking`;
+  document.querySelectorAll('.reserve-box').forEach(box => {
+    box.addEventListener('change', async () => {
+      box.disabled = true;
+      try { await api('PUT', bookingUrl(+box.dataset.stop), { reserved: box.checked }); location.reload(); }
+      catch (e) { box.checked = !box.checked; box.disabled = false; window.toast(e.message, 'error'); }
+    });
+  });
+  document.querySelectorAll('.note-btn').forEach(btn => {
+    const card = btn.closest('.day-card');
+    const panel = card.querySelector('.note-panel');
+    const area = panel.querySelector('textarea');
+    const shown = card.querySelector('.my-note');
+    btn.addEventListener('click', () => {
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) { area.value = shown.textContent; area.focus(); }
+    });
+    panel.querySelector('.cancel').addEventListener('click', () => { panel.hidden = true; });
+    panel.querySelector('.save').addEventListener('click', async () => {
+      try { await api('PUT', bookingUrl(+btn.dataset.stop), { user_note: area.value }); location.reload(); }
+      catch (e) { window.toast(e.message, 'error'); }
+    });
   });
 })();
 </script>

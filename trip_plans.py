@@ -292,7 +292,10 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
             # fcfs "always" means walk-ups are taken ALONGSIDE reservations
             # (Pennsylvania's honour envelope), not instead of them; only an
             # entry that takes no reservations at all is first-come only.
-            if booking.get("reservable") is False:
+            # A night already reserved (AWH 2026-12-07) has nothing left to book.
+            if stop.get("reserved"):
+                pass
+            elif booking.get("reservable") is False:
                 findings.append({"level": "warn", "text": "First-come, first-served only"})
             elif book_opens and book_opens <= today:
                 findings.append({"level": "warn",
@@ -315,6 +318,8 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
                 "electric": val("hookups").get("electric"),
             }
         stop["findings"] = findings
+        # A relative's house is never booked; every other night may be.
+        stop["bookable"] = not (stop["entry"] and stop["entry"].get("kind") == "family")
         for f in findings:
             if f["level"] in counts:
                 counts[f["level"]] += 1
@@ -335,7 +340,9 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
             "end_via_points": _via_points(end.get("via")),
             "end_label": day_label(end_date) if end_date else None,
             "summary": {**counts, "nights": sum(s["nights"] for s in stops_out),
-                        "miles": round(miles)}}
+                        "miles": round(miles),
+                        "bookable": sum(1 for s in stops_out if s["bookable"]),
+                        "reserved": sum(1 for s in stops_out if s["bookable"] and s.get("reserved"))}}
 
 
 # ── Edits (AWH 2026-12-07) ───────────────────────────────────────────────────
@@ -425,11 +432,55 @@ def replace_stop(plan, idx, entry, policies=None, today=None):
     stop["dump"], stop["potable_water"] = entry_services(entry, policies)
     stop.pop("note", None)
     stop["replaced"] = {"name": old, "on": today.isoformat()}
+    # The reservation and the user's own note were for the old campground: they
+    # ride along on `replaced` so the page can say there's a booking to cancel
+    # and the gate code isn't simply lost.
+    if stop.pop("reserved", None):
+        stop["replaced"]["reserved"] = True
+    old_note = stop.pop("user_note", None)
+    if old_note:
+        stop["replaced"]["user_note"] = old_note
     for leg in (idx, idx + 1):
         rec = leg_record(plan, leg)
         if rec is not None:
             _needs_route(rec)
     _retotal(plan, today)
+    return plan
+
+
+MAX_USER_NOTE = 2000
+
+
+def set_stop_booking(plan, idx, reserved=None, user_note=None):
+    """A night's Reserved box and the user's own note (AWH 2026-12-07).
+
+    The note is for what the trip needs on the day: gate codes, when the gate
+    closes, the site number. It is the user's, unlike `note` (the planning note
+    Claude wrote), and nothing rewrites it. Either argument left None is
+    unchanged. Both are stored only when set: `reserved` only when true, the
+    note only when non-blank.
+    """
+    stops = plan.get("stops") or []
+    if not (isinstance(idx, int) and 0 <= idx < len(stops)):
+        raise PlanEditError("No such night in this plan")
+    stop = stops[idx]
+    if reserved is not None:
+        if not isinstance(reserved, bool):
+            raise PlanEditError("reserved must be true or false")
+        if reserved:
+            stop["reserved"] = True
+        else:
+            stop.pop("reserved", None)
+    if user_note is not None:
+        if not isinstance(user_note, str):
+            raise PlanEditError("The note must be text")
+        text = user_note.replace("\r\n", "\n").strip()
+        if len(text) > MAX_USER_NOTE:
+            raise PlanEditError(f"The note is over {MAX_USER_NOTE} characters")
+        if text:
+            stop["user_note"] = text
+        else:
+            stop.pop("user_note", None)
     return plan
 
 

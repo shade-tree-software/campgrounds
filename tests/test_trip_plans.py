@@ -145,6 +145,24 @@ class TestChecks(unittest.TestCase):
         self.assertEqual(_levels(far["stops"][0]), [])
         self.assertEqual(_levels(near["stops"][0])[0][0], "warn")
 
+    def test_a_reserved_night_has_nothing_left_to_book(self):
+        open_now = {"id": 1, "name": "A", "season": {"year_round": True},
+                    "booking": {"window_opens_days": 180}}
+        fcfs = {"id": 2, "name": "B", "season": {"year_round": True},
+                "booking": {"reservable": False}}
+        fam = {"id": 3, "name": "Aunt's", "kind": "family", "location": "38.5,-110.0"}
+        a, b = _stop(1, "2027-03-01", 1), _stop(2, "2027-03-02", 2)
+        out = self.check(_plan(a, b, _stop(3, "2027-03-03", 3)), [open_now, fcfs, fam])
+        self.assertEqual([lv for lv, _ in _levels(out["stops"][0])], ["warn"])
+        self.assertEqual([lv for lv, _ in _levels(out["stops"][1])], ["warn"])
+        self.assertEqual((out["summary"]["bookable"], out["summary"]["reserved"]), (2, 0))
+        a["reserved"] = b["reserved"] = True
+        out = self.check(_plan(a, b, _stop(3, "2027-03-03", 3, )), [open_now, fcfs, fam])
+        self.assertEqual(_levels(out["stops"][0]), [])
+        self.assertEqual(_levels(out["stops"][1]), [])
+        self.assertFalse(out["stops"][2]["bookable"])            # a relative's house is never booked
+        self.assertEqual((out["summary"]["bookable"], out["summary"]["reserved"]), (2, 2))
+
     def test_walk_ups_alongside_reservations_are_not_fcfs_only(self):
         both = {"id": 1, "name": "A", "season": {"year_round": True},
                 "booking": {"reservable": True, "fcfs": "always", "window_opens_days": 330}}
@@ -336,6 +354,31 @@ class TestEdits(unittest.TestCase):
                 with self.assertRaises(trip_plans.PlanEditError):
                     trip_plans.replace_stop(p, idx, entry, {}, today=TODAY)
 
+    def test_booking_box_and_note(self):
+        p = self.plan()
+        trip_plans.set_stop_booking(p, 0, True, "  Gate code 4471\r\nGate shuts 10 pm  ")
+        self.assertEqual((p["stops"][0]["reserved"], p["stops"][0]["user_note"]),
+                         (True, "Gate code 4471\nGate shuts 10 pm"))
+        trip_plans.set_stop_booking(p, 0, user_note="Site 12")           # reserved left alone
+        self.assertEqual((p["stops"][0]["reserved"], p["stops"][0]["user_note"]), (True, "Site 12"))
+        trip_plans.set_stop_booking(p, 0, False, "   ")                   # both cleared, keys gone
+        self.assertNotIn("reserved", p["stops"][0])
+        self.assertNotIn("user_note", p["stops"][0])
+        for idx, reserved, note in ((5, True, None), (0, "yes", None), (0, None, 7), (0, None, "x" * 2001)):
+            with self.subTest(idx=idx, reserved=reserved, note=str(note)[:10]):
+                with self.assertRaises(trip_plans.PlanEditError):
+                    trip_plans.set_stop_booking(p, idx, reserved, note)
+
+    def test_replace_carries_the_booking_onto_replaced(self):
+        p = self.plan()
+        trip_plans.set_stop_booking(p, 1, True, "Gate code 4471")
+        trip_plans.replace_stop(p, 1, {"id": 7, "name": "N", "location": "32.7,-81.8"}, {}, today=TODAY)
+        stop = p["stops"][1]
+        self.assertNotIn("reserved", stop)
+        self.assertNotIn("user_note", stop)
+        self.assertEqual(stop["replaced"], {"name": "Camp 2", "on": "2026-11-30", "reserved": True,
+                                            "user_note": "Gate code 4471"})
+
     def test_set_leg_stores_figures_and_clears_the_flag(self):
         p = self.plan()
         trip_plans.replace_stop(p, 1, {"id": 7, "name": "N", "location": "32.7,-81.8"}, {}, today=TODAY)
@@ -419,6 +462,24 @@ class TestEditApi(unittest.TestCase):
         self.assertEqual(c.post("/api/plans/edit-plan/undo", json={}).status_code, 200)
         self.assertNotIn("via", self.load()["stops"][0])
 
+    def test_booking_endpoint_saves_and_undoes(self):
+        c = _client("uploader")
+        r = c.put("/api/plans/edit-plan/stops/0/booking", json={"reserved": True, "user_note": "Gate <b>4471</b>"})
+        self.assertEqual(r.status_code, 200, r.data)
+        self.assertTrue(r.get_json()["can_undo"])
+        self.assertEqual((self.load()["stops"][0]["reserved"], self.load()["stops"][0]["user_note"]),
+                         (True, "Gate <b>4471</b>"))
+        page = c.get("/plans/edit-plan").data
+        self.assertIn(b"1 of 2 reserved", page)
+        self.assertIn(b"Gate &lt;b&gt;4471&lt;/b&gt;", page)                # escaped, never markup
+        self.assertNotIn(b"Gate <b>4471</b>", page)
+        self.assertEqual(c.put("/api/plans/edit-plan/stops/0/booking", json={}).status_code, 400)
+        self.assertEqual(c.put("/api/plans/edit-plan/stops/9/booking", json={"reserved": True}).status_code, 400)
+        self.assertEqual(c.put("/api/plans/edit-plan/stops/0/booking",
+                               json={"reserved": False, "version": "1"}).status_code, 409)
+        self.assertEqual(c.post("/api/plans/edit-plan/undo", json={}).status_code, 200)
+        self.assertNotIn("reserved", self.load()["stops"][0])
+
     def test_page_shows_the_flag_and_the_replaced_name(self):
         c = _client("admin")
         c.post("/api/plans/edit-plan/stops/1/campground", json={"campground_id": 2})
@@ -450,11 +511,13 @@ class TestEditApi(unittest.TestCase):
             for method, url in (("post", "/api/plans/edit-plan/stops/0/campground"),
                                 ("put", "/api/plans/edit-plan/legs/0"),
                                 ("post", "/api/plans/edit-plan/undo"),
+                                ("put", "/api/plans/edit-plan/stops/0/booking"),
                                 ("get", "/api/plans/edit-plan/candidates?stop=0")):
                 with self.subTest(who=label, url=url):
-                    r = getattr(c, method)(url, json={"campground_id": 2, "via": []}) if method != "get" else c.get(url)
+                    r = getattr(c, method)(url, json={"campground_id": 2, "via": [], "reserved": True}) if method != "get" else c.get(url)
                     self.assertEqual(r.status_code, 403)
         self.assertEqual(self.load()["stops"][0]["campground_id"], 1)
+        self.assertNotIn("reserved", self.load()["stops"][0])
 
 
 if __name__ == "__main__":

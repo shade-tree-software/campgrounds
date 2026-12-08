@@ -5896,6 +5896,23 @@ def api_plan_set_leg(slug, leg):
     return _plan_saved(slug)
 
 
+@app.route('/api/plans/<slug>/stops/<int:idx>/booking', methods=['PUT'])
+def api_plan_stop_booking(slug, idx):
+    """A night's Reserved box and/or the user's own note (gate codes and the like)."""
+    plan, err = _plan_for_edit(slug)
+    if err:
+        return err
+    data = request.get_json(silent=True) or {}
+    if "reserved" not in data and "user_note" not in data:
+        return jsonify({"error": "Nothing to change"}), 400
+    try:
+        trip_plans.set_stop_booking(plan, idx, data.get("reserved"), data.get("user_note"))
+    except trip_plans.PlanEditError as e:
+        return jsonify({"error": str(e)}), 400
+    _save_plan(slug, plan)
+    return _plan_saved(slug)
+
+
 @app.route('/api/plans/<slug>/undo', methods=['POST'])
 def api_plan_undo(slug):
     """Put back the plan as it was before the last edit."""
