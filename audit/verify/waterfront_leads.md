@@ -1972,3 +1972,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 11187 Wallowa River RV Park (p3-922): west row ~25-35 m from the river across the loop road and a 10-20 m lawn - riverview lead (no site numbers published).
 - 11180 Whistle Stop (p3-922, dropped on presence): Powder River ~8-10 m wide, unnumbered boondock spots - creekside if ever restored.
 - 11175 Valley's Edge RV Park (p3-922): "premium spaces back up to the river" are monthly-only, behind a 25-40 m tree belt - no value.
+- 11019 Bastendorff Beach County Park (p3-923): beach 150-350 m from the loops by the park's own road, no highway between - coastal inland lead (kept not waterfront).
+- 10758 Breitenbush (p3-923): rec.gov tags 07, 09, 10, 11, 14, 15, 18, 20, 24 "Riverfront"; sites 15 (44.78027,-121.99118) and 14 (44.78041,-121.99188) ~20-30 m from the open channel, canopy hides the ground, no rec.gov photos - riverfront lead (kept riverview).
+- 10599 Alfred A. Loeb SP (p3-923): OPRD "Several campsites ... face the scenic river" but RA tags every site Near Water - no - riverview lead.

@@ -1,0 +1,49 @@
+{
+ "id": 11140,
+ "checked": "2026-12-08",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10367551 (plain curl 2026-12-08): facility_rules scanAndPay 'S&P Only'; 'Bird Track Springs Campground has 22 campsites with picnic tables, fire rings and parking spurs'; 'The campground has 22 campsites nestled beneath towering ponderosa pine trees in the Grand Ronde River valley. In addition, the Bird Track Interpretive Trail is located on the other side of the Highway ... along the Grande Ronde River'; 'Primary use season is May -October'; facility point 45.299922,-118.307723; no facility phone",
+  "https://www.recreation.gov/api/camps/campgrounds/10367551/rates (2026-12-08): only 'First-come, First-served Season' (Walk In) rate seasons, 2027 and 2028 '05-15' to '10-31', 'WalkInSingle' STANDARD NONELECTRIC $10 per night, weekend 0",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367551&size=100 (2026-12-08): 22 sites (1-22), every one 'STANDARD NONELECTRIC'; no lengths or equipment published",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/bird-track-springs-campground (last updated May 22, 2026; read 2026-12-08): 'Not maintained in the off-season'; 'Each of the 22 campsites is nestled beneath ...'; 'Seasons of Use May - October'; 'Single Site: $10 per night ... A self-service fee station is located at the campground'; 'The campground is on the left side of the road, directly across the highway from Bird Track Interpretive Site'; 'Vault toilet(s)'; 'Potable water is not available at this site'; Supervisor's Office (541) 523-6391",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/alerts (2026-12-08): no alert names Bird Track Springs",
+  "Esri World_Imagery export 2026-12-08 (600 m square around the pin): the campground lies in ponderosa pine south of OR-244; the Grande Ronde River meanders 150-250 m north, across the highway and an open meadow"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always", "note": "First-come only: pay at the campground's self-service fee station or with the Recreation.gov app (Scan & Pay); no site can be reserved."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367551 (facility_rules scanAndPay 'S&P Only'; only 'First-come, First-served Season' rates) and the FS page ('A self-service fee station is located at the campground'), read 2026-12-08",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2027"},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367551/rates (2027 first-come season, $10) and the FS page ('Single Site: $10 per night'), read 2026-12-08",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 22},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367551 (sites 1-22) and the FS page ('Each of the 22 campsites'), read 2026-12-08",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367551 (all 22 sites STANDARD NONELECTRIC), read 2026-12-08",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/bird-track-springs-campground ('Vault toilet(s)'; 'Potable water is not available at this site'), read 2026-12-08",
+   "method": "manual"
+  }
+ },
+ "note": "Wallowa-Whitman NF campground in the Grande Ronde River valley on OR-244, about 6 miles from I-84 exit 252 (west of La Grande), with sites under tall ponderosa pine. The Bird Track Interpretive Trail (1.2 miles, along the river) is directly across the highway. Not maintained off-season. --Claude",
+ "summary": "rec.gov (S&P Only, FCFS rates, 22 nonelectric sites) + FS page: booking reservable true / some_sites -> false, platform none, fcfs always (Scan & Pay); fees $10 confirmed (2027); 22 sites, no hookups, vault toilets, no potable water. Season (manual 05-01..10-31) consistent. Not waterfront confirmed (river across OR-244). Phone empty -> 541-523-6391.",
+ "flags": [
+  "BOOKING: stored reservable true / fcfs some_sites / platform recreation.gov -> reservable false, platform none, fcfs always: the rec.gov facility is 'S&P Only' (Scan & Pay) and its only rate seasons are 'First-come, First-served Season'. Keep the rec.gov link in website (it is the Scan & Pay page). The stored inclusion_evidence's 'reservable' is out of date.",
+  "PHONE: empty -> 541-523-6391 (Wallowa-Whitman Supervisor's Office, the only number on the FS page; rec.gov lists no facility phone).",
+  "SEASON (manual, not overwritten): stored 05-01..10-31; FS 'May - October'; rec.gov's first-come fee season is 15 May - 31 Oct (2027 and 2028). Consistent.",
+  "FIT: neither the FS page nor rec.gov publishes spur lengths or equipment types; the old note's 'reviewers report easy backing for larger rigs' rests on aggregator reviews (dropped from the note). No agency rig wording against a 23-ft rig.",
+  "WATERFRONT not waterfront confirmed: the Grande Ronde is 150-250 m north across OR-244 ('directly across the highway from Bird Track Interpretive Site').",
+  "NOTE rewritten: 'Reservable on recreation.gov' (wrong), site count and the aggregator rig line removed."
+ ]
+}

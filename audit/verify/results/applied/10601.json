@@ -1,0 +1,44 @@
+{
+ "id": 10601,
+ "checked": "2026-12-08",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=105 (plain curl 2026-12-08; only notice the Sep 2025 emerald-ash-borer firewood advisory): 'Open for camping Mar 21 - Oct 31'; 'Seasonal Camping ... 40 full-hookup sites (1 is accessible to campers with disabilities) / 50 amp electrical / Six walk-in tent sites with parking nearby / Hiker/biker camp area (no reservations) / Flush toilets / Firewood for sale'; 'There is a $10 fee to use the dump station ... Registered state park camping guests only need to pay once per stay'; 'Ainsworth is near Interstate 84 and a working rail line that operates day and night'; 'Call for park info: 503-793-9885'; FAQ 'Campground is closed November 1 through Mid March ... The campground is open mid March through October 31'",
+  "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2FCRG_Ainsworth_Map_2020_%28web%29114531.pdf (campground map, read 2026-12-08): legend 'Full-hookup site / Hiker/biker camp / Accessible camping / Shower / Restroom / Self-registration station / RV dump station'; 'All vehicles must be parked on pavement'",
+  "https://oregonstateparks.reserveamerica.com/camping/ainsworth-state-park/r/campgroundDetails.do?contractCode=OR&parkId=409402 (plain curl 2026-12-08): 50 sites - ADA Standard Full 1, STANDARD - FULL 43, TENT SITE 6; alert 'Park is open from mid-March through October. Water may remain off and restrooms closed until later in March due to weather conditions'; 'extra vehicle is $10 per night'",
+  "https://oregonstateparks.reserveamerica.com/camping/ainsworth-state-park/r/campsiteDetails.do?siteId=33108&contractCode=OR&parkId=409402&arvdate=03/22/2027&lengthOfStay=1 (site A07, plain curl 2026-12-08): 'Status: Closed through Thu Mar 11 2027'; 'Full Hookup: 50 / Electricity Hookup: 50 / Water Hookup: Y / Sewer Hookup: Y'; 'Driveway Entry: Pull-Through / Driveway Length: 60 / Max Vehicle Length: 60'; calendar 22 Mar - 4 Apr 2027: $31 resident ($39 non-resident) Monday-Thursday nights, $53 ($66) Friday, Saturday and Sunday nights",
+  "audit/state_park_fees/or_sites_2026-10-12.json (read 2026-10-12): every STANDARD - FULL row 'Near Water - no'; driveways 31-83 ft (A02 83 Pull-Through), 26 of 44 pull-through; audit/state_park_fees/or_booking_rates_2026-10-12.jsonl + or_booking_rates_saturday_2026-10-12.jsonl: 15 and 19 June 2027 STANDARD - FULL $57 (A07/B02 'Electricity Hookup 50'), TENT SITE $31",
+  "Esri World_Imagery export 2026-12-08 (900 m square around 45.5972,-122.0507): campground under continuous conifer canopy south of the Historic Columbia River Highway at the foot of the Gorge wall; I-84 and the railroad lie between it and the Columbia River ~250 m north. RA's park point 45.5984389,-122.048975 sits at the entrance by the old highway, ~390 m NE of the stored pin; the loops are not visible under canopy"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 31, "nightly_high": 57, "currency": "USD", "surcharges": {"weekend": null}, "checked": "2027", "note": "Full-hookup sites for Oregon residents: $57 a night in June 2027, every night; in late March 2027, $31 Monday-Thursday nights and $53 Friday-Sunday nights. Walk-in tent sites (tents only) $31 in June."},
+   "source": "https://oregonstateparks.reserveamerica.com/camping/ainsworth-state-park/r/campsiteDetails.do?siteId=33108&contractCode=OR&parkId=409402 (March-April 2027 calendar, read 2026-12-08) and audit/state_park_fees/or_booking_rates_2026-10-12.jsonl + or_booking_rates_saturday_2026-10-12.jsonl (June 2027 quotes, read 2026-10-12)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=105 ('40 full-hookup sites ... 50 amp electrical') and ReserveAmerica site A07 ('Full Hookup: 50 / Water Hookup: Y / Sewer Hookup: Y'), read 2026-12-08",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 50, "max_rig_ft": 83, "pull_through": true},
+   "source": "https://oregonstateparks.reserveamerica.com/camping/ainsworth-state-park/r/campgroundDetails.do?contractCode=OR&parkId=409402 (ADA Standard Full 1 + STANDARD - FULL 43 + TENT SITE 6 = 50), read 2026-12-08; audit/state_park_fees/or_sites_2026-10-12.json (A02 '83 Pull-Through', 26 pull-through sites)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=105 ('Flush toilets'; '$10 fee to use the dump station') and the campground map PDF legend ('Shower', 'RV dump station'), read 2026-12-08",
+   "method": "manual"
+  }
+ },
+ "note": "Shaded campground at the east end of the Historic Columbia River Highway's waterfall corridor in the Columbia River Gorge, with trails to Horsetail Falls and the Gorge 400 Trail. Interstate 84 and a working rail line that runs day and night pass close by. Water may stay off and restrooms closed until later in March. Hiker/biker camp (no reservations). The dump station costs $10, paid once per stay by registered campers. --Claude",
+ "summary": "OPRD page + map + RA (live March 2027 calendar, 2026-10-12 cache): fees $57 flat -> $31-57 (weekend surcharge 0 cleared); hookups 50 A full; 50 sites (44 full-hookup incl. 1 ADA + 6 walk-in tent), max 83 ft, pull-throughs; flush toilets, showers, dump ($10). Not waterfront confirmed (I-84 + railroad between camp and the Columbia). Season (manual) left; RA shows reopening 12 Mar 2027, OPRD 'Mar 21 - Oct 31'.",
+ "flags": [
+  "SEASON (manual, not overwritten): stored 03-15..10-31. OPRD's park page panel reads 'Open for camping Mar 21 - Oct 31' and the FAQ 'mid March through October 31'; ReserveAmerica site A07 reads 'Status: Closed through Thu Mar 11 2027' (i.e. opens 12 March 2027). Close enough to 'mid-March'; no change proposed.",
+  "SITES: count 40 -> 50. OPRD says '40 full-hookup sites' + 'Six walk-in tent sites'; ReserveAmerica sells 44 full-hookup sites (43 STANDARD - FULL + 1 ADA) + 6 tent = 50. Count = RA's bookable total.",
+  "FEES: nightly_low 57 -> 31 (late-March 2027 weekday, full-hookup site); June 2027 $57 every night. Off-season weekends here include Sunday nights ($53).",
+  "PIN not moved: the stored pin 45.5960,-122.0525 lies in canopy south of the old highway where the loops should be; RA's park point (45.5984389,-122.048975, ~390 m NE) is the entrance at the Historic Columbia River Highway. Loops are not visible on Esri imagery, so no better point can be given.",
+  "WATERFRONT not waterfront confirmed: RA tags every site 'Near Water - no'; I-84 and the railroad separate the campground from the Columbia (~250 m+).",
+  "NOTE rewritten: counts, facilities, booking and season moved to fields; added the I-84/railroad noise caveat and the March water/restroom caveat from OPRD/RA."
+ ]
+}
