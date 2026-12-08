@@ -2798,8 +2798,13 @@ applyCampgroundsToggle();
 // a phone. So a session that ends with it off reopens on a map with no pins and
 // nothing on screen explaining why, which reads as a broken page rather than a
 // filter. Say so, with a one-tap way back.
-if (!campgroundsOn && !PLAN_SHARE) {
-  window.toast('Campgrounds are hidden — showing roadside stops only.', 'info', {
+// Not when a trip plan is open, though: the plan is then what the map is for,
+// and other campgrounds being off is the point (AWH 2026-12-08). The wording
+// no longer promises roadside stops, which are off until switched on.
+const PLAN_OPEN = {{ (plan_overlay is not none and plan_overlay is not undefined) | tojson }};
+if (!campgroundsOn && !PLAN_SHARE && !PLAN_OPEN) {
+  window.toast(map.hasLayer(roadsideLayer) ? 'Campgrounds are hidden — showing roadside stops only.'
+                                           : 'Campgrounds are hidden.', 'info', {
     duration: 9000,
     actionLabel: 'Show them',
     onAction: () => {
