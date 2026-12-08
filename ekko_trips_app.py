@@ -5968,6 +5968,121 @@ def api_plan_set_outing(slug, idx, day):
     return _plan_saved(slug)
 
 
+# ── Plans made on the page (AWH 2026-12-08) ──────────────────────────────
+
+@app.route('/api/plans', methods=['POST'])
+def api_plan_create():
+    """Start a plan: `{title, depart}`. Returns its slug. Home details (start,
+    route anchor, rig) are copied from the most recently updated plan that has
+    a route anchor, the public point the home legs are routed from."""
+    denied = _require_contributor()
+    if denied:
+        return denied
+    data = request.get_json(silent=True) or {}
+    existing = trip_plans.list_plans(TRIP_PLANS_DIR)
+    like = max((p for _, p in existing if p.get("route_anchor")),
+               key=lambda p: str(p.get("updated") or p.get("created") or ""), default=None)
+    try:
+        plan = trip_plans.new_plan(data.get("title"), data.get("depart"), like)
+    except trip_plans.PlanEditError as e:
+        return jsonify({"error": str(e)}), 400
+    os.makedirs(TRIP_PLANS_DIR, exist_ok=True)
+    taken = {slug for slug, _ in existing} | {
+        os.path.splitext(n)[0] for n in os.listdir(TRIP_PLANS_DIR)}
+    slug = trip_plans.new_slug(plan["title"], plan["depart"], taken)
+    path = _plan_file(slug)
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(plan, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    os.replace(path + ".tmp", path)
+    return jsonify({"ok": True, "slug": slug, "version": _plan_version(slug)}), 201
+
+
+@app.route('/api/plans/<slug>', methods=['PUT'])
+def api_plan_meta(slug):
+    """Rename a plan and/or move its start date: `{title?, depart?, version?}`."""
+    plan, err = _plan_for_edit(slug)
+    if err:
+        return err
+    data = request.get_json(silent=True) or {}
+    if "title" not in data and "depart" not in data:
+        return jsonify({"error": "Nothing to change"}), 400
+    try:
+        trip_plans.set_plan_meta(plan, data.get("title"), data.get("depart"))
+    except trip_plans.PlanEditError as e:
+        return jsonify({"error": str(e)}), 400
+    _save_plan(slug, plan)
+    return _plan_saved(slug)
+
+
+@app.route('/api/plans/<slug>', methods=['DELETE'])
+def api_plan_delete(slug):
+    """Delete a plan. The file moves to trip_plans/.deleted/, never removed."""
+    plan, err = _plan_for_edit(slug)
+    if err:
+        return err
+    trash = os.path.join(TRIP_PLANS_DIR, ".deleted")
+    os.makedirs(trash, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    os.replace(_plan_file(slug), os.path.join(trash, f"{slug}.{stamp}.json"))
+    return jsonify({"ok": True})
+
+
+@app.route('/api/plans/<slug>/stops', methods=['POST'])
+def api_plan_add_stop(slug):
+    """A new night: `{campground_id, position?}` (position: its index once
+    inserted; default the last night). The drives in and out get routed by the page."""
+    plan, err = _plan_for_edit(slug)
+    if err:
+        return err
+    data = request.get_json(silent=True) or {}
+    try:
+        cg_id = int(data.get("campground_id"))
+    except (TypeError, ValueError):
+        return jsonify({"error": "campground_id required"}), 400
+    pos = data.get("position")
+    if pos is not None:
+        try:
+            pos = int(pos)
+        except (TypeError, ValueError):
+            return jsonify({"error": "position must be a number"}), 400
+    try:
+        trip_plans.add_stop(plan, pos, _locations_by_id().get(cg_id), _load_policies())
+    except trip_plans.PlanEditError as e:
+        return jsonify({"error": str(e)}), 400
+    _save_plan(slug, plan)
+    return _plan_saved(slug)
+
+
+@app.route('/api/plans/<slug>/stops/<int:idx>', methods=['DELETE'])
+def api_plan_remove_stop(slug, idx):
+    """Take a night out of the plan; the drives either side become one."""
+    plan, err = _plan_for_edit(slug)
+    if err:
+        return err
+    try:
+        trip_plans.remove_stop(plan, idx)
+    except trip_plans.PlanEditError as e:
+        return jsonify({"error": str(e)}), 400
+    _save_plan(slug, plan)
+    return _plan_saved(slug)
+
+
+@app.route('/api/plans/<slug>/stops/<int:idx>/nights', methods=['PUT'])
+def api_plan_stop_nights(slug, idx):
+    """How many nights a stop lasts: `{nights}`; the rest of the plan moves."""
+    plan, err = _plan_for_edit(slug)
+    if err:
+        return err
+    nights = (request.get_json(silent=True) or {}).get("nights")
+    try:
+        trip_plans.set_stop_nights(plan, idx, nights)
+    except trip_plans.PlanEditError as e:
+        return jsonify({"error": str(e)}), 400
+    _save_plan(slug, plan)
+    return _plan_saved(slug)
+
+
 @app.route('/api/plans/<slug>/undo', methods=['POST'])
 def api_plan_undo(slug):
     """Put back the plan as it was before the last edit."""
@@ -5991,18 +6106,36 @@ def api_plan_candidates(slug):
     if plan is None:
         return jsonify({"error": "No such plan"}), 404
     stops = plan.get("stops") or []
-    try:
-        idx = int(request.args.get("stop", ""))
-        stop = stops[idx]
-    except (ValueError, IndexError):
-        return jsonify({"error": "No such night"}), 400
     by_id = _locations_by_id()
-    live = by_id.get(stop.get("campground_id")) or {}
-    here = trip_plans._via_points([live.get("location") or stop.get("location")])
-    if not here:
-        return jsonify({"error": "This night has no location"}), 400
-    lat0, lng0 = here[0]
     words = [w for w in (request.args.get("q") or "").lower().split() if w]
+    if "after" in request.args:
+        # A NEW night (AWH 2026-12-08): measured from the night before it, or
+        # from the plan's public route anchor for a first night.
+        try:
+            k = int(request.args["after"])
+        except ValueError:
+            return jsonify({"error": "No such place in this plan"}), 400
+        stop = {}
+        if 0 < k <= len(stops):
+            prev = stops[k - 1]
+            ref = (by_id.get(prev.get("campground_id")) or {}).get("location") or prev.get("location")
+        else:
+            ref = plan.get("route_anchor")
+        here = trip_plans._via_points([ref])
+        if not here and not words:
+            return jsonify([])
+        lat0, lng0 = here[0] if here else (None, None)
+    else:
+        try:
+            idx = int(request.args.get("stop", ""))
+            stop = stops[idx]
+        except (ValueError, IndexError):
+            return jsonify({"error": "No such night"}), 400
+        live = by_id.get(stop.get("campground_id")) or {}
+        here = trip_plans._via_points([live.get("location") or stop.get("location")])
+        if not here:
+            return jsonify({"error": "This night has no location"}), 400
+        lat0, lng0 = here[0]
     max_mi = 60 if not words else None
     policies = _load_policies()
     rows = []
@@ -6014,11 +6147,11 @@ def api_plan_candidates(slug):
         pt = trip_plans._via_points([e.get("location")])
         if not pt:
             continue
-        mi = _haversine_m(lat0, lng0, pt[0][0], pt[0][1]) / 1609.344
-        if max_mi is not None and mi > max_mi:
+        mi = (_haversine_m(lat0, lng0, pt[0][0], pt[0][1]) / 1609.344) if lat0 is not None else None
+        if max_mi is not None and (mi is None or mi > max_mi):
             continue
         rows.append((mi, e))
-    rows.sort(key=lambda r: r[0])
+    rows.sort(key=lambda r: (r[0] is None, r[0] or 0, r[1].get("name") or ""))
     out = []
     for mi, e in rows[:30]:
         resolved = campground_schema.resolve(e, policies)
@@ -6026,7 +6159,7 @@ def api_plan_candidates(slug):
         status = (resolved.get("status") or {}).get("values") or {}
         dump, water = trip_plans.entry_services(e, policies)
         out.append({"id": e["id"], "name": e.get("name"), "state": e.get("state"),
-                    "miles": round(mi, 1), "dump": dump, "water": water,
+                    "miles": round(mi, 1) if mi is not None else None, "dump": dump, "water": water,
                     "nightly_low": fees.get("nightly_low"), "nightly_high": fees.get("nightly_high"),
                     "currency": fees.get("currency"), "waterfront": e.get("waterfront"),
                     "closed": status.get("operating") == "temporarily_closed"})

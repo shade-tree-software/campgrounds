@@ -116,6 +116,22 @@
     box-shadow: 0 1px 3px rgba(0,0,0,.25); color: #002868; font: 600 11px/1.2 system-ui, sans-serif;
     padding: 1px 5px; white-space: nowrap; }
   .plan-date-label::before { display: none; }
+  /* Plans made on the page (AWH 2026-12-08) */
+  .nights-ctl { display: inline-flex; align-items: center; gap: .3rem; color: #333; }
+  .nights-ctl select { font-size: .8rem; padding: 0 .2rem; border: 1px solid #c7cdd8; border-radius: 4px; }
+  .day-links button.remove-night-btn { color: var(--red); }
+  .day-card.add-night { border-left-color: #c7cdd8; border-left-style: dashed; background: #fbfcfd; }
+  .add-night .add-panel { margin-top: .5rem; }
+  .add-night .add-panel select, .add-night .add-panel input { font-size: .9rem; padding: .3rem .5rem;
+    border: 1px solid #c7cdd8; border-radius: 6px; max-width: 100%; }
+  .add-night .add-panel input { width: 100%; max-width: 360px; margin-top: .4rem; display: block; }
+  .meta-panel { margin-top: .5rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: flex-end; }
+  .meta-panel label { font-size: .78rem; color: var(--gray); display: flex; flex-direction: column; gap: .15rem; }
+  .meta-panel input { font-size: .9rem; padding: .3rem .5rem; border: 1px solid #c7cdd8; border-radius: 6px; }
+  .meta-panel input[type=text] { width: min(28rem, 80vw); }
+  .plan-tools button.danger { color: var(--red); }
+  .empty-hint { color: var(--gray); font-size: .88rem; margin: .2rem 0 0; }
+
   /* Planned stops and outings (AWH 2026-12-08) */
   .plan-stops { list-style: none; padding: 0; margin: .35rem 0 0; font-size: .85rem; }
   .plan-stops li { margin: .2rem 0; padding-left: 1.3rem; position: relative; }
@@ -203,7 +219,14 @@
   <div class="plan-tools">
     <button type="button" id="edit-route">Edit route</button>
     <button type="button" id="undo-btn"{% if not can_undo %} hidden{% endif %}>Undo last change</button>
+    <button type="button" id="meta-btn">Name &amp; dates…</button>
+    <button type="button" id="delete-plan" class="danger">Delete plan</button>
     <span class="hint" id="edit-hint"></span>
+  </div>
+  <div class="meta-panel" id="meta-panel" hidden>
+    <label>Name<input type="text" id="meta-title" maxlength="120" value="{{ plan.title or '' }}"></label>
+    <label>Leaving home<input type="date" id="meta-depart" value="{{ plan.depart or '' }}"></label>
+    <div class="row"><button type="button" id="meta-save">Save</button> <button type="button" id="meta-cancel">Cancel</button></div>
   </div>
   <div id="plan-map"></div>
   <div class="plan-map-status" id="plan-map-status"></div>
@@ -262,6 +285,8 @@
       {% endif %}
       <div class="day-links">
         <button type="button" class="add-stop-btn" data-leg="{{ loop.index0 }}">Add a stop</button>
+        <label class="nights-ctl">Nights <select class="nights-sel" data-stop="{{ loop.index0 }}">{% for k in range(1, 31) %}<option value="{{ k }}"{% if k == s.nights %} selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>
+        <button type="button" class="remove-night-btn" data-stop="{{ loop.index0 }}" data-name="{{ (e and e.name) or s.name }}" data-reserved="{{ 'true' if s.reserved and s.bookable else '' }}">Remove</button>
         {% if s.bookable %}<label class="reserve-toggle"><input type="checkbox" class="reserve-box" data-stop="{{ loop.index0 }}"{% if s.reserved %} checked{% endif %}> Reserved</label>{% endif %}
         <button type="button" class="note-btn" data-stop="{{ loop.index0 }}">{{ 'Edit note' if s.user_note else 'Add note' }}</button>
         <button type="button" class="replace-btn" data-stop="{{ loop.index0 }}" data-reserved="{{ 'true' if s.reserved and s.bookable else '' }}" data-has-note="{{ 'true' if s.user_note else '' }}">Replace…</button>
@@ -280,15 +305,26 @@
       </div>
     </li>
     {% endfor %}
+    <li class="day-card add-night" id="add-night">
+      <div class="day-head"><span class="day-num">+</span><span class="day-name">{{ 'Add a night at a campground' if stops else 'Camping trip: add the first night' }}</span></div>
+      {% if not stops %}<p class="empty-hint">Or keep it a day trip: add the places you'll visit to the drive below, and it becomes an outing from home and back.</p>{% endif %}
+      <div class="day-links"><button type="button" id="add-night-btn">Add a night…</button></div>
+      <div class="add-panel" hidden>
+        {% if stops %}<label>Where <select class="add-pos">{% for s in stops %}<option value="{{ loop.index0 }}">Before night {{ loop.index }} ({{ (s.entry and s.entry.name) or s.name }})</option>{% endfor %}<option value="{{ stops | length }}" selected>After the last night</option></select></label>{% endif %}
+        <input type="search" class="add-q" placeholder="Search campgrounds by name, or pick a nearby one below" autocomplete="off">
+        <ul class="replace-list add-list"></ul>
+        <p class="empty-hint">Or browse the <a href="/campgrounds/map?plan={{ slug | urlencode }}">campground map</a> and use "Add as a new last night" in a campground's popup.</p>
+      </div>
+    </li>
     {% set end = plan.end or {} %}
     {% if end %}
     {% set end_levels = end_findings | map(attribute='level') | list %}
     <li class="day-card home{% if 'problem' in end_levels %} has-problem{% elif 'warn' in end_levels %} has-warn{% endif %}" id="day-end">
-      <div class="day-head"><span class="day-num">⌂</span><span class="day-date">{{ end_label or end.date or '' }}</span><span class="day-name">Home</span></div>
+      <div class="day-head"><span class="day-num">⌂</span><span class="day-date">{{ end_label or end.date or '' }}</span><span class="day-name">{{ 'Home' if stops else 'Day trip: from home and back' }}</span></div>
       <div class="day-leg">{% if end.miles is not none %}{{ fmt_num(end.miles) }} mi{% endif %}{% if end_wheel_hours %} · ~{{ fmt_num(end_wheel_hours) }} h driving{% endif %}{% if end_door_hours %} · ~{{ fmt_num(end_door_hours) }} h door to door{% if end_stop_minutes %} with {{ hm(end_stop_minutes) }} at stops{% endif %}{% endif %}{% if end.route %} · {{ end.route }}{% endif %}</div>
       {{ stop_list(end_planned, 'data-leg="' ~ (stops | length) ~ '"') }}
       {% if end_findings %}<ul class="day-findings">{% for f in end_findings %}<li class="{{ f.level }}">{{ f.text }}</li>{% endfor %}</ul>{% endif %}
-      <div class="day-links"><button type="button" class="add-stop-btn" data-leg="{{ stops | length }}">Add a stop</button></div>
+      <div class="day-links"><button type="button" class="add-stop-btn" id="add-place-btn" data-leg="{{ stops | length }}">{{ 'Add a stop' if stops else 'Add a place to visit' }}</button></div>
     </li>
     {% endif %}
   </ol>
@@ -401,7 +437,11 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
         card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
       });
   });
-  if (bounds.length) map.fitBounds(bounds, { padding: [24, 24] });
+  // A day trip's places frame the map too (a plan with no nights has nothing else).
+  VIAS.concat([END_VIAS]).forEach(v => v.forEach(pt => bounds.push(pt)));
+  if (bounds.length > 1) map.fitBounds(bounds, { padding: [24, 24] });
+  else if (bounds.length) map.setView(bounds[0], 9);
+  else map.setView([39.5, -98.35], 4);
 
   // Straight dashed legs first, replaced by road geometry when OSRM answers.
   // The router never sees the home address: with a route anchor (a public
@@ -411,13 +451,14 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
   // stay straight, as before.
   const stopPts = STOPS.filter(Boolean);
   const dashed = { pane: 'routePane', color: '#002868', weight: 2.5, opacity: .7, dashArray: '6 6' };
-  const routedHome = !!(HOME && ANCHOR && stopPts.length);
-  if (HOME && stopPts.length) {
+  const routedHome = !!(HOME && ANCHOR && (stopPts.length || END_VIAS.length));
+  if (HOME && (stopPts.length || END_VIAS.length)) {
     if (routedHome) {
       L.polyline([HOME, ANCHOR], dashed).addTo(map);
     } else {
-      L.polyline([HOME, stopPts[0]], dashed).addTo(map);
-      L.polyline([stopPts[stopPts.length - 1], HOME], dashed).addTo(map);
+      const ends = stopPts.length ? stopPts : END_VIAS;
+      L.polyline([HOME, ends[0]], dashed).addTo(map);
+      L.polyline([ends[ends.length - 1], HOME], dashed).addTo(map);
     }
   }
   // A stop's via points are the roads the plan chose on the leg INTO it
@@ -939,6 +980,94 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     });
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 300); });
   });
+
+  // ── Plans made on the page (AWH 2026-12-08) ─────────────────────────────
+  const planUrl = `/api/plans/${encodeURIComponent(SLUG)}`;
+  const metaPanel = document.getElementById('meta-panel');
+  document.getElementById('meta-btn').addEventListener('click', () => { metaPanel.hidden = !metaPanel.hidden; });
+  document.getElementById('meta-cancel').addEventListener('click', () => { metaPanel.hidden = true; });
+  document.getElementById('meta-save').addEventListener('click', async () => {
+    const title = document.getElementById('meta-title').value.trim();
+    const depart = document.getElementById('meta-depart').value;
+    const body = { title };
+    if (depart && depart !== {{ (plan.depart or '') | tojson }}) {
+      if ({{ (summary.reserved or 0) | tojson }} && !confirm('Moving the start date moves every night. Reserved nights will be flagged until their bookings are changed. Go ahead?')) return;
+      body.depart = depart;
+    }
+    try { await api('PUT', planUrl, body); location.reload(); }
+    catch (e) { window.toast(e.message, 'error'); }
+  });
+  document.getElementById('delete-plan').addEventListener('click', async () => {
+    if (!confirm('Delete this plan? It is set aside, not erased, but it will disappear from the plans list.')) return;
+    try { await api('DELETE', planUrl, {}); location.href = '/plans'; }
+    catch (e) { window.toast(e.message, 'error'); }
+  });
+  document.querySelectorAll('.nights-sel').forEach(sel => {
+    const was = sel.value;
+    sel.addEventListener('change', async () => {
+      sel.disabled = true;
+      try { await api('PUT', `${planUrl}/stops/${sel.dataset.stop}/nights`, { nights: +sel.value }); location.reload(); }
+      catch (e) { sel.value = was; sel.disabled = false; window.toast(e.message, 'error'); }
+    });
+  });
+  document.querySelectorAll('.remove-night-btn').forEach(btn => btn.addEventListener('click', async () => {
+    let ask = `Take ${btn.dataset.name} out of the plan? The drives either side become one, and the later nights move a day earlier for each night removed.`;
+    if (btn.dataset.reserved) ask += '\n\nThis night is marked Reserved: the booking will need cancelling.';
+    if (!confirm(ask)) return;
+    try { await api('DELETE', `${planUrl}/stops/${btn.dataset.stop}`, {}); location.reload(); }
+    catch (e) { window.toast(e.message, 'error'); }
+  }));
+  (function addNight() {
+    const card = document.getElementById('add-night');
+    const panel = card.querySelector('.add-panel');
+    const input = panel.querySelector('.add-q');
+    const list = panel.querySelector('.add-list');
+    const posSel = panel.querySelector('.add-pos');
+    const pos = () => posSel ? +posSel.value : 0;
+    let timer = null;
+    const money = c => c.nightly_low == null ? '' : `${c.currency === 'CAD' ? 'C$' : '$'}${c.nightly_low}`
+      + (c.nightly_high && c.nightly_high !== c.nightly_low ? `–${c.nightly_high}` : '');
+    const yn = (v, label) => v === true ? label + ' ✓' : v === false ? label + ' ✗' : label + ' ?';
+    async function load() {
+      const q = input.value.trim();
+      list.innerHTML = '<li>Loading…</li>';
+      try {
+        const rows = await (await fetch(`${planUrl}/candidates?after=${pos()}&q=${encodeURIComponent(q)}`)).json();
+        list.innerHTML = '';
+        if (!Array.isArray(rows) || !rows.length) {
+          list.innerHTML = `<li>${q ? 'No campground by that name.' : 'Type a name to search.'}</li>`; return;
+        }
+        rows.forEach(c => {
+          const li = document.createElement('li');
+          li.innerHTML = '<span class="nm"></span><span class="meta"></span><button type="button">Add</button>';
+          li.querySelector('.nm').textContent = `${c.name} (${c.state || ''})`;
+          const m = li.querySelector('.meta');
+          m.textContent = [c.miles != null ? `${c.miles} mi away` : '', money(c), yn(c.dump, 'Dump'), yn(c.water, 'Water'),
+                           c.waterfront && c.waterfront !== 'not waterfront' ? c.waterfront : ''].filter(Boolean).join(' · ');
+          if (c.closed) { const x = document.createElement('span'); x.className = 'closed'; x.textContent = ' · temporarily closed'; m.appendChild(x); }
+          li.querySelector('button').addEventListener('click', async () => {
+            try {
+              await api('POST', `${planUrl}/stops`, { campground_id: c.id, position: pos() });
+              location.href = `${location.pathname}#stop-${pos()}`;
+              location.reload();
+            } catch (e) { window.toast(e.message, 'error'); }
+          });
+          list.appendChild(li);
+        });
+      } catch (e) { list.innerHTML = '<li>Couldn’t load campgrounds.</li>'; }
+    }
+    const open = () => { panel.hidden = false; load(); input.focus(); };
+    document.getElementById('add-night-btn').addEventListener('click', () => { if (panel.hidden) open(); else panel.hidden = true; });
+    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 300); });
+    if (posSel) posSel.addEventListener('change', load);
+    // A new plan opens straight into its first step (from the plans list).
+    if (location.hash === '#add-night') { card.scrollIntoView({ block: 'center' }); open(); }
+    if (location.hash === '#add-place') {
+      const b = document.getElementById('add-place-btn');
+      if (b) { b.scrollIntoView({ block: 'center' }); b.click(); }
+    }
+    if (/^#(add-night|add-place)$/.test(location.hash)) history.replaceState(null, '', location.pathname);
+  })();
 
   // Reserved box and the user's own note (AWH 2026-12-07). Each save is an
   // Undo step; the page reloads so the counts and booking findings follow.

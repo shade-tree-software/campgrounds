@@ -4288,7 +4288,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
 // simply not drawn here.
 (function () {
   const PLAN = {{ plan_overlay | tojson }};
-  if (!PLAN || !PLAN.stops.length) return;
+  if (!PLAN) return;          // a plan with no nights yet (a day trip) still draws
   function planDateLabel(iso, nights) {
     // "Tue Dec 29", plus the night count when a stop is longer than one night.
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
@@ -4372,26 +4372,33 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   // drives in and out of it.
   window.cgPlanPopupExtra = (cg) => {
     if (stopIds.has(cg.id)) return '';
-    const opts = PLAN.stops.map(s => `<option value="${s.idx}">Day ${s.day}: ${escapeHtml(s.name || '')}</option>`).join('');
+    // Replace a night, or (AWH 2026-12-08) add the campground as a new last night.
+    const opts = PLAN.stops.map(s => `<option value="${s.idx}">instead of Day ${s.day}: ${escapeHtml(s.name || '')}</option>`).join('')
+      + `<option value="add">as a new last night</option>`;
     return `<div class="cg-plan-use" style="margin-top:6px;padding-top:6px;border-top:1px solid #e3e6ec;font-size:.85em;">`
-      + `Put in plan instead of <select id="cg-plan-day-${cg.id}" style="max-width:190px;font-size:.95em;">${opts}</select> `
-      + `<button type="button" onclick="cgPlanUse(${cg.id})" style="font-size:.95em;">Replace</button></div>`;
+      + `Put in plan <select id="cg-plan-day-${cg.id}" style="max-width:210px;font-size:.95em;">${opts}</select> `
+      + `<button type="button" onclick="cgPlanUse(${cg.id})" style="font-size:.95em;">Go</button></div>`;
   };
   window.cgPlanUse = async (id) => {
     const sel = document.getElementById('cg-plan-day-' + id);
     if (!sel) return;
     const cg = (markers.find(m => m.cg.id === id) || {}).cg || {};
     const label = sel.options[sel.selectedIndex].textContent;
-    if (!confirm(`Put ${cg.name || 'this campground'} in the plan instead of ${label}? The drives in and out will be recalculated on the plan page.`)) return;
+    const adding = sel.value === 'add';
+    if (!confirm(`Put ${cg.name || 'this campground'} in the plan ${label}? The drives will be recalculated on the plan page.`)) return;
     try {
-      const r = await fetch(`/api/plans/${encodeURIComponent(PLAN.slug)}/stops/${sel.value}/campground`, {
+      const url = adding ? `/api/plans/${encodeURIComponent(PLAN.slug)}/stops`
+                         : `/api/plans/${encodeURIComponent(PLAN.slug)}/stops/${sel.value}/campground`;
+      const r = await fetch(url, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ campground_id: id }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
-      location.href = `/plans/${encodeURIComponent(PLAN.slug)}#stop-${sel.value}`;
+      location.href = `/plans/${encodeURIComponent(PLAN.slug)}#stop-${adding ? PLAN.stops.length : sel.value}`;
     } catch (e) { window.toast(e.message, 'error'); }
   };
-  map.fitBounds(PLAN.stops.map(s => s.location).concat(HOME ? [HOME] : []), { padding: [30, 30] });
+  const planBounds = PLAN.stops.map(s => s.location).concat((PLAN.planned || []).map(p => p.location), HOME ? [HOME] : []);
+  if (planBounds.length > 1) map.fitBounds(planBounds, { padding: [30, 30] });
+  else if (planBounds.length) map.setView(planBounds[0], 9);
 
   const pts = PLAN.anchor ? [PLAN.anchor] : [];
   PLAN.stops.forEach(s => { if (pts.length) pts.push(...s.via); pts.push(s.location); });
@@ -4466,7 +4473,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   }));
 
   const dashed = { pane: 'planPane', color: '#002868', weight: 2.5, opacity: .7, dashArray: '6 6' };
-  if (pts.length < 2) { msg.textContent = 'Only one stop: nothing to route.'; return; }
+  if (pts.length < 2) { msg.textContent = PLAN.stops.length ? 'Only one stop: nothing to route.' : 'Nothing to route yet.'; return; }
   const straight = L.polyline(pts, dashed).addTo(layer);
   const draw = (line) => {
     straight.remove();

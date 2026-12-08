@@ -443,8 +443,17 @@ def check_plan(plan, entries_by_id, policies=None, today=None):
             # fcfs "always" means walk-ups are taken ALONGSIDE reservations
             # (Pennsylvania's honour envelope), not instead of them; only an
             # entry that takes no reservations at all is first-come only.
-            # A night already reserved (AWH 2026-12-07) has nothing left to book.
-            if stop.get("reserved"):
+            # A night already reserved (AWH 2026-12-07) has nothing left to book,
+            # unless the plan's dates moved under the booking since.
+            moved = stop.get("reserved_moved")
+            if stop.get("reserved") and isinstance(moved, dict):
+                was = moved.get("date")
+                n_was = moved.get("nights")
+                findings.append({"level": "warn",
+                                 "text": f"Reserved for {n_was} night{'' if n_was == 1 else 's'} from {was}; "
+                                         "the plan's dates have moved since: change the booking, "
+                                         "then tick Reserved again"})
+            elif stop.get("reserved"):
                 pass
             elif booking.get("reservable") is False:
                 findings.append({"level": "warn", "text": "First-come, first-served only"})
@@ -630,6 +639,7 @@ def set_stop_booking(plan, idx, reserved=None, user_note=None):
             stop["reserved"] = True
         else:
             stop.pop("reserved", None)
+        stop.pop("reserved_moved", None)        # ticking (or unticking) answers the warning
     if user_note is not None:
         if not isinstance(user_note, str):
             raise PlanEditError("The note must be text")
@@ -750,5 +760,174 @@ def set_outing(plan, idx, day, places, miles=None, drive_hours=None, route=None,
         stop["outings"] = outings
     else:
         stop.pop("outings", None)
+    plan["updated"] = today.isoformat()
+    return plan
+
+
+# ── Plans made on the page (AWH 2026-12-08) ──────────────────────────────────
+#
+# A contributor can start a plan from the plans list: a camping trip (nights at
+# campgrounds, added one by one) or a day trip (no nights: the one drive leaves
+# home and comes back, its places being planned stops on that drive). Dates
+# follow from `depart` and the nights: each night starts the day the one
+# before ends, and the drive home is the last night's checkout (as every
+# drafted plan already is). Adding, removing or resizing a night re-dates
+# everything after it.
+
+MAX_NIGHTS = 30
+MAX_TITLE = 120
+
+
+def _slugify(text):
+    s = re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-")
+    return s[:60].strip("-") or "plan"
+
+
+def new_slug(title, depart, taken):
+    """'2027-moab-loop', made unique against `taken` with -2, -3 ..."""
+    base = f"{str(depart)[:4]}-{_slugify(title)}"
+    slug, k = base, 2
+    while slug in taken:
+        slug, k = f"{base}-{k}", k + 1
+    return slug
+
+
+def new_plan(title, depart, like=None, today=None):
+    """A new, empty plan. `like` is an existing plan whose home details
+    (`start`, `route_anchor`, `rig`) the new one shares: the route anchor is the
+    public point the home legs are routed from, so without it they don't route."""
+    today = today or date.today()
+    title = str(title or "").strip()[:MAX_TITLE]
+    if not title:
+        raise PlanEditError("Give the plan a name")
+    d0 = _parse_date(depart)
+    if not d0:
+        raise PlanEditError("Choose a start date")
+    plan = {"title": title, "status": "draft", "created": today.isoformat(),
+            "updated": today.isoformat(), "depart": d0.isoformat(), "return": d0.isoformat(),
+            "start": {"from": "home"}, "constraints": {}, "stops": [],
+            "end": {"day": 1, "date": d0.isoformat(), "to": "home"}}
+    for k in ("start", "route_anchor", "rig"):
+        if isinstance(like, dict) and like.get(k):
+            plan[k] = like[k]
+    return plan
+
+
+def _nights(stop):
+    try:
+        return max(int(stop.get("nights") or 1), 1)
+    except (TypeError, ValueError):
+        return 1
+
+
+def _redate(plan):
+    """Every stop's date and day, the drive home and `return`, from `depart`.
+
+    A stop's outings move with it (same day of its stay). A reserved night whose
+    arrival or length changes is marked `reserved_moved` with what was booked.
+    """
+    d0 = _parse_date(plan.get("depart"))
+    if not d0:
+        return
+    run = d0
+    for stop in plan.get("stops") or []:
+        old = _parse_date(stop.get("date"))
+        if old and old != run:
+            delta = run - old
+            for o in stop.get("outings") or []:
+                od = _parse_date(o.get("date")) if isinstance(o, dict) else None
+                if od:
+                    o["date"] = (od + delta).isoformat()
+        if stop.get("reserved") and old and old != run and "reserved_moved" not in stop:
+            stop["reserved_moved"] = {"date": old.isoformat(), "nights": _nights(stop)}
+        stop["date"] = run.isoformat()
+        stop["day"] = (run - d0).days + 1
+        run += timedelta(days=_nights(stop))
+    end = plan.setdefault("end", {"to": "home"})
+    end["date"] = run.isoformat()
+    end["day"] = (run - d0).days + 1
+    plan["return"] = run.isoformat()
+
+
+def set_plan_meta(plan, title=None, depart=None, today=None):
+    """Rename the plan and/or move its start date (everything moves with it)."""
+    today = today or date.today()
+    if title is not None:
+        title = str(title).strip()[:MAX_TITLE]
+        if not title:
+            raise PlanEditError("Give the plan a name")
+        plan["title"] = title
+    if depart is not None:
+        d0 = _parse_date(depart)
+        if not d0:
+            raise PlanEditError("Not a date")
+        plan["depart"] = d0.isoformat()
+        _redate(plan)
+    plan["updated"] = today.isoformat()
+    return plan
+
+
+def add_stop(plan, pos, entry, policies=None, today=None):
+    """A new night at campground `entry`, inserted at `pos` (0 = first night,
+    len(stops) = the last). One night to start; the drives in and out of it are
+    flagged for the browser to route. The waypoints of the drive it splits stay
+    on the drive out of it (for a night added at the end: the drive home)."""
+    today = today or date.today()
+    stops = plan.setdefault("stops", [])
+    if pos is None:
+        pos = len(stops)
+    if not (isinstance(pos, int) and 0 <= pos <= len(stops)):
+        raise PlanEditError("No such place in this plan")
+    if not entry or entry.get("kind", "campground") != "campground":
+        raise PlanEditError("Not a campground")
+    if not _via_points([entry.get("location")]):
+        raise PlanEditError("That campground has no map location")
+    stop = {"day": None, "date": None, "campground_id": entry.get("id"), "name": entry.get("name"),
+            "state": entry.get("state"), "location": entry.get("location"), "nights": 1}
+    stop["dump"], stop["potable_water"] = entry_services(entry, policies)
+    stops.insert(pos, stop)
+    for leg in (pos, pos + 1):
+        rec = leg_record(plan, leg)
+        if rec is not None:
+            _needs_route(rec)
+    _redate(plan)
+    _retotal(plan, today)
+    return plan
+
+
+def remove_stop(plan, idx, today=None):
+    """Take night `idx` out. The drives in and out of it become one drive, which
+    keeps both their waypoints (in order) and is flagged for routing. The
+    night's outings go with it (Undo brings them back)."""
+    today = today or date.today()
+    stops = plan.get("stops") or []
+    if not (isinstance(idx, int) and 0 <= idx < len(stops)):
+        raise PlanEditError("No such night in this plan")
+    into = stops[idx].get("via") or []
+    out_rec = leg_record(plan, idx + 1)
+    del stops[idx]
+    if out_rec is not None:
+        out_rec["via"] = list(into) + list(out_rec.get("via") or [])
+        if not out_rec["via"]:
+            out_rec.pop("via")
+        _needs_route(out_rec)
+    _redate(plan)
+    _retotal(plan, today)
+    return plan
+
+
+def set_stop_nights(plan, idx, nights, today=None):
+    """Change how many nights a stop lasts; everything after it moves."""
+    today = today or date.today()
+    stops = plan.get("stops") or []
+    if not (isinstance(idx, int) and 0 <= idx < len(stops)):
+        raise PlanEditError("No such night in this plan")
+    if not (isinstance(nights, int) and not isinstance(nights, bool) and 1 <= nights <= MAX_NIGHTS):
+        raise PlanEditError(f"Nights must be 1 to {MAX_NIGHTS}")
+    stop = stops[idx]
+    if stop.get("reserved") and nights != _nights(stop) and "reserved_moved" not in stop:
+        stop["reserved_moved"] = {"date": stop.get("date"), "nights": _nights(stop)}
+    stop["nights"] = nights
+    _redate(plan)
     plan["updated"] = today.isoformat()
     return plan

@@ -692,3 +692,138 @@ class TestEditApi(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPlansMadeOnThePage(unittest.TestCase):
+    """New plans, nights added/removed/resized, re-dating (AWH 2026-12-08)."""
+
+    CG = {"id": 5, "name": "Lake Camp", "state": "VA", "location": "38.0,-78.5",
+          "facilities": {"dump": True, "potable_water": True}}
+
+    def camping(self):
+        p = trip_plans.new_plan("Long weekend", "2027-05-28", {"route_anchor": "38.9,-77.3",
+                                                               "start": {"from": "home"}}, today=TODAY)
+        p["end"]["via"] = [{"name": "Front Royal", "location": "38.92,-78.19"}]
+        return p
+
+    def test_new_plan_and_slug(self):
+        p = self.camping()
+        self.assertEqual((p["depart"], p["return"], p["end"]["date"], p["end"]["day"]),
+                         ("2027-05-28", "2027-05-28", "2027-05-28", 1))
+        self.assertEqual(p["route_anchor"], "38.9,-77.3")
+        self.assertEqual(p["stops"], [])
+        self.assertEqual(trip_plans.new_slug("Long Weekend!", "2027-05-28", {"2027-long-weekend"}),
+                         "2027-long-weekend-2")
+        for title, d in (("", "2027-05-28"), ("X", "someday")):
+            with self.subTest(title=title, d=d), self.assertRaises(trip_plans.PlanEditError):
+                trip_plans.new_plan(title, d)
+
+    def test_add_nights_redates_and_keeps_the_home_waypoints(self):
+        p = self.camping()
+        trip_plans.add_stop(p, None, self.CG, {}, today=TODAY)
+        trip_plans.add_stop(p, None, dict(self.CG, id=6, name="River Camp"), {}, today=TODAY)
+        trip_plans.set_stop_nights(p, 0, 2, today=TODAY)
+        self.assertEqual([(s["name"], s["date"], s["day"], s["nights"]) for s in p["stops"]],
+                         [("Lake Camp", "2027-05-28", 1, 2), ("River Camp", "2027-05-30", 3, 1)])
+        self.assertEqual((p["end"]["date"], p["end"]["day"], p["return"]), ("2027-05-31", 4, "2027-05-31"))
+        self.assertEqual(p["end"]["via"][0]["name"], "Front Royal")     # the drive home keeps its roads
+        self.assertTrue(p["end"]["needs_route"] and p["stops"][1]["needs_route"])
+        self.assertEqual((p["stops"][0]["dump"], p["stops"][0]["potable_water"]), (True, True))
+        # Inserted first: everything after moves a day.
+        trip_plans.add_stop(p, 0, dict(self.CG, id=7, name="First Camp"), {}, today=TODAY)
+        self.assertEqual([s["date"] for s in p["stops"]], ["2027-05-28", "2027-05-29", "2027-05-31"])
+
+    def test_remove_merges_the_drives_and_moves_outings_with_their_night(self):
+        p = self.camping()
+        for cid in (5, 6, 7):
+            trip_plans.add_stop(p, None, dict(self.CG, id=cid), {}, today=TODAY)
+        p["stops"][1]["via"] = [{"name": "A", "location": "38.1,-78.6"}]
+        p["stops"][2]["via"] = [{"name": "B", "location": "38.2,-78.7"}]
+        trip_plans.set_stop_nights(p, 2, 3, today=TODAY)
+        trip_plans.set_outing(p, 2, "2027-05-31", [{"name": "Falls", "location": "38.3,-78.8"}], today=TODAY)
+        trip_plans.remove_stop(p, 1, today=TODAY)
+        self.assertEqual([v["name"] for v in p["stops"][1]["via"]], ["A", "B"])  # both drives' roads, in order
+        self.assertTrue(p["stops"][1]["needs_route"])
+        self.assertEqual(p["stops"][1]["date"], "2027-05-29")
+        self.assertEqual(p["stops"][1]["outings"][0]["date"], "2027-05-30")       # same day of the stay
+        self.assertEqual(trip_plans.check_plan(p, {}, {}, today=TODAY)["stops"][1]["outing_days"][0]["places"][0]["name"],
+                         "Falls")
+
+    def test_moving_a_reserved_night_warns(self):
+        p = self.camping()
+        for cid in (5, 6):
+            trip_plans.add_stop(p, None, dict(self.CG, id=cid), {}, today=TODAY)
+        trip_plans.set_stop_booking(p, 1, reserved=True)
+        trip_plans.set_stop_nights(p, 0, 2, today=TODAY)
+        self.assertEqual(p["stops"][1]["reserved_moved"], {"date": "2027-05-29", "nights": 1})
+        by_id = {5: dict(self.CG), 6: dict(self.CG, id=6)}
+        f = trip_plans.check_plan(p, by_id, {}, today=TODAY)["stops"][1]["findings"]
+        self.assertTrue(any(x["level"] == "warn" and "Reserved for 1 night from 2027-05-29" in x["text"] for x in f), f)
+        trip_plans.set_stop_booking(p, 1, reserved=True)                         # ticked again: answered
+        self.assertNotIn("reserved_moved", p["stops"][1])
+        trip_plans.set_plan_meta(p, depart="2027-06-04", today=TODAY)
+        self.assertEqual((p["stops"][0]["date"], p["return"]), ("2027-06-04", "2027-06-07"))
+        self.assertIn("reserved_moved", p["stops"][1])
+
+    def test_bad_nights_and_positions(self):
+        p = self.camping()
+        trip_plans.add_stop(p, None, self.CG, {}, today=TODAY)
+        for n in (0, 31, "2", True):
+            with self.subTest(n=n), self.assertRaises(trip_plans.PlanEditError):
+                trip_plans.set_stop_nights(p, 0, n, today=TODAY)
+        for pos, entry in ((5, self.CG), (0, dict(self.CG, kind="family")), (0, {"id": 9, "name": "X"})):
+            with self.subTest(pos=pos), self.assertRaises(trip_plans.PlanEditError):
+                trip_plans.add_stop(p, pos, entry, {}, today=TODAY)
+        with self.assertRaises(trip_plans.PlanEditError):
+            trip_plans.remove_stop(p, 3, today=TODAY)
+
+
+class TestPlansMadeOnThePageApi(unittest.TestCase):
+
+    def setUp(self):
+        self._orig = A._locations_by_id
+        A._locations_by_id = lambda: {5: dict(TestPlansMadeOnThePage.CG)}
+        self.addCleanup(lambda: setattr(A, "_locations_by_id", self._orig))
+
+    def test_day_trip_and_camping_trip_end_to_end(self):
+        self.assertEqual(_client("viewer").post("/api/plans", json={"title": "X", "depart": "2027-05-28"}).status_code, 403)
+        self.assertEqual(_client("camper").post("/api/plans", json={"title": "X", "depart": "2027-05-28"}).status_code, 403)
+        c = _client("uploader")
+        self.assertEqual(c.post("/api/plans", json={"title": "", "depart": "2027-05-28"}).status_code, 400)
+        r = c.post("/api/plans", json={"title": "Skyline Drive", "depart": "2027-05-28"})
+        self.assertEqual(r.status_code, 201, r.data)
+        slug = r.get_json()["slug"]
+        self.assertEqual(slug, "2027-skyline-drive")
+        page = c.get(f"/plans/{slug}")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"Day trip: from home and back", page.data)
+        # A day trip: places on the one drive, from home and back.
+        r = c.put(f"/api/plans/{slug}/legs/0", json={"via": [
+            {"name": "Overlook", "location": "38.6,-78.3", "stop": True, "minutes": 60}],
+            "miles": 150, "drive_hours": 3.0, "route": "US-211"})
+        self.assertEqual(r.status_code, 200, r.data)
+        self.assertIn(b"with 1 h at stops", c.get(f"/plans/{slug}").data)
+        # Not without an anchor: the test plans have none, so the car gets no legs here;
+        # with one it gets the loop from the anchor.
+        p = json.load(open(os.path.join(A.TRIP_PLANS_DIR, slug + ".json")))
+        p["route_anchor"] = "38.9,-77.3"
+        json.dump(p, open(os.path.join(A.TRIP_PLANS_DIR, slug + ".json"), "w"))
+        legs = [l for pl in A._car_plans() if pl["slug"] == slug for l in pl["legs"]]
+        self.assertEqual([(l["from"], l["to"], l["stops"][0]["name"]) for l in legs],
+                         [([38.9, -77.3], [38.9, -77.3], "Overlook")])
+        # Now make it a camping trip.
+        cands = c.get(f"/api/plans/{slug}/candidates?after=0&q=lake").get_json()
+        self.assertEqual([x["id"] for x in cands], [5])
+        self.assertEqual(c.post(f"/api/plans/{slug}/stops", json={"campground_id": 5}).status_code, 200)
+        self.assertEqual(c.put(f"/api/plans/{slug}/stops/0/nights", json={"nights": 2}).status_code, 200)
+        p = json.load(open(os.path.join(A.TRIP_PLANS_DIR, slug + ".json")))
+        self.assertEqual((p["stops"][0]["date"], p["end"]["date"], p["return"]), ("2027-05-28", "2027-05-30", "2027-05-30"))
+        self.assertEqual(p["end"]["via"][0]["name"], "Overlook")                 # now on the drive home
+        self.assertEqual(c.put(f"/api/plans/{slug}", json={"title": "Skyline weekend"}).status_code, 200)
+        self.assertIn(b"Skyline weekend", c.get("/plans").data)
+        self.assertEqual(c.delete(f"/api/plans/{slug}/stops/0", json={}).status_code, 200)
+        self.assertEqual(json.load(open(os.path.join(A.TRIP_PLANS_DIR, slug + ".json")))["stops"], [])
+        self.assertEqual(c.delete(f"/api/plans/{slug}", json={}).status_code, 200)
+        self.assertEqual(c.get(f"/plans/{slug}").status_code, 404)
+        kept = os.listdir(os.path.join(A.TRIP_PLANS_DIR, ".deleted"))
+        self.assertTrue(any(n.startswith(slug + ".") for n in kept))

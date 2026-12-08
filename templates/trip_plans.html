@@ -22,12 +22,37 @@
   .flag-chip.unknown { background: #eceef2; color: var(--gray); }
   .flag-chip.ok { background: #e4f3e8; color: #1d6b34; }
   .plans-empty { color: var(--gray); font-style: italic; }
+  .new-plan-btn { border: 1px solid var(--navy); background: var(--navy); color: #fff; border-radius: 999px;
+    padding: .3rem .9rem; font-size: .88rem; cursor: pointer; margin-bottom: 1rem; }
+  .new-plan { background: var(--white); border: 1px solid var(--gray-light); border-radius: 8px; box-shadow: var(--shadow);
+    padding: .85rem 1rem; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: .55rem; max-width: 560px; }
+  .new-plan label { font-size: .8rem; color: var(--gray); display: flex; flex-direction: column; gap: .2rem; }
+  .new-plan input[type=text], .new-plan input[type=date] { font-size: .95rem; padding: .35rem .5rem;
+    border: 1px solid #c7cdd8; border-radius: 6px; }
+  .new-plan fieldset { border: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .3rem; }
+  .new-plan fieldset label { flex-direction: row; align-items: baseline; gap: .45rem; color: #333; font-size: .9rem; }
+  .new-plan fieldset label input { width: auto; margin: 0; }
+  .new-plan fieldset span { color: var(--gray); font-size: .82rem; }
+  .new-plan .row { display: flex; gap: .4rem; }
+  .new-plan button { border: 1px solid #c7cdd8; background: #fff; color: var(--navy); border-radius: 999px;
+    padding: .25rem .8rem; font-size: .85rem; cursor: pointer; }
+  .new-plan button.go { background: var(--navy); color: #fff; border-color: var(--navy); }
 {% endblock %}
 
 {% block content %}
 <div class="plans-page">
   <h2>Trip plans</h2>
-  <p class="plans-intro">Plans drafted with Claude, checked against the campground database as it stands today: closures, seasons, the daily driving limits and the dump-and-water rhythm.</p>
+  <p class="plans-intro">Plans drafted with Claude or started here, checked against the campground database as it stands today: closures, seasons, the daily driving limits and the dump-and-water rhythm.</p>
+  <button type="button" class="new-plan-btn" id="new-plan-btn">+ New plan</button>
+  <form class="new-plan" id="new-plan" hidden>
+    <label>Name<input type="text" name="title" maxlength="120" required placeholder="Shenandoah long weekend"></label>
+    <label>Leaving home<input type="date" name="depart" required></label>
+    <fieldset>
+      <label><input type="radio" name="kind" value="camping" checked> Camping trip <span>nights at campgrounds, added one by one</span></label>
+      <label><input type="radio" name="kind" value="day"> Day trip <span>an outing from home and back the same day</span></label>
+    </fieldset>
+    <div class="row"><button type="submit" class="go">Create</button><button type="button" id="new-plan-cancel">Cancel</button></div>
+  </form>
   {% if plans %}
   <ul class="plan-list">
     {% for row in plans %}{% set p = row.plan %}{% set s = row.summary %}
@@ -50,4 +75,26 @@
   <p class="plans-empty">No plans on this host yet. Plans live in <code>trip_data/trip_plans/</code>.</p>
   {% endif %}
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const form = document.getElementById('new-plan');
+  const btn = document.getElementById('new-plan-btn');
+  btn.addEventListener('click', () => { form.hidden = !form.hidden; if (!form.hidden) form.elements.title.focus(); });
+  document.getElementById('new-plan-cancel').addEventListener('click', () => { form.hidden = true; });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = form.elements, kind = f.kind.value;
+    try {
+      const r = await fetch('/api/plans', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: f.title.value, depart: f.depart.value }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+      location.href = `/plans/${encodeURIComponent(j.slug)}#${kind === 'day' ? 'add-place' : 'add-night'}`;
+    } catch (err) { window.toast(err.message, 'error'); }
+  });
+})();
+</script>
 {% endblock %}
