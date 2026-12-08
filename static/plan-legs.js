@@ -17,6 +17,14 @@
 // belongs to something else (the campground map's route tool, the plan page's
 // "Pick on map"): the click then bubbles on to the map as Leaflet's do anyway,
 // and only otherwise is it stopped here and turned into the day's popup.
+//
+// Where the hover band lives matters, because the line's own pane sits under
+// the map's overlay pane and anything there (the campground map's dots canvas
+// covers the whole map) swallows the mouse before it reaches the line:
+//   opts.hitPane: 'name'  a pane of its own above the overlay pane, which lets
+//                         the mouse through except on the band itself (SVG maps);
+//   opts.hitBehind: true  the map's own canvas, sent to the back of it, so a
+//                         dot on the line still takes its own click (canvas maps).
 (function () {
   const esc = t => String(t == null ? '' : t)
     .replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -57,6 +65,15 @@
     return bits.join(' · ');
   }
 
+  function hitPaneOf(map, name) {
+    if (!map.getPane(name)) {
+      const p = map.createPane(name);
+      p.style.zIndex = 450;               // over the overlay pane (400), under markers (600)
+      p.style.pointerEvents = 'none';     // only the band itself takes the mouse
+    }
+    return name;
+  }
+
   window.planLegLayers = function (map, line, majors, legs, style, opts) {
     opts = opts || {};
     const g = L.layerGroup();
@@ -70,7 +87,11 @@
       if (!info) continue;
       // A wide invisible twin takes the hover and the click: a 3-4 px line is
       // hard to hit with a mouse and nearly impossible with a finger.
-      const hit = L.polyline(piece, { pane: style.pane, weight: 18, opacity: 0, color: '#000' }).addTo(g);
+      const hitStyle = { weight: 18, opacity: 0, color: '#000' };
+      if (opts.hitPane) hitStyle.pane = hitPaneOf(map, opts.hitPane);
+      else if (!opts.hitBehind) hitStyle.pane = style.pane;
+      const hit = L.polyline(piece, hitStyle).addTo(g);
+      if (opts.hitBehind) hit.on('add', () => hit.bringToBack());
       hit.bindTooltip(`${esc(info.title)}: ${esc(figures(info))}`, { sticky: true });
       hit.on('mouseover', () => vis.setStyle({ weight: (style.weight || 3.5) + 2.5, opacity: 1 }));
       hit.on('mouseout', () => vis.setStyle({ weight: style.weight || 3.5, opacity: style.opacity == null ? 1 : style.opacity }));

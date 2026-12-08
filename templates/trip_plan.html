@@ -486,7 +486,7 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
   if (routedHome) { majors.push(ANCHOR); pieceLeg.push(STOPS.length); }
   const pieceStats = pieceLeg.map(i => LEG_STATS[i] || null);
   // While a stop's location is being picked, a click on the route places it.
-  const legOpts = { passClick: () => pickMode };
+  const legOpts = { passClick: () => pickMode, hitPane: 'planHitPane' };
   let fullLine = null;
   function drawFull() {
     if (pts.length < 2) return;

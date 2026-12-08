@@ -4360,7 +4360,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   (PLAN.outings || []).forEach(o => {
     const loop = [o.from, ...o.places, o.from];
     const style = { pane: 'planPane', color: '#9a7414', weight: 3, opacity: .85 };
-    const loopOpts = { passClick: () => typeof routeActive !== 'undefined' && routeActive };
+    const loopOpts = { passClick: () => typeof routeActive !== 'undefined' && routeActive, hitBehind: true };
     const straight = window.planLegLayers(map, loop, [o.from, o.from], [o.stats],
                                           Object.assign({ dashArray: '4 6' }, style), loopOpts).addTo(layer);
     const coords = loop.map(([lat, lng]) => `${lng.toFixed(5)},${lat.toFixed(5)}`).join(';');
@@ -4425,7 +4425,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   if (PLAN.anchor) majors.push(PLAN.anchor);
   PLAN.stops.forEach(s => { if (majors.length) pieceStats.push(PLAN.legs[s.idx] || null); majors.push(s.location); });
   if (PLAN.anchor) { majors.push(PLAN.anchor); pieceStats.push(PLAN.legs[PLAN.legs.length - 1] || null); }
-  const legOpts = { passClick: () => typeof routeActive !== 'undefined' && routeActive };
+  const legOpts = { passClick: () => typeof routeActive !== 'undefined' && routeActive, hitBehind: true };
 
   // The box: plan name, a way back, and the near-route chips.
   const box = L.control({ position: 'bottomleft' });
