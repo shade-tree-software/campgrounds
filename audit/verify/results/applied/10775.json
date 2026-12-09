@@ -1,0 +1,69 @@
+{
+ "id": 10775,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/dougherty-campground (plain curl 2026-12-09): 'Not maintained in the off-season.'; 'situated in an open pine forest and grassland near the northern boundary of the Hells Canyon National Recreation Area. The site offers 4 tent/trailer sites, and 8 tent-only sites. Primary activities include; camping (summer and during fall hunting season), picnicking and berry picking.'; 'Seasons of Use June- September'; 'Single Site: $10 per night ... Self-service pay station on site.'; Wallowa Mountains Office, Joseph, (541) 426-5546; Latitude 45.853328 / Longitude -117.034233; directions Enterprise - Hwy 3 14 mi - FR 46 13 mi - Crow Creek Road 1 mi - Chesnimus Creek Road/FR 4625 6.5 mi - FR 4670 9.5 mi past Billy Meadows - FR 46 1.8 mi - the 583 road; 'Note: most of these roads are gravelled.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/alerts/mccully-fire-closure (linked from the page): order on the Whitman Ranger District, October 3 - December 31, 2026 - not this area; anthony-fire-area-closure-1 also linked (Whitman RD area, not opened; Coyote 10774 on the same FR 46 found neither alert names the road)",
+  "https://www.recreation.gov/api/camps/campgrounds/10364885 (plain curl 2026-12-09): 'Dougherty Campground has 12 campsites'; '4 tent/trailer sites, and 8 tent-only sites'; 'Use season is generally June through early October.'; rule scanAndPay 'S&P Only'; amenities Vault Toilets, Self Pay Station; /rates First-come, First-served Season 2026-05-28..10-12 and 2027-06-01..10-31, WalkInSingle $10; /campsites: 12 STANDARD NONELECTRIC 'Not Reservable' sites, no coordinates, lengths or equipment"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "none",
+    "fcfs": "always"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364885 (rule scanAndPay 'S&P Only'; first-come rate season) + FS page ('Self-service pay station on site'), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 10,
+    "nightly_high": 10,
+    "currency": "USD",
+    "checked": "2027"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364885/rates (2026 and 2027 first-come $10) + FS page ('Single Site: $10 per night'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 12
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/dougherty-campground ('4 tent/trailer sites, and 8 tent-only sites') + rec.gov ('12 campsites'), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364885/campsites (all 12 STANDARD NONELECTRIC), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/dougherty-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "06-01",
+    "closes": "09-30",
+    "note": "June-September per the Forest Service; recreation.gov says generally June through early October and sells first-come nights into October. Busy in the fall hunting season; not maintained off-season."
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/dougherty-campground ('Seasons of Use June- September') + https://www.recreation.gov/api/camps/campgrounds/10364885 ('generally June through early October'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Rustic Wallowa-Whitman NF campground in open pine forest and grassland near Billy Meadows, at the northern edge of the Hells Canyon NRA; about 45 miles of mostly gravel roads from Enterprise by Hwy 3, FR 46, Chesnimus Creek Road (FR 4625), FR 4670 and the 583 road. Only 4 of the 12 sites take a trailer or RV (the rest are tent-only) and no length is published: call the Wallowa Mountains Office to confirm fit. Berry picking in summer; busy in hunting season. --Claude",
+ "summary": "FS + rec.gov (Scan & Pay) + alerts: $10 first-come (2026-27), 12 sites (4 tent/trailer, 8 tent-only), no hookups, vault toilet, no water confirmed; season June-September written (rec.gov to early October); phone 541-523-6391 -> (541) 426-5546; not waterfront kept; no closure.",
+ "flags": [
+  "PHONE: 541-523-6391 (Wallowa-Whitman supervisor's office, Baker City) -> (541) 426-5546 (Wallowa Mountains Office, Joseph - the office on the FS page; rec.gov lists none). apply.py doesn't write it.",
+  "FIT: only 4 of 12 sites are 'tent/trailer' sites; no length anywhere (rec.gov catalog lists no equipment) - kept with the call line. The stored inclusion_evidence's 'usable by small trailers' has no source on the current pages.",
+  "WEBSITE: consider adding https://www.recreation.gov/camping/campgrounds/10364885 (Scan & Pay page). PIN 45.85340,-117.03460 is ~30 m from the FS point - fine. WATERFRONT not waterfront kept (stored evidence: dry pine meadow; imagery not re-read). STATUS open: the linked McCully fire order is on the Whitman RD."
+ ]
+}
