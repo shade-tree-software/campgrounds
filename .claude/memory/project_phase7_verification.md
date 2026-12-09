@@ -1,6 +1,6 @@
 ---
 name: project-phase7-verification
-description: state-by-state; AR COMPLETE 2026-12-07; OR PAUSED after p3-931 (2026-12-08, AWH) - resume at p3-932 via kit/or/RESUME_OR.md; 5 OR leads queued
+description: state-by-state; AR COMPLETE 2026-12-07; OR RESUMED 2026-12-09 at p3-932 (kit/or/RESUME_OR.md); 5 OR leads queued
 metadata:
   node_type: memory
   type: project

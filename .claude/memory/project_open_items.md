@@ -7,11 +7,10 @@ metadata:
 State at end of 2026-12-09 (everything committed, pushed and deployed, PA healthy; the three plans in sync with PA as of the 2026-12-08 Mill Creek swap — AWH edits plans on PA, so `./plan-pa.sh pull` before touching one here).
 
 **Paused / dated**
-- **Phase 7 PAUSED** after OR p3-931 (AWH 2026-12-08). Resume at p3-932 only when AWH asks, via `audit/verify/kit/or/RESUME_OR.md` (11053 John Neal still queued; 5 OR leads). See [[project-phase7-verification]].
+- **Phase 7 RESUMED 2026-12-09** at OR p3-932 (AWH), via `audit/verify/kit/or/RESUME_OR.md` (11053 John Neal still queued; 5 OR leads). See [[project-phase7-verification]].
 - **2027-01-01:** if still relevant, set Honeyman SP 10613 `temporarily_closed` (OPRD closes it Jan 1 – Feb 28, 2027 for construction; already in its note).
 
 **AWH owes an answer**
-- 11176 Elaine's RV Park (dropped p3-926, Google review count unreadable): restore if AWH sees 25+ Google reviews.
 - Calls AWH may place (remind with number + questions, [[feedback-phone-call-source]]): Caddo River 14664 (870-356-5336 / 870-828-4993: nightly price, 2 adults, water/electric); Corral Creek 10873 (Bly RD 541-353-2427: open? reopening?); D & W Lake (217-356-3732: one-night Friday OK on the July 4th weekend?).
 - Offers not taken up: car app "Tonight" ETA using door-to-door (nearby stops already 0.89 x OSRM); car app "Set home here"; checking other St. Croix County WI parks for RV camping.
 
