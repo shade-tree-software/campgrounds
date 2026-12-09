@@ -1,0 +1,60 @@
+{
+ "id": 10618,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=4 (plain curl 2026-12-09): 'on the banks of the Snake River's Brownlee Reservoir'; 'Campground is open from the second Thurs. in April until the last Tues. of Oct., weather permitting. Limited first-come, first-served camping may be available in B-loop during the winter months.'; '91 electrical sites with water; one is accessible. / 23 tent sites with water nearby. / Two accessible log cabins'; 'Flush toilets and hot showers'; 'RV dump station' ('There is a $10 fee to use the dump station ... Registered state park camping guests only need to pay once per stay'); advisory Dec 14-18 2026 'The restroom and shower building in B Loop will be closed for maintenance'; 'Mosquito populations can be high during summer'; 'Call for park info: 541-869-2365'",
+  "https://oregonstateparks.reserveamerica.com/camping/farewell-bend-state-recreation-area/r/campsiteDetails.do?siteId=16159&contractCode=OR&parkId=405413&arvdate=04/13/2027&lengthOfStay=1 (site 073 B, STANDARD, plain curl 2026-12-09): 'Status: Open year round'; April 13-26, 2027 $32 resident / $40 non-resident every night (Saturdays included); 'Reservation Fees $10.00'; 'Electricity Hookup: 50 / Water Hookup: Y'; 'Driveway Length: 44 / Max Vehicle Length: 44'",
+  "audit/state_park_fees/or_sites_2026-10-12.json (parkId 405413, read 2026-10-12): STANDARD A 10 + B 39 + C 38 + ADA STANDARD 1 (driveways 30-90 ft; pull-throughs 055, 058, 063, 066, 077 ...), TENT SITE 16, HOST SITE 4, CABIN 2; 'Near Water - no' on every site; or_booking_rates_2026-10-12.jsonl (June 2027): STANDARD $57 (B 073 50 A, C 114 and A 037 30 A), tent $33",
+  "Esri World_Imagery exports 2026-12-09 (1200 m and 400 m squares around 44.30545,-117.22504): the RV loops lie between Hwy 30 and the reservoir behind a ~100-150 m treed day-use lawn; boat ramp and day-use lot at the north end"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 32,
+    "nightly_high": 57,
+    "checked": "2027",
+    "note": "Oregon residents: water and electric sites $32 a night in April 2027 (Saturdays too) and $57 in June 2027; tent sites $33 in June. The dump station costs $10, paid once per stay by registered campers."
+   },
+   "source": "ReserveAmerica site 073 (April 13-26, 2027, $32 every night), read 2026-12-09; audit/state_park_fees/or_booking_rates_2026-10-12.jsonl (June 2027: $57 standard, $33 tent), read 2026-10-12; OPRD park page (dump fee), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": false
+   },
+   "source": "OPRD '91 electrical sites with water'; ReserveAmerica site 073 'Electricity Hookup: 50 / Water Hookup: Y' (read 2026-12-09); or_sites_2026-10-12.json 'Full Hookup - no'",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 114,
+    "pull_through": true
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=4 ('91 electrical sites with water' + '23 tent sites'; cabins not counted), read 2026-12-09; pull-throughs from audit/state_park_fees/or_sites_2026-10-12.json (055, 058, 063, 066 ...)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "showers": true,
+    "dump": true,
+    "potable_water": true
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=4 ('Flush toilets and hot showers', 'RV dump station', 'tent sites with water nearby'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Oregon State Parks campground on the Snake River's Brownlee Reservoir near Huntington, where Oregon Trail travelers left the Snake. The RV loops sit behind a large treed day-use lawn rather than on the shore; boat ramp, fish-cleaning station and viewing deck in the day-use area. Mosquitoes can be heavy in summer, and in drought the grass and trees may go dormant by late summer. --Claude",
+ "summary": "OPRD page + alerts + RA live (April 2027) + 2026-10-12 cache + imagery: fees low 57 -> 32 (April 2027 $32 every night), high 57 kept (June); hookups 50 A water/electric, no sewer; sites 90 -> 114 (91 electric + 23 tent), pull-throughs; flush/showers/dump/water; season (manual) confirmed; not waterfront confirmed; phone 800-551-6949 -> 541-869-2365.",
+ "flags": [
+  "PHONE: stored 800-551-6949 is OPRD's statewide info line -> park line 541-869-2365 (OPRD 'Call for park info: 541-869-2365').",
+  "FEES: nightly_low 57 -> 32: ReserveAmerica site 073 (50 A) is $32 resident on every night April 13-26, 2027, Saturdays included; June 2027 $57 (cache) stays the high. The old fees note's 'From October to April, weekday nights cost less than weekends' is not what April 2027 shows - rewritten. surcharges.weekend 0 left as stored.",
+  "SITES: stored 90 (note prose) -> 114 = OPRD '91 electrical sites with water' + '23 tent sites' (two cabins apart). The 2026-10-12 ReserveAmerica list held 89 standard + 16 tent + 4 host sites; OPRD's counts used. max_rig_ft not written: RA driveways run 30-90 ft (site 073 Max Vehicle Length 44) but no park-wide vehicle maximum was read.",
+  "WATERFRONT not waterfront CONFIRMED: ReserveAmerica tags every site 'Near Water - no'; on imagery the RV loops sit ~100-150 m back from Brownlee Reservoir behind a treed day-use lawn (day use between = buffer). No named site is near the shore.",
+  "SEASON (manual, unchanged): OPRD 'open from the second Thurs. in April until the last Tues. of Oct.' with limited first-come camping in B loop in winter (the season note already says so); the header 'Open for camping year round' and RA's 'Open year round' reflect that winter B-loop camping. An Oct 24, 2026 notice lists 'Antelope Loop' and 'Catfish Loop' as seasonally closed.",
+  "ADVISORY (dated): B Loop restroom/shower building closed for maintenance Dec 14-18, 2026 (portable toilets). Not a status.",
+  "PIN 44.30356,-117.22730 is on the campground loops - fine."
+ ]
+}

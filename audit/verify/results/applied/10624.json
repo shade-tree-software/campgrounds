@@ -1,0 +1,61 @@
+{
+ "id": 10624,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=1 (plain curl 2026-12-09): 'The campground sits adjacent to Goose Lake with mature shade trees and irrigated grass areas.'; 'Seasonal Camping / Reservations required starting May 1, 2027. Same-day reservations available.'; '26 electrical sites with water / 19 tent sites with water / 20 amp electrical (adapter required for 20 and 50 amp compatibility) / Flush toilets and hot showers / RV dump station' ($10 dump fee, once per stay for registered campers); 'Open for camping May 1 – Nov 1'; 'Call for park info: 541-947-3111'; FAQ (stale) 'No, Goose Lake State Recreation Area campground is first-come, first-served.'; 'located in a designated International Dark Sky Place'",
+  "https://oregonstateparks.reserveamerica.com/camping/goose-lake-state-recreation-area/r/campsiteDetails.do?siteId=17293&contractCode=OR&parkId=402478&arvdate=05/04/2027&lengthOfStay=1 (site 023, STANDARD, plain curl 2026-12-09): May 2027 $53 resident / $67 non-resident every night shown; 'Electricity Hookup: 20 / Water Hookup: Y'; 'Driveway Length: 53 / Max Vehicle Length: 53'; Back-In, paved",
+  "audit/state_park_fees/or_sites_2026-10-12.json (parkId 402478, read 2026-10-12): 39 STANDARD (driveways 37-60 ft, all Back-In) + 6 TENT SITE + 3 HOST SITE; 'Near Water - no' on every site; or_booking_rates_2026-10-12.jsonl (June 2027): standard $53 (023, 'Electricity Hookup 20'), tent $31",
+  "Esri World_Imagery export 2026-12-09 (1500 m square at the pin): the loops sit in planted trees east of the railroad; the Goose Lake bed west of the tracks is dry grass/marsh, its edge ~250 m+ from the nearest site"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 53,
+    "nightly_high": 53,
+    "checked": "2027",
+    "note": "Oregon residents: water and electric sites $53 a night in May and June 2027, the same on Saturdays; tent sites $31. The dump station costs $10, paid once per stay by registered campers."
+   },
+   "source": "ReserveAmerica site 023 (May 2027, $53 every night), read 2026-12-09; audit/state_park_fees/or_booking_rates_2026-10-12.jsonl (June 2027: $53, tent $31), read 2026-10-12",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 20,
+    "water": true,
+    "sewer": false
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=1 ('26 electrical sites with water'; '20 amp electrical'); ReserveAmerica site 023 'Electricity Hookup: 20 / Water Hookup: Y', read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 45,
+    "max_rig_ft": 60,
+    "pull_through": false
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=1 ('26 electrical sites with water / 19 tent sites with water'), read 2026-12-09; audit/state_park_fees/or_sites_2026-10-12.json (45 public sites + 3 hosts; driveways to 60 ft at 024, all Back-In), read 2026-10-12",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "showers": true,
+    "dump": true,
+    "potable_water": true
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=1 ('Flush toilets and hot showers', 'RV dump station', 'tent sites with water'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Oregon State Parks campground on the Oregon-California line 15 miles south of Lakeview, under mature shade trees and irrigated grass beside the shallow Goose Lake basin; a railroad runs between the campground and the lakebed, which shows dry on recent imagery. Deer feed in an old homestead orchard inside the campground; waterfowl and sandhill cranes in spring; a designated International Dark Sky Place. --Claude",
+ "summary": "OPRD page + RA live (May 2027) + 2026-10-12 cache + imagery: fees $53 confirmed (May/June 2027); hookups 20 A + water (stored water false -> true); sites 48 -> 45 (26 W/E + 19 tent per OPRD), max 60 (driveway), all back-in; flush/showers/dump/water. Booking: reservations required from May 1, 2027. Season (manual 04-15..10-31) conflicts with OPRD 'Open for camping May 1 - Nov 1' - flagged. Not waterfront confirmed. Phone -> 541-947-3111.",
+ "flags": [
+  "PHONE: stored 800-551-6949 is OPRD's statewide info line -> park line 541-947-3111 (OPRD 'Call for park info: 541-947-3111').",
+  "SEASON CONFLICT (manual, not overwritten): stored 04-15..10-31 from an RA alert read 2026-10-20 ('PARK IS CLOSED FROM LATE OCTOBER TO MID APRIL.'); OPRD's park page now says 'Open for camping May 1 – Nov 1' and 'Reservations required starting May 1, 2027'. Reviewer: consider opens 05-01, closes 11-01.",
+  "BOOKING: OPRD 'Reservations required starting May 1, 2027. Same-day reservations available.' - reservable true stands (inherits the state row); the park FAQ's 'No, Goose Lake ... is first-come, first-served' is stale against it.",
+  "HOOKUPS: water false (note prose) -> true (OPRD 'electrical sites with water', RA 'Water Hookup: Y'); electric 20 A (OPRD '20 amp electrical (adapter required for 20 and 50 amp compatibility)').",
+  "SITES: OPRD 26 electric + 19 tent = 45; the 2026-10-12 RA list held 39 STANDARD + 6 TENT (+3 hosts) = 45 - same total, different split; OPRD's figures are the agency's. max_rig_ft 60 is RA's longest driveway (024); site 023 Max Vehicle Length 53.",
+  "WATERFRONT not waterfront CONFIRMED: RA 'Near Water - no' on every site; imagery shows the loops east of the railroad, the lakebed west of it dry grass/marsh ~250 m+ away. OPRD's 'adjacent to Goose Lake' is not on-water.",
+  "PIN 41.99395,-120.32165 is at the east edge of the campground loops (~100 m from their centre) - fine."
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "id": 10861,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233193 (read 2026-12-09): 'Located on the shore of Wickiup Reservoir ... Sites are scattered among a mixed, yet open conifer forest ... Several sites sit on along the waterfront.'; 'Picnic areas, drinking water, vault toilets and a dump station'; 'two large day-use areas, with boat launches and fish cleaning stations'; 'At full pool, Wickiup is a beautiful, pine-edged reservoir, with some willows and sandy beach areas. At low water, steep soil and gravel banks drop abruptly to the water.'; notice 'One RV with tow vehicle per single site ... Extra vehicle will be charged a per night fee'; rules hasTaxes 1, maxConsecutiveStay 14; facility phone 541-323-1746",
+  "https://www.recreation.gov/api/camps/campgrounds/233193/rates (read 2026-12-09): 2026 FCFS 04-10..05-21, Peak 05-22..10-17; 2027 FCFS 04-09..05-20, Peak 05-21..09-25, FCFS 09-26..10-16; STANDARD NONELECTRIC $30, PREMIUM SITE $32, STANDARD NONELECTRIC-DOUBLE $60, GROUP $140",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A233193 (read 2026-12-09): 78 STANDARD NONELECTRIC + 2 GROUP sites; Max Vehicle Length 30-40 ft (40 at 29 sites); 'Lakefront' tags on 054, 055, 057, 059, 061, 062, 072, 074, 075, 077, 079, 081",
+  "https://www.fs.usda.gov/r06/deschutes/recreation/gull-point-campground (plain curl 2026-12-09): 'Some of the campsites are located near the shore of Wickiup Reservoir.'; 'There is a boat launch area within this campground.'; 'Tentative Opening: April 10, 2026 - October 18, 2026'; 'Maximum site spur length is 40 feet.'; 'Single Site: $25 / Premium Single Site: $27 / Group Site: $126 / Dump Station: $10 per use / Additional Vehicle Fee: $10'; 'Flush toilet(s)'; 'Potable water is not available at this site.'; Bend-Fort Rock Ranger District (541) 383-5300",
+  "Esri World_Imagery exports 2026-12-09 (900 m and 320 m squares) with the rec.gov site points: the reservoir is drawn down, leaving a 40-60 m bare sand band below the pine edge; sites 054, 055, 072, 074, 075 and 077 sit in open pine 10-20 m from that forest edge with nothing but bare sand (drift logs) below; 057-062 and 079-081 are 30-60 m back in the trees",
+  "https://epqs.nationalmap.gov/v1/json (2026-12-09): site 074 (43.70435,-121.754242) 1323.68 m; the sand 25 m south (43.70412,-121.754242) 1323.20 m - a gentle slope"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 30,
+    "nightly_high": 32,
+    "currency": "USD",
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 10,
+     "per": "night"
+    },
+    "checked": "2027",
+    "note": "Single sites $30 and premium sites $32 a night on recreation.gov in 2026 and 2027 (the Forest Service page still shows $25/$27); double sites $60. The dump station costs $10 a use."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233193/rates (2026/2027) and the FS page ('Additional Vehicle Fee: $10', 'Dump Station: $10 per use'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 80,
+    "max_rig_ft": 40
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A233193 (78 single/double + 2 group sites; Max Vehicle Length to 40) and the FS page ('Maximum site spur length is 40 feet'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": true,
+    "dump": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233193 ('drinking water, vault toilets and a dump station'), read 2026-12-09 (the FS page says flush toilets and no potable water)",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "note": "Reservable from late May to late September; the spring and fall weeks are first-come."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233193/rates (Peak 2027-05-21..09-25; 'First-come, First-served Season' 04-09..05-20 and 09-26..10-16), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Deschutes National Forest campground on a point in Wickiup Reservoir off the Cascade Lakes Scenic Byway, in open ponderosa and lodgepole pine. The front sites along the south edge sit at the pine line above the shore; by late summer the drawdown leaves a wide sand flat between them and the water. Boat launches and fish-cleaning stations in two day-use areas. --Claude",
+ "summary": "rec.gov record/rates/catalog + FS page + imagery + NED: fees $25-27 -> $30-32 (rec.gov 2026/2027; FS still $25/27), extra vehicle $10; 80 sites (was 81), max 40 confirmed; vault/water/dump per rec.gov (FS conflicts); booking note (spring/fall FCFS weeks). LAKEFRONT KEPT on sites 054, 055, 072, 074, 075, 077 (10-20 m from the pine/high-water edge over open sand). Season (manual) left. Pin ~200 m from centroid (fine).",
+ "flags": [
+  "WATERFRONT lakefront KEPT (hard check): rec.gov 'Several sites sit on along the waterfront' and 'At full pool, Wickiup is a beautiful, pine-edged reservoir'. Measured to the pine edge (taken as the full-pool line; the USBR full-pool figure was not read): sites 054 (43.704387,-121.757632), 055, 072 (43.70431,-121.753985), 074 (43.70435,-121.754242), 075 and 077 sit 10-20 m from it in open pine, with only bare unused sand and drift logs below - kayak test passes over a gentle slope (NED: 074 at 1323.7 m, the sand 25 m out at 1323.2 m). Sites 057-062 and 079-081, also tagged 'Lakefront', are 30-60 m back in the trees (view). In late summer the water itself is 50-100 m+ out across the drawdown flat.",
+  "FEES: rec.gov $30 single / $32 premium (2026 and 2027, taxes added) vs FS page $25/$27 (and group $126 vs rec.gov $140) - rec.gov written. Double sites $60 are two units, not the high.",
+  "FACILITIES CONFLICT: rec.gov 'drinking water, vault toilets and a dump station' vs FS 'Flush toilet(s)' and 'Potable water is not available at this site.' - rec.gov written (per standing rule); reviewer may want a call.",
+  "SITES: 80 on rec.gov (78 + 2 group); stored 81 came from note prose.",
+  "SEASON (manual, left): FS 2026 'April 10, 2026 - October 18, 2026'; rec.gov 2027 runs 04-09..10-16 (FCFS shoulders). Stored 04-10..10-18 stays.",
+  "PIN 43.70482,-121.76169 is ~200 m west of the rec.gov site centroid 43.70494,-121.75921 (FS point 43.70543,-121.75794) - under 250 m, no move.",
+  "PHONE 541-383-5300 (Bend-Fort Rock RD) confirmed; concessionaire 541-323-1746 on rec.gov."
+ ]
+}

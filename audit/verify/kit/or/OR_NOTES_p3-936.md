@@ -1,0 +1,12 @@
+# p3-936 notes
+- 10618 DONE: low 32 Apr27, 114 sites, phone 541-869-2365, not wf confirmed
+- 10796 DONE: lakefront kept (west loop), pin in lake -> 42.73718,-118.65086, season 06-15
+- 10805 DONE: 22-ft FS max (catalog 23-26 at 17 sites) keep w/ caveat; not wf
+- 11178 DONE: $30-40, Google 4.5/72, phone booking, 32 sites
+- 10624 DONE: 45 sites, 20A+water, season conflict flagged, phone 541-947-3111
+- 10991 DONE: status -> open (fire order covers perimeter only), $16, fcfs, lakeview kept
+- 10861 DONE: lakefront kept 054/055/072/074/075/077; $30-32
+- 11010 DONE: $15-40, fcfs, seasonal (closed winter), Sucuri wall -> browser
+- 11059 DONE: riverfront -> creekside (11-16 m), booking portal camping.com
+- 11143 DONE: domain hijacked; Google 4.3/36; no rate (agg $80 undated) - reviewer
+- 11075 DONE: Firefly, 35 sites, fees unverified (fee page gone)
