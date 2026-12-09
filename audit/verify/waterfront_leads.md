@@ -2005,3 +2005,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10763 Diamond Lake (p3-935, lakeview kept): rec.gov tags 69 sites 'Lakefront' (FS '51 lakeshore sites'); pads 20-45 m from shore behind a nearly continuous conifer fringe - A029 43.16845,-122.13327, A031 43.16895,-122.13351, G030 43.14255,-122.13587, G032/G033 43.14231,-122.13601 / 43.14206,-122.13619; the G029-G033 gaps could read lakefront.
 - 10802 Eagle Rock (p3-935, riverfront kept, close): 001/002/004/018 7-17 m from the ~30 m North Umpqua under continuous canopy (001 open floor, 004 dense understory) - riverview if re-read.
 - 10911 Edson Creek (p3-935, not waterfront kept): east-edge sites 07-12 and 20-22 by the creek under canopy - creekside lead.
+- 10727 Pine Meadows (p3-939, lakeview kept): site 19 (43.70396,-123.05357) ~50 m over grass and a bare apron to the lake surface (242.2 m DEM; USACE full pool unread) - the one marginal lakefront lead.
+- 10839 Poole Creek (p3-939, now lakeview): 9 rec.gov 'Lakefront' sites 20-27 m from Lemolo Lake under continuous canopy - lakefront lead if the apron is open.

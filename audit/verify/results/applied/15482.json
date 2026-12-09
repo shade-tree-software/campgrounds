@@ -1,0 +1,59 @@
+{
+ "id": 15482,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://koa.com/campgrounds/pendleton/reserve/ (headless Playwright, default UA, under the shared lock, 2026-12-09, for 2027-04-13 and 2027-07-13): Cloudflare 'Just a moment...' challenge both times - the live booking form stayed UNREAD (not retried another way)",
+  "audit/koa_backlog_2026-10-19/quotes.jsonl + dumps/pendleton_05.txt (the KOA booking form, koa.com/campgrounds/pendleton/reserve/, read 2026-10-19 for 2027-05-18, 1 night, 2 adults, 23-ft motorhome): 'Back In, 30 Amps, Full Hookups Center Back-in ... $50.00 avg/night ... Small back-in sites located in the center island of the park ... Best suited to RVs under 37 feet.'; 'Back In, 50 Amps, Full Hookups Back-in with a View' $60; 'Pull Thru, 50/30 Amps, Full Hookups Pull-Through' $60; Deluxe Patio types $70; 'Back In, 15 Amps, Electric Only' - 'Your equipment is over the 22 ft maximum length for this site' / 'truck-campers, vans, and other SMALL rigs can dry-camp in our tent sites'; 'Save 10% at check out with KOA Rewards.'",
+  "https://web.archive.org/web/20260930231539/https://koa.com/campgrounds/pendleton/ (Wayback capture 2026-09-30, since koa.com refuses the headless browser): 'Pull-through RV Sites with 50-amp service'; 'Reserve: 1-541-276-1041'; 'I-84: Take Exit 210.'; 'even after hours we have a self-check-in booth'; 'onsite Kampstore'; 'the immaculate cleanliness of our bathrooms, laundry facility'; 'Campground Amenities 50 Max Amp / 65' Max Length / Wi-Fi / Cable TV / Propane ($) / Dog Park'; reviews dated 9/19-9/25/2026 incl. 'The campground got a little noisy around 5 AM due to people leaving to apparently go to work'",
+  "https://www.allcampsandparks.com/park/pendleton-koa-journey-pendleton-or (plain curl 2026-12-09): 'has a 4.3/5 rating based on 504 Google reviews'; phone +1 800-562-7560 (KOA's reservation line, as on Google). Google Maps (headless, 2026-12-09): 'Pendleton KOA Journey / 4.3 / Campground', 1375 SE 3rd St, point 45.65979,-118.78024 (~120 m from the stored pin)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://koa.com/campgrounds/pendleton/reserve/",
+    "note": "Book on koa.com or by phone; a self check-in booth handles late arrivals, with open sites listed for walk-ins."
+   },
+   "source": "https://web.archive.org/web/20260930231539/https://koa.com/campgrounds/pendleton/ ('Reserve: 1-541-276-1041'; 'even after hours we have a self-check-in booth ... a listing of available sites (if you don't)'), capture 2026-09-30",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://web.archive.org/web/20260930231539/https://koa.com/campgrounds/pendleton/ ('50 Max Amp'; 'Pull-through RV Sites with 50-amp service') and audit/koa_backlog_2026-10-19/dumps/pendleton_05.txt (RV types all 'Full Hookups'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "max_rig_ft": 65,
+    "pull_through": true
+   },
+   "source": "https://web.archive.org/web/20260930231539/https://koa.com/campgrounds/pendleton/ ('65' Max Length'; 'Pull-through RV Sites'), capture 2026-09-30",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "laundry": true,
+    "camp_store": true,
+    "wifi": true
+   },
+   "source": "https://web.archive.org/web/20260930231539/https://koa.com/campgrounds/pendleton/ ('our bathrooms, laundry facility'; 'onsite Kampstore'; 'Wi-Fi') and dumps/pendleton_05.txt ('bathrooms & showers nearby'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "KOA Journey on the hill above downtown Pendleton off I-84 exit 210, with views of the Blue Mountains from the upper rows. An older park built for smaller rigs: the cheapest full-hookup sites are small back-ins on the center island. After-hours self check-in. --Claude",
+ "summary": "Live koa.com refused (Cloudflare) -> repo KOA-form quote (2026-10-19 read, 2027-05-18) + Wayback 2026-09-30 page + allcampsandparks + Google: stored $50-70 confirmed (cheapest 30A FHU center back-in $50.00 = at the gate, passes); booking url + self check-in; 50A FHU confirmed; 65 ft + pull-through; showers/laundry/store/wifi. Google 4.3/504. Not waterfront stands.",
+ "flags": [
+  "PRICE GATE: passes at exactly $50.00 - 'Back In, 30 Amps, Full Hookups Center Back-in ... $50.00 avg/night' (before tax) for 2027-05-18, 23-ft motorhome, 2 adults; read from KOA's own booking form 2026-10-19 (audit/koa_backlog_2026-10-19/quotes.jsonl). The live form could NOT be re-read today (Cloudflare challenge to the default headless browser; no UA override allowed), so the rate is the October read. Other types $60-70. The cheaper 15A electric-only type is closed to a 23-ft rig ('over the 22 ft maximum length'). KOA Rewards (paid membership) takes 10% off. Google 4.3 from 504 reviews (allcampsandparks; live 4.3). No gateway needed.",
+  "UNREAD: koa.com live pages (Cloudflare 'Just a moment...'); facts above come from the 2026-09-30 Wayback capture and the 2026-10-19 booking-form dump.",
+  "LONG-STAY: none marketed; one dated review (9/22/2026) mentions 'people leaving to apparently go to work' around 5 AM - some workforce guests, not a long-stay park. Passes.",
+  "PHONE 541-276-1041 confirmed (the KOA page's 'Reserve' line); Google and allcampsandparks list KOA's central line (800) 562-7560. WEBSITE https://koa.com/campgrounds/pendleton/ current.",
+  "PIN 45.65984,-118.7818 is ~120 m from Google's point at 1375 SE 3rd St - fine. Not waterfront stands (stored evidence: paved rows behind the I-84 motel strip).",
+  "NOTE: rewritten; dropped 'full-hookup RV sites, pull-throughs' and the street address (fields / website)."
+ ]
+}
