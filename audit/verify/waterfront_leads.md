@@ -2025,3 +2025,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10770 Waxmyrtle (p3-946, not waterfront kept): Waxmyrtle Trail to the beach, surf ~1.0-1.1 km straight with nothing between - coastal inland lead.
 - 11006 Port of Arlington (p3-946, riverview): riverfront lead if the dry-camp area is on the west gravel along the main river.
 - 11070 Woods County (p3-946, riverview kept): northernmost back-in RV site - riverfront lead.
+- 10778 Armstrong, Clackamas (p3-948, riverview kept): the only two sites a 23-ft rig fits are both on the water - 011 (26 ft, 45.162199,-122.151884) ~29 m over an open gravel bank, 007 (24 ft, 45.161841,-122.151792) ~11 m behind riparian shrubs; river ~35-45 m. Two sites (South Shore 10969 precedent) - riverfront lead.

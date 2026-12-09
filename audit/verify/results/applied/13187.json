@@ -1,0 +1,46 @@
+{
+ "id": 13187,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/malheur/recreation/big-creek-campground (plain curl 2026-12-09, 'Last updated October 15, 2026'): status 'Site Temporarily Closed' with current conditions 'Water off.'; 'Drinking water is available only during warmer months; water will be shut off from early to mid-October until mid to late May or early June depending on temperatures.'; 'During the winter months, due to deep snow levels, Big Creek Campground becomes accessible only by snowmobile, ski or snowshoe. Passenger vehicles cannot reach the area.'; 'Single Site: $8 per night | Additional Vehicle Fee: $4 per vehicle per night'; 'First come, first serve.'; 'Prairie City Ranger District ... Phone: (541) 820-3800'; 'Vault toilet(s)'; directions via County Road 62 and FR 16 from Prairie City",
+  "https://www.recreation.gov/api/camps/campgrounds/10372413 (plain curl 2026-12-09): 'Each campsite has a picnic table, fire ring, and parking for camp trailers. Accessible vault toilets are conveniently located in the middle of the campground. Potable water is available during the summer months.'; notices '14 Day Stay Limit', 'No cell phone coverage.', 'No trash service; Pack it in/Pack it out'; rules scanAndPay 'S&P Only'",
+  "https://www.recreation.gov/api/camps/campgrounds/10372413/rates (plain curl 2026-12-09): ScanandPay $8, 2025-05-15..10-31, 2026-05-01..10-31 ('First-come, First-served Season'), 2027-05-15..10-31",
+  "recreation.gov campsite catalog (repo cache trip_data/ridb_campsites.json, fetched 2026-10-20; the live /campsites call on 2026-12-09 returns the same 15 sites with zeroed lengths and no coordinates): 15 STANDARD NONELECTRIC sites 01-15, all non-reservable; 14 permit RV/trailer, driveways 61, 61, 33, 20, 34, 55, 30, 26, 36, 50, 28, 38, 30, 37 ft (site 11 is car/van/tent only)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14, "note": "Paid only by Scan & Pay in the Recreation.gov app; there is no cell coverage, so set up the app before arriving."},
+   "source": "https://www.fs.usda.gov/r06/malheur/recreation/big-creek-campground ('First come, first serve.') and https://www.recreation.gov/api/camps/campgrounds/10372413 (scanAndPay 'S&P Only'; '14 Day Stay Limit'; 'No cell phone coverage.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 8, "nightly_high": 8, "currency": "USD", "checked": "2027", "extra_vehicle": {"included": 1, "amount": 4, "per": "night"}},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10372413/rates ($8 Scan & Pay, 2026 and 2027) and https://www.fs.usda.gov/r06/malheur/recreation/big-creek-campground ('$8/Night for single unit, $4/Night for extra vehicle'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 15},
+   "source": "recreation.gov catalog for 10372413 (15 standard sites; live /campsites 2026-12-09 and repo cache trip_data/ridb_campsites.json of 2026-10-20)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov catalog for 10372413 (every site STANDARD NONELECTRIC, Water Hookup 'No', Sewer Hookup 'No'; repo cache trip_data/ridb_campsites.json fetched 2026-10-20)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10372413 ('Accessible vault toilets ... Potable water is available during the summer months.') and https://www.fs.usda.gov/r06/malheur/recreation/big-creek-campground ('Drinking water is available only during warmer months'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Malheur NF campground (Prairie City Ranger District) at the edge of Logan Valley along Big Creek, near the Strawberry Mountain Wilderness, 6 miles up FR 16 from County Road 62. Drinking water runs only from about late May to early October; no trash service - pack it out. In winter deep snow leaves it reachable only by snowmobile, ski or snowshoe. No cell coverage. --Claude",
+ "summary": "FS page + rec.gov 10372413 (record, rates, catalog): FCFS (Scan & Pay only) confirmed, max 14; $8 confirmed + $4 extra vehicle; count 15, no hookups (water/sewer now written), vault toilets + seasonal water confirmed; not waterfront left (no site coordinates); note cleaned.",
+ "flags": [
+  "STATUS: the FS page shows 'Site Temporarily Closed' with 'Water off' (updated Oct 15, 2026) - read as the ordinary winter shutdown (FS: snow makes it snowmobile/ski-only; rec.gov fee season ends Oct 31), so no status written. rec.gov fee seasons: 2026 May 1 - Oct 31, 2027 May 15 - Oct 31 (rate periods, not written as a season).",
+  "FIT: no stated maximum; 13 of the 14 RV-permitted sites have driveways of 26-61 ft (site 04 is 20 ft), so a 23-ft rig fits most sites - no flag. max_rig_ft left unset (driveway lengths are not a posted rig limit).",
+  "WATER: the FS amenity block says 'Potable water is not available at this site' while its own general information and rec.gov say drinking water runs in the warmer months - kept potable_water true (seasonal, in the note).",
+  "WATERFRONT not waterfront left (no --AWH): rec.gov has no site coordinates for this facility, and the stored evidence (loop 60-95 m from Big Creek through riparian trees) still stands.",
+  "PHONE (541) 820-3800 confirmed (Prairie City RD). WEBSITES: rec.gov 10372413 and the FS page both belong to this campground. PIN 44.187109,-118.616079 is ~125 m S of the FS point (44.1882166,-118.6160363) - no move."
+ ]
+}
