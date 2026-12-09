@@ -1,0 +1,68 @@
+{
+ "id": 11098,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://knoxbuttervpark.com/rates/ (plain curl 2026-12-09; undated): 'We offer daily, weekly, and monthly RV site rentals. All sites include sewer, water, cable TV, garbage, restrooms, showers and laundry.'; 'Daily Rates (Based on two person occupancy) $52.86 + transit tax of $ 7.14'; 'Weekly Rates (Based on two person occupancy) $286.34 + transit tax of $38.66'; 'Monthly Rates $750 + electricity charge ... Winter Rate - $550 + electricity charge ( October-March ...) ... Seasonal Site Rate - $600 ... Summer Rate - $600 + electricity charge ( April-September ...) Additional charges: $5.00 per pet'; 'To guarantee your reservation, a deposit of your first night will be charged to your credit card ... please call 541-928-9033'; 'Check in time: 12pm / Check out time: 11am'",
+  "https://knoxbuttervpark.com/ (plain curl 2026-12-09): 'Knox Butte RV Park offers daily, weekly & monthly RV sites. All sites are full hookup ...'; 'Rates vary based on season.'; '80 Full Hookup Spaces, 30/50 Amp Service, Cable TV, and WiFi Available.'; '1/4 mile off I-5 and directly across the street from the Linn County Fair & Expo Center'",
+  "https://knoxbuttervpark.com/monthly-rentals/ (plain curl 2026-12-09): 'Monthly Rental Questionnaire - This form must be filled out before being considered for a monthly site.' asking credit score, employment, 'Where do you work', 'What is the reason you are looking for a new place to live?', background screening",
+  "https://www.google.com/maps/search/Knox+Butte+RV+Park+125+Expo+Parkway+NE+Albany+OR (headless Chromium, default UA, under the lock, 2026-12-09): place 'Knox Butte RV Park', 'RV park', point 44.645311,-123.055299 - no rating or count shown (limited view)",
+  "https://www.allcampsandparks.com/park/knox-butte-rv-park-albany-or (plain curl 2026-12-09): 404",
+  "Web search 2026-12-09: RV Life 8.2 from 23 reviews; Good Sam 4.5 from 2; The Dyrt 8 reviews; no Google figure found",
+  "python3 audit/price_research/gateways.py 44.64504,-123.05554 (2026-12-09): 'none within 40 km; nearest: Portland OR 101 km'"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 52.86,
+    "nightly_high": 52.86,
+    "currency": "USD",
+    "checked": "2026",
+    "note": "Daily rate for two people $52.86 plus $7.14 transit tax; weekly $286.34 plus $38.66 tax. The park says rates vary by season but posts only this one. Read 2026-12-09 (the page carries no date)."
+   },
+   "source": "https://knoxbuttervpark.com/rates/ ('Daily Rates (Based on two person occupancy) $52.86 + transit tax of $ 7.14'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 80
+   },
+   "source": "https://knoxbuttervpark.com/ ('80 Full Hookup Spaces'), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://knoxbuttervpark.com/ ('All sites are full hookup'; '30/50 Amp Service'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "laundry": true,
+    "wifi": true
+   },
+   "source": "https://knoxbuttervpark.com/ ('restroom/shower and laundry facilities accessible 24 hours a day'; 'WiFi Available'), read 2026-12-09",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "phone"
+   },
+   "source": "https://knoxbuttervpark.com/rates/ ('To guarantee your reservation, a deposit of your first night will be charged'; cancellations by phone 541-928-9033; no online engine), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Private RV park a quarter mile off I-5 in Albany, across the street from the Linn County Fair & Expo Center; sells daily, weekly and monthly sites, with cable TV at every site. Monthly guests are screened by questionnaire. --Claude",
+ "summary": "Operator site (home, rates, monthly page) + headless Google + gateways: fees $50 (stored $44 + $6 tax, tax wrongly included) -> $52.86 base (+$7.14 tax) = OVER THE US$50 GATE, no gateway, not a Good Sam Park -> DROP CANDIDATE. 80 full-hookup 30/50 A sites, showers/laundry/wifi confirmed; booking by phone. Long-stay leaning (monthly questionnaire). Google rating/count hidden and no allcampsandparks page. Not waterfront.",
+ "flags": [
+  "DROP CANDIDATE (price gate): the operator's only posted daily rate is '$52.86 + transit tax of $ 7.14' (two people; page undated, read 2026-12-09) - over US$50 before tax. The page says 'Rates vary based on season' but posts no cheaper night. Not a Good Sam Park (directory flag false); no operator member discount posted (the stored military true comes from the Good Sam directory, and a military discount doesn't count for the gate); no gateway within 40 km (Portland 101 km). Stored $50 was the old $44 + $6 tax. Borderline (~$2.86 over): reviews may decide - RV Life 8.2 from 23, Good Sam 4.5 from 2, The Dyrt 8 reviews (rating unread).",
+  "GOOGLE UNREAD: headless Google Maps shows the place with no rating or count, and allcampsandparks has no page (404) - the reviewer should ask the user to read the Google rating and count.",
+  "LONG-STAY (borderline): daily, weekly and monthly sites; a 'Monthly Rental Questionnaire' ('This form must be filled out before being considered for a monthly site') asks credit score, employment, 'What is the reason you are looking for a new place to live?' and background screening - a resident-screening park. Winter, seasonal and summer monthly rates posted. A nightly rate and nightly reservations are posted (test 2 passes); nightly share unmeasured (no engine).",
+  "STORED FIELDS: max_rig_ft 65 (note prose) is on no page read - left as derived. Some listings say 66 RV + 10 tent sites; the operator says 80 full-hookup spaces (written).",
+  "PHONE 541-928-9033 and WEBSITE confirmed. PIN 44.64504,-123.05554 ~35 m from Google's point (44.645311,-123.055299) - fine. Not waterfront confirmed (beside I-5, no water)."
+ ]
+}

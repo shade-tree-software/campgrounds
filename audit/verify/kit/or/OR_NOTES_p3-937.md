@@ -1,0 +1,12 @@
+# p3-937 notes
+- 11090 DONE: fees 30-40 confirmed, envelope FCFS, sewer->null, not wf
+- 10966 DONE: $24 rec.gov, 13 sites, season 05-01..10-18, phone ''->541-549-7700, not wf
+- 10705 DONE: $24, 19 sites, season 05-08..10-18, not wf
+- 11129 DONE: Google 3.8/138 DROP CANDIDATE; booking phone; no rate
+- 11054 DONE: Bonfire $30-35 Dec26; pin move -> 44.62067,-121.13513 (708 m)
+- 11092 NO RESULT: douglascountyor.gov Cloudflare block to curl + headless; Wayback offline. Imagery: pin in day-use lawn S of N Umpqua, RV loop under canopy; tree belt along river; not wf stands (no evidence for change)
+- 10608 DONE: lakefront -> rec NOT WATERFRONT; $17-24; season 07-02..10-15
+- 11189 DONE: Google 4.1 count hidden, no acp; camper $46 5/2024 note-only; booking phone
+- 11046 DONE: confirmed; booking url camplife; not wf
+- 11098 DONE: $52.86 base -> price DROP CANDIDATE; Google hidden; monthly questionnaire
+- 11049 DONE: $20-25, FCFS, phone ->541-407-0586, sewer->null
