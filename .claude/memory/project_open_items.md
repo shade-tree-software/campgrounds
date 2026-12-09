@@ -11,6 +11,7 @@ State at end of 2026-12-09 (everything committed, pushed and deployed, PA health
 - **2027-01-01:** if still relevant, set Honeyman SP 10613 `temporarily_closed` (OPRD closes it Jan 1 – Feb 28, 2027 for construction; already in its note).
 
 **AWH owes an answer**
+- 11142 East Lake Resort (OR; p3-935): $49 + tax, $1 under the gate; Google rating/count unreadable here - glance at Google (under 4.0 with 25+ reviews = drop).
 - 11067 Cow Hollow Park (Malheur County, OR; p3-934): county-owned, run by a private non-profit association - stay `local`, or private (then the private gates, and no rate is posted)?
 - 11023 Baker Bay (Lane County, OR; p3-933): booking page says 'All RVs must have a tow vehicle on-site for the entire reservation' - kept with a call-to-confirm line; drop if a motorhome without a towed car is refused.
 - Calls AWH may place (remind with number + questions, [[feedback-phone-call-source]]): Corral Creek 10873 (Bly RD 541-353-2427: open? reopening?); D & W Lake (217-356-3732: one-night Friday OK on the July 4th weekend?).
