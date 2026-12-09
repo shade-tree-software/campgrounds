@@ -1,0 +1,47 @@
+{
+ "id": 10830,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/251357 (plain curl 2026-12-09; 'BOGUS CREEK CAMPGROUND', not deactivated, phone 541-496-3532): 'This 14 site campground offers potable water, accessible flush toilets and hand washing sinks. ... Roads and spurs in this campground are paved. Trash facilities are available within the campground. Access to the North Umpqua River is within walking distance. A campground host is on site during peak season. All sites are reservable, unreserved sites will be made available on a first-come first-serve basis.'; 'The North Umpqua River, just across the highway from this campground ... a raft launch located across from the campground'; notices 'Electric hook ups are not available.', 'Check-in time is 1:00 p.m.; checkout time is 11:00 a.m.', 'Drinking water is available.', 'Maximum vehicle length: 35 feet', 'Additional vehicle fees are payable only at the campground.'; rules maxConsecutiveStay 14, reservationCutOff 4 day(s) prior to arrival; fee text '$5.00 per additional vehicle per day, payable only at campground | $15.00 per night for additional camping units'",
+  "https://www.recreation.gov/api/camps/campgrounds/251357/rates (plain curl 2026-12-09): STANDARD NONELECTRIC $15 a night in both the Peak and the Walk In (first-come) seasons (season dates on the table are 2020's)",
+  "https://www.recreation.gov/api/camps/campgrounds/251357/campsites (plain curl 2026-12-09): 14 sites 001-015 (Entrance, East and West loops), all STANDARD NONELECTRIC, Site-Specific reservable, Open; permitted equipment Trailer/Tent/RV max 30 ft on every site; driveways 28-70 ft paved, 13 back-in, 1 pull-through (009)",
+  "https://www.fs.usda.gov/r06/umpqua/recreation/bogus-creek-campground (stored link): 404 on 2026-12-09; no Wayback capture; the forest's camping list and site search show no Bogus Creek page",
+  "https://www.fs.usda.gov/r06/umpqua/alerts (plain curl 2026-12-09): no alert naming Bogus Creek; forest-wide 14-day stay limit within five miles, 28 days a year; forest sites take Scan & Pay only (no cash or check)",
+  "Esri World_Imagery 2026-12-09 with the rec.gov site points: the loops sit north of OR 138 under old-growth canopy; the North Umpqua is across the highway"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "after_cutoff", "reserve_until": {"relative_to": "arrival", "offset_hours": -96}, "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251357 ('All sites are reservable, unreserved sites will be made available on a first-come first-serve basis.'; reservationCutOff 4 day(s) prior to arrival; maxConsecutiveStay 14), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "checked": "2026", "extra_vehicle": {"included": 1, "amount": 5, "per": "night"}, "note": "A second camping unit on a site is another $15 a night; extra-vehicle fees are paid at the campground."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251357 ('$5.00 per additional vehicle per day, payable only at campground | $15.00 per night for additional camping units') and /rates (STANDARD NONELECTRIC $15), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251357 (notice 'Electric hook ups are not available.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 14, "max_rig_ft": 30, "pull_through": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251357/campsites (14 sites; every site's permitted RV/Trailer max length 30 ft; site 009 pull-through) and the facility text ('This 14 site campground'), read 2026-12-09; the facility notice says 'Maximum vehicle length: 35 feet'",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251357 ('potable water, accessible flush toilets and hand washing sinks'; 'Drinking water is available.'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Umpqua NF campground in old-growth Douglas fir and cedar on the north side of OR 138, about 35 miles east of Roseburg; the Wild & Scenic North Umpqua and a raft launch are just across the highway, and the Riverview Trail runs through camp. Paved roads and spurs; campground host in peak season. --Claude",
+ "summary": "rec.gov 251357 (record, rates, catalog) + FS alerts + imagery: 14 reservable sites with first-come for unreserved sites after a 4-day cutoff (fcfs some_sites -> after_cutoff), 14-night max; $15 + $5 extra vehicle; no electric, flush toilets and water confirmed; max_rig 30 confirmed (catalog; notice says 35), one pull-through; not waterfront confirmed (river across OR 138); FS link is dead; note cleaned.",
+ "flags": [
+  "WEBSITE: the stored FS link https://www.fs.usda.gov/r06/umpqua/recreation/bogus-creek-campground answers 404 (no Wayback capture; the forest's camping list and site search show no Bogus Creek page). Suggest website -> https://www.recreation.gov/camping/campgrounds/251357 alone.",
+  "SITES: per-site catalog caps RV/Trailer at 30 ft on all 14 sites; a facility notice says 'Maximum vehicle length: 35 feet'. Wrote 30 (catalog); both pass a 23-ft rig.",
+  "SEASON: no page states the campground's season (the rate table's Peak / Walk In dates are 2020's); none written.",
+  "PHONE 541-496-3532 confirmed (rec.gov facility phone, North Umpqua Ranger District). WATERFRONT not waterfront confirmed: rec.gov 'The North Umpqua River, just across the highway from this campground'. PIN 43.32451,-122.80046 is ~100 m from the site centroid (~43.3247,-122.7993) - no move."
+ ]
+}
