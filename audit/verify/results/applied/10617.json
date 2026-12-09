@@ -1,0 +1,38 @@
+{
+ "id": 10617,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=123 (plain curl 2026-12-09): 'Viento State Park ... just 8 miles west of Hood River'; 'Viento's day-use area has easy access to the Columbia River and some thrilling windsurfing.'; 'With spacious, well-shaded campsites located on both sides of I-84'; 'Reservation sites ... 56 electrical sites with water / 5 tent sites with water nearby'; 'First-come-first served sites 5 drive-in tent sites (no RVs), including 2 ADA accessible sites / 5 hiker/biker sites'; 'Viento is next to I-84 and a working railroad line and crossing. Visitors can expect to hear train horns throughout the day and night.'; 'Open for camping Mar 21 - Oct 31'; 'The campground is open mid March through October 31'; 'Call for info: 800-551-6949 / Call for park info: 541-374-8811, 503-695-2261'",
+  "https://oregonstateparks.reserveamerica.com/camping/viento-state-park/r/campgroundDetails.do?contractCode=OR&parkId=409502 (plain curl with a cookie jar 2026-12-09): alerts 'There are no sewer hook-ups or dump station at this facility. Water may remain off and restrooms closed until mid to late March'; 'All sites are back-in only.'; 'There is a limit of two vehicles and 8 persons per site.'; 'Campsites South of I-84 are now the C loop. A and B loops are on the north side of I-84.'; '60 site(s) found: ADA STANDARD (1), ADA TENT (2), STANDARD (50), TENT SITE (7)'",
+  "audit/state_park_fees/or_sites_2026-10-12.json (ReserveAmerica site list for parkId 409502, read 2026-10-12): A loop (North Campground) 51 STANDARD/ADA STANDARD sites, back-in, 24-56 ft (A09 56 ft; A06 24 ft shortest); B loop 5 tent sites (18-30 ft), C loop (South Campground) 4 tent sites (18 ft); every site 'Near Water - no'",
+  "audit/state_park_fees/or_booking_rates_2026-10-12.jsonl and or_site_details_2026-10-12.jsonl (ReserveAmerica quotes and site details, read 2026-10-12): A41 and A26 'Electricity Hookup 30', 'Water Hookup Y', $53 a night (2027-06-15); B03/C03/C05 tent $31",
+  "Esri World_Imagery export 2026-12-09 (800 m square): the north campground lies in forest between I-84 (south) and the railroad (north); the day-use area and the Columbia shore lie north of the tracks, the nearest A-loop pads ~100-150 m from the water with the railroad between; the C loop is south of I-84; stored pin 45.6978,-121.6693 is inside the north campground"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 30, "water": true, "sewer": false},
+   "source": "audit/state_park_fees/or_site_details_2026-10-12.jsonl / or_booking_rates_2026-10-12.jsonl (ReserveAmerica parkId 409502 site details: 'Electricity Hookup 30', 'Water Hookup Y', read 2026-10-12) and the live ReserveAmerica alert ('There are no sewer hook-ups or dump station at this facility'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 60, "max_rig_ft": 56, "pull_through": false, "note": "ReserveAmerica sells 51 water/electric RV sites (A loop) and 9 tent sites (B and C loops); Oregon State Parks also lists 5 first-come drive-in tent sites and 5 hiker/biker sites and counts 56 electric sites."},
+   "source": "https://oregonstateparks.reserveamerica.com/camping/viento-state-park/r/campgroundDetails.do?contractCode=OR&parkId=409502 ('60 site(s) found'; 'All sites are back-in only.') and audit/state_park_fees/or_sites_2026-10-12.json (A09 56 ft the longest), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"dump": false},
+   "source": "https://oregonstateparks.reserveamerica.com/camping/viento-state-park/r/campgroundDetails.do?contractCode=OR&parkId=409502 ('There are no sewer hook-ups or dump station at this facility'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Oregon State Parks campground in the Columbia River Gorge 8 mi west of Hood River, in shaded forest beside I-84: the RV sites (A loop) and the B-loop tent sites lie between the freeway and the railroad, the C-loop tent sites south of the freeway. Expect freeway noise and train horns day and night. The day-use area across the tracks reaches the river, with windsurfing; the Historic Columbia River Highway State Trail starts at the park. --Claude",
+ "summary": "OPRD page + live RA campground page + 2026-10-12 RA caches + imagery: not waterfront KEPT (railroad between the loops and the Columbia); hookups +30 A (W/E); sites 56 -> 60 (51 RV + 9 tent on RA), max 56 ft, all back-in; no dump confirmed; fees $53 W/E (June 2027 cache) unchanged; season (manual) left - OPRD box says Mar 21-Oct 31; phone 800-551-6949 -> 541-374-8811 suggested.",
+ "flags": [
+  "WATERFRONT not waterfront KEPT (no --AWH): the Union Pacific line runs between the north campground and the Columbia (and I-84 bounds it to the south); the shore is reached through the day-use area across the tracks, ~100-150 m from the nearest A-loop pads - the rail line bars any on-water value, and canopy hides any view. RA tags every site 'Near Water - no'.",
+  "SEASON (manual, not overwritten): stored 03-15..10-31 rests on 'open mid March through October 31'; the same OPRD page's 'Open for camping' box now reads 'Mar 21 - Oct 31' (the 2026/2027 opening). Reviewer may set opens 03-21.",
+  "SITES: OPRD says '56 electrical sites with water' but ReserveAmerica sells 51 water/electric sites (50 STANDARD + 1 ADA STANDARD) and 9 tent sites; OPRD also lists 5 FCFS drive-in tent sites (no RVs) and 5 hiker/biker sites. Count written as RA's 60 with the split in sites.note. Tent sites are tents only (B 18-30 ft, C 18 ft); the shortest RV site is A06 (24 ft).",
+  "FEES unchanged: $53 water/electric for residents (ReserveAmerica June 2027 quote in the 2026-10-12 cache); live RA rates not re-quoted (off-season).",
+  "PHONE: stored 800-551-6949 is the statewide info line -> suggest the park's own 541-374-8811 ('Call for park info: 541-374-8811, 503-695-2261'). Both website lines current (parkId 123 and RA 409502 are Viento).",
+  "PIN 45.6978,-121.6693 sits inside the north campground - no move. Ownership state (OPRD) correct."
+ ]
+}

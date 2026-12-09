@@ -1,0 +1,49 @@
+{
+ "id": 10884,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/willamette/recreation/bedrock-campground (plain curl 2026-12-09): 'Site Closed' / 'Closed for the 2026 season. Opening again in the spring of 2027.'; '9/23/2026 Caution: this is in an area impacted by the Bedrock Fire. Recent wildfires on the Willamette have increased likelihood of landslides, mudslides, flash floods, and debris flows.'; 'this 22 site camground is situated on a terrace above Fall Creek'; 'Camping is not allowed more than 14 days in a 60 day period.'; 'Single Site: $21 per night / Double Sites: $42 per night / Extra Vehicle: $10 per vehicle per night'; 'Middle Fork Ranger Station ... Phone: (541) 782-2283'; 'Latitude: 43.97305556 Longitude: -122.5455556'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; directions '... Big Fall Creek Road ... 14.5 miles and the campground will be on your left'",
+  "https://www.recreation.gov/api/camps/campgrounds/10165125 (plain curl 2026-12-09): 'Bedrock Campground'; contact '(801) 226-3564' / Help.Willamette.MiddleFork@AmericanLL.com (concessionaire American Land & Leisure); notices 'Dry camp, no water, no electricity, no dump station.', 'There is no cell or landline service for the campground. The host for the campground is stationed at Broken Bowl Campground.'; rules scanAndPay 1",
+  "https://www.recreation.gov/api/camps/campgrounds/10165125/rates (plain curl 2026-12-09): Peak Season 2026-05-22..09-06 and 2027-05-22..09-06: Single Nonelectric $21, Double Nonelectric $42, Tent Only $21, ScanPay 1/2/3 $21/$42/$10",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10165125 (plain curl 2026-12-09): sites 001-021 + 'Standard Scan and Pay' + 'Double Scan and Pay'; 12 STANDARD reservable (002, 004, 006, 009-012, 014, 015, 017, 020, 021), 7 STANDARD not reservable (001, 005, 008, 013, 016, 018, 019), TENT ONLY 003 and 007; RV/trailer permitted on every STANDARD site but no Max Vehicle Length or per-site coordinates",
+  "Esri World_Imagery export 2026-12-09 (450 m square): the loops lie on the NORTH bank of Fall Creek in partly burned forest; Fall Creek ~17-25 m wide at the camp, with a tree fringe and ~30-60 m between the loop roads and the water; a footbridge crosses to the south bank; the stored pin 43.9715,-122.5453 is on FR 18 on the SOUTH bank, ~170 m from the FS point 43.97306,-122.54556 in the loops"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 21, "nightly_high": 21, "currency": "USD", "checked": "2027", "extra_vehicle": {"amount": 10, "per": "night"}, "note": "Double sites $42."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10165125/rates (Single Nonelectric $21, Double $42, 2026 and 2027) and the FS page ('Extra Vehicle: $10 per vehicle per night'), read 2026-12-09",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "note": "12 sites are reservable; the rest are first come, paid by Scan & Pay on recreation.gov. No more than 14 nights in 60 days."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10165125 (12 STANDARD reservable, 7 not; Scan and Pay sites) and the FS page ('Camping is not allowed more than 14 days in a 60 day period.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 22, "max_rig_ft": null},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/bedrock-campground ('this 22 site camground'); recreation.gov lists no vehicle length for any site, so the stored 30 ft (old note prose) has no current source and is cleared, read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10165125 ('Dry camp, no water, no electricity, no dump station.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false, "dump": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10165125 ('Dry camp, no water, no electricity, no dump station.') and the FS page ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Willamette NF campground on a terrace above Fall Creek in the Fall Creek Recreation Area, about 16 mi east of Lowell on Big Fall Creek Road (FR 18), in country burned by the 2023 Bedrock Fire; the Forest Service warns of landslides and debris flows after the fires. No cell or landline service; the host is stationed at Broken Bowl Campground. Busy on hot summer weekends. A footbridge crosses to the Fall Creek National Recreation Trail. Recreation.gov posts no site lengths, so call the Middle Fork Ranger District to confirm a 23-ft rig fits. --Claude",
+ "summary": "FS page + rec.gov record/rates/catalog + imagery: fees 8-35 -> 21/21 (+$10 extra vehicle, doubles $42); potable_water true -> false ('Dry camp, no water'); hookups none, dump none; 22 sites; max_rig 30 cleared (no source); booking some_sites (12 reservable + Scan & Pay); open (Bedrock Fire caution only); WATERFRONT riverview -> not waterfront RECOMMENDED (Fall Creek creek-size, no view proof); PIN on the wrong bank (~170 m).",
+ "flags": [
+  "WATERFRONT riverview -> not waterfront RECOMMENDED (no --AWH). Fall Creek measures ~17-25 m at the campground (creek-size under the ~30 m rule, so 'riverview' is the wrong family anyway); the only source is 'situated on a terrace above Fall Creek'; rec.gov has no site points or photos to place any pad, and on imagery the loop roads sit ~30-60 m back behind a tree fringe. No site-level evidence of a view or of creekside - default down.",
+  "PIN MOVE (~170 m, wrong bank): stored 43.97150,-122.54530 is on FR 18 SOUTH of Fall Creek; the campground is on the NORTH bank ('on your left' heading east). Move to the FS/rec.gov point 43.97306,-122.54556 (in the loops); NED 322.8 m vs stored 327.",
+  "FIT (keep, caveat in note): recreation.gov permits RV/trailer on all 19 STANDARD sites but gives no length; the stored 'max ~30 ft; one site to 40 ft' came from old note prose with no current source - max_rig_ft cleared. Default ruling 1: kept with a call-the-district line.",
+  "FACILITIES: stored potable_water true (derived) contradicted by rec.gov 'Dry camp, no water' and the FS 'Potable water is not available' -> false.",
+  "FEES: stored 8-35 (the $8/$35 were not current categories) -> $21 single (2026 and 2027), $42 double, $10 extra vehicle.",
+  "STATUS: open; FS '9/23/2026 Caution: ... impacted by the Bedrock Fire' is a hazard caution, not a closure; 'Closed for the 2026 season. Opening again in the spring of 2027.' is seasonal. SEASON left (derived 'early May-early Sep'): no page states the campground's dates; rec.gov sells May 22-Sept. 6.",
+  "OPERATOR/PHONE: concessionaire American Land & Leisure (rec.gov contact 801-226-3564); stored 541-782-2283 (Middle Fork RD, FS page) kept. Website links current."
+ ]
+}
