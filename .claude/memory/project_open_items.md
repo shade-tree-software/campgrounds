@@ -11,6 +11,7 @@ State at end of 2026-12-09 (everything committed, pushed and deployed, PA health
 - **2027-01-01:** if still relevant, set Honeyman SP 10613 `temporarily_closed` (OPRD closes it Jan 1 – Feb 28, 2027 for construction; already in its note).
 
 **AWH owes an answer**
+- 11143 Hidden Pines RV Park (La Pine, OR; p3-936): website hijacked (removed), Google 4.3/36, no rate since 2020 (a directory says from $80) - kept with a call line; call 541-536-0500 for the nightly rate, or drop.
 - 11142 East Lake Resort (OR; p3-935): $49 + tax, $1 under the gate; Google rating/count unreadable here - glance at Google (under 4.0 with 25+ reviews = drop).
 - 11067 Cow Hollow Park (Malheur County, OR; p3-934): county-owned, run by a private non-profit association - stay `local`, or private (then the private gates, and no rate is posted)?
 - 11023 Baker Bay (Lane County, OR; p3-933): booking page says 'All RVs must have a tow vehicle on-site for the entire reservation' - kept with a call-to-confirm line; drop if a motorhome without a towed car is refused.
