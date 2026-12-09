@@ -1,0 +1,74 @@
+{
+ "id": 11074,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/camp-wilkerson (plain curl 2026-12-09): 'At 280 acres, it is the county's largest park, with more than 13 miles of trails for hikers and horseback riders.'; 'The heavily-wood Camp Wilkerson offers a horse camp, 24 three-sided camp shelters referred to as Adirondack camps, 23 sites, 2 dry RV sites, three rustic two-room cabins and a day lodge'; 'Camp Wilkerson is located 16 miles northwest of Scappoose on Apiary Road. It is open year round, except for the lodge, which is closed during winter months.'; 'tel: 503-397-2353'",
+  "https://app.fireflyreservations.com/Reserve/Property/CampWilkerson (plain curl + headless browser, default UA, 2026-12-09): unit types 'Adirondak / Horse Camp Site / Lodging / RV Site / Tent Site'; 'Please note: no RVs or popup campers are allowed in the Adirondacks or tent camping areas.'; 'There is no additional fee for one tow vehicle and one camping unit.'; classes 'Cabin / Lodge / Primitive Non Electric / Primitive Non Electric (Bicycle Camping)'. The availability search for a 23-ft Class C (2027-06-15 and 2027-04-13) returned ErrorCode 'Recaptcha' ('Please verify you're human') - not solved; rates and per-site lengths unread",
+  "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/reserve-a-campground (plain curl 2026-12-09): 'Camping reservations and park passes are available for purchase online through the Firefly system.'; 'Reserve | Camp Wilkerson' -> the Firefly property page",
+  "https://www.columbiacountyor.gov/departments/parksforestsrecreation/park-guidelines-1 (plain curl 2026-12-09): 'Overnight camping is limited to seven (7) nights in any ten (10) day period'; 'First come, first serve campers shall pay all applicable fees upon entering the park'; 'an emergency phone is available at Camp Wilkerson'; 'Horses are allowed in designated areas of Camp Wilkerson'; 'The Adirondack areas at Camp Wilkerson are posted and designated for group use'; 'Reservations can be made up to 365 days in advance of the arrival date.'",
+  "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/park-fees (plain curl 2026-12-09): now serves the parks landing text, no fee table. Wayback capture http://web.archive.org/web/20250804193520/https://www.columbiacountyor.gov/departments/ParksForestsRecreation/park-fees (2025-08-04): 'COLUMBIA COUNTY PARK FEES Effective May 1, 2020'; 'Campsite without hookups (1 tent and 1 vehicle) $20.00 per night* [Nov 1-Apr 30] $23.00 per night* [May 1-Oct 31]'; 'Camp Wilkerson's Corral Campsites Horse must accompany guest $20.00 / $23.00'; 'Each additional tent or vehicle per campsite $7.00 per night'; 'Senior Citizen or Disabled Veteran's Discount ... (Age 60 or older) 10%'",
+  "Esri World Geocoder (geocode.arcgis.com findAddressCandidates 'Camp Wilkerson, Apiary Rd, Oregon', 2026-12-09): POI 'Camp Wilkerson' (Type Park) at 45.92539,-123.05067",
+  "Esri World_Imagery 2026-12-09 (800 m, 4 km, 700 m and 600 m frames): the stored pin 45.93330,-123.05900 is in unbroken forest beside a creek road with no facilities; ~1.07 km SE, around 45.9254,-123.0510, is the park's developed core - a lodge building on a lawn, a play area and a second lawn opening, gravel lanes into the trees; campsites themselves under continuous canopy (not individually visible)",
+  "USGS EPQS 2026-12-09: 349.7 m at 45.92539,-123.05067"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://app.fireflyreservations.com/Reserve/Property/CampWilkerson",
+    "window_opens_days": 365,
+    "fcfs": "always",
+    "max_stay_nights": 7,
+    "note": "Seven nights in any ten days. The lodge books by phone with the office."
+   },
+   "source": "https://www.columbiacountyor.gov/departments/parksforestsrecreation/park-guidelines-1 ('limited to seven (7) nights in any ten (10) day period'; 'First come, first serve campers shall pay ... upon entering the park'; 'Reservations can be made up to 365 days in advance') + reserve-a-campground ('through the Firefly system') + the Firefly property page ('To book the Lodge, please call the office'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 25,
+    "max_rig_ft": null
+   },
+   "source": "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/camp-wilkerson ('23 sites, 2 dry RV sites' beside 24 Adirondack shelters, a horse camp and three cabins), read 2026-12-09; the stored 44-ft maximum came from note prose (an old ReserveAmerica listing) and no current page states a length - cleared",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/camp-wilkerson ('2 dry RV sites') + Firefly classes ('Primitive Non Electric' only, besides cabin/lodge), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/camp-wilkerson ('It is open year round, except for the lodge, which is closed during winter months.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 20,
+    "nightly_high": 23,
+    "currency": "USD",
+    "checked": "2025",
+    "extra_vehicle": {"included": 1, "amount": 7, "per": "night"},
+    "note": "Columbia County's fee table (effective May 1, 2020; still posted in August 2025, since taken down): sites without hookups $20 a night November-April and $23 May-October; 10% off for campers 60 or older and disabled veterans. Camp Wilkerson has no hookup sites, so the county's $28-33 hookup rates do not apply here. Current Firefly rates unread (reCAPTCHA)."
+   },
+   "source": "Wayback http://web.archive.org/web/20250804193520/https://www.columbiacountyor.gov/departments/ParksForestsRecreation/park-fees (2025-08-04: 'Campsite without hookups ... $20.00 per night* / $23.00 per night*'; 'Each additional tent or vehicle per campsite $7.00 per night'; 'Senior Citizen or Disabled Veteran's Discount ... 10%'); the live page no longer carries the table (2026-12-09)",
+   "method": "manual"
+  }
+ },
+ "note": "Columbia County's largest park (280 acres), deep forest on Apiary Road 16 miles northwest of Scappoose, with 13+ miles of hiking and horse trails. RVs are limited to the two dry RV sites: the tent areas and the Adirondack group shelters are closed to RVs, and a separate horse camp has corral sites for guests with horses. Also rustic cabins and a day lodge (closed in winter). Poor cell coverage; an emergency phone is on site. The county posts no length; call the parks office to confirm fit for a 23-ft rig. --Claude",
+ "summary": "County page + guidelines + Firefly (property page; search hit reCAPTCHA) + Wayback fee table + Esri: booking reserveamerica -> operator (Firefly) with URL, 365-day window, walk-ins, 7 nights in 10; open year round; sites 12 -> 25 (23 sites + 2 dry RV sites; RVs only on the 2 RV sites); max 44 ft cleared (note prose); no hookups confirmed; fees $20-33 -> $20-23 (the $28-33 were hookup rates Wilkerson lacks); not waterfront kept; pin ~1.07 km off (move); note cleaned.",
+ "flags": [
+  "PIN MOVE ~1.07 km: stored 45.93330,-123.05900 is in unbroken forest by a creek road. Esri's geocoder POI 'Camp Wilkerson' is 45.92539,-123.05067, at the park's developed core on imagery (lodge building, lawns, play area); NED/3DEP 349.7 m there (stored 397). The RV and tent sites are under canopy and can't be placed individually, so the move goes to the core, not a measured site centroid.",
+  "CRITERIA (fit / scope, keep under default ruling 1): only TWO RV sites - Firefly: 'no RVs or popup campers are allowed in the Adirondacks or tent camping areas'; the county page: '23 sites, 2 dry RV sites'. The stored note's '~10 tent-or-RV sites' is contradicted. No length is posted anywhere current (the stored 44 ft rested on an old ReserveAmerica listing via note prose). Not group-only: the Adirondack shelters are group-use, but RV Site and Tent Site are individual Firefly units. Horse camp is separate ('Horse Camp Site' unit type; county fee table 'Corral Campsites - Horse must accompany guest'; 'Horses are allowed in designated areas') - not a mixed horse loop.",
+  "FEES: the stored $33 high was the county's full-hookup peak rate; Camp Wilkerson has only dry sites, so the county's no-hookup row ($20/$23) applies. The fee table is dated 'Effective May 1, 2020' and was taken off the county site between August 2025 and December 2026; Firefly's current rates are behind reCAPTCHA (not solved) - unread.",
+  "BOOKING platform: stored 'reserveamerica' was wrong (the county books on Firefly) -> operator with the Firefly URL, as for Big Eddy / Hudson-Parcher.",
+  "WEBSITES both current (county page + Firefly). PHONE 503-397-2353 confirmed (county parks office). Ownership local (Columbia County) confirmed. STATUS open, no closure notice. Not waterfront kept: Oak Ranch Creek runs through the trails; no sites are described on it."
+ ]
+}

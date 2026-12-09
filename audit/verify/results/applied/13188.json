@@ -1,0 +1,84 @@
+{
+ "id": 13188,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/siuslaw/recreation/cape-perpetua-campground (plain curl 2026-12-09): banner 'Site Closed' (off-season); 'Nestled along the banks of Cape Creek, surrounded by large sitka spruce, Douglas fir, and alder trees'; 'Many sites in the campground are situated along the creek ... Flush toilets and drinking water are provided. There is also a group site that holds up to 50 people.'; 'Hiking trails that lead to the Giant Spruce, Cape Visitor Center, tidepools, and St. Perpetua ... can be accessed from the campground.'; 'Reservations can be made online at Recreation.gov ... First-come, first-serve campsites are also available.'; 'Seasons of Use March - October'; '8 person limit'; 'Interagency Senior and Access passes provide a 50% discount'; 'Standard campsite: $39 per night / Group campsite: $220 per night / Campsite prices are subject to local lodging taxes and Recreation.gov reservation fees.'; 'Cape Perpetua Visitor Center ... Phone: (541) 547-3289'; Latitude 44.28237 / Longitude -124.10685; 'Campground is located on the east side of the highway'",
+  "https://www.recreation.gov/api/camps/campgrounds/233900 (plain curl 2026-12-09): 'Many sites in the campground are situated along Cape Creek ... Flush toilets and drinking water are provided ... The nearest dump station is located in Waldport, about 12 miles north ... Another ... at the Carl G. Washburn State Park.'; 'nestled along the banks of Cape Creek'; notices 'A fee will be charged for extra vehicles.', 'Any accepted senior passes must be entered for the discount at the time of booking'; facility_rules maxConsecutiveStay 14, maxStay 14 nights 'Rolling 60 Days', minWeekendStay 2 ('Ignore Holidays'), minHolidayWeekendStay 3, reservationCutOff 4; facility_phone 541-547-4580; customer service 801-226-3564 (concessionaire American Land & Leisure)",
+  "https://www.recreation.gov/api/camps/campgrounds/233900/rates (plain curl 2026-12-09): Peak 2026-03-07..2026-10-31 and 2027-03-07..2027-10-31: STANDARD NONELECTRIC $39, TENT ONLY $39, GROUP $220",
+  "https://www.recreation.gov/api/camps/campgrounds/233900/campsites (plain curl 2026-12-09): 40 sites - 25 STANDARD NONELECTRIC (16 reservable: 05-08, 21, 22, 25-28, 34-39; 9 'Not Reservable': 01, 03, 09, 17, 19, 20, 23, 24, 30), 12 TENT ONLY, 1 GROUP (GRP1), 2 MANAGEMENT (02, 29); standard max lengths 20 (site 17) to 60 ft (site 37), 24 of 25 fit 23 ft; 'Riverfront' on standard sites 03, 05-09, 17, 19-28, 30 and GRP1",
+  "Esri World_Imagery 2026-12-09 (900 m frame with the rec.gov site points): the sites run in one line ~800 m up the Cape Creek valley under continuous spruce/alder canopy, the camp road along their north side; the creek is not visible under the canopy. The stored pin 44.280653,-124.099543 sits on the site line (between sites 18 and 19)",
+  "USGS EPQS 1 m lidar 2026-12-09, N-S transect at site 26 (44.28034,-124.09726): 41.2 / 41.0 m north (road side), 41.0 at the site, 39.9 and 39.6 m 8-15 m south (the low line - the creek channel), then 43.5, 46.4, 52.6 m rising up the south valley wall"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "some_sites",
+    "max_stay_nights": 14,
+    "min_stay": [
+     {
+      "nights": 2,
+      "applies": "weekend"
+     },
+     {
+      "nights": 3,
+      "applies": "holiday"
+     }
+    ],
+    "note": "Nine of the 25 RV-capable sites are first-come only; reservations close 4 days before arrival. Fourteen nights in any rolling 60 days."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233900 (minWeekendStay 2; minHolidayWeekendStay 3; maxStay 14 nights 'Rolling 60 Days'; reservationCutOff 4) + /campsites (9 standard sites 'Not Reservable') + FS page ('First-come, first-serve campsites are also available.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 39,
+    "nightly_high": 39,
+    "currency": "USD",
+    "checked": "2026",
+    "extra_person": {
+     "max_people": 8
+    }
+   },
+   "source": "https://www.fs.usda.gov/r06/siuslaw/recreation/cape-perpetua-campground ('Standard campsite: $39 per night') + rec.gov /rates (STANDARD NONELECTRIC $39 in the 2026 and 2027 Peak seasons), read 2026-12-09; FS '8 person limit'",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 38,
+    "max_rig_ft": 60
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233900/campsites (25 standard + 12 tent-only + 1 group = 38 public sites, plus 2 management sites; standard max lengths to 60 ft at site 37), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "potable_water": true,
+    "dump": false
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233900 ('Flush toilets and drinking water are provided.'; 'The nearest dump station is located in Waldport, about 12 miles north') + FS page ('Flush toilet(s)'; 'Potable water is available at this site.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "03-01",
+    "closes": "10-31",
+    "note": "The Forest Service gives March - October; recreation.gov sells March 7 - October 31."
+   },
+   "source": "https://www.fs.usda.gov/r06/siuslaw/recreation/cape-perpetua-campground ('Seasons of Use March - October') + rec.gov /rates (Peak 2026-03-07..10-31, 2027-03-07..10-31), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Siuslaw NF campground strung up the Cape Creek valley under big spruce, fir and alder in the Cape Perpetua Scenic Area, on the east side of US 101 three miles south of Yachats; many sites sit along the creek. Trails from camp reach the visitor center (ocean views), tidepools, the Giant Spruce and St. Perpetua viewpoint, part of a 23-mile trail system. Nearest dump stations: Waldport (12 mi N) or Carl G. Washburn State Park (12 mi S). --Claude",
+ "summary": "FS page + rec.gov 233900 (record, rates, catalog) + Esri + lidar: creekside confirmed (sites 05-09, 19-28, 30 along Cape Creek; channel ~8-15 m south of site 26, ~1.5 m down); not coastal (US 101 between camp and shore, valley under canopy); $39 confirmed; reservable with 9 first-come RV sites, 2-night weekend / 3-night holiday minimums, 14 in 60; 38 public sites, max 60 ft; flush toilets + water, no dump; season March-October; pin fine; note cleaned.",
+ "flags": [
+  "WATERFRONT creekside confirmed (no --AWH), checked hard: FS and rec.gov both say 'Many sites in the campground are situated along the creek' / 'nestled along the banks of Cape Creek'; rec.gov tags standard sites 03, 05-09, 17, 19-28, 30 'Riverfront' (site 17 is a 20-ft site, so it supports nothing for a 23-ft rig). Imagery can't see the creek under canopy, but a 1 m lidar transect at site 26 puts the valley low line (the creek) 8-15 m south of the pad at 39.6 m vs the pad's 41.0 m - an easy walk down; the camp road runs on the NORTH side, away from the creek. Cape Creek is a small coastal stream, well under 30 m - creekside, not riverfront. Proposed evidence: 'rec.gov 233900 site points + 1 m lidar + FS/rec.gov text 2026-12-09: sites 05-09, 19-28, 30 along Cape Creek, channel ~8-15 m from site 26 and ~1.5 m down, road on the far side -> creekside --Claude'.",
+  "COASTAL (checked as asked): no coastal value. The campground is 'on the east side of the highway' - US 101 lies between every site and the shore (~0.4 km+ from the westmost site), the sites are in a canopied valley with no ocean view. The FS says trails from the campground reach the tidepools; whether that route passes under or across US 101 is not stated on the pages read (unread) - either way US 101 is a highway barrier, so coastal inland is ruled out.",
+  "PHONE: stored 541-547-4580 is rec.gov's facility_phone; the FS page lists the Cape Perpetua Visitor Center, (541) 547-3289. Kept as stored; the visitor-center number is the alternative. Concessionaire American Land & Leisure (rec.gov customer service 801-226-3564) - an operator not recorded in the entry.",
+  "FIT: 24 of the 25 standard sites post 30-60 ft; site 17 is 20 ft.",
+  "STATUS open: 'Site Closed' is the off-season (March-October); rec.gov sells the 2027 season. No alert names it. WEBSITES both current. PIN 44.280653,-124.099543 is on the site line - no move."
+ ]
+}
