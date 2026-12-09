@@ -1,0 +1,63 @@
+{
+ "id": 10627,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=118 (plain curl 2026-12-09): 'Campsites look over the river and the park's namesake, Memaloose Island'; 'Seasonal Camping / Campground is accepting reservations up to 6 months in advance'; '43 full-hookup sites / 66 tent sites with water nearby / Flush toilets and hot showers / RV dump station'; '$10 fee to use the dump station ... Registered state park camping guests only need to pay once per stay'; 'Park is located next to Interstate-84 and an active rail line - trains and road noise can be heard at all hours.'; 'No safe or legal access to the Columbia River.'; 'Open for camping Apr 11 - Oct 31'; 'Call for park info: 541-478-3008, 503-695-2261'; only a general emerald-ash-borer firewood advisory",
+  "https://stateparks.oregon.gov/index.cfm?do=v.notices (plain curl 2026-12-09): Memaloose 'park_status_descr':'Open'",
+  "https://oregonstateparks.reserveamerica.com/camping/memaloose-state-park/r/campsiteDetails.do?siteId=7707&contractCode=OR&parkId=402267 (site A10, STANDARD - FULL, plain curl 2026-12-09): arvdate 04/12/2027 - $36 resident / $45 non-resident every night for two weeks; arvdate 05/10/2027 - $57 / $71; reservation fee $10.00",
+  "audit/state_park_fees/or_sites_2026-10-12.json (parkId 402267, read 2026-10-12): 109 units = 39 STANDARD - FULL (A 13, B 26; driveways 40-59 ft, all Back-In) + 66 TENT SITE + 4 HOST SITE; 'Near Water - no' on every unit; or_booking_rates_2026-10-12.jsonl: June 2027 full hookup $57 ('Full Hookup 30', 'Electricity Hookup 30', water and sewer Y), tent $31",
+  "Esri World_Imagery exports 2026-12-09 (700 m and 600 m squares): the camping loops lie north of I-84 between the freeway and the Union Pacific line that runs along the Columbia shore; the northern sites face the river across open grass and sage, the rail line and a shoreline tree fringe (~60-150 m to the water); the pin sits at the I-84 westbound rest area lot east of the loops",
+  "USGS EPQS 1-m 3DEP at 45.69680,-121.34530 (loop centroid), 2026-12-09: 49.5 m"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 36,
+    "nightly_high": 57,
+    "checked": "2027",
+    "reservation_fee": 10,
+    "note": "Oregon residents, full-hookup sites: $36 a night in mid-April 2027 and $57 from May (the June 2027 rate too); tent sites $31 in June. Non-residents pay 25% more. Plus the $10 reservation fee. The dump station costs $10, paid once per stay by registered campers."
+   },
+   "source": "ReserveAmerica site A10 (April 2027 $36/$45, May 2027 $57/$71, $10.00 reservation fee), plain curl 2026-12-09; audit/state_park_fees/or_booking_rates_2026-10-12.jsonl (June 2027 $57, tent $31), read 2026-10-12; park page dump-station fee, read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=118 ('43 full-hookup sites'); audit/state_park_fees/or_booking_rates_2026-10-12.jsonl (A10/B17 'Full Hookup: 30', 'Electricity Hookup: 30', water and sewer Y), read 2026-12-09 / 2026-10-12",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 109,
+    "max_rig_ft": 59,
+    "pull_through": false
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=118 (43 full-hookup + 66 tent = 109) and audit/state_park_fees/or_sites_2026-10-12.json (driveways to 59 ft at B07, every unit Back-In), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "dump": true
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=118 ('Flush toilets and hot showers / RV dump station'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Oregon State Parks campground in the east Columbia River Gorge, 11 miles west of The Dalles, reached only from westbound I-84 through the Memaloose rest area. Shaded by maple, willow and cottonwood, with grassy meadows; sites look over the river to Memaloose Island. Freeway and train noise at all hours, and no safe or legal access to the river (an active rail line runs along the shore); Mayer State Park nearby has river access. --Claude",
+ "summary": "OPRD park page + notices (open) + RA site A10 (Apr/May 2027) + 2026-10-12 RA cache + imagery + EPQS: fees $57 -> $36-57 (April 2027 $36); sites 110 -> 109 (43 FHU + 66 tent), max 59, back-in; hookups 30A FHU; showers/flush/dump. RIVERVIEW confirmed (OPRD 'Campsites look over the river'; rail line between). PIN MOVE ~390 m (rest-area lot) -> 45.69680,-121.34530 (49.5 m). Phone -> 541-478-3008. Season (manual) conflicts with the page's Apr 11-Oct 31.",
+ "flags": [
+  "WATERFRONT riverview CONFIRMED (hard check): OPRD 'Campsites look over the river and the park's namesake, Memaloose Island'; imagery shows the northern loop sites facing the Columbia across open grass/sage, the Union Pacific line and a thin shoreline fringe, ~60-150 m to the water. Not riverfront: 'No safe or legal access to the Columbia River' (rail line between). The stored evidence's 'park road along the shore' is the rail line. Replacement evidence: 'OPRD park page: Campsites look over the river; northern loop sites face the Columbia across open grass, the shoreline UP rail line and a thin tree fringe, ~60-150 m to the water (Esri imagery 2026-12-09); no legal river access. Read 2026-12-09.'",
+  "PIN MOVE ~390 m: stored 45.69559,-121.34057 is on the I-84 westbound rest-area lot east of the campground. Move to the loops' centre 45.69680,-121.34530 (imagery; loops span ~-121.3469 to -121.3435). NED/3DEP elevation there (USGS EPQS) 49.5 m - stored elevation_meters 74 should become 49 or 50.",
+  "SEASON CONFLICT (manual group, not overwritten): the park page now shows 'Open for camping Apr 11 - Oct 31' (and 'Seasonal Camping'); the stored manual season note says 'OPRD publishes no camping dates'. Suggest opens 04-11, closes 10-31.",
+  "PHONE 800-551-6949 (statewide info line) -> 541-478-3008 (first 'Call for park info' number; the page also lists 503-695-2261).",
+  "WEBSITE: both stored links current (parkId=118; RA parkId 402267).",
+  "STATUS: open; only a general firewood (emerald ash borer) advisory.",
+  "NOTE: dropped '~110 sites including full-hookup and tent sites' and 'Reservable online' (fields); kept the access, noise and no-river-access caveats from the park page."
+ ]
+}

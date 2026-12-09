@@ -1,0 +1,74 @@
+{
+ "id": 10634,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=10 (plain curl 2026-12-09): 'The park contains two campgrounds along Owyhee Reservoir'; 'McCormack Campground (Seasonal: Apr. 1-Oct.31) / 29 electrical sites with water / Nine tent sites with water nearby / ... Hot showers and flush toilets / RV dump station / Boat ramp'; 'Indian Creek Campground (open year-round, first-come first-served Oct. 30-April 9) / 22 electrical sites with water (two accessible) / Two cabins / Boat ramp (water level permitting) / Potable water available seasonally'; 'Boat docks may be out of the water during summer months depending on level of reservoir'; 'No pay phones or cell phone service at the park'; 'The road to Lake Owyhee Reservoir is narrow and moderately steep in places'; 'Call for park info: 541-709-1902'",
+  "https://stateparks.oregon.gov/index.cfm?do=v.notices (plain curl 2026-12-09): embedded park list gives Lake Owyhee 'park_status_descr':'Open'; no notice for the park",
+  "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2FLake_Owyhee_Brochure_2020%28web%29110602.pdf (brochure 4/20, read 2026-12-09): campground maps with site numbers and lengths; Indian Creek north row 51-60 (+ host 61) along the lake; McCormack 31B (20), 32 (57) at the west end, tent sites 33-40 on the peninsula tip; '1298 Owyhee Lake Road, Adrian'",
+  "https://oregonstateparks.reserveamerica.com/camping/lake-owyhee-state-park/r/campsiteDetails.do?siteId=17591&contractCode=OR&parkId=405415 (site 56, Indian Creek, plain curl 2026-12-09): arvdate 04/12/2027 - $30 resident / $37 non-resident every night for two weeks; arvdate 05/04/2027 - $53 / $67 every night; reservation fee $10.00",
+  "audit/state_park_fees/or_sites_2026-10-12.json (parkId 405415, read 2026-10-12): 64 units = M loop 27 STANDARD + 2 ADA STANDARD + 8 TENT + 1 ADA TENT + host; I loop 20 STANDARD + 2 ADA STANDARD + 2 CABIN + host; lengths 20-65 ft (41 = 65 Pull-Through); 'Near Water - no' on every unit; or_booking_rates_2026-10-12.jsonl: June 2027 $53 (I-loop 'Electricity Hookup 50', M-loop 'Electricity Hookup 30'), tent $31",
+  "https://en.wikipedia.org/w/index.php?title=Owyhee_Reservoir&action=raw ('elevation = 2670 ft', citing the Atlas) and Owyhee_Dam ('crest elevation sits at 2675 ft', citing USBR), read 2026-12-09",
+  "USGS EPQS 1-m 3DEP (2026-12-09): McCormack west end by site 32 (43.616239,-117.254928) 815.8 m; 27 m west (43.616349,-117.255231) 813.5 m; lakebed flat NW of the loop and the north grass edge 810.6 m (hydro-flattened water at the lidar date); Indian Creek north row pads (43.610124,-117.258534) 817.6 m; 20 m north (43.610300,-117.258534) 813.6 m; 36 m north 811.7 m",
+  "Esri World_Imagery exports 2026-12-09 (700 m square at the pin; 220 m square on McCormack; 250 m square on Indian Creek)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 30,
+    "nightly_high": 53,
+    "checked": "2027",
+    "reservation_fee": 10,
+    "note": "Oregon residents, electric sites: $30 a night in mid-April 2027 and $53 from May (the June 2027 rate too); tent sites $31 in June. Non-residents pay 25% more. Plus the $10 reservation fee."
+   },
+   "source": "ReserveAmerica site 56 (April 2027 $30/$37, May 2027 $53/$67, $10.00 reservation fee), plain curl 2026-12-09; audit/state_park_fees/or_booking_rates_2026-10-12.jsonl (June 2027 $53, tent $31), read 2026-10-12",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": false
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=10 ('29 electrical sites with water', '22 electrical sites with water'); audit/state_park_fees/or_booking_rates_2026-10-12.jsonl (Indian Creek 'Electricity Hookup: 50', McCormack 'Electricity Hookup: 30', water Y, no sewer field), read 2026-10-12 / 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 60,
+    "max_rig_ft": 65,
+    "pull_through": true
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=10 (29 + 9 tent at McCormack, 22 at Indian Creek = 60) and audit/state_park_fees/or_sites_2026-10-12.json (51 electric + 9 tent bookable units; site 41 '65 Pull-Through'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "potable_water": true,
+    "dump": true
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=10 ('Hot showers and flush toilets', 'RV dump station', 'Potable water available seasonally'), read 2026-12-09",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "note": "Indian Creek is first-come only from Oct 30 to Apr 9, when McCormack is closed."
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=10 ('Campers may book reservations 6 months in advance at oregonstateparks.reserveamerica.com'; 'Indian Creek Campground (open year-round, first-come first-served Oct. 30-April 9)'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Oregon State Parks park on Owyhee Reservoir in a remote desert canyon at the end of Lake Owyhee Rd, 33 miles southwest of Nyssa, with two campgrounds about 0.9 km apart: McCormack, on a grassy peninsula, and Indian Creek, beside the boat ramp and fuel dock. Indian Creek's north row (sites 51-60) backs onto the lake; McCormack's tent sites fill the peninsula tip. McCormack's electric sites are 30-amp, Indian Creek's 50-amp. The road in is narrow and moderately steep in places; no cell service. Boat docks may be out of the water in summer at low reservoir levels. --Claude",
+ "summary": "OPRD park page + notices (open, none) + brochure maps + RA site pages (Apr/May 2027) + 2026-10-12 RA cache + EPQS + imagery: fees $53 -> $30-53 (April 2027 off-season $30), reservation fee confirmed; sites 41 -> 60 (51 electric + 9 tent), max 65, pull-through; hookups 50A/water added; showers/flush/potable/dump added; booking note on Indian Creek winter FCFS. Season (manual) confirmed unchanged. LAKEFRONT confirmed on Indian Creek 51-60 (~20 m from full pool) and McCormack 32 (~27 m). Phone -> park line 541-709-1902.",
+ "flags": [
+  "WATERFRONT lakefront CONFIRMED (hard check, measured to full pool 2,670 ft = 813.8 m, Owyhee Reservoir per the Atlas via Wikipedia; dam crest 2,675 ft per USBR): Indian Creek's north row, sites 51-60 (44-60 ft, all W/E, sold by the night Apr 10-Oct 29 and first-come in winter; 59/60 ADA), back onto the lake: pads at 817.6 m, the 813.8 m full-pool contour ~20 m north over a gentle open bank (~20%) with only scattered shade trees at the pads - kayak test passes. McCormack site 32 (57 ft) at the loop's west end is ~27 m from the full-pool contour (815.8 m -> 813.5 m) over the open apron; 31B there is 20 ft (too short). McCormack's tent sites 33-40 fill the peninsula tip, whose grass edge sits at the 810.6 m lidar water line. RA tags every unit 'Near Water - no' (a blanket field). Replacement evidence: 'Full pool 2,670 ft (813.8 m; Atlas/USBR). Indian Creek north row 51-60 (W/E, 44-60 ft) pads at ~817.6 m with the full-pool contour ~20 m north over an open ~20% bank (EPQS 1 m, Esri imagery, OPRD brochure map); McCormack site 32 (57 ft) ~27 m from the full-pool contour over open apron. Read 2026-12-09.'",
+  "SPLIT CHECK (rule 3 / curation 'one entry per campground'): McCormack (centroid ~43.6165,-117.2535; 29 W/E + 9 tent; Apr 1-Oct 31) and Indian Creek (centroid ~43.6099,-117.2589; 22 W/E + 2 cabins; year-round) are ~0.86 km apart, each on its own spur off the park road, with different seasons; but one OPRD page and one ReserveAmerica facility (parkId 405415) cover both, so under 1 km it stays one entry (reversible call). Both carry lakefront sites, so a split would not change the value.",
+  "PHONE 800-452-5687 (the statewide reservation line) -> 541-709-1902 ('Call for park info' on the park page; the 2020 brochure gives 541-339-2331).",
+  "WEBSITE: both stored links current (park page parkId=10; RA parkId 405415).",
+  "STATUS: open (notices list 'Open', no notice). Access: 'narrow and moderately steep in places' - no rig restriction, written into the note.",
+  "PIN 43.61550,-117.25280 sits on McCormack's entry road among sites 1-14 - fine for McCormack; Indian Creek is ~0.9 km SW.",
+  "NOTE: dropped '~41 sites incl some electrical' (wrong: 60), 'reservable online' (field), 'Paved road in fits RVs' (the park page warns the road is narrow and moderately steep)."
+ ]
+}

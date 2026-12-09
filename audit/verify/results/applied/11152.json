@@ -1,0 +1,67 @@
+{
+ "id": 11152,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://merrillmobilemanorandrvpark.com/ (plain curl 2026-12-09): 'We are not a large park, and we are a first come, first serve park.'; '425 West Front St. Merrill'; 'PARK SITES / 32 space park / 23 back in sites with full hookups / 6 Pull Thru sites that are non-metered pull-thru big rig friendly easy in & out. / Sites are big rig friendly / 50 amp hook ups'; 'RATES / Daily Rates / Weekly Rates / Monthly Rates / All monthly sites are level & big rig friendly, with lawns, patios & storage sheds.' - no figures (the block's only image is a 2020 street photo of the lot); 'PARK HOURS Always Open'; 'ALL RATES INCLUDE WIFI / WEEKLY TRASH / SHOWERS & LAUNDRY SERVICES COIN OPERATED'; office (541) 798-1654",
+  "https://merrillmobilemanorandrvpark.com/park-info/ (plain curl 2026-12-09): 'Whether its overnight or extended. We are not a large park, and we are a first come, first serve park.'; '32 Space RV Park in a high desert small town. Walk 2 blocks to downtown'; 'Daily ~ Weekly ~ Monthly Rates'; 'Two people, one car, one RV.'; 'Use storage shed for extra items.'; 'OLDER RV'S ... RV's are allowed at our discretion, based on condition.'; 'NO SMOKING IN ANY PARK FACILITIES & NO REFUNDS'",
+  "https://www.allcampsandparks.com/park/merrill-mobile-manor-and-rv-park-merrill-or (plain curl 2026-12-09): 'Merrill Mobile Manor & RV Park has a 4.7/5 rating based on 20 Google reviews.'; phone +1 541-798-1654 (matches ours); 'Rates start at $35 and go up to $75 per night.' (aggregator - not used)",
+  "Google Maps (headless browser, default UA, under the shared lock, 2026-12-09): 'Merrill Mobile Manor and RV Park / 4.3 / RV park', 425 W Front St, (541) 798-1654, point 42.023838,-121.6048137 - count hidden",
+  "python3 audit/price_research/gateways.py 42.02340,-121.60470 (2026-12-09): 'none within 40 km; nearest: Crater Lake NP 105 km'",
+  "Esri World_Imagery export 2026-12-09 (500 m square): the RV lot is south of Front St at the west edge of town (rows of trailers and RVs on gravel); the stored pin is a block north of Front St ~330 m east, among town buildings; the Lost River is ~150 m+ south-east beyond a park field and houses",
+  "USGS EPQS 1-m 3DEP at 42.02340,-121.60470, 2026-12-09: 1241.1 m"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always"
+   },
+   "source": "https://merrillmobilemanorandrvpark.com/park-info/ ('we are a first come, first serve park'), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://merrillmobilemanorandrvpark.com/ ('23 back in sites with full hookups'; '50 amp hook ups'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 32,
+    "pull_through": true
+   },
+   "source": "https://merrillmobilemanorandrvpark.com/ ('32 space park'; '6 Pull Thru sites'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "laundry": true,
+    "wifi": true
+   },
+   "source": "https://merrillmobilemanorandrvpark.com/ ('ALL RATES INCLUDE WIFI ... SHOWERS & LAUNDRY SERVICES COIN OPERATED'), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "https://merrillmobilemanorandrvpark.com/ ('PARK HOURS Always Open'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Small RV park on West Front St at the west edge of Merrill in the Klamath Basin, two blocks from downtown. Mostly long-term: its monthly sites have lawns, patios and storage sheds, and overnight rigs use the six non-metered big-rig pull-throughs. No rates are posted - call ahead. Older RVs are admitted at the park's discretion. --Claude",
+ "summary": "Operator site (home, park info) + allcampsandparks + Google + gateways + imagery + EPQS: first-come, 50A FHU, 32 spaces / pull-through, showers/laundry/wifi, year-round confirmed. Long-stay: 'Daily/Weekly/Monthly Rates' headings with NO figures; 6 non-metered pull-thrus of 32 spaces (~19% nightly, inferred) -> test 2 fails strictly (no nightly rate posted, no engine) -> borderline DROP CANDIDATE. Google 4.7/20 (acp; under 25). PIN MOVE ~330 m -> 42.02340,-121.60470 (1241.1 m). Not waterfront confirmed.",
+ "flags": [
+  "DROP CANDIDATE (borderline; long-stay test 2): the park takes overnight guests ('Whether its overnight or extended'; first-come; six 'non-metered pull-thru big rig friendly' sites) but posts no nightly rate - the RATES block lists only the headings 'Daily Rates / Weekly Rates / Monthly Rates' and 'All monthly sites are level & big rig friendly, with lawns, patios & storage sheds', and there is no booking engine. Test 2 needs a posted nightly rate or a booking site; an RV Life tier (stored $$) does not stand in for a long-stay park. FIVE TESTS: (1) price - not measurable (no posted rate; allcampsandparks' '$35 ... $75 per night' is an aggregator line, not used; operator has a page, so no camper rate in fees); (2) FAILS strictly as above; (3) no minimum - passes (daily rates, first-come); (4) nightly share ~6 of 32 spaces = ~19% if the six non-metered pull-thrus are the overnight sites and the 23 metered back-ins the monthly ones (inferred from the wording, not stated) - passes the 1-in-10 line, falls in the 10-50% caveat band; (5) home community - the name says 'Mobile Manor' but the site describes a '32 Space RV Park' and imagery shows RVs/trailers on a gravel lot; no homes or lots for sale - passes. Reviewer's call: borderline long-stay keeps carry a caveat (AWH 2026-12-07); the proposed note has one.",
+  "GOOGLE: 4.7 from 20 Google reviews (allcampsandparks, phone matches) - under the 25-review presence line, but presence already passes on the working website with a phone; headless Google shows 4.3 (count hidden). RV Life 4*/$$ stored. No gateway within 40 km (Crater Lake NP 105 km).",
+  "PIN MOVE ~330 m: stored 42.02450,-121.60100 sits a block north of Front St among town buildings. Move to the RV lot 42.02340,-121.60470 (imagery; Google's point 42.02384,-121.60481 is its Front St frontage). NED/3DEP elevation there (USGS EPQS) 1241.1 m - matches the stored 1241.",
+  "WATERFRONT not waterfront confirmed: the Lost River is ~150 m+ south-east beyond a park field and houses.",
+  "CONDITION: 'RV's are allowed at our discretion, based on condition' (older RVs) - not one a 2023 motorhome would fail; 'NO REFUNDS'. Written into the note.",
+  "PHONE (541) 798-1654 confirmed. WEBSITE current (operator's WordPress site).",
+  "NOTE: dropped counts, hookups, laundry/showers and 'Takes nightly transient RVs' (fields or restated with the long-stay caveat)."
+ ]
+}

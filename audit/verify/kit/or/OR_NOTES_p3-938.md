@@ -1,0 +1,11 @@
+- 10634 DONE: fees 30-53, sites 60, lakefront CONFIRMED (IC 51-60, McC 32), phone->541-709-1902, split check <1km stays
+- 11118 DONE: monthly-only rate ($675) -> test 2 DROP CANDIDATE; Google 4.5/34; booking phone
+- 10954 DONE: lakefront CONFIRMED pull-throughs 01,03-08; sites 41; phone ''->541-739-1135; tow-vehicle rule trailers only
+- 10777 DONE: S&P first-come confirmed, season 06-01..09-30, phone ''->541-426-5546, fit caveat
+- 11132 DONE: no RV rate, phone booking, short term+monthly; Google 4.3 hotel-shared count hidden, no acp
+- 11157 DONE: $39 confirmed, GS engine, 43 sites, long-term marketing borderline keep w caveat; Google 4.5/153
+- 10945 DONE: FS 22ft vs rec.gov 30-40 -> keep caveat, max_rig 40; 14 sites; season 05-22..09-30
+- 10730 DONE: fees 38-59, PIN MOVE 800m -> 42.86654,-122.16281 (1830.8 m), phone ''->866-292-6720, season June-Sept
+- 11115 DONE: $45-50 (2026); Google 3.6/197 -> DROP CANDIDATE (auto)
+- 10627 DONE: fees 36-57, riverview CONFIRMED, PIN MOVE 390m -> 45.69680,-121.34530 (49.5m), phone->541-478-3008, season conflict (manual)
+- 11152 DONE: no rate figures (test 2 strict fail) borderline DROP CANDIDATE; ~19% nightly; Google 4.7/20; PIN MOVE 330m -> 42.02340,-121.60470 (1241.1)

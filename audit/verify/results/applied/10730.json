@@ -1,0 +1,84 @@
+{
+ "id": 10730,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://developer.nps.gov/api/v1/campgrounds?parkCode=crla (DEMO_KEY, read 2026-12-09; the NPS page https://www.nps.gov/crla/planyourvisit/mazama_campground.htm is a JS shell to plain curl): 'Mazama Campground is open only in summer. It typically opens in June and closes in late September ... There are 214 sites ... The concessioner, ExplorCraterLake, manages the campground.'; reservationInfo 'From the opening date (dependent on snow removal), all accessible sites are first come first serve through June 30. From July through September, all sites are available by reservation only ... Parking areas at tent sites cannot accommodate RVs, so RV campers may not rent tent sites.'; campsites totalSites 214, tentOnly 121, rvOnly 75, electricalHookups 18; rvMaxLength 50, trailerMaxLength 35; amenities flush toilets, coin showers, dump station, potable water, camp store - all seasonal, laundry No; fees Tent $38, RV No-hookups $38, RV Electricity Only $50, RV Full Hookups $59; regulations 'Camping is limited to 30 days per calendar year, with no more than 14 consecutive days'; operatingHours exception 'Winter Closure of Mazama Campground' 2026-10-07 to 2027-06-05; contacts (866) 292-6720",
+  "https://www.recreation.gov/api/camps/campgrounds/10337002 (read 2026-12-09): 'the 214-site Mazama Village Campground'; 'Situated on a bluff roughly 200 feet above Annie Creek ... seven loops lettered A thru G that are primarily built for tent/car camping'; 'DUMP STATION ... free for campground guests'; 'Crater Lake National Park charges an entrance fee and you must enter through a fee booth to access the Mazama campground.'; facility phone (866) 292-6720; rules reservationWindow 12 Months, maxStay 30 nights each year",
+  "https://www.recreation.gov/api/camps/campgrounds/10337002/rates (read 2026-12-09): 2027 Walk In 06-01..06-30 and Peak 07-01..09-27: R-28/R-50 $38, R-28E/R-50E $50, R5AW $59, tent $38-40; 2026 Walk In from 05-29, Off Peak to 10-04",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10337002 (2 pages, read 2026-12-09): 216 units = 121 TENT ONLY + 77 RV NONELECTRIC + 17 RV ELECTRIC + 1 group hike-to; 3 sites with water + sewer; max lengths 14/15/28/50 ft; per-site points by loop A-G (RV centroid 42.86654,-122.16281; site span 42.8623-42.8686)",
+  "Esri World_Imagery export 2026-12-09 (1 km square) with loop centroids; USGS EPQS at 42.86654,-122.16281: 1830.8 m"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 38,
+    "nightly_high": 59,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "RV sites without hookups $38, with electricity $50, with full hookups $59 a night (recreation.gov 2026 and 2027; NPS); tent sites $38-40. Tax is added, and the park entrance fee is extra - the campground is reached only through the Annie Spring fee booth."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10337002/rates and https://developer.nps.gov/api/v1/campgrounds?parkCode=crla (fees), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 214,
+    "max_rig_ft": 50
+   },
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=crla (totalSites 214; rvMaxLength 50, trailerMaxLength 35), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10337002 (3 sites with 'Water Hookup' Yes and 'Sewer Hookup'; rate type 'R5AW' $59 = NPS 'RV Full Hookups'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "potable_water": true,
+    "dump": true,
+    "camp_store": true,
+    "laundry": false
+   },
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=crla (amenities: Flush Toilets, Coin-Operated showers, Dump Station, Potable Water, Camp Store - seasonal; Laundry No), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "06-01",
+    "closes": "09-30",
+    "note": "Opens when snow allows, typically in June (late May in 2026; the winter closure is posted through June 5, 2027), and closes in late September or early October (October 7 in 2026)."
+   },
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=crla ('typically opens in June and closes in late September'; 'Winter Closure of Mazama Campground' 2026-10-07 to 2027-06-05) and https://www.recreation.gov/api/camps/campgrounds/10337002/rates (2026 from 05-29 to 10-04; 2027 06-01..09-27), read 2026-12-09",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "window_opens_days": 365,
+    "max_stay_nights": 14,
+    "note": "First-come from opening through June 30; from July through September every site is reservation-only on recreation.gov. RVs may not book tent sites. At most 14 consecutive nights and 30 nights a year."
+   },
+   "source": "https://developer.nps.gov/api/v1/campgrounds?parkCode=crla (reservationInfo; 'Camping is limited to 30 days per calendar year, with no more than 14 consecutive days') and https://www.recreation.gov/api/camps/campgrounds/10337002 (reservationWindow 12 Months), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Crater Lake National Park's main campground, at Mazama Village beside the Annie Spring entrance about 7 miles south of Rim Village: seven loops (A-G) in old-growth lodgepole pine at about 6,000 ft, on a bluff some 200 ft above Annie Creek, mostly built for tent and car camping. Run by the park concessioner. Trailers are limited to 35 ft. Store, fuel, showers and a restaurant at the village; no cell service. --Claude",
+ "summary": "NPS API + rec.gov record/rates/catalog (215 points) + imagery + EPQS: fees $38-59 confirmed (2027); 214 sites / RV 50 ft confirmed (trailers 35); water/sewer (3 FHU) confirmed; facilities + camp store, laundry false; season June-Sept added; booking: July-Sept reservation-only, June first-come (note), window 365, 14 nights. PIN MOVE ~800 m (pin is west of Hwy 62 in forest) -> 42.86654,-122.16281 (1830.8 m). Phone '' -> (866) 292-6720. Not waterfront confirmed.",
+ "flags": [
+  "PIN MOVE ~800 m: stored 42.86080,-122.16860 sits in forest WEST of Hwy 62, 160 m south of the southernmost site and ~800 m from the loops. Move to the RV-site centroid 42.86654,-122.16281 (94 RV sites, rec.gov per-site points; loops A-G span 42.8623-42.8686 east of the highway). NED/3DEP elevation there (USGS EPQS) 1830.8 m - stored elevation_meters 1892 should become 1831 (NPS: 'about 6,000 ft').",
+  "FCFS: the NPS reservationInfo makes the campground first-come from opening through June 30 ('all accessible sites are first come first serve through June 30' - rec.gov's 'Walk In' June rates agree) and reservation-only July-September; no single fcfs value fits, so fcfs is left out and the pattern is in booking.note (Devils Garden precedent). The stored note's 'site assigned on arrival by rig size' is not on any page read - dropped.",
+  "WATERFRONT not waterfront confirmed: rec.gov 'Situated on a bluff roughly 200 feet above Annie Creek'; no water at any loop.",
+  "PHONE '' -> (866) 292-6720 (campground concessioner line on both NPS and rec.gov; park HQ 541-594-3000).",
+  "WEBSITE: both stored links current; the concessioner page is https://explorecraterlake.com/stay-at-crater-lake/mazama-campground/ (optional third link).",
+  "HOOKUPS: rec.gov catalog gives no amperage for the 17 electric sites - electric left unknown.",
+  "NOTE: dropped '~214 sites', 'RVs to ~50 ft', 'some electric-hookup sites, dump station, showers/store' and the booking sentence (fields); kept the 35-ft trailer limit (no field holds a separate trailer cap)."
+ ]
+}
