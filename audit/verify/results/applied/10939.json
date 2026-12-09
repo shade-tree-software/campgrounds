@@ -1,0 +1,45 @@
+{
+ "id": 10939,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/119140 (read 2026-12-09): 'UNION CREEK CAMPGROUND - ROGUE RIVER'; 'There are 73 campsites, each site is unique and not recommended for trailers over 28 feet long. The campground road to sites 64 -87 may be hard for some vehicles to access due to large trees along roadway and tight curves.'; 'constructed in 1934 by the Civilian Conservation Corp'; 'There are 3 full hook up sites located near the day use parking lot that can accomodate most trailers and off highway vehicles are allowed.'; 'The Rogue River and Union Creek ( a 15 mile long tributary) are located within the campground'; 'Drinking water and vault toilets are located throughout the campground. There is no cell phone service.'; notices 'This is not the Union Creek Campground located in eastern Oregon near Baker City', 'One vehicle is included in campsite fee, an additional fee for extra vehicles must be paid at campground kiosk', 'First-come, first-served sites are available.', 'Off-road vehicles are not allowed in the campground.', 'please call the High Cascades Ranger District at 541-560-3400'; maxConsecutiveStay 14",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A119140 and /api/camps/campgrounds/119140/campsites (read 2026-12-09): 73 STANDARD NONELECTRIC sites (50 reservable, 23 not) + 3 RV ELECTRIC (RV1-RV3, reservable, 'Max Vehicle Length 40', search API 'Electricity Hookup 50' / 'Sewer Hookup Y', campsites endpoint 'Electric Hookup 30') + 3 management; standard driveways 10-70 ft, all Back-In, no permitted-equipment list on the standard sites; 'Proximity to Water: Riverfront' on 03, 04, 05, 12-20, 39-43, 78, 79, 81, 83, 85-87, 94, 98, 99; rec.gov photo of site 14 (cdn.recreation.gov/public/2019/03/07/17/59/568025_...) shows Union Creek a few metres behind the table across open forest floor",
+  "https://www.recreation.gov/api/camps/campgrounds/119140/rates (read 2026-12-09): Peak Season 2027-05-21 to 2027-11-01 STANDARD NONELECTRIC $22, RV ELECTRIC $35",
+  "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/union-creek-campground (plain curl 2026-12-09): 'Site Closed 10/28/2026: Union Creek Campground is closed for the season.'; '74 sites ... Three of the sites offer full RV hook ups, and are located outside of the main campground. Union Creek itself flows through the campground and intersects the Rogue River.'; 'OHV/ATV use is prohibited in the campground with the exception of 3 full hookup RV sites along the OHV trail system.'; 'Single Site: $22 per night / Single Site with electric hook-up: $35 per night / Additional Vehicle Fee: $5 per vehicle per night'; 'Vault toilets'; 'Potable water is available at this site.'; High Cascades Ranger District '(541) 560-3400'; lat/long 42.91027,-122.45008",
+  "USGS NHD flowlines (hydro.nationalmap.gov nhd MapServer layer 6, read 2026-12-09) against the rec.gov site points: the Riverfront-tagged sites are 8-58 m from Union Creek's line (13, 14, 94, 99 at 8-21 m) or 20-54 m from the Rogue's (78, 79, 81, 83, 17, 18); Esri imagery 2026-12-09 (600 m square) is unbroken old-growth canopy - neither stream nor pads visible; site centroid 42.90969,-122.45006, the stored pin 42.90667,-122.44861 (the rec.gov facility point at the south end by site 02/the wayside) is ~356 m off",
+  "https://epqs.nationalmap.gov/v1/json?x=-122.45006&y=42.90969 (USGS EPQS/NED, read 2026-12-09): 1003.9 m at the site centroid"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 22, "nightly_high": 35, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 5, "per": "night"}, "checked": "2027", "note": "Standard sites $22, the three full-hookup RV sites $35. Extra vehicles are paid at the campground kiosk."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/119140/rates (Peak Season 2027-05-21 to 2027-11-01) and https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/union-creek-campground ('Additional Vehicle Fee: $5 per vehicle per night'), read 2026-12-09",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14, "note": "50 of the 73 standard sites and the 3 RV sites book on recreation.gov; the other 23 are first-come."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A119140 (23 standard sites not reservable) and campground notice 'First-come, first-served sites are available.'; rules maxConsecutiveStay 14, read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 76, "max_rig_ft": 28, "pull_through": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/119140 ('not recommended for trailers over 28 feet long') and the campsite catalog (73 standard + 3 RV ELECTRIC; management sites not counted; every site Back-In), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/119140 ('Drinking water and vault toilets are located throughout the campground') and the FS page ('Vault toilets'; 'Potable water is available at this site'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Forest Service campground built by the CCC in 1934, in old-growth forest in the Union Creek Historic District where Union Creek meets the upper Rogue River; many sites line Union Creek and a few the Rogue, and Union Creek Resort's store and restaurant are a walk away. The road to sites 64-87 has large trees and tight curves that may be hard for some vehicles. The three full-hookup RV sites sit outside the main campground by the day-use parking, on the OHV trail system, where OHVs are allowed. No cell service. --Claude",
+ "summary": "rec.gov record + catalog + rates + site photo, FS page, NHD + imagery: creekside CONFIRMED (Riverfront-tagged sites 8-58 m from Union Creek / the narrow upper Rogue; site 14 photo shows the creek); fees $22-35 confirmed; booking some_sites (23 of 73 standard first-come), 14-night limit; sites 73 -> 76 (73 standard + 3 RV), 28-ft trailer advisory, back-in; vault toilets + potable water added. PIN 356 m -> 42.90969,-122.45006 (NED 1004 m). Phone 541-560-3400 confirmed. Distinct campground from 10670.",
+ "flags": [
+  "PIN MOVE (~356 m): stored 42.90667,-122.44861 is the rec.gov facility point at the south end (site 02 / Union Creek Wayside entrance). Centroid of the 71 rec.gov site points: 42.90969,-122.45006 (NED/EPQS 1003.9 m; stored elevation 1045 is the Open-Meteo DEM). The FS page gives 42.91027,-122.45008.",
+  "WATERFRONT creekside CONFIRMED: rec.gov tags 23 sites 'Riverfront' (03, 04, 05, 12-20, 39-43, 78, 79, 81, 83, 85-87, 94, 98, 99); plotted against NHD lines they are 8-58 m from Union Creek (13, 14, 94, 99 at 8-21 m; 05 21 m) or 20-54 m from the upper Rogue (81 20 m, 78/79 25-27 m, 83 36 m, 17/18 ~42 m). rec.gov: 'Along the uppermost portion of the Upper Rogue, the river is narrow and shallow' and Union Creek is a 15-mile tributary - both under ~30 m, so creekside, not riverfront. rec.gov photo of site 14 shows the creek just behind the table across open forest floor. Rig-fitting examples: 05 (40-ft driveway), 99 (40), 81 (40), 79 (40), 14 (25). Satellite is canopy-blind (cannot veto). Suggested evidence: 'rec.gov per-site Riverfront tags + NHD: sites 05/13/14/94/99 8-21 m from Union Creek, 78/79/81 20-27 m from the narrow upper Rogue; site-14 photo shows creek behind table -> creekside'.",
+  "OHV: FS 'OHV/ATV use is prohibited in the campground with the exception of 3 full hookup RV sites along the OHV trail system' (rec.gov notice says off-road vehicles are not allowed in the campground). A general campground with an OHV-side trio of sites - keep; caveat written into the note.",
+  "HOOKUPS conflict (stored electric 30 left): rec.gov search API gives RV1-RV3 'Electricity Hookup 50' with sewer, the campsites endpoint 'Electric Hookup 30'. Water/sewer true stand (FS 'full RV hook ups').",
+  "SITES: count 73 -> 76 (73 standard + 3 RV sites; FS says 74). Some standard driveways are under 23 ft (39, 40, 41, 49, 91, 95 at 20 ft; 96 at 10 ft); most are 25-45 ft.",
+  "SEASON: FS 'Site Closed 10/28/2026: Union Creek Campground is closed for the season'; rec.gov sells 2027 nights May 21 - Nov 1 (a rate season, not written). No season written.",
+  "NOT A DUPLICATE of 10670: rec.gov 119140 'This is the Union Creek Campground located in southwestern Oregon in the Rogue River-Siskiyou National Forest near Medford. This is not the Union Creek Campground located in eastern Oregon near Baker City.' Two campgrounds ~380 km apart on different forests."
+ ]
+}

@@ -1997,3 +1997,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10743 Trapper Creek (p3-931, now lakeview): sites 012/014/016/017/018 ~6-20 m from Odell Lake, path from 012 to the water - lakefront lead if the apron is open.
 - 10857 Sunset, Lake of the Woods (p3-931): rec.gov "lakefront views"; 033, 034, 048-050, 052 ~20-35 m from shore under canopy, photos show only a bright band - lakeview lead (kept not waterfront).
 - 11063 Toll Bridge Park (p3-931): county "Riverside" sites 63/65/67/69/71 on the East Fork Hood River (6-12 m) behind a trail and canopy - creekside lead.
+- 11043 Tucker Park (OR, Hood River County, p3-932): 13 'Riverside' sites ($40; 49, 55, 57, 58, 60-62, 64, 65, 68-71) sit behind a 25-45 m tree band on the 30-50 m Hood River - left not waterfront; riverview at most if someone re-reads them on imagery.

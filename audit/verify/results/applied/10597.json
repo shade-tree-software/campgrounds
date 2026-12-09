@@ -1,0 +1,41 @@
+{
+ "id": 10597,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=34 (plain curl 2026-12-09): 'rests along Oregon's spectacular Deschutes River four miles north of Bend'; 'Some sites and all yurts are open year round'; '23 full-hookup sites / 54 tent sites (water is shut off to spigots in the winter) / 7 yurts / 2 seasonal group camping areas / Seasonal hiker/biker camp / Flush toilets and hot showers'; 'Flush toilets close in winter; a portable toilet is on site.'; notice effective Oct 19, 2026 'The following seasonal closures are in effect for Tumalo State Park: Campground (B Loop and C Loop remain open) A Loop / Group Camp / Day-use Area Restroom / A & B group picnic areas'; 'Call for park info: 541-388-6055'",
+  "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2Ftumalo-campground-map-2022-web.015405.pdf (campground map 4/22, read 2026-12-09): full-hookup sites in the B loop (11-27) and C loop (56-68) east of O.B. Riley Road; the A loop (76-92, tent) and the day-use area lie between the road and the Deschutes River; 'ATTENTION RVers: Please do not use a campsite connection to dump a full RV holding tank. See reverse side for a list of nearby dump stations.'; 'All vehicles must be parked on pavement'",
+  "https://oregonstateparks.reserveamerica.com/camping/tumalo-state-park/r/campsiteDetails.do?siteId=15645&contractCode=OR&parkId=402486&arvdate=01/12/2027&lengthOfStay=1 (site 021, plain curl 2026-12-09): 'Status: Open year round'; calendar 12-25 Jan 2027 $39 resident ($48 non-resident) Monday-Thursday nights, $58 ($72) Friday-Sunday nights; 'Reservation Fees $10.00'; 'Electricity Hookup: 30 / Water Hookup: Y / Sewer Hookup: Y'; 'Driveway Entry: Back-In / Driveway Length: 42'",
+  "https://oregonstateparks.reserveamerica.com/camping/tumalo-state-park/r/campsiteDetails.do?siteId=15638&contractCode=OR&parkId=402486&arvdate=06/15/2027&lengthOfStay=1 (site 015, plain curl 2026-12-09): 'Jun 15, 2027 1 night x $61.00' resident ($76 non-resident); 'Electricity Hookup: 30'; 'Driveway Length: 56'",
+  "audit/state_park_fees/or_sites_2026-10-12.json (parkId 402486, read 2026-10-12): STANDARD - FULL 17 (B 9, C 8; driveways 34-56 ft) + ADA Standard Full 2 + HOST SITE 4 + TENT SITE 50 + ADA TENT 4 + YURT 7 + 2 group tent + 2 group day use; every RV site Back-In; every row 'Near Water - no'; or_booking_rates_2026-10-12.jsonl + _saturday: June 2027 full hookup $61, tent $33, the same on a Saturday",
+  "Esri World_Imagery export 2026-12-09 (600 m square at 44.1275,-121.3290): the B/C loops lie in juniper and pine east of O.B. Riley Road, centre ~44.1280,-121.3300; the Deschutes runs west and north of the road beyond the day-use area; the stored pin 44.1272,-121.3282 is in an open field beside a separate building/cul-de-sac ~160 m southeast of the loops"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 39, "nightly_high": 61, "currency": "USD", "surcharges": {"weekend": null}, "checked": "2027", "note": "Oregon residents, full-hookup sites: $61 a night in June 2027, every night; in January 2027 $39 Monday-Thursday nights and $58 Friday-Sunday nights. Tent sites ($33 in June) are for tents only."},
+   "source": "ReserveAmerica sites 021 (January 2027 calendar) and 015 (June 15, 2027), read 2026-12-09; audit/state_park_fees/or_booking_rates_2026-10-12.jsonl + or_booking_rates_saturday_2026-10-12.jsonl (June 2027 quotes, read 2026-10-12)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30, "water": true, "sewer": true},
+   "source": "https://oregonstateparks.reserveamerica.com/camping/tumalo-state-park/r/campsiteDetails.do?siteId=15645&contractCode=OR&parkId=402486 and siteId=15638 ('Full Hookup: 30 / Electricity Hookup: 30 / Water Hookup: Y / Sewer Hookup: Y'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 19, "max_rig_ft": 56, "pull_through": false},
+   "source": "audit/state_park_fees/or_sites_2026-10-12.json (17 STANDARD - FULL + 2 ADA Standard Full public RV sites; 4 host sites, 54 tent sites and 7 yurts not counted; all Back-In; longest 56 ft), read 2026-10-12; OPRD '23 full-hookup sites' includes the 4 host sites",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": false},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=34 ('Flush toilets and hot showers') and the 2022 campground map ('Please do not use a campsite connection to dump a full RV holding tank. See reverse side for a list of nearby dump stations'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "State park on the Deschutes River 4 miles north of Bend. The full-hookup sites are in the B and C loops east of O.B. Riley Road, away from the river; the day-use area on the bank starts a segment of the Deschutes River Trail. No dump station: the park lists nearby ones. --Claude",
+ "summary": "OPRD page + notice + 2022 map + RA (live Jan/Jun 2027) + 2026-10-12 cache + imagery: fees $61 flat -> $39-61 (off-season weekdays $39, weekends $58); hookups 30 A full; sites 23 -> 19 public RV (host sites out), max 56 ft, all back-in; dump false (map says none); flush/showers confirmed. Not waterfront CONFIRMED. Season manual (year-round, B/C loops open in winter) matches. Phone 541-388-6055 confirmed. Pin ~160 m off (minor).",
+ "flags": [
+  "WATERFRONT not waterfront CONFIRMED: the RV (B/C) loops are east of O.B. Riley Road; the tent A loop, the day-use area and the road lie between them and the Deschutes; every RA row 'Near Water - no'.",
+  "PIN (minor, ~160 m): stored 44.1272,-121.3282 sits in an open field beside a separate building and cul-de-sac southeast of the campground; the B/C loop centre is ~44.1280,-121.3300 (imagery + OPRD map). Under the 250 m threshold - optional move.",
+  "SITES: count 23 -> 19 (OPRD's 23 full-hookup sites include 4 host sites). FACILITIES: dump false (the park map says RVers must use nearby dump stations)."
+ ]
+}

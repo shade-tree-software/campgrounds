@@ -1,0 +1,41 @@
+{
+ "id": 10615,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=76 (plain curl 2026-12-09): 'an overnight campground along three miles of shoreline on the Rogue River'; 'Year-round Camping / 92 full-hookup sites (23 pull-through) / 58 electrical sites with water / 13 yurts / 2 group tent camping areas / Flush toilets / Showers CAMPERS ONLY / RV dump station'; 'Dump Station Fee Pilot: There is a $10 fee to use the dump station ... Registered state park camping guests only need to pay once per stay'; 'Open for camping year round'; FAQ 'No, we do not have laundry machines located inside the campground'; 'Call for park info: (541) 582-3128'; office 3792 N River Rd",
+  "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2Fvotr-campgroundmap-2024.030610.pdf (campground map 10/24, read 2026-12-09): F loop (55 electrical sites), B & C loops (49 full-hookup), D & E loops (48 full-hookup), A loop (13 yurts) by the registration booth; the loops lie between the park road/I-5 and the river, with the River's Edge Trail and the Rogue River Greenway trail between the loops and the water",
+  "https://oregonstateparks.reserveamerica.com/camping/valley-of-the-rogue-state-park/r/campsiteDetails.do?siteId=9655&contractCode=OR&parkId=402363&arvdate=01/12/2027&lengthOfStay=1 (site F28, plain curl 2026-12-09): 'Status: Open year round'; calendar 13-26 Jan 2027 $34 resident ($42 non-resident) Monday-Thursday nights, $50 ($63) Friday-Sunday nights; 'Electricity Hookup: 50 / Water Hookup: Y'; 'Driveway Length: 50'",
+  "audit/state_park_fees/or_sites_2026-10-12.json (parkId 402363, read 2026-10-12): STANDARD - FULL 92 (69 Back-In, 23 Pull-Through; B 33, C 14, D 34, E 11) + ADA Standard Full 1 + STANDARD 53 (F loop) + HOST SITE 8 + YURT 13 + group/meeting units; driveways 30-100 ft; every row 'Near Water - no'; or_booking_rates_2026-10-12.jsonl + _saturday: June 2027 STANDARD $53, STANDARD - FULL and ADA $57, the same on a Saturday",
+  "Esri World_Imagery exports 2026-12-09 (900 m and 340 m squares): the loops lie in oak and pine between the park road (beside I-5) and the Rogue; the southernmost pads are ~100 m from the river across the paved Greenway path, a dry open slope and the riverbank trees; the stored pin 42.41134,-123.13037 (OPRD's own map point) is on the park road among the loops"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 34, "nightly_high": 57, "currency": "USD", "surcharges": {"weekend": null, "full_hookup": 4}, "checked": "2027", "note": "Oregon residents: water and electric sites $53 and full hookups $57 a night in June 2027, every night; in January 2027 water and electric sites cost $34 Monday-Thursday nights and $50 Friday-Sunday nights. The dump station costs $10, once per stay for campers."},
+   "source": "ReserveAmerica site F28 (January 2027 calendar), read 2026-12-09; audit/state_park_fees/or_booking_rates_2026-10-12.jsonl + or_booking_rates_saturday_2026-10-12.jsonl (June 2027 quotes, read 2026-10-12); OPRD dump station fee pilot",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=76 ('92 full-hookup sites ... 58 electrical sites with water') and ReserveAmerica site F28 ('Electricity Hookup: 50'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 146, "max_rig_ft": 100, "pull_through": true},
+   "source": "audit/state_park_fees/or_sites_2026-10-12.json (92 STANDARD - FULL + 1 ADA Standard Full + 53 STANDARD public RV sites; 8 host sites and 13 yurts not counted; 23 Pull-Through; longest 100 ft), read 2026-10-12; OPRD '92 full-hookup sites (23 pull-through)'",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true, "laundry": false},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=76 ('Flush toilets / Showers CAMPERS ONLY / RV dump station'; 'No, we do not have laundry machines located inside the campground'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Large state park campground between I-5 and the Rogue River near Gold Hill, in five loops (B-F) with a yurt village; the River's Edge Trail and the Rogue River Greenway run along the river below the loops. --Claude",
+ "summary": "OPRD page + 2024 map + RA (live Jan 2027) + 2026-10-12 cache + imagery: fees $53 flat -> $34-57; hookups 50 A, W/E and full; sites 170 -> 146 public RV (92 full + 1 ADA full + 53 W/E), max 100, 23 pull-throughs; flush/showers/dump confirmed, laundry false. Not waterfront CONFIRMED (~100 m back behind the Greenway path and riverbank trees). Season manual year-round matches. Phone 800-551-6949 -> (541) 582-3128.",
+ "flags": [
+  "PHONE: stored 800-551-6949 is OPRD's statewide info line -> park line (541) 582-3128 (OPRD 'Call for park info').",
+  "WATERFRONT not waterfront CONFIRMED: the 2024 map and imagery put the River's Edge Trail / Rogue River Greenway, an open dry slope and the riverbank trees (~100 m in all) between the nearest pads and the Rogue; every RA row 'Near Water - no'.",
+  "SITES: count 170 -> 146 public RV sites (OPRD's 92 full + 58 W/E = 150 includes host sites; RA lists 53 W/E STANDARD + 92 full + 1 ADA full, plus 8 host sites).",
+  "FEES: nightly_low 53 -> 34 (January 2027 weekday, W/E); off-season Friday-Sunday $50; June 2027 $53/$57. surcharges.weekend 0 cleared."
+ ]
+}
