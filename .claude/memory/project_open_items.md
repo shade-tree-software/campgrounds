@@ -11,7 +11,7 @@ State at end of 2026-12-09 (everything committed, pushed and deployed, PA health
 - **2027-01-01:** if still relevant, set Honeyman SP 10613 `temporarily_closed` (OPRD closes it Jan 1 – Feb 28, 2027 for construction; already in its note).
 
 **AWH owes an answer**
-- Calls AWH may place (remind with number + questions, [[feedback-phone-call-source]]): Caddo River 14664 (870-356-5336 / 870-828-4993: nightly price, 2 adults, water/electric); Corral Creek 10873 (Bly RD 541-353-2427: open? reopening?); D & W Lake (217-356-3732: one-night Friday OK on the July 4th weekend?).
+- Calls AWH may place (remind with number + questions, [[feedback-phone-call-source]]): Corral Creek 10873 (Bly RD 541-353-2427: open? reopening?); D & W Lake (217-356-3732: one-night Friday OK on the July 4th weekend?).
 - Offers not taken up: car app "Tonight" ETA using door-to-door (nearby stops already 0.89 x OSRM); car app "Set home here"; checking other St. Croix County WI parks for RV camping.
 
 **Built but never seen in a browser** (no browser on this box; AWH reports problems): plan share links (guest view), day figures on hover/click on the campground map (hit band in the canvas, `hitBehind`), stops/outings UI, New plan / nights editing, quick waypoint click, Name & dates panel. Car app builds pass CI but are untested on Android Auto ([[project-android-auto-app]]).
