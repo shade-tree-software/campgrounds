@@ -8,6 +8,7 @@ State at end of 2026-12-09 (everything committed, pushed and deployed, PA health
 
 **Paused / dated**
 - **Phase 7 RESUMED 2026-12-09** at OR p3-932 (AWH), via `audit/verify/kit/or/RESUME_OR.md` (11053 John Neal and 11092 John P. Amacher still queued, both Cloudflare-walled; 5 OR leads). See [[project-phase7-verification]].
+- **2027-01-01:** clear 10666 Anthony Lake's `temporarily_closed` (Forest Order 06-16-01-26-03 ends 2026-12-31) unless renewed; clear 10785 Riverford's (Austin Fire order, same end) - re-read both first.
 - **2027-01-01:** if still relevant, set Honeyman SP 10613 `temporarily_closed` (OPRD closes it Jan 1 – Feb 28, 2027 for construction; already in its note).
 
 **AWH owes an answer**
