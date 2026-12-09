@@ -1,0 +1,70 @@
+{
+ "id": 10822,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/spring-creek-campground (plain curl 2026-12-09, page last updated May 22, 2026): alert 'Not maintained in the off-season.'; 'located in an open pine forest near a small meadow. Just a short drive from Interstate 84, this small campground offers 4 campsites which are occassionally used for family reunions or group camping.'; 'Seasons of Use: May'; 'Single Site: $10 per night'; 'Overnight campsites fees are $10/night for single family unit (tent or trailer sites). Self-service pay station on site.'; 'From La Grande travle northwest on Interstate 84 for about 12.5 miles to the Spring Creek Road Exit 248; Travel southwest on the Spring Creek Road which becomes Forest Road 21 for 1.5 miles'; 'Vault toilet(s)'; 'Potable water is not available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10367755 (plain curl 2026-12-09): 'Spring Creek Campground has 4 campsites, each with a picnic table, fire ring and parking area.'; 'Primary use season is May to October.'; rules scanAndPay 'S&P Only'; amenities incl. 'Self Pay Station', 'Vault Toilets'; no facility phone",
+  "https://www.recreation.gov/api/camps/campgrounds/10367755/rates (plain curl 2026-12-09): 'First-come, First-served Season' 2026-05-15..2026-11-01 and 2027-05-21..2027-10-31, WalkInSingle $10",
+  "https://www.recreation.gov/api/camps/campgrounds/10367755/campsites (plain curl 2026-12-09): 4 sites (1-4), STANDARD NONELECTRIC, no attributes, no lengths, no coordinates",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/offices (plain curl 2026-12-09): 'La Grande Ranger District, Address: 3502 Hwy. 30 La Grande, OR 97850, Phone: (541) 962-8500'",
+  "Esri World_Imagery export 2026-12-09 (300 m square): the pin sits in open pine just west of gravel FR 21 with small clearings; no lake or river; site pads not individually visible"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 10,
+    "nightly_high": 10,
+    "currency": "USD",
+    "checked": "2027"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367755/rates (2027 'First-come, First-served Season', WalkInSingle $10) and the FS page ('Single Site: $10 per night'), read 2026-12-09",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always",
+    "note": "First-come only: pay at the self-service station on site or with recreation.gov Scan & Pay; no advance reservations."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367755 (rule scanAndPay 'S&P Only') + /rates ('First-come, First-served Season') and the FS page ('Self-service pay station on site'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 4
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367755 ('4 campsites, each with a picnic table, fire ring and parking area'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/spring-creek-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-15",
+    "closes": "10-31",
+    "note": "recreation.gov's first-come season opens mid to late May (May 15 in 2026, May 21 in 2027) and runs to about October 31; not maintained in the off-season."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367755/rates (seasons 2026-05-15..11-01, 2027-05-21..10-31) and the FS page ('Seasons of Use: May'; 'Not maintained in the off-season.'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Small Wallowa-Whitman NF campground in open pine beside a meadow, 1.5 mi up Spring Creek Road / FR 21 from I-84 exit 248, about 12.5 mi northwest of La Grande; sometimes taken by family reunions or groups. No site lengths are published; the Forest Service calls them tent or trailer sites with a parking area each. --Claude",
+ "summary": "FS page + rec.gov record/rates/catalog + FS offices page + imagery: booking reservable true -> first-come only (rec.gov 'S&P Only', 'First-come, First-served Season'); fees $10 confirmed (2027); 4 sites, vault toilets, no potable water confirmed; season 05-01 -> 05-15..10-31; phone empty -> 541-962-8500 (La Grande RD). Not waterfront kept; fit unstated (caveat kept).",
+ "flags": [
+  "BOOKING reservable true -> false, fcfs always: recreation.gov lists the facility as Scan & Pay only ('S&P Only') with a 'First-come, First-served Season' rate; the FS page names a self-service pay station. Nothing on either page offers an advance reservation.",
+  "PHONE empty -> 541-962-8500 (La Grande Ranger District, Wallowa-Whitman offices page; the campground page itself carries no contact). rec.gov lists no facility phone.",
+  "SEASON 05-01..10-31 -> 05-15..10-31 from rec.gov's first-come season (2026: 05-15..11-01; 2027: 05-21..10-31).",
+  "FIT: no site lengths in the rec.gov catalog (no attributes at all); FS calls them 'tent or trailer sites' with parking areas - keep, note names the gap. Group/family-reunion use noted.",
+  "WATERFRONT not waterfront kept: open pine and a meadow; no named water by the sites (stored evidence mentions only a small creek).",
+  "PIN 45.35674,-118.31157 matches the FS and rec.gov coordinates - no move.",
+  "WEBSITE: both stored links current.",
+  "NOTE: dropped the site count, tables/fire rings, water, hookups, self-pay/reservable and season lines (fields); kept the directions and setting; removed the 'fits a 23-ft rig' assertion, which no page supports."
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": 10708,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/malheur/recreation/starr-campground (plain curl 2026-12-09, page last updated July 1, 2026): status banner 'Site Temporarily Closed' (no reason or reopening date given; the page's other alert, 'Second Flat Fire Closure', is an FSR 41 road closure on the Emigrant Creek district, not this site); 'Starr Campground is located just off of US Highway 395 ... The campground has an upper level that is closer to the highway, yet still set back amongst beautiful ponderosa pines. The lower part of the campground is set further back in the pine trees'; 'Single Site: $6 per night / Additional Vehicle Fee: $3 per vehicle per day'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; 'From the town of John Day, OR., travel south on US Highway 395 approximately 16 miles. The campground will be on the right.'; Latitude 44.261599, Longitude -119.018078; Blue Mountain RD (541) 575-3000",
+  "https://www.fs.usda.gov/r06/malheur/alerts/second-flat-fire-closure (plain curl 2026-12-09): Closure Order 06-04-02-26-21, 'within the Emigrant Creek Ranger District ... FSR 41 will be closed', effective September 24 through December 31, 2026 - not Starr",
+  "https://www.recreation.gov/api/camps/campgrounds/10372659 (found by rec.gov search; plain curl 2026-12-09): 'Starr Campground'; 'Each campsite has a picnic table, fire ring, and parking for camp trailers. Accessible vault toilets'; rules maxStay 14 nights (rolling 30 days), scanAndPay 'S&P Only'; notices '14 Day Stay Limit', 'No cell phone coverage. Verizon cell phone coverage in Seneca, Oregon', 'No trash service; Pack it in/Pack it out'; amenities incl. 'Self Pay Station'; 'please call (541) 575-3000'; no closure notice",
+  "https://www.recreation.gov/api/camps/campgrounds/10372659/rates (plain curl 2026-12-09): 'First-come, First-served Season' 05-01..10-31 for 2025-2028, WalkInStandard $6",
+  "https://www.recreation.gov/api/camps/campgrounds/10372659/campsites (plain curl 2026-12-09): 11 sites (01-11), STANDARD NONELECTRIC, permitted equipment incl. RV, Trailer, Fifth Wheel with no lengths (max_length 0), no coordinates",
+  "RV LIFE (Algolia park index, 2026-12-09): 'Starr', Canyon City OR, national, price_level 1, point 44.262,-119.018",
+  "Esri World_Imagery + USGS 3DEP lidar hillshade 2026-12-09 (900 m square): continuous ponderosa pine; the hillshade shows a campground road leaving US-395 on its northwest side and looping west to the FS/rec.gov point; the stored pin 44.2598,-119.0157 is on the other (southeast) side of the highway on an open flat with a long graded terrace (likely the snow play area rec.gov lists nearby); USGS EPQS at 44.261599,-119.018078 = 1562.0 m"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 6,
+    "nightly_high": 6,
+    "currency": "USD",
+    "checked": "2027",
+    "extra_vehicle": {
+     "amount": 3,
+     "per": "night"
+    }
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10372659/rates (2027 first-come season, $6) and the FS page ('$6/Night for single unit, $3/Night for extra vehicle'), read 2026-12-09",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always",
+    "max_stay_nights": 14,
+    "note": "First-come only: pay at the self-pay station or with recreation.gov Scan & Pay; 14 nights in any 30 days."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10372659 (scanAndPay 'S&P Only'; maxStay 14 nights, rolling 30 days) + /rates ('First-come, First-served Season'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 11
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10372659/campsites (11 sites, 01-11), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "https://www.fs.usda.gov/r06/malheur/recreation/starr-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "10-31"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10372659/rates ('First-come, First-served Season' 05-01..10-31, 2025-2028), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Malheur NF campground in ponderosa pine just off US-395, about 16 mi south of John Day: an upper level nearer the highway and a more secluded lower level further back in the pines; each site has parking for camp trailers. No trash service (pack it out) and no cell coverage - the nearest Verizon signal is in Seneca. Strawberry Mountain Wilderness trailheads lie within a 7-mile drive. The Forest Service page shows 'Site Temporarily Closed' (updated July 2026) with no reason or date: call the Blue Mountain Ranger District before going. --Claude",
+ "summary": "FS page + fire alert + rec.gov record/rates/catalog (10372659, newly found) + RV LIFE + imagery/lidar: FS banner 'Site Temporarily Closed' (July 2026) -> status temporarily_closed (flag); fees $6 + $3 extra vehicle confirmed; first-come, 14 nights added; 11 sites; season 05-01..10-31 added; PIN MOVE 275 m across US-395 to the campground. Not waterfront kept.",
+ "flags": [
+  "STATUS temporarily_closed: FS page banner 'Site Temporarily Closed', page last updated July 1, 2026 - mid-season, so not just the off-season close; no reason or reopening date. rec.gov carries no closure notice and still lists 2027 first-come seasons. Reviewer: confirm with the district (541) 575-3000 before keeping the status into 2027.",
+  "PIN MOVE 275 m: stored 44.2598,-119.0157 is on the southeast side of US-395 (open flat with a graded terrace, likely the Starr snow play area); FS, rec.gov and RV LIFE all put the campground at 44.261599,-119.018078 on the northwest side, where lidar shows the loop road. Target 44.26160,-119.01808, NED (USGS EPQS) 1562.0 m (stored 1571).",
+  "WEBSITE: add https://www.recreation.gov/camping/campgrounds/10372659 (Scan & Pay listing) beside the FS page (current). PHONE 541-575-3000 confirmed.",
+  "SITES: rec.gov catalog 11 sites, RV/Trailer/Fifth Wheel permitted with no lengths. The stored sites.pull_through (from note prose: 'upper loop mostly pull-throughs') is on no page; left to the reviewer - not written either way.",
+  "WATERFRONT not waterfront kept: ridge-side pine forest, no water.",
+  "OVERPASS (OSM) refused: 'Your queries are permanently banned from overpass-api.de' - not retried elsewhere; lidar used instead.",
+  "NOTE: dropped the loop/site count, pull-through and fit lines (fields or unsourced); added pack-out, cell coverage and trailhead lines from rec.gov/FS.",
+  "REVIEWER 2026-12-09: status not written - same unexplained Malheur NF 'Site Temporarily Closed' banner as 10918 Dixie (p3-935), where no status was set; note carries a call line."
+ ]
+}

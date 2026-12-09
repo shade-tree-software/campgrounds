@@ -1,0 +1,94 @@
+{
+ "id": 10793,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/siuslaw/recreation/rock-creek-campground (plain curl 2026-12-09): 'Site Closed' (off-season); 'This small 15-site campground is nestled in a grove of large spruce and Douglas fir trees near a beach on the Oregon Coast. Campsites are situated along Rock Creek'; 'Vault toilets and drinking water are provided. No electric hookups are available.'; 'operated American Land and Leisure under a concession permit'; 'Some campsites are available by first-come, first-serve.'; 'Open early May to early September'; 'Standard campsite: $36 per night / Additional vehicle: $12 per vehicle per night'; 'Interagency Senior and Access passes provide a 50% discount'; Phone (541) 563-8400; only active alert 'Forest-Wide Camping Restrictions'",
+  "https://www.recreation.gov/api/camps/campgrounds/233963 (plain curl 2026-12-09): 'Rock Creek Campground (OR)', phone 541-547-5219; 'single-family sites situated along Rock Creek ... Vault toilets and drinking water are provided. No electric hookups are available.'; 'The beach and a day-use parking area can be accessed within a half-mile from the campground.'; rules maxStay 14, minWeekendStay 2 ('Ignore Holidays'), minHolidayWeekendStay 3, reservationCutOff 4; notices 'This campground has first-come, first-serve sites', 'A fee will be charged for extra vehicles.', 'For facility specific information, please call (801) 226-3564'; amenities incl. 'Creek Access', Drinking Water, Vault Toilets, Self Pay Station",
+  "https://www.recreation.gov/api/camps/campgrounds/233963/rates (plain curl 2026-12-09): Peak Season 2026-05-02..08-31 and 2027-05-09..09-08, STANDARD NONELECTRIC $36",
+  "https://www.recreation.gov/api/camps/campgrounds/233963/campsites (plain curl 2026-12-09): 14 sites (002-015), all STANDARD NONELECTRIC Site-Specific, RV/Trailer/Tent, paved back-ins, full shade; Max Vehicle Length 20 (004), 25 (005, 006, 007), 30 (002, 009, 010, 011, 013), 35 (003), 45 (008, 012, 014, 015); per-site points, centroid 44.18441,-124.11278",
+  "https://www.recreation.gov/api/media/public/asset/233963 (plain curl 2026-12-09): 4 facility photos - two sites under spruce, the entrance sign by US-101 with the ocean beyond, and Rock Creek: a shallow cobble-bedded creek seen from an open grassy bank",
+  "Esri World_Imagery export + USGS 3DEP ImageServer DEM (2 m grid) 2026-12-09, 300 m square: the creek is hidden under alder canopy, but the lidar channel (pixels 1 m+ below the local median) runs from the open gravel bar SW of the loop NE past sites 005-007, 009, 010, 011 and 012 within ~0-15 m of them; site pads 7.8-10.0 m (013/014 ~12-13 m), channel ~6.4-8.5 m - a flat valley floor; USGS EPQS at site 008 9.86 m"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 36,
+    "nightly_high": 36,
+    "currency": "USD",
+    "checked": "2027",
+    "extra_vehicle": {
+     "amount": 12,
+     "per": "night"
+    }
+   },
+   "source": "https://www.fs.usda.gov/r06/siuslaw/recreation/rock-creek-campground ('Standard campsite: $36 per night / Additional vehicle: $12 per vehicle per night') and https://www.recreation.gov/api/camps/campgrounds/233963/rates (2027 Peak $36), read 2026-12-09",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "some_sites",
+    "max_stay_nights": 14,
+    "min_stay": [
+     {"nights": 2, "applies": "weekend"},
+     {"nights": 3, "applies": "holiday"}
+    ],
+    "note": "Reservations on recreation.gov close 4 days before arrival; some sites are kept first-come."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233963 (rules maxStay 14, minWeekendStay 2, minHolidayWeekendStay 3, reservationCutOff 4; notice 'This campground has first-come, first-serve sites') and the FS page ('Some campsites are available by first-come, first-serve.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 14,
+    "max_rig_ft": 45
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233963/campsites (14 sites, Max Vehicle Length 20-45 ft), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0
+   },
+   "source": "https://www.fs.usda.gov/r06/siuslaw/recreation/rock-creek-campground ('No electric hookups are available.') and rec.gov catalog (all STANDARD NONELECTRIC), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": true
+   },
+   "source": "https://www.fs.usda.gov/r06/siuslaw/recreation/rock-creek-campground ('Vault toilets and drinking water are provided.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "note": "Open early May to early September (Forest Service)."
+   },
+   "source": "https://www.fs.usda.gov/r06/siuslaw/recreation/rock-creek-campground ('Open early May to early September'), read 2026-12-09",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {
+    "interagency_senior_access": true
+   },
+   "source": "https://www.fs.usda.gov/r06/siuslaw/recreation/rock-creek-campground ('Interagency Senior and Access passes provide a 50% discount. The discount applies only to the campsite that is physically occupied by the pass holder.'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Concessionaire-run Siuslaw NF campground in spruce and Douglas fir along Rock Creek, about 10 mi south of Yachats just off US-101; the beach and a day-use lot are within half a mile, across the highway. Paved back-in spurs: site 004 takes 20 ft, the rest 25-45 ft. --Claude",
+ "summary": "FS page + rec.gov record/rates/catalog/photos + imagery/3DEP lidar: creekside CONFIRMED (lidar channel within ~0-15 m of sites 005-007 and 009-012, flat valley floor, open-bank creek photo); fees $36 confirmed + $12 extra vehicle; booking rec.gov, some first-come, 14 nights, 2-night weekend / 3-night holiday minimums; sites 15 -> 14, max 25 -> 45 ft; season early May-early Sept; open (FS 'Site Closed' is off-season).",
+ "flags": [
+  "WATERFRONT creekside CONFIRMED (no change). Rock Creek is a small cobble creek (well under 30 m) under alder canopy, invisible on imagery at the sites, but the 3DEP lidar shows its channel running NE through the loop within ~0-15 m of sites 005, 006, 007, 009, 010, 011 and 012 (pads 7.8-10.0 m, channel ~6.4-8.5 m on a flat valley floor - an easy walk down); rec.gov lists 'Creek Access' and a facility photo shows the creek from an open grassy bank; FS and rec.gov both say the campsites are 'situated along Rock Creek'. COASTAL: the beach is within half a mile but across US-101 - no coastal value (highway between).",
+  "STATUS: open. The FS 'Site Closed' banner is the off-season (FS 'Open early May to early September'); the only active alert is the forest-wide camping restrictions.",
+  "FIT: site 004 is capped at 20 ft; the other 13 take 25-45 ft, so a 23-ft rig fits. Stored max 25 ft ('RVs to ~25 ft recommended (best for vans/small rigs)', note prose) has no source - replaced with the catalog's 45.",
+  "SITES: FS says '15-site'; the rec.gov catalog lists 14 (002-015) - catalog written.",
+  "PHONE: stored 541-563-8400 is the Central Coast Ranger District office (the number the FS page shows) - kept. rec.gov facility phone 541-547-5219; concessionaire (American Land & Leisure) line 801-226-3564.",
+  "ELEVATION: stored 78 m; NED (EPQS) at site 008 is 9.86 m and the loop sits at ~8-10 m (the 78 is the coarse DEM's coastal-hill average). Pin 44.18430,-124.11310 is ~28 m from the site centroid - no move.",
+  "SEASON: rec.gov peak 2027-05-09..09-08 is a rate period; the FS statement is written as a note only (no exact dates).",
+  "WEBSITE: both stored links current (FS page + rec.gov 233963).",
+  "NOTE: dropped counts, hookups, facilities, the unsourced '~25 ft recommended' line and 'Reservable online' (fields); added the site-length spread and that the beach is across US-101."
+ ]
+}
