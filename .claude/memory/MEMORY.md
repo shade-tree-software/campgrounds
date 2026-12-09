@@ -167,3 +167,4 @@
 - [Open items](project_open_items.md) — end of 2026-12-09: phase 7 resumed at OR p3-932, Honeyman closes 2027-01-01, calls/asks AWH owes, UI never seen in a browser
 - [EKKO vs OSRM times](reference_ekko_vs_osrm_times.md) — MEASURED 2026-12-08: wheel 0.89 x OSRM; door-to-door day = 0.17 h + 1.14 x OSRM (stops incl.); demo /match max ~10 pts
 - [Google review counts via allcampsandparks](reference_google_review_counts.md) — headless Google hides counts; allcampsandparks.com says "N/5 based on M Google reviews" (match the phone)
+- [Overpass bans the dev box](reference_overpass_ban_dev_box.md) — 2026-12-09: overpass-api.de permanently bans this machine; app's nearby-places fails locally, PA unchecked; never contact them
