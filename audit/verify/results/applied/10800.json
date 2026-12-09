@@ -1,0 +1,69 @@
+{
+ "id": 10800,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10060948 (plain curl 2026-12-09): 'Cavitt Creek Campground is built on three terraced levels ... Ten campsites, day use area with tables and grill, drinking water, vault restrooms, stairway to swimming area. Maximum 34-foot vehicle length'; 'most sites and swimming area sit under a canopy of fir, maple, and cedar trees for a shaded area on the creek'; notices 'Reservations must be made 5 days prior to arrival.', 'No First-Come-First-Serve currrently at this site', '10 campsites on three terraced levels. Four campsites are waterfront', 'There are no hook-ups available at campsites'; overview 'Reservations must be made 1 day prior to arrival.'; facility_rules reservationCutOff 1; facility_phone 541-440-4930; facility point 43.20004,-123.02167",
+  "https://www.recreation.gov/api/camps/campgrounds/10060948/rates (plain curl 2026-12-09): Peak 2026-05-15..11-15 and 2027-05-21..11-13, PeakStandard $14",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10060948 (plain curl 2026-12-09): 10 sites 001-010, all STANDARD NONELECTRIC, all reservable, Max Vehicle Length 34 on every site (driveways 42-75 ft; 010 pull-through); 'Riverfront' tag on 001, 002, 003; site centroid 43.20141,-123.02276",
+  "https://www.blm.gov/visit/cavitt-creek-falls-recreation-site (plain curl 2026-12-09): same Facilities/Overview text; 'Fees $14 per night'; 'Make your reservation today at recreation.gov'; Roseburg District Office 541-440-4930; directions via Little River Road, New Bridge Road / Cavitt Creek Road; 'Elevation 1050'",
+  "Esri World_Imagery 2026-12-09 (400 m frame with the rec.gov site points): loops on terraces under fir/maple canopy west of Cavitt Creek; the creek channel (~10-15 m wide where visible) runs past the east side of sites 001-003, ~15-25 m from them; the stored pin 43.19970,-123.02450 sits on Cavitt Creek Road SW of the campground, ~237 m from the site centroid",
+  "USGS EPQS (1/3 arc-second) 2026-12-09: site 002 315.0 m, creek channel 20 m east 314.2 m; site centroid 320.1 m",
+  "https://en.wikipedia.org/wiki/Cavitt_Creek_Bridge (API extract 2026-12-09): the covered bridge carries Cavitt Creek Road over the Little River; 'Tudor portal arches allow room for log trucks'"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "never",
+    "note": "No first-come sites. Recreation.gov's notices say reservations must be made 5 days before arrival, its overview says 1 day."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10060948 ('No First-Come-First-Serve currrently at this site'; 'Reservations must be made 5 days prior to arrival.' vs 'Reservations must be made 1 day prior to arrival.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 14,
+    "nightly_high": 14,
+    "currency": "USD",
+    "checked": "2026"
+   },
+   "source": "https://www.blm.gov/visit/cavitt-creek-falls-recreation-site ('$14 per night') + rec.gov /rates (PeakStandard $14, 2026 and 2027), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 10,
+    "max_rig_ft": 34
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10060948 (10 sites, Max Vehicle Length 34) + BLM page ('Ten campsites'; 'Maximum 34-foot vehicle length'), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10060948 ('There are no hook-ups available at campsites'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": true
+   },
+   "source": "https://www.blm.gov/visit/cavitt-creek-falls-recreation-site ('drinking water, vault restrooms'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "BLM Roseburg District site on Cavitt Creek just above its mouth on the Little River, built on three terraced levels under fir, maple and cedar; a stairway drops to the swimming hole below a six-foot waterfall, and four sites sit on the creek. BLM directions come in by Little River Road and New Bridge Road; the Cavitt Creek covered bridge on Cavitt Creek Road has Tudor portal arches built to pass log trucks. --Claude",
+ "summary": "BLM page + rec.gov 10060948 (record, rates, catalog) + Esri + EPQS: creekside confirmed (001-003 Riverfront-tagged, 'Four campsites are waterfront', creek ~10-15 m wide 15-25 m from them); $14 confirmed; 10 sites, 34 ft; no hookups (now manual); water + vault toilets; reservation-only (fcfs never) with conflicting 1-/5-day cutoffs in booking.note; pin on the road ~237 m SW of the loops; note cleaned.",
+ "flags": [
+  "WATERFRONT creekside confirmed (no --AWH), checked hard: rec.gov notice 'Four campsites are waterfront' and 'Riverfront' tags on 001, 002, 003 (all 34-ft sites); on Esri the Cavitt Creek channel (~10-15 m wide, well under 30 m - creekside, not riverfront) runs along the east side of the Lower loop ~15-25 m from sites 001-003 under canopy; EPQS 10 m DEM puts site 002 at 315.0 m and the channel 20 m east at 314.2 m - an easy walk down. The stored evidence ('sites 1-3 on the east loop adjacent to Cavitt Creek') agrees. Proposed evidence: 'rec.gov 10060948 site points + Esri + EPQS 2026-12-09: sites 001-003 (34 ft, Riverfront tags; four waterfront per BLM) 15-25 m from Cavitt Creek (~10-15 m wide), site 002 ~1 m above the channel -> creekside --Claude'.",
+  "PIN MOVE ~237 m (just under the 250 m line, but the stored point 43.19970,-123.02450 is on Cavitt Creek Road outside the campground): rec.gov site centroid 43.20141,-123.02276, NED/3DEP (EPQS) 320.1 m (stored elevation_meters 363; BLM says 1050 ft = 320 m).",
+  "BOOKING conflict on rec.gov: notice 'Reservations must be made 5 days prior to arrival' vs overview 'Reservations must be made 1 day prior to arrival' (facility rule reservationCutOff 1). Written into booking.note; reserve_until left unset.",
+  "SEASON not stated by BLM; rec.gov sells 2026-05-15..11-15 and 2027-05-21..11-13 (a rate season, not written as the campground season).",
+  "PHONE 541-440-4930 (Roseburg District Office) and both WEBSITES confirmed. Status open (no alert). Access: the note's covered-bridge line kept and sourced to Wikipedia; BLM's own directions route by New Bridge Road."
+ ]
+}

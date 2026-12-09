@@ -1,0 +1,72 @@
+{
+ "id": 10950,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/umpqua/recreation/clearwater-falls-campground (plain curl 2026-12-09): banner 'Site Open'; 'With nine campsites available, enjoy the sounds of the Clearwater River as it meanders through the old growth Douglas fir forest. There are no garbage services'; alert 'Forest-operated Developed Recreation Sites are No Longer Accepting Cash or Check'; 'Maximum length of stay anywhere on the Forest is 14 days.'; 'First-come, first-serve, pay envelopes and fee tubes or boxes are located on site: Single site: $10 per night / Additional vehicle fee: $5 per vehicle per night'; North Umpqua Ranger Station 541-496-3532; Latitude 43.248611 / Longitude -122.2296; directions: lower campground by the short entry road off OR-138, 'For access into the four upper sites, continue to travel east on OR-138 to Forest Road 4785 and turn right, then make an immediate right and drive approximately 1.5 miles'; 'Max vehicle length 25 feet.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; no season statement",
+  "https://www.recreation.gov/api/camps/campgrounds/10377502 (plain curl 2026-12-09): 'Vault toilet Nine tent/trailer sites ... Maximum trailer length: 25 feet'; 'At lower Clearwater Falls Campground, you can stay at one of five campsites and enjoy the waterfall as it drifts downward 30 feet ... Or you can hike the trail to the upper portion of the campground, where you will find four secluded and serene campsites that sit along the Clearwater River.'; notice 'Electric or water hook ups are not available. Drinking water is not available', 'There is no cell phone coverage'; facility rule scanAndPay 'S&P Only'; 'For facility specific information, please call (541) 496-3532.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10377502/rates (plain curl 2026-12-09): Walk In 2026-04-03..12-31, 2027 and 2028 full years: WalkInStandard $10, extra vehicle $5",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10377502 (plain curl 2026-12-09): 9 sites, all Not Reservable (Scan & Pay); lower 01-05 (Proximity to Water N/A; RV and Trailer listed on 04 and 05 only, 01-03 car/tent equipment); upper 06-09 'Riverfront', Max Vehicle Length 25 on 06, 07, 09 (06 lists Trailer; 07-09 list van/pickup camper/pop-up, no RV/Trailer)",
+  "Esri World_Imagery 2026-12-09 (560 m frame with the site points): unbroken old-growth canopy over both groups; the lower sites ~300 m from the upper four, which sit off the FR 4785 spur; stored pin 43.24787,-122.23394 lies ~264 m west of the lower sites",
+  "USGS EPQS (1/3 arc-second DEM) 2026-12-09, W line from site 06 at 43.24898: 1289.1 m at 06, 1283.8 m 30 m west (the low line - the Clearwater channel), 1287.3 m at 60 m, 1295.7 m at 90 m; lower-loop centroid 43.24829,-122.23074 = 1298.7 m"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always",
+    "max_stay_nights": 14,
+    "note": "First-come only; pay on site with recreation.gov Scan & Pay (the forest no longer accepts cash or check)."
+   },
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/clearwater-falls-campground ('First-come, first-serve'; 'Maximum length of stay anywhere on the Forest is 14 days.'; alert 'No Longer Accepting Cash or Check') + rec.gov 10377502 (scanAndPay 'S&P Only'; all sites Not Reservable), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 10,
+    "nightly_high": 10,
+    "currency": "USD",
+    "checked": "2026",
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 5,
+     "per": "night"
+    }
+   },
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/clearwater-falls-campground ('Single site: $10 per night / Additional vehicle fee: $5 per vehicle per night') + rec.gov /rates ($10 / $5, 2026-2028), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 9,
+    "max_rig_ft": 25
+   },
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/clearwater-falls-campground ('nine campsites'; 'Max vehicle length 25 feet.') + rec.gov ('Maximum trailer length: 25 feet'), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377502 ('Electric or water hook ups are not available.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/clearwater-falls-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Umpqua NF (Diamond Lake RD) campground in old-growth Douglas fir on the Clearwater River off OR 138 (Rogue-Umpqua Scenic Byway): five lower sites by 30-ft Clearwater Falls, reached from the highway, and four upper sites along the river, reached by Forest Road 4785 (about 1.5 miles). No garbage service and no cell coverage. --Claude",
+ "summary": "FS page + rec.gov 10377502 (record, rates, catalog) + Esri + DEM: $10 + $5 extra vehicle, first-come (Scan & Pay), 14 nights, 9 sites, 25 ft, no hookups, vault toilet, no water - all confirmed (manual); CREEKSIDE LEAD for upper sites 06-09 (agency: 'sit along the Clearwater River', Riverfront tags, DEM channel ~30 m); pin move ~264 m; season unsourced; note cleaned.",
+ "flags": [
+  "WATERFRONT LEAD (upgrade to creekside, no --AWH; stored not waterfront, canopy-default): rec.gov says the upper four sites 'sit along the Clearwater River' and tags 06, 07, 08, 09 'Riverfront'; the 10 m DEM puts the channel low line ~30 m west of site 06, ~5 m down (~17%, a walkable slope for creekside). The Clearwater here is a small stream, far under 30 m (creekside, not riverfront). Imagery is fully canopy-blind, so the site-to-water ground can't be seen - per default-down, the value stays not waterfront unless the reviewer accepts the agency text + tags + DEM. Fit caveat: of 06-09 only 06 lists Trailer on rec.gov (07 and 09 post 25 ft but list only van/pickup-camper/pop-up equipment; 08 no length); the agency's own text is 'Nine tent/trailer sites', 25 ft max. Proposed evidence if upgraded: 'rec.gov 10377502 + FS + DEM 2026-12-09: upper sites 06-09 'sit along the Clearwater River' (Riverfront tags); channel ~30 m from site 06, ~5 m down, small stream -> creekside (canopy-blind) --Claude'. The lower five (01-05) are tagged N/A.",
+  "PIN MOVE ~264 m: stored 43.24787,-122.23394 sits west of the campground; the lower loop (main entrance off OR-138, sites 01-05) centroid is 43.24829,-122.23074, NED/3DEP (EPQS) 1298.7 m (stored elevation_meters 1292). The upper four sites (centroid ~43.24928,-122.22715) are ~310 m east on their own FR 4785 access - same agency campground under 1 km, not a split.",
+  "SEASON: stored year_round false (note prose, 'June-Oct' in the old note) has no current source - the FS page gives no season and shows 'Site Open' in December; rec.gov lists Walk In rates for every month 2026-04-03 to 2028-12-31. Left as stored; call the North Umpqua Ranger Station (541-496-3532) to confirm snow-season access (1,290 m elevation).",
+  "FIT: 25-ft agency maximum passes a 23-ft rig; rec.gov equipment lists RV only on lower sites 04 and 05 and Trailer on 04, 05, 06 - not a ban (agency says tent/trailer sites), but few sites are typed for RVs. rec.gov's 'hike the trail to the upper portion' contradicts the FS's drive-in directions via FR 4785; both noted.",
+  "PHONE 541-496-3532 (North Umpqua Ranger Station) and both WEBSITES confirmed. Status open (no closure alert)."
+ ]
+}

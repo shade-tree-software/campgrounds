@@ -1,0 +1,13 @@
+# OR p3-951 notes
+- 10800 done: creekside confirmed, pin ~237 m (on road) -> 43.20141,-123.02276 (320.1 m), cutoff conflict 1 vs 5 days.
+- 10928 done: riverfront confirmed at Chimney Rock (~32-38 m channel); split candidates 8 others; max_rig 32 cleared; site count conflict 16 vs 8.
+- 10956 done: horse sites interleaved in loop 1 (Wildcat keep?), pond 3 ac; 44 sites; 32 ft.
+- 13611 done: riverfront lead sites 28-38; 38 sites; phone 971-204-4602; Amilia booking.
+- 13189 done: lakeview confirmed via DEM shoreline at forest edge; 8/15 RV sites fit.
+- 10950 done: creekside lead 06-09; pin move 264 m -> 43.24829,-122.23074 (1298.7 m).
+- 10820 Coalmine Hill: free FCFS, 6 sites, horse camping in shared lot (flag, lean keep), 5 sites on snow-park lot edge (flag); not waterfront; phone confirmed.
+- 10965 Cold Water Cove: temporarily_closed ("Closed for 2026 season. Opening again in summer of 2027."); lakeview confirmed; pin in lake -> 44.36288,-121.98860 (934.7 m); phone empty -> 541-967-3917 (Linn County Parks operates).
+- 10733 Contorta Flat: lakefront -> lakeview lead (RV sites ~50 m+ from forest/beach edge; only tent 001-004 nearer); fees $24-26 rec.gov vs FS $21-23; pin move ~420 m -> 43.46184,-121.99956 (1481.3 m, stored 1493).
+- 10801 Coolwater: closed 2025 season + 2026 summer season, no reopening -> drop candidate (closure ruling); status temporarily_closed; FCFS; 24-ft aggregator length cleared.
+- 10716 Corral Springs: free FCFS, 5 sites, 50 ft, year-round with reduced services 10/16-05/14; phone empty -> (541) 365-7001; no closure alert; creek through camp, canopy-blind -> stays down.
+- apply.py dry run: 11 results ready, 11 note rewrites, no !!.
