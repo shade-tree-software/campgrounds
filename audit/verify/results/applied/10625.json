@@ -1,0 +1,67 @@
+{
+ "id": 10625,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=155 (plain curl 2026-12-09): 'On the west shore is the campground, located just minutes from downtown Lincoln City and a short walk to the beach.'; 'D River State Recreation Site is just a 10 minute walk away, over a boardwalk through the wetland and across Hwy 101.'; 'While none of the campsites have a lake view, a wide trail leads to a fishing dock. Boat moorage docks are adjacent to the campground, but the campground does not have a boat launch'; Campground info '28 full-hookup sites with cable TV / Five electrical sites with water (four with cable TV) / 54 tent sites with water nearby / 10 yurts ... / Hiker/biker camp / Flush toilets / Hot showers LIMITED AVAILIBILITY / ... 12 reservable boat moorage slips (no launch ramp in campground)'; alert 'Devil's Lake State Recreation Area campground will close for the winter season Dec. 1, 2026. A portion of the campground will reopen May 1, 2027 weather depending.'; FAQ 'closed seasonally from December 1 through May 1 due to winter flooding ... many of these winter closures extend through June'; 'only a select few tents sites ... can accommodate trailers, which must be under 14 feet'; 'strict limit of two vehicles per site ... designated extra vehicle parking spaces available for $10 per night'; 'Call for park info: 541 994-2002'",
+  "https://oregonstateparks.reserveamerica.com/camping/devils-lake-state-recreation-area/r/campsiteDetails.do?siteId=15227&contractCode=OR&parkId=402130&arvdate=05/04/2027&lengthOfStay=1 (site A31, STANDARD, plain curl 2026-12-09): May 2027 $61 resident / $76 non-resident every night shown; 'Reservation Fees $10.00'; 'Electricity Hookup: 50'",
+  "audit/state_park_fees/or_sites_2026-10-12.json (parkId 402130, read 2026-10-12): STANDARD - FULL 25 + ADA Standard Full 1 (driveways 30-55 ft, all Back-In) + STANDARD (water/electric) 5 (A02, A30, A31, A32, C23; 34-42 ft) + TENT SITE 53 + ADA TENT 1 + HOST SITE 2 + YURT 10 + MOORING 11; every RV site 'Near Water - no'; or_booking_rates_2026-10-12.jsonl + _saturday (June 2027): full hookup $64, water/electric $60 (C23)-$61 (A31), tent $34, same on Saturday; full-hookup rows 'Electricity Hookup 50 ... Sewer Hookup Y'",
+  "Esri World_Imagery export 2026-12-09 (400 m square at the pin 44.97052,-124.01304): the pin is on the campground loops east of US-101; Devils Lake lies ~250 m+ southeast beyond a wetland and forest"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 60,
+    "nightly_high": 64,
+    "surcharges": {
+     "full_hookup": 4
+    },
+    "checked": "2027",
+    "note": "Oregon residents: water and electric sites $60-61 a night and full hookups $64 in May-June 2027, the same on Saturdays; tent sites $34. From October to April, weekday nights cost less than weekends. Extra vehicles park in a separate lot for $10 a night."
+   },
+   "source": "ReserveAmerica site A31 (May 2027, $61), read 2026-12-09; audit/state_park_fees/or_booking_rates_2026-10-12.jsonl + or_booking_rates_saturday_2026-10-12.jsonl (June 2027: C23 $60, A31 $61, full $64), read 2026-10-12; OPRD park page (extra vehicle $10), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "audit/state_park_fees/or_booking_rates_2026-10-12.jsonl (STANDARD - FULL 'Electricity Hookup 50, Water Hookup Y, Sewer Hookup Y'), RA site A31 'Electricity Hookup: 50' read 2026-12-09, OPRD '28 full-hookup sites'",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 85,
+    "max_rig_ft": 55,
+    "pull_through": false
+   },
+   "source": "audit/state_park_fees/or_sites_2026-10-12.json (26 full-hookup + 5 water/electric RV sites, driveways 30-55 ft, all Back-In, plus 54 tent sites; 2 host sites, 10 yurts and 11 moorings not counted), read 2026-10-12; OPRD '28 full-hookup / Five electrical / 54 tent' (its 28 includes the two host sites), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "flush_toilets": true,
+    "showers": true
+   },
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=155 ('Flush toilets / Hot showers LIMITED AVAILIBILITY'), read 2026-12-09",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true
+   },
+   "source": "ReserveAmerica parkId 402130 sells sites (A31 May 2027), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "State park campground in the middle of Lincoln City on the west shore of Devils Lake, just east of US-101. No campsite is on or sees the lake: a trail leads to a fishing dock, and boat moorage slips adjoin the campground (no launch ramp; boats launch at East Devil's Lake State Park). The beach at D River is a 10-minute walk over a wetland boardwalk and across US-101. The park sits on a peat bog and winter flooding can keep parts closed into June. Extra-vehicle parking is scarce. --Claude",
+ "summary": "OPRD page + alerts + RA live (May 2027) + 2026-10-12 cache + imagery: fees high 61 -> 64 (full hookups), low 60 kept, weekend 0 cleared; 50 A full hookups; 85 sites (31 RV + 54 tent), max 55, all back-in; flush/showers; season 05-01..11-30 CONFIRMED (closes Dec 1 2026, reopens May 1 2027). Not waterfront CONFIRMED (OPRD: 'none of the campsites have a lake view'). Pin on loops. Phone 800-551-6949 -> 541-994-2002.",
+ "flags": [
+  "PHONE: stored 800-551-6949 is OPRD's statewide info line -> park line 541-994-2002 (OPRD 'Call for park info: 541 994-2002').",
+  "WATERFRONT not waterfront CONFIRMED: OPRD 'While none of the campsites have a lake view'; RA tags every RV site 'Near Water - no'; imagery puts the lake ~250 m+ beyond wetland and forest. D River beach is ~10 minutes' walk but across US-101 - not coastal inland.",
+  "NOTE CORRECTION: old note's 'boat launch on the lake' is wrong ('the campground does not have a boat launch'); 'Reservable online' and the site-type list are fields/policy row.",
+  "FEES: the stored nightly_high 61 was the water/electric top; full hookups are $64 - high 64 (full_hookup surcharge 4 over the $60 base kept). surcharges.weekend 0 cleared (OPRD's October-April weekday discount makes weekends dearer then). October 2027 is outside the 6-month window, so no shoulder figure was read.",
+  "SEASON CONFIRMED (manual, unchanged): alert 'will close for the winter season Dec. 1, 2026. A portion of the campground will reopen May 1, 2027 weather depending.'"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": 10911,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/249989 (read 2026-12-09): 'Edson Creek Campground provides 27 campsites and 5 group sites ... Campground includes picnic tables, fire rings, and accessible toilets'; 'open meadow style camping ... near a beautiful meandering creek that flows into the Sixes River'; 'A day use area and boat ramp are located across the road'; notices 'The campground is open from Memorial Day to September 30th, each year.', 'Half of the main campground is first-come, first-served, the other half is reservable.', 'There are no electrical, water or sewer hook-ups. Water is Potable and avalible by the Kiosk'; maxConsecutiveStay 14; facility_phone 541-756-0100",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A249989 (read 2026-12-09): sites 01-27 (13-15 TENT ONLY), reservable 04, 05, 08, 09, 20, 21, 22, 25, 26, 27, the rest first-come; RV/Trailer/Fifth Wheel max length 24 ft on 01-12, 23, 24 and 26 (0 = unlisted elsewhere); Driveway Length 20 ft on 02-12 and 16-18, 35 ft on 01, 50 on 23, 39 on 24, 75 on 19; $16, $32 on 19; group sites A-E $40, A tagged 'Riverfront'",
+  "https://www.blm.gov/visit/edson-creek-campground (plain curl 2026-12-09; descriptions 'uploaded May 2026'): 'Edson Creek Main is a first come, first serve.'; 'Edson Creek runs behind and alongside the campground meadow'; 'Gravel bar and creek flowing behind Edson Creek Campground.'; 'A gravel road runs through the western portion of the campground, which includes 27 individual campsites. Campsites 1-18 are in an open meadow; campsites 20-27, on the other side of the road, are on flatter, less uneven terrain. Each campsite has room for parking on the grass'; 'The site has 4 double vault toilets'; 'Potable water is available at Edson Main campground'; Fees '$16.00 Single Campsite / $32.00 Double Campsite / $40.00 Group Campsite / $8.00 Additional Vehicle'; 'Cell phone coverage is poor'; Coos Bay District Office 541-756-0100",
+  "Esri World_Imagery export 2026-12-09 (360 m square at 42.8158,-124.4093) with the rec.gov site points: the open meadow with the gravel loop and RVs parked on grass lies in a forested valley; the site points run along the meadow's tree-lined east and south edges; Edson Creek is hidden under the riparian canopy east and south of the meadow; the Sixes River is ~250 m west"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 16, "nightly_high": 32, "currency": "USD", "extra_vehicle": {"amount": 8, "per": "night"}, "checked": "2026", "note": "Single sites $16; double site $32."},
+   "source": "https://www.blm.gov/visit/edson-creek-campground ('$16.00 Single Campsite / $32.00 Double Campsite / ... $8.00 Additional Vehicle') and the rec.gov catalog prices, read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/249989 (notice 'There are no electrical, water or sewer hook-ups'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 27, "max_rig_ft": 24, "pull_through": false},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A249989 (27 individual sites; RV/trailer max length 24 ft where listed) and https://www.blm.gov/visit/edson-creek-campground ('Each campsite has room for parking on the grass'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.blm.gov/visit/edson-creek-campground ('4 double vault toilets'; 'Potable water is available at Edson Main campground'), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": null, "closes": "09-30", "note": "Open from Memorial Day to September 30 each year."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/249989 (notice 'The campground is open from Memorial Day to September 30th, each year.'), read 2026-12-09; the stored 05-25 opening was note prose (Memorial Day moves)",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14, "note": "Sites 04, 05, 08, 09 and 20-22 and 25-27 book on recreation.gov; the rest of the main campground is first-come. Pay on site by Scan & Pay. The BLM page calls the main campground first-come."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/249989 ('Half of the main campground is first-come, first-served, the other half is reservable'; maxConsecutiveStay 14) and the catalog's reservable flags, read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "BLM campground in an open meadow on Sixes River Road, about 4 miles east of US-101 between Bandon and Port Orford; Edson Creek runs behind the meadow under alders and myrtlewood, and a day-use area with a boat ramp on the Sixes River is across the road. Sites are grass parking spots in the meadow; the recreation.gov catalog lists RVs and trailers to 24 ft, so a 23-ft rig is close to the limit: call the Coos Bay District to confirm. Poison oak is common; cell coverage is poor. --Claude",
+ "summary": "rec.gov record/catalog + BLM page + imagery: $16-32 + $8 extra vehicle confirmed; no hookups; 27 sites, max 24 ft (rec.gov), grass parking; vault toilets + potable water; season Memorial Day-09-30 (opens cleared, closes kept); reservable some_sites (10 of 27) on rec.gov - BLM page says main is FCFS (flag). FIT caveat (24 ft listed, driveways 20 ft on most). Not waterfront kept (creek under canopy).",
+ "flags": [
+  "FIT (criteria flag, keep with caveat - not a rule (d) drop): rec.gov lists RV/Trailer/Fifth Wheel max length 24 ft on sites 01-12, 23, 24 and 26 and nothing on the rest; Driveway Length is 20 ft on 02-12 and 16-18, but 35 ft on 01, 50 on 23, 39 on 24 and 75 on 19. BLM: 'Each campsite has room for parking on the grass' in an open meadow. A 23-ft rig fits under the 24-ft listing at 01, 23 and 24 (first-come) and the meadow parking is not a hard spur; of the reservable sites, 04/05/08/09 list 24 ft max but 20-ft driveways. Caveat and call line written into the note.",
+  "BOOKING: rec.gov 'Half of the main campground is first-come, first-served, the other half is reservable' (10 sites flagged reservable in the catalog) vs the BLM page 'Edson Creek Main is a first come, first serve.' - rec.gov written (some_sites).",
+  "WATERFRONT not waterfront KEPT: BLM 'Edson Creek runs behind and alongside the campground meadow' with a gravel bar, but the creek is hidden under continuous riparian canopy on imagery and no site carries a water tag (only group site A is 'Riverfront'); the Sixes River is ~250 m west across the road. Lead (not raised): the east-edge sites (07-12, 20-22) may be within ~50 m of the creek - unconfirmable under canopy. Not coastal (4 miles inland).",
+  "SEASON: the rec.gov notice gives Memorial Day to September 30 - closes 09-30 kept; the stored fixed 05-25 opening cleared (Memorial Day moves: May 31 in 2027).",
+  "PHONE 541-756-0100 (Coos Bay District) confirmed. PIN 42.81570,-124.41050 is at the west end of the meadow loop ~40 m from the rec.gov point 42.8152,-124.41093 (fine)."
+ ]
+}

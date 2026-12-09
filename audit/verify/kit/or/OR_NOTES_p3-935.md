@@ -1,0 +1,12 @@
+# p3-935 notes
+- 11072 DONE: city portal prairiecityor.gov, no rate/season; 2018 capture 20 FHU 30A, 35 ft, FCFS; river ~60 m N behind trees; county owns park.
+- 11068 DONE: fair.malheurco.org, FCFS self-pay, 3-night, closed winter, 5-30, phone 541-889-3431
+- 10625 DONE
+- 10763 DONE lakeview kept
+- 10918 DONE (FS 'Temporarily Closed' banner flagged)
+- 10802 DONE riverfront kept (close)
+- 10860 DONE lakeview kept, $32
+- 11142 DONE $49 narrow pass; Google hidden
+- 11084 DONE (county page Cloudflare; CampLife read)
+- 10911 DONE fit caveat 24 ft
+- 11141 DONE
