@@ -1,0 +1,43 @@
+{
+ "id": 10703,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233198 (read 2026-12-09): 'a handful of standard sites for both tent and RV camping, and one tent-only site ... Vault toilets and drinking water are provided, but electrical hookups are not available'; 'Many sites at this campground have views of to Metolius River'; 'nestled on the banks of the scenic Metolius River'; notice 'One RV with tow vehicle per single site ... Most sites can accommodate 1 extra vehicle ... charged a per night fee'; 14-day Forest limit; facility_phone 541-323-1746",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A233198 (read 2026-12-09): 14 sites - 13 STANDARD NONELECTRIC (RV max 30-40 ft; 008, 009, 015 Pull-Through; 014 and 015 not reservable) + 1 TENT ONLY (005); 'Proximity to Water: Riverfront' on 010, 011, 013, 014 and 'Lakefront' on 012 (the river)",
+  "https://www.recreation.gov/api/camps/campgrounds/233198/rates (read 2026-12-09): 2026 Peak 05-22..10-17 STANDARD $32; Walk In 2026-01-01..05-21 and 10-18..12-31 $27; 2027 Peak 05-21..09-25 $32, Walk In before and after $27",
+  "https://www.fs.usda.gov/r06/deschutes/recreation/camp-sherman-campground (plain curl 2026-12-09, updated February 5, 2026): 'Site Open'; 'Seasons of Use Year-round'; 'Maximum site spur length is 40 feet.'; water 'turned on in the month of May ... turned off no later than September 30'; 'Single Campsite Rate: $27/night / Premium Campsite Rate: $29/night / One vehicle included with reservation - Each Additional Vehicle: $10.00'; 'Vault toilet(s)'; 'Potable water is available at this site.'; Sisters Ranger District (541) 549-7700",
+  "Esri World_Imagery exports 2026-12-09 (300 m and 200 m squares) with the rec.gov site points: sites in open ponderosa with a bare needle floor on the east bank of the Metolius, which here runs in two channels around a grassy island; the east channel beside the sites is ~11-16 m wide. 3DEP getSamples profiles 2026-12-09: from site 012 (895.8 m) WNW the ground falls gently to the water surface (~892.8 m) at ~35 m; from site 011 (895.0 m) due west to the water (~892.7 m) at ~40 m (2.3 m over 40 m)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 27, "nightly_high": 32, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "checked": "2026", "note": "$32 a night in the reservable summer season, $27 first-come the rest of the year. The Forest Service page shows $27 single, $29 premium."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233198/rates (2026 Peak $32, Walk In $27) and the FS page ('Each Additional Vehicle: $10.00'), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233198 ('electrical hookups are not available'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 14, "max_rig_ft": 40, "pull_through": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A233198 (13 standard + 1 tent-only; RV to 40 ft at 004/006/007; 008/009/015 pull-through) and the FS page ('Maximum site spur length is 40 feet'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/camp-sherman-campground ('Vault toilet(s)'; 'Potable water is available at this site'; water on May to September 30) and rec.gov, read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Forest Service campground in open ponderosa pine on the east bank of the Metolius River, the first campground north of the hamlet of Camp Sherman; the river-side sites sit a short walk from the water. Drinking water runs from May to September 30. --Claude",
+ "summary": "rec.gov record/catalog/rates + FS page + imagery + 3DEP: fees $27 -> $27-32 (rec.gov Peak $32, off-season walk-in $27; FS $27/$29), extra vehicle $10; 14 sites (13 RV to 40 ft, 1 tent), pull-throughs; vault, water confirmed. WATERFRONT riverview -> creekside RECOMMENDED (sites 011/012 ~35-40 m over open ponderosa, channel ~11-16 m). Booking/season manual left (some_sites suggested). Pin fine.",
+ "flags": [
+  "WATERFRONT riverview -> creekside RECOMMENDED (upgrade, named sites): the Metolius at the campground runs in two channels around an island; the east channel beside the sites is ~11-16 m wide on Esri imagery, so creekside by size (under ~30 m), not riverfront. 3DEP: reservable RV site 012 (44.462254,-121.640194, RV 30 ft, tagged 'Lakefront' on rec.gov) is ~35 m from the water over a gentle 3 m fall; RV site 011 (44.462672,-121.639856, RV 30 ft, tagged 'Riverfront') ~40 m over 2.3 m. The ground is open ponderosa with a bare needle floor and scattered trunks, no road or day-use between - an easy walk to the bank. Both sell by the night on recreation.gov. Rec.gov also tags 010, 013 and 014 Riverfront (014 first-come); 013 is ~90 m back. The old evidence ('sites sit ~40-50m off the narrow river bank') read the same geometry but predates the creekside rule. Replacement evidence: 'rec.gov 233198 sites 011/012 (RV, reservable, tagged Riverfront/Lakefront) ~35-40 m from the Metolius east channel (~11-16 m wide) over open ponderosa; 3DEP 2-3 m fall (2026-12-09) --Claude'.",
+  "BOOKING (manual group, not overwritten): rec.gov makes 014 and 015 non-reservable and sells the whole campground first-come outside the late-May to mid-October peak (Walk In seasons); suggest fcfs some_sites and a booking.note to that effect. The stored booking.season {closes: '10-17'} matches rec.gov's 2026 last peak night.",
+  "FEES: rec.gov peak $32 vs FS page $27 single / $29 premium - rec.gov written as the high, $27 (rec.gov walk-in and FS single) as the low.",
+  "SITES: count 15 -> 14 (rec.gov catalog), max_rig_ft 40 confirmed, pull_through true.",
+  "PHONE 541-549-7700 (Sisters RD) confirmed on the FS page; rec.gov lists the concessionaire's 541-323-1746.",
+  "DISCOUNTS: stored military true is from the Good Sam directory (derived) - not stated by FS or rec.gov; left."
+ ]
+}

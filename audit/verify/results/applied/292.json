@@ -1,0 +1,36 @@
+{
+ "id": 292,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=134 (plain curl 2026-12-09): 'located on a sand spit between Netarts Bay and the ocean'; 'Cape Lookout State Park Day-use Area and both the campground and hiker/biker camp closed on August 3, 2026 for park improvements funded by ... GO Bonds. Annual winter closures still in effect. This project will upgrade the water and electrical utilities in C and D loop, repave the campsites and roads in D Loop, reinforce the dynamic reventment (foredune) that protects the campground from the ocean ...'; 'We expect work to occur through spring 2027.'; 'Year-round Camping ... 38 full-hookup sites / 170 tent sites with water nearby / One electrical site with water / 13 yurts (6 pet-friendly) / Six deluxe cabins (3 pet-friendly) / Group tent camping area / Hiker/biker camp / Flush toilets and hot showers (campers only) / Firewood for sale (C Loop) / RV dump station'; 'The beach at Cape Lookout is protected by a 50' wide cobble-sized stone revetment. The revetment helps prevent erosion and stabilizes the man-made dune that protects the campground. Visitors who wish to access the beach must walk through the revetment.'; 'Campsites do not have ocean views.'; 'Call for park info: 503-842-4981 or 503-842-3182 x221'",
+  "https://oregonstateparks.reserveamerica.com/camping/cape-lookout-state-park/r/campsiteDetails.do?siteId=3960&contractCode=OR&parkId=402146&arvdate=06/02/2027&lengthOfStay=1 (site C45, plain curl 2026-12-09): 'Status: Open year round'; $62 resident / $78 non-resident every night of the June 2027 fortnight; 'Full Hookup: 30'",
+  "https://oregonstateparks.reserveamerica.com/camping/cape-lookout-state-park/r/campsiteDetails.do?siteId=15408&contractCode=OR&parkId=402146&arvdate=05/04/2027&lengthOfStay=1 (site A39, Type STANDARD, plain curl 2026-12-09): $59 resident / $73 non-resident every night 4-17 May 2027, every night shown 'X' (not available - the construction closure)",
+  "audit/state_park_fees/or_sites_2026-10-12.json (parkId 402146, read 2026-10-12): A39 STANDARD (40-ft driveway); C loop 15 STANDARD - FULL + 2 ADA Standard Full, D loop 15 STANDARD - FULL (driveways 37-60 ft, all Back-In); 6 HOST SITE (A38, C58-C61, D17); 169 TENT SITE in A-D; 13 YURT; 6 CABIN DELUXE; 2 GROUP TENT ONLY; or_booking_rates_2026-10-12.jsonl: June 2027 TENT SITE $34, STANDARD (A39, 'Electricity Hookup: 30', 'Water Hookup: Y') $59, STANDARD - FULL $62",
+  "Esri World_Imagery export 2026-12-09 (800 m square at the pin 45.3660,-123.9687): the pin is on the herringbone RV spurs at the north end of the campground; the loops sit directly behind a narrow vegetated foredune/revetment strip (~20-40 m) above a ~150 m wide open ocean beach; Netarts Bay's salt marsh lies to the east"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {"electric": 30, "water": true, "sewer": true},
+   "source": "ReserveAmerica site C45 ('Full Hookup: 30'), or_booking_rates_2026-10-12.jsonl (A39 'Electricity Hookup: 30', 'Water Hookup: Y') and OPRD '38 full-hookup sites ... One electrical site with water', read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 209, "max_rig_ft": 60, "pull_through": false, "note": "38 full-hookup sites (six are host sites) and one water/electric site; the other 170 are tent sites. Also 13 yurts, 6 cabins and a group tent area."},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=134 (38 full-hookup, 170 tent, 1 electrical) and audit/state_park_fees/or_sites_2026-10-12.json (all RV sites Back-In, driveways 37-60 ft; host sites A38, C58-C61, D17), read 2026-12-09 / 2026-10-12",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "showers": true, "dump": true},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=134 ('Flush toilets and hot showers (campers only) ... RV dump station'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "summary": "OPRD page + RA (live 2027 calendars) + 2026-10-12 cache + imagery: hookups added (30 A full hookup / 1 water-electric); 209 sites (38 FHU incl. 6 host, 1 E/W, 170 tent) + yurts/cabins, back-in to 60 ft; flush/showers/dump. Fees $59-62 confirmed (May/June 2027). Status (closed Aug 3, 2026 for GO Bond work through spring 2027) and season match the manual values. --AWH coastal shore left: consistent with the rules. Phone empty -> 503-842-4981.",
+ "flags": [
+  "WATERFRONT coastal shore (--AWH, never changed) - CONSISTENT: OPRD 'Campsites do not have ocean views', but the campground sits on the Netarts sand spit directly behind 'the man-made dune that protects the campground' (a 50-ft cobble revetment / dynamic foredune ~20-40 m wide on imagery) above a ~150 m open beach - inside its own dune system, which meets coastal shore. Small disagreement with the --AWH note wording only: OPRD says beach access is through the revetment ('Visitors who wish to access the beach must walk through the revetment'), not blocked. Note left as is.",
+  "PHONE (empty -> new): '' -> 503-842-4981 (OPRD 'Call for park info: 503-842-4981 or 503-842-3182 x221').",
+  "STATUS (manual, matches): OPRD alert 'closed on August 3, 2026 ... We expect work to occur through spring 2027'; RA marks every May 2027 night not available. 'Annual winter closures still in effect' fits the manual season note ('Some loops close in winter').",
+  "FEES (unchanged, confirmed): RA June 2027 full hookup $62, water/electric (A39) $59 and May 2027 $59; tent sites $34 are tent-only. Off-season weekday rates could not be read (the campground is closed through spring 2027).",
+  "INCLUSION EVIDENCE: stored text cites 'ReserveAmerica parkId 402440' - the park's RA id is 402146 (the stored website link is right). Replacement: 'stateparks.oregon.gov Cape Lookout SP + ReserveAmerica parkId 402146: 38 full-hookup + 1 water/electric RV sites, 170 tent sites, yurts and cabins on the Netarts sand spit, reservable -> real drive-in RV campground.'"
+ ]
+}
