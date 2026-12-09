@@ -2012,3 +2012,8 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10841 Thielsen View (p3-942, lakeview kept): site B10 the lakefront lead (B05-B10, C19/20 25-50 m back under canopy to the waterline).
 - 11080 Whistler's Bend (p3-942, riverview kept): the county's 'Lower Loop (Riverside)' runs along the North Umpqua behind a 20-60 m open margin (~43.3115-43.3125, -123.2185 to -123.2165) - riverfront lead; the pin sits in the meadow between the loops.
 - 11052 Waterloo (p3-942, not waterfront kept): Loop B north row ~44.48874,-122.81434 - South Santiam lead.
+- 10874 Cottonwood Recreation Area (p3-943, lakeview kept): one pad at 42.28149,-120.64308 ~15-20 m from the vegetated high-water edge - lakefront lead.
+- 11008 Chief Miwaleta (p3-943, not waterfront kept): county says it 'provides water views' (Galesville Reservoir), no site named - lakeview lead.
+- 11061 Feyrer Park (p3-943, not waterfront kept): county's schematic map draws all 20 sites in one row along a creek on the west side, under canopy - creekside lead.
+- 11079 Douglas County Fairgrounds RV Park (p3-943, not waterfront kept): camping.com lists 'River' as an amenity; loop ~140 m from the South Umpqua across a paved lot - contrary claim, leave down.
+- 10938 Natural Bridge (p3-943, riverfront->riverview): sites 11 and 16 named on aggregators as riverside - riverfront lead if an official map turns up.
