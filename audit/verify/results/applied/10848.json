@@ -1,0 +1,53 @@
+{
+ "id": 10848,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/coverdale-campground (plain curl 2026-12-09; 'Last updated June 3, 2026'): 'Current Conditions Not maintained in the off-season.'; 'This small rustic campground with 7 sites offers both tent and trailer sites near the river in an open ponderosa pine and fir setting.'; 'Seasons of Use | June - September'; 'Single Site: $10 per night | Overnight campsites fees are $10/night for single family unit (tent or trailer sites). Self-service pay station on site.'; 'Wallowa Mountains Office ... Phone: (541) 426-5546'; 'Latitude: 45.108174 | Longitude: -116.923874'; 'Restrooms | Vault toilet(s)'; 'Potable water is not available at this site.'; forest alerts bar lists only the Anthony Fire Area Closure and McCully Fire Closure (neither in the Imnaha drainage)",
+  "https://www.recreation.gov/api/camps/campgrounds/10364877 (plain curl 2026-12-09): 'The campground has 7 campsites'; 'Drinking water is located at the Indian Crossing and Ollokot Campgrounds seasonally. Primary use season is from June to September.'; rule scanAndPay 'S&P Only'; amenities Vault Toilets, Non-Potable Water, River Access, Self Pay Station; no notices",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10364877 (plain curl 2026-12-09): 7 sites (1-7), all STANDARD NONELECTRIC, all non-reservable, no lengths, no per-site coordinates",
+  "https://www.recreation.gov/api/camps/campgrounds/10364877/rates (plain curl 2026-12-09): 'First-come, First-served Season' WalkInSingle $10 for 2025, 2026 (05-28..10-12), 2027 and 2028",
+  "Esri World_Imagery exports 2026-12-09 (400 m and 220 m squares around 45.1078,-116.9235): the Imnaha along the south edge is an ~18-22 m channel (creek-sized); the campground loop sits in open ponderosa with scattered trees; a gravel pad at ~45.10722,-116.92394 is ~20 m from the channel with a broken shrub fringe on the bank; the loop road runs parallel to the river ~15-40 m back; stored pin 45.10720,-116.92280 is inside the loop, ~140 m SE of the FS point (which sits on FR 3960)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always", "note": "First-come only: pay at the self-service fee station or by recreation.gov Scan & Pay."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364877 (rule scanAndPay 'S&P Only'; every site non-reservable in the catalog) and the FS page ('Self-service pay station on site.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2027"},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364877/rates (WalkInSingle $10, 2026 and 2027) and the FS page ('Single Site: $10 per night'), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "06-01", "closes": "09-30", "note": "The Forest Service gives June to September and does not maintain the campground off-season."},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/coverdale-campground ('Seasons of Use | June - September'; 'Not maintained in the off-season.') and https://www.recreation.gov/api/camps/campgrounds/10364877 ('Primary use season is from June to September.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 7},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364877 ('The campground has 7 campsites') and the FS page ('7 sites'), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10364877 (all 7 STANDARD NONELECTRIC) and the FS page ('Potable water is not available at this site.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/coverdale-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Wallowa-Whitman NF campground in the Hells Canyon NRA on the Wild and Scenic Imnaha River, about 4 mi up gravel FR 3960 from the Hells Canyon Scenic Byway (FR 39), in open ponderosa pine and fir. Drinking water is at Indian Crossing and Ollokot campgrounds in season. No agency page gives a site length; call the Wallowa Mountains Office to confirm a 23-ft rig fits. --Claude",
+ "summary": "FS page + rec.gov record/catalog/rates + imagery: rec.gov is Scan & Pay only -> booking reservable true -> false, fcfs always, platform none; $10 (2026-27) confirmed; season June-Sept added; 7 sites, no hookups, vault toilets, no potable water; WATERFRONT riverfront -> creekside RECOMMENDED (Imnaha ~18-22 m here); phone '' -> (541) 426-5546; no closure.",
+ "flags": [
+  "WATERFRONT riverfront -> creekside RECOMMENDED (no --AWH; reversible). By SIZE the Imnaha at the campground is an ~18-22 m channel on Esri imagery - under the ~30 m line, so riverfront is wrong whatever the river is called. A gravel pad at ~45.10722,-116.92394 sits ~20 m from the channel over open ground with scattered ponderosa and a broken shrub fringe on the bank (an easy walk down), and rec.gov lists 'River Access' and 'tent and trailer sites near the river'. The doubt: rec.gov's catalog has no per-site coordinates and no site map was found, so the pad cannot be tied to a site number; if the reviewer requires a named site, the value goes to riverview (the river is in plain sight ~15-40 m from the loop road).",
+  "BOOKING: stored reservable true (from note prose) is wrong - rec.gov rule 'S&P Only' and every catalog site non-reservable: first-come, Scan & Pay or the on-site pay station. The rec.gov link in website is the Scan & Pay listing - keep it.",
+  "FIT (keep, caveat in note): no agency length; the old note's 'a few sites fit small RVs' has no current source; FS calls them 'tent or trailer sites'. FR 3960 is 4 mi of gravel; no agency rig warning found.",
+  "PHONE: '' -> (541) 426-5546 (Wallowa Mountains Office, Joseph - FS page). WEBSITES both current and belong to Coverdale.",
+  "STATUS: no closure; the forest alerts (Anthony Fire Area, McCully Fire) are elsewhere on the forest.",
+  "PIN 45.10720,-116.92280 is inside the loop (~140 m from the FS point on FR 3960) - no move."
+ ]
+}

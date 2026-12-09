@@ -1,0 +1,55 @@
+{
+ "id": 10760,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/willamette/recreation/hoover-campground (plain curl 2026-12-09; 'Last updated October 13, 2026'): 'Site Closed | Closed for the 2026 season. Opening again in the spring of 2027.'; 'Hoover Campground and the the adjacent Hoover Group Site sit among Douglas fir and maple trees and large ferns at an elevation of 1,600 feet on the shores of the sparkling Detroit Lake.'; 'Flush toilets are available at the campground and the group campground has a vault toilet. Access roads are made from compacted rock and dirt.'; 'In the day use area, there is about 1,000 ft. of shoreline.'; 'Seasons of Use | April - September'; '14 day stay limit.'; 'Single Site: $28 per night | Double Site: $56 per night | Additional Vehicle Fee: $9 per vehicle per night | Day Use: | $9 per vehicle per day'; 'Detroit Ranger Station ... Phone: (503) 854-3366'; 'Potable water is available at this site.'; 'Horse/Pack animals are not allowed at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/233693 (plain curl 2026-12-09): 'The campground area offers 35 campsites, 25 single and 10 double sites, that can accommodate trailers up to 30 feet in length. The campsites are laid out in two main loops with sites #1-21 in one and sites #22-35 in the other.'; 'This campground has reservable and FCFS campsites.' (Remote Offline Kiosk for first-come payment); notices 'Trailers longer than 30 ft not recommended for this campground.', 'Limit one vehicle per single site; an $10 per vehicle per night fee will be charged for additional vehicles'; rules minWeekendStay 2, maxStay 14 (Rolling 60 Days), reservationCutOff 3; address 'Managed by Linn County Parks and Recreation'; 'For facility specific information, please call (541) 967-3917.'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A233693 (plain curl 2026-12-09): 34 single/double sites (01-20 West, 22-35 East; 21 absent) + the group site, all STANDARD NONELECTRIC; 06 tent-only (20 ft) and 33 car/tent only; 'Proximity to Water: Lakefront' on 06-11 and 13-15, 'Riverfront' on 17",
+  "https://www.recreation.gov/api/camps/campgrounds/233693/rates (plain curl 2026-12-09): Peak 2026-04-24..09-26 and 2027-04-23..09-29: single $28, double $56, group $260",
+  "Esri World_Imagery export 2026-12-09 (460 m square, rec.gov site points plotted) + USGS EPQS 3DEP 1 m lidar: the lake was drawn down in the frame (bare lakebed and a grass flat NE of the West loop); site 07 482.2 m; 24 m N of it 481.3 m; 49 m N 477.8 m; the grass flat 477.4 m and the bare zone 478.3 m - so the full-pool edge (Detroit Lake full pool 1,569 ft / 478 m, https://en.wikipedia.org/wiki/Detroit_Lake as cited in the applied 10827 result; the USACE nwp.usace.army.mil Detroit page answered 403 to plain curl 2026-12-09) lies ~40-50 m north of the West loop's lakeside sites, under continuous Douglas-fir canopy; recreation.gov site photos of 07 (forest, no water in frame) and 13 (open sightline down over brush to the lake basin and far slopes, water not clearly visible)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "min_stay": [{"nights": 2, "applies": "weekend"}], "max_stay_nights": 14, "note": "Reservations close 3 days before arrival; first-come sites are paid at the on-site kiosk. One vehicle per single site. No more than 14 nights in 60 days."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233693 ('This campground has reservable and FCFS campsites.'; rules minWeekendStay 2, maxStay 14 Rolling 60 Days, reservationCutOff 3; notice 'Limit one vehicle per single site'), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 28, "currency": "USD", "checked": "2027", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "note": "Double sites $56. The Forest Service page gives the extra-vehicle fee as $9."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233693/rates (Peak 2026 and 2027: single $28, double $56) and its notice ('an $10 per vehicle per night fee will be charged for additional vehicles'); FS page 'Additional Vehicle Fee: $9', read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "04-01", "closes": "09-30", "note": "The Forest Service gives April to September; the 2027 recreation.gov season runs April 23 to September 29."},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/hoover-campground ('Seasons of Use | April - September'; 'Closed for the 2026 season. Opening again in the spring of 2027.') and https://www.recreation.gov/api/camps/campgrounds/233693/rates (Peak Season 2027-04-23..2027-09-29), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 35, "max_rig_ft": 30},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233693 ('35 campsites, 25 single and 10 double sites, that can accommodate trailers up to 30 feet in length'; notice 'Trailers longer than 30 ft not recommended for this campground.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A233693 (every site STANDARD NONELECTRIC; 'Water Hookup: No'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/hoover-campground ('Flush toilets are available at the campground'; 'Potable water is available at this site.') and https://www.recreation.gov/api/camps/campgrounds/233693 ('2 double-flush toilets and 1 single vault toilet'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Willamette NF campground run by Linn County Parks, on the east arm of Detroit Lake about 3 mi east of Detroit off Hwy 22 (Blowout Road, FR 10), in Douglas fir, maple and ferns; two loops (sites 1-21 and 22-35). A boat ramp, docks, a fishing pier and lakeside viewing platforms are in the adjoining day-use area. Detroit Lake is drawn down hard after summer, leaving a wide bare lakebed below the sites. --Claude",
+ "summary": "FS page + rec.gov record/catalog/rates + lidar + imagery: $28 (double $56) 2026-27 confirmed, extra vehicle $10 (rec.gov; FS $9); booking fcfs some_sites, 2-night weekend minimum, 14 in 60; season Apr-Sep added (closed for 2026, reopens spring 2027 - seasonal, no status); 35 sites, 30-ft trailer limit confirmed; no hookups; flush+vault toilets, water; WATERFRONT not waterfront KEPT (full-pool edge ~40-50 m under canopy), lakeview LEAD; phone kept.",
+ "flags": [
+  "WATERFRONT not waterfront KEPT (no --AWH), LAKEVIEW LEAD. rec.gov tags sites 06-11 and 13-15 'Lakefront' (06 is tent-only 20 ft; 07 and 09 list RV/Trailer 40-45 ft, the rest list RV with no length). On 3DEP lidar the full-pool contour (~478 m; Detroit full pool 1,569 ft) lies ~40-50 m north of site 07 (482.2 m; 481.3 m at 24 m, 477.8 m at 49 m) under continuous Douglas-fir canopy - not an open apron, so no on-water value. rec.gov's photo of RV site 13 (44.71438,-122.12527) looks out over brush to the lake basin and far slopes, but water is not clearly in frame (photo 2022-08-24); site 07's photo shows only forest. If the reviewer reads site 13's photo as a filtered lake view, lakeview for sites 09-15 is the most it can earn. The stored evidence ('oregonsbestcamping ... canopy-blind') is aggregator-based; replacement: 'rec.gov site points + 3DEP + Esri 2026-12-09: West-loop sites 06-15 (rec.gov Lakefront tags) sit 4 m above and ~40-50 m back from the 478 m full-pool contour under continuous Douglas-fir canopy; the shore frontage is the separate day-use area -> not waterfront (lakeview lead on site 13 photo)'.",
+  "BOOKING: rec.gov prose says 'reservable and FCFS campsites' while the catalog marks every site reservable - written some_sites from the prose; reviewer may prefer leaving fcfs unset.",
+  "FEES: extra vehicle rec.gov $10 vs FS page $9 - rec.gov written, FS figure in fees.note.",
+  "FIT: 'Trailers longer than 30 ft not recommended' - a 23-ft rig passes; road is 'compacted rock and dirt'. Site 33 is car/tent only, 06 tent-only.",
+  "SEASON/STATUS: FS banner 'Closed for the 2026 season. Opening again in the spring of 2027.' is the ordinary seasonal close - no status written.",
+  "OWNERSHIP federal kept: rec.gov 'Managed by Linn County Parks and Recreation' (concession booked on recreation.gov; precedent 10827). PHONE (503) 854-3366 (Detroit Ranger Station, FS page) kept; the facility-specific line is (541) 967-3917 (Linn County, rec.gov) if the reviewer prefers the operator.",
+  "PIN 44.71186,-122.12318 sits on the access road south of the loops, ~230-245 m from the RV-site centroid (~44.7138,-122.1247) - just under the 250 m line; optional move to the FS point 44.7133,-122.1240 (between the loops).",
+  "WEBSITES: FS page and rec.gov 233693 both current and belong to Hoover."
+ ]
+}

@@ -2017,3 +2017,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 11061 Feyrer Park (p3-943, not waterfront kept): county's schematic map draws all 20 sites in one row along a creek on the west side, under canopy - creekside lead.
 - 11079 Douglas County Fairgrounds RV Park (p3-943, not waterfront kept): camping.com lists 'River' as an amenity; loop ~140 m from the South Umpqua across a paved lot - contrary claim, leave down.
 - 10938 Natural Bridge (p3-943, riverfront->riverview): sites 11 and 16 named on aggregators as riverside - riverfront lead if an official map turns up.
+- 10969 South Shore, Suttle Lake (p3-945, lakeview kept): RV site 007 (44.41886,-121.74115, 25 ft) ~8-15 m from the water over open ground, 010 (44.41851,-121.74163, 30 ft) ~15-20 m under scattered pines - two sites, lakefront lead.
+- 10760 Hoover, Detroit Lake (p3-945, not waterfront kept): site 07 ~40-50 m from the 478 m full-pool contour under canopy; site 13 photo may show the basin - lakeview lead.
+- 11022 Sturdivant Park (p3-945, riverview kept): gravel loop's west leg ~25-30 m from the 45-65 m Coquille behind a thin shrub fringe, no marked sites - riverfront lead.
