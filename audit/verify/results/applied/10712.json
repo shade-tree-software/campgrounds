@@ -1,0 +1,66 @@
+{
+ "id": 10712,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.blm.gov/visit/fan-creek-recreation-site (plain curl 2026-12-09): 'Camping season is generally May-September ... During months with reduced sunlight, potable water may be turned off ... Reserve a site at one of our four campgrounds on recreation.gov or pay when you arrive for non-reserved campsites using the Recreation.gov Mobile App. You must download before you reach the site since there is no cell reception in the drainage.'; 'Fan Creek is one of the Bureau of Land Management's middle campgrounds within the Nestucca River Recreation Area. The campground sits along the Nestucca River National Back Country Byway and newly designated Nestucca Wild and Scenic River'; 'A small campground offering 11 campsites and a group shelter'; 'Each campsite contains a picnic table, fire ring, and paved parking area. Within the campground are two vault toilets and a centralized well providing potable drinking water ... an accessible trail to access a fishing/viewing platform.'; photo caption 'River view at campsite 2 in Fan Creek Campground'; Northwest Oregon District 503-375-5646; Geographic Coordinates 45.29121, -123.49398; Fees 'Campsite fee of $15 per night includes one vehicle per site. Extra camping vehicle fee of $5 each is collected at the site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/262766 (plain curl 2026-12-09): same description; notices incl. 'A fee of $5 for extra vehicles will be collected at the facility', 'No ATVs or ORVs allowed within the recreation site.', 'Pack-it in, pack-it out.'; rules maxConsecutiveStay 13 consecutive nights, maxStay 13 nights 'Rolling 30 Days', scanAndPay 1; amenities 'Drinking Water (peak season)', 'Paved Parking', 'Vault Toilets'; facility_phone 503-375-5646",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A262766 (plain curl 2026-12-09): 10 STANDARD NONELECTRIC drive-in paved sites. Reservable: 05 (15 ft, Riverfront), 06 (30 ft, Riverfront), 07 (25 ft), 08 (30 ft). Non-reservable (Scan & Pay): 01 (50 ft, driveway 58, Riverfront), 02 (50 ft, driveway 58, Riverfront), 03 (25 ft), 04 (15 ft), 09 (20 ft), 10 (20 ft). Water Hookup No on all",
+  "Esri World_Imagery export (plain curl 2026-12-09), 220 m and 600 m frames at 45.2910,-123.4935 with the rec.gov site points: continuous alder/conifer canopy - the Nestucca channel is not visible at the sites; the loop clearing and the entrance lot (the stored pin) are"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "url": "https://www.recreation.gov/camping/campgrounds/262766",
+    "fcfs": "some_sites",
+    "max_stay_nights": 13
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A262766 (sites 05-08 reservable, 01-04/09/10 Scan & Pay) + rules maxConsecutiveStay 13 + BLM page ('Reserve a site ... on recreation.gov or pay when you arrive for non-reserved campsites'), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 15,
+    "nightly_high": 15,
+    "extra_vehicle": {"included": 1, "amount": 5, "per": "night"}
+   },
+   "source": "https://www.blm.gov/visit/fan-creek-recreation-site ('Campsite fee of $15 per night includes one vehicle per site. Extra camping vehicle fee of $5 each is collected at the site.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 10,
+    "max_rig_ft": 50
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A262766 (10 sites; Max Vehicle Length 50 on 01 and 02); BLM says '11 campsites and a group shelter', read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": true
+   },
+   "source": "https://www.blm.gov/visit/fan-creek-recreation-site ('two vault toilets and a centralized well providing potable drinking water'; 'potable water may be turned off' in low-light months), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "09-30",
+    "note": "The BLM says camping season is 'generally May-September'."
+   },
+   "source": "https://www.blm.gov/visit/fan-creek-recreation-site ('Camping season is generally May-September'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "BLM Nestucca River Recreation Area campground (the middle of its four) along the Nestucca River National Back Country Byway and the Wild and Scenic Nestucca, in the Coast Range; paved site parking, a group shelter and an accessible trail to a fishing/viewing platform. Well water may be off in the dark months - bring your own. No cell service in the drainage: download the Recreation.gov app before arriving to pay for a walk-up site. Pack it in, pack it out. Only sites 01 and 02 (both walk-up) and the reservable 06 and 08 post 30 ft or more; most others are 15-25 ft. --Claude",
+ "summary": "BLM page + rec.gov record/catalog: $15 (+$5 extra vehicle), 4 of 10 sites reservable on rec.gov, the rest Scan & Pay, 13-night limit, vault toilets, seasonal well water, season generally May-September confirmed/added (manual); count 11 -> 10 (catalog), max_rig_ft 50 (sites 01/02); riverview kept with a creekside lead (rec.gov Riverfront tags 01/02/05/06 under canopy); phone empty -> 503-375-5646.",
+ "flags": [
+  "WATERFRONT riverview KEPT (no --AWH) with a LEAD: rec.gov tags 01, 02, 05 and 06 'Riverfront' and the BLM captions a photo 'River view at campsite 2'; the site points are under continuous canopy and the channel can't be seen or measured on Esri imagery. The upper Nestucca here is likely under ~30 m wide (creekside by size if on-water). Tags alone don't earn a value - a reviewer with the rec.gov site photos for 01/02/06 (rig-fitting, 30-50 ft) could earn creekside; otherwise riverview stays. Site 05 is 15 ft (EKKO doesn't fit) and earns nothing.",
+  "SITES: BLM '11 campsites and a group shelter' vs rec.gov catalog 10 sites - wrote 10 (catalog). Fit: 23-ft-capable sites are 01, 02 (50 ft, first-come), 03 and 07 (25 ft), 06 and 08 (30 ft, reservable); 04/05 are 15 ft and 09/10 20 ft.",
+  "NEARBY OHV: rec.gov/BLM name the Nestucca OHV Area (Whipup Flat, Elk Flat, Grassy Flat) on the byway, but 'No ATVs or ORVs allowed within the recreation site' - general campground, no OHV flag.",
+  "PHONE empty -> 503-375-5646 (BLM Northwest Oregon District, on the BLM page and rec.gov). WEBSITES confirmed. PIN 45.29133,-123.49412 = the entrance lot ~65 m NW of the site centroid (45.2910,-123.4934) - under 250 m, no move. STATUS open (no closure notice; no fire history named)."
+ ]
+}

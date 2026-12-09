@@ -1,0 +1,61 @@
+{
+ "id": 10947,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/eagle-forks-campground (plain curl 2026-12-09; last updated January 6, 2026): Current Conditions 'Not maintained in the off-season.'; 'located below Little Eagle Creek and Wild and Scenic Eagle Creek. Visitors to the campground often return each summer to enjoy the shady campsites along the creek. With easy accessibility, this campground can fill-up ... There are 7 tent/trailer sites, one of which is accessible. Drinking water may be seasonally available.'; Seasons of Use 'May - September'; 'Single Site: $15 per night' / 'Single unit campsites = $15.00/night; A fee station is available at the campground.'; Whitman Ranger District (541) 523-6391; Latitude 44.89106485 / Longitude -117.2606431; '... Forest road 7735 for about 7.75miles ... The road is mostly single-lane gravel.'; Restrooms 'Vault toilet(s)'; Water 'Potable water is not available at this site.' (contradicts the description); no vehicle length",
+  "https://www.recreation.gov/api/camps/campgrounds/10367613 (plain curl 2026-12-09): 'Eagle Fork Campground has 7 sites, each with a picnic table, fire ring and parking space.'; 'shady campsites along the creek ... 7 tent/trailer sites ... Drinking water is seasonally available ... Primary Use Season is May to September.'; facility_rules scanAndPay 'S&P Only'; amenities incl. 'Drinking Water (peak season)', 'River Access', 'Self Pay Station', 'Vault Toilets'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367613 (plain curl 2026-12-09): 7 sites, all ScanAndPay STANDARD NONELECTRIC, non-reservable; no coordinates, lengths or equipment",
+  "Esri World_Imagery export (plain curl 2026-12-09), 300 m and 700 m frames at 44.8911,-117.2606: Eagle Creek a 15-20 m channel bending around the camp spur on its west and south sides, 40-100 m from the open spur; the sites themselves are under continuous conifer canopy"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367613 (scanAndPay 'S&P Only'; every site non-reservable) + FS page ('A fee station is available at the campground'), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 15,
+    "nightly_high": 15
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/eagle-forks-campground ('Single unit campsites = $15.00/night'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 7
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/eagle-forks-campground + rec.gov 10367613 ('7 tent/trailer sites'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367613 ('Drinking water is seasonally available'; amenities 'Drinking Water (peak season)', 'Vault Toilets') + FS page ('Vault toilet(s)'; description 'Drinking water may be seasonally available'), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "09-30",
+    "note": "The Forest Service gives 'May - September'; not maintained in the off-season."
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/eagle-forks-campground ('Seasons of Use May - September'; 'Not maintained in the off-season.') + rec.gov ('Primary Use Season is May to September'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Small Wallowa-Whitman NF (Whitman RD) campground with shady sites along Wild & Scenic Eagle Creek, just below the Little Eagle Creek confluence, about 7.75 miles up mostly single-lane gravel FR 7735 from New Bridge (near Richland). Eagle Forks Trailhead (Martin Bridge Trail) nearby; can fill on holiday weekends. Drinking water is seasonal. No vehicle length is published: call the Whitman Ranger District to confirm fit. --Claude",
+ "summary": "FS page + rec.gov record/catalog + imagery: $15, first-come (Scan & Pay), 7 tent/trailer sites, vault toilet, seasonal drinking water confirmed (manual); season May-September added; creekside kept (Eagle Creek 15-20 m wide, 'campsites along the creek'); phone, websites and pin confirmed.",
+ "flags": [
+  "WATERFRONT creekside KEPT (no --AWH): Eagle Creek measures 15-20 m wide on imagery (creekside by width, not riverfront). The sites are under continuous canopy, so imagery can only veto: the open camp spur is 40-100 m from the channel, and both the FS page and rec.gov say 'shady campsites along the creek' (rec.gov amenity 'River Access'). Nothing vetoes the stored value; no site map or per-site points exist to name sites.",
+  "WATER CONFLICT: the FS page's amenity block says 'Potable water is not available at this site' while its own description ('Drinking water may be seasonally available') and rec.gov ('Drinking water is seasonally available'; 'Drinking Water (peak season)') say seasonal water - wrote potable_water true on rec.gov (the authority); the note says it is seasonal.",
+  "ACCESS: 'The road is mostly single-lane gravel' and 'With easy accessibility' - no rig restriction or 4WD wording -> keep. No length published (catalog has none) - call line added.",
+  "PIN = the FS point (44.89106,-117.26064), on the camp spur - fine. PHONE (541) 523-6391 and both WEBSITES confirmed. STATUS open (no alert)."
+ ]
+}

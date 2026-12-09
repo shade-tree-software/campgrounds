@@ -2030,3 +2030,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10685 Cougar Crossing (p3-952, riverview->lakeview): full-pool contour 16-22 m from rigs near 44.0576,-122.2199 over an open bar; rec.gov tags 02/03/04/06/10 - lakefront lead once sites can be placed.
 - 14890 Cougar Lane Lodge & RV (p3-952, not waterfront kept): operator '1500 feet of River Frontage'; west RV row 54-80 m from the Rogue partly under trees - riverview lead.
 - 10711 Cover (p3-952): Jackson Creek under canopy - creekside lead.
+- 13617 Elk City Park (p3-954, not waterfront kept): county map puts sites 10-12 facing the tidal Yaquina ~25-35 m over a grass bank with scattered trees (~44.6212,-123.8755) - riverfront lead.
+- 10712 Fan Creek (p3-954, riverview kept): rec.gov tags 01, 02, 05, 06 'Riverfront', BLM photo 'River view at campsite 2'; under canopy, 05 is 15 ft - creekside lead.
