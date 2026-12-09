@@ -1,0 +1,60 @@
+{
+ "id": 15483,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://koa.com/campgrounds/redmond/ (headless browser, default UA, under the shared lock, 2026-12-09): Cloudflare 'Performing security verification' challenge - not solved; the booking form could not be read live (koa.com refuses, per the kit's source list)",
+  "audit/koa_backlog_2026-10-19/quotes.jsonl + dumps/redmond_05.txt (KOA's own booking form koa.com/campgrounds/redmond/reserve/, RV, 2 adults, 23-ft motorhome, 1 night from 2027-05-18, read 2026-10-19): 'Pull Thru, 50/30 Amps, Full Hookups' $74.89 avg/night ('will hold from 20 to 75 foot units'); 'Pull Thru, 30/20 Amps, Full Hookups' $64.89; 'Pull Thru, 30/20 Amps, Water/Electric' $64.89 ('long pull thru ... views of Mt Jefferson and Mt Hood'); 'Back In, 30 Amps, Water/Electric' $49.89 ('These Back-In sites will fit up to 25 ft units and are located on the Western perimeter of the park ... Also good for tents needing electric/water'); 'KOA Select My Site (+$20.00)' optional",
+  "Google Maps (headless browser, default UA, under the shared lock, 2026-12-09): 'Redmond / Central Oregon KOA Holiday', 'Campground', '4.2 stars', '2435 SW Jericho Ln, Culver, OR 97734', 'koa.com', '(541) 546-3046' (count hidden in the limited view)",
+  "https://www.allcampsandparks.com/park/redmond-central-oregon-koa-holiday-culver-or (plain curl 2026-12-09): '4.2/5 rating based on 487 Google reviews'; phone 541-546-3046 (matches ours)",
+  "audit/price_research/gateways.py 44.50138,-121.17879 (2026-12-09): none within 40 km; nearest Portland 163 km, Crater Lake NP 193 km"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 49.89,
+    "nightly_high": 74.89,
+    "currency": "USD",
+    "checked": "2027",
+    "note": "KOA booking form, one May 2027 weeknight, 2 adults, a 23-ft motorhome: back-in 30-amp water/electric $49.89 (fits units to 25 ft), pull-through water/electric or 30-amp full hookup $64.89, pull-through 50-amp full hookup $74.89, before tax; choosing a specific site adds $20. Read 2026-10-19."
+   },
+   "source": "koa.com/campgrounds/redmond/reserve/ via audit/koa_backlog_2026-10-19/dumps/redmond_05.txt (2027-05-18, 1 night), read 2026-10-19; live form behind Cloudflare 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "KOA booking form site types ('Pull Thru, 50/30 Amps, Full Hookups'), audit/koa_backlog_2026-10-19/dumps/redmond_05.txt, read 2026-10-19",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "max_rig_ft": 75,
+    "pull_through": true
+   },
+   "source": "KOA booking form ('Our most popular sites will hold from 20 to 75 foot units'; 'All pull thru hold 20 to 75 foot units'), audit/koa_backlog_2026-10-19/dumps/redmond_05.txt, read 2026-10-19",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://koa.com/campgrounds/redmond/reserve/"
+   },
+   "source": "KOA booking form koa.com/campgrounds/redmond/reserve/ (quoted 2026-10-19)",
+   "method": "manual"
+  }
+ },
+ "note": "KOA Holiday at 2435 SW Jericho Lane, Culver, among farm fields between Redmond and Madras, with long pull-throughs looking toward Mt Jefferson and Mt Hood. The cheapest back-in water/electric sites, on the park's western edge, fit units up to 25 ft. --Claude",
+ "summary": "KOA live form behind Cloudflare (unread) -> Oct 2026 capture of KOA's own form + Google + allcampsandparks + gateways: fees $49.89-74.89 confirmed (May 2027 weeknight, read 2026-10-19); hookups 50A FHU, pull-through, max 75 ft added; booking url added. PRICE GATE: passes narrowly at $49.89; Google 4.2 / 487 - borderline for the reviewer.",
+ "flags": [
+  "PRICE GATE (borderline - reviewer decides): cheapest real RV night $49.89 (back-in 30-amp water/electric, 'fit up to 25 ft units' - a 23-ft rig fits), 2 adults, one 2027-05-18 weeknight, before tax, on KOA's own form (read 2026-10-19; the live form is behind Cloudflare and could not be re-read). Passes the US$50 line by 11 cents. Summer peak not read; dearest type $74.89. Not a Good Sam Park (directory flag false); no gateway within 40 km (Portland 163 km). Google 4.2 from 487 reviews (allcampsandparks; phone matches) - under ~4.5, so per the narrow-pass rule this is a reviewer call, not an automatic drop.",
+  "KOA.COM REFUSED: Cloudflare 'Performing security verification' in the default-UA headless browser (2026-12-09) - not solved; the rate rests on the 2026-10-19 capture.",
+  "LONG-STAY: nothing read suggests monthly/seasonal residents (KOA nightly engine sells every type); no age rule. Season not read (unknown).",
+  "PHONE 541-546-3046 confirmed (Google, allcampsandparks). WEBSITE koa.com/campgrounds/redmond/ current (Google lists koa.com).",
+  "RATING stored RV LIFE 4.0, $$$ - no change.",
+  "NOTE: dropped 'full-hookup and water/electric RV sites, pull-throughs' (fields); added the setting and the 25-ft back-in caveat."
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "id": 11139,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/richardson_park (plain curl 2026-12-09): 'Located on the shore of Fern Ridge Reservoir ... the closest RV campground to the cities of Eugene and Veneta. While the U.S. Army Corps of Engineers manages the reservoir and lake operations, Lane County Parks leases and operates the campground and day-use areas.'; 'With 88 campsites'; 'We're working with the Army Corps of Engineers to upgrade the wastewater system ... some services will be temporarily unavailable: Marina Flush Restrooms & Showers / Day Use Flush Restroom / Marina and RV Dump Station ... The nearest RV dump station is at Chevron on Irving and Clear Lake Road'; 'Campground / Open seasonally. For reservations, visit our on-line reservation portal 24-7, or call 541-682-2000'; amenities 'Campsites (partial hook ups)', 'Caretaker/Host On Site', 'Showers*' ('for current registered campground patrons only')",
+  "https://www.lanecounty.org/UserFiles/Servers/Server_3585797/File/Parks/Campground%20Maps/richardson_park_Map_2024.pdf (campground map 2024, plain curl 2026-12-09): '25950 Richardson Park Rd. Junction City, OR 97448'; 'Campground Office: (541) 935-2005'; legend 'Premium Sites', '30 AMP Hook-Up', 'Primitive Tent Only' (T1-T6); 'Showers are open daily from 6:00 AM to 10:00 PM'; A and B loops, sites 1-94 with gaps; 'Trail To Lake' and 'To Marina' leading off the loops; 'Each reservation requires a fee in addition to the camping fee'",
+  "https://reservations.lanecounty.org/reservation/camping/ and /reservation/getresults.asp (Lane County's booking engine, plain curl 2026-12-09): Richardson Park (place 4, phone 541-935-2005) bookable to 12/09/2027, 'minNights':1, 'maxNights':14; '$10 Reservation Fee is non refundable'; 'Richardson Campground's RV dump station is closed for the forseeable future.'; site list: 61 'RV/Tent' + 17 'Premier RV/Tent' + 5 'Tent' sites (+3 group areas), paved driveways; all showed 'Not a Camp Area' for 2027-06-15 (2027 season not loaded); site points centre ~44.11849,-123.32020. A siteDetails request for prices failed ('We had trouble loading that site's information')",
+  "https://www.lanecounty.org/UserFiles/Servers/Server_3585797/File/Parks/Lane%20County%20Parks_Fees%20Document%202021%20(5).pdf (2021 fee document, plain curl 2026-12-09; STALE): Richardson 'Premium RV/Tent Electric $33.00', 'RV/Tent Electric $30.00', 'Tent Only $20.00'; 'Reservation Fee, per site $10.00'; 'Extra Vehicle Fee, per site $7.00'",
+  "https://www.lanecountyor.gov/government/county_departments/public_works/parks/park_rules (plain curl 2026-12-09): 'Camping ... for up to 14 consecutive days or 14 days in any 30 consecutive day period'; 'All vehicles are subject to parking fees year-round'",
+  "Esri World_Imagery export 2026-12-09 (800 m square): the A/B loops lie under dense conifer canopy between Clear Lake Rd and the marina; the marina basin and reservoir are ~150-250 m+ NE/E of the nearest loop sites - no water at the sites; stored pin ~120 m from the site centre (no move)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "currency": "USD",
+    "reservation_fee": 10,
+    "note": "Current nightly rates were not readable online; the county's 2021 fee document (stale) listed electric sites $30, premium $33, tent $20, extra vehicle $7. Each reservation carries a non-refundable $10 fee."
+   },
+   "source": "https://reservations.lanecounty.org/reservation/camping/ ('$10 Reservation Fee is non refundable'), read 2026-12-09; 2021 fee document for context only",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://reservations.lanecounty.org/reservation/camping/",
+    "window_opens_days": 365,
+    "max_stay_nights": 14
+   },
+   "source": "https://reservations.lanecounty.org/reservation/camping/ (Richardson Park bookable to 12/09/2027 on 2026-12-09, maxNights 14) + park page ('on-line reservation portal 24-7, or call 541-682-2000') + park rules (14 days in any 30), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": true,
+    "sewer": false
+   },
+   "source": "campground map 2024 ('30 AMP Hook-Up') + park page ('Campsites (partial hook ups)'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 88
+   },
+   "source": "https://www.lanecountyor.gov/.../richardson_park ('With 88 campsites'), read 2026-12-09 (the booking engine lists 83 campsites + 3 group areas)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true
+   },
+   "source": "campground map 2024 ('Showers are open daily from 6:00 AM to 10:00 PM') + park page ('Showers*' for registered campers), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Lane County Parks campground on the leased Corps of Engineers shore of Fern Ridge Reservoir near Junction City/Veneta, in tall conifers, with a 212-slip marina, swim area and large day-use area; a trail leads from the A loop to the lake. While the wastewater system is upgraded (2026), the RV dump station and the marina/day-use flush restrooms and showers are closed; the nearest dump is the Chevron at Irving and Clear Lake Road. A county parking fee applies to vehicles. --Claude",
+ "summary": "Lane County park page + 2024 map + booking engine JSON + rules + imagery: hookups electric 30 added (water true, sewer false confirmed); count 88 confirmed; showers added; booking operator (Lane County engine), 365-day window, 14 nights added; reservation fee $10. Nightly rate NOT readable (2021 document stale). Not waterfront confirmed. Pin OK.",
+ "flags": [
+  "FEES: no current nightly rate readable - the booking engine's site-detail/price call failed and the only fee schedule found is the 2021 document (electric $30, premium $33, tent $20). Left nightly_low/high unset; reservation fee $10 written.",
+  "PHONE: stored 541-682-2000 is the Lane County Parks reservation office (the page's booking line); the campground office is 541-935-2005 (map, booking engine). Either works; suggest 541-935-2005 for the campground.",
+  "DUMP: closed 'for the forseeable future' (booking site) during the 2026 wastewater upgrade - kept in the note, facilities.dump not written.",
+  "SITES: the page says 88; the booking engine lists 83 campsites (61 RV/Tent, 17 Premier, 5 Tent) plus 3 group areas.",
+  "OWNERSHIP local confirmed: Lane County 'leases and operates the campground' from the Corps and books it on its own engine.",
+  "WATERFRONT not waterfront confirmed: loops under dense canopy, the marina/reservoir 150-250 m+ away (map shows a 'Trail To Lake').",
+  "SEASON: 'Open seasonally' with no dates on any county page; derived 04-15..10-15 left as is (the 2027 season was not yet loaded in the engine).",
+  "WEBSITE: both stored links current.",
+  "NOTE: dropped '88 campsites with water/electric', 'open mid-Apr to mid-Oct, reservable online' and the 115-acre line; kept the dump closure, added the restroom/shower closures and parking fee."
+ ]
+}

@@ -2007,3 +2007,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10911 Edson Creek (p3-935, not waterfront kept): east-edge sites 07-12 and 20-22 by the creek under canopy - creekside lead.
 - 10727 Pine Meadows (p3-939, lakeview kept): site 19 (43.70396,-123.05357) ~50 m over grass and a bare apron to the lake surface (242.2 m DEM; USACE full pool unread) - the one marginal lakefront lead.
 - 10839 Poole Creek (p3-939, now lakeview): 9 rec.gov 'Lakefront' sites 20-27 m from Lemolo Lake under continuous canopy - lakefront lead if the apron is open.
+- 11167 Prineville Reservoir Resort (p3-940, dropped on presence): if restored, the grove's south row near 44.1232,-120.6890 is ~20-40 m from the full-pool edge (EPQS 986.30 m) - lakefront lead; otherwise lakeview (no sites named).

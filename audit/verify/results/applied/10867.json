@@ -1,0 +1,102 @@
+{
+ "id": 10867,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/272228 (plain curl 2026-12-09): 'Prairie Campground can accommodate RV, trailer or tent-campers however electric and water hookups are not available ... vault toilets'; 'With Paulina Creek nearby'; notices 'No water at this campground.', 'One RV with tow vehicle per single site ... Extra vehicle will be charged a per night fee', 14-day / 28-day stay limits, 'NO generator use ... between 10:00PM and 7:00AM'; contact '(541) 323-1746'; rules maxStay 28 days/year, minWeekendStay 0, reservationCutOff 3; amenities Vault Toilets, Self Pay Station",
+  "https://www.recreation.gov/api/camps/campgrounds/272228/campsites (plain curl 2026-12-09): 17 sites, all STANDARD NONELECTRIC, Loop 1; 13 'Open' (reservable) and 4 'Not Reservable' (01, 02, 11, 12); permitted equipment RV/Trailer/Tent max 40 ft (site 01: 30 ft); driveways 40-60 ft; site centroid 43.72487,-121.42440",
+  "https://www.recreation.gov/api/camps/campgrounds/272228/rates (plain curl 2026-12-09): STANDARD NONELECTRIC $26 a night, holiday +$2, in the 2026 Peak Season (05-22 to 09-26) and the First-come, First-served Seasons (2026-05-08 to 05-21, 2026-09-27 to 10-17); 2027 Peak 05-21 to 09-25, FCFS 05-07 to 05-20 and 09-26 to 10-16",
+  "https://www.fs.usda.gov/r06/deschutes/recreation/prairie-campground (plain curl 2026-12-09): 'Site Closed' banner (off season); 'Tentative Opening: May 8, 2026 - October 18, 2026'; 'This campground will be closing at noon on October 18, 2026, and the last night to reserve a campsite is October 17, 2026. This campground will become First Come, First Serve (FF on Recreation.gov) only starting September 27, until closing date.'; 'Maximum site spur length is 40 feet.'; '50% discount for single site camping with any of these passes: Interagency Senior, Interagency Access, Golden Age, or Golden Access'; 'Single Site: $23 per night / Additional Vehicle Fee: $10 per vehicle per night'; 'Potable water is available at this site.'; 'Phone: (541) 383-5300'",
+  "Esri World_Imagery export 2026-12-09 (500 m square at the site centroid): loop under continuous ponderosa/lodgepole canopy; Paulina Creek is a narrow tree-lined channel NW of the loop, ~65-80 m from the nearest sites (09, 15/16) through forest",
+  "USGS EPQS 3DEP at 43.72487,-121.42440, 2026-12-09: 1313.0 m"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 26,
+    "nightly_high": 26,
+    "currency": "USD",
+    "checked": "2026",
+    "surcharges": {
+     "holiday": 2
+    },
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 10,
+     "per": "night"
+    },
+    "note": "recreation.gov charges $26 a night (+$2 on holidays); the Forest Service page still says $23. A second vehicle costs $10 a night, paid at the campground; America the Beautiful Senior/Access pass holders pay half."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/272228/rates ($26, holiday +2, 2026-2028 seasons) + FS page ('$23 per night'; 'Additional Vehicle Fee: $10 per vehicle per night'), read 2026-12-09",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "some_sites",
+    "max_stay_nights": 14,
+    "season": {
+     "opens": "05-22",
+     "closes": "09-26"
+    },
+    "note": "13 of the 17 sites are reservable on recreation.gov from late May to late September (2026: May 22-Sept 26; 2027: May 21-Sept 25); sites 01, 02, 11 and 12 are always first-come, and the whole campground is first-come in its opening and closing weeks (2026: May 8-21 and Sept 27-Oct 17). Reservations close 3 days before arrival."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/272228 + /campsites (4 'Not Reservable' sites) + /rates (Peak and First-come seasons) + FS page ('First Come, First Serve ... starting September 27'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 17,
+    "max_rig_ft": 40,
+    "pull_through": null
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/272228/campsites (17 sites, max 40 ft) + FS page ('Maximum site spur length is 40 feet'), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/272228 ('electric and water hookups are not available'; all sites STANDARD NONELECTRIC), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/272228 ('vault toilets') + FS page ('Vault toilet(s)'), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-08",
+    "closes": "10-18",
+    "note": "2026: May 8 to noon October 18 (tentative); weather can shift the dates."
+   },
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/prairie-campground ('Tentative Opening: May 8, 2026 - October 18, 2026'), read 2026-12-09",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {
+    "interagency_senior_access": true
+   },
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/prairie-campground ('50% discount for single site camping with ... Interagency Senior, Interagency Access'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Deschutes National Forest campground off Paulina Lake Road (County Road 21), 3 miles east of US-97 on the way to the Newberry Caldera, in pine forest near Paulina Creek and the Peter Skene Ogden Trail. One RV and tow vehicle per site; no generators 10 pm-7 am. --Claude",
+ "summary": "rec.gov record/catalog/rates + FS page + imagery + EPQS: fees $23 -> $26 (rec.gov; FS still $23) + holiday/extra vehicle; booking: 13 reservable + 4 FCFS sites (01/02/11/12), all-FCFS shoulders, booking.season 05-22..09-26, 14 nights; season May 8-Oct 18 (2026) added; count 17 / max 40 confirmed; no hookups, vault toilets confirmed; senior/access 50% added. Not waterfront confirmed. PIN MOVE ~320 m -> 43.72487,-121.42440 (1313 m).",
+ "flags": [
+  "PIN MOVE ~320 m: stored 43.72385,-121.42081 is east of the loop in open forest; the rec.gov site points' centroid is 43.72487,-121.42440 (all 17 sites, Loop 1). NED/3DEP (USGS EPQS) there 1313.0 m - stored 1324 -> 1313.",
+  "FEES: rec.gov $26 (every 2026-2028 season) vs the FS page's $23 - wrote rec.gov per the federal rule.",
+  "POTABLE WATER CONFLICT: the FS page says 'Potable water is available at this site' (water system on from May, off by Sept 30), rec.gov notices say 'No water at this campground.' - potable_water left absent.",
+  "WATERFRONT not waterfront confirmed: Paulina Creek is a narrow channel ~65-80 m from the nearest sites (09, 15/16) through continuous pine canopy - no open apron, no creekside.",
+  "PHONE: stored 541-383-5300 is the Bend-Fort Rock district office (FS page); rec.gov gives '(541) 323-1746' for facility-specific information (the concessionaire) - either works; no change proposed.",
+  "WEBSITE: both links current (FS r06 page, rec.gov 272228).",
+  "STATUS: open; the FS 'Site Closed' banner is the off-season closure (closed Oct 18 for winter).",
+  "NOTE: dropped ~17 sites, no hookups, vault toilets, 40-ft spur and booking wording (fields); kept the location/setting; added the one-RV and generator rules."
+ ]
+}
