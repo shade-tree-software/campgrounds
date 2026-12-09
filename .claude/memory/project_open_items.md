@@ -7,7 +7,7 @@ metadata:
 State at end of 2026-12-09 (everything committed, pushed and deployed, PA healthy; the three plans in sync with PA as of the 2026-12-08 Mill Creek swap — AWH edits plans on PA, so `./plan-pa.sh pull` before touching one here).
 
 **Paused / dated**
-- **Phase 7 RESUMED 2026-12-09** at OR p3-932 (AWH), via `audit/verify/kit/or/RESUME_OR.md` (11053 John Neal and 11092 John P. Amacher still queued, both Cloudflare-walled; 5 OR leads). See [[project-phase7-verification]].
+- **Phase 7 PAUSED 2026-12-09 after OR p3-954** (AWH); resume at p3-955 via `audit/verify/kit/or/RESUME_OR.md` (203 OR entries left; the per-batch extra-rules paragraph is `kit/or/extra_rules.txt`; 11053 John Neal and 11092 John P. Amacher still queued, both Cloudflare-walled; 11 OR leads incl. the Chimney Rock 9-campground split). Pushed + deployed 2026-12-09 through p3-954. See [[project-phase7-verification]].
 - **2027-01-01:** also re-read 13191 Delintment Lake (Second Flat Fire, FSR 41 order to 2026-12-31).
 - **2027-01-01:** clear 10666 Anthony Lake's `temporarily_closed` (Forest Order 06-16-01-26-03 ends 2026-12-31) unless renewed; clear 10785 Riverford's (Austin Fire order, same end) - re-read both first.
 - **2027-01-01:** if still relevant, set Honeyman SP 10613 `temporarily_closed` (OPRD closes it Jan 1 – Feb 28, 2027 for construction; already in its note).
@@ -19,6 +19,7 @@ State at end of 2026-12-09 (everything committed, pushed and deployed, PA health
 - 11142 East Lake Resort (OR; p3-935): $49 + tax, $1 under the gate; Google rating/count unreadable here - glance at Google (under 4.0 with 25+ reviews = drop).
 - 11067 Cow Hollow Park (Malheur County, OR; p3-934): county-owned, run by a private non-profit association - stay `local`, or private (then the private gates, and no rate is posted)?
 - 11023 Baker Bay (Lane County, OR; p3-933): booking page says 'All RVs must have a tow vehicle on-site for the entire reservation' - kept with a call-to-confirm line; drop if a motorhome without a towed car is refused.
+- Reversible drops from p3-948..954 AWH may overrule: 13199 Big Bend BLM (rec.gov recommends 4WD; restore on 2WD confirmation), 10707 Canyon Meadows + 10992 Elk Creek (no longer listed; Malheur 541-575-3000 / Whitman RD 541-523-6391), 10811 Big Pine + 10829 Apple Creek + 10801 Coolwater (~18-mo closures). Open questions: 10779 Carter Bridge closed since the 2020 fire? (Clackamas River RD 971-333-4100 - if so, drop); 10710 Camp Comfort closure start (2025 = drop).
 - Calls AWH may place (remind with number + questions, [[feedback-phone-call-source]]): Corral Creek 10873 (Bly RD 541-353-2427: open? reopening?); D & W Lake (217-356-3732: one-night Friday OK on the July 4th weekend?).
 - Offers not taken up: car app "Tonight" ETA using door-to-door (nearby stops already 0.89 x OSRM); car app "Set home here"; checking other St. Croix County WI parks for RV camping.
 
