@@ -1,0 +1,53 @@
+{
+ "id": 10738,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/266138 (plain curl 2026-12-09): 'East Davis Campground is located on the east side of Odell Creek where it enters Davis Lake'; 'East Davis Campground can accommodate RV, trailer or tent-campers however water and electric hookups are not available. ... the campground has vault toilets and drinking water available.'; 'Davis Lake is one of the most popular fly fishing only lakes in the Pacific Northwest'; rules maxConsecutiveStay 14, maxStay 28 Each Year, reservationCutOff 3, hasTaxes 1; facility phone 541-323-1746",
+  "https://www.recreation.gov/api/camps/campgrounds/266138/campsites (plain curl 2026-12-09): 19 STANDARD NONELECTRIC sites 001-019, all Site-Specific, RV/Tent/Trailer, max equipment 30-40 ft, driveways 35-120 ft; no Proximity to Water tags; site-point centroid 43.58866,-121.85315",
+  "https://www.recreation.gov/api/camps/campgrounds/266138/rates (plain curl 2026-12-09): STANDARD NONELECTRIC $24 in every 2025-2028 season (2026: Walk In May 1-21, Peak May 22-Sep 26, Walk In Sep 27-Oct 17)",
+  "https://www.fs.usda.gov/r06/deschutes/recreation/east-davis-lake-campground (plain curl 2026-12-09; 'Last updated May 1, 2026'; 'Site Closed' = off-season): 'located on the east side of Odell Creek where it enters Davis Lake. Most of this campground is covered with pine trees although there is a burned area nearby from a wildfire several years ago.'; 'Tentative Opening: May 1, 2026 - October 18, 2026'; 'This campground will become First Come, First Serve (FF on Recreation.gov) only starting September, until closing date.'; 'Maximum site spur length is 40 feet. Davis Lake is a fly-fishing only lake with speed restrictions.'; 'Single Campsite Rate: $21/night | One vehicle included with reservation - Each Additional Vehicle: $10.00'; 'Vault toilet(s)'; 'Potable water is available at this site.'; 'Crescent Ranger District ... Phone: (541) 433-3200'",
+  "Esri World_Imagery exports 2026-12-09 (460 m and 2 km squares, rec.gov site points plotted): the loop sits in pines on a bench SE of Odell Creek, a braided/meandering channel ~8-20 m wide; nearest sites 014/016 ~35-45 m from the channel through trees and a wet meadow, 004-011 ~40-75 m; Davis Lake's water and delta lie ~400 m+ to the NE across meadow and exposed lakebed, out of sight of the loop"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 24, "nightly_high": 24, "currency": "USD", "checked": "2027", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "note": "$24 a night on recreation.gov in 2026-2028, reserved or first-come; the Forest Service page still posts $21."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/266138/rates (STANDARD NONELECTRIC $24, 2025-2028), read 2026-12-09; extra vehicle from the FS page ('One vehicle included with reservation - Each Additional Vehicle: $10.00')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "reserve_until": {"relative_to": "arrival", "offset_hours": -72}, "max_stay_nights": 14, "note": "Reservable from late May to late September; the opening weeks in May and the weeks from late September to closing are first-come only. Reservations close 3 days before arrival. No more than 28 nights a year on the national forest."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/266138 (reservationCutOff 3; maxConsecutiveStay 14; maxStay 28 Each Year), /rates (Walk In seasons May 1-21 and Sep 27-Oct 17, 2026) and the FS page ('will become First Come, First Serve (FF on Recreation.gov) only starting September, until closing date'), read 2026-12-09; fcfs left unset (reservable in summer, first-come in spring and fall)",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "05-01", "closes": "10-18", "note": "Tentative 2026 dates; the water is off from September 30."},
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/east-davis-lake-campground ('Tentative Opening: May 1, 2026 - October 18, 2026'; water 'turned off no later than September 30'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 19, "max_rig_ft": 40},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/266138/campsites (19 sites, RV equipment to 40 ft) and the FS page ('Maximum site spur length is 40 feet.'), read 2026-12-09; replaces the note-derived count 39, which no page supports",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/266138 ('water and electric hookups are not available') and /campsites (all STANDARD NONELECTRIC), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/266138 ('vault toilets and drinking water available') and the FS page, read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Deschutes NF campground (Crescent Ranger District) in pines on the east side of Odell Creek where it enters Davis Lake, a fly-fishing-only lake with speed restrictions; the lake itself lies several hundred metres north across the creek's meadows. A burned area from an earlier wildfire is nearby. --Claude",
+ "summary": "rec.gov 266138 (record, catalog, rates) + FS page + imagery: fees $21 -> $24 (rec.gov 2026-28; FS still $21), extra vehicle $10; booking detail + spring/fall FCFS note; season added 05-01..10-18 (2026 tentative); count 39 -> 19 (catalog), max 40 confirmed; hookups/facilities confirmed; riverview -> not waterfront lead (Odell Creek is creek-scale, Davis Lake out of sight); phone 541-433-3200 confirmed.",
+ "flags": [
+  "WATERFRONT riverview -> not waterfront (lead; no --AWH). The only water by the loop is Odell Creek, a braided/meandering channel ~8-20 m wide on Esri imagery - creek-scale, so 'riverview' is the wrong class and there is no creek-view value. Creekside is not shown: the nearest sites (014, 016) are ~35-45 m from the channel through pines and a wet meadow, 004-011 ~40-75 m; no rec.gov site carries a Proximity to Water tag. Davis Lake's water lies ~400 m+ NE across meadow and exposed lakebed, out of sight of the pine-covered loop, so no lakeview either. Unsure -> down. Lead: 014/016 could be creekside if a site photo showed open ground to the channel. Proposed evidence: 'rec.gov 266138 sites on Esri 2026-12-09: Odell Creek 8-20 m wide (creek-scale); nearest pads 014/016 35-45 m off through pines + wet meadow; Davis Lake 400 m+ NE out of sight -> not waterfront --Claude'.",
+  "SITES: stored count 39 came from note prose; rec.gov's catalog lists 19 sites (001-019) and no page gives 39 - wrote 19.",
+  "FEES: rec.gov $24 for 2025-2028 vs the FS page's $21 - wrote rec.gov per the trust-rec.gov rule.",
+  "SEASON added from the FS page (tentative 2026: May 1 - Oct 18); 2027 dates not posted on the FS page (rec.gov's 2027 rate seasons run Apr 30 - Oct 16, which are rate periods, not a season statement).",
+  "PIN 43.58880,-121.85470 is ~125 m W of the site centroid 43.58866,-121.85315, at the loop entrance by site 003 - within 250 m, no move.",
+  "PHONE 541-433-3200 confirmed (Crescent Ranger District, FS page); rec.gov's facility phone is 541-323-1746 (the concessionaire). WEBSITE: FS page and rec.gov 266138 current and belong to this campground."
+ ]
+}

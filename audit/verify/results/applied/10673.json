@@ -1,0 +1,48 @@
+{
+ "id": 10673,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/233192 (plain curl 2026-12-09): 'Cinder Hill Campground offers several sites close to the shore or within easy walking distance to the beach. It is an ideal campground for those hauling trailers ... Flush toilets and drinking water are also available.'; 'A boat ramp is located in the campground, and the lake has a 10 mph speed limit.'; 'For facility specific information, please call (541) 323-1746.'; notices: 'A restricted generator use policy is in affect for sites 52 - 110 ... Generators may only operate between the hours of 10 a.m. and noon and the hours of 4 p.m. and 6 p.m. daily.', 'One RV with tow vehicle per single site ... Extra vehicle will be charged a per night fee and collected at the campground.', 'Camping ... for a period longer than 14 consecutive calendar days is prohibited ... more than 28 calendar days total during a calendar year is prohibited.'; rules reservationCutOff 3, maxStay 28 Each Year, hasTaxes 1; facility phone 541-383-5300",
+  "https://www.recreation.gov/api/camps/campgrounds/233192/campsites (plain curl 2026-12-09): 110 records - 106 STANDARD NONELECTRIC (103 permit RV, max RV length 20-40 ft; 059-061 tent-only), 4 MANAGEMENT (023 HOST, 101 HOST, 051, 052); every site Site-Specific (reservable); 64 tagged 'Lakefront'; site-point centroid 43.73464,-121.19755",
+  "https://www.recreation.gov/api/camps/campgrounds/233192/rates (plain curl 2026-12-09): STANDARD NONELECTRIC $30 in every season 2025-2028 (2026: Peak Jun 12-Sep 26, Walk In Sep 27-Oct 17; 2027: Peak Jun 11-Sep 25, Walk In Sep 26-Oct 16)",
+  "https://www.fs.usda.gov/r06/deschutes/recreation/cinder-hill-campground (plain curl 2026-12-09; 'Last updated June 12, 2026'; header 'Site Closed' = off-season): 'This campground is located along the shore of East Lake with several of the sites close to the shore and the rest within easy walking distance to the beach area.'; 'There are two boat launch areas and a trailhead within this campground.'; 'Tentative Opening: June 12, 2026 - October 18, 2026'; 'This campground will become First Come, First Serve (FF on Recreation.gov) only starting September 27, until closing date.'; 'Maximum site spur length is 85 feet.'; 'The water system will be turned on in the month of May ... turned off no later than September 30'; 'Single Site: $20 per night | Additional Vehicle Fee: $9 per vehicle per night | Single Campsite Rate: $27/night | One vehicle included with reservation - Each Additional Vehicle: $10.00'; 'Restrooms | Vault toilet(s)'; 'Potable water is available at this site.'; 'Bend-Fort Rock Ranger District ... Phone: (541) 383-5300'",
+  "Esri World_Imagery exports 2026-12-09 (two 460 m squares, all rec.gov site points plotted): south loop (sites 001-055) runs along the forest edge east of a wide bare beach band, the boat-ramp parking lot and a wet meadow; north loop (056-110) in forest above a broad sand beach. Nearest RV sites to the water: 018/020/021 ~70-75 m from the vegetated high-water edge across the south boat-ramp lot; 094/098 ~70 m from the water across the open beach (day use). No site sits on the shore"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2027", "note": "$30 a night on recreation.gov in 2026-2028, reserved or first-come; the Forest Service page still posts $20 and $27, and gives the extra-vehicle fee as both $9 and $10."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233192/rates (STANDARD NONELECTRIC $30, 2025-2028 seasons), read 2026-12-09",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"platform": "recreation.gov", "reserve_until": {"relative_to": "arrival", "offset_hours": -72}, "max_stay_nights": 14, "note": "Every site is reservable until late September; from about September 27 to closing the campground is first-come only. Reservations close 3 days before arrival. No more than 28 nights a year on the national forest."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233192 (reservationCutOff 3; 14-consecutive-day and 28-day notice) and /campsites (all sites Site-Specific), and the FS page ('First Come, First Serve (FF on Recreation.gov) only starting September 27, until closing date'), read 2026-12-09; reservable and booking.season left as stored (manual 2026-11-08); fcfs left unset (reservable in season, all first-come in the fall)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 106, "max_rig_ft": 40},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233192/campsites (106 standard sites besides 4 management/host sites; largest RV equipment length 40 ft, driveways to 92 ft), read 2026-12-09; replaces the note-derived 108",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233192/campsites (every site STANDARD NONELECTRIC), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "vault_toilets": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233192 ('Flush toilets and drinking water are also available.') and the FS page ('Vault toilet(s)'; 'Potable water is available at this site.'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Deschutes NF campground on the NE shore of East Lake in the Newberry Volcano caldera (Newberry National Volcanic Monument), the last campground on the caldera road, with two boat launches (10 mph lake) and the Cinder Hill trailhead. Front-row sites look across the beach and boat-launch areas to the lake. Generators at sites 52-110 may run only 10 a.m.-noon and 4-6 p.m. The water system runs from May until September 30 at the latest. --Claude",
+ "summary": "rec.gov 233192 (record, catalog, rates) + FS page + imagery: fees $27 -> $30 (rec.gov 2026-28; FS still posts $20/$27); booking platform/3-day cutoff/14-night max/fall-FCFS note added; count 108 -> 106, max_rig_ft 40; electric 0 and facilities confirmed; season (manual) matches; lakeview CONFIRMED (no site on the shore; rec.gov Lakefront tags loose); phone 541-383-4000 -> 541-383-5300.",
+ "flags": [
+  "WATERFRONT lakeview CONFIRMED (no --AWH). East Lake is a natural caldera lake (no dam); measured to the vegetated high-water edge, not the low summer waterline. rec.gov tags 64 sites 'Lakefront', but plotted on Esri imagery the nearest RV sites are 018/020/021 (~70-75 m from the high-water edge across the south boat-ramp parking lot) and 094/098 (~70 m across the open swim beach, day use) - no site is on the shore; those front-row sites look over the open lot/beach to the lake. The FS page itself says only 'several of the sites close to the shore'.",
+  "FEES: rec.gov sells STANDARD NONELECTRIC at $30 for 2025-2028 (stored $27). The FS page contradicts itself ('Single Site: $20 per night' and 'Single Campsite Rate: $27/night'; extra vehicle '$9' and '$10.00') - wrote rec.gov per the trust-rec.gov rule; extra_vehicle left unset because the FS amounts disagree and rec.gov gives none.",
+  "PHONE 541-383-4000 -> 541-383-5300 (Bend-Fort Rock Ranger District, on the FS page and as the rec.gov facility phone; 541-383-4000 does not appear on either). rec.gov also gives (541) 323-1746 for facility-specific information (the concessionaire).",
+  "PIN 43.72930,-121.19490 sits on the south-end sites (001-004), within the campground; the FS page's point is 43.72939,-121.19548. The site-point centroid is 43.73464,-121.19755 (~630 m north) because the campground runs ~1 km along the shore - no move needed, optional.",
+  "BOOKING: stored booking.reservable and booking.season {closes 09-26} are manual (2026-11-08) and left alone; added platform, the 3-day cutoff, 14-night max and a note. fcfs left unset (reservable in season, first-come from Sep 27 - fits no single value).",
+  "WEBSITE: FS page and rec.gov 233192 both current and belong to this campground."
+ ]
+}

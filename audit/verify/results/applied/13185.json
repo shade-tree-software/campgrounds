@@ -1,0 +1,47 @@
+{
+ "id": 13185,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/262767 (plain curl 2026-12-09): 'Camping season is generally May-September, with Alder Glen and Elk Bend remaining open through the weekend following General Western Oregon Coast 2nd Season for elk. During months with reduced sunlight, potable water may be turned off.'; 'Reserve a site ... on recreation.gov or pay when you arrive for non-reserved campsites using the Recreation.gov Mobile App. You must download before you reach the site since there is no cell reception'; 'A small campground offering 11 campsites'; 'Each campsite contains a picnic table, fire ring, and paved parking area. Within the campground are two vault toilets and a centralized well providing potable drinking water. The campground also has an accessible trail to access a fishing/viewing platform.'; notices 'A fee of $5 for extra vehicles will be collected at the facility', 'The site is remote, there is no cell service or electrical connections. Sites are small and may have limitations.', 'Caution: Log trucks may be encountered throughout the year.', 'No ATVs or ORVs allowed within the recreation site.'; fee description 'Campsite fee of $15 per night includes one vehicle per site. Extra camping vehicle fee of $5 each'; rules maxConsecutiveStay 13, maxStay 13 Rolling 30 Days, scanAndPay 1",
+  "https://www.recreation.gov/api/camps/campgrounds/262767/campsites (plain curl 2026-12-09): 11 STANDARD NONELECTRIC sites, no coordinates; 01 and 05-11 reservable ('Open'), 02-04 'Not Reservable'; every site permits only Tent, Pickup Camper, Pop up, Small Tent and Caravan/Camper Van (no RV/Trailer/Fifth Wheel type, max_length 0); Max Vehicle Length 01 90, 02 50, 03 50, 04 40, 05 50, 08 40, 09 30, 10 30, 07 20, 11 20, 06 15 ft (driveways paved); 'Riverfront' tags on 01, 02, 05, 06, 07, 08",
+  "https://www.recreation.gov/api/camps/campgrounds/262767/rates (plain curl 2026-12-09): PrimitiveCampsite $15 in every 2025-2028 season (2026 rate season May 1 - Dec 5)",
+  "https://www.blm.gov/visit/alder-glen-recreation-site (plain curl 2026-12-09): same season, booking, facilities and 11-site text as rec.gov; photos 'View of waterfall from campsite 9', 'Accessible path to river view platform'; 'Northwest Oregon District Office ... 503-375-5646'",
+  "Esri World_Imagery export 2026-12-09 (400 m square): the campground road leaves the byway bridge and curves east under alder/conifer canopy; the Nestucca shows through canopy gaps as a channel ~9-20 m wide beside the loop - creek-scale; pads hidden"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 13, "note": "Sites 01 and 05-11 are reservable; 02-04 are first-come, paid on arrival in the Recreation.gov app (download it before driving in; no cell service). No more than 13 nights in any 30 days."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/262767 (maxConsecutiveStay 13; maxStay 13 Rolling 30 Days; scanAndPay) and /campsites (02-04 'Not Reservable', the rest reservable), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "checked": "2027", "extra_vehicle": {"included": 1, "amount": 5, "per": "night"}},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/262767 ('Campsite fee of $15 per night includes one vehicle per site. Extra camping vehicle fee of $5 each is collected at the site.') and /rates ($15, 2025-2028), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 11},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/262767 ('A small campground offering 11 campsites') and /campsites (11 sites), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/262767 ('no cell service or electrical connections'; 'a centralized well providing potable drinking water'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/262767 ('two vault toilets and a centralized well providing potable drinking water'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "BLM campground on the Nestucca River Back Country Byway in the Coast Range, the easternmost of the Nestucca River Recreation Area sites, with paved parking spurs and an accessible path to a river viewing and fishing platform. Season roughly May-September, staying open through the weekend after the western Oregon coast second elk season; potable water may be off in the dark months. Log trucks use the byway year-round. BLM warns that sites are small, and recreation.gov lists only camper vans, pickup campers and pop-ups (no RV or trailer type) although several spurs run 40-98 ft: call the Northwest Oregon District to confirm a 23-ft motorhome is allowed. --Claude",
+ "summary": "rec.gov 262767 (record, catalog, rates) + BLM page + imagery: $15 + $5 extra vehicle confirmed; booking detailed (8 reservable, 02-04 first-come scan & pay, 13 nights in 30); 11 sites, no hookups, vault toilets, well water confirmed; riverfront -> creekside lead (Nestucca ~9-20 m wide here); FIT flag: rec.gov permits only vans/pickup campers/pop-ups on every site (call line in note).",
+ "flags": [
+  "FIT (criteria, reviewer): every one of the 11 rec.gov sites permits only 'Tent', 'Pickup Camper', 'Pop up', 'Small Tent' and 'Caravan/Camper Van' - no RV, Trailer or Fifth Wheel type - and the facility notice says 'Sites are small and may have limitations.' The same sites post Max Vehicle Lengths of 90 (01), 50 (02, 03, 05), 40 (04, 08) and 30 (09, 10) ft on paved spurs, so a 23-ft rig physically fits several, but a motorhome would have to book as a camper van (EKKO was once turned away from a van site). Unlike 13234's list this one has no trailer type at all. Recommend keep with the call caveat now in the note (ruling: unclear fit = keep with a caveat; the uniform equipment list may be a template); the reviewer may instead treat it as a drop candidate.",
+  "WATERFRONT riverfront -> creekside (lead, reversible; no --AWH). On Esri imagery the Nestucca beside the loop is ~9-20 m wide where it shows through the canopy - creek-scale, under the ~30 m riverfront line. rec.gov tags 01, 02, 05, 06, 07, 08 'Riverfront'; of those, 01 (90 ft), 02 (50), 05 (50) and 08 (40) post vehicle lengths over 23 ft, and BLM has an accessible path to a river platform. The catalog has no site coordinates and the canopy hides the pads, so the on-water distance rests on the tags and the stored leaf-off reading (~35-70 m, no road on the river side). Proposed evidence: 'Esri 2026-12-09: Nestucca 9-20 m wide at the loop (creek-scale); rec.gov Riverfront tags on 01/02/05/08 (vehicle lengths 40-90 ft), accessible path to a river platform -> creekside --Claude'.",
+  "SEASON: rec.gov/BLM give only 'generally May-September' plus the elk-season extension - no dates, so no season field written (the note carries it). The rec.gov rate season (May 1 - Dec 5, 2026) is a rate period.",
+  "PHONE 503-375-5646 confirmed (Northwest Oregon District, BLM page and rec.gov). WEBSITE: rec.gov 262767 and blm.gov/visit/alder-glen-recreation-site both current and belong to this campground.",
+  "OHV: the Upper Nestucca OHV Area (Whipup Flat, Elk Flat, Grassy Flat) is nearby on the byway, but rec.gov says 'No ATVs or ORVs allowed within the recreation site' - a general campground, no OHV concern."
+ ]
+}

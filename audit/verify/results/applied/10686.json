@@ -1,0 +1,50 @@
+{
+ "id": 10686,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/251580 (plain curl 2026-12-09): 'Cultus Lake Campground offers visitors 55 campsites suitable for tents, trailers and RVs under 30 feet. Larger RVs are not recommended due to narrow roads and smaller campsite sizes. The majority of campsites are well-shaded by the tree canopy with many sites offering water-front access. This facility has a number of vault toilets'; 'Campers have the option to launch their boat from a walk-in boat launch located within the campground or the more developed boat launch located within the day use area.'; rules maxConsecutiveStay 14, maxStay 28 Each Year, reservationCutOff 3, hasTaxes 1; amenities incl. 'Vault Toilets', 'Water Spigot'; facility phone 541-323-1746",
+  "https://www.recreation.gov/api/camps/campgrounds/251580/campsites (plain curl 2026-12-09): 55 records - 53 STANDARD NONELECTRIC (RV/Tent/Trailer, max equipment 20-40 ft; only 048 caps at 20 ft) + 2 MANAGEMENT (017 Host, 055); all Site-Specific; 'Lakefront' tags on 036, 039, 040, 041, 042, 044, 046, 047, 049, 050, 053, 054; site-point centroid 43.83697,-121.83370",
+  "https://www.recreation.gov/api/camps/campgrounds/251580/rates (plain curl 2026-12-09): STANDARD NONELECTRIC $36 and PREMIUM SITE $38 in every 2025-2028 season, holiday +$2 (2026: Peak May 22-Sep 26, Walk In Sep 27-Oct 10)",
+  "https://www.fs.usda.gov/r06/deschutes/recreation/cultus-lake-campground (plain curl 2026-12-09; 'Site Closed' = off-season): 'There is a walk-in boat launch area within this campground.'; 'Tentative Opening: May 22, 2026 - October 11, 2026'; 'This campground will become First Come, First Serve (FF on Recreation.gov) only starting September 27, until closing date.'; 'Maximum site spur length is 40 feet.'; 'Single Campsite Rate: $32/night | Premium Campsite Rate: $34/night | One vehicle included with reservation - Each Additional Vehicle: $10.00'; 'Vault toilet(s)'; 'Potable water is available at this site.'; Active Alert 'Recreating in the Cedar Creek Fire Burned Area'; 'Bend-Fort Rock Ranger District ... Phone: (541) 383-5300'",
+  "Esri World_Imagery exports 2026-12-09 (460 m and 240 m squares, rec.gov site points plotted): stored pin 43.8375,-121.8365 is in Cultus Lake ~110 m offshore; the front-row sites stand in pines behind a 10-15 m sand beach, the pads 24-31 m (053, 050, 049) to ~45 m (040-047) from the beach's tree line and ~35-55 m from the summer waterline, a 20-30 m belt of tree crowns between them and the sand; one open sandy clearing (walk-in launch area, no site point in it) reaches the beach between 050 and 053",
+  "USGS EPQS (NED) 2026-12-09: 1430.4 m at 43.83697,-121.83370"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 36, "nightly_high": 38, "currency": "USD", "checked": "2027", "surcharges": {"holiday": 2}, "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "note": "$36 a standard site, $38 a premium site on recreation.gov in 2026-2028; the Forest Service page still posts $32/$34."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251580/rates (STANDARD NONELECTRIC $36, PREMIUM SITE $38, holiday +2, 2025-2028), read 2026-12-09; extra vehicle from the FS page ('One vehicle included with reservation - Each Additional Vehicle: $10.00')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reserve_until": {"relative_to": "arrival", "offset_hours": -72}, "max_stay_nights": 14, "note": "Every site is reservable until late September; from about September 27 to closing the campground is first-come only. Reservations close 3 days before arrival. No more than 28 nights a year on the national forest."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251580 (reservationCutOff 3; maxConsecutiveStay 14; maxStay 28 Each Year) and /campsites (all Site-Specific), and the FS page ('First Come, First Serve (FF on Recreation.gov) only starting September 27, until closing date'), read 2026-12-09; reservable, platform and booking.season left as stored (manual 2026-11-08); fcfs left unset",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 53, "max_rig_ft": 30},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251580 ('55 campsites suitable for tents, trailers and RVs under 30 feet. Larger RVs are not recommended due to narrow roads and smaller campsite sizes.') and /campsites (53 standard sites besides 2 management/host sites), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251580/campsites (every site STANDARD NONELECTRIC), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/cultus-lake-campground ('Vault toilet(s)'; 'Potable water is available at this site.') and rec.gov 251580 ('a number of vault toilets'; amenity 'Water Spigot'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Deschutes NF campground on the east shore of Cultus Lake off the Cascade Lakes Highway, one of the few Cascade Lakes open to high-speed boating (water-skiing, jet skis), with a walk-in boat launch in the campground and a developed ramp at the day-use area. Roads are narrow and sites small, so larger RVs are not recommended. The front-row sites sit in pines 25-45 m back from a sand beach. --Claude",
+ "summary": "rec.gov 251580 (record, catalog, rates) + FS page + imagery: fees $21-34 -> $36-38 (+$2 holiday, extra vehicle $10); booking cutoff/max/fall-FCFS note added; count 55 -> 53, max_rig_ft 30 (rec.gov 'RVs under 30 feet'); electric 0, vault toilets, potable water confirmed; pin in the lake -> move ~230 m to the site centroid; lakefront -> lakeview lead (front row 24-45 m behind a 20-30 m pine belt); phone 541-383-4000 -> 541-383-5300.",
+ "flags": [
+  "WATERFRONT lakefront -> lakeview (lead, reversible; no --AWH). Cultus Lake: neither the FS page nor rec.gov names a dam or reservoir; measured to the beach's tree line (the vegetated high-water edge), not the summer waterline. rec.gov tags the whole front row 'Lakefront' (036, 039-042, 044, 046, 047, 049, 050, 053, 054) and says 'many sites offering water-front access'. Plotted on Esri imagery, those pads stand 24-31 m (053, 050, 049) to ~45 m (040-047) back from the tree line of a 10-15 m sand beach, with a 20-30 m belt of pine crowns between every pad and the sand - not open ground, more than a thin line of trees. A camper can walk to the beach and launch a kayak, and the lake is surely visible through the trees, but under the open-ground rule and the default-down rule the call is lakeview. The stored evidence ('sites immediately behind (~30m) among shore pine') was read at a pin in the lake. If the reviewer accepts walkable pine woods as open ground, 053/050/049 at 24-31 m would hold lakefront. Proposed evidence: 'rec.gov 251580 sites plotted on Esri 2026-12-09: front-row pads (036-054 Lakefront tags) 24-45 m behind a 10-15 m sand beach with a 20-30 m pine belt between -> lakeview; tags not on open ground --Claude'.",
+  "PIN 43.8375,-121.8365 is in Cultus Lake, ~110 m offshore -> move to the rec.gov site-point centroid 43.83697,-121.83370 (~230 m ESE; NED/EPQS 1430.4 m; stored elevation 1424).",
+  "FEES: rec.gov sells $36 standard / $38 premium for 2025-2028 (stored $21-34); the FS page posts $32/$34. Wrote rec.gov per the trust-rec.gov rule. The stored $21 low had no source on either page.",
+  "FIT: rec.gov 'suitable for tents, trailers and RVs under 30 feet. Larger RVs are not recommended due to narrow roads' - a 23-ft rig fits; 52 of 53 standard sites allow 24 ft or more (048 caps at 20 ft). max_rig_ft 30 written from that statement (catalog lengths reach 40 ft at 005; FS max spur 40 ft).",
+  "PHONE 541-383-4000 -> 541-383-5300 (Bend-Fort Rock Ranger District, on the FS page; 541-383-4000 is on neither page). rec.gov's facility phone is 541-323-1746 (the concessionaire).",
+  "STATUS: FS 'Site Closed' banner is the off-season; the only alert is 'Recreating in the Cedar Creek Fire Burned Area' (advisory, no closure). Season (manual) 05-22..10-11 matches the FS page.",
+  "WEBSITE: FS page and rec.gov 251580 current and belong to this campground."
+ ]
+}
