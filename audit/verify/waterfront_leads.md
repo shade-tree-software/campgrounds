@@ -2009,3 +2009,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10839 Poole Creek (p3-939, now lakeview): 9 rec.gov 'Lakefront' sites 20-27 m from Lemolo Lake under continuous canopy - lakefront lead if the apron is open.
 - 11167 Prineville Reservoir Resort (p3-940, dropped on presence): if restored, the grove's south row near 44.1232,-120.6890 is ~20-40 m from the full-pool edge (EPQS 986.30 m) - lakefront lead; otherwise lakeview (no sites named).
 - 11173 Riley Store RV Park (p3-941, pond->not waterfront): RVs park on gravel ~9 m from a ~0.2 ha pond (43.5414,-119.5030); no site map - pond lead.
+- 10841 Thielsen View (p3-942, lakeview kept): site B10 the lakefront lead (B05-B10, C19/20 25-50 m back under canopy to the waterline).
+- 11080 Whistler's Bend (p3-942, riverview kept): the county's 'Lower Loop (Riverside)' runs along the North Umpqua behind a 20-60 m open margin (~43.3115-43.3125, -123.2185 to -123.2165) - riverfront lead; the pin sits in the meadow between the loops.
+- 11052 Waterloo (p3-942, not waterfront kept): Loop B north row ~44.48874,-122.81434 - South Santiam lead.
