@@ -2020,3 +2020,8 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10969 South Shore, Suttle Lake (p3-945, lakeview kept): RV site 007 (44.41886,-121.74115, 25 ft) ~8-15 m from the water over open ground, 010 (44.41851,-121.74163, 30 ft) ~15-20 m under scattered pines - two sites, lakefront lead.
 - 10760 Hoover, Detroit Lake (p3-945, not waterfront kept): site 07 ~40-50 m from the 478 m full-pool contour under canopy; site 13 photo may show the basin - lakeview lead.
 - 11022 Sturdivant Park (p3-945, riverview kept): gravel loop's west leg ~25-30 m from the 45-65 m Coquille behind a thin shrub fringe, no marked sites - riverfront lead.
+- 10835 Horseshoe Bend (p3-946, riverfront->riverview): pads 016, 024, 025 ~25-35 m from the North Umpqua through canopy - riverfront lead.
+- 10814 Fish Lake, Wallowa (p3-946, not waterfront kept): spurs within ~30-55 m of the high-water edge under canopy (the stored 150 m+ was from the entrance pin) - lakeview lead.
+- 10770 Waxmyrtle (p3-946, not waterfront kept): Waxmyrtle Trail to the beach, surf ~1.0-1.1 km straight with nothing between - coastal inland lead.
+- 11006 Port of Arlington (p3-946, riverview): riverfront lead if the dry-camp area is on the west gravel along the main river.
+- 11070 Woods County (p3-946, riverview kept): northernmost back-in RV site - riverfront lead.

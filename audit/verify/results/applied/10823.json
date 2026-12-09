@@ -1,0 +1,52 @@
+{
+ "id": 10823,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://lostlakeresort.org/camping/ (plain curl 2026-12-09; page stamp 2026-11-25): 'Reservations for 2027 are OPEN!'; 'Most campsites at Lost Lake Resort & Campground can be reserved online. Unreserved sites become first-come, first-served. | Reserve campsites via Recreation.gov'; 'Reservations open 6 months before your camp date.'; 'Lost Lake Resort is located in Hood River County, Oregon, nestled deep in the Mount Hood National Forest — just 25 miles southwest of Hood River'; 'Lost Lake Road ends at the resort and campground'; 'Questions? Call us: 541-386-6366'; 'Lost Lake Resort offers: 148 campsites | campground pit toilets | no electrical hookups | R. V. dump & fill is available to R. V. campers | There are a number of R.V. spaces in D loop that will accept a 40′ RV'; 'Motorbikes ridden to & from campsites only'; 'First come, first served sites F 7-31 are a revolving door of open and occupied ... You must establish your site with your tent set up before payment is accepted.'; site types incl. 'F Loops | Lakeshore Tent Only' and 'All RVs & self-contained vehicles (all sizes'; 'Showers | Located behind lodge.'; '1 extra vehicle allowed per site, except group sites D & F'; '* Campsites have 2% State Tax.'; 'The Lost Lake Resort is located in the Mt Hood National Forest.' (no prices printed on the page)",
+  "https://www.recreation.gov/api/camps/campgrounds/251434 (plain curl 2026-12-09): 'Lost Lake Campground is adjacent to a full service resort ... cabins, yurts, lodge rooms and an extensively stocked general store on site. There is drinking water at designated locations and pit toilets throughout.'; 'This campground has a minimum three night stay on weekends and holidays.'; notices 'Extra vehicle is $20 per night, extra RV is $32 per night.', 'Motors are not allowed on the lake.', 'First-come, first-served sites are available.', 'Campground taxes and fees: 2%', 'Site Fee includes ONE vehicle .'; rules maxConsecutiveStay 14, minConsecutiveStay 2, minHolidayWeekendStay 3, minWeekendStay 0 (soft), reservationCutOff 3; phone 541-386-6366",
+  "https://www.recreation.gov/api/camps/campgrounds/251434/campsites (plain curl 2026-12-09): 87 records - 65 RV NONELECTRIC (loops A-D, H; 64 with coordinates, 64 posting 23 ft or more), 17 tent-only incl. F001-F006 'Lakefront' (Tent, 15 ft), group and picnic sites; no sewer or water hookup attribute on any site",
+  "https://www.recreation.gov/api/camps/campgrounds/251434/rates (plain curl 2026-12-09): RV NONELECTRIC $49.98 in every 2026-2028 season (2027: May 1-Jun 30 off-peak, Jul 1-Aug 31 peak, Sep 1-Oct 9 off-peak); TENT ONLY $44.88",
+  "https://www.fs.usda.gov/r06/mthood/recreation/lost-lake-campground (plain curl 2026-12-09): 404 - no FS page read",
+  "Esri World_Imagery export 2026-12-09 (1.3 km square, rec.gov site points plotted): RV loops A-C sit north and D east of Lost Lake in continuous forest, ~160-260 m from the shore; the F loop's lakeshore tent sites lie between D and the water; stored pin 45.49660,-121.81900 is at the resort lodge/store complex on the lake's NE shore, ~340 m from the RV-site centroid 45.49554,-121.81490",
+  "USGS EPQS (NED) 2026-12-09: 1005.0 m at 45.49554,-121.81490"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "window_opens_days": 180, "reserve_until": {"relative_to": "arrival", "offset_hours": -72}, "min_stay": [{"nights": 2, "applies": "always"}, {"nights": 3, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}], "max_stay_nights": 14, "note": "F-loop sites 7-31 are first-come only: set up camp before paying. Lodge, cabin and yurt bookings are on the resort's own site."},
+   "source": "https://lostlakeresort.org/camping/ ('Reserve campsites via Recreation.gov'; 'Reservations open 6 months before your camp date.'; 'First come, first served sites F 7-31') and https://www.recreation.gov/api/camps/campgrounds/251434 ('minimum three night stay on weekends and holidays'; minConsecutiveStay 2; maxConsecutiveStay 14; reservationCutOff 3), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 49.98, "nightly_high": 49.98, "currency": "USD", "checked": "2027", "tax": {"percent": 2}, "extra_vehicle": {"included": 1, "amount": 20, "per": "night"}, "note": "One rate for every RV site; an extra RV on a site is $32 a night."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251434/rates (RV NONELECTRIC $49.98, 2026-2028) and /campgrounds/251434 ('Extra vehicle is $20 per night, extra RV is $32 per night.'; 'Campground taxes and fees: 2%'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 148, "max_rig_ft": 40},
+   "source": "https://lostlakeresort.org/camping/ ('148 campsites'; 'a number of R.V. spaces in D loop that will accept a 40′ RV'), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "sewer": null},
+   "source": "https://lostlakeresort.org/camping/ ('no electrical hookups'; 'R. V. dump & fill is available to R. V. campers' - no site sewer hookups named) and the rec.gov catalog (no sewer attribute on any site), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "showers": true, "dump": true, "potable_water": true, "camp_store": true},
+   "source": "https://lostlakeresort.org/camping/ ('campground pit toilets'; 'R. V. dump & fill is available'; 'Showers | Located behind lodge.') and https://www.recreation.gov/api/camps/campgrounds/251434 ('drinking water at designated locations'; 'an extensively stocked general store on site'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Concession resort and campground on Mt. Hood NF land at the end of Lost Lake Road, 25 mi SW of Hood River, with a lodge, cabins, yurts, a general store and boat rentals (no motors on the lake), and a view of Mt. Hood across the lake. RV loops A-D and H sit in forest back from the shore; the lakeshore F-loop sites are tent-only. Motorbikes may ride only to and from campsites. --Claude",
+ "summary": "Resort page + rec.gov 251434 + imagery: $49.98 RV rate confirmed (2026-28), +2% tax, extra vehicle $20; booking detailed (rec.gov, 6-month window, 3-day cutoff, F7-31 first-come, 2-night min with 3 on weekends/holidays, 14 max); 148 sites, max 40 confirmed; electric 0 confirmed, sewer true (derived) cleared; pit toilets/showers/dump/water/store added; not waterfront CONFIRMED (lakefront tags are tent-only F001-F006); pin at the resort lodge -> move ~340 m to the RV loops.",
+ "flags": [
+  "WATERFRONT not waterfront CONFIRMED (no --AWH). rec.gov's only 'Lakefront' tags are F001-F006, typed TENT ONLY (15 ft) - the resort's 'Lakeshore Tent Only' F loop. Plotted on Esri imagery, the RV loops (A-C north, D east) sit in continuous forest ~160-260 m from the shore with the F loop between, so no RV site is on or in sight of the lake.",
+  "PIN 45.49660,-121.81900 is at the resort lodge/store on the lake's NE shore -> move to the RV-site centroid 45.49554,-121.81490 (~340 m ESE, on the campground road between the B/C and D loops; NED/EPQS 1005.0 m; stored elevation 964 m).",
+  "MINIMUM STAY: rec.gov rule minConsecutiveStay 2 (hard) - a standing 2-night minimum every night of the season, with 3 nights on weekends and holidays per the description ('minimum three night stay on weekends and holidays'; the weekend rule field says 0 soft - took the notice). Under the 3-night standing threshold, so not a drop candidate; recorded in booking.min_stay. A one-night stop is only possible at the first-come F-loop sites (F 7-31), which the resort says require setting up a tent before payment - a motorhome traveling alone may not be able to claim one (flag per the brief; quote: 'You must establish your site with your tent set up before payment is accepted.').",
+  "PRICE: RV rate $49.98 a night every season (2026-28) + 2% tax. Ownership federal (concession on Mt. Hood NF land, booked on recreation.gov) - the US$50 private price gate does not apply; noting that it sits just under it anyway.",
+  "HOOKUPS: stored sewer true (derived from old note prose 'Some sewer hookups') cleared - the resort lists only 'R. V. dump & fill' and 'no electrical hookups', and no rec.gov site carries a sewer attribute.",
+  "SEASON: stored 04-20..10-15 ('Approximate', derived) has no statement behind it; rec.gov's 2027 rate seasons run May 1 to October 9 and the resort says only 'Open in the summer season.' Left alone (no campground season statement found); reviewer may clear it.",
+  "WEBSITE: both lines (lostlakeresort.org/camping/ and rec.gov 251434) current and belong to this campground. The FS page URL tried (r06/mthood/recreation/lost-lake-campground) 404s - no FS page read.",
+  "PHONE 541-386-6366 confirmed (resort page and rec.gov)."
+ ]
+}

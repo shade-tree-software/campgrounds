@@ -1,0 +1,78 @@
+{
+ "id": 10858,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/spool-cart-campground (plain curl 2026-12-09; 'Last updated May 22, 2026'): 'Current Conditions | Not maintained in the off-season.'; 'Spool Cart Campground is nestled in the forest on the banks of the Grande Ronde River. This is a developed campground with paved roads and accessible toilets.'; 'Seasons of Use | May'; 'Campground closed following Bull Elk season until early May.'; 'Single Site: $10 per night | Recreation.gov | Single unit campsites = $10.00/night; A self-service fee station is available at the campground.'; 'Latitude: 45.202511 | Longitude: -118.394925'; 'Travel ... west for 12 miles to Forest Road 51; Turn left on Forest Road 51 and go south for about 5 miles; The campground is on your right along the river.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; only phone on the page is the Supervisor's Office '(541) 523-6391'; forest alerts list the Anthony Fire Area Closure and McCully Fire Closure",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/alerts/anthony-fire-area-closure-1 (plain curl 2026-12-09): 'Closure area consists of all geographical areas on Forest Service land within boundaries of ... The Anthony Fire perimeter'; open roads named FSR 4300, 4380, 7312 - the Anthony Lakes area, not FR 51 / Spool Cart",
+  "https://www.recreation.gov/api/search?q=Spool%20Cart (plain curl 2026-12-09): campground 10367741 'Spool Cart Campground'",
+  "https://www.recreation.gov/api/camps/campgrounds/10367741 (plain curl 2026-12-09): 'Spool Cart Campground has 13 campsites, each with picnic tables, fire rings, and parking spaces.'; 'This developed campground has 13 sites suitable for tents and small trailers with paved roads and accessible toilets.'; 'Primary use season is from late May through mid-October.'; rule scanAndPay 'S&P Only'; amenities 'Non-Potable Water', 'River Access', 'Vault Toilets'; no facility phone",
+  "https://www.recreation.gov/api/camps/campgrounds/10367741/campsites (plain curl 2026-12-09): 13 STANDARD NONELECTRIC sites (1-13), all 'Not Reservable', no lengths, no equipment, no coordinates",
+  "https://www.recreation.gov/api/camps/campgrounds/10367741/rates (plain curl 2026-12-09): 'First-come, First-served Season' WalkInSingle $10 (2026-05-15 to 2026-11-01; 2027-05-21 to 2027-10-31)",
+  "Esri World_Imagery export 2026-12-09 (440 m square): the campground spur loops between FR 51 and the Grande Ronde under mixed conifer/deciduous canopy; the river's channel west of the loop is ~7-12 m wide (creek-sized) and the loop road comes within ~15-25 m of it; stored pin 45.20251,-118.39493 is on the loop road and matches the FS/rec.gov point"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "none",
+    "fcfs": "always",
+    "note": "First-come only: pay at the self-service fee station or with the Recreation.gov app's Scan & Pay."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367741 (rule scanAndPay 'S&P Only'; all 13 sites Not Reservable) and the FS page ('A self-service fee station is available at the campground.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 10,
+    "nightly_high": 10,
+    "currency": "USD",
+    "checked": "2027"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367741/rates (WalkInSingle $10, 2026 and 2027) and the FS page ('Single Site: $10 per night'), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "note": "FS: 'Campground closed following Bull Elk season until early May' and 'Not maintained in the off-season'; recreation.gov: 'Primary use season is from late May through mid-October'. The 2026 fee season ran May 15 to November 1, 2027's runs May 21 to October 31."
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/spool-cart-campground and https://www.recreation.gov/api/camps/campgrounds/10367741 (+ /rates), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 13
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367741 ('Spool Cart Campground has 13 campsites'; catalog sites 1-13), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367741/campsites (all 13 STANDARD NONELECTRIC) and the FS page ('Potable water is not available at this site.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/spool-cart-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Wallowa-Whitman NF campground in forest on the banks of the upper Grande Ronde River, about 5 mi south of OR-244 on paved FR 51, with paved roads and accessible toilets; not maintained in the off-season. Recreation.gov calls the sites suitable for tents and small trailers and posts no lengths; call the forest to confirm a 23-ft rig fits. --Claude",
+ "summary": "FS page (May 2026) + rec.gov 10367741 (S&P only) + imagery: first-come confirmed (platform none, Scan & Pay / fee station); $10 confirmed (2026-27); count 12 -> 13; season stated (closed after bull elk season until early May) with dates in note; no hookups, vault toilets, no potable water confirmed; WATERFRONT riverfront -> creekside RECOMMENDED (channel ~7-12 m); FIT wording 'tents and small trailers' flagged; phone '' -> (541) 523-6391 (SO).",
+ "flags": [
+  "WATERFRONT riverfront -> creekside RECOMMENDED (no --AWH). On Esri imagery the upper Grande Ronde at Spool Cart is a ~7-12 m channel - creek-sized by the ~30 m rule. The loop road comes within ~15-25 m of it under mixed canopy; the FS says 'on the banks of the Grande Ronde River' and rec.gov lists 'River Access', but no site map, site coordinates or site photo name which sites sit on the bank, so the reviewer may take it further down to not waterfront under the unsure rule. Replacement evidence: 'Esri 2026-12-09: Grande Ronde channel ~7-12 m wide; Spool Cart loop within ~15-25 m of it under canopy; FS on the banks / rec.gov River Access; no sites named -> creekside'.",
+  "FIT (CRITERIA, keep with caveat): recreation.gov singles the campground out - '13 sites suitable for tents and small trailers' - and posts no lengths (Bird Track Springs on the same forest has no such wording, so it is not boilerplate). The stored note's 'spurs ~33-45 ft' has no agency source; it appears only on aggregators (AdventureGenie, AllStays, campingroadtrip '45 ft'), and no dated review naming a 23-ft+ rig was found. Dropped from the note; the note now carries a call-to-confirm line.",
+  "STATUS: open; the forest's Anthony Fire Area Closure covers the Anthony Fire perimeter (roads FSR 4300/4380/7312, Anthony Lakes area), not FR 51. The McCully Fire Closure was not opened this batch (batch p3-945 read it as trailhead closures in the Wallowa Mountains).",
+  "PHONE: stored '' -> (541) 523-6391, the Supervisor's Office - the only number on the FS page (rec.gov gives none). The La Grande Ranger District's own number is not on the pages read.",
+  "WEBSITE: add the recreation.gov Scan & Pay listing https://www.recreation.gov/camping/campgrounds/10367741 beside the FS page.",
+  "SITES: stored count 12 (derived) -> 13 per rec.gov's description and catalog.",
+  "PIN 45.20251,-118.39493 is on the loop road (= the FS/rec.gov point) - no move."
+ ]
+}
