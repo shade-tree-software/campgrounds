@@ -1,0 +1,52 @@
+{
+ "id": 11009,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.clackamas.us/parks/barton (plain curl 2026-12-09): 'Barton Park is a recreational gem located on the Clackamas River'; 'Camping 112 campsites; 103 with water and electric hookups / Water/electric hook-up sites / Primitive, non-utility sites, portable toilet nearby / Standard, non-utility sites, restrooms nearby / Group tent / Bunkhouse / Hammock'; 'RV dump / Non-camping RV dump station'; '1 boat ramp'; '19009 SE Barton Park Road, Boring / Information and Reservations: 503-742-4414'",
+  "https://www.clackamas.us/parks/parks-fees-and-fines (plain curl 2026-12-09, '2026/2027 Fee'): 'Camping – partial utility (H20/elec.) sites $42 / night', 'full utility (H20/elec./sewer) sites $48.25 / night', 'partial utility, Non-Oregon resident $52 / night', 'full utility, Non-Oregon resident $60 / night', 'standard sites (no utilities) $31.75', 'primitive sites $25.50', 'Hammock site $20.50'; 'Reservation fee – nonrefundable $12.25 / site'; 'Extra Vehicle Fee $10 / night'; 'Dump station $25.50' (non-campers)",
+  "https://reservations.clackamas.us/reservation/getresults.asp (Clackamas County Parks Camava engine, POST parent_idno=1 typeUrl=camping for 2027-08-10, plain curl 2026-12-09): Barton Park 98 'Partial Hookup' sites, 1 'Full Hookup' (021), 1 Double, 7 Primitive (101-107), 6 'Standard' (301-306), 6 Hammock, 2 HOST, group camp and bunkhouse, with GPS points; engine park record maxNights 14, bookable to 12/09/2027",
+  "https://reservations.clackamas.us/mbl/sitedetail.asp (POST, sites 301, 021 and 201 for 2027-08-10, plain curl 2026-12-09): 301 'NO RVs! Tents only! PRIMITIVE TENT Walk-In Campsite' (301-340 'Walk-in tent only'); 021 'Full Hook-Up site, medium-sized ... pull-thru driveway', 'Parking Length 45 ft', 'Electric (20 30 50 amps)'; 201 'Large, paved pull-thru site', 'RVs only', 'Parking Length 57 ft', 'Electric (20 30 50 amps)', 'Open May 1 - Oct 31, and Nov 1 - 15 for self-contained RVs only', 'Check in time is 3:00 pm Check out time is 1:00 pm', '1st Vehicle is free, add up to 1 extra vehicles for $10.00/vehicle/night'; sites renumbered for 2026 ('001-199: Standard, Partial/Full Hookups / 201-299: RVs only / 301-340: Walk-in tent only')",
+  "Esri World_Imagery export 2026-12-09 (900 m square centred 45.3812,-122.4055) with the engine's site points: the loops sit on a wooded bench north of the Clackamas River; the nearest sites (hammock 383-386, walk-in 302-305) are ~250 m and the RV loops 300 m+ from the river through forest; a gravel/aggregate yard and ponds lie north of the park; the stored pin 45.38120,-122.40480 is inside the 212-239 loop (fine)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 42, "nightly_high": 48.25, "currency": "USD", "reservation_fee": 12.25, "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "checked": "2026", "note": "Water/electric sites $42 a night, the one full-hookup site $48.25; non-Oregon residents $52 / $60. Walk-in tent, primitive and hammock sites are cheaper."},
+   "source": "https://www.clackamas.us/parks/parks-fees-and-fines ('2026/2027 Fee' table), read 2026-12-09; site types from https://reservations.clackamas.us/mbl/sitedetail.asp",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://reservations.clackamas.us/mbl/sitedetail.asp (sites 201 and 021: 'Electric (20 30 50 amps)'; 021 'Full Hook-Up site', the only full-hookup site in the engine's Barton list), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 112, "pull_through": true},
+   "source": "https://www.clackamas.us/parks/barton ('112 campsites; 103 with water and electric hookups') and https://reservations.clackamas.us/mbl/sitedetail.asp (021 and 201 'pull-thru'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"dump": true},
+   "source": "https://www.clackamas.us/parks/barton ('RV dump / Non-camping RV dump station'), read 2026-12-09",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://reservations.clackamas.us/mbl/camping/", "max_stay_nights": 14},
+   "source": "https://reservations.clackamas.us/mbl/camping/ (Barton Park 'minNights':1, 'maxNights':14), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "11-15", "note": "Open May 1 to October 31; November 1-15 for self-contained RVs only."},
+   "source": "https://reservations.clackamas.us/mbl/sitedetail.asp (site 201: 'Open May 1 - Oct 31, and Nov 1 - 15 for self-contained RVs only'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Large Clackamas County park on a wooded bench above the Clackamas River near Boring, a popular river-float put-in with a boat ramp and day-use areas. Most sites have water and electric; one site (021) has full hookups. Sites were renumbered in 2026: 001-199 hookup sites, 201-299 RV-only, 301-340 walk-in tent sites. --Claude",
+ "summary": "County park page + 2026/2027 fee table + Clackamas Camava engine (Barton list, sites 021/201/301) + imagery: fees $42-48.25 (+$12.25 reservation, extra vehicle $10; non-OR $52/$60), high corrected from the non-resident 60; electric 50 (20/30/50 A), water, sewer at one site (021); 112 sites, pull-throughs; dump; booking on reservations.clackamas.us, 14-night max; season May 1-Oct 31 + Nov 1-15 self-contained. Not waterfront CONFIRMED (river 250 m+ through forest).",
+ "flags": [
+  "FEES: stored nightly_high 60 was the non-Oregon-resident full-utility rate; the resident base range is $42 (water/electric) to $48.25 (full utility, one site). Non-resident rates are in fees.note.",
+  "HOOKUPS: stored sewer false (note prose) is wrong for one site: 021 is a 'Full Hook-Up site' (written sewer true). Electric 50 A newly written (20/30/50 A pedestals).",
+  "WATERFRONT not waterfront CONFIRMED: the engine's site points put every RV site 300 m+ from the Clackamas River through forest on a bench; the walk-in tent sites 301-306 carry an engine 'Waterview' tag but are tent-only.",
+  "FACILITIES: no current county page mentions showers; stored showers true (note prose) left alone, unverified.",
+  "PIN fine (inside the 212-239 loop). Phone 503-742-4414 matches the county page (the engine lists 503-742-4422 for the park)."
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": 11023,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/baker_bay_park___alcohol_free_park___campground_ (plain curl 2026-12-09): 'While the Corps manages the lake and reservoir operations, Lane County Parks leases and operates the campground and day-use areas'; 'Baker Bay park includes a 48 site campground, playground, 27 slip marina ... designated swimming area, boat ramp'; 'Campground features a single vault restroom and portable toilets'; 'the existing sewer system at Baker Bay is no longer usable ... Lane County is moving forward with plans to install new vault restroom facilities ... construction expected to begin in 2026/27'; 'The campground features tent and RV sites that accommodate up to 8 people. Two group sites ... The campground has potable water ... Enjoy scenic views, boating, fishing, and hiking just steps from your campsite. Open seasonally.'; 'For reservations, visit our on-line reservation portal 24-7, or call 541-682-2000'; features 'Campsites (no hook ups)', 'Restrooms (portable and vault)'",
+  "https://www.lanecountyor.gov/how_do_i/reserve/campsite__picnic_shelter_and_marina_reservations (plain curl 2026-12-09): '$10 Reservation Fee is non refundable'; 'Baker Bay Service Changes ... Campground/Marina Flush Restrooms/Showers: Closed' ('the indefinite closure of flush restroom and shower facilities')",
+  "https://reservations.lanecounty.org/mbl/camping/ (Lane County Parks Camava engine, plain curl 2026-12-09): Baker Bay Park parent_idno 2, minNights 1, maxNights 14, bookable 12/10/2026 to 12/09/2027; the camping notice repeats 'Campground/Marina Flush Restrooms/Showers: Closed', 'RV Dump Station: Closed' (with a stale 'Opens April 18, 2024 and closes September 30, 2024')",
+  "https://reservations.lanecounty.org/reservation/getresults.asp (POST parent_idno=2, typeUrl=camping, plain curl 2026-12-09): 45 family sites (2-21, 23-28, 30-48; 'RV/Tent' and 13 'Premier RV/Tent': 8, 9, 11, 12, 14, 17, 18, 19, 40, 41, 43, 44, 47) + 2 group sites, all dirt driveways, with GPS points; for 2027 every site 'Site is Closed' on April 1 and October 12, 20 sites open April 20, 31 open September 29",
+  "https://reservations.lanecounty.org/mbl/sitedetail.asp (POST, sites 2, 8 and 44, one night 2027-08-10, plain curl 2026-12-09): site 2 'Fees: $33.00 (Includes $10.00 Reservation Fee)', 'Parking Length 35 ft'; Premier sites 8 and 44 'Fees: $35.30 (Includes $10.00 Reservation Fee)', 'Parking Length 50 ft' / '72 ft', 'Waterview'; every site: 'MAXIMUM VEHICLE LENGTH IS 30FT. All RVs must have a tow vehicle on-site for the entire reservation. Campsites do not have water or electric hookups, but potable water is available throughout the campground ... ADA porta-potties are located near sites 19 and 21'; 'first 2 vehicles are free, add extra vehicles for $7.00/vehicle/night'; 'Max: 8 people'; check-in 2:00 PM, check-out 12:00 PM",
+  "Esri World_Imagery export 2026-12-09 (460 m square centred 43.7724,-122.9348) with the engine's site points: the loops fill a wooded point on the south shore of Dorena Lake, imaged near full pool (water up to the shore trees); Premier sites 43/44/47 are ~15-20 m and 11/12/14/17/18 ~30-35 m from the water edge, all behind/under a continuous conifer fringe; the boat ramp, marina, swim beach and day-use lawn are west of the loops; stored pin 43.7716,-122.9349 is ~90 m south of the site centroid 43.77233,-122.93444 (fine); USGS EPQS at site 44: 256.96 m"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 23, "nightly_high": 25.3, "currency": "USD", "reservation_fee": 10, "extra_vehicle": {"included": 2, "amount": 7, "per": "night"}, "checked": "2027", "note": "Standard RV/tent sites $23 and Premier (waterview) sites $25.30 a night, read for an August 2027 night."},
+   "source": "https://reservations.lanecounty.org/mbl/sitedetail.asp (sites 2, 8, 44 for 2027-08-10: '$33.00' / '$35.30' 'Includes $10.00 Reservation Fee'; 'first 2 vehicles are free, add extra vehicles for $7.00/vehicle/night'), read 2026-12-09",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://reservations.lanecounty.org/mbl/sitedetail.asp ('Campsites do not have water or electric hookups') and the county page ('Campsites (no hook ups)'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 48, "max_rig_ft": 30},
+   "source": "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/baker_bay_park___alcohol_free_park___campground_ ('a 48 site campground') and the engine's site descriptions ('MAXIMUM VEHICLE LENGTH IS 30FT'), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": false, "flush_toilets": false, "vault_toilets": true, "potable_water": true, "dump": false},
+   "source": "https://www.lanecountyor.gov/how_do_i/reserve/campsite__picnic_shelter_and_marina_reservations ('Campground/Marina Flush Restrooms/Showers: Closed', 'indefinite closure'), https://reservations.lanecounty.org/mbl/camping/ ('RV Dump Station: Closed') and the county park page ('a single vault restroom and portable toilets'; 'The campground has potable water'), read 2026-12-09",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://reservations.lanecounty.org/mbl/camping/", "window_opens_days": 365, "max_stay_nights": 14},
+   "source": "https://reservations.lanecounty.org/mbl/camping/ (Baker Bay: 'minNights':1, 'maxNights':14, bookable from 12/10/2026 to 12/09/2027), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Lane County campground on a wooded point on the south shore of Dorena Lake (a Corps flood-control reservoir that draws down in late summer), with a marina, boat ramp, swim area and day-use lawn beside it. Alcohol-free park. The flush restrooms, showers and dump station are closed indefinitely while the sewer system is replaced by vault restrooms (construction expected 2026/27); portable toilets and one vault restroom serve the campground. The booking page says every RV must have a tow vehicle on site for the whole stay: call Lane County Parks to confirm a motorhome without a towed car is accepted. --Claude",
+ "summary": "County page + Lane County Camava engine (site details for Aug 2027) + imagery: fees $23-25.30 + $10 reservation fee, extra vehicle $7 past 2; no hookups; 48 sites, max vehicle 30 ft; showers/flush/dump closed indefinitely, vault + portable toilets, potable water; reservable on reservations.lanecounty.org, 365-day window, 14-night max. Season left as stored (engine: closed Apr 1 and Oct 12 2027, partly open Apr 20 and Sep 29). Waterfront lead: Premier sites tagged 'Waterview' -> lakeview candidate.",
+ "flags": [
+  "CRITERIA (tow-vehicle rule): every Baker Bay site description reads 'All RVs must have a tow vehicle on-site for the entire reservation.' Probably aimed at dropped trailers, but read literally it would exclude a motorhome with no towed car. Kept with a call-to-confirm line in the note; reviewer decides.",
+  "WATERFRONT LEAD (not waterfront -> lakeview candidate): the engine tags the 13 Premier sites 'Waterview' (8, 9, 11, 12, 14, 17, 18, 19, 40, 41, 43, 44, 47; read on 8 and 44), and the county page says 'Enjoy scenic views'. On Esri imagery (near full pool) 43/44/47 sit ~15-20 m and 11/12/14/17/18 ~30-35 m from the water but behind/under a continuous conifer fringe on the shore, so no on-water value; an operator view tag on named RV sites (Parking Length 50-72 ft) supports lakeview. The stored evidence ('parking-lot-style RV rows set back ~100m+ ... from the cove') was read at 43.7718,-122.9362, the day-use/ramp area west of the loops, not at the campsites. No full-pool figure was read (the USACE teacup PDF did not download); the imagery shows the lake up to the shore trees.",
+  "FACILITIES: stored showers true is wrong now - showers and flush restrooms are closed indefinitely ('the indefinite closure of flush restroom and shower facilities'; replacement by vault restrooms, construction 2026/27); RV dump station closed. Written as false with that source; revisit when the new restrooms open.",
+  "SEASON: left as stored (approximate mid-April to mid-October). The engine's 2027 calendar has every site closed on April 1 and October 12, about 20 sites open from April 20 and 31 still open on September 29; its season notice still names 2024 dates.",
+  "PIN fine (~90 m south of the site centroid 43.77233,-122.93444). Phone 541-682-2000 matches the county page. Ownership local confirmed (county leases from USACE and runs and books it)."
+ ]
+}

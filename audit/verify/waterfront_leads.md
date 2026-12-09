@@ -1998,3 +1998,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10857 Sunset, Lake of the Woods (p3-931): rec.gov "lakefront views"; 033, 034, 048-050, 052 ~20-35 m from shore under canopy, photos show only a bright band - lakeview lead (kept not waterfront).
 - 11063 Toll Bridge Park (p3-931): county "Riverside" sites 63/65/67/69/71 on the East Fork Hood River (6-12 m) behind a trail and canopy - creekside lead.
 - 11043 Tucker Park (OR, Hood River County, p3-932): 13 'Riverside' sites ($40; 49, 55, 57, 58, 60-62, 64, 65, 68-71) sit behind a 25-45 m tree band on the 30-50 m Hood River - left not waterfront; riverview at most if someone re-reads them on imagery.
+- 11182 Bully Creek Reservoir (p3-933, lakeview kept): south end of the loops ~30 m from the high-water edge (NED 768.85 m at 44.02307,-117.40289 vs lake 767.35 m) behind a willow strip; pads not tied to site numbers - lakefront lead.
+- 11174 Barview Jetty (p3-933, coastal inland kept): the campground stands on the Barview dunes but the dune between the RV lot and the beach (~280-300 m) is wooded and no ocean/bay view from the RV rows - coastal shore (dunes branch) arguable.
