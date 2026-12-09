@@ -1,0 +1,65 @@
+{
+ "id": 10774,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/coyote-campground (plain curl 2026-12-09): 'Not maintained in the off-season.'; 'situated in an open pine forest and grassland. The site offers 6 tent/trailer sites. Primary activities include; camping (summer and during fall hunting season)'; 'Seasons of Use June-September'; 'Single Site: $10 per night ... Self-service pay station on site'; Wallowa Mountains Office (541) 426-5546; Latitude 45.84194444 / Longitude -117.1125833; directions Highway 3, Forest Road 46, Crow Creek Road, FS 4650 junction - 'Most of these roads are gravel.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10363556 (plain curl 2026-12-09): 'Coyote Campground offers 9 tent/trailer sites, with picnic tables, fire rings and parking spaces'; 'Season of use is primarily from June through October'; rule scanAndPay 'S&P Only' (first-come Scan & Pay, no reservations); amenities include Non-Potable Water, Vault Toilets, Self Pay Station; /rates 2026-05-15..10-12 and 2027 'First-come, First-served Season' WalkInS&PStandard $10; catalog 9 non-reservable STANDARD NONELECTRIC sites (no equipment or lengths listed)",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/alerts/mccully-fire-closure and anthony-fire-area-closure-1 (alerts linked from the page): neither names Coyote or Forest Road 46",
+  "Esri World_Imagery 2026-12-09 (600 m frame): open pine and grassland with dirt spurs and parked rigs around the stored pin; no lake, river or creek in the frame"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "none",
+    "fcfs": "always"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10363556 (rule scanAndPay 'S&P Only'; rate table 'First-come, First-served Season') + https://www.fs.usda.gov/r06/wallowa-whitman/recreation/coyote-campground ('Self-service pay station on site'), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 10,
+    "nightly_high": 10,
+    "currency": "USD",
+    "checked": "2027"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10363556/rates (2026 and 2027 first-come $10) + https://www.fs.usda.gov/r06/wallowa-whitman/recreation/coyote-campground ('Single Site: $10 per night'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 9
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10363556 ('offers 9 tent/trailer sites'; catalog 9 sites; the FS page says 6), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/coyote-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "06-01",
+    "closes": "09-30",
+    "note": "June-September per the Forest Service; recreation.gov says primarily June through October and sells first-come nights from mid-May to mid-October. Used by hunters in the fall; not maintained off-season."
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/coyote-campground ('Seasons of Use June-September') + https://www.recreation.gov/api/camps/campgrounds/10363556 ('primarily from June through October'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Wallowa-Whitman NF campground in open pine forest and grassland north of Enterprise, at the Forest Road 46 / 4650 junction; most of the access roads are gravel. Busy in the fall hunting season. --Claude",
+ "summary": "FS + rec.gov (Scan & Pay only) + alerts + Esri: first-come $10 (2026-27), vault toilets, no water, season June-September (rec.gov through October) - confirmed (manual); sites 9 (rec.gov) vs FS 6; not waterfront confirmed; phone empty -> (541) 426-5546; no closure.",
+ "flags": [
+  "PHONE: empty -> (541) 426-5546 (Wallowa Mountains Office, Joseph - the office on the FS page; the rec.gov facility has no phone). apply.py doesn't write it.",
+  "SITES: rec.gov says 9 tent/trailer sites (catalog 9), the FS page 6 - wrote 9 (catalog). No vehicle length published anywhere; imagery shows open grassy pull-ins with rigs parked - the stored fit caveat stands (dropped from the note as it no longer adds anything the reviewer needs; no limit is posted).",
+  "BOOKING: the rec.gov listing is Scan & Pay only (no reservations) - platform none, first-come. The stored rec.gov link 10363556 is that pay page - keep or drop at the reviewer's choice (it is the official payment channel).",
+  "SEASON conflict: FS 'June-September' vs rec.gov 'primarily from June through October' (rate table sells first-come nights 2026-05-15..10-12) - wrote FS months with both in season.note.",
+  "WATERFRONT not waterfront CONFIRMED: open pine/grassland, no water in a 600 m frame. PIN = FS point on the camp's spurs - fine. STATUS open (no alert names it). WEBSITES confirmed."
+ ]
+}

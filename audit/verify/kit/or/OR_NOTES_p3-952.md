@@ -1,0 +1,12 @@
+- 10929 Cottonwood Pit: pond kept (~0.25 ha, rigs 11-16 m on open gravel); free FCFS 14n; dump false; trailer-size caveat; pin ok (~100 m).
+- 10685 Cougar Crossing: riverview->lakeview rec (full pool 516.2 m along W edge 16-22 m; river 25-28 m creek-size); fees 19 (FS 18); some_sites; 10 sites; year-round.
+- 14890 Cougar Lane: booking operator/ResNexus + year_round; price last read AWH 10-05 $44.84 (engine unread); Google Agness RV Park 4.6/222, lodge 4.5/129; riverview lead (54-80 m); optional pin 42.5570,-124.0580 (47.9 m).
+- 10711 Cover: reopened (Site Open) -> status open; FCFS 14n $10 +$5 veh; 22 ft; creekside lead; pin ~100 m on road.
+- 10674 Cow Meadow: not waterfront confirmed (sites 87 m+ creek-size channel, 115 m+ meadow edge); $24 rec.gov (FS $21); 18 sites 30 ft; some_sites; season 05-08..10-18; phone -> 541-383-5300.
+- 10774 Coyote: S&P only FCFS $10; 9 sites (FS 6); season Jun-Sep (rec.gov to Oct); phone empty -> 541-426-5546; not wf confirmed.
+- 10916 Crescent: temporarily_closed (banner since spring 2026; Wayback open 2025-12-04, closed 2026-04-10); free FCFS; note: Crescent Creek; not wf.
+- 10663 Daley Creek: $8 +$5 veh FCFS 14n; 6 sites; Jun-Oct; phone empty -> 541-560-3400; not wf.
+- 10655 Daphne Grove: riverfront -> not wf rec (13-22 m, alder band 30-45 m); water false; 30 ft cleared; S&P FCFS $10+$3; website gateway -> 10393347.
+- 10899 Deadhorse Lake: lakeview confirmed (60-100 m); pin move ~460 m -> 42.5606,-120.7757 (2264.5 m); $6+$2; FCFS 14n; season 5/15-10/15; water conflict; phone -> 541-943-3114.
+- 10875 Deep Creek: creekside kept (FS 'four campsites along the creek'); pin move ~330 m -> 42.0576,-120.1740 (1782.5 m); year-round reduced; free FCFS 14n.
+- apply.py dry run: 11 results ready, 11 note rewrites, no !!.

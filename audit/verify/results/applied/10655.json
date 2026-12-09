@@ -1,0 +1,61 @@
+{
+ "id": 10655,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/daphne-grove-campground (plain curl 2026-12-09): 'located along the South Fork of the Coquille River located about 14 miles south of Powers, OR. With 14 forested campsites and easy paved access that can accommodate RVs ... There is a group shelter for up to 25 people.'; 'All sites are first come, first serve.'; 'This site is fully cashless ... Scan and Pay feature of the Recreation.gov app'; 'Maximum length of stay: 14 days'; 'Single Site: $10 per night / Additional Vehicle Fee: $3 per vehicle per night'; Powers Ranger District (541) 439-6200; Latitude 42.73601 / Longitude -124.05401; 'From Powers, OR, go 15 miles south on Forest Road 33.'; 'Vault Toilets'; 'Potable water is not available at this site. Surface water should be treated.'; 'Garbage disposal (from Memorial Day to Labor Day only)'",
+  "https://www.recreation.gov/api/camps/campgrounds/10393347 (plain curl 2026-12-09): 'Daphne Grove Campground', rule scanAndPay 'S&P Only'; '14 Campsites NO Potable water is available at this site. 4 Vault Toilets'; 'a quiet, riverside hideaway'; notice 'First come, first serve camping, limited to 14 days'; catalog 14 non-reservable STANDARD NONELECTRIC sites, no lengths, no site coordinates",
+  "https://www.recreation.gov/api/search?q=Daphne%20Grove: facility 10393347 (the stored https://www.recreation.gov/gateways/1108 is the whole forest's gateway page)",
+  "Esri World_Imagery 2026-12-09 (400 m and 160 m frames, leaf-off): the South Fork Coquille is ~13-22 m wide at the campground; the camp clearings lie between Forest Road 33 and the east bank, 30-45 m back from the water behind a 15-25 m band of leafless riparian shrubs/trees (alder/willow); no open gravel apron at the clearings; site positions not identifiable"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "none",
+    "fcfs": "always",
+    "max_stay_nights": 14
+   },
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/daphne-grove-campground ('All sites are first come, first serve.'; 'Maximum length of stay: 14 days') + https://www.recreation.gov/api/camps/campgrounds/10393347 (scanAndPay 'S&P Only'), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 10,
+    "nightly_high": 10,
+    "currency": "USD",
+    "extra_vehicle": {
+     "amount": 3,
+     "per": "night"
+    },
+    "note": "Cashless: pay on site with Scan & Pay in the Recreation.gov app."
+   },
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/daphne-grove-campground ('Single Site: $10 per night / Additional Vehicle Fee: $3 per vehicle per night'; 'fully cashless'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 14,
+    "max_rig_ft": null
+   },
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/daphne-grove-campground ('14 forested campsites and easy paved access that can accommodate RVs'; no length published - the stored 30 ft came from note prose and is cleared) + https://www.recreation.gov/api/camps/campgrounds/10393347 (14 sites, no lengths), read 2026-12-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/daphne-grove-campground ('Vault Toilets'; 'Potable water is not available at this site.') + https://www.recreation.gov/api/camps/campgrounds/10393347 ('NO Potable water'), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Rogue River-Siskiyou NF (Powers RD) campground in old-growth forest along the South Fork Coquille River, 15 miles south of Powers on Forest Road 33 (paved); group shelter for up to 25 and the Coquille River Falls Trail nearby. Garbage service only Memorial Day to Labor Day. No vehicle length is published: call the Powers Ranger District to confirm fit. --Claude",
+ "summary": "FS page + rec.gov (Scan & Pay only) + Esri: first-come, cashless $10 + $3 extra vehicle, 14 nights, 14 sites, vault toilets - confirmed (manual); potable water true -> false; unsourced 30-ft length cleared; WATERFRONT riverfront -> not waterfront recommended (13-22 m creek-sized channel; clearings 30-45 m back behind an alder/willow band); rec.gov link -> facility 10393347.",
+ "flags": [
+  "WATERFRONT riverfront -> not waterfront (recommended; no --AWH). Width: the South Fork Coquille measures ~13-22 m at the campground on Esri - creek-sized, so riverfront is out on width alone (creekside at most). Creekside: the camp clearings sit 30-45 m back from the water behind a 15-25 m band of leafless riparian shrubs/trees (alder/willow) - no open apron (the p3-660 Honeymoon Flat rule: willow growth between pad and small creek is not creekside however close); rec.gov has no site coordinates or photos to name a site at the bank. CREEKSIDE LEAD: a campsite photo or site map showing a pad with an open path to the water would earn creekside. The stored evidence ('14 RV sites on an open grass/gravel flat ... within ~20-40m over an open apron') does not match the imagery; replacement: 'Esri 2026-12-09 leaf-off: South Fork Coquille ~13-22 m wide; clearings 30-45 m from the water behind a 15-25 m alder/willow band; no open apron; sites not placeable -> not waterfront (creekside lead)'. Rec.gov calls it 'a quiet, riverside hideaway' (marketing).",
+  "FACILITIES: stored potable_water true (note prose 'drinking water (Memorial Day-Labor Day)') -> false: FS 'Potable water is not available at this site. Surface water should be treated.'; rec.gov 'NO Potable water'. The Memorial Day-Labor Day window is the garbage service.",
+  "FIT: stored max_rig_ft 30 has no source (FS: 'easy paved access that can accommodate RVs', no length) - cleared; call line in the note.",
+  "WEBSITE: https://www.recreation.gov/gateways/1108 (the forest's gateway) -> https://www.recreation.gov/camping/campgrounds/10393347 (this campground's Scan & Pay page); FS link confirmed. PHONE (541) 439-6200 confirmed. apply.py writes neither.",
+  "PIN 42.7358,-124.0548 is in the trees just west of Forest Road 33, ~20-40 m from the clearings' centre (~42.7360,-124.0550) - no move. No season is published (left absent). STATUS open (no alert names it)."
+ ]
+}

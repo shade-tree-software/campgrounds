@@ -1,0 +1,60 @@
+{
+ "id": 10899,
+ "checked": "2026-12-09",
+ "sources": [
+  "https://www.fs.usda.gov/r06/fremont-winema/recreation/deadhorse-lake-campground (plain curl 2026-12-09): 'Site Closed' (out of season); 'situated on Deadhorse Lake, a high-mountain lake with grassy and pebble beaches. The lake, elevation 7372 feet, spans 31 acres'; 'There are nine tent and trailer sites ... It also features seven group campsites; some larger sites are located further from the lakeshore. There is also a hand pump for potable water.'; 'boat launch and separate day use area'; 'All camping is first-come, first-served, and weekends and holidays are generally full.'; 'Seasons of Use 05/15 - 10/15'; 'Electric boat motors only, 5 mph speed limit.'; 'Single Site: $6 per night / Additional Vehicle Fee: $2 per vehicle per night'; Paisley Ranger District (541) 943-3114; Latitude 42.561087 / Longitude -120.774277; FS Roads 33, 28 and 033; 'Vault toilet(s)'; but also 'Potable water is not available at this site.'",
+  "https://www.fs.usda.gov/r06/fremont-winema/alerts/fremont-winema-national-forest-14-day-stay-limit (the only alert linked)",
+  "https://www.recreation.gov/api/search?q=Deadhorse%20Lake (plain curl 2026-12-09): no Deadhorse Lake facility - first-come only",
+  "Esri World_Imagery 2026-12-09 (800 m, 260 m and 220 m frames): burned forest with scattered regrowth; two camping areas - a figure-8 double loop ~100 m north-east of the lake (around 42.5606,-120.7757, beside the FS point) and a road with spurs along the south-west shore 60-75 m from the water over open burned ground (around 42.5577,-120.7782); a turnaround with a dock at the lake's east tip is the boat launch/day use; the stored pin 42.55652,-120.77460 is in burned forest ~150 m south of the lake, on neither loop",
+  "EPQS 2026-12-09: 2264.5 m at 42.5606,-120.7757 (lake at 7,372 ft = 2247 m per FS)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always",
+    "max_stay_nights": 14
+   },
+   "source": "https://www.fs.usda.gov/r06/fremont-winema/recreation/deadhorse-lake-campground ('All camping is first-come, first-served') + forest alert '14 Day Stay Limit' + rec.gov search (no listing), read 2026-12-09",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 6,
+    "nightly_high": 6,
+    "currency": "USD",
+    "extra_vehicle": {
+     "amount": 2,
+     "per": "night"
+    }
+   },
+   "source": "https://www.fs.usda.gov/r06/fremont-winema/recreation/deadhorse-lake-campground ('Single Site: $6 per night / Additional Vehicle Fee: $2 per vehicle per night'), read 2026-12-09",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-15",
+    "closes": "10-15"
+   },
+   "source": "https://www.fs.usda.gov/r06/fremont-winema/recreation/deadhorse-lake-campground ('Seasons of Use 05/15 - 10/15'), read 2026-12-09",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 9
+   },
+   "source": "https://www.fs.usda.gov/r06/fremont-winema/recreation/deadhorse-lake-campground ('There are nine tent and trailer sites'; plus seven group sites), read 2026-12-09",
+   "method": "manual"
+  }
+ },
+ "note": "Fremont-Winema NF (Paisley RD) campground on Deadhorse Lake, a 31-acre high-mountain lake (7,372 ft) with grassy and pebble beaches, about 1 hr 20 min from Paisley by FS Roads 33, 28 and 033. Seven group sites besides the family sites; the larger sites sit further from the shore. Boat launch and day-use area; electric motors only, 5 mph. Weekends and holidays are generally full. The surrounding forest is burned, so there is little shade. --Claude",
+ "summary": "FS page + alert + rec.gov search + Esri: first-come, $6 + $2 extra vehicle, 14 nights, season 05-15..10-15, 9 tent/trailer sites (+7 group) - confirmed (manual); lakeview CONFIRMED (camp loops 60-100 m from the shore over open burned ground); potable water conflict on the FS page (left); PIN move ~460 m to the camping loops; phone -> (541) 943-3114.",
+ "flags": [
+  "WATERFRONT lakeview CONFIRMED (no --AWH): Deadhorse Lake is 31 acres (FS) - a lake. Camping is on two areas: the south-west shore road/spurs 60-75 m from the water and the north-east figure-8 loops ~100 m back, both over open burned ground with scattered small trees (sightline open, beyond ~50 m, so not lakefront); the turnaround with a dock at the east tip is the boat launch/day use. The FS says 'some larger sites are located further from the lakeshore'. Natural lake (no drawdown figure needed). Replacement evidence (the stored one was read at a pin off both loops): 'Esri 2026-12-09: burned forest; SW shore camp spurs 60-75 m and NE figure-8 loops ~100 m from Deadhorse Lake (31 ac) over open ground -> lakeview'.",
+  "PIN MOVE (~460 m): stored 42.55652,-120.77460 sits in burned forest ~150 m south of the lake on no loop. Target 42.5606,-120.7757 (the north-east figure-8 loops beside the FS point 42.561087,-120.774277), NED 2264.5 m (stored elevation 2251). The south-west shore camping road (~42.5577,-120.7782, ~260 m from the stored pin) is the other camping area; which one holds the nine family sites is not published - the reviewer may prefer it.",
+  "FACILITIES conflict on the FS page: 'There is also a hand pump for potable water' vs the amenity line 'Potable water is not available at this site.' Stored potable_water true (derived) left; call Paisley RD to settle (no length is published either).",
+  "PHONE: 541-947-6200 -> (541) 943-3114 (Paisley Ranger District, the office on the FS page; 541-947-6200 is the forest supervisor's office in Lakeview). apply.py doesn't write it. WEBSITE confirmed.",
+  "STATUS: 'Site Closed' = off-season (season 05/15-10/15); the only forest alert is the 14-day stay limit. GROUP SITES: seven group campsites share the campground - not an issue for a general campground with nine family tent/trailer sites."
+ ]
+}

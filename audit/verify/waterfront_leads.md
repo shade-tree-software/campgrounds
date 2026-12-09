@@ -2027,3 +2027,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 11070 Woods County (p3-946, riverview kept): northernmost back-in RV site - riverfront lead.
 - 10778 Armstrong, Clackamas (p3-948, riverview kept): the only two sites a 23-ft rig fits are both on the water - 011 (26 ft, 45.162199,-122.151884) ~29 m over an open gravel bank, 007 (24 ft, 45.161841,-122.151792) ~11 m behind riparian shrubs; river ~35-45 m. Two sites (South Shore 10969 precedent) - riverfront lead.
 - 10910 Butler Bar, Elk River (p3-949, not waterfront kept): river ~12-20 m, pads ~25-30 m through a tree belt, no site numbers - creekside lead.
+- 10685 Cougar Crossing (p3-952, riverview->lakeview): full-pool contour 16-22 m from rigs near 44.0576,-122.2199 over an open bar; rec.gov tags 02/03/04/06/10 - lakefront lead once sites can be placed.
+- 14890 Cougar Lane Lodge & RV (p3-952, not waterfront kept): operator '1500 feet of River Frontage'; west RV row 54-80 m from the Rogue partly under trees - riverview lead.
+- 10711 Cover (p3-952): Jackson Creek under canopy - creekside lead.
