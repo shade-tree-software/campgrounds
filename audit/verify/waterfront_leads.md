@@ -2078,3 +2078,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10941 Smith River Falls (p3-968, riverfront -> riverview): two bank sites 12-18 m from a ~50 m river - riverfront if a third is shown.
 - 10669 Southwest Shore (p3-968, lakefront -> lakeview): sites 9-11.5 near the full-pool line - lead.
 - 10957 Spalding Pond (p3-968, pond -> not): NE clearing ~28 m from the pond behind conifers - pond lead.
+- 10799 Tahkenitch Landing (p3-969, lakeview kept): rim sites 003/004/008 0-6 m from the lake over grass (rec.gov RVs to 25 ft), but FS/rec.gov 'Sites 1 - 8 have no turnarounds and are limited to tent camping or small campers' - lakefront lead.
+- 10960 Thompson Reservoir (p3-969, lakefront kept): ~3-4 unnumbered ramp-loop pads ~46 m from the Gazetteer surface edge over open ground - lakeview if numbered sites are required.
+- 10980 Three C Rock (p3-969, not waterfront kept): rec.gov tags all 5 'Riverfront'; only 2-3 within ~50 m of the cobble-bar top - lead.
+- 10970 Three Creek Meadow / 10816 Tamarack (p3-969): creekside leads (004 ~25-45 m; Tamarack under canopy).

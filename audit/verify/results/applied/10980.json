@@ -1,0 +1,51 @@
+{
+ "id": 10980,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/umpqua/recreation/three-c-rock-campground (plain curl 2026-12-10): 'Named after a historic Civilian Conservation Corps Camp that was built in the late 1930s, Three C Rock Campground is situated on the South Umpqua River. This campground, with eight campsites, is a great spot for families to relax under a canopy of mixed conifers ... this is the only spot along the South Umpqua River where fishing is permitted. Be prepared for poison oak'; alert 'Forest-operated Developed Recreation Sites are No Longer Accepting Cash or Check'; 'First-come, first-serve, pay envelopes and fee tubes or boxes are located on site: Single site: $10 per night Additional vehicle fee: $5 per vehicle per night'; 'Maximum length of stay anywhere on the forest is 14 days.'; 'Tiller Ranger Station ... Phone: 541-825-3100'; 'Latitude: 43.051923 Longitude: -122.78216' (wrong - see flags); directions OR-227 to Tiller, County Road 46 4 miles; 'Max vehicle length 35 feet.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; forest alerts: prescribed burning, no cash/check, Umpqua Hot Springs - none closes this campground",
+  "https://www.recreation.gov/api/search?q=Three%20C%20Rock + https://www.recreation.gov/api/camps/campgrounds/10377594 (plain curl 2026-12-10): 'Three C Rock Campground', point 42.964721,-122.888348; rules scanAndPay 'S&P Only', maxStay 14 nights; 'Five tent/trailer sites Two vault toilets Each site has a picnic table and fire ring Next to Three C Rock Picnic Area and Boat Launch/Swimming area Open year-round; first come, first serve Maximum trailer length: 35 feet'; notice '... Electric or water hook ups are not available. Drinking water is not available ... There is no cell phone coverage ... Must pay via Scan & Pay onsite with the Recreation.gov app.'; 'For facility specific information, please call (541) 440-4930.'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10377594 (plain curl 2026-12-10): 5 non-reservable STANDARD NONELECTRIC sites 1-5, every equipment type incl. RV/Trailer/Fifth Wheel; Max Vehicle Length 35 (site 4: 55); driveways 35-60 ft; all tagged 'Proximity to Water: Riverfront'; per-site coordinates",
+  "Esri World_Imagery export (plain curl 2026-12-10, 0.38 m/px, centred 42.9640,-122.8883) with the catalog points: sites 1-3 on an open flat E of the road at the edge of a wide bare cobble bar; sites 4-5 under conifers S of them; the South Umpqua's summer wetted channel is ~19-23 m wide and runs ~85-95 m from the nearest sites (3, 4, 5) across the bar; the bar's upper edge is ~34 m from site 3 and ~45 m from site 2"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14, "note": "First-come; pay by Scan & Pay on site with the Recreation.gov app (no cash or checks; no cell coverage at the campground)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377594 (scanAndPay 'S&P Only'; 'Must pay via Scan & Pay onsite with the Recreation.gov app'; maxStay 14) + FS alert 'No Longer Accepting Cash or Check', read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2026-12", "extra_vehicle": {"included": 1, "amount": 5, "per": "night"}},
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/three-c-rock-campground ('Single site: $10 per night Additional vehicle fee: $5 per vehicle per night'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 5, "max_rig_ft": 35},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377594 ('Five tent/trailer sites'; 'Maximum trailer length: 35 feet') + catalog (5 sites, Max Vehicle Length 35) + FS page ('Max vehicle length 35 feet'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377594 ('Two vault toilets'; 'Drinking water is not available') + FS page, read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377594 ('Electric or water hook ups are not available.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377594 ('Open year-round; first come, first serve'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Umpqua NF (Tiller RD) campground on the South Umpqua River 4 miles up County Road 46 from Tiller, named for a late-1930s Civilian Conservation Corps camp; next to the Three C Rock picnic area and boat launch/swimming area. The only spot on the South Umpqua where fishing is permitted. Sites 1-3 sit at the edge of a wide cobble bar, with the river's summer channel about 90 m away; 4 and 5 are under conifers. No cell coverage, and payment is by the Recreation.gov app only. Watch for poison oak. --Claude",
+ "summary": "FS page + rec.gov record/catalog + Esri: first-come (rec.gov 10377594 Scan & Pay only, app payment, no cash), 14-night limit, $10 + $5 extra vehicle, 5 sites (rec.gov; FS says 8), max 35 ft, 2 vault toilets, no water/hookups, open year-round - derived -> manual. Not waterfront KEPT: summer channel ~19-23 m wide (creek by size) and ~85-95 m from the nearest sites across a bare cobble bar; rec.gov 'Riverfront' tags are a re-audit lead. FS page carries wrong coordinates (Boulder Creek's area). Pin fine; phone kept.",
+ "flags": [
+  "WATERFRONT not waterfront KEPT (batch question; no --AWH), with a re-audit lead: rec.gov tags all five sites 'Riverfront' and the FS says 'situated on the South Umpqua River'. On Esri (0.38 m/px) the summer wetted channel is ~19-23 m wide (creek-sized at the campground) and lies ~85-95 m from the nearest sites (3 at 42.96422,-122.88781; 4 at 42.96343,-122.88870; 5 at 42.96290,-122.88894) across a wide bare cobble bar; the bar's upper edge is ~34 m from site 3 and ~45 m from site 2. Measured to the water the river actually carries most of the year, no site is within ~50 m, so no on-water value; there is no creek-view tier. If the reviewer measures to the winter high-flow edge (the bar top) as the high-water line, sites 2-3 (two sites, a lead only) sit within ~50 m over open cobble with a channel then wider than 30 m - riverfront at two sites is not enough under the 3-site rule.",
+  "BOOKING CONDITION (motorhome alone): rec.gov 'There is no cell phone coverage' and 'Must pay via Scan & Pay onsite with the Recreation.gov app', with the FS alert 'Forest-operated Developed Recreation Sites are No Longer Accepting Cash or Check' - a camper arriving without the app set up (or without signal to pay) may be unable to pay. The FS page's 'pay envelopes and fee tubes' text is stale against the alert.",
+  "SITE COUNT: rec.gov catalog and description give 5 sites; the FS page says 'eight campsites' - wrote 5 (rec.gov).",
+  "FS PAGE COORDINATES WRONG: the FS page gives 'Latitude: 43.051923 Longitude: -122.78216', ~13 km NE near Boulder Creek Campground (rec.gov 10377492 at 43.05317,-122.77660); rec.gov's point 42.964721,-122.888348 matches the stored pin and the site catalog. Stored pin 42.96472,-122.88835 is on the campground road ~100 m from the site centroid - no move.",
+  "PHONE 541-825-3100 kept (Tiller Ranger Station on the FS page); rec.gov gives (541) 440-4930 for facility information. WEBSITE: add https://www.recreation.gov/camping/campgrounds/10377594 (Scan & Pay listing) beside the FS page. STATUS: open year-round; no closure alert."
+ ]
+}

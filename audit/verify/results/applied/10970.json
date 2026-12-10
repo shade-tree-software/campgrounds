@@ -1,0 +1,56 @@
+{
+ "id": 10970,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/267074 (plain curl 2026-12-10): 'THREE CREEKS MEADOW CAMPGROUND', phone 541-323-1746 (Hoodoo concession); 'Three Creeks Meadow Campground can accommodate RV, trailer or tent-campers however water and electric hookups are not available. This is a no water facility ... the campground has vault toilets available. This campground shares the area with the Three Creeks Meadow Horse Camp which is designed for horse campers only; be advised there may be horses in the area. Sites 001-011 are for regular camping and the adjacent horse camp sites 012-020 are for horse camping only.'; 'Named for the adjacent Three Creeks Lake, this campground is just a short drive from the water'; notices 'One RV with tow vehicle per single site ... Extra vehicle will be charged a per night fee', 14 consecutive / 28 nights a year; rules maxConsecutiveStay 14, maxStay 28 each year, weekend/holiday minimums 0; directions 'From Sisters, OR: Travel 15.2 miles south on Forest Road 16'",
+  "https://www.recreation.gov/api/camps/campgrounds/267074/campsites (plain curl 2026-12-10): 11 sites, all 'Loop 1' - 001, 003-007, 009-011 STANDARD NONELECTRIC (RV/Trailer/Tent), 002 MANAGEMENT, 008 HOST; no horse sites in this facility. https://www.recreation.gov/api/search/campsites?fq=asset_id%3A267074: 001 non-reservable, 003-011 reservable; max vehicle 001 40, 003 50, 004 50, 005 40, 006 30, 007 30, 009 50, 010 24, 011 40",
+  "https://www.recreation.gov/api/camps/campgrounds/267074/rates (plain curl 2026-12-10): STANDARD NONELECTRIC $24 - 'Walk In First-come, First-served Season' 2026-06-12..07-02 and 2027-06-11..07-01; Peak 2026-07-03..09-26 and 2027-07-02..09-25",
+  "https://www.fs.usda.gov/r06/deschutes/recreation/three-creek-meadow-campground (stored link) answers 404; .../three-creeks-meadow-campground 404; no Wayback capture",
+  "https://www.fs.usda.gov/r06/deschutes/recreation/three-creek-meadow-horse-camp (plain curl 2026-12-10): 'Three Creeks Meadow Horse Camp is one of four facilities located near Three Creeks Lake and the designated horse camp for the Three Creeks area.'; 'Horse campgrounds have been designed to accommodate people who need to corral their horses ... please consider camping elsewhere if you do not have a horse.'; 'Tentative Opening: June 12, 2026 - September 27, 2026'; 'Camping in the meadow is absolutely prohibited.'; 'The Maximum spur length is 30 ft.'; 'Single Campsite Rate: $21/night Single Horse Campsite Rate: $23/night One vehicle included with reservation - Each Additional Vehicle: $10.00'; 'Sisters Ranger District ... Phone: (541) 549-7700'; 'Latitude: 44.11235833 Longitude: -121.6256195'; 'Vault toilet(s)'; 'Potable water is not available'; the linked map (stelprd3805358.pdf) answers 404",
+  "Esri World_Imagery exports (plain curl 2026-12-10, 0.62 and 0.24 m/px) with the rec.gov points: the general sites 001-011 run N along their own spur to a loop at the meadow edge; the horse camp (trailers, corral-coloured ground) sits ~100 m S of site 011 on a separate W spur at the junction where the general spur leaves the access road; a trailhead lot lies farther S. A meandering meadow creek (~2-3 m wide) runs W of the north loop: ~25-45 m from the site 004 pad, ~45 m from 003 and ~40-50 m from 005, across open dry meadow with a thin shrub fringe at the channel",
+  "USGS EPQS (lidar 1 m) 2026-12-10: general-site centroid 44.11423,-121.62541 = 1930.8 m"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14, "note": "Site 001 is first-come; 003-011 are reservable on recreation.gov from early July. From mid-June to early July (2026: June 12 to July 2) every site is first-come. 28 nights a year at most."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A267074 (001 non-reservable) + https://www.recreation.gov/api/camps/campgrounds/267074/rates ('Walk In First-come, First-served Season' 2026-06-12..07-02) + rules (maxConsecutiveStay 14; maxStay 28 each year), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 24, "nightly_high": 24, "currency": "USD", "checked": "2026-12", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "note": "recreation.gov charges $24 in 2026-2028; the FS horse-camp page still posts $21 for a single campsite. Each additional vehicle $10 a night."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267074/rates ($24) + https://www.fs.usda.gov/r06/deschutes/recreation/three-creek-meadow-horse-camp ('Each Additional Vehicle: $10.00'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 9, "max_rig_ft": 50},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267074/campsites (9 public STANDARD sites 001, 003-007, 009-011; 002 management, 008 host) + catalog max vehicle 24-50 ft, read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267074 ('This is a no water facility'; 'vault toilets available'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267074 ('water and electric hookups are not available'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "06-12", "closes": "09-27", "note": "2026 dates (FS: 'Tentative Opening: June 12, 2026 - September 27, 2026'); recreation.gov loads June 11 to September 25 for 2027."},
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/three-creek-meadow-horse-camp ('Tentative Opening: June 12, 2026 - September 27, 2026') + recreation.gov rates (2027-06-11..09-25), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Deschutes NF (Sisters RD) campground on the edge of a meadow below Tam McArthur Rim, 15.2 miles south of Sisters on Forest Road 16, a short drive north of Three Creeks Lake. The general sites (001-011) run along their own spur; the Three Creek Meadow Horse Camp (sites 012-020, horse campers only) sits beside it on a separate spur off the same access road, so horses may be about. Site 010 takes 24 ft at most. No camping in the meadow. --Claude",
+ "summary": "rec.gov record/campsites/catalog/rates + FS horse-camp page + Esri + lidar: 9 public sites (001 first-come, 003-011 reservable; all first-come mid-June to early July), $24 (rec.gov; FS $21) + $10 extra vehicle, max 50 ft, vault, no water/hookups, season 6/12-9/27 (2026) - derived -> manual. HORSE: horse camp 012-020 is explicitly horse-only on its own spur ~100 m S - keep. Not waterfront kept; CREEKSIDE LEAD at 003/004/005 (meadow creek ~25-50 m over open meadow). Stored FS link 404. Pin sits on the horse camp: move 228 m to the general sites.",
+ "flags": [
+  "HORSE (batch question): explicitly separate - keep. recreation.gov: 'This campground shares the area with the Three Creeks Meadow Horse Camp which is designed for horse campers only ... Sites 001-011 are for regular camping and the adjacent horse camp sites 012-020 are for horse camping only.' The rec.gov facility now holds only 001-011 (Loop 1); the horse camp has its own FS page ('the designated horse camp for the Three Creeks area ... please consider camping elsewhere if you do not have a horse'). On Esri the general sites run N on their own spur and the horse camp (trailers, corral ground) sits ~100 m S of site 011 on a separate W spur; they share only the access road at the junction. Not a split (the horse camp is horse-only, out of scope). Per the South Steens precedent this is a keep; the note says horses may be about.",
+  "PIN MOVE (on the wrong camp): stored 44.11220,-121.62580 sits in the horse camp (the FS horse-camp page's point is 44.11236,-121.62562). Move to the general-site centroid 44.11423,-121.62541 (NED/lidar 1930.8 m), 228 m N. Stored elevation_meters 1934.",
+  "WATERFRONT not waterfront KEPT, CREEKSIDE LEAD (no --AWH): a meandering meadow creek ~2-3 m wide runs W of the north loop. Measured on Esri 0.24 m/px: the site 004 pad (trailer ~44.11461,-121.62575) is ~25-45 m from the channel, 003 (44.11500,-121.62550) ~45 m, 005 (44.11451,-121.62542) ~40-50 m, across open dry meadow with a thin shrub fringe at the creek - an easy walk. Three sites at or inside the ~50 m bound, only 004 clearly so; the FS bars camping in the meadow but not walking it. Lean: creekside at 003/004/005 if the reviewer accepts the ~45-50 m readings, else a lead. Three Creeks Lake is ~2 km S - no lake value.",
+  "FEES: recreation.gov $24 (2025-2028) vs the FS horse-camp page's $21 single campsite - wrote rec.gov. The FS 'Maximum spur length is 30 ft' is on the horse-camp page (its own spurs); the general sites' catalog gives 24-50 ft.",
+  "WEBSITE: the stored https://www.fs.usda.gov/r06/deschutes/recreation/three-creek-meadow-campground answers 404 (no Wayback capture) - drop it; the only FS page now is the horse camp's (https://www.fs.usda.gov/r06/deschutes/recreation/three-creek-meadow-horse-camp), which is not this campground. Keep https://www.recreation.gov/camping/campgrounds/267074. NAME: recreation.gov calls it 'Three Creeks Meadow Campground' (stored 'Three Creek Meadow Campground').",
+  "ACCESS: the stored note's 'last few miles of FR 16 rough' has no agency source (rec.gov and the FS horse page say only '15.2 miles south on Forest Road 16') - dropped.",
+  "PHONE 541-549-7700 kept (Sisters RD on the FS page); recreation.gov lists the concessionaire at 541-323-1746. BOOKING CONDITION: reserved sites must be occupied by noon the day after arrival or are released - nothing a motorhome alone would fail."
+ ]
+}

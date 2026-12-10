@@ -1,0 +1,52 @@
+{
+ "id": 10799,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/siuslaw/recreation/tahkenitch-landing-campground (plain curl 2026-12-10): 'On the shores of Tahkenitch Lake ... Sites that fit tents or small campers sit on the rim of the lake, while larger sites that accommodate RVs are up the hill overlooking the lake. ... Vault toilets are onsite ... Sites 1 - 8 have no turnarounds and are limited to tent camping or small campers.'; 'All campsites in the Oregon Dunes National Recreation Area require a reservation. Reservations can be made online at Recreation.gov or by calling 1-877-444-6777.'; 'Seasons of Use Year-round'; 'Campsite fee: $22 per night'; 'Oregon Dunes National Recreation Area ... Phone: (541) 271-6000'; 'Potable water is not available at this site.'; 'Horse/Pack animals are not allowed at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/233886 (plain curl 2026-12-10): 'TAHKENITCH LANDING', phone 541-271-6000; 'Sites 2 - 8 have no turnarounds and are limited to tent camping or small campers.'; notices 'Forest Service-operated campsites on the Siuslaw National Forest are currently available by online reservation only', 'There is a 14-day in 30 rolling days camping limit', 'No water available', 'No RV hookups provided', 'Each site has a 2 vehicle limit', mosquitoes April-August; rules maxStay 14 (rolling 30 days), minHolidayWeekendStay 3 (hard), reservationCutOff 0",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A233886 (plain curl 2026-12-10): 15 reservable STANDARD NONELECTRIC sites - 003 25 ft, 004 25, 008 25 (RV/Tent; 003/004 also Trailer), 009 40, 010 20, 012 25, 014 40, 015 25, 016 21, 018 20, 020 30, 022 25, 024 30, 025 30, 027 30; no Proximity to Water tags",
+  "https://www.recreation.gov/api/camps/campgrounds/233886/rates (plain curl 2026-12-10): STANDARD NONELECTRIC $22 all year 2026, 2027, 2028",
+  "Esri World_Imagery exports (plain curl 2026-12-10, 0.33 and 0.23 m/px) with the catalog points: 003 (43.80038,-124.14595), 004 (43.80047,-124.14588) and 008 (43.80079,-124.14571) sit on the lake rim within ~0-6 m of the water over a grassy fringe; 018 ~25 m back in trees; the upper RV loop (009-027) is 25-150 m back behind a tree cluster; boat ramp and docks at the south end"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "never", "max_stay_nights": 14, "min_stay": [{"nights": 3, "applies": "holiday"}], "note": "Reservation only (Oregon Dunes NRA); same-day bookings allowed online. 14 nights in any rolling 30 days, forest-wide."},
+   "source": "https://www.fs.usda.gov/r06/siuslaw/recreation/tahkenitch-landing-campground ('All campsites in the Oregon Dunes National Recreation Area require a reservation.') + https://www.recreation.gov/api/camps/campgrounds/233886 (maxStay 14 rolling 30 days; minHolidayWeekendStay 3; reservationCutOff 0), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 22, "nightly_high": 22, "currency": "USD", "checked": "2026-12"},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233886/rates ($22 2026-2028) + FS page ('Campsite fee: $22 per night'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 15, "max_rig_ft": 40},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A233886 (15 sites, max vehicle 20-40 ft), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/siuslaw/recreation/tahkenitch-landing-campground ('Vault toilets are onsite'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233886 (notice 'No RV hookups provided'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.fs.usda.gov/r06/siuslaw/recreation/tahkenitch-landing-campground ('Seasons of Use Year-round'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Siuslaw NF campground in the Oregon Dunes NRA on the shore of Tahkenitch Lake, just east of US-101 9 miles north of Reedsport, with a boat ramp and day-use area. The lake-rim sites (003, 004, 008) have no turnarounds and are meant for tents or small campers, though recreation.gov lists them for RVs up to 25 ft; the larger RV sites sit up the hill overlooking the lake. The Tahkenitch Dunes Trail across the highway reaches the ocean beach. Two vehicles per site; mosquitoes can be heavy April to August. --Claude",
+ "summary": "FS page + rec.gov record/catalog/rates + Esri: reservation-only on rec.gov (fcfs never), 14 in 30 days, 3-night holiday minimum, $22, 15 sites (max 40 ft), vault, no water, no hookups, year-round - derived -> manual. WATERFRONT UPGRADE LEAD lakeview -> lakefront on lake-rim sites 003/004/008 (rec.gov RV 25 ft, 0-6 m from the water) - but FS limits sites 1-8 to 'tent camping or small campers'. Pin fine; phone confirmed.",
+ "flags": [
+  "WATERFRONT LEAD (batch question), lakeview -> lakefront: on Esri (0.23 m/px) the three lake-rim sites 003 (43.80038,-124.14595), 004 (43.80047,-124.14588) and 008 (43.80079,-124.14571) sit 0-6 m from the water over a grassy fringe - a kayak launches from the site; Tahkenitch is a natural lake (2,118 acres) and the imagery water edge is the normal shore. All three are reservable nightly and recreation.gov lists them for an RV up to 25 ft (003/004 also trailers), so a 23-ft rig is offered them (AWH 2026-11-02 engine-offer rule). Against: FS and rec.gov both say 'Sites 1 - 8 have no turnarounds and are limited to tent camping or small campers' (rec.gov says 2-8), i.e. back-in/back-out spurs. The upper RV sites the stored lakeview rests on ('larger sites that accommodate RVs are up the hill overlooking the lake') are 25-150 m back behind trees (015 ~26 m, 016 ~30 m, 018 ~25 m in trees) - lakeview holds for them. Reviewer decides whether the three small-camper rim sites earn lakefront (exactly 3 sites); if not, lakeview stands. Evidence text if upgraded: 'rec.gov catalog + Esri 2026-12-10: rim sites 003/004/008 (RV 25 ft, reservable) 0-6 m from Tahkenitch Lake over a grassy fringe; no turnarounds (FS: tents/small campers); upper RV sites overlook the lake 25-150 m back -> lakefront at 3 small-camper sites --Claude'.",
+  "FIT: the rim sites' 'no turnarounds ... tent camping or small campers' wording is in the note. A 23-ft rig fits the upper loop easily: 009 and 014 40 ft, 020/024/025/027 30 ft, 012/015/022 25 ft; 010/018 (20 ft) and 016 (21 ft) are too short.",
+  "BOOKING CONDITION: rec.gov 'Sites must occupied within first 24 hours of arrival time. Otherwise unoccupied sites will be considered a \"no-show\" and will be released.' and 'Each site has a 2 vehicle limit' - nothing a motorhome alone would fail.",
+  "COASTAL: the campground sits on the lake east of US-101 (the Tahkenitch Dunes Trail crosses the highway to the beach) - no coastal value; the highway rules out coastal inland.",
+  "PIN 43.80070,-124.14640 sits in trees between the rim sites and the upper loop, ~60 m from the site centroid - no move. PHONE 541-271-6000 confirmed. WEBSITE: both links are this campground. STATUS: open year-round."
+ ]
+}

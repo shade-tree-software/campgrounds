@@ -1,0 +1,48 @@
+{
+ "id": 10635,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=9 (plain curl 2026-12-10; park record update_date 2025-10-16): 'Succor Creek State Natural Area lies in a deep, rocky canyon and is a remote haven for rock hounds and wildlife watchers. Limited souvenir collecting by rock hounds is permitted in the park - up to 1 gallon per person per day and no more than 3 gallons per person per year. A rough 15-mile dirt road leads from Oregon 201 to the park, which has primitive camping and day-use areas along both sides of the creek. No water is available.'; 'The Succor Creek Bridge is open to vehicles for access to the campsites on the east side of the creek (right/south of the bridge). The road to the left/north of the bridge is not safe for vehicular travel.'; 'There are no pay phones or cell phone services at the park. Staff and volunteers are not stationed at this site.'; 'Year-round camping (first-come, first-served)'; 'Four primitive sites on the west side of the creek'; '14 primitive campsites on the east side of the creek'; 'Vault toilet'; 'No water available'; status widget 'Open for camping Apr 1 - Oct 31' (park data park_camping_open_month 4 / close 10-31, park_camping_year_round false); 'First-come, first-served camping'; 'Call for info: 800-551-6949'; serverData.notices = [] (no alerts); no fee, rig-length, trailer, RV or clearance wording",
+  "OPRD brochure 'Lake Owyhee & Succor Creek' (PDF map May 8, 2020, linked from the park page): https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2FLake_Owyhee_Brochure_2020%28web%29110649.pdf (read 2026-12-10): 'Succor Creek Campground Free, primitive camping; no water is available. 18 primitive campsites Vault toilet'; 'A rough 15-mile gravel road leads from Oregon 201 to the park, which has day-use areas and free, primitive camping. Please stay on designated roads and camp in designated sites.'; the inset map labels '4 sites' / '14 sites' and 'Bridge open to pedestrian and RV traffic'; Homedale and Adrian appear only as map place names - no wording on either approach, and nothing on trailers or clearance",
+  "https://stateparks.oregon.gov/index.cfm?do=reserve.first-come (plain curl 2026-12-10): the list of self-registration first-come campgrounds does not include Succor Creek",
+  "https://stateparks.oregon.gov/index.cfm?do=reserve.rates (plain curl 2026-12-10): 'Rates Effective May 1, 2026' ... 'Primitive / Walk To Water nearby $0 $15 $0 $19 $0 $17 $0 $21' (ranges; the minimum is $0)",
+  "Esri World_Imagery exports (plain curl 2026-12-10, 0.56 and 0.31 m/px): the creek runs N-S in a riparian tree belt ~15-25 m wide; the west-side camp flat (vehicles parked, picnic table) lies along the access road at the pin ~20-25 m from the channel, with gaps in the trees; east-side picnic tables line the east road ~25-35 m from the channel over open ground; the bridge ~100 m N of the pin"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always"},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=9 ('First-come, first-served camping'; park data is_reservable false), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 18},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=9 ('Four primitive sites on the west side of the creek'; '14 primitive campsites on the east side of the creek'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=9 ('Vault toilet'; 'No water available'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=9 (primitive campsites only; 'No water available'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": null, "nightly_high": null, "checked": "2026-12", "note": "No rate is published for this park. OPRD's statewide table gives primitive sites $0-15 or $0-17 a night for residents, and the park's 2020 brochure calls Succor Creek free, primitive camping."},
+   "source": "https://stateparks.oregon.gov/index.cfm?do=reserve.rates ('Primitive / Walk To ... $0 $15 ... $0 $17') + OPRD Lake Owyhee & Succor Creek brochure 2020 ('Free, primitive camping'), read 2026-12-10; the stored $15-17 was the top of the statewide range, not a Succor Creek rate",
+   "method": "manual"
+  }
+ },
+ "note": "Primitive Oregon State Parks natural area in a deep, rocky canyon on Succor Creek, a rock-hounding spot (collecting limited to 1 gallon a day, 3 gallons a year). OPRD: 'A rough 15-mile dirt road leads from Oregon 201 to the park'; no rig length or trailer limit is posted. Sites sit on both sides of the creek: the Succor Creek Bridge is open to vehicles for the east-side sites, while the road north of the bridge is not safe for vehicles. No staff and no cell service. Call Oregon State Parks to confirm road conditions before taking a motorhome in. --Claude",
+ "summary": "OPRD park page + brochure + first-come and rates pages + Esri: 18 primitive first-come sites (4 west, 14 east), vault toilet, no water - derived -> manual; stored $15-17 cleared (no Succor rate published; statewide primitive range starts at $0; 2020 brochure says free). Season CONFLICT: park widget/data Apr 1-Oct 31 vs narrative 'Year-round camping' (stored manual year_round untouched). Access: only 'A rough 15-mile dirt road leads from Oregon 201' - no trailer/RV/clearance wording. Creekside kept. Pin fine; phone confirmed.",
+ "flags": [
+  "ACCESS (batch question): OPRD's only road wording is the park page's 'A rough 15-mile dirt road leads from Oregon 201 to the park' and the 2020 brochure's 'A rough 15-mile gravel road leads from Oregon 201 to the park ... Please stay on designated roads and camp in designated sites.' Neither names the Adrian (OR 201) or Homedale (US-95, Idaho) approaches separately, and no OPRD text carries trailer, RV, 4WD or clearance language. In the park: 'The Succor Creek Bridge is open to vehicles for access to the campsites on the east side of the creek (right/south of the bridge). The road to the left/north of the bridge is not safe for vehicular travel.'; the brochure map marks the bridge 'open to pedestrian and RV traffic'. The stored note's claims ('Adrian approach passable by most vehicles/RVs', 'Jordan Valley side past Leslie Gulch ... not advised for trailers', 'West-side sites take larger trailers/RVs') have no OPRD source and are dropped. (BLM's Leslie Gulch Road wording - 'high-clearance vehicles are recommended' - belongs to Slocum Creek 10847, a side road, not the Succor Creek Road approach.) 'Rough' with no rig restriction = keep under the Montana precedent; the note now says call to confirm.",
+  "FIT: no OPRD length; Esri shows a camper-sized vehicle parked on the open west-side flat and open ground along the east road, so a 23-ft rig plausibly fits; no site-level data exists (not on ReserveAmerica).",
+  "SEASON CONFLICT (stored season is manual, not overwritten): the park page's narrative still says 'Year-round camping (first-come, first-served)', but its status widget says 'Open for camping Apr 1 - Oct 31' and the park record (updated 2025-10-16) has park_camping_open_month 4, close 10/31, park_camping_year_round false. If the reviewer takes the widget, the season is 04-01 to 10-31.",
+  "FEES CLEARED (derived): the stored $15-17 came from the statewide primitive range ('at least $15' news post), not from Succor Creek. The current rates table gives primitive sites a $0 minimum, the park is not on OPRD's self-registration first-come list, and the park's own (2020) brochure says 'Free, primitive camping'. No dated 2024+ Succor Creek rate exists, so the nightly figures are cleared rather than set to 0.",
+  "WATERFRONT creekside KEPT (no --AWH): Succor Creek is a small perennial desert creek in a 15-25 m riparian belt; the west-side camp flat is ~20-25 m from the channel with gaps in the trees and the east-side sites ~25-35 m over open ground (Esri 0.31 m/px). OPRD: 'primitive camping and day-use areas along both sides of the creek'.",
+  "PIN 43.4536,-117.1203 sits on the west-side camp flat (OPRD point 43.453802,-117.120235) - fine. PHONE 800-551-6949 is the OPRD info line the park page gives - confirmed. STATUS: open, no notices."
+ ]
+}

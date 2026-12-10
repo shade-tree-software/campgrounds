@@ -1,0 +1,48 @@
+{
+ "id": 10816,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/tamarack-campground (plain curl 2026-12-10; 'Last updated December 17, 2025'): 'Not maintained in the off-season.'; 'Tamarack Campground is a small facility located along the Wild and Scenic Eagle Creek in the southern Wallowa Mountains. This open and sunny site has 12 tent/trailer sites and 3 that are fully accessible. A short accessible path leads down to the creek and ends at two fishing platforms. ... this campground can fill-up and particularly during holiday week-ends.'; 'Seasons of Use June - September'; 'Single Site: $15 per night ... A self-service fee station is available at the campground.'; directions via Forest Roads 7710/77 from Halfway or Forest Road 67/77 from Medical Springs; 'Most of these roads are narrow and gravel or dirt surfaced.'; 'Vault toilet(s)'; 'Potable water is available at this site. Seasonally available.'; 'Latitude: 45.020165 Longitude: -117.453645'; footer Supervisor's Office Baker City '(541) 523-6391'; no district contact, no rig length",
+  "https://www.recreation.gov/api/camps/campgrounds/10367760 (plain curl 2026-12-10): 'Tamarack Campground'; rules scanAndPay 'S&P Only'; '12 tent/trailer sites of which 3 are fully accessible ... Primary use season is May to September.'; no phone",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367760 (plain curl 2026-12-10): 12 STANDARD NONELECTRIC sites in loop 'ScanAndPay', all non-reservable, no equipment, length or coordinates",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/alerts and .../alerts/mccully-fire-closure (plain curl 2026-12-10): McCully Fire closure (order 06-16-01-26-14, Oct 3 - Dec 31, 2026) covers the McCully Fire perimeter in the Elkhorns (Baldy Creek, Downie Lake trails), and the Anthony Fire closures - neither names Eagle Creek or FR 77",
+  "Esri World_Imagery export (plain curl 2026-12-10, 0.38 m/px, centred 45.0200,-117.4532): a campground spur NW off FR 77 with pads in small clearings under conifers; the pin is on that spur; a rocky creek channel ~10-15 m wide shows through the canopy ~25-60 m W/SW of the spur"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "note": "First-come; recreation.gov sells sites only by Scan & Pay on arrival, and a self-service fee station is at the campground."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367760 (scanAndPay 'S&P Only'; all 12 sites non-reservable) + FS page ('A self-service fee station is available at the campground.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "checked": "2026-12"},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/tamarack-campground ('Single unit campsites = $15.00/night.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 12},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/tamarack-campground ('12 tent/trailer sites') + recreation.gov catalog (12 sites), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/tamarack-campground ('Vault toilet(s)'; 'Potable water is available at this site. Seasonally available.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "06-01", "closes": "09-30", "note": "FS season June to September; recreation.gov calls May to September the primary season. Not maintained in the off-season."},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/tamarack-campground ('Seasons of Use June - September') + recreation.gov 10367760 ('Primary use season is May to September.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Small Wallowa-Whitman NF campground beside Wild and Scenic Eagle Creek in the southern Wallowa Mountains, on Forest Road 77 (from Halfway via FR 7710, or from Medical Springs via FR 67). Tent/trailer sites in small clearings; a short accessible path leads down to the creek and two fishing platforms. FS: 'Most of these roads are narrow and gravel or dirt surfaced.' No rig length is posted; call the Wallowa-Whitman NF to confirm a 23-ft rig fits. Fills on holiday weekends. --Claude",
+ "summary": "FS page + rec.gov record/catalog + alerts + Esri: first-come (rec.gov Scan & Pay only), $15, 12 tent/trailer sites, vault toilets, seasonal potable water (stored false -> true), season June-September - written manual. Not waterfront kept; CREEKSIDE LEAD (creek ~25-60 m from the spur under canopy, no site points). Not in the McCully/Anthony fire closures. Phone empty -> forest SO 541-523-6391.",
+ "flags": [
+  "WATERFRONT not waterfront KEPT, CREEKSIDE LEAD (batch question; no --AWH): Eagle Creek here is a ~10-15 m rocky channel (creek by size, not river). On Esri the campground spur runs NW off FR 77 under conifers and the channel shows through the canopy ~25-60 m W/SW of it; the FS says 'A short accessible path leads down to the creek and ends at two fishing platforms'. But no site has coordinates (rec.gov Scan & Pay catalog has none), no site map exists, and the ground between is forest - no named site can be placed within ~50 m over open ground, so the value stays down. A site map or site photos could earn creekside.",
+  "ACCESS: FS 'Most of these roads are narrow and gravel or dirt surfaced.' - no trailer/RV/clearance wording; the sites are described as 'tent/trailer sites'. No rig length anywhere (the stored inclusion_evidence's '~20x97 ft apron' has no current source).",
+  "FACILITIES: stored potable_water false is contradicted by the FS page ('Potable water is available at this site. Seasonally available.') - written true.",
+  "STATUS: open seasonally. The Wallowa-Whitman closures in force (McCully Fire 06-16-01-26-14 to Dec 31, 2026; Anthony Fire) cover the Elkhorns, not Eagle Creek/FR 77.",
+  "PHONE: stored empty -> 541-523-6391 (Wallowa-Whitman NF Supervisor's Office, Baker City, the only number on the page; rec.gov lists none). The stored note's 'La Grande RD' has no source on the page and is dropped.",
+  "PIN 45.02038,-117.45381 is on the campground spur (FS point 45.02017,-117.45365, ~25 m) - fine. WEBSITE: both links are this campground."
+ ]
+}
