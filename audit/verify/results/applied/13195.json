@@ -1,0 +1,53 @@
+{
+ "id": 13195,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://portlandgeneral.com/about/parks-campgrounds/lake-harriet (plain curl 2026-12-10): 'Lake Harriet ... is a 22-acre reservoir that stores water for PGE's Oak Grove Hydroelectric Project'; 'located at 2,000 feet in the Mount Hood National Forest ... PGE manages this site in partnership with the U.S. Forest Service.'; 'A 7-site campground is located at the head of the lake, surrounded by a sparse forest of alder trees ... The campground is open from the Friday before Memorial Day through the second weekend in September. Lake Harriet has a boat launch and barrier-free campsites.'; table 'Fee $28 | Holiday weekends Additional $2 per night | Sites 7'; 'Make a reservation online or call 877-444-6777. Campsite reservations open 6 months in advance on a rolling basis.'; 'PGE Parks Information Line at 503-464-8515'",
+  "https://portlandgeneral.com/about/parks-campgrounds (plain curl 2026-12-10): Lake Harriet listed among current PGE Parks & Campgrounds ('Quiet fishing retreat near Mount Hood'); no closure notice",
+  "https://www.recreation.gov/api/camps/campgrounds/232856 (plain curl 2026-12-10): not deactivated; 'The campground offers eight single-family campsites for tent and RV camping ... Accessible vault toilets and drinking water are provided. A host is available on-site'; 'sits on the eastern shores of crystal clear Lake Harriet ... between the Oak Grove Fork of the Clackamas River, which flows into the lake, and the nearby forest highway'; contact 'Between 05/17/2027 and 09/12/2027 this location is staffed. Please call (503) 834-2215 ... From 09/14/2026 to 05/16/2027 this location is unstaffed. Please call (503) 464-8515'; rules minWeekendStay 2, reservationCutOff 1; notices 'Generator use is permitted from 8:00 AM to 8:00 PM', 'There is a $10 fee per day for each extra vehicle. One vehicle is included with single campsite', 'Maximum Occupancy: Standard Sites = 6 persons.', 'Please fill your water tanks before arriving. We do not have fill stations. Filling at campsite water standpipes is prohibited.', 'This campground is managed by Portland General Electric, under a partnership with the U.S. Forest Service as a part of the Clackamas River Hydroelectric Project FERC No. 2195 ... 503-464-8515'; amenities Boat Ramp, Drinking Water (peak season), Lake Access, Self Pay Station, Vault Toilets",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:232856 (plain curl 2026-12-10): 8 STANDARD NONELECTRIC sites 001-008 (RV + Tent), driveways 30-40 ft; 001 reservable false / Not Available, 002-008 reservable; no proximity-to-water attribute",
+  "https://www.recreation.gov/api/camps/campgrounds/232856/rates (plain curl 2026-12-10): Peak STANDARD NONELECTRIC $28, 2026-05-22..09-12, 2027-05-28..09-11, 2028 loaded; rate_map holiday 2",
+  "Esri World_Imagery export (plain curl 2026-12-10), 300 m frame at 0.3 m/px, rec.gov site points plotted: sites 001-003 sit south of the access road east of the open boat-ramp lot, the lake edge ~40-50 m west of 001 across the lot and a vegetated strip; 004-008 under alder canopy further east; the Oak Grove Fork inlet runs south of the sites behind brush"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "window_opens_days": 180, "min_stay": [{"nights": 2, "applies": "weekend"}]},
+   "source": "https://portlandgeneral.com/about/parks-campgrounds/lake-harriet ('Make a reservation online or call 877-444-6777. Campsite reservations open 6 months in advance on a rolling basis.') + https://www.recreation.gov/api/camps/campgrounds/232856 (facility rule minWeekendStay 2, not marked soft), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 28, "currency": "USD", "surcharges": {"holiday": 2}, "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "extra_person": {"max_people": 6}},
+   "source": "https://portlandgeneral.com/about/parks-campgrounds/lake-harriet ('Fee $28 | Holiday weekends Additional $2 per night') + rec.gov rates (Peak $28 2026-2028) + notices ('$10 fee per day for each extra vehicle. One vehicle is included with single campsite'; 'Standard Sites = 6 persons'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:232856 (all 8 sites STANDARD NONELECTRIC) + notice 'We do not have fill stations. Filling at campsite water standpipes is prohibited.', read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 7, "max_rig_ft": 40},
+   "source": "https://portlandgeneral.com/about/parks-campgrounds/lake-harriet ('A 7-site campground'; table 'Sites 7') + rec.gov campsites (002-008 reservable, driveways 30-40 ft; 001 not reservable), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232856 ('Accessible vault toilets and drinking water are provided'; amenity 'Drinking Water (peak season)'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-22", "closes": "09-13", "note": "Friday before Memorial Day through the second weekend in September (dates shown are 2026's; the 2027 season starts May 28)."},
+   "source": "https://portlandgeneral.com/about/parks-campgrounds/lake-harriet ('open from the Friday before Memorial Day through the second weekend in September') + rec.gov rate seasons 2026-05-22..09-12 and 2027-05-28..09-11, read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Mt. Hood NF campground at the head of Lake Harriet, a 22-acre Portland General Electric reservoir on the Oak Grove Fork of the Clackamas, run by PGE in partnership with the Forest Service. Sites 001-003 look across the boat-ramp lot to the lake; the rest sit in alder woods by the inlet. There is no tank-fill station and filling at the site standpipes is not allowed: arrive with water. Generators 8 am-8 pm only. Boat ramp and fishing dock; 10 mph limit on the lake. --Claude",
+ "summary": "PGE page + rec.gov 232856 (record, campsites, rates) + Esri: operator PGE confirmed (FERC 2195 partnership with USFS on Mt. Hood NF land, booked on rec.gov), open - listed on PGE's current parks page, 2026-2028 seasons loaded, no closure notice; $28 confirmed + holiday $2, extra vehicle $10, 6 people; sites 8 -> 7 (PGE; rec.gov 001 not reservable), max_rig 40; weekend 2-night minimum and 6-month window added; season May 22-Sept 13 added; lakeview CONFIRMED (001-003 ~40-50 m from the lake across the boat-ramp lot); pin fine.",
+ "flags": [
+  "WATERFRONT lakeview CONFIRMED (no --AWH): Lake Harriet is a 22-acre (~9 ha) PGE reservoir - over the 5-acre pond line. rec.gov site points plotted on Esri: 001-003 nearest, the lake edge ~40-50 m west of 001 across the open boat-ramp parking lot and a vegetated strip; 004-008 further east under alder; south of the row the Oak Grove Fork inlet is behind brush/marsh. A developed lot between pads and water rules out lakefront. Lake Harriet is a run-of-river headpond whose level varies little; no full-pool figure was found on PGE's page.",
+  "OWNERSHIP kept federal: PGE runs it (rec.gov: 'managed by Portland General Electric, under a partnership with the U.S. Forest Service as a part of the Clackamas River Hydroelectric Project FERC No. 2195'), but it is on Mt. Hood NF land and books through recreation.gov, the same as the PGE-run Timothy Lake campgrounds stored federal (10723, 10780, 10806...). PGE's own-land parks (Promontory 11027, Pelton 11149) are private. Entry has no policy_ref (resolves federal:OR); the Timothy Lake entries carry federal:usfs - reviewer may set the same.",
+  "WEBSITE: add the operator page https://portlandgeneral.com/about/parks-campgrounds/lake-harriet (live 2026-12-10) beside the rec.gov link. PHONE 503-464-8515 confirmed (PGE Parks Information Line, also rec.gov's off-season contact); the in-season campground office is 503-834-2215 (rec.gov, staffed 05/17/2027-09/12/2027) - the old note carried it, my note drops the number per the number-in-phone rule.",
+  "SITES: rec.gov description says 'eight single-family campsites' but PGE's page says 7 and site 001 is not reservable (likely the host) - wrote 7. Stored elevation 678 m vs PGE/rec.gov 'about 2,000 feet' (~610 m) - not re-measured (pin unchanged).",
+  "PIN 45.073558,-121.958199 sits between sites 004 and 008 - fine."
+ ]
+}

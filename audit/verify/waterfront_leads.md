@@ -2051,3 +2051,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10689 Kiahanie (p3-958, not waterfront kept): North Fork Middle Fork ~11-18 m, unbroken canopy - creekside lead.
 - 10717 Jackson Creek (p3-958, not waterfront kept): creekside lead behind willows.
 - 10815 Lake Fork (p3-958, not waterfront kept): creekside lead.
+- 10967 Link Creek (p3-959, not waterfront -> lakeview): sites 012/013 at an open clearing 40-50 m to Suttle Lake - lakefront lead if the clearing is campsite ground, not day use.
+- 10837 Lake In The Woods (p3-959, not waterfront kept): sites 01/11 by the 4-acre pond - pond lead.
+- 10919 Little Crane (p3-959, not waterfront kept): creek bisects the 4 sites - creekside lead.

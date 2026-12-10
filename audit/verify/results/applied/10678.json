@@ -1,0 +1,43 @@
+{
+ "id": 10678,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/deschutes/recreation/little-cultus-campground (plain curl 2026-12-10; last updated October 13, 2026): banner 'Site Closed' after the season; 'Little Cultus Lake provides opportunities for wading and swimming ... There is a boat launch area within this campground.'; Active Alert 'Recreating in the Cedar Creek Fire Burned Area'; 'Tentative Opening: May 22, 2026 - October 11, 2026'; '... will become First Come, First Serve (FF on Recreation.gov) only starting September 27, until closing date.'; 'Maximum site spur length is 40 feet.'; 'Single Campsite Rate: $27/night Premium Campsite Rate: $29/night One vehicle included with reservation - Each Additional Vehicle: $10.00'; 'Bend-Fort Rock Ranger District Address: 63095 Deschutes Market Road Bend, OR 97701 Phone: (541) 383-5300'; 'Vault toilet(s)'; 'Potable water is available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/251722 (plain curl 2026-12-10): 'There is a boat ramp at the campground, but please note there is a 10 mph speed limit on the lake. Most of the campsites are located under the tree canopy in close proximity to the lakeshore.'; 'gentle sloping bottom making it ideal for wading and swimming'; rules maxConsecutiveStay 14, maxStay 28 nights each year, weekend/holiday minimums 0 (soft); notice 'One RV with tow vehicle per single site ... Most sites can accommodate 1 extra vehicle'; amenities Boat Launch, Drinking Water, Garbage Cans, Pay Station, Vault Toilet; phone 541-323-1746",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:251722 (plain curl 2026-12-10): 28 STANDARD NONELECTRIC sites 001-029 (no 003), RV/Trailer allowed on all, Max Vehicle Length 24-40 ft, 4 pull-through, 6 people; 006/013 not reservable; 'Lakefront' tags only on 015, 017, 019; site points in three clusters along the south shore over ~1.25 km (022-029 west, 013-021 middle, 001-012 east)",
+  "https://www.recreation.gov/api/camps/campgrounds/251722/rates (plain curl 2026-12-10): Peak 2026-05-22..09-26 and 2027-05-21..09-25, First-come season 2026-09-27..10-10 and 2027-09-26..10-09: STANDARD NONELECTRIC $30, PREMIUM SITE $32",
+  "Esri World_Imagery exports (plain curl 2026-12-10), 1.3 km frame at 1.3 m/px and 260 m frame at 0.26 m/px, rec.gov site points plotted: every cluster sits in conifer behind a continuous treed fringe on the south shore; the tagged 017 and 019 are ~30 m and 015 ~55 m from the water with trees between; the open ground at the shore west of 015 is the boat-launch area with parked vehicles; burned forest of the Cedar Creek Fire south of the campground"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 32, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "extra_person": {"max_people": 6}, "note": "The Forest Service page lists $27 single / $29 premium, lower than recreation.gov's $30 / $32."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251722/rates (2026 and 2027: STANDARD NONELECTRIC $30, PREMIUM SITE $32) + FS page ('One vehicle included with reservation - Each Additional Vehicle: $10.00') + rec.gov campsites (Max Num of People 6), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:251722 (all 28 sites STANDARD NONELECTRIC, no hookup attributes), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 28, "max_rig_ft": 40, "pull_through": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:251722 (28 sites; Max Vehicle Length 24-40; 004/013/014/025 Pull-Through) + FS page ('Maximum site spur length is 40 feet.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/little-cultus-campground ('Vault toilet(s)'; 'Potable water is available at this site.') + rec.gov amenities (Drinking Water, Vault Toilet), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Deschutes NF (Bend-Fort Rock RD) campground strung along the south shore of Little Cultus Lake in the Cascade Lakes area, in three groups of sites over about a kilometre; most sites are under the trees close to the shore. Boat launch in the campground, 10 mph limit on the lake, and a gently sloping bottom for wading. The Cedar Creek Fire burned the forest south of the lake. --Claude",
+ "summary": "FS page + rec.gov 251722 (record, campsites, rates) + Esri: confirmed reservable, 28 sites, no hookups, vault toilets + water, max 40 ft; fees 27-29 -> 30-32 (rec.gov 2026/2027; FS page still 27/29 - flagged); added pull_through, extra vehicle $10, 6 people; lakeview CONFIRMED (tagged 015/017/019 30-55 m back behind a continuous treed fringe); season/booking (manual) left; phone flagged 383-4000 -> 383-5300; pin on the east cluster - fine.",
+ "flags": [
+  "WATERFRONT lakeview CONFIRMED (no --AWH): Little Cultus is a natural lake (no reservoir drawdown). rec.gov tags only 015, 017 and 019 'Lakefront'; at 0.26 m/px they plot ~30 m (017, 019) and ~55 m (015) from the water with a continuous treed fringe between; the open shore ground west of 015 is the boat-launch area. rec.gov's own words: 'Most of the campsites are located under the tree canopy in close proximity to the lakeshore'. View, not front. Lead only: rec.gov site photos of 017/019 showing an open path to the water could earn lakefront for those two.",
+  "FEE CONFLICT: FS page 'Single Campsite Rate: $27/night Premium Campsite Rate: $29/night' vs rec.gov 2026 and 2027 rates $30 / $32 - wrote rec.gov per the standing rule; the difference is in fees.note.",
+  "BOOKING/SEASON (manual, not touched): stored season 05-22..10-11 and booking.season closes 09-26 match the FS page and rec.gov (Peak 05-22..09-26, First-come 09-27..10-10). Not written because the group is manual: rec.gov also shows a 14-night limit (maxConsecutiveStay 14; 28 nights a year) and sites 006/013 not reservable (first-come) - the reviewer may add max_stay_nights 14 and fcfs some_sites.",
+  "PHONE: stored 541-383-4000 -> 541-383-5300 (the FS page now gives 'Bend-Fort Rock Ranger District ... 63095 Deschutes Market Road Bend ... Phone: (541) 383-5300'; that is also the Supervisor's Office address/number). rec.gov lists 541-323-1746 (the concessionaire). WEBSITES (FS page + rec.gov 251722) belong to this campground.",
+  "LAYOUT (not a split): the 28 sites run in three groups along one shore road over ~1.25 km - 022-029 (west, ~43.7993,-121.8771), 013-021 (middle, ~43.7996,-121.8684, with the boat launch) and 001-012 (east, ~43.8003,-121.8655); adjacent groups are ~0.25 km and ~0.7 km apart on the same road, one FS campground and one rec.gov facility - reported, not proposed as a split. PIN 43.80102,-121.86307 (the FS point) sits beside sites 001/002 of the east group - on the sites, fine; the all-site centroid is 43.79986,-121.86951 (~520 m west) if the reviewer prefers the middle.",
+  "STATUS: 'Site Closed' banner is end of season (closed at noon October 11, 2026, per the page); the Cedar Creek Fire alert is about recreating in the burned area, not a closure."
+ ]
+}

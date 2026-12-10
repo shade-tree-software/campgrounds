@@ -1,0 +1,42 @@
+{
+ "id": 10679,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/deschutes/recreation/little-lava-lake-campground (plain curl 2026-12-10; last updated June 8, 2026; 'Site Closed' banner after the season): 'This campground is next to the Little Lava Lake ... There is a boat launch area within this campground.'; 'Tentative Opening: May 15, 2026 - October 18, 2026'; '... will become First Come, First Serve (FF on Recreation.gov) only starting September 27, until closing date.'; 'Maximum site spur length is 40 feet.'; 'Single Campsite Rate: $25/night Premium Campsite Rate: $27/night Group Campsite Rate: $126/night One vehicle included with reservation - Each Additional Vehicle: $10.00'; 'Bend-Fort Rock Ranger District Address: 63095 Deschutes Market Road Bend, OR 97701 Phone: (541) 383-5300'; directions '38.4 miles southwest on Cascade Lakes Hwy (46), then 0.7 miles east on Forest Road 4600 500, and then 0.4 miles east on Forest Road 4600 520' (no road warning); 'Vault toilet(s)'; 'Potable water is available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/233215 (plain curl 2026-12-10): 'campsites are predominately located under lodgepole pine canopy with some sites located along the lakeshore and the Deschutes River. There is a boat ramp and a day use area'; 'the 130-acre Little Lava Lake'; rules maxConsecutiveStay 14, maxStay 28 each year, weekend/holiday minimums 0 (soft); amenities Boat Ramp, Drinking Water, Host, Vault Toilets; phone 541-323-1746",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:233215 (plain curl 2026-12-10): 15 STANDARD NONELECTRIC sites 001-015 (009 a multi/double site; 001/003/008 not reservable), RV/Trailer allowed, Max Vehicle Length 24-40, 011 pull-through, 6 people (12 at 009); plus a GROUP TENT ONLY area; 'Lakefront' tags on 011, 012, 013 and the group area",
+  "https://www.recreation.gov/api/camps/campgrounds/233215/rates (plain curl 2026-12-10): 2026 and 2027 Peak and First-come seasons: STANDARD NONELECTRIC $28, PREMIUM $30, doubles $56-60, group tent area $132",
+  "Esri World_Imagery export (plain curl 2026-12-10), 300 m frame at 0.3 m/px, rec.gov site points plotted: 011-015 sit at the lodgepole edge on the lake's west side with an open marsh/sedge meadow ~40-45 m wide between them and open water; the boat-ramp lot and the group area are the only open ground to the water; 005-010 are 70 m+ from the Deschutes River outlet through trees and meadow; stored pin inside the loop between the two site rows"
+ ],
+ "groups": {
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 30, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "extra_person": {"max_people": 6}, "note": "The Forest Service page lists $25 single / $27 premium, lower than recreation.gov's $28 / $30. Double sites $56-60; the tent-only group area is extra."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/233215/rates (2026 and 2027: STANDARD NONELECTRIC $28, PREMIUM $30) + FS page ('One vehicle included with reservation - Each Additional Vehicle: $10.00') + rec.gov campsites (Max Num of People 6), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233215 (all sites NONELECTRIC, no hookup attributes), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 15, "max_rig_ft": 40, "pull_through": true},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:233215 (sites 001-015, Max Vehicle Length 24-40, 011 Pull-Through) + FS page ('Maximum site spur length is 40 feet.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/little-lava-lake-campground ('Vault toilet(s)'; 'Potable water is available at this site.') + rec.gov amenities (Drinking Water, Vault Toilets), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Deschutes NF (Bend-Fort Rock RD) campground under lodgepole pine on the west shore of 130-acre Little Lava Lake, the headwaters of the Deschutes River, off the Cascade Lakes Highway; sites 011-015 look across a marsh strip to the lake. Boat ramp and day-use area. Rough dirt access road. --Claude",
+ "summary": "FS page + rec.gov 233215 (record, campsites, rates) + Esri: confirmed reservable, 15 sites, no hookups, vault toilets, max 40 ft; fees 25-27 -> 28-30 (rec.gov 2026/2027; FS page 25/27 - flagged); added potable water, pull_through, extra vehicle $10, 6 people; lakeview CONFIRMED (tagged 011-013 ~40-45 m from open water across a marsh/sedge strip); season/booking (manual) left; phone flagged; pin fine.",
+ "flags": [
+  "WATERFRONT lakeview CONFIRMED (no --AWH): Little Lava Lake is a natural 130-acre lake. rec.gov tags 011, 012, 013 (and the tent-only group area) 'Lakefront'; Esri shows 011-015 at the lodgepole edge with an open marsh/sedge meadow ~40-45 m wide between the pads and open water - a marsh belt is a screen (lakeview at best, p3-640), so no lakefront. Only the boat-ramp lot and the tent-only group area reach the water over open ground. The Deschutes outlet is 70 m+ from 005-010 through trees and meadow.",
+  "FEE CONFLICT: FS page 'Single Campsite Rate: $25/night Premium Campsite Rate: $27/night' vs rec.gov 2026 and 2027 $28 / $30 - wrote rec.gov per the standing rule; the difference is in fees.note.",
+  "BOOKING/SEASON (manual, not touched): stored season 05-15..10-18 and booking.season closes 09-26 match the FS page and rec.gov (Peak 2026-05-22..09-26 with first-come weeks either side). rec.gov also shows a 14-night limit (28 nights a year) and sites 001/003/008 not reservable - the reviewer may add max_stay_nights 14 and fcfs some_sites to the manual booking group.",
+  "PHONE: stored 541-383-4000 -> 541-383-5300 (FS page 'Bend-Fort Rock Ranger District ... Phone: (541) 383-5300'). rec.gov lists 541-323-1746 (the concessionaire). WEBSITES (FS page + rec.gov 233215) belong to this campground.",
+  "NOTE: the stored 'Rough dirt access road' has no agency source (the FS directions give FR 4600-500 / 4600-520 with no warning) but nothing contradicts it - kept. PIN 43.9106,-121.7625 sits inside the loop between the two site rows - fine."
+ ]
+}

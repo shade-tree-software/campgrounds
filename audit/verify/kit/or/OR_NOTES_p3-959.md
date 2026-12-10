@@ -1,0 +1,12 @@
+# p3-959 notes
+- 13195 Lake Harriet: done (PGE confirmed, lakeview confirmed, 7 sites, season added).
+- 10837 Lake In The Woods: done (7 mi gravel, no warning; Oct banner end-of-season; pond under canopy).
+- 10907 Lane Creek: done (no rec.gov; phone 541-427-3231).
+- 10740 Lava Flow: done - DROP CANDIDATE ruling 4 (no FS page, no rec.gov/RIDB; only 'North Lava Flow' 2022 closure list).
+- 13194 Lazy Bend: in Upper Clackamas redesign -> keep temporarily_closed.
+- 10879 Lee Thomas: river ~70 m across meadow, not waterfront; FS water conflict.
+- 10967 Link Creek: recommend lakeview (012/013 at open clearing 40-50 m); fees 28/30 rec.gov.
+- 10919 Little Crane: done.
+- 10678 Little Cultus, 10679 Little Lava: lakeview confirmed; fees rec.gov > FS; phone 383-5300.
+- 10790 Lockaby: DROP CANDIDATE rec.gov 'RVs over 16 feet are not recommended'; riverview -> not waterfront.
+- apply.py dry run: 11 ready, no !!. RIDB header file deleted. No browser used.
