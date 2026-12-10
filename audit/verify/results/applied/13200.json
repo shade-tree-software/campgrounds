@@ -1,0 +1,76 @@
+{
+ "id": 13200,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.blm.gov/visit/lone-pine-campground-central-oregon (plain curl 2026-12-10): 'Located on a sleepy bend of the North Fork John Day River, Lone Pine Campground offers one shady campsite along the river with the remainder of the campsites in full sun. All campsites are flat and can accommodate larger vehicle-trailer combinations.'; 'Open year-round.'; 'five primitive campsites with picnic tables, fire rings and limited shade'; 'All campsites are available on a first come, first served basis; no reservations are available.'; 'No drinking water or utility hookups are available.'; 'No cell phone service here.'; 'The vault toilet is accessible.'; '$5.00 per campsite per night; $2.50 per site/night for Access and Senior Interagency pass holders; $2.00 per extra vehicle over one vehicle'; 'Stay Limit 14 days'; Prineville District Office 541-416-6700",
+  "https://www.recreation.gov/api/camps/campgrounds/10317439 (plain curl 2026-12-10): 'John Day River Basin Developed Campgrounds' bundle (Service Creek, Muleshoe, Big Bend, Lone Pine), not deactivated; 'Campgrounds are open year-round'; 'You must physically arrive at the campground to purchase and claim your campsite ... scanning the QR code using the Recreation.gov mobile app'; 'Each campground has an ADA accessible vault toilet. No garbage collection or drinking water'; fee '$5.00 per site/night plus $2 for each additional vehicle'; phone (541) 416-6700",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10317439&size=200 (plain curl 2026-12-10): loop 'Lone Pine' sites 1-5, STANDARD NONELECTRIC, 'Not Reservable', $5, 'First-come, First-served Season', all tagged Riverfront",
+  "Esri World_Imagery export (plain curl 2026-12-10) at 0.24 m/px with the five rec.gov site points plotted: open gravel loop between OR-402 and the river; the North Fork John Day is ~45-50 m wide here (a river); site 1 sits at the bank (~10-15 m), sites 2-3 ~15-25 m behind a patchy willow fringe with gaps; sites 4-5 ~40-60 m back"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "none",
+    "fcfs": "always",
+    "max_stay_nights": 14,
+    "note": "First-come: claim a site in person and pay at the kiosk drop box or with the recreation.gov app's Scan & Pay QR code (no cell service on site - download the app beforehand)."
+   },
+   "source": "https://www.blm.gov/visit/lone-pine-campground-central-oregon ('first come, first served basis; no reservations are available'; 'Stay Limit 14 days') + https://www.recreation.gov/api/camps/campgrounds/10317439 (Scan & Pay text), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 5,
+    "nightly_high": 5,
+    "currency": "USD",
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 2,
+     "per": "night"
+    }
+   },
+   "source": "https://www.blm.gov/visit/lone-pine-campground-central-oregon ('$5.00 per campsite per night'; '$2.00 per extra vehicle over one vehicle'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true
+   },
+   "source": "https://www.blm.gov/visit/lone-pine-campground-central-oregon ('Open year-round.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 5
+   },
+   "source": "https://www.blm.gov/visit/lone-pine-campground-central-oregon ('five primitive campsites') + rec.gov catalog (Lone Pine 1-5), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://www.blm.gov/visit/lone-pine-campground-central-oregon ('No drinking water or utility hookups are available.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "potable_water": false,
+    "vault_toilets": true
+   },
+   "source": "https://www.blm.gov/visit/lone-pine-campground-central-oregon ('No drinking water'; 'The vault toilet is accessible.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "BLM campground on a bend of the North Fork John Day River, 1.7 miles north of Kimberly on OR-402, near the John Day Fossil Beds. Site 1 is the one shady site on the river; the rest are in full sun. BLM says every site is flat and takes larger vehicle-trailer combinations. No garbage service and no cell signal. Campfires banned June 1-October 15. Not the Lone Pine Group Campground near Roseburg. --Claude",
+ "summary": "BLM page + rec.gov 10317439 bundle (record, catalog) + Esri: open year-round, first-come (Scan & Pay or drop box), $5 (+$2 vehicle), 5 sites, no hookups/water, vault toilet all confirmed; BLM now states 'All campsites are flat and can accommodate larger vehicle-trailer combinations' (length caveat resolved); riverfront confirmed (river ~45-50 m wide, site 1 at the bank, 2-3 within ~25 m); phone and links confirmed; lead: Big Bend Campground (BLM, 4 sites) ~1 km east not in DB.",
+ "flags": [
+  "WATERFRONT riverfront confirmed (no --AWH): the North Fork John Day is ~45-50 m wide at the campground (a river). Site 1 (44.777428,-119.624180) sits at the bank ~10-15 m from the water; sites 2 (44.777357,-119.624015) and 3 (44.777197,-119.623726) are ~15-25 m back across open gravel with a patchy willow fringe that has gaps; BLM's photo caption shows the bank full in spring. Sites 4-5 are ~40-60 m back. All five are first-come nightly sites.",
+  "FIT: the old caveat ('Site length not published') is answered by BLM: 'All campsites are flat and can accommodate larger vehicle-trailer combinations.' No max length posted, so max_rig_ft stays unset.",
+  "LEAD (not in campgrounds.json): Big Bend Campground, BLM Central Oregon Field Office, same rec.gov bundle 10317439 (loop 'Big Bend', 4 STANDARD NONELECTRIC drive-in first-come sites, all tagged Riverfront), on the North Fork John Day ~1 km east of Lone Pine, site centroid ~44.7804,-119.6111. (Muleshoe from the same bundle is already entry 13198; Service Creek's four sites are walk-in tent only.)",
+  "WEBSITE: the rec.gov link is the four-campground bundle 'John Day River Basin Developed Campgrounds' (10317439), which carries Lone Pine's sites - correct, keep; BLM page belongs to this campground. PHONE 541-416-6700 (Prineville District) confirmed. PIN 44.777366,-119.623651 is inside the loop - fine."
+ ]
+}

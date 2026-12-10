@@ -2054,3 +2054,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10967 Link Creek (p3-959, not waterfront -> lakeview): sites 012/013 at an open clearing 40-50 m to Suttle Lake - lakefront lead if the clearing is campsite ground, not day use.
 - 10837 Lake In The Woods (p3-959, not waterfront kept): sites 01/11 by the 4-acre pond - pond lead.
 - 10919 Little Crane (p3-959, not waterfront kept): creek bisects the 4 sites - creekside lead.
+- 10880 Lofton Reservoir (p3-960, lakeview kept): sites 07, 09, 10, 11 ~15-35 m from the treeline high-water edge over a gentle slope under open-floored pine - lakefront lead (4 sites, but under canopy).
+- 10690 Lookout (p3-960, lakefront kept): rec.gov tags 11/12/13/15 on the water, no site points; meadow lane 25-45 m from high water. Optional repin to 44.2030,-122.2608 (stored pin ~170 m, wrong side of FS Rd 15).
