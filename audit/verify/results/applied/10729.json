@@ -1,0 +1,47 @@
+{
+ "id": 10729,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/moss-springs-campground (plain curl 2026-12-10; last updated December 17, 2025): 'Current Conditions Not maintained in the off-season.'; 'Located above Cove, Oregon, the Moss Springs Campground lies on a ridgeline within view of the Eagle Cap Wilderness and is next to Moss Springs Trailhead. This popular campground was constructed to accommodate visitors with packstock, riding stock and campers bound for the wilderness.'; 'Most people who frequent the campground bring stock animals. Hikers and campers also use the facilities. ... For stock users, Moss Springs is well equipped, offering loading, stock watering (as seasons permit), feeding and camping facilities.'; 'Bring potable water.'; 'Seasons of Use June'; fee block 'Single Site: $5 per night' but text 'The single-unit campground fee is $10.00/night for users staying in the designated campsites will scan and pay at Recreation.gov'; 'ADVISORY: The last six miles of Forest Road 6220 are a steep, gravel surface narrow road.'; 'Vault Toilet'; 'Potable water is not available at this site.'; recreation opportunities list 'Horse Camping'; Supervisor's Office (541) 523-6391; FS point 45.27586,-117.67958",
+  "https://www.recreation.gov/api/camps/campgrounds/10367708 (plain curl 2026-12-10): 'Moss Springs Campground has 8 camp sites, each with a picnic table, fire ring and parking space.'; same stock-use overview; 'Primary use season is June - September.'; scanAndPay 'S&P Only'; facility point 45.148175,-117.679978 is ~14 km south of the campground (rec.gov error)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367708&size=200 (plain curl 2026-12-10): sites 1-8, STANDARD NONELECTRIC, not reservable, no equipment or length data",
+  "https://www.recreation.gov/api/camps/campgrounds/10367708/rates (plain curl 2026-12-10): 'First-come, First-served Season' WalkInSingle $10 (2026: Jun 18-Sep 30; 2027: Jun 17-Sep 30; 2028)",
+  "Esri World_Imagery export (plain curl 2026-12-10, 0.44 m/px): a gravel trailhead lot with trailers at the SE end and a camp road running NW through mixed conifer to a small loop; individual pads under canopy not resolvable; stored pin ~50 m from the trailhead lot, ~170 m from the loop"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "note": "First-come only; pay on site with Scan & Pay in the Recreation.gov app. The adjoining trailhead is a separate Northwest Forest Pass fee site."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367708 (scanAndPay 'S&P Only') + https://www.fs.usda.gov/r06/wallowa-whitman/recreation/moss-springs-campground ('there are actually 2 separate fee sites. The trailhead is a Northwest Forest Pass site'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD"},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367708/rates (2026-2028 WalkInSingle $10) + https://www.fs.usda.gov/r06/wallowa-whitman/recreation/moss-springs-campground ('The single-unit campground fee is $10.00/night'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "06-01", "closes": "09-30", "note": "Primary use season June to September; not maintained off-season."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367708 ('Primary use season is June - September.') + FS page ('Not maintained in the off-season.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 8},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367708 ('Moss Springs Campground has 8 camp sites'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/moss-springs-campground ('Vault Toilet'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Wallowa-Whitman NF (La Grande RD) campground on a ridgeline above Cove beside the Moss Springs Trailhead into the Eagle Cap Wilderness. Built for pack and riding stock: the Forest Service says most visitors bring stock animals, with loading, watering and feeding facilities, though hikers and other campers use it too. The last six miles of FR 6220 are steep, narrow gravel. --Claude",
+ "summary": "FS page + rec.gov 10367708 (record, catalog, rates) + Esri: DROP CANDIDATE (horse use dominates - 'constructed to accommodate visitors with packstock, riding stock ...', 'Most people who frequent the campground bring stock animals', no separate general area); first-come Scan & Pay; fee $0 -> $10 (rec.gov 2026-2028 and FS text; FS fee block still says $5); season June-Sept; 8 sites, vault toilet, no water; FR 6220 advisory (steep narrow gravel, no RV wording); not waterfront kept; phone empty -> 541-523-6391.",
+ "flags": [
+  "DROP CANDIDATE - horse camp (batch question; Wildcat ruling vs the 2026-11-12 separation rule): FS/rec.gov: 'This popular campground was constructed to accommodate visitors with packstock, riding stock and campers bound for the wilderness'; 'Most people who frequent the campground bring stock animals. Hikers and campers also use the facilities.'; 'For stock users, Moss Springs is well equipped, offering loading, stock watering (as seasons permit), feeding and camping facilities.'; FS lists 'Horse Riding and Camping / Horse Camping'. Neither page names separate horse sites or a separate general loop - the 8 sites are one campground built around stock use. This is not the Wildcat case (a few horse sites in a general row); it reads as the trailhead horse camp that also admits hikers, which the 2026-11-12 rule ('campgrounds that do not explicitly separate the horse areas from the general camping areas are not allowed'; Parkhurst: horse-trailer pads with no separate general loop) puts out. Reviewer decides; if kept, the note already carries the stock-use caveat.",
+  "FIT/ACCESS: no rig length on any page (rec.gov catalog carries no equipment or length data; 'each with a picnic table, fire ring and parking space'). FS: 'ADVISORY: The last six miles of Forest Road 6220 are a steep, gravel surface narrow road.' - no RV/trailer or clearance recommendation, so not a drop on access (horse trailers use the road); kept as a note caveat. Stored note's 'a 23-ft rig fits' was the sweep's inference - removed.",
+  "FEES: stored $0 was wrong. rec.gov sells WalkInSingle $10 for 2026-2028 and the FS text says 'The single-unit campground fee is $10.00/night', while the FS fee block still lists 'Single Site: $5 per night' (and $5 day use) - wrote $10.",
+  "PHONE: empty -> 541-523-6391 (Wallowa-Whitman Supervisor's Office, the only number on the FS page; the La Grande RD would be the local office). WEBSITE: the stored rec.gov POI link https://www.recreation.gov/camping/poi/237807 can be replaced by the campground listing https://www.recreation.gov/camping/campgrounds/10367708 (Scan & Pay only). rec.gov's facility point (45.148175,-117.679978) is ~14 km south of the campground - don't use it.",
+  "PIN 45.27450,-117.67970 sits in the trees ~50 m from the trailhead lot; the camp loop is ~170 m NW (~45.2758,-117.6808) - under 250 m, fine. WATERFRONT not waterfront kept (ridgeline, no water)."
+ ]
+}

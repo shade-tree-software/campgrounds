@@ -2058,3 +2058,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10690 Lookout (p3-960, lakefront kept): rec.gov tags 11/12/13/15 on the water, no site points; meadow lane 25-45 m from high water. Optional repin to 44.2030,-122.2608 (stored pin ~170 m, wrong side of FS Rd 15).
 - 10691 McKenzie Bridge (p3-961, riverfront -> riverview): FS 'all have riverfront access', rec.gov Riverfront tags; nearest site points 28-36 m under canopy - riverfront lead if site photos show open bank.
 - 10937 Mill Creek / 10920 Middle Fork (p3-961, not waterfront kept): creekside leads under canopy.
+- 10748 Monty (dropped p3-962): RV site 04 ~15-20 m from the ~30-32 m Metolius - moot.
