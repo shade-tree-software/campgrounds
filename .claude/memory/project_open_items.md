@@ -9,6 +9,7 @@ State at end of 2026-12-09 (everything committed, pushed and deployed, PA health
 **Paused / dated**
 - **Phase 7 PAUSED 2026-12-09 after OR p3-954** (AWH); resume at p3-955 via `audit/verify/kit/or/RESUME_OR.md` (203 OR entries left; the per-batch extra-rules paragraph is `kit/or/extra_rules.txt`; 11053 John Neal and 11092 John P. Amacher still queued, both Cloudflare-walled; 11 OR leads incl. the Chimney Rock 9-campground split). Pushed + deployed 2026-12-09 through p3-954. See [[project-phase7-verification]].
 - **2027-01-01:** also re-read 13191 Delintment Lake (Second Flat Fire, FSR 41 order to 2026-12-31).
+- **2027-01-01:** also re-read 10895 Islet (Waldo Lake; Cedar Creek Fire closure order #06-18-10-26-04 to 2026-12-31, closed under these orders since at least May 2025 - if the order is renewed with no reopening, weigh the 18-month rule).
 - **2027-01-01:** clear 10666 Anthony Lake's `temporarily_closed` (Forest Order 06-16-01-26-03 ends 2026-12-31) unless renewed; clear 10785 Riverford's (Austin Fire order, same end) - re-read both first.
 - **2027-01-01:** if still relevant, set Honeyman SP 10613 `temporarily_closed` (OPRD closes it Jan 1 – Feb 28, 2027 for construction; already in its note).
 
