@@ -2069,3 +2069,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10788 Puma (p3-965, creekside -> not): Fall Creek ~20-30 m from the loop over burned ground - creekside back if a site map names the sites.
 - 10784 Rainbow (p3-965, not waterfront kept): sites 012/015/016 ~25-45 m from the Oak Grove Fork/Clackamas under trees - lead.
 - 10750 Pioneer Ford (p3-965, riverfront confirmed): Metolius ~30-35 m - on the creekside line.
+- 10982 Rock Creek Reservoir (p3-966, lakefront kept, marginal): 015 ~8 m and 017 ~10 m from the bare-lakebed/treeline edge, 013 ~20-25 m probable; no published full pool - goes to lakeview if 013 fails.
+- 10826 Riverside at Detroit (p3-966, riverview kept): sites 025/028/029/030 by a 15-25 m North Santiam - creekside lead.
+- 10642 River Bridge / 10765 Rujada (p3-966, not waterfront kept): creekside leads under canopy.

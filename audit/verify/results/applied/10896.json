@@ -1,0 +1,58 @@
+{
+ "id": 10896,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/willamette/recreation/sand-prairie-campground (plain curl 2026-12-10; 'Last updated August 28, 2026'): '11/3/2026 Caution: This is in an area impacted by the Emigrant Fire. Recent wildfires on the Willamette have increased likelihood of landslides, mudslides, flash floods, and debris flows.'; 'This 21-site campground is located in a mixed stand of Douglas-fir, Western hemlock, cedar, dogwood and hazelnut. The Middle Fork Willamette River can be reached by a short path.'; 'Hikers, equestrians, and mountain bikers can access the 27-mile Middle Fork Willamette Trail at the south end of the site.'; 'Some campsites are available on a first-come, first-serve basis.'; 'Seasons of Use May - September'; 'Camping is not allowed more than 14 days in a 60 day period.'; Senior/Access passes 'may receive a 50% discount on the use fee for individual campsites'; 'Single Site: $14 per night / Additional Vehicle Fee: $6 per vehicle per night / Day Use Fee: $5 per vehicle per day'; 'pay the overnight fee onsite with Scan and Pay'; 'Middle Fork Ranger Station ... Phone: (541) 782-2283'; 'Latitude: 43.60138889 Longitude: -122.4513889'; 'Turn right onto 21, and travel for approximately 11.6 miles'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; 'Horse/Pack animals are not allowed at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10165601 (plain curl 2026-12-10): scanAndPay rule set; reservationCutOff 'Not Reservable'; notice 'Campsites are first-come-first-served unless identified as otherwise by a \"Reserved\" placard. Sites that have not been reserved can be used first-come-first-served.'; 'There is no potable water and no gas or electric hookups available. Pull-through sites are limited in number and can fill up quickly.'; 'The nearby Middle Fork River provides for scenic views'; rates 2026-2028 (2026-05-21..09-29) ScanPay1 $14, ScanPay2 $7",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10165601 (2026-12-10): 21 sites 001-021 + a 'Standard Scan and Pay' entry, every one non-reservable; 13 sites (001, 004, 005, 007, 008, 011, 012, 015-019, 021) permit RV / Trailer / Fifth Wheel, the rest car/van/tent; no lengths, no site coordinates. Availability June 2027: all 'Closed'",
+  "https://www.fs.usda.gov/r06/willamette/alerts (2026-12-10): no closure names Sand Prairie or FR 21",
+  "Esri World_Imagery export (plain curl 2026-12-10, 600 m and 1600 m frames): the campground spur and loop sit in continuous conifer canopy east of FR 21; the Middle Fork Willamette's gravel-bar channel runs ~350-450 m west of the pin/FS point, on the far side of FR 21"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14, "note": "First-come, paid on site by Scan & Pay in the recreation.gov app; a site with a 'Reserved' placard is held for the dates shown. No more than 14 days in any 60."},
+   "source": "recreation.gov 10165601 (scanAndPay; reservationCutOff 'Not Reservable'; catalog: all 21 sites non-reservable; notice on 'Reserved' placards) + FS page ('Camping is not allowed more than 14 days in a 60 day period.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 14, "nightly_high": 14, "currency": "USD", "checked": "2026-12", "extra_vehicle": {"amount": 7, "per": "night"}, "note": "Day use $5 per vehicle."},
+   "source": "recreation.gov 10165601 rates (2026-2028 ScanPay1 $14, ScanPay2 $7) + FS page ('Single Site: $14 per night'; 'Additional Vehicle Fee: $6'; 'Day Use Fee: $5 per vehicle per day'), read 2026-12-10; the stored low of $7 was the extra-vehicle fee",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": true},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/sand-prairie-campground ('Interagency Senior and Access Passes ... may receive a 50% discount on the use fee for individual campsites'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 21, "note": "Pull-through sites are few and fill quickly."},
+   "source": "FS page ('This 21-site campground') + recreation.gov ('Pull-through sites are limited in number and can fill up quickly.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov 10165601 ('no gas or electric hookups available'; 'no potable water'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/sand-prairie-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "09-30", "note": "The Forest Service gives the season only as May - September; recreation.gov's fee season runs late May to late September."},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/sand-prairie-campground ('Seasons of Use May - September'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Willamette NF (Middle Fork RD) campground in mixed Douglas fir, hemlock and cedar off Forest Road 21, about 14 miles south of Oakridge above Hills Creek Reservoir; a short path leads to the Middle Fork Willamette River and the 27-mile Middle Fork Willamette Trail starts at the south end. The Forest Service warns (November 2026) that the area burned in the Emigrant Fire, raising the risk of landslides and debris flows. --Claude",
+ "summary": "FS page (Aug 2026) + rec.gov 10165601 (Scan & Pay, all sites NR) + Esri: booking reservable true/fcfs some_sites -> first-come (Scan & Pay; 'Reserved' placards noted), 14 in 60; fees $7-14 -> $14 + $7 extra vehicle (rec.gov; FS says $6), senior 50%; 21 sites, few pull-throughs; no hookups; vault, no water; season May-Sept added. Not waterfront KEPT (river ~350-450 m W across FR 21). Emigrant Fire caution, no closure. Phone confirmed; pin fine.",
+ "flags": [
+  "WATERFRONT not waterfront KEPT (batch question; no --AWH): the FS says 'The Middle Fork Willamette River can be reached by a short path' and rec.gov speaks of 'scenic views' from 'the nearby Middle Fork River'. On Esri the campground spur/loop (pin 43.60144,-122.45091; FS point 43.60138,-122.45138) sits in continuous canopy east of FR 21, and the river's gravel-bar channel runs ~350-450 m west on the far side of the road. No site is near the water; stored evidence stands.",
+  "BOOKING: the FS page carries a 'Make Reservations Here' link and says 'Some campsites are available on a first-come, first-serve basis', and the rec.gov notice mentions 'Reserved' placards, but rec.gov's listing is Scan & Pay with reservationCutOff 'Not Reservable', every one of the 21 catalog sites is non-reservable and June 2027 shows all 'Closed' - written as first-come (Scan & Pay rule). Stored reservable true / fcfs some_sites was note-derived.",
+  "FEES: rec.gov extra vehicle $7 vs FS page $6 - rec.gov written per rule.",
+  "FIT: 13 of 21 catalog sites permit RV / Trailer / Fifth Wheel; no lengths anywhere; 'Pull-through sites are limited in number'. Kept, no flag beyond the sites note.",
+  "STATUS: open. FS 'Current Conditions' 2026-11-03 Emigrant Fire caution (landslide/debris-flow risk), not a closure; put in the note.",
+  "PHONE 541-782-2283 confirmed (Middle Fork Ranger Station). WEBSITE: both links are this campground. PIN 43.60144,-122.45091 is ~40 m from the FS point on the campground spur - no move. Not a reservoir-shore campground (Hills Creek Reservoir is downstream; no pool measurement applies)."
+ ]
+}
