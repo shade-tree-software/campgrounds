@@ -1,0 +1,53 @@
+{
+ "id": 10993,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10367801 (plain curl 2026-12-10): 'Wetmore Campground has 11 campsites, each with a picnic table, fire ring and parking space'; 'one of three Wallowa-Whitman campgrounds along Highway 26 ... The campground offers 11 campsites for both tents and small trailers, and has three accessible campsites. ... an accessible, barrier-free, trail to Yellow Pine Campground. The site has been used by large groups who have had picnics on the large tables by the upper spring. Primary use season is May to October'; rules scanAndPay 'S&P Only'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367801 (2026-12-10): sites 1-11 STANDARD NONELECTRIC, loop 'ScanAndPay', all non-reservable, no equipment, lengths or coordinates; https://www.recreation.gov/api/camps/campgrounds/10367801/rates: 'WalkInStandardNonelectric' $15, seasons ~05-22..09-30 (2025-2028)",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/wetmore-campground (plain curl 2026-12-10; 'Last updated December 17, 2025'): 'Not maintained in the off-season.'; 'The campground offers campsites for both tents and small trailers, and has three accessible campsites.'; 'Seasons of Use May - September'; 'Single Site: $15 per night'; 'A fee station is available at the campground.'; 'From Unity, Oregon head west on Highway 26 for 9 miles towards Prairie City and John Day, Oregon; The campground entrance is on the right side of the highway.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; 'Latitude: 44.523758 Longitude: -118.303978'; only phone the Supervisor's Office (541) 523-6391",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/yellow-pine-campground and the forest camping list https://www.fs.usda.gov/r06/wallowa-whitman/recreation/camping-cabins?items_per_page=50 (2026-12-10): 'tents and small trailers' is the Wallowa-Whitman's stock wording (Yellow Pine 'campsites for both tents and small trailers', Oregon Campground the same, Hurricane Creek 'tent/small trailer sites')",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/alerts (2026-12-10): McCully (Baldy Creek, order 06-16-01-26-14) and Anthony fire closures (Elkhorns) - neither near Hwy 26 west of Unity",
+  "USGS NHD flowlines (300 m radius, 2026-12-10) + Esri World_Imagery (0.375 m/px, 2026-12-10): the camp loop sits in open pine forest north of Hwy 26; no named stream within 300 m (two unnamed flowlines ~175-185 m off) and no water visible"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "platform": null, "note": "First-come only: pay at the fee station or through the Recreation.gov app (Scan & Pay)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367801 (rule scanAndPay 'S&P Only') + campsite catalog (all 11 non-reservable) + FS page ('A fee station is available at the campground.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "checked": "2026-12"},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/wetmore-campground ('Single Site: $15 per night') + recreation.gov rates ('WalkInStandardNonelectric' $15, 2026-2028), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 11, "max_rig_ft": null},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367801 ('Wetmore Campground has 11 campsites') + catalog (sites 1-11), read 2026-12-10; max_rig_ft 40 cleared: it came from sweep note prose ('a couple large enough for 40-ft rigs') and no FS or recreation.gov page states a length",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/wetmore-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367801 (all 11 sites STANDARD NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "09-30", "note": "FS: 'Seasons of Use May - September'; recreation.gov says 'Primary use season is May to October'. Not maintained in the off-season."},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/wetmore-campground ('Seasons of Use May - September'; 'Not maintained in the off-season.') + recreation.gov ('Primary use season is May to October'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Wallowa-Whitman NF campground in ponderosa pine on Highway 26 (Journey Through Time Scenic Byway), 9 miles west of Unity, one of three along the highway; handy as an overnight stop. Three accessible sites, large group picnic tables by the upper spring, and a barrier-free trail to Yellow Pine Campground. The Forest Service describes its sites as for tents and small trailers and posts no length; call the Wallowa-Whitman to confirm a 23-ft rig fits. --Claude",
+ "summary": "rec.gov record/catalog/rates + FS page: 11 nonelectric sites (stored 12), $15, Scan & Pay first-come only (stored reservable on rec.gov from note prose was wrong), vault toilets, no water, season May-September - derived -> manual; unsourced 40-ft max cleared (FS 'tents and small trailers' is forest boilerplate - keep with a call line). Not waterfront kept (no stream near the loop; 'beside Camp Creek' dropped). Phone '' -> 541-523-6391. No closure.",
+ "flags": [
+  "BOOKING: recreation.gov lists Wetmore as Scan & Pay only ('S&P Only'; all 11 sites non-reservable) - the stored reservable true / platform recreation.gov and the note's 'Reservable on recreation.gov' were wrong; now first-come only (platform cleared). The rec.gov link stays (this facility, for Scan & Pay).",
+  "FIT (keep with a call line; boilerplate): FS and rec.gov say 'campsites for both tents and small trailers' - the same stock line is on Yellow Pine, Oregon Campground and Hurricane Creek, so it does not single Wetmore out. No length anywhere; the stored max_rig_ft 40 ('a couple large enough for 40-ft rigs') had no agency source - cleared.",
+  "WATERFRONT not waterfront KEPT (no --AWH): NHD shows no named stream within 300 m of the loop (two unnamed flowlines ~175-185 m off) and Esri shows only pine forest; the note's 'beside Camp Creek' had no agency source and was dropped. The FS mentions only an 'upper spring'.",
+  "PHONE: stored '' -> 541-523-6391 (Wallowa-Whitman Supervisor's Office, the only phone on the FS page; rec.gov's mailing address is the Whitman Ranger District at the same Baker City office).",
+  "STATUS: open seasonally; no Wallowa-Whitman alert covers Hwy 26 west of Unity. WEBSITES: both links are this campground. PIN 44.52376,-118.30398 = the FS point, on the camp loop - fine."
+ ]
+}

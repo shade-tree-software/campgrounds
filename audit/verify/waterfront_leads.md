@@ -2086,3 +2086,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10742 Timpanogas (p3-970, lakeview kept): campground road ~19 m from the south shore, sites unplaceable under canopy - lakefront lead.
 - 10724 Toketee Lake (p3-970, not waterfront kept): FS 'serene views of Toketee Lake' - lakeview lead.
 - 13197 Tollgate (p3-970, riverfront -> riverview): rig sites 005/007 2-19 m from the Zigzag - creekside lead (two sites).
+- 10942 Vincent Creek (p3-971, riverview kept): BLM map puts 4 sites ~17-26 m from the Smith River bank under canopy - riverfront lead.
+- 13663 Walla Walla (p3-971, not waterfront kept): one site at the loop's west end within ~20 m of the creek-sized Lostine.

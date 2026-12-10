@@ -1,0 +1,50 @@
+{
+ "id": 13663,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10363802 (plain curl 2026-12-10): 'Walla Walla Forest Camp is one of several small campgrounds located along the Wild and Scenic Lostine River. Tucked alongside the river in a cool fir and pine forest ... This campground offers 4 camp sites with tables, fire rings and parking space. ... The primary season of use is generally June through October.'; rules scanAndPay 'S&P Only'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10363802 (2026-12-10): sites 01-04 STANDARD NONELECTRIC, all non-reservable, no equipment, lengths or coordinates; https://www.recreation.gov/api/camps/campgrounds/10363802/rates: 'WalkInS&PStandard' $10, 2026 season 05-19..10-12, 2027-2028 06-01..10-31",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/walla-walla-forest-camp (plain curl 2026-12-10; 'Last updated May 22, 2026'): 'Not maintained in the off-season.'; 'Seasons of Use June'; 'Single Site: $10 per night'; 'A self-service fee station is available at the campground.'; directions Lostine -> 7 mi to the forest boundary -> 'Travel on Forest Road 8210 up the Lostine Canyon for 6 more miles to campground on right side of road. The forest roads are gravel surface.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; 'Latitude: 45.316783 Longitude: -117.402378'; only phone the Supervisor's Office (541) 523-6391; no rig-length wording",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/alerts (2026-12-10): McCully and Anthony fire closures (Elkhorns, Whitman RD) - nothing in the Lostine corridor",
+  "USGS NHD flowlines (2026-12-10) + Esri World_Imagery (0.3 m/px, 2026-12-10): the camp is a gravel loop west of FR 8210; the Lostine is a creek-sized channel (~15-20 m incl. gravel bars) ~60 m west of the pin per NHD; only the loop's west end reaches within ~20 m of it, the rest of the loop is 50 m+ back in fir and pine"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "note": "First-come only: pay at the self-service fee station or through the Recreation.gov app (Scan & Pay)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10363802 (rule scanAndPay 'S&P Only') + campsite catalog (all 4 non-reservable) + FS page ('A self-service fee station is available at the campground.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2026-12"},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/walla-walla-forest-camp ('Single Site: $10 per night') + recreation.gov rates ('WalkInS&PStandard' $10, 2026-2028), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 4},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10363802 ('This campground offers 4 camp sites with tables, fire rings and parking space.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/walla-walla-forest-camp ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10363802 (all 4 sites STANDARD NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "06-01", "closes": "10-31", "note": "recreation.gov: 'The primary season of use is generally June through October'; not maintained in the off-season."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10363802 ('The primary season of use is generally June through October.') + FS page ('Not maintained in the off-season.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Small Wallowa-Whitman NF forest camp in fir and pine beside the Wild and Scenic Lostine River, 13 miles up the Lostine River Road from Lostine (Forest Road 8210 for the last 6), with Lostine Canyon and Eagle Cap Wilderness access; the Forest Service describes the forest roads as gravel. No cell service. No length is posted for the four sites: a 2016 camper report fit a 23-ft travel trailer in site 2 and called sites 1 and 2 large; call the Wallowa-Whitman to confirm a 23-ft rig fits. --Claude",
+ "summary": "rec.gov record/catalog/rates + FS page: 4 nonelectric Scan & Pay first-come sites, $10, vault toilet, no water, season June-October - derived -> manual. Not waterfront kept (Lostine creek-sized; only the loop's west end ~20 m from it). Unsourced 'rockier beyond' road text replaced with the FS gravel line; fit stays on the 2016 camper report with a call line. No closure. Phone, websites, pin confirmed.",
+ "flags": [
+  "WATERFRONT not waterfront KEPT (no --AWH): the Lostine is creek-sized here (~15-20 m channel incl. gravel bars). On Esri the gravel loop's west end reaches to ~20 m of the channel (one site at most); the rest of the loop is 50 m+ back in fir and pine; rec.gov has no per-site coordinates. Fewer than 3 sites on the water - no creekside.",
+  "FIT (unclear pad size, keep with a call line): no FS or rec.gov length (catalog has no equipment or lengths - not tent-only). The only fit evidence is the Campendium report of 2016-06-13 (23-ft travel trailer in site 2), older than three years. ACCESS: FS 'The forest roads are gravel surface.' - no RV/clearance warning; the note's 'gravel in good shape to the guard station, rockier beyond' had no agency source and was replaced.",
+  "STATUS: open seasonally; Wallowa-Whitman alerts (McCully, Anthony fires in the Elkhorns) name nothing on the Lostine. PHONE 541-523-6391 kept (Supervisor's Office, the only phone on the FS page; rec.gov mailing address is the Wallowa Mountains office in Joseph). WEBSITES: both links are this campground. PIN 45.316783,-117.402378 = rec.gov/FS point, on the camp loop - fine."
+ ]
+}

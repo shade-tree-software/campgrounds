@@ -1,0 +1,52 @@
+{
+ "id": 10817,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10367773 (plain curl 2026-12-10): 'Two Color Campground has 9 sites, each with a picnic table, fire ring and parking area.'; 'Located along Wild and Scenic Eagle Creek ... set amongst towering pine and spruce trees ... There are 9 sites nestled near Eagle Creek. ... day hikes into the Eagle Cap Wilderness, which is located 3 miles up Forest Road 7755 road. Also located nearby is Two Color Guard Station which is available to rent through Recreation.gov. Primary use season is May - September.'; rules scanAndPay 'S&P Only'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367773 (2026-12-10): sites 1-9 STANDARD NONELECTRIC, all non-reservable, no equipment, lengths or coordinates; https://www.recreation.gov/api/camps/campgrounds/10367773/rates: 'Walk In' WalkInSingle $10, seasons 06-15..09-30 for 2025-2028",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/two-color-campground (plain curl 2026-12-10; 'Last updated December 17, 2025'): 'Not maintained in the off-season.'; 'Seasons of Use June'; 'Single Site: $10 per night'; 'Overnight campsites fees are $10/night for single family unit (tent or trailer sites). Self-service pay station on site.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; 'Latitude: 45.03704222 Longitude: -117.4464117'; directions Medical Springs -> Big Creek Road -> FR 67 (~14 mi) -> FR 77 (0.5 mi) -> FR 7755 (0.5 mi), 'The entrance to the campground is on your right.'; no rig-length or road-condition wording; only phone the Supervisor's Office (541) 523-6391",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/alerts (2026-12-10): forest closures are the McCully Fire (order 06-16-01-26-14, Baldy Creek / Elkhorns, to 2026-12-31) and Anthony Fire (06-16-01-26-09, Elkhorns) - nothing in the Eagle Creek drainage",
+  "USGS NHD flowlines (hydro.nationalmap.gov nhd/MapServer/6, 2026-12-10) + Esri World_Imagery (0.375 and 1 m/px, 2026-12-10): the camp is a meadow clearing west of Eagle Creek; the NHD creek line runs ~136 m east of the pin and ~40-60 m beyond the clearing's south-east edge, under continuous conifer canopy; the creek does not show in the image"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "note": "First-come only: pay at the self-service fee station or through the Recreation.gov app (Scan & Pay)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367773 (rule scanAndPay 'S&P Only') + https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367773 (all 9 sites non-reservable) + FS page ('Self-service pay station on site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2026-12"},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/two-color-campground ('Single Site: $10 per night') + https://www.recreation.gov/api/camps/campgrounds/10367773/rates (WalkInSingle $10, 2026-2028), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 9, "pull_through": null},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367773 ('Two Color Campground has 9 sites'), read 2026-12-10; pull_through cleared: it came from sweep note prose and no FS or recreation.gov page says any site is a pull-through",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/two-color-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10367773 (all 9 sites STANDARD NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "09-30", "note": "recreation.gov: 'Primary use season is May - September'; the FS page lists June as its season of use and the fee season runs June 15 to September 30. Not maintained in the off-season."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10367773 ('Primary use season is May - September') + FS page ('Seasons of Use June'; 'Not maintained in the off-season.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Small Wallowa-Whitman NF forest camp in a meadow clearing among tall pine and spruce beside Wild and Scenic Eagle Creek, 0.5 mile up Forest Road 7755 (from Medical Springs via Big Creek Road and Forest Roads 67 and 77). Eagle Cap Wilderness trailheads are 3 miles up FR 7755, and the Two Color Guard Station rental is nearby. The Forest Service calls the nine sites tent or trailer sites but posts no length; call the Wallowa-Whitman to confirm a 23-ft rig fits. --Claude",
+ "summary": "rec.gov record/catalog/rates + FS page: 9 nonelectric sites, $10, Scan & Pay first-come only (stored reservable true from note prose was wrong), vault toilet, no water, season May-September (FS 'June') - derived -> manual; unsourced pull_through cleared. Not waterfront kept (Eagle Creek ~40-60 m+ beyond the clearing under canopy). No closure; no road or length wording (fit call line). Phone '' -> 541-523-6391.",
+ "flags": [
+  "BOOKING: recreation.gov lists Two Color as Scan & Pay only ('S&P Only'; all 9 sites non-reservable) - the stored reservable true and the note's 'Reservable online' (sweep prose) were wrong; now first-come only. The rec.gov link stays (it is this facility, for Scan & Pay).",
+  "FIT (unclear pad size, keep with a call line per default ruling): no length on the FS page or in the rec.gov catalog (no equipment or lengths at all, not a tent-only catalog); the FS fee text calls them 'tent or trailer sites'. No road warning on FR 67/77/7755.",
+  "WATERFRONT not waterfront KEPT (no --AWH): Eagle Creek is creek-sized here and runs under continuous conifer canopy; NHD puts it ~136 m east of the pin and ~40-60 m beyond the clearing's south-east edge. No site numbers or coordinates exist to name 3+ creekside sites.",
+  "PHONE: stored '' -> 541-523-6391 (Wallowa-Whitman Supervisor's Office, the only phone on the FS page). The note's 'La Grande RD' was dropped: the FS page names no district and rec.gov's mailing address is the Whitman RD at the Supervisor's Office.",
+  "STATUS: open seasonally; the Wallowa-Whitman alerts (McCully and Anthony fire closures, both in the Elkhorns) name nothing on Eagle Creek. WEBSITES: both links are this campground. PIN 45.03699,-117.44628 is ~13 m from the FS/rec.gov point - fine."
+ ]
+}

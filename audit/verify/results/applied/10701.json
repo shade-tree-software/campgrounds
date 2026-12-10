@@ -1,0 +1,48 @@
+{
+ "id": 10701,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/whiskey-springs-campground (plain curl 2026-12-10; 'Site Open'; 'Last updated September 17, 2026'): 'Whiskey Springs Campground is quiet and secluded and can accommodate most trailers lengths. (Trailers longer than 28 feet in length are not recommended.) The 34-site campground is a short distance from Willow Lake Recreation Area'; 'A one mile interpretive loop trail is located within this campground.'; 'Reservations can be made online at Recreation.gov'; restrictions 'OHV/ATV use prohibited in the campground', 'Maximum length of stay: 14 days'; 'Single Site: $16 per night'; 'Additional Vehicle Fee: $5 per vehicle per day'; 'High Cascades Ranger District ... Phone: (541) 560-3400'; 'Latitude: 42.49279 Longitude: -122.41763'; directions Butte Falls -> County Road 821 9.1 mi -> 'Turn north (left) and travel 0.3 mile on Forest Road 3065 to the campground entrance'; 'Restrooms Vault toilets'; 'Potable water is not available at this site. Surface water should be treated.'; no horse use mentioned",
+  "https://www.recreation.gov/api/camps/campgrounds/251981 (plain curl 2026-12-10): 'The campground has vault toilets and drinking water available.'; 'shady campsites that are flat and located along a loop'; notices 'One vehicle is included in campsite fee, an additional fee for extra vehicles must be paid at campground.', 'First-come, first-served sites are available.', 'Off-road vehicles are not allowed in the campground.', 'For current conditions please call the High Cascades Ranger District at (541) 560-3400'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251981 (2026-12-10): 34 sites - 001 Host; 7 TENT ONLY (002, 003, 011, 019, 021, 026, 028); 26 STANDARD NONELECTRIC with Trailer/RV/Tent lengths 24-34 ft (24: 004, 005, 009, 012, 015, 017, 029, 034; 28: 006-008, 013, 014, 018, 023, 027, 030-033; 32: 024, 025; 34: 010, 016, 020, 022), all gravel 'Drive-In', grade 'Slight'; reservable vs first-come split (non-reservable: 003, 007, 008, 016, 017, 018, 022, 024, 025, 028, 029, 034 + host); site centroid 42.49821,-122.41810",
+  "https://www.recreation.gov/api/camps/campgrounds/251981/rates (2026-12-10): 'Peak' $16 standard and tent-only, 2026 05-22..11-01, 2027 05-21..11-01; earlier 'Walk In' off-season rows $18 (2023, 2024 only)",
+  "Esri World_Imagery (2.25 m/px, 1.8 km frame, 2026-12-10): continuous mixed-conifer forest around the loop; no lake or stream within ~900 m (Willow Lake lies outside the frame). USGS EPQS (NED 1 m) at 42.49821,-122.41810: 952.3 m"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites"},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251981 (21 reservable, 13 first-come incl. host) + notice 'First-come, first-served sites are available.' + FS page ('Reservations can be made online at Recreation.gov'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 16, "nightly_high": 16, "currency": "USD", "checked": "2026-12", "extra_vehicle": {"included": 1, "amount": 5, "per": "night"}},
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/whiskey-springs-campground ('Single Site: $16 per night'; 'Additional Vehicle Fee: $5 per vehicle per day') + recreation.gov rates ('Peak' $16, 2026-2027) + notice 'One vehicle is included in campsite fee', read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 34, "max_rig_ft": 34, "pull_through": null, "note": "FS: 'Trailers longer than 28 feet in length are not recommended.' recreation.gov's per-site maximums run 24-34 ft on the 26 RV sites; 7 sites are tent-only and site 001 is the host's."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251981 (34 sites; RV/Trailer max 24-34 ft) + FS page ('The 34-site campground'; 'Trailers longer than 28 feet in length are not recommended.'), read 2026-12-10; pull_through cleared: from sweep note prose ('5 pull-throughs'), not stated by the FS page or the catalog",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "flush_toilets": null, "potable_water": null, "note": "Water: the FS page (updated September 2026) says 'Potable water is not available at this site. Surface water should be treated.'; recreation.gov says 'drinking water available' - call the High Cascades Ranger District to confirm."},
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/whiskey-springs-campground ('Restrooms Vault toilets'; 'Potable water is not available at this site.') vs https://www.recreation.gov/api/camps/campgrounds/251981 ('vault toilets and drinking water available'), read 2026-12-10; flush_toilets true (note prose) cleared - both pages say vault toilets only; potable_water cleared on the conflict",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251981 (every site NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Rogue River-Siskiyou NF campground (High Cascades RD) on one shady loop of flat sites in mixed conifer forest, 0.3 mile up Forest Road 3065 from County Road 821, 9 miles past Butte Falls; built on the old Fort Klamath supply road (Old Military Road), with a one-mile interpretive loop trail. Willow Lake Recreation Area and the Mt. McLoughlin Trail are a short drive away. Bears frequent the area: keep a clean camp. --Claude",
+ "summary": "FS page + rec.gov record/catalog/rates: 34 sites (26 RV 24-34 ft, 7 tent-only, host), $16 + $5 per extra vehicle, reservable with 13 first-come sites, vault toilets, nonelectric - derived -> manual; flush toilets and pull-through cleared (unsourced); potable water cleared (FS 'not available' vs rec.gov 'available'). Not waterfront kept (no water within ~900 m). No horse use; OHV/ATV prohibited in camp. PIN moves 605 m north to the site loop (42.49821,-122.41810, NED 952.3 m).",
+ "flags": [
+  "PIN MOVE: stored 42.49279,-122.41763 (the FS page's point, ~0.3 mi down FR 3065 toward County Road 821) -> 42.49821,-122.41810, the centroid of recreation.gov's 34 site points (~605 m north). NED (USGS EPQS 1 m) at the target: 952.3 m (stored elevation 962). The rec.gov facility point 42.496389,-122.418611 is ~200 m short of the loop too.",
+  "HORSE / OHV (batch question): no horse use anywhere (FS restrictions and rec.gov notices name none, no stock facilities); OHV: FS 'OHV/ATV use prohibited in the campground' and rec.gov 'Off-road vehicles are not allowed in the campground' - a general campground, no flag.",
+  "WATER CONFLICT: FS page (updated 2026-09-17) 'Potable water is not available at this site. Surface water should be treated.' vs rec.gov 'The campground has vault toilets and drinking water available.' - potable_water cleared with both in facilities.note. Stored flush_toilets true had no source (both pages say vault) - cleared.",
+  "WATERFRONT not waterfront KEPT (no --AWH): Willow Lake is a separate recreation area a drive away ('a short distance from Willow Lake Recreation Area'); Esri shows no lake or stream within ~900 m of the loop.",
+  "FIT: FS 'Trailers longer than 28 feet in length are not recommended' and rec.gov per-site maximums 24-34 ft - a 23-ft rig fits every RV site; max_rig_ft written as the catalog's 34 with the FS 28-ft line in sites.note.",
+  "STATUS: FS 'Site Open'; the forest's only alert is the Rogue River National Recreation Trail closure (unrelated). PHONE 541-560-3400 (High Cascades RD) confirmed. WEBSITES: both links are this campground."
+ ]
+}

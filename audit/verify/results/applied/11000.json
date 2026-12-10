@@ -1,0 +1,48 @@
+{
+ "id": 11000,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10355857 (plain curl 2026-12-10): 'Situated between the South Fork and the North Fork of the Umatilla River ... With campsites nestled within a riparian area among an ample mix of conifers and deciduous trees and heavy vegetation that provides great privacy'; 'This location is available on a first-come, first-served basis only. Visitors are required to physically arrive at the campground to purchase and claim a site. Once on-site, you may be able to pay ... using the Recreation.gov mobile app, and the Scan and Pay feature.'; 'Fire rings, picnic tables, one patable water site and three vault toilets.'; 'This location has limited staffing. Please call (509) 522-6276 for general information.'; facility_phone (509) 522-6290; facility point 45.716992,-118.173863 (~1.3 km SE of the sites)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10355857 (2026-12-10): 8 sites, ALL typed 'TENT ONLY NONELECTRIC', permitted_equipment empty on every site, no lengths; loop 1 = sites 1-4 (45.7245-45.7257, -118.1870..-118.1884), loop 2 = sites 5-8 (45.7218-45.7230, -118.1866); every site non-reservable (scanAndPay), fee template 'Walk In': 'WalkInStandard' $10; amenities include 'Waterfront Sites', 'Drinking Water (peak season)', 'Horseback Riding Trails', 'Trailheads'",
+  "https://www.recreation.gov/api/camps/campgrounds/10355857/rates (2026-12-10): 'First-come, First-served Season' 03-01..10-31 for 2025-2028: WalkInStandard $10, WalkInTentOnly $15 (the sites carry the WalkInStandard template)",
+  "https://www.fs.usda.gov/r06/umatilla/recreation/umatilla-forks-campground (plain curl 2026-12-10; 'Last updated September 23, 2026'): 'Seasons of Use April'; 'Operational Hours June-September'; 'Single Site: $10 per night'; 'Additional Vehicle Fee: $5 per vehicle per night'; 'An additional $5 \"per extra vehicle\" fee will be charged for each vehicle exceeding the maximum two vehicle per site allowance.'; 'Latitude: 45.723893 Longitude: -118.1874625'; directions via Bingham Road / County Road 900, 'this road becomes Forest Service Road 32 at the forest boundary'; 'Vault Toilet (3)'; 'Potable water is available at this site.'; no trailer, RV or length wording anywhere",
+  "https://www.fs.usda.gov/media/166605 (Umatilla NF camping brochure PDF, undated older edition, 2026-12-10): 'Umatilla Forks Campground - Situated between the North Fork and South Fork of the Umatilla River, this campground offers much more than its 15 sites for overnight camping.' - no trailer length",
+  "USGS NHD flowlines (hydro.nationalmap.gov nhd/MapServer/6, 2026-12-10) + Esri World_Imagery (0.575 m/px, 2026-12-10): loop 2 sites 5-8 plot 5-15 m from the South Fork line, loop 1 sites 2-4 8-40 m from the forks; the visible South Fork channel incl. gravel bars is ~25-30 m, the wetted stream well under 30 m; the site points sit under continuous riparian canopy east of the channel"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "note": "First-come only: claim a site in person and pay on site or through the Recreation.gov app (Scan & Pay)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10355857 ('This location is available on a first-come, first-served basis only.') + campsite catalog (all 8 non-reservable), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2026-12", "extra_vehicle": {"included": 2, "amount": 5, "per": "night"}},
+   "source": "https://www.fs.usda.gov/r06/umatilla/recreation/umatilla-forks-campground ('Single Site: $10 per night'; 'An additional $5 \"per extra vehicle\" fee will be charged for each vehicle exceeding the maximum two vehicle per site allowance.') + recreation.gov rates (sites priced WalkInStandard $10; the $15 WalkInTentOnly template is not on any site), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 8},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10355857 (8 sites, 1-8), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/umatilla/recreation/umatilla-forks-campground ('Vault Toilet (3)'; 'Potable water is available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10355857 (all 8 sites NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Small Umatilla NF campground (Walla Walla RD) between the North and South Forks of the Umatilla River at the North Fork Umatilla Wilderness, on Bingham Road (County Road 900, which becomes Forest Road 32 at the forest boundary), about 9.5 miles from Cayuse Road; sites in riparian conifer and hardwood cover in two loops. recreation.gov types all eight sites tent-only and no page posts a trailer or RV length; call the Walla Walla Ranger District to confirm a 23-ft rig fits. --Claude",
+ "summary": "DROP CANDIDATE (reversible): rec.gov types all 8 sites TENT ONLY with no permitted equipment, and neither the FS page nor rec.gov nor the forest brochure states any trailer/RV length (OR standing rule d / Lund Park, Sacandaga precedent). Otherwise: first-come Scan & Pay, $10 (+$5 per vehicle past 2; stored $15 high was the unused TentOnly template), 3 vault toilets, water, 8 sites - derived -> manual. Not waterfront kept (creekside lead on sites 5-8 under canopy). Phone '' -> 509-522-6276.",
+ "flags": [
+  "DROP CANDIDATE - NO RV EQUIPMENT (reversible; reviewer decides): recreation.gov's catalog types every one of the 8 sites 'TENT ONLY NONELECTRIC' with an empty permitted_equipment list, and no agency page states a trailer or RV length (FS page updated 2026-09-23 has no trailer/RV wording; the Umatilla NF brochure https://www.fs.usda.gov/media/166605 none either). Against it: the sites carry the 'WalkInStandard' $10 fee template rather than the $15 'WalkInTentOnly' one, and Campendium (aggregator) describes a lower 'anyone' section that takes trailers. Same pattern as Lund Park 10764 / Sacandaga 10998 / Strawberry 10924 (dropped, reversible). If kept, the proposed note carries a call line.",
+ "WATERFRONT not waterfront KEPT now (no --AWH) - CREEKSIDE LEAD: the South Fork Umatilla is creek-sized at the camp (visible channel incl. gravel bars ~25-30 m, wetted stream narrower). rec.gov site points 5 (45.722963,-118.186634), 6 (45.722529,-118.186648), 7 (45.722202,-118.186589) and 8 (45.721801,-118.186696) plot 5-15 m from the NHD South Fork line, and 3/4 (45.72554,-118.188395 / 45.725152,-118.187907) 8-24 m from the forks; rec.gov lists 'Waterfront Sites'. But Esri shows the site points under continuous riparian canopy ~30 m east of the visible channel, and all the sites are typed tent-only, so no rig site is shown on the water - a lead only (creekside on sites 5-8 if the entry is kept and the pads are confirmed).",
+  "ACCESS: no agency road wording (FS: Bingham Road / County Road 900 'becomes Forest Service Road 32 at the forest boundary'). The note's 'upper cluster has a narrow/rough entry (non-trailer)' came from Campendium - removed from the note.",
+  "SEASON left unset: FS 'Seasons of Use April' with 'Operational Hours June-September'; rec.gov first-come fee season 03-01..10-31 (a rate season, not a campground season).",
+  "PHONE: stored '' -> 509-522-6276 (rec.gov: 'Please call (509) 522-6276 for general information'; the facility phone field is (509) 522-6290, Walla Walla Ranger District). WEBSITES: both links are this campground. PIN 45.72389,-118.18746 = FS point, central to the two loops - fine (rec.gov's own facility point 45.716992,-118.173863 is ~1.3 km off and should not be used). STATUS: no closure found (FS page carries no alert)."
+ ]
+}

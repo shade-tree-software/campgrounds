@@ -1,0 +1,53 @@
+{
+ "id": 10828,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/251470 (plain curl 2026-12-10): 'This campground has 15 sites, 9 of which are reservable. Sites have picnic tables, grills and easy access to the vault toilets. Drinking water spigots are spread throughout the campground. Most campsites offer views of the river. No Overflow Parking & No Day Use Parking.'; 'Whispering Falls is located along the North Santiam River at an elevation of 2,000 feet.'; notices 'There are no electric hookups available.', 'Off-road vehicles are not permitted.', 'First-come, first-served sites may be available.', 'Limit one vehicle per site; a $10 per vehicle per night fee will be charged for additional vehicles.'; rules maxStay 14 nights, hasTaxes, scanAndPay; mailing address 'Managed by Linn County Parks and Recreation, 3010 Ferry St. SW, Albany'; 'For facility specific information, please call (541) 967-3917.'; facility_phone 503-854-3366",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251470 (2026-12-10): 14 sites (002-010, 012-016), all STANDARD NONELECTRIC drive-in gravel, max vehicle length 31-81 ft; reservable 004, 005, 009, 010, 012-016, first-come 002, 003, 006, 007, 008; 'Proximity to Water' 'Riverfront' on 007, 008, 009, 010 ('N/A' on 004-006, 012)",
+  "https://www.recreation.gov/api/camps/campgrounds/251470/rates (2026-12-10): Peak 2026-04-24..09-26 and 2027-04-23..09-29: 'PeakSTANDARD NONELECTRIC' $25, double-site rate $50",
+  "https://cdn.recreation.gov/public/2025/06/12/22/23/251470_9a00690b-493e-4db5-89ff-13a1b0ca0bfc.pdf (Linn County campground map on recreation.gov, June 2025, read 2026-12-10): one loop off Highway 22 with sites 2-10 on its south (river) side and 12-16 on its north side; sites 4, 9, 10 and 14 are doubles; at the map's 400-ft scale bar the river-side sites' spurs end ~55-65 m from the North Santiam River line, with no road between",
+  "https://www.fs.usda.gov/r06/willamette/recreation/whispering-falls-campground (plain curl 2026-12-10; 'Last updated October 13, 2026'): 'Most campsites offer views of river.'; 'Some campsites are available on a first-come, first serve basis.'; 'Seasons of Use April - October'; 'Maximum trailer length 30 feet.'; 'Single Site: $21 per night'; 'Multiple Campsites: $40 per night'; 'Additional Vehicle Fee: $9 per vehicle per night'; 'Detroit Ranger Station ... Phone: (503) 854-3366'; 'Latitude: 44.68779 Longitude: -122.00935'; 'From Detroit, follow Highway 22 southeast for 8.3 miles'; 'Vault toilet(s)'; 'Potable water is available at this site.'; 'Horse/Pack animals are not allowed at this site.'",
+  "USGS NHD flowlines (2026-12-10) + Esri World_Imagery (0.35 m/px, 2026-12-10): the North Santiam here is a ~20-28 m channel; the NHD line runs 43-60 m from rec.gov points 007-010 and 59-151 m from 004-008's; continuous conifer canopy covers the ground between the loop's south side and the river, with one small opening near 009/010"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251470 ('15 sites, 9 of which are reservable'; maxStay 14 nights) + catalog (9 reservable, 5 first-come) + FS page ('Some campsites are available on a first-come, first serve basis.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 25, "nightly_high": 25, "currency": "USD", "checked": "2026-12", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "note": "Double sites (4, 9, 10, 14) are $50. The Forest Service page still posts $21 single / $40 multiple / $9 extra vehicle; recreation.gov (Linn County, the operator) charges $25 / $50 / $10."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251470/rates ('PeakSTANDARD NONELECTRIC' $25, double $50, 2026-2027) + notice 'a $10 per vehicle per night fee will be charged for additional vehicles', read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 14, "max_rig_ft": 30, "note": "FS: 'Maximum trailer length 30 feet.' recreation.gov lists vehicle lengths of 31-81 ft on the spurs."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251470 (14 sites) + recreation.gov campground map (sites 2-10, 12-16) + FS page ('Maximum trailer length 30 feet.'), read 2026-12-10; rec.gov's description says 15 sites",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/whispering-falls-campground ('Vault toilet(s)'; 'Potable water is available at this site.') + recreation.gov ('Drinking water spigots are spread throughout the campground.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251470 ('There are no electric hookups available.') + catalog (all NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "04-01", "closes": "10-31", "note": "FS: 'Seasons of Use April - October'; the recreation.gov fee season runs about April 24 to late September."},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/whispering-falls-campground ('Seasons of Use April - October'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Willamette NF campground (Detroit RD) run by Linn County Parks, on Highway 22 8.3 miles southeast of Detroit beside the North Santiam River, under old-growth cedar, Douglas-fir and hemlock with rhododendron; the Forest Service says most sites have river views. Sites 2-10 line the river side of the loop. No overflow or day-use parking. --Claude",
+ "summary": "rec.gov record/catalog/rates/map + FS page: 14 nonelectric sites (9 reservable), $25 (FS still posts $21) + $10 extra vehicle, vault toilets, water, trailers to 30 ft, April-October - derived -> manual; Linn County Parks operates. WATERFRONT riverfront -> riverview proposed: the North Santiam is ~20-28 m here (creek-size) and the river-side sites (rec.gov 'Riverfront' 007-010) sit ~55-65 m back under canopy. Pin 140 m off the loop (under 250 m).",
+ "flags": [
+  "WATERFRONT riverfront -> riverview (no --AWH; default down): (1) width - the North Santiam at the camp is a ~20-28 m channel on Esri, under the ~30 m line, so riverfront fails by size whatever the name; (2) distance - the Linn County map on recreation.gov puts the river-side spurs (sites 2-10) ~55-65 m from the river line, and NHD puts rec.gov's 'Riverfront'-tagged sites 007 (44.68729,-122.00913), 008 (44.68729,-122.00886), 009 (44.68743,-122.00832) and 010 (44.68756,-122.00810) 43-60 m from the river's centreline, with continuous conifer canopy between (only a small opening near 009/010) - so creekside fails too (not 3+ sites on open ground within ~50 m). The view value rests on the agency statement 'Most campsites offer views of river' (FS and rec.gov). Alternative if the reviewer discounts that line: not waterfront.",
+  "FEES: FS page (updated 2026-10-13) posts 'Single Site: $21 per night', 'Multiple Campsites: $40', 'Additional Vehicle Fee: $9'; recreation.gov charges $25 / $50 / $10 (2026 and 2027 seasons) - rec.gov written per the round's rule.",
+  "OPERATOR (new): recreation.gov's mailing address reads 'Managed by Linn County Parks and Recreation, 3010 Ferry St. SW, Albany' and 'For facility specific information, please call (541) 967-3917' - a Linn County concession on Forest Service land booked through recreation.gov, so ownership stays federal. PHONE 503-854-3366 (Detroit Ranger Station, on the FS page and rec.gov) kept; the operator's line is 541-967-3917 if the reviewer prefers it.",
+  "SITES: 14 in the catalog and on the map (2-10, 12-16) vs '15 sites' in rec.gov's text and 16 stored; written 14. FIT: FS 'Maximum trailer length 30 feet.' (catalog spurs 31-81 ft) - a 23-ft rig fits.",
+  "PIN 44.68863,-122.01032 is ~140 m NW of the site centroid 44.68763,-122.00925 (near the Highway 22 entrance) - under 250 m, no move proposed. HORSE: FS 'Horse/Pack animals are not allowed at this site.' STATUS: open seasonally; no Willamette alert names it. WEBSITES: both links are this campground."
+ ]
+}
