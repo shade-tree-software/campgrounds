@@ -2075,3 +2075,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10681 Sheep Bridge (p3-967, not waterfront kept): sites 001 ~39 m / 002 ~57 m from Wickiup's treeline high-water edge, road and pines between - lakeview lead for 001-003.
 - 10972 Sixes River (p3-967, not waterfront kept): sites 3, 8, 13, 16 on a steep terrace above a 13-22 m river - creekside lead.
 - 13615 Sisters Creekside (p3-967): Whychus Creek under canopy - creekside lead.
+- 10941 Smith River Falls (p3-968, riverfront -> riverview): two bank sites 12-18 m from a ~50 m river - riverfront if a third is shown.
+- 10669 Southwest Shore (p3-968, lakefront -> lakeview): sites 9-11.5 near the full-pool line - lead.
+- 10957 Spalding Pond (p3-968, pond -> not): NE clearing ~28 m from the pond behind conifers - pond lead.

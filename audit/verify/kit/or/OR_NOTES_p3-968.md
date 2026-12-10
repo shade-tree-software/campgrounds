@@ -1,0 +1,12 @@
+# OR_NOTES p3-968
+- 10847 done: drop cand (high-clearance rec.), lakeview->not wf (full pool 813.8m ~450-500m W), phone 541-473-3144
+- 10941 done: riverfront->riverview (2 bank sites), first-come, season
+- 10682 done: riverview->not wf; fee 24->28; phone 5300
+- 10757 done: lakeview kept, pin move 259m to 43.96081,-121.78750 (1516.8), fee 28
+- 10668 done: Scan&Pay -> first-come; OHV caveat; season May-Sep
+- 10927 done: equestrian separate loop, keep; derived->manual
+- 10683 done: lakeview kept; fees 32-34; phone 5300
+- 10979 done: year_round new; no wf kept
+- 10669 done: lakefront->lakeview; phone 541-519-3993 concessionaire
+- 10957 done: pond->not wf; fit caveat
+- 10661 done: fit caveat; all 11 written; apply.py dry run clean (no !!)

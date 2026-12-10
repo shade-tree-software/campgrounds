@@ -1,0 +1,49 @@
+{
+ "id": 10668,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/south-fork-campground (plain curl 2026-12-10; 'Last updated December 17, 2025'): 'Located along the South Fork of the Burnt River, the South Fork Campground offers 12 tent/trailer sites and 2 tent-only sites. Reconstructed in 2008, it now includes pull-through trailer parking areas under the cool pine and fir trees. The campground is popular in the late spring through fall for fishing, hiking, hunting and OHV riding on the nearby Blue Mountain OHV Trails.'; 'Seasons of Use May - September'; 'Quiet hours are 10:00 p.m. until 6:00 a.m.'; 'Single Site: $15 per night ... Single unit campsites = $15.00/night; A self-service fee station is available at the campground.'; 'Latitude: 44.404144 Longitude: -118.305442'; directions 'From Unity ... South Fork Burnt River Road (County Road 600) ... about 7 miles to the Forest Boundary; The road becomes Forest Road 6005 ... about 0.5 miles to campground'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; recreation opportunities list 'OHV Camping', 'OHV Trail Riding'; no district phone on the page (Supervisor's Office (541) 523-6391 only)",
+  "https://www.recreation.gov/api/camps/campgrounds/10367726 'South Fork Campground (Wallowa-Whitman)' (plain curl 2026-12-10): 'South Fork Campground has 14 sites, each with picnic table, fire ring and parking space.'; '12 tent/trailer sites and two tent-only sites'; 'Primary use season is from May to September.'; amenities incl. 'Drinking Water (peak season)', 'Self Pay Station', 'Vault Toilets', 'River Access'; facility phone blank",
+  "https://www.recreation.gov/api/camps/campgrounds/10367726/rates (2026-12-10): 'First-come, First-served Season' 2026-05-15..11-01, 2027-05-20..10-31, 2028-05-19..10-31: WalkIn Standard Nonelectric $15",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10367726 (2026-12-10): 14 sites 1-14, loop 'ScanAndPay', all not reservable, no lengths or equipment",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/alerts (plain curl 2026-12-10): current closures are the Anthony Fire Area and McCully Fire closures; nothing names South Fork or the Burnt River",
+  "Esri World_Imagery export (plain curl 2026-12-10, 0.4 m/px): continuous pine/fir canopy over the FS/rec.gov points; the campground and the South Fork Burnt River (a creek) cannot be resolved"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "platform": "recreation.gov", "fcfs": "always", "note": "First-come; pay by Scan & Pay in the Recreation.gov app or at the self-service fee station."},
+   "source": "recreation.gov 10367726 (catalog: all 14 sites 'ScanAndPay', not reservable; rate season 'First-come, First-served Season') + FS page ('A self-service fee station is available at the campground.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "checked": "2026-12"},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/south-fork-campground ('Single Site: $15 per night') + recreation.gov 10367726 rates (2026-2028 $15), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 14, "pull_through": true},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/south-fork-campground ('12 tent/trailer sites and 2 tent-only sites ... pull-through trailer parking areas') + recreation.gov ('14 sites'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/south-fork-campground ('Vault toilet(s)') + recreation.gov amenities ('Vault Toilets'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "09-30", "note": "The Forest Service gives May to September (month only); the recreation.gov Scan & Pay fee season runs longer (May 15 - November 1 in 2026, May 20 - October 31 in 2027)."},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/south-fork-campground ('Seasons of Use May - September') + recreation.gov 10367726 ('Primary use season is from May to September'; fee seasons 2026-2027), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Wallowa-Whitman NF campground under pine and fir along the South Fork of the Burnt River, about 7 miles up South Fork Burnt River Road (County Road 600) from Unity and 0.5 mile on Forest Road 6005. Two of the sites are tent-only; the rest were rebuilt in 2008 with pull-through trailer parking. OHV riders use it for the nearby Blue Mountain OHV Trails, so expect some off-road traffic. --Claude",
+ "summary": "FS page (Dec 2025) + rec.gov 10367726 (Scan & Pay only) + Wallowa-Whitman alerts + Esri: booking reservable -> first-come (all 14 sites Scan & Pay); $15 confirmed; 14 sites incl. 2 tent-only, pull-through confirmed; vault toilets; season May-September (fee season to Nov 1). Not waterfront KEPT (canopy, nothing shows sites at the creek). OHV-side caveat flagged. Pin fine.",
+ "flags": [
+  "OHV (flag only, keep): the FS page says 'The campground is popular ... for fishing, hiking, hunting and OHV riding on the nearby Blue Mountain OHV Trails' and lists 'OHV Camping' and 'OHV Trail Riding' among its activities. Nothing calls it a staging area or places it inside the trail system ('nearby'), so it reads as a general campground with an OHV side (keep, caveat now in the note). Reviewer decides.",
+  "BOOKING: stored reservable true / platform recreation.gov (note-derived) -> reservable false, fcfs always: every catalog entry is 'ScanAndPay' and not reservable, and the rec.gov rate seasons are 'First-come, First-served Season' (Scan & Pay = first-come rule).",
+  "FACILITIES conflict on water: FS 'Potable water is not available at this site.' vs rec.gov amenity 'Drinking Water (peak season)' - potable_water left unwritten; the note says nothing either way.",
+  "WATERFRONT not waterfront KEPT (no --AWH): the South Fork Burnt River is a creek here; Esri shows unbroken canopy and no FS/rec.gov page places sites at the water (rec.gov amenity 'River Access' only). No source confirms creekside; default stands.",
+  "PHONE: stored 541-446-3351 (Unity office) is not printed on the FS or rec.gov page (the FS page gives only the Supervisor's Office, (541) 523-6391; rec.gov's facility phone is blank) - left alone, unverified.",
+  "PIN 44.40400,-118.30500 is ~40 m from the FS point 44.404144,-118.305442 and ~110 m from the rec.gov point - no move. STATUS: open seasonally; no Wallowa-Whitman alert names it. WEBSITE: both links are this campground."
+ ]
+}
