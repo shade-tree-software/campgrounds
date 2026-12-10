@@ -2072,3 +2072,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10982 Rock Creek Reservoir (p3-966, lakefront kept, marginal): 015 ~8 m and 017 ~10 m from the bare-lakebed/treeline edge, 013 ~20-25 m probable; no published full pool - goes to lakeview if 013 fails.
 - 10826 Riverside at Detroit (p3-966, riverview kept): sites 025/028/029/030 by a 15-25 m North Santiam - creekside lead.
 - 10642 River Bridge / 10765 Rujada (p3-966, not waterfront kept): creekside leads under canopy.
+- 10681 Sheep Bridge (p3-967, not waterfront kept): sites 001 ~39 m / 002 ~57 m from Wickiup's treeline high-water edge, road and pines between - lakeview lead for 001-003.
+- 10972 Sixes River (p3-967, not waterfront kept): sites 3, 8, 13, 16 on a steep terrace above a 13-22 m river - creekside lead.
+- 13615 Sisters Creekside (p3-967): Whychus Creek under canopy - creekside lead.

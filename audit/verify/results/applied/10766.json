@@ -1,0 +1,50 @@
+{
+ "id": 10766,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.blm.gov/visit/sharps-creek-recreation-site (plain curl 2026-12-10): 'Payment is done via Electronic Fee machine on site ONLY. NO CASH PAYMENTS ACCEPTED ON SITE'; 'Reserve a site at Sharps Creek on recreation.gov or pay when you arrive for non-reserved campsites using the Recreation.gov Mobile App. You must download before you reach the site since there is no cell reception in the drainage.'; '18 miles southeast of Cottage Grove. The site offers a 12-unit campground, day-use picnicking area, and a nearby swimming hole formed naturally among rounded boulders at the base of an overlook extending above Sharps Creek'; 'gold panning'; 'Sharps Creek Campground offers 12 campsites with easy access to the day use swimming area next door. The campground has vault toilets and running water.'; '503-375-5646'; 'Geographic Coordinates 43.6659 , -122.80733'; directions: Row River Road, Shoreview Drive, Row River Road, 'Sharps Creek Road. Turn right and continue 3.1 miles. The campground is located on the right side of the road; the day use area is on the left.'; 'Campsite fee includes one vehicle per site. Extra camping vehicle fee of $5 each is collected at the site. Cash or check, made out to Bureau of Land Management, is accepted.'",
+  "https://www.recreation.gov/api/camps/campgrounds/273311 (plain curl 2026-12-10): same overview; notices 'Camping stay limit is 14 days in a 28 day period.', 'No ATVs or ORVs allowed within the recreation site.', 'Camping check-in is 1:00 pm. Check-out is 11:00 am.'; rules maxConsecutiveStay 13, maxStay 13 'Rolling 30 Days', reservationCutOff 'Not Reservable'",
+  "https://www.recreation.gov/api/camps/campgrounds/273311/rates (2026-12-10): Peak 2025-2028 (05-16..09-28) Campsite STANDARD NONELECTRIC $20",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:273311 (2026-12-10): 12 sites 01-12 (no 06) plus a Host Site, every one NOT reservable; driveway lengths 01 30, 02 40, 03 20, 04 40, 05 25, 07 15, 08 30, 09 30, 10 20, 11 25, 12 30 ft; site points 43.66341-43.66594, -122.80708 to -122.80800",
+  "Esri World_Imagery export (plain curl 2026-12-10, 600 m frame, 0.67 m/px) with site points: the sites sit in conifer forest along the west side of Sharps Creek's valley, ~60-90 m from the creek channel; the stored pin sits on a private homestead beside Sharps Creek Road ~410 m NW of the sites",
+  "USGS EPQS (NED) 2026-12-10 at 43.66466,-122.80753: 333.0 m"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14, "note": "First-come: pay on arrival through the Recreation.gov app (Scan & Pay) or the on-site electronic fee machine - download the app beforehand, there is no cell service in the drainage. Stay limit 14 days in any 28. Check-in 1 p.m., check-out 11 a.m."},
+   "source": "recreation.gov 273311 (catalog: every site non-reservable; reservationCutOff 'Not Reservable'; notice 'Camping stay limit is 14 days in a 28 day period.') + BLM page ('pay when you arrive ... using the Recreation.gov Mobile App'; 'Electronic Fee machine on site'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "checked": "2026-12", "extra_vehicle": {"amount": 5, "per": "night"}},
+   "source": "recreation.gov 273311 rates (2026-2028 Campsite $20) + BLM page ('Extra camping vehicle fee of $5 each'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 12},
+   "source": "https://www.blm.gov/visit/sharps-creek-recreation-site ('offers 12 campsites') + recreation.gov catalog (driveways 15-40 ft), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "recreation.gov 273311 catalog (all sites STANDARD NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.blm.gov/visit/sharps-creek-recreation-site ('The campground has vault toilets and running water.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "BLM Northwest Oregon District campground in Douglas fir and cedar on Sharps Creek Road, 3.1 miles off Row River Road, about 18 miles southeast of Cottage Grove in the old Bohemia mining district. The day-use area across the road overlooks Sharps Creek, with a boulder swimming hole and gold panning; the Row River Trail is 4 miles away. Driveways run 15-40 ft: sites 3, 7 and 10 are 20 ft or less. No ATVs in the site. --Claude",
+ "summary": "BLM page + rec.gov 273311 + Esri with site points + NED: booking reservable/some_sites (derived) -> first-come (rec.gov catalog all non-reservable, 'Not Reservable'), 14 in 28; $20 confirmed (2026-28) + $5 vehicle; 12 sites; no hookups; vault + running water confirmed. Not waterfront KEPT (road and day use between sites and creek). PIN MOVE ~410 m to 43.66466,-122.80753 (NED 333 m). Phone and websites confirmed.",
+ "flags": [
+  "PIN MOVE (~410 m): stored 43.6676,-122.8106 sits on a private homestead (buildings, field) beside Sharps Creek Road NW of the campground. Target: the rec.gov site centroid 43.66466,-122.80753 (BLM's point 43.6659,-122.80733 is at the north end of the loop); NED (USGS EPQS) 333.0 m there (stored 347). The stored waterfront evidence says the pin was 'corrected onto the campground' earlier, but the current value is not on it.",
+  "WATERFRONT not waterfront KEPT (no --AWH): Sharps Creek is creek class; the BLM puts the campground on the right of Sharps Creek Road and the day-use area/swimming hole on the left, and on Esri the plotted sites sit ~60-90 m from the channel in forest. Stored evidence (BLM site map: all sites west of the road) stands.",
+  "BOOKING: stored reservable true / fcfs some_sites (note-derived) -> first-come: every rec.gov catalog site is non-reservable and reservationCutOff reads 'Not Reservable', though the BLM/rec.gov overview still says 'Reserve a site at Sharps Creek on recreation.gov' (Scan & Pay rule, as Sand Prairie 10896). Stay limit: notice '14 days in a 28 day period'; rec.gov rule maxStay 13 nights rolling 30 - 14 written from the notice.",
+  "FEES: the BLM page contradicts itself on payment ('NO CASH PAYMENTS ACCEPTED ON SITE' vs 'Cash or check ... is accepted' under Fees); the note does not repeat either.",
+  "FIT: 8 of 12 sites have driveways of 25 ft or more (01, 02, 04, 05, 08, 09, 11, 12); 03 and 10 are 20 ft, 07 is 15 ft. A 23-ft rig fits; the short sites are named in the note.",
+  "SEASON: left as stored (year_round false); the BLM page gives no season, and rec.gov's 05-16..09-28 fee season is not a campground season statement.",
+  "PHONE 503-375-5646 confirmed (BLM page and rec.gov). WEBSITE: both links are this campground. OHV: 'No ATVs or ORVs allowed within the recreation site.'"
+ ]
+}
