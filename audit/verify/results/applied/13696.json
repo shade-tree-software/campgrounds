@@ -1,0 +1,54 @@
+{
+ "id": 13696,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/267556 (plain curl 2026-12-10): 'THREE CREEKS LAKE CAMPGROUND', phone 541-323-1746 (Hoodoo concession); 'can accommodate RV, trailer or tent-campers however water and electric hookups are not available. This is a no water facility ... the campground has vault toilets available.'; 'This campground sits right on the water providing campers with wonderful views of adjacent Three Creeks Lake ... the lake is 28-acre alpine gem with an elevation of 6,550 ft.'; 'Only non-motorized boating is allowed.'; directions 'From Sisters, OR: Travel 17.0 miles south on Forest Road 16 (Elm Street in Sisters).'; notices: 'One RV with tow vehicle per single site ... Extra vehicle will be charged a per night fee', 'Reserved Sites will be held until check out time (NOON) the day following your arrival date', 14 consecutive / 28 days a year, no generators 10 PM-7 AM",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A267556 (plain curl 2026-12-10): 11 STANDARD NONELECTRIC sites in Loop 1 - 001 non-reservable, 002-011 reservable; max vehicle 001 30, 002 26, 003 36, 004 26, 005 30, 006 30, 007 40, 008 24, 009 24, 010 26, 011 24 (011 trailer 0); RV/Trailer/Tent on every site; 010 tagged 'Lakefront'",
+  "https://www.recreation.gov/api/camps/campgrounds/267556/rates (plain curl 2026-12-10): STANDARD NONELECTRIC $30 - 'First-come, First-served Season' 2026-06-12..07-02 and 2027-06-11..07-01; Peak 2026-07-03..09-26 and 2027-07-02..09-25",
+  "https://www.fs.usda.gov/r06/deschutes/recreation/three-creek-lake-campground (plain curl 2026-12-10; 'Last updated September 28, 2026'; end-of-season 'Site Closed' banner): 'Located on the south side of Three Creek Lake, this 11-site campground'; 'Tentative Opening: June 12, 2026 - September 27, 2026'; 'This campground will be closing at noon on September 27, 2026'; 'Maximum site spur length is 50 feet.'; 'Single Campsite Rate: $26/night One vehicle included with reservation - Each Additional Vehicle: $10.00'; 'Phone: (541) 549-7700'; 'Latitude: 44.09564444 Longitude: -121.6226306'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; directions only '17.0 miles south on Forest Road 16' - no road-condition or rig wording",
+  "https://www.fs.usda.gov/r06/deschutes/recreation/driftwood-campground and .../tam-mcarthur-rim-trailhead (plain curl 2026-12-10): same FR 16 directions with no road-condition wording (Driftwood: 'RVs not recommended due to limited parking spur sizes' - its own spurs); https://www.fs.usda.gov/r06/deschutes/alerts (2026-12-10): nothing for Three Creek or FR 16",
+  "Esri World_Imagery exports (plain curl 2026-12-10, 0.27/0.31/0.78 m/px) with the rec.gov site points: the loop sits in open pine S/SE of the lake's south-east beach; sites 001/002 at the open north edge are ~75 m from the sand/vegetation (high-water) margin and ~140 m from the water in the image, with the lake access road between; 009/010 are ~90 m+ back in the trees from the inlet meadow"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14, "note": "Site 001 is first-come; 002-011 are reservable on recreation.gov from early July. From mid-June to early July (2026: June 12 to July 2) every site is first-come. 28 nights a year at most."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A267556 (001 non-reservable) + https://www.recreation.gov/api/camps/campgrounds/267556/rates ('First-come, First-served Season' 2026-06-12..07-02) + notices (14 consecutive / 28 days a year), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2026-12", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "note": "recreation.gov charges $30 in 2026 and 2027; the FS page still posts $26 a night. Each additional vehicle $10 a night."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267556/rates ($30, 2026-2027) + https://www.fs.usda.gov/r06/deschutes/recreation/three-creek-lake-campground ('Each Additional Vehicle: $10.00'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 11, "max_rig_ft": 40},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A267556 (11 standard sites, max vehicle 24-40 ft) + FS page ('this 11-site campground'; 'Maximum site spur length is 50 feet'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267556 ('This is a no water facility'; 'vault toilets available') + FS page ('Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267556 ('water and electric hookups are not available'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "06-12", "closes": "09-27", "note": "2026 dates (FS: 'Tentative Opening: June 12, 2026 - September 27, 2026', closing at noon); recreation.gov loads June 11 to September 25 for 2027."},
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/three-creek-lake-campground ('Tentative Opening: June 12, 2026 - September 27, 2026') + recreation.gov rates (2027-06-11..09-25), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Deschutes NF (Sisters RD) campground on the south side of Three Creeks Lake, a 28-acre cirque lake under Tam McArthur Rim, 17 miles south of Sisters on Forest Road 16. The sites sit in open pine back from the lake's south-east beach; the north sites look across the beach to the water. Non-motorized boating only; Tam McArthur Trail starts at neighbouring Driftwood. Sites 008, 009 and 011 take 24 ft at most. --Claude",
+ "summary": "rec.gov record/catalog/rates + FS page + Esri: 11 sites (001 first-come, 002-011 reservable; all first-come mid-June to early July), $30 on rec.gov (FS $26) + $10 extra vehicle, max 40 ft (FS spur 50), vault, no water/hookups, season 6/12-9/27 (2026) - derived -> manual. Lakeview kept (north sites ~75 m from the high-water margin across the access road; rec.gov 010 'Lakefront' tag is ~90 m back in trees). ACCESS: no FS wording on FR 16's last miles anywhere - unsourced 'gravel and rough' dropped from the note. Pin fine.",
+ "flags": [
+  "ACCESS (batch question): no agency wording found. The FS campground page, recreation.gov, the neighbouring Driftwood Campground and Tam McArthur Rim Trailhead pages all say only 'Travel 17.0 miles south on Forest Road 16' (Driftwood: 'about 16 miles'; trailhead: '16.4 miles') - no rough/steep/gravel wording and no trailer/RV warning on the road. Driftwood's own page says 'RVs not recommended due to limited parking spur sizes' - that is about Driftwood's spurs, not FR 16 or this campground (FS here: 'Maximum site spur length is 50 feet'). Deschutes alerts (2026-12-10) name nothing on FR 16. The stored note's 'the last miles gravel and rough' has no agency source - dropped. Not a drop candidate.",
+  "WATERFRONT lakeview KEPT (no --AWH): recreation.gov: 'sits right on the water providing campers with wonderful views of adjacent Three Creeks Lake'. On Esri (0.31 m/px) sites 001 (44.09590,-121.62329) and 002 (44.09589,-121.62287) sit at the open north edge of the loop ~75 m from the sand/vegetation margin of the south-east beach (taken as the high-water edge; Three Creeks Lake is a natural cirque lake - no published pool figure, the summer image shows a wide exposed sand flat) and ~140 m from the water, with the lake access road between - a view, not on-water. rec.gov tags 010 'Lakefront' but 010 (44.09486,-121.62405) is ~90 m+ back in continuous trees from the inlet meadow - the tag is loose. No site passes the kayak/50 m test.",
+  "FEES: recreation.gov $30 (2026 and 2027 seasons) vs the FS page's '$26/night' (and the stored $26) - wrote rec.gov, flagged.",
+  "PIN 44.095233,-121.623285 sits on the site centroid (rec.gov points 44.0948-44.0959, -121.6228/-121.6242) - fine. The rec.gov facility point 44.09294,-121.63071 is ~600 m SW in forest - ignore it.",
+  "PHONE 541-323-1746 kept (recreation.gov facility phone, the Hoodoo concession); the FS page gives the Sisters Ranger District, (541) 549-7700. WEBSITE: both links are this campground. NAME: recreation.gov 'Three Creeks Lake Campground'; FS 'Three Creek Lake Campground' - stored name fine.",
+  "BOOKING CONDITION: 'Reserved Sites will be held until check out time (NOON) the day following your arrival date ... or the site will be forfeited' and 'One RV with tow vehicle per single site' - nothing a motorhome traveling alone would fail. STATUS: the FS 'Site Closed' banner is end-of-season (closed noon September 27, 2026) - open seasonally."
+ ]
+}

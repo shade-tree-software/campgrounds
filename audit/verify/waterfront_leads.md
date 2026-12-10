@@ -2082,3 +2082,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10960 Thompson Reservoir (p3-969, lakefront kept): ~3-4 unnumbered ramp-loop pads ~46 m from the Gazetteer surface edge over open ground - lakeview if numbered sites are required.
 - 10980 Three C Rock (p3-969, not waterfront kept): rec.gov tags all 5 'Riverfront'; only 2-3 within ~50 m of the cobble-bar top - lead.
 - 10970 Three Creek Meadow / 10816 Tamarack (p3-969): creekside leads (004 ~25-45 m; Tamarack under canopy).
+- 10795 Trail Bridge (p3-970, not -> lakeview): RV sites 35 (~25-29 m) and 33 (~30-34 m) over open grass, 34 ~50 m, 37 ~40 m behind trees - lakefront lead if a third is clear.
+- 10742 Timpanogas (p3-970, lakeview kept): campground road ~19 m from the south shore, sites unplaceable under canopy - lakefront lead.
+- 10724 Toketee Lake (p3-970, not waterfront kept): FS 'serene views of Toketee Lake' - lakeview lead.
+- 13197 Tollgate (p3-970, riverfront -> riverview): rig sites 005/007 2-19 m from the Zigzag - creekside lead (two sites).

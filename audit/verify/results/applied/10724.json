@@ -1,0 +1,47 @@
+{
+ "id": 10724,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/umpqua/recreation/toketee-lake-campground (plain curl 2026-12-10; 'Site Open'; 'Last updated May 1, 2026'): 'This campground is operated by a concessionaire under permit from the Umpqua National Forest. Toketee Lake Campground sits where the Wild and Scenic North Umpqua River pauses at Toketee Lake ... Toketee Lake is a reservoir because of a dam. With 33 campsites enjoy the serene views of Toketee Lake under the stars ... limited garbage services'; 'Maximum length of stay anywhere on the forest is 14 days.'; North Umpqua Ranger Station 541-496-3532; 'Latitude: 43.273176 Longitude: -122.408472'; directions OR-138 60 miles, FR 34, cross the bridge, '1.5 miles to the campground entrance on the right'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; 'Horse/Pack animals are not allowed'",
+  "https://www.recreation.gov/api/camps/campgrounds/251907 (plain curl 2026-12-10): phone 541-498-2531 (concessionaire); 'This location has limited staffing. Please call (760) 932-7092 for general information.'; 'Toketee Lake Campground is a dry campground with vault toilets ... Sites are, for the most part, level with room for both tent and RV campers. There are 32 sites available by reservation only. Reservations must be made 7 days in advance.'; 'Lined with willow and mixed with maples and alders, this section of the river is very tranquil.'; 'Currently Toketee Lake is 2-3 feet lower than the boat ramp'; notices 'This site is a dry site, campers must bring their own water.', 'Extra vehicle fee $5 per vehicle.', 'Maximum vehicle length: 30 feet', 'The recreation.gov map is incorrect, we are working to fix this issue.'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251907 (plain curl 2026-12-10): 32 STANDARD NONELECTRIC sites (A01-A17, B01-B15), all reservable, RV/Trailer/Tent, uniform max vehicle 24 ft (driveways 30-115 ft)",
+  "https://www.recreation.gov/api/camps/campgrounds/251907/rates (plain curl 2026-12-10): $16 - Peak 2026-05-23..09-20 and 2027-05-27..09-07; 'First-come, First-served Season' 2026-10-02..12-31",
+  "Esri World_Imagery exports (plain curl 2026-12-10, 0.62 and 1.56 m/px) with the rec.gov site points: the loops sit in continuous forest at the lake's north-east head, east of FR 34; FR 34 and a forest strip lie between the B-loop and the lake's backwater (nearest ~120 m); the river inlet channel south of the A-loop is ~70-80 m from A01-A03 through trees and the entrance clearing; the North Umpqua channel east of the A-loop is ~100 m from A09/A10"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "reserve_until": {"relative_to": "arrival", "offset_hours": -168}, "fcfs": null, "max_stay_nights": 14, "note": "In the main season (2026: May 23 to September 20) all 32 sites are reservation-only on recreation.gov, booked at least 7 days ahead; from early October (2026: October 2 to December 31) sites are first-come."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251907 ('There are 32 sites available by reservation only. Reservations must be made 7 days in advance.') + rates (Peak 2026-05-23..09-20; 'First-come, First-served Season' 2026-10-02..12-31) + FS page (14 days), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 16, "nightly_high": 16, "currency": "USD", "checked": "2026-12", "extra_vehicle": {"amount": 5, "per": "night"}},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251907/rates ($16, 2026-2027) + notice 'Extra vehicle fee $5 per vehicle.', read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 32, "max_rig_ft": 30},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251907 ('There are 32 sites'; 'Maximum vehicle length: 30 feet'; catalog 32 sites, uniform 24-ft placeholder length) - FS page says 33, read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251907 ('a dry campground with vault toilets'; 'campers must bring their own water') + FS page ('Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251907 ('a dry campground'; catalog all STANDARD NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Umpqua NF campground run by a concessionaire at the head of Toketee Lake, where the Wild and Scenic North Umpqua enters the reservoir, 1.5 miles up Forest Road 34 from OR-138. Two loops (A and B) in forest between FR 34 and the river; Toketee and Watson Falls are minutes away and the North Umpqua Trail passes nearby. --Claude",
+ "summary": "rec.gov record/catalog/rates + FS page + Esri: 32 sites (FS 33), reservation-only in season booked 7+ days ahead, first-come from early October; $16 + $5 extra vehicle; max 30 ft; dry (vault, no water/hookups) - derived -> manual. Not waterfront KEPT: loops ~70-120 m from the lake inlet/backwater/river through forest with FR 34 between; FS 'serene views of Toketee Lake' is a lakeview lead only. Pin fine. Season left unwritten (no campground statement).",
+ "flags": [
+  "WATERFRONT not waterfront KEPT (no --AWH; batch question 'sits on water'): Toketee Lake is a PacifiCorp reservoir ('a reservoir because of a dam'; rec.gov: 'Currently Toketee Lake is 2-3 feet lower than the boat ramp'); no pool elevation is published on these pages, so distances are to the vegetated shoreline/treeline (the high-water edge), not the drawn-down water. On Esri the loops lie in continuous forest east of FR 34: B04 (43.27346,-122.40598) and B01 (43.27290,-122.40613) are ~120 m from the lake's north-east backwater with FR 34 between; A01-A03 (43.2725,-122.4050) are ~70-80 m from the river inlet channel through trees and the entrance clearing; A09/A10 (43.2732,-122.4042) ~100 m from the North Umpqua channel to the east. No site within ~50 m over open ground. CAVEAT: the listing says 'The recreation.gov map is incorrect' - the site points may be off, but every point falls inside the same forest block between FR 34 and the river. LEAD (lakeview): the FS page says 'With 33 campsites enjoy the serene views of Toketee Lake under the stars' and rec.gov 'The nearby footbridge offers great views of the river and lake' - marketing with no site named and canopy over the loops; not enough to upgrade.",
+  "BOOKING: rec.gov 'There are 32 sites available by reservation only. Reservations must be made 7 days in advance.' (reserve_until 7 days before arrival); rates load a 'First-come, First-served Season' 2026-10-02..12-31 -> no single fcfs value fits (UT Devils Garden precedent): stored fcfs absent, left null, described in booking.note. CONDITION a lone traveler could hit: no same-week booking in season - a site must be reserved a week ahead.",
+  "SEASON not written: no statement about the campground's season (FS 'popular for anglers and year-round visitors to the Umpqua National Forest' is about the forest); rec.gov sells May 23-Sep 20 (2026) and loads first-come nights Oct 2-Dec 31, 2026; 2027 peak May 27-Sep 7.",
+  "SITES: rec.gov says 32 and its catalog holds 32 (A01-A17, B01-B15); FS says 33. Catalog max vehicle is a uniform 24 ft on every site (placeholder) against the notice 'Maximum vehicle length: 30 feet' - wrote 30; either fits a 23-ft rig.",
+  "PHONE 541-496-3532 kept (North Umpqua Ranger Station, FS page); recreation.gov lists the concessionaire at 541-498-2531 and 'limited staffing. Please call (760) 932-7092 for general information.' (a California area code - concessionaire office). OPERATOR: concessionaire (rec.gov email domain westrecllc.com) - ownership federal stays. WEBSITE: both links are this campground. PIN 43.27250,-122.40580 is ~120 m from the site centroid ~43.2735,-122.4052 - fine."
+ ]
+}

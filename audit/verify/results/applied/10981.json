@@ -1,0 +1,52 @@
+{
+ "id": 10981,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/umpqua/recreation/threehorn-campground (plain curl 2026-12-10; 'Site Open'): 'located near the Rogue-Umpqua Divide off the scenic road between Tiller and Trail Roads. Sitting at a higher elevation of 2,600 feet, this campground is shaded by an open stand of large pine and fir. Threehorn is a smaller campground with five campsites ... no garbage services'; active alert 'Forest-operated Developed Recreation Sites are No Longer Accepting Cash or Check'; 'First-come, first-serve, pay envelopes and fee tubes or boxes are located on site: Single site: $10 per night Additional vehicle fee: $5 per vehicle per night'; 'Max vehicle length 22 feet.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; 'Horse/Pack animals are not allowed at this site.'; 'OHV/ATV use prohibited in the campground.'; Tiller Ranger Station 541-825-3100; 'Latitude: 42.803717 Longitude: -122.8663'; directions 'Continue on OR-227 for approximately 36 miles. The campground is on the left side of the road.'",
+  "https://www.recreation.gov/api/search?q=Threehorn (plain curl 2026-12-10): campground 10377600 'Threehorn Campground', Umpqua National Forest",
+  "https://www.recreation.gov/api/camps/campgrounds/10377600 (plain curl 2026-12-10): 'Vault toilet Five tent/trailer sites Open year-round; first come, first serve ... Maximum trailer length: 22 feet'; 'For facility specific information, please call (541) 440-4930.'; notice 'Electric or water hook ups are not available. Drinking water is not available ... There is no cell phone coverage ... Must pay via Scan & Pay onsite with the Recreation.gov app.'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10377600 (plain curl 2026-12-10): sites 1-5 STANDARD NONELECTRIC, all non-reservable; equipment Car, Caravan/Camper Van, Pickup Camper, Pop up, Tent, Trailer, Vehicle (no 'RV' type; no lengths); site centroid ~42.80394,-122.86747",
+  "https://www.recreation.gov/api/camps/campgrounds/10377600/rates (plain curl 2026-12-10): 'First-come, First-served Season' 2026-01-01..12-31, WalkInStandard $10, extra vehicle $5"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14, "note": "First-come only. Pay on site through the Recreation.gov app (Scan & Pay); the forest no longer takes cash or checks, and there is no cell coverage at the campground."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377600 ('first come, first serve'; 'Must pay via Scan & Pay onsite with the Recreation.gov app'; 'There is no cell phone coverage') + campsites (all non-reservable) + FS page alert ('No Longer Accepting Cash or Check'; 'Maximum length of stay anywhere on the forest is 14 days'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2026-12", "extra_vehicle": {"amount": 5, "per": "night"}},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377600/rates ($10 single, $5 extra vehicle, 2026) + https://www.fs.usda.gov/r06/umpqua/recreation/threehorn-campground ('Single site: $10 per night Additional vehicle fee: $5 per vehicle per night'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 5, "max_rig_ft": 22},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377600 ('Five tent/trailer sites'; 'Maximum trailer length: 22 feet') + FS page ('five campsites'; 'Max vehicle length 22 feet.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/threehorn-campground ('Vault toilet(s)'; 'Potable water is not available at this site.') + recreation.gov ('Drinking water is not available'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377600 ('Electric or water hook ups are not available.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377600 ('Open year-round; first come, first serve') + rates (first-come season 2026-01-01..12-31), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Umpqua NF (Tiller RD) campground at about 2,600 ft near the Rogue-Umpqua Divide, right off OR-227 between Tiller and Trail, in an open stand of large pine and fir. Five tent/trailer sites with no garbage service (pack it out). The posted maximum is 22 ft, a foot under a 23-ft rig; call the Tiller Ranger District to confirm a 23-ft motorhome fits. --Claude",
+ "summary": "FS page + new rec.gov Scan & Pay listing 10377600: 5 first-come sites, $10 + $5 extra vehicle, 22-ft max (trailer/vehicle), vault, no water/hookups, open year-round - derived -> manual; booking note now Scan & Pay (no cash; FS still says pay envelopes). 22-ft limit is the AWH-passing borderline - keep with the caveat. Not waterfront kept. Add the rec.gov link. Pin ~215 m from the site centroid - no move.",
+ "flags": [
+  "FIT (borderline, keep per AWH 2026-10-20 '22 ft is fine'): FS 'Max vehicle length 22 feet.'; recreation.gov 'Maximum trailer length: 22 feet'. The rec.gov catalog lists Trailer, Pickup Camper, Caravan/Camper Van, Pop up, Car and Tent on every site but no 'RV' type and no lengths - the agency states a 22-ft trailer length, so the catalog is not a tent-only/van-only drop (OR rule d). Note carries the call-to-confirm line.",
+  "BOOKING: a recreation.gov listing now exists (10377600, created with the Umpqua's cashless change) - all five sites non-reservable, 'Must pay via Scan & Pay onsite with the Recreation.gov app' -> first-come, unchanged. The FS page still says 'pay envelopes and fee tubes or boxes are located on site' while its own alert says 'Forest-operated Developed Recreation Sites are No Longer Accepting Cash or Check'. CONDITION worth knowing: rec.gov also says 'There is no cell phone coverage' - paying by app on site may need the payment made before arriving or when back in coverage; not a motorhome-specific bar. The stored note's 'Pay envelopes' is out of date - dropped.",
+  "WEBSITE: add https://www.recreation.gov/camping/campgrounds/10377600 beside the FS page (FS page is this campground). PHONE 541-825-3100 kept (Tiller Ranger Station on the FS page); recreation.gov says 'For facility specific information, please call (541) 440-4930.'",
+  "PIN 42.80232,-122.86890 is ~215 m SW of the rec.gov site centroid ~42.80394,-122.86747 (FS point 42.803717,-122.8663) - under 250 m, no move; a move to 42.80394,-122.86747 would tidy it.",
+  "WATERFRONT not waterfront KEPT (no --AWH): no water named on either page. STATUS: 'Site Open'; Umpqua fire danger Low, no restrictions. Horses not allowed; OHV/ATV prohibited in the campground."
+ ]
+}

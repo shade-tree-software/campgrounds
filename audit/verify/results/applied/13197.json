@@ -1,0 +1,53 @@
+{
+ "id": 13197,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/232836 (plain curl 2026-12-10): 'TOLLGATE', phone 503-630-5721 (Alaska Recreational Management concession); 'For facility specific information, please call (503) 622-3191.'; 'single-family sites for tent and RV camping. Parking surfaces are dirt and gravel and sometimes uneven ... Accessible vault toilets and drinking water are provided.'; 'The campground sits on the north bank of the Zigzag River, just east of the community of Rhododendron ... originally constructed by the Civilian Conservation Corps'; 'The nearly 10-mile Pioneer Bridle Trail passes through the campground. A replica of the original Barlow Road tollgate is just east of the campground.'; notices 'No hookups available', 'Off-road vehicle use is prohibited within the campground', additional vehicle fee on the second vehicle 'provided these vehicles are not joined to the first vehicle by a hitch'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232836 (plain curl 2026-12-10): 13 campsites + a day-use picnic shelter, all reservable - STANDARD NONELECTRIC (RV/Trailer/Tent) 005 26 ft, 007 24 ft, 010 20 ft, 012 40 ft; TENT ONLY 002, 003, 004, 006, 008, 009, 011, 013, 014; 'Lakefront' proximity tags on 002, 003, 005-009, 012",
+  "https://www.recreation.gov/api/camps/campgrounds/232836/rates (plain curl 2026-12-10): STANDARD NONELECTRIC $30 Peak 2026-05-09..09-21 (same 2027); 'First-come, First-served Season' 2026-09-22..10-12 $21.34; a $60 standard tier (no double site in the catalog)",
+  "https://www.fs.usda.gov/r06/mthood/recreation/tollgate-campground-day-use (plain curl 2026-12-10; end-of-season 'Site Closed'): 'Tollgate Campground & Day Use'; 'Seasons of Use 5/15/26- 9/30/26'; 'Restrictions Vehicles 16 ft. max.'; 'Single Site: $26 per night Double Site: $50 per night Additional Vehicle Fee: $8 per vehicle per night'; 'This site is operated by Alaska Recreational Management, a concessionaire.'; Zigzag Ranger District 503-622-3191; 'Latitude: 45.322172 Longitude: -121.905483'; 'Vault toilet(s)'; 'Potable water is available at this site.' (https://www.fs.usda.gov/r06/mthood/recreation/tollgate-campground answers 404)",
+  "USGS NHD flowlines (hydro.nationalmap.gov nhd MapServer layer 6, plain curl 2026-12-10) measured against the rec.gov site points: Zigzag River ~2 m from 005, ~16-20 m from 003/006-009, ~29-35 m from 002/004/010, ~63 m from 012; the river is a single-line flowline here",
+  "Esri World_Imagery exports (plain curl 2026-12-10, 0.33 and 0.89 m/px): continuous Douglas-fir/cedar canopy over the whole campground and the river - no open water visible at the sites (channel well under ~30 m)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "note": "In the main season (2026: May 9 to September 21) every site is reservable on recreation.gov; from September 22 to October 12 (2026) sites are first-come."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232836 (all sites reservable) + https://www.recreation.gov/api/camps/campgrounds/232836/rates (Peak 2026-05-09..09-21; 'First-come, First-served Season' 2026-09-22..10-12), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 21.34, "nightly_high": 30, "currency": "USD", "checked": "2026-12", "extra_vehicle": {"included": 1, "amount": 8, "per": "night"}, "note": "recreation.gov $30 in the main season and $21.34 in the fall first-come season; the FS page posts $26 a single site. Extra vehicle $8 a night (a towed vehicle is not extra)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232836/rates ($30 peak, $21.34 first-come season, 2026) + https://www.fs.usda.gov/r06/mthood/recreation/tollgate-campground-day-use ('Additional Vehicle Fee: $8 per vehicle per night'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 13, "max_rig_ft": 40},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232836 (13 campsites: 4 standard - 005 26, 007 24, 010 20, 012 40 ft - and 9 tent-only; the FS page's 'Vehicles 16 ft. max.' conflicts, flagged), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232836 ('Accessible vault toilets and drinking water are provided.') + FS page, read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232836 (notice 'No hookups available'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-15", "closes": "09-30", "note": "FS 2026 season May 15 to September 30; recreation.gov sold nights May 9 to October 12 (2026)."},
+   "source": "https://www.fs.usda.gov/r06/mthood/recreation/tollgate-campground-day-use ('Seasons of Use 5/15/26- 9/30/26') + recreation.gov rates, read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Mt. Hood NF campground built by the CCC on the north bank of the Zigzag River, off US-26 just east of Rhododendron and one of the closest to Portland, under Douglas fir and cedar. Mostly tent sites: only 005, 007 and 012 take a 23-ft rig (010 is 20 ft), and the dirt/gravel parking can be uneven. The FS page posts 'Vehicles 16 ft. max.' while recreation.gov lists RV sites of 24-40 ft; call the Zigzag Ranger District to confirm before booking. A replica of the Barlow Road tollgate is just east, and the Pioneer Bridle Trail passes through. --Claude",
+ "summary": "rec.gov record/catalog/rates + FS page + NHD + Esri: 13 sites (4 RV - 005 26, 007 24, 010 20, 012 40 ft - and 9 tent-only; not '4 RV sites of 30-40 ft'), all reservable May 9-Sep 21 then first-come to Oct 12, $30 ($21.34 fall; FS $26) + $8 extra vehicle, vault, water, no hookups, FS season 5/15-9/30 - derived -> manual. FIT CONFLICT: FS 'Vehicles 16 ft. max.' vs catalog 24-40 ft (drop candidate per rule, report both). WATERFRONT riverfront -> riverview proposed (Zigzag is creek-sized under ~30 m; only 2 rig sites, 005 and 007, on the water - creekside lead). Add FS page link.",
+ "flags": [
+  "FIT / DROP CANDIDATE (agency vehicle limit under 21 ft, contradicted by rec.gov - report both): FS page 'Restrictions Vehicles 16 ft. max.' (https://www.fs.usda.gov/r06/mthood/recreation/tollgate-campground-day-use, read 2026-12-10). recreation.gov's catalog sells three standard sites a 23-ft rig fits - 005 (RV/Trailer 26 ft, driveway 40), 007 (24 ft, driveway 30), 012 (40 ft) - plus 010 at 20 ft, and its description says 'single-family sites for tent and RV camping'. Same pattern as Still Creek in p3-969. The reviewer decides; if kept, the note carries the conflict and a call line.",
+  "SITES: the stored note's 'Mostly tent sites with 4 RV sites of 30-40 ft' is wrong against the catalog - 4 standard sites at 26/24/20/40 ft, 9 tent-only; only 3 fit 23 ft. Note corrected.",
+  "WATERFRONT riverfront -> riverview PROPOSED (no --AWH), CREEKSIDE LEAD: rec.gov 'sits on the north bank of the Zigzag River'. Width: on Esri (0.33 m/px) the canopy closes over the channel at the campground - no open water visible - and NHD carries it as a single-line flowline: well under ~30 m, so creek-sized (creekside, not riverfront, by the width rule). NHD distances from the rec.gov points: 005 ~2 m, 003/006/007/008/009 ~16-20 m, 002/004/010 ~29-35 m, 012 ~63 m. Of the rig-fitting sites only 005 (45.32140,-121.90726) and 007 (45.32194,-121.90743) are within ~20 m - two sites is a lead, not the 3+ the value needs; the other near-water sites (002, 003, 006, 008, 009) are TENT ONLY and earn nothing for the rigs. Under unbroken canopy the banks can't be seen, so riverview (the river beside the loop) is the most the evidence supports; rec.gov's 'Lakefront' tags are generic. Sites are sold by the night (all reservable).",
+  "WEBSITE: add the FS page https://www.fs.usda.gov/r06/mthood/recreation/tollgate-campground-day-use (the only FS page; .../tollgate-campground answers 404); keep https://www.recreation.gov/camping/campgrounds/232836. PHONE 503-630-5721 kept (rec.gov facility phone, the concessionaire); FS/rec.gov info line is the Zigzag Ranger District, 503-622-3191. OPERATOR: Alaska Recreational Management (concessionaire) - ownership federal stays.",
+  "BOOKING CONDITION: nothing a motorhome traveling alone would fail (a towed vehicle is not charged as extra). PIN 45.32209,-121.907241 sits among the sites (008/010) - fine. STATUS: 'Site Closed' is end-of-season (FS season to 9/30/26). Horses: only the Pioneer Bridle Trail passes through - no horse camping."
+ ]
+}
