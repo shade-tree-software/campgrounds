@@ -2047,3 +2047,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10761 Humbug (p3-957, riverview -> not waterfront): sites 15 and 17-19 nearest the Breitenbush (~20-25 m wide) - creekside lead if a site photo ever shows the water.
 - 10776 Irondyke (p3-957, riverfront -> not waterfront): Lostine 6-10 m wide, sites not locatable - creekside lead.
 - 10658 Island, Powers (p3-957, not waterfront kept): South Fork Coquille under canopy, sites not locatable.
+- 13193 Ivan Oakes (p3-958, lakeview kept): sites 19-24 ~20-25 m inside a conifer band at the high-water edge; a path near 22/23 runs to the beach - lakefront lead if a site photo shows open shore.
+- 10689 Kiahanie (p3-958, not waterfront kept): North Fork Middle Fork ~11-18 m, unbroken canopy - creekside lead.
+- 10717 Jackson Creek (p3-958, not waterfront kept): creekside lead behind willows.
+- 10815 Lake Fork (p3-958, not waterfront kept): creekside lead.

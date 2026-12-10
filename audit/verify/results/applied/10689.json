@@ -1,0 +1,45 @@
+{
+ "id": 10689,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/willamette/recreation/kiahanie-campground (plain curl 2026-12-10; last updated May 11, 2026): banner 'Site Closed / Closed for the 2026 season. Opening again in the spring of 2027.'; 'This quiet, 19 site, family-friendly camp is located in a lush, mature Douglas-fir/vine maple/sword fern forest alongside the North Fork of the Middle Fork Willamette Wild and Scenic River. The campground sits off Forest Service Road 19 (also known as the Aufderheide Drive)'; 'Seasons of Use May - October'; 'Camping is not allowed more than 14 days in a 60 day period.'; 'Non street-legal OHV use prohibited in the campground.'; 'Single Site: $14 per night / Additional Vehicle Fee: $6 per vehicle per night'; Scan and Pay; 'Vault toilet(s)'; 'Potable water is available at this site.'; 'Horse/Pack animals are not allowed at this site.'; Middle Fork Ranger Station (541) 782-2283; Latitude 43.88555556 / Longitude -122.2547222; directions '... Forest Road 19/Aufderheide Drive. Continue approximately 20 miles, and the destination will be on your left.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10165395 (plain curl 2026-12-10): 'This location is available on a first-come, first-served basis only. Visitors are required to physically arrive at the campground to purchase and claim a site ... Scan and Pay'; notices 'potable water available via handpump', 'There are two bathrooms available in this campground.'; facility point 43.885556,-122.254722",
+  "https://www.recreation.gov/api/camps/campgrounds/10165395/campsites + /rates (plain curl 2026-12-10): sites 01-19 STANDARD NONELECTRIC with no lengths or coordinates, plus Scan & Pay management units; Peak 05-01..10-31 for 2025-2028: ScanPay1 $14 (site), ScanPay2 $6 (extra vehicle)",
+  "Esri World_Imagery export (plain curl 2026-12-10), 640 m frame at 0.71 m/px: unbroken Douglas-fir canopy; the North Fork of the Middle Fork runs along the north of the frame, ~11-18 m wide where it shows; FS Road 19 crosses the south; the stored pin sits on Road 19 itself, the FS/rec.gov point ~210 m NE between the road and the river"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10165395 ('available on a first-come, first-served basis only'; Scan and Pay) + FS page ('Camping is not allowed more than 14 days in a 60 day period'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 14, "nightly_high": 14, "currency": "USD", "extra_vehicle": {"amount": 6, "per": "night"}, "note": "Pay on site with Scan & Pay in the Recreation.gov app."},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/kiahanie-campground ('Single Site: $14 per night'; 'Additional Vehicle Fee: $6 per vehicle per night') + rec.gov rates (ScanPay1 $14, ScanPay2 $6 for 2026-2028; the stored $6 low was the extra-vehicle fee), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 19},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/kiahanie-campground ('19 site') + rec.gov campsites 01-19, read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/kiahanie-campground ('Vault toilet(s)'; 'Potable water is available at this site.') + rec.gov ('potable water available via handpump'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "10-31", "note": "Approximate: the Forest Service gives 'May - October'."},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/kiahanie-campground ('Seasons of Use May - October'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Quiet Willamette NF campground in mature Douglas-fir, vine maple and sword fern beside the North Fork of the Middle Fork Willamette Wild and Scenic River, off Forest Road 19 (Aufderheide Drive, part of the West Cascades Scenic Byway) about 25 miles northeast of Oakridge; special fishing regulations apply on the river, and the North Fork Trail is nearby. No site lengths are published: call the Middle Fork Ranger Station to confirm fit. --Claude",
+ "summary": "FS page + rec.gov 10165395 (record, campsites, rates) + Esri + EPQS: confirmed first-come only (Scan & Pay), 19 sites, vault toilets, hand-pump water; fees $6-14 -> $14 (the $6 was the extra-vehicle fee, now extra_vehicle); season May-Oct and 14-night limit added; banner is end-of-season wording; not waterfront kept with a creekside lead (river ~11-18 m, loops unseen under canopy); pin on FS Road 19 ~210 m from the FS/rec.gov point -> move recommended.",
+ "flags": [
+  "WATERFRONT not waterfront KEPT (batch question), creekside lead: the North Fork of the Middle Fork is ~11-18 m wide where it shows on Esri at 0.71 m/px - creek-sized, so the only on-water class it could earn is creekside, never riverfront. The campground lies between FS Road 19 and the river under unbroken Douglas-fir canopy; rec.gov gives no site points, lengths or photos, and no site can be placed or named. FS 'alongside the North Fork' is setting prose, not site evidence. A site map or photo showing pads on an open bank would earn creekside.",
+  "PIN 43.88469,-122.25703 sits on FS Road 19 itself, ~210 m SW of the FS/rec.gov facility point. Proposed: 43.88556,-122.25472 (FS page and rec.gov agree; between the road and the river where the campground is; NED/EPQS 671.7 m). Under 250 m but on the road, so reported.",
+  "STATUS: 'Closed for the 2026 season. Opening again in the spring of 2027.' is end-of-season wording - no status. rec.gov loads 2027 and 2028 rate seasons.",
+  "BOOKING: the FS page's 'Make Reservations Here' and 'Some campsites are available on a first-come, first-serve basis' contradict rec.gov's 'first-come, first-served basis only' (all sites Scan & Pay) - rec.gov written. PHONE 541-782-2283 confirmed. WEBSITES confirmed."
+ ]
+}

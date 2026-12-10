@@ -1,0 +1,47 @@
+{
+ "id": 13193,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10132176 (plain curl 2026-12-10): 'Ivan Oakes is a semi-primitive campground that offers 24 single family campsites ... Vault toilets and potable water are available. Signal Point boat ramp is located less than one mile west of the campground'; 'located on the northern shore of Lookout Point Lake ... The Eugene-to-Pacific Crest Trail (EPCT) ... runs along the campground'; notices 'There are no electricity, water, or sewer site hook-ups', 'This campground limits camping to 14 days in any 30 day window.', 'Two (2) vehicles per site allowed ... No additional vehicles permitted', 'Campsite capacity is limited to eight (8) individuals', 'Maximum 1 camping unit (RV, trailer, etc) and 1 tent, or 2 tents per site.', 'This campground requires you to reserve 2 nights on weekends, and 3 nights on holiday weekends', 'The Signal Point Boat Ramp may be closed late August, due to a deep drawdown'; amenities Drinking Water (hand pump), Host, Vault Toilets; phone 'Ranger office 541-942-5631'",
+  "https://www.recreation.gov/api/camps/campgrounds/10132176/campsites (plain curl 2026-12-10): sites 1-24, all STANDARD NONELECTRIC site-specific, RV/Trailer/Fifth Wheel 35-72 ft (shortest 6 at 35 ft); no proximity-to-water attribute",
+  "https://www.recreation.gov/api/camps/campgrounds/10132176/rates (plain curl 2026-12-10): Peak STANDARD NONELECTRIC $22 for 2026-05-22..09-06 and 2027-05-28..09-05",
+  "Esri World_Imagery exports (plain curl 2026-12-10), 520 m frame at 0.58 m/px and 200 m frame at 0.22 m/px, rec.gov site points plotted: sites 1-18 inside continuous conifer forest; southern sites 19-24 ~20-25 m behind the forest edge, a continuous tree band between them and a bare drawdown beach; sites 4/9 west face an open drawdown flat/lawn ~150-180 m wide across the access road",
+  "https://epqs.nationalmap.gov (USGS EPQS 2026-12-10): site 22 292.8 m; forest edge below site 22 (43.87097,-122.67082) 287.6 m - the treeline is the high-water edge, the bare band below it the drawdown zone",
+  "https://www.nwp.usace.army.mil/Locations/Willamette-Valley/Lookout-Point/ (403 to plain curl 2026-12-10) and its Wayback capture 20260811121409 (no pool elevation stated) - the published full-pool figure stayed unread"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14, "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}]},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10132176 ('requires you to reserve 2 nights on weekends, and 3 nights on holiday weekends'; 'limits camping to 14 days in any 30 day window') + /campsites (all 24 sites site-specific reservable), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 22, "nightly_high": 22, "currency": "USD", "extra_vehicle": {"included": 2, "amount": 0, "max_vehicles": 2}, "extra_person": {"max_people": 8}, "note": "Two vehicles are included if they fit on the driveway; no extra vehicles or visitor vehicles are permitted. One camping unit and one tent, or two tents, per site."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10132176/rates ($22 Peak 2026 and 2027) + notices ('Two (2) vehicles per site allowed, included with reservation fee ... No additional vehicles permitted'; 'limited to eight (8) individuals'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10132176 ('There are no electricity, water, or sewer site hook-ups at this campground'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 24, "max_rig_ft": 72},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10132176 ('24 single family campsites') + /campsites (RV lengths 35-72 ft), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10132176 ('Vault toilets and potable water are available'; amenity 'Drinking Water (hand pump)'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Corps of Engineers semi-primitive campground in conifer woods on the north shore of Lookout Point Lake in the Calapooya Mountains; the Eugene-to-Pacific Crest Trail runs past it. Sites 19-24 are nearest the lake, behind a band of trees above the beach. Signal Point boat ramp is under a mile west and may close in late August for the deep drawdown. --Claude",
+ "summary": "rec.gov 10132176 (record, campsites, rates) + Esri + EPQS: confirmed $22 (2026/2027), 24 sites (35-72 ft), no hookups, vault toilets + hand-pump water, 14-night limit; added weekend 2-night / holiday 3-night minimums, 2-vehicle/8-person caps, max_rig 72; lakeview CONFIRMED (sites 19-24 ~20-25 m behind a continuous tree band above the high-water edge); pin OK; season not stated (rate seasons only).",
+ "flags": [
+  "WATERFRONT lakeview CONFIRMED (no --AWH): Lookout Point is a Corps flood-control reservoir with a deep late-summer drawdown. Measured to the high-water edge, which on Esri is the forest edge (NED 287.6 m below site 22; the bare band below it is the drawdown zone): the nearest rec.gov site points (19-24) sit ~20-25 m back inside a continuous conifer band (site 22 at NED 292.8 m), with no open apron to the shore; rec.gov carries no proximity-to-water tag. Lead only: Esri shows a path through the band near sites 22/23 to the beach - rec.gov site photos showing an open walk from 21-23 to the shore could raise it to lakefront for those sites. USACE's full-pool elevation stayed unread (district page 403; Wayback capture gives no figure).",
+  "PIN 43.872431,-122.671688 is within the loops (~60 m from the site centroid) - fine. The rec.gov facility point 43.8760,-122.6725 is ~400 m north in forest.",
+  "SEASON: no campground season statement found; rec.gov rate seasons (2026-05-22..09-06, 2027-05-28..09-05) are rate periods, not a season - left absent. The USACE district page that may state it answered 403.",
+  "PHONE 541-942-5631 confirmed (rec.gov 'Ranger office'). WEBSITE rec.gov 10132176 confirmed; the USACE Lookout Point page (https://www.nwp.usace.army.mil/Locations/Willamette-Valley/Lookout-Point/) could be added but refuses plain HTTP."
+ ]
+}

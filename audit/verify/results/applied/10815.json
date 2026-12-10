@@ -1,0 +1,45 @@
+{
+ "id": 10815,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/lake-fork-campground (plain curl 2026-12-10; last updated June 3, 2026; no closure banner): 'Not maintained in the off-season.'; 'The Lake Fork Campground is situated along North Pine Creek and the Hells Canyon Scenic Byway.'; 'Seasons of Use June - September'; 'Single Site: $15 per night ... Single unit campsites = $15.00/night. A self-service fee station is available at the campground.'; directions '... Forest Road 39 ... about 8 miles to the campground entrance on the left side of the byway; The campground is located about 0.1 miles down this road.'; 'Advisory: The Hells Canyon Scenic Byway is usually closed by snow from late October through late May or early June and is not passable with motor vehicles.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; Latitude 45.00929348 / Longitude -116.9147216",
+  "https://www.recreation.gov/api/camps/campgrounds/10364933 (plain curl 2026-12-10): 'Lake Fork CG has 10 sites each with picnic tables, fire rings and parking spots'; 'Primary use season is June - October'; amenities Drinking Water (peak season), River Access, Self Pay Station, Vault Toilets",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id:10364933 + /api/camps/campgrounds/10364933/rates (plain curl 2026-12-10): 10 STANDARD NONELECTRIC sites, all reservable false; Walk In single $15 (2026-05-28..10-12; 2027 and 2028 seasons loaded); no lengths or site coordinates",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/offices (plain curl 2026-12-10): 'Whitman Ranger District - Pine Field Office ... Halfway, OR 97834 Phone: (541) 742-7511'",
+  "Esri World_Imagery exports (plain curl 2026-12-10), 710 m frame at 0.79 m/px: FR 39 runs north-south east of the camp; the campground spur leaves it to the northwest and runs west along a creek's riparian strip under mixed conifer; the stored pin is on the spur ~0.1 mi from FR 39, the FS point ~190 m west in a small clearing; pads and the creek channel are not resolvable"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always"},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id:10364933 (all 10 sites reservable false; Walk In rate) + FS page ('A self-service fee station is available at the campground'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "note": "Pay at the self-service fee station or with Scan & Pay in the Recreation.gov app."},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/lake-fork-campground ('Single Site: $15 per night') + rec.gov rates (Walk In single $15, 2026-2028), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 10},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364933 ('Lake Fork CG has 10 sites'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/lake-fork-campground ('Vault toilet(s)') + rec.gov amenity 'Vault Toilets', read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "06-01", "closes": "09-30", "note": "Approximate: the Forest Service gives June - September and recreation.gov 'June - October'; the Hells Canyon Scenic Byway is usually snowed shut from late October to late May or early June. Not maintained in the off-season."},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/lake-fork-campground ('Seasons of Use June - September'; byway advisory) + rec.gov ('Primary use season is June - October'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Wallowa-Whitman NF campground about 0.1 mile off the paved Hells Canyon Scenic Byway (Forest Road 39), about 8 miles from OR-86 near Halfway, along North Pine Creek under mixed conifer; a base for day hikes and drives into the Hells Canyon NRA. The Forest Service says no potable water while recreation.gov lists peak-season drinking water: bring water. No site lengths are published: call the Pine Field Office to confirm fit. --Claude",
+ "summary": "FS page + rec.gov 10364933 (record, campsite search, rates) + offices + Esri: confirmed $15, first-come (all 10 sites non-reservable), vault toilets; sites ~10-11 -> 10; season 05-20..10-31 -> June-September (FS; rec.gov June-October); water conflict (FS no / rec.gov peak-season) flagged, stored derived value left; not waterfront kept (small creek, sites unseen); no dam (not a tailwater); pin and phone confirmed.",
+ "flags": [
+  "FACILITIES CONFLICT: FS page 'Potable water is not available at this site.' vs rec.gov amenity 'Drinking Water (peak season)'; the stored potable_water true came from note prose ('hand-pump water'). Two official pages disagree, so the stored value is left and the note says both (bring water).",
+  "WATERFRONT not waterfront KEPT: the camp lies along North Pine Creek / the Lake Fork (a small creek; no dam or reservoir here, so no below-dam question). The channel and the pads are under conifer canopy on Esri and rec.gov gives no site points or photos (amenity 'River Access' only), so no site can be named - creekside stays a lead.",
+  "NOTE: the stored 'Sites are small and shaded -- larger rigs should scout' has no agency source; replaced by a call line. PHONE 541-742-7511 confirmed (Whitman RD Pine Field Office, Halfway). WEBSITES confirmed. PIN 45.00935,-116.91229 on the campground spur ~190 m east of the FS point - fine. STATUS: no alert; 'Not maintained in the off-season'."
+ ]
+}

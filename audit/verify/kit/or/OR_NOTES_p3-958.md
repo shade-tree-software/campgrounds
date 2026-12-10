@@ -1,0 +1,14 @@
+# OR_NOTES p3-958 (2026-12-10)
+- 10895 Islet: DONE. temporarily_closed (Cedar Creek order through 2026-12-31; closed 2025 too; last rec.gov rate season 2024); lakefront confirmed (rec.gov notices 41 35yd, 36/43/45/48 45-50yd); $29; max 37; pin 424 m -> 43.74946,-122.00579 (NED 1654.1); operator American Land & Leisure.
+- 13193 Ivan Oakes: DONE. lakeview confirmed (19-24 ~20-25 m behind tree band; edge NED 287.6, site22 292.8); $22; min 2/3; pool figure unread (USACE 403).
+- 10926 Jackman Park: DONE. $16+$5; FCFS (rec.gov POI info only); water true (BLM map); access = South Steens only, keep.
+- 10717 Jackson Creek: DONE. free, 12, no rec.gov; Site Closed=seasonal; no road wording; phone -> 541-365-7001 (Chemult).
+- 10603 JFK: DONE. riverfront->riverview rec (lagoon 60-95 m, camp ~50 m behind lodgepole); season 05-15..11-01; extra veh $10; horse 11-12 separate; phone 541-783-2471.
+- 10647 Jones Creek ODF: DONE. $20 +$5 xveh; 28 veh; water; late May-early Oct; not wf kept (Wilson ~20-25 m, loops ~100 m); phone 503-842-2545.
+- 10901 Jones Crossing: DONE. free 8; riverfront->creekside rec (14-18 m; 100-ft vehicle setback; parking 35-45 m); no rec.gov.
+- 10689 Kiahanie: DONE. $14 (+$6 xveh); FCFS S&P; not wf kept, creekside lead (11-18 m); pin on Rd 19 -> 43.88556,-122.25472 (NED 671.7).
+- 10768 Knebal: DONE. general CG w/ corrals (Wildcat keep); 22-ft vehicle max keep+caveat; $30+$10; phone 541-467-5100; FS says Lost Lake Resort concession (LLR site silent).
+- 10912 Laird Lake: DONE. free 4 FCFS; no agency road wording (note high-clearance unsourced, dropped); pond 0.3 ha; pin -> FS pt 42.69901,-124.20201 (NED 574.7).
+- 10815 Lake Fork: DONE. $15 FCFS (all 10 non-reservable); season Jun-Sep; water conflict FS no/rec.gov peak; not wf kept.
+- 13193 fcfs 'never' removed (no statement).
+- apply.py dry run: 11 results ready, 11 note rewrites, no !!.
