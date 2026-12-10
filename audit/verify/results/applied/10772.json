@@ -1,0 +1,46 @@
+{
+ "id": 10772,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/north-fork-campground (plain curl 2026-12-10): '11/6/2026: North Fork Campground has closed for the 2026 season.'; 'a small campground, with 9 sites, located in the midst of old growth forest located off Forest Road 37 from Highway 140 ... fishing and swimming in nearby Fish Lake'; 'Fish Lake Trailhead is just across road from the campground'; 'All sites are first come, first served'; 'Seasons of Use: Spring - Fall'; 'Maximum length of stay: 14 days'; 'Single Site: $16 per night'; 'Vault toilets'; 'Potable water is available at this site.'; High Cascades Ranger District (541) 560-3400; directions FR 37 1 mile south of Hwy 140 (no road warning); FS point 42.3772645,-122.3605139",
+  "https://www.recreation.gov/api/camps/campgrounds/251940 (plain curl 2026-12-10): 'NORTH FORK CAMPGROUND (OR)'; notices 'Bears frequent the area'; 'One vehicle is included in campsite fee, an additional fee for extra vehicles will be charged at campground.'; 'All sites are first come first serve.'; 'For current conditions please call the High Cascades Ranger District at (541) 560-3400'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251940&size=200 (plain curl 2026-12-10): 9 sites 01-09 (08 standard + 05 'SHELTER NONELECTRIC'), none reservable; permitted equipment Trailer and Tent only (no RV type), lengths 25-50 ft; 'Proximity to Water: Riverfront' on 06, 07, 08; site photos are 'No photo available' placeholders",
+  "https://www.recreation.gov/api/camps/campgrounds/251940/rates (plain curl 2026-12-10): $16 standard in every season through 2028",
+  "Esri World_Imagery export (plain curl 2026-12-10), 300 m frame at 0.33 m/px with the 9 rec.gov points: the loop under continuous old-growth canopy with an open patch around 09; a small whitewater creek (~3-5 m) runs N-S along the west side ~45-60 m from 06 and 07, through forest; a darker ~10-15 m channel crosses the SE corner ~55-60 m from 08/09 beyond the entrance road; nothing open between any site and either stream"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14, "note": "All sites first come, first served."},
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/north-fork-campground ('All sites are first come, first served'; 'Maximum length of stay: 14 days') + rec.gov catalog (all 9 not reservable; notice 'All sites are first come first serve.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 16, "nightly_high": 16, "currency": "USD", "extra_vehicle": {"included": 1}},
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/north-fork-campground ('Single Site: $16 per night') + rec.gov notice ('One vehicle is included in campsite fee'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 9, "max_rig_ft": 50, "pull_through": null},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251940 (9 sites; max lengths 25-50 ft, no pull-through attribute) + FS page ('9 sites'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251940 (all NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/north-fork-campground ('Vault toilets'; 'Potable water is available at this site.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Rogue River-Siskiyou NF campground in old-growth forest off FR 37 just south of Hwy 140, across the road from the Fish Lake Trailhead; Fish Lake and its boat launch are a few miles away. Bears frequent the area. --Claude",
+ "summary": "FS page + rec.gov 251940 (record, catalog, rates) + Esri: all 9 sites first come (stored reservable true -> false), 14-day limit, $16, no hookups, vault toilets + water, lengths 25-50 ft (rec.gov types Trailer/Tent only) - written; unsourced pull-through cleared; creekside -> not waterfront recommended (sites 45-60 m from the creeks through canopy); phone outdated.",
+ "flags": [
+  "WATERFRONT creekside -> not waterfront (default down; no --AWH): plotted rec.gov points put every site under continuous old-growth canopy; 06 and 07 are ~45-60 m from a small 3-5 m creek on the west side, 08/09 ~55-60 m from a 10-15 m channel beyond the entrance road (SE), with forest (and at the SE the road) between. The stored evidence ('cleared sites within ~20-30m of the creek at the bend') is not borne out by the site points. LEAD: rec.gov tags 06, 07 and 08 'Riverfront' but carries no site photos; a photo from 07 or 08 showing an open walk to the creek within ~50 m would keep creekside. Replacement evidence: 'rec.gov points + Esri 2026-12-10 (0.33 m/px): loop under old-growth canopy; 06/07 ~45-60 m from a 3-5 m creek (W), 08/09 ~55-60 m from a 10-15 m channel (SE) through forest/road; rec.gov Riverfront tags unphotographed -> not waterfront.'",
+  "FIT (report only): rec.gov's catalog permits Trailer and Tent only on every site (no RV/motorhome type), with lengths 25-50 ft; neither page restricts motorhomes - not a drop (p3-206 rule). The note's '3 suited to RVs/trailers, one pull-through' has no current source; pull_through cleared.",
+  "BOOKING: stored reservable true (derived) contradicted - FS and rec.gov both say all sites first come, first served; written reservable false / fcfs always. rec.gov still carries weekend minimum rules on the facility, irrelevant with no reservable sites.",
+  "PHONE 541-865-2735 -> 541-560-3400 (High Cascades Ranger District, FS page and rec.gov). WEBSITE: both links current (rec.gov page is information-only). SEASON: FS 'Spring - Fall', closed for 2026 on 11/6 - no dates written. PIN 42.37766,-122.36002 at the entrance by site 01, ~60 m from the site centroid 42.37799,-122.36066 - fine."
+ ]
+}

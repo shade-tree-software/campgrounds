@@ -1,0 +1,52 @@
+{
+ "id": 10866,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/deschutes/recreation/north-twin-lake-campground (plain curl 2026-12-10; last updated April 10, 2026): 'Located next to North Twin Lake ... a little beach at the shallow end of the lake for wading and swimming'; 'There is a boat launch area within this campground.'; 'Seasons of Use: Opening: April 10, 2026 - October 18, 2026'; 'This campground will be closing at noon on October 18, 2026'; 'Maximum site spur length is 40 feet.'; 'Single Campsite Rate: $23/night / One vehicle included with reservation - Each Additional Vehicle: $10.00'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; Bend-Fort Rock RD (541) 383-5300; FS point 43.73339722,-121.7639611",
+  "https://www.recreation.gov/api/camps/campgrounds/266141 (plain curl 2026-12-10): 'NORTH TWIN LAKE CAMPGROUND', phone 541-383-5300; 'This is a no water facility so campers will need to bring their own supply.'; 'One RV with tow vehicle per single site'; 14 consecutive nights, 28 a year",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A266141&size=200 (plain curl 2026-12-10): 19 sites 002-020, all STANDARD NONELECTRIC, RV/trailer/tent permitted at 24-40 ft (driveways 30-75 ft); all reservable except 019",
+  "https://www.recreation.gov/api/camps/campgrounds/266141/rates (plain curl 2026-12-10): $26 in every season; 2026 First-come Apr 10-May 21, Peak May 22-Oct 17; 2027 First-come Apr 9-May 20, Peak May 21-Sept 25, First-come Sept 26-Oct 16",
+  "Esri World_Imagery export (plain curl 2026-12-10), 400 m frame at 0.44 m/px with the 19 rec.gov points: the loop in lodgepole/ponderosa ~100-120 m north of the lake; between the nearest sites (008-013) and the water lie forest, the day-use parking lot and the sand swim beach; the stored pin is in the open water of North Twin Lake ~95 m offshore",
+  "USGS EPQS (NED) 2026-12-10: site centroid 43.7325,-121.76416 = 1,327.3 m"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14, "note": "Site 019 is first come only, and the early and late weeks of the season are first come (2027: reservable May 21-Sept 25)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/266141/rates (Peak and First-come seasons) + catalog (019 not reservable) + rules maxConsecutiveStay 14, read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 26, "nightly_high": 26, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "note": "A towed vehicle is included with an RV."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/266141/rates ($26, 2026-2028) + notice ('One RV with tow vehicle per single site') + FS page ('Each Additional Vehicle: $10.00'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 19, "max_rig_ft": 40},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A266141 (19 sites, RV lengths 24-40 ft) + FS page ('Maximum site spur length is 40 feet.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A266141 (all STANDARD NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/north-twin-lake-campground ('Vault toilet(s)'; 'Potable water is not available at this site.') + rec.gov notice ('This is a no water facility'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "04-10", "closes": "10-18", "note": "2026 dates (closing at noon October 18)."},
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/north-twin-lake-campground ('Seasons of Use: Opening: April 10, 2026 - October 18, 2026'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Deschutes NF campground in pine forest beside North Twin Lake, a small lake near Wickiup Reservoir with a boat launch and a little wading beach at the shallow end; an interpretive trail on dwarf mistletoe starts near the water. Bring water. The nearest dump station is at Gull Point on Wickiup. --Claude",
+ "summary": "FS page + rec.gov 266141 (record, catalog, rates) + Esri + NED: 19 no-hookup sites (RVs 24-40 ft), $26 (rec.gov; FS says $23) + $10 extra vehicle, reservable with 019 and spring/fall weeks first come, 14-night limit, vault toilets, no water, season Apr 10-Oct 18 (2026) - written; not waterfront kept (~100-120 m back behind the day-use lot and beach); stored pin is IN THE LAKE - move to the loop.",
+ "flags": [
+  "PIN MOVE: stored 43.73050,-121.76540 lies in the open water of North Twin Lake (~95 m offshore). Move to the rec.gov site centroid 43.7325,-121.76416 (NED 1,327.3 m; stored elevation_meters 1322), ~245 m NNE. (FS point 43.73339722,-121.7639611 sits at the north end of the loop.)",
+  "WATERFRONT not waterfront KEPT (batch question; no --AWH): North Twin is a natural lake; the nearest sites (008-013) are ~100-120 m from the water with forest, the day-use parking lot and the sand swim beach between. Stored evidence agrees.",
+  "FEES: FS page $23 vs rec.gov $26 for 2026-2028 - wrote rec.gov. FACILITIES: dump false stays as stored (derived) - the pages are silent; the note's Gull Point dump pointer kept (unverified this run).",
+  "PHONE 541-383-5300 confirmed (FS and rec.gov). WEBSITE both links confirmed. STATUS: FS 'Site Closed' is end-of-season (closed Oct 18)."
+ ]
+}

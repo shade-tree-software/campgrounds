@@ -1,0 +1,52 @@
+{
+ "id": 10807,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/mthood/recreation/north-arm-campground-timothy-lake (plain curl 2026-12-10; last updated September 14, 2026): 'Site Closed' (season ended); 'tucked away on the north shore of Timothy Lake ... boat launch and dock, limited parking, and water ... 12 campsites for tent and RV camping, plus four additional hike-to campsites'; 'All sites at North Arm Campground are reservable. If reservable sites are open, they are first come, first served for one night.'; 'operated by Portland General Electric in partnership with the US Forest Service'; 'Seasons of Use: Open Friday of Memorial Day weekend through the second full weekend of September.'; fees 'Single Site: $26 per night / Single Site (Hike-In): $22 per night / Additional Vehicle Fee: $10 per night / Additional Holiday Weekend: $2 per night'; 'Vault toilet(s)'; 'Potable water is available at this site.'; PGE Parks & Campgrounds 503-464-8515; Zigzag RD 503-622-3191; FS point 45.147769,-121.772228",
+  "https://www.recreation.gov/api/camps/campgrounds/251452 (plain curl 2026-12-10): 'North Arm Campground (Timothy Lake, OR)'; notices: 'Driving apps may direct you to rough, rugged roads. We strongly recommend the following route: From Government Camp, travel east on Highway 26 ... Skyline Road / FS Road 42 ... FS Road 57 ... crossing the dam at Timothy Lake. Take the 2nd right onto FS Road 5810'; 'This campground can be dusty'; 'There is a $10 fee per day for each extra vehicle. One vehicle is included with single campsite'; 'Standard Sites = 6 persons. Hike-To sites = 4 persons (small tent only)'; 'Please fill your water tanks before arriving. We do not have fill stations.'; 'managed by Portland General Electric, under a partnership with the U.S. Forest Service'; campground office 503-834-2215; rules maxConsecutiveStay 9",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251452&size=200 (plain curl 2026-12-10): 19 sites, all STANDARD NONELECTRIC: drive-in 001-004, 009, 011-019 (14; 001 not reservable, the rest reservable; driveways 30-50 ft; RV permitted on 13 of them, 015 tent + camper van only; max vehicle lengths 30-45 ft) and HIKE TO 005-008, 020 (Small Tent only, 15 ft)",
+  "https://www.recreation.gov/api/camps/campgrounds/251452/rates (plain curl 2026-12-10): Peak Season 2026-05-22..2026-09-12 and 2027-05-28..2027-09-11: STANDARD NONELECTRIC $28, HIKE TO $24, no weekend premium",
+  "Esri World_Imagery export (plain curl 2026-12-10), 660 m frame at 0.73 m/px with the 19 rec.gov site points plotted: drive-in sites in continuous conifer canopy; the nearest (003, 004) are ~45-60 m from open water across a sedge/reed marsh fringe 30-50 m wide; the boat launch and beach lie south of 009; only the small-tent hike-to sites 005-008 sit near the open west shore. No published Timothy Lake full-pool elevation was found; the measurement uses the summer vegetated/marsh edge (lake near full on the image)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 9, "note": "Site 001 is first come only; reservable sites left open are first come for one night."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251452 (001 not reservable) + rules maxConsecutiveStay 9 + FS page ('If reservable sites are open, they are first come, first served for one night.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 28, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "note": "Hike-to tent sites $24. The Forest Service page adds $2 a night on holiday weekends."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251452/rates (2026 and 2027 Peak Season: standard $28, hike-to $24) + notice ('$10 fee per day for each extra vehicle. One vehicle is included'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 19, "max_rig_ft": 45},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251452 (14 drive-in + 5 hike-to; site 016 max vehicle length 45 ft), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251452 (all 19 STANDARD NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/mthood/recreation/north-arm-campground-timothy-lake ('Vault toilet(s)'; 'Potable water is available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-22", "closes": "09-13", "note": "Open Friday of Memorial Day weekend through the second full weekend of September (2026 dates shown)."},
+   "source": "https://www.fs.usda.gov/r06/mthood/recreation/north-arm-campground-timothy-lake ('Open Friday of Memorial Day weekend through the second full weekend of September.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Mt. Hood NF campground run by Portland General Electric on Timothy Lake's north arm, with a boat launch and dock. Drive-in sites sit in dense conifer back from a marshy shore; the hike-to sites are small-tent only. Driving apps can route onto rough roads - PGE recommends US 26, Skyline Rd (FS 42), FS 57 across the dam, then FS 5810. No water fill station for RV tanks; the campground can be dusty. --Claude",
+ "summary": "FS page + rec.gov 251452 (record, catalog, rates) + Esri: 19 sites (14 drive-in, 13 allowing RVs, driveways 30-50 ft; 5 small-tent hike-to), no hookups, $28 + $10 extra vehicle, reservable with site 001 first-come, 9-night limit, vault toilets + water, season Memorial Day Friday to the second full September weekend - written; not waterfront kept (sites 45-60 m back across a marsh fringe under canopy); FS $26 fee conflicts with rec.gov $28.",
+ "flags": [
+  "BATCH QUESTION - FIT: the note's hint of limited RV sites is not borne out: 13 of the 14 drive-in sites permit RVs with driveways 30-50 ft and max vehicle lengths 30-45 ft (015 is tent/camper van only). FS says 12 tent/RV sites + 4 hike-to; rec.gov lists 14 drive-in + 5 hike-to - written from rec.gov.",
+  "BATCH QUESTION - WATERFRONT not waterfront KEPT: plotted rec.gov points put every drive-in site in continuous conifer; the closest, 003 and 004, are ~45-60 m from open water across a 30-50 m sedge/reed marsh fringe (a screen, lakeview at best, and no view is confirmed through the canopy). The only near-shore sites are hike-to 005-008 (small tent only, can't count). No published full-pool figure found; measured to the summer vegetated/marsh edge. Stored evidence agrees.",
+  "FEES: FS page says $26 single site, rec.gov sells $28 for 2026-2028 - wrote rec.gov. FS adds 'Additional Holiday Weekend: $2 per night' (rec.gov shows no premium) - in fees.note only.",
+  "ACCESS: rec.gov's 'Driving apps may direct you to rough, rugged roads' notice gives a recommended paved route - no RV or clearance restriction; the stored note's 'access road is rough' is replaced by the recommended route.",
+  "OWNERSHIP federal kept: USFS campground operated by PGE under the FERC project partnership and booked on recreation.gov (not PGE's own park). PHONE 503-464-8515 (PGE Parks) confirmed; the campground office is 503-834-2215 (rec.gov notice). WEBSITE both links confirmed. STATUS: FS 'Site Closed' is end-of-season (page updated Sept 14). PIN 45.14249,-121.77188 sits among the drive-in sites (~130 m from their centroid 45.1437,-121.7709) - no move."
+ ]
+}

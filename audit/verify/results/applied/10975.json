@@ -1,0 +1,47 @@
+{
+ "id": 10975,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/umatilla/recreation/north-fork-john-day-campground (plain curl 2026-12-10; last updated September 10, 2026): 'Site Open'; 'sits along the Wild and Scenic North Fork John Day River at the junction of the Blue Mountain and Elkhorn Scenic Byways. It features 20 campsites, 3 accessible toilet facilities, and stock handling facilities. There is no potable water or garbage service'; 'Campsites ... are available for reservation on recreation.gov'; 'The campground is not maintained but is still available throughout the winter. Access will be snowmobiles only once the road is inaccessible due to snow.'; 'The campground is closed only by snow. However, it is only maintained seasonally by from Memorial Day until mid-November.'; 'Single site: $8/vehicle/night (extra $5 fee per vehicle exceeding the two-vehicle-per-site allowance.) Group site: Site 14 is $25/night'; 'Campground fees will be charged through November 15.'; 'Parking for the trailhead is in the north end of the campground'; 'Vault Toilet (3)'; 'Potable water is not available at this site.'; FS point 44.91460182,-118.4333404 (2.3 km west of the campground - wrong)",
+  "https://www.recreation.gov/api/camps/campgrounds/246096 (plain curl 2026-12-10): 'This campground features 14 tent/rv campsites, 5 tent only campsites, 1 group campsite, 3 accessible vault toilets, and stock handling/holding facilities (stock is only permitted in the north half of the campground from sites 10-16)'; notice 'While recreational stock is accommodated at this campground, stock must stay in the northern part of the campground from sites 10-16 ... Some campsites are available on a first-come, first-served basis'; 'set amidst a lodgepole pine forest ... The perennial North Fork John Day River runs adjacent to the campground'; phone (541) 427-3231; facility point 44.914456,-118.40284",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A246096&size=200 (plain curl 2026-12-10): 20 sites - STANDARD NONELECTRIC 1-9, 9A, 10-13 (RV 40 ft permitted on all but 13), GROUP 14 (RV 40), TENT ONLY 15, 16, 1A, 1B, AB; reservable 3, 5, 6, 8, 9, 11-16; first-come 1, 2, 4, 7, 9A, 10, 1A, 1B, AB",
+  "https://www.recreation.gov/api/camps/campgrounds/246096/rates (plain curl 2026-12-10): Peak Season 2026-05-15..10-15 and 2027-05-15..10-15: standard $8, tent $8, group $25",
+  "Esri World_Imagery export (plain curl 2026-12-10), 440 m frame at 0.49 m/px with the 20 rec.gov points: the river runs along the SW edge in a grey cobble bed ~10-15 m wide (wetted channel narrower); general sites 1-9 in open lodgepole/grass south of the trailhead; site 9 ~10 m, sites 4, 7 and 2 ~20-30 m from the bed edge over open grassy ground; the stock sites 10-16 and the trailhead lot are in the north part, west of Hwy 52"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "note": "Sites 1, 2, 4, 7 and 9A (and the tent sites 1A, 1B, AB) are first come only."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A246096 (reservable flags per site) + notice ('Some campsites are available on a first-come, first-served basis'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 8, "nightly_high": 8, "currency": "USD", "extra_vehicle": {"included": 2, "amount": 5, "per": "night"}, "note": "Group site 14 is $25 a night. Fees are charged through November 15."},
+   "source": "https://www.fs.usda.gov/r06/umatilla/recreation/north-fork-john-day-campground ('Single site: $8/vehicle/night (extra $5 fee per vehicle exceeding the two-vehicle-per-site allowance.) Group site: Site 14 is $25/night'; 'Campground fees will be charged through November 15.') + rec.gov rates 2026-2028, read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 20, "max_rig_ft": 40, "pull_through": null},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A246096 (20 sites; RV 40 ft; no pull-through attribute) + FS page ('20 campsites'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A246096 (all NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/umatilla/recreation/north-fork-john-day-campground ('Vault Toilet (3)'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Umatilla NF campground on the Wild and Scenic North Fork John Day River at the junction of the Blue Mountain and Elkhorn scenic byways (FR 52/73), the eastern trailhead into the North Fork John Day Wilderness. Stock are allowed only in the north part (sites 10-16, beside the trailhead corrals); general sites 1-9A sit to the south in lodgepole pine. Maintained Memorial Day to mid-November; usable in winter until snow closes the road. No water or garbage service. --Claude",
+ "summary": "FS page + rec.gov 246096 (record, catalog, rates) + Esri: 20 sites (14 tent/RV at 40 ft, 5 tent, 1 group), $8 + $5 per vehicle past two, some sites reservable, vault toilets, no water - written; riverfront -> creekside recommended (river ~10-15 m at the camp; sites 9, 4, 7, 2 within ~10-30 m over open ground); stock confined to sites 10-16 (explicitly separated - keep with a caveat); unsourced pull-through cleared.",
+ "flags": [
+  "HORSE RULE (reviewer decides; lean keep): rec.gov: 'stock is only permitted in the north half of the campground from sites 10-16' and 'stock must stay in the northern part of the campground from sites 10-16'; the trailhead corrals, mangers and unloading ramp are at the north end. That is an explicit separation (Dale Hollow precedent), so not the mixed-loop drop. General RV sites are 1-9 and 9A (south part); 10-13 are tent/RV sites inside the stock area, 14 the group site, 15-16 tent. Note names the stock sites.",
+  "WATERFRONT riverfront -> creekside (no --AWH): the North Fork John Day here, near its source, runs in a grey cobble bed ~10-15 m wide with a narrower wetted channel - under the ~30-m line, so riverfront fails by width. Open grassy ground reaches the bed from site 9 (~10 m), 4, 7 and 2 (~20-30 m) - creekside earned on those named sites (first-come 2, 4, 7; reservable 9). Replacement evidence: 'rec.gov points + Esri 2026-12-10 (0.49 m/px): river in a ~10-15 m cobble bed along the SW edge (creek-sized); sites 9 (~10 m), 4, 7, 2 (~20-30 m) over open grass with scattered lodgepole -> creekside.'",
+  "SITES: stored pull_through true came from note prose ('site 2 pull-through') with no current source - cleared. ~15 RV-capable per the old note is 14 tent/RV sites + the RV-permitted group site 14 per rec.gov.",
+  "SEASON not written: FS 'Seasons of Use: Late May', maintained Memorial Day to mid-November, fees through Nov 15, open (unmaintained) all winter until snow - in the note. rec.gov's May 15-Oct 15 is a rate season.",
+  "PIN 44.91520,-118.40430 sits by the trailhead/group site 14 in the stock (north) part, ~170 m from the site centroid 44.91423,-118.40269 - under 250 m, no move; the FS page's point 44.9146,-118.4333 is 2.3 km west and wrong (rec.gov's 44.914456,-118.40284 is right). PHONE 541-427-3231 confirmed (rec.gov). WEBSITE both links confirmed. STATUS 'Site Open'."
+ ]
+}

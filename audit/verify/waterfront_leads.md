@@ -2059,3 +2059,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10691 McKenzie Bridge (p3-961, riverfront -> riverview): FS 'all have riverfront access', rec.gov Riverfront tags; nearest site points 28-36 m under canopy - riverfront lead if site photos show open bank.
 - 10937 Mill Creek / 10920 Middle Fork (p3-961, not waterfront kept): creekside leads under canopy.
 - 10748 Monty (dropped p3-962): RV site 04 ~15-20 m from the ~30-32 m Metolius - moot.
+- 10996 North Waldo (p3-963, lakefront -> lakeview): sites 31 and 33 ~55 m from Waldo Lake over open burned ground, rec.gov waterfront tags - two sites, lead only.
+- 10753 North Davis Creek (p3-963, not waterfront kept): rec.gov tags 002/003/005/007 'Lakefront'; NED puts Wickiup full pool (4,337.66 ft) ~35-50 m from 005 and 007 over a gentle slope - lakefront lead (two measured sites; 002/003 unmeasured).
+- 10772 North Fork (p3-963, creekside -> not): rec.gov 'Riverfront' tags 06/07/08 - creekside lead if photos appear.
+- 10922 North Fork Malheur (p3-963, riverfront -> not): creekside lead.
