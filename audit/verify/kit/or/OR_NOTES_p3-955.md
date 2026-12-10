@@ -1,0 +1,14 @@
+# OR_NOTES p3-955 (2026-12-10)
+- 10656 Foster Bar: FS campground page live ($15 S&P, 8 sites 4 tent/trailer, flush, water, host, 14 d); rec.gov campground 10393362 (S&P, 8 nonres, no coords/lengths). Loop at ~42.6338,-124.0499 (NED 54 m), pin 258 m SW in forest. River ~130-150 m across willow belt + open gravel bar. Riverview kept (view plausible across open bar; no photos).
+- 10700 Fourbit Ford: done ($16, all 7 S&P/FCFS, driveway 30; creekside lead 006/007).
+- 10855 Fourmile Lake: done (lakefront confirmed 005/007/008/009/011; horse 016-022 own area).
+- 10751 Frazier: done (free, no rec.gov; Winom-Frazier OHV line was a different Frazier).
+- 10687 French Pete: temporarily_closed 2026 -> 2027; $23; water not operational.
+- 10688 Frissell Crossing: temporarily_closed 2026 -> 2027; $19; pin 275 m -> 43.95884,-122.08292 (NED 784.5).
+- 10990 Frog Heaven: keep; pin 360 m -> 45.2140,-118.6036 (NED 1462.5); pond lead; phone (541) 962-8500.
+- 10614 Gales Creek: ODF table (headless) 'Closed due to forest operations - Updated 9/18/2026' -> temporarily_closed; 19 sites; phone 503-357-2191; website 404 -> camp.aspx.
+- 10695 Gerber: split candidate North (~42.2180,-121.1340) / South (~42.2031,-121.1290) ~1.7 km; pin -> South (NED 1479.2); lakefront lead at South.
+- 10986 Gold Dredge: riverfront -> creekside (15-25 m wide); phone (541) 427-3231.
+- 10739 Gold Lake: $26 S&P FCFS; 24-ft cleared (directories only); lakeview/lakefront lead.
+- REVISED 10687/10688: 'Closed for the 2026 season' is end-of-season wording (Wayback 2026-06-10 'open for 2026 season') -> status removed.
+- apply.py dry run: 11 results ready, 11 note rewrites, no !!.

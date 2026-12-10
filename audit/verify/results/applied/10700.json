@@ -1,0 +1,63 @@
+{
+ "id": 10700,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/fourbit-ford-campground (plain curl 2026-12-10; last updated September 17, 2026): 'situated near Fourbit Creek about a mile off of Butte Falls Highway in a pine dominated forest setting. Quiet and secluded this campground includes 7 campsites, and is located on the site of the original supply road (Old Military Road) for Fort Klamath.'; 'Reservations can be made online at Recreation.gov'; 'Seasons of Use Spring - Fall'; 'Maximum length of stay: 14 days'; 'OHV/ATV use prohibited in the campground'; fee block 'Single Site: $14 per night' then 'Current Fee ... Single Site $16 per night'; High Cascades Ranger District (541) 560-3400; Latitude 42.50089 / Longitude -122.40345; directions via County Road 821 and Forest Road 3065 (no rig restriction stated); 'Vault toilet'; 'Potable water is not available at this site. ... (Drinking water is available at nearby Whiskey Springs Campground.)'; 'Garbage disposal'",
+  "https://www.recreation.gov/api/camps/campgrounds/252035 (plain curl 2026-12-10): 'Drinking water is available at nearby Whiskey Springs Campground. The campground has one vault toilet.'; notices 'A per day per vehicle fee will be collected on-site for extra vehicles', 'First-come, first-served sites are available', 'Off-road vehicles are not allowed in the campground.', 'For current conditions please call the High Cascades Ranger District at (541) 560-3400.'; facility_phone 541-560-3900 (concessionaire contact)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A252035 (plain curl 2026-12-10): 7 STANDARD NONELECTRIC sites 001-007, ALL non-reservable; every site Max Vehicle Length 40 (uniform) with RV/Trailer/Tent permitted; Driveway Length 30 on 001-003; 006 and 007 tagged 'Riverfront'",
+  "https://www.recreation.gov/api/camps/campgrounds/252035/rates (plain curl 2026-12-10): STANDARD NONELECTRIC $16, seasons 2026-05-22..11-04 and 2027-05-22..11-04 loaded",
+  "Esri World_Imagery export (plain curl 2026-12-10), 300 m frame at 42.5011,-122.4043 with the rec.gov site points: continuous pine/fir canopy; Fourbit Creek not visible; site centroid ~42.5012,-122.4040, the stored pin ~100 m SE of it"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "none",
+    "fcfs": "always",
+    "max_stay_nights": 14
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A252035 (all 7 sites non-reservable) + rec.gov notice 'First-come, first-served sites are available' + FS page ('Maximum length of stay: 14 days'), read 2026-12-10. The FS page still says 'Reservations can be made online at Recreation.gov', but no site is reservable",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 16,
+    "nightly_high": 16,
+    "currency": "USD"
+   },
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/fourbit-ford-campground ('Current Fee ... Single Site $16 per night') + https://www.recreation.gov/api/camps/campgrounds/252035/rates ($16, 2026 and 2027 seasons), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 7,
+    "max_rig_ft": 30
+   },
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/fourbit-ford-campground ('includes 7 campsites') + https://www.recreation.gov/api/search/campsites?fq=asset_id%3A252035 (Driveway Length 30 on sites 001-003; the uniform Max Vehicle Length 40 on every site is a placeholder), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/fourbit-ford-campground ('Vault toilet'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A252035 (all 7 sites STANDARD NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Rogue River-Siskiyou NF (High Cascades RD) campground near Fourbit Creek in pine forest, about a mile off the Butte Falls Highway on Forest Road 3065, on the old Fort Klamath military supply road; Willow Lake is nearby. Drinking water at Whiskey Springs Campground. Bears frequent the area: store food in closed containers. --Claude",
+ "summary": "FS page + rec.gov 252035 (all 7 sites first-come) + Esri: $16, first-come, 14 nights, 7 sites, vault toilet, no potable water, no electric confirmed (manual); max_rig_ft 30 re-sourced to rec.gov driveway lengths (001-003); unsourced 'narrow access road' line dropped from the note; not waterfront kept (creekside lead 006/007 under canopy).",
+ "flags": [
+  "BOOKING: the FS page says 'Reservations can be made online at Recreation.gov', but every one of the 7 rec.gov sites is non-reservable and rec.gov notices 'First-come, first-served sites are available' - wrote reservable false / fcfs always (rec.gov wins). rec.gov rules (2-night weekend, 3-night holiday minimums, 2-day cutoff) apply only to reservations, so no min_stay written.",
+  "NOTE: the old note's 'Narrow access road not recommended for rigs over ~30 ft' has no source on the FS page or rec.gov - dropped; max_rig_ft 30 now rests on the rec.gov driveway lengths (30 ft on 001-003). 'Rec.gov scan-and-pay from 7/2026' dropped (no Scan & Pay wording found on either page).",
+  "WATERFRONT not waterfront KEPT with a CREEKSIDE LEAD: rec.gov tags sites 006 (42.50051,-122.40535) and 007 (42.50078,-122.40464) 'Riverfront' on Fourbit Creek (a small creek, creekside by size at most); continuous canopy hides the creek on Esri, so tags alone earn nothing. A site photo showing an open path to the creek at 006/007 would earn creekside.",
+  "PHONE 541-560-3400 confirmed (FS, rec.gov 'call the High Cascades Ranger District'); rec.gov's facility_phone 541-560-3900 is the concessionaire's line. WEBSITES confirmed. PIN 42.50089,-122.40345 ~100 m SE of the site centroid (~42.5012,-122.4040) - no move. STATUS open (no alert). Season: FS 'Spring - Fall' only (left absent; rec.gov rate seasons 05-22..11-04 are not a campground season)."
+ ]
+}

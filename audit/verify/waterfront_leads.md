@@ -2032,3 +2032,10 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10711 Cover (p3-952): Jackson Creek under canopy - creekside lead.
 - 13617 Elk City Park (p3-954, not waterfront kept): county map puts sites 10-12 facing the tidal Yaquina ~25-35 m over a grass bank with scattered trees (~44.6212,-123.8755) - riverfront lead.
 - 10712 Fan Creek (p3-954, riverview kept): rec.gov tags 01, 02, 05, 06 'Riverfront', BLM photo 'River view at campsite 2'; under canopy, 05 is 15 ft - creekside lead.
+- 10700 Fourbit Ford (p3-955, not waterfront kept): sites 006/007 on Fourbit Creek under canopy - creekside lead.
+- 10687 French Pete (p3-955, not waterfront kept): South Fork McKenzie ~12-27 m wide - creekside lead.
+- 10688 Frissell Crossing (p3-955, not waterfront kept): South Fork McKenzie under canopy - creekside lead.
+- 10614 Gales Creek (p3-955, not waterfront kept): ODF map draws sites B7, B3, A1 ~20 m from Gales Creek - creekside lead.
+- 10695 Gerber Reservoir (p3-955, not waterfront kept): Gerber South loop's south end ~25 m from the water over a rocky bank (loop NED 1479 m vs full pool ~1474 m) - lakefront/lakeview lead, no pads named.
+- 10739 Gold Lake (p3-955, not waterfront kept): FS 'some sites adjacent' to the lake, under canopy - lakeview/lakefront lead.
+- 10990 Frog Heaven (p3-955, not waterfront kept): RVs park on open grass 20-40 m from two ~0.3 ha ponds (45.2142,-118.6045), dispersed, no numbered sites - pond lead.
