@@ -2056,3 +2056,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10919 Little Crane (p3-959, not waterfront kept): creek bisects the 4 sites - creekside lead.
 - 10880 Lofton Reservoir (p3-960, lakeview kept): sites 07, 09, 10, 11 ~15-35 m from the treeline high-water edge over a gentle slope under open-floored pine - lakefront lead (4 sites, but under canopy).
 - 10690 Lookout (p3-960, lakefront kept): rec.gov tags 11/12/13/15 on the water, no site points; meadow lane 25-45 m from high water. Optional repin to 44.2030,-122.2608 (stored pin ~170 m, wrong side of FS Rd 15).
+- 10691 McKenzie Bridge (p3-961, riverfront -> riverview): FS 'all have riverfront access', rec.gov Riverfront tags; nearest site points 28-36 m under canopy - riverfront lead if site photos show open bank.
+- 10937 Mill Creek / 10920 Middle Fork (p3-961, not waterfront kept): creekside leads under canopy.

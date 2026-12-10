@@ -1,0 +1,59 @@
+{
+ "id": 10691,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/willamette/recreation/mckenzie-bridge-campground (plain curl 2026-12-10; last updated September 30, 2026): banner 'Site Closed' / 'Closed for the 2026 season. Opening again in the spring of 2027.' and Current Conditions 'Closed for 2026 season. Opening again in summer of 2027.' (end-of-season wording); 'This 20-site campground rests in the shade of a towering grove of Douglas-fir and western red cedar along the banks of the McKenzie River ... Campsites are nicely spaced and all have riverfront access. Vault toilets and drinking water are provided.'; 'A boat ramp is located on-site.'; 'Some campsites are available on a first-come, first-serve basis.'; 'Seasons of Use April - September'; 'Maximum trailer length 35 feet.'; 'Camping is not allowed more than 14 days in a 60 day period.'; 'Single Site: $24 per night / Double Site: $48 per night / Additional Vehicle Fee: $9 per vehicle per night'; Scan and Pay; 50% Senior/Access on individual sites; 'Potable water is available at this site.'; McKenzie River Ranger Station (541) 822-3381; FS point 44.17556,-122.17405",
+  "https://www.recreation.gov/api/camps/campgrounds/231985 (plain curl 2026-12-10): 'MCKENZIE BRIDGE', not deactivated; 'Campsites are nicely spaced and many have riverfront access. Vault toilets and drinking water are provided.'; notices 'No electric hookups at this facility', 'This facility has first-come, first-served sites', 'Limit 1 vehicle per site. Extra vehicles need to be paid at site.'; rules maxStay 14 nights rolling 60 days, minWeekendStay 2 ('Ignore Holidays'), minHolidayWeekendStay 3, reservationCutOff 4, scanAndPay; concessionaire American Land & Leisure 801-226-3564",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A231985&size=200 (plain curl 2026-12-10): 18 sites listed (002-008 loop MCKE, 010-020 loop BBWS; 001 and 009 absent), all STANDARD NONELECTRIC with RV/Trailer/Tent; max vehicle 20-70 ft (only 015 and 017 at 20 ft); 13 reservable, 006/013/014/015/017 'Not Reservable'; 'Riverfront' tags on 002-005, 007, 008, 011, 016, 020; per-site coordinates for the 13 reservable sites",
+  "https://www.recreation.gov/api/camps/campgrounds/231985/rates (plain curl 2026-12-10): Peak 2026-04-09 to 09-11 and 2027-04-09 to 09-11, standard site $25, double-rate template $50, management/extra vehicle $25 line",
+  "https://api.openstreetmap.org/api/0.6/map (bbox, 2026-12-10): camp_site outline centroid 44.17578,-122.17426; 'Loop A' road 44.1755-44.1766 N east of the entrance, 'Loop B' road 44.1749-44.1757 N to the west; McKenzie River centerline ~44.1742-44.1747 below Loop B and ~44.1747-44.1754 below Loop A",
+  "Esri World_Imagery exports (plain curl 2026-12-10) at 0.44 and 0.26 m/px with the rec.gov site points plotted: the McKenzie is ~30-40 m wide; Loop B's nearest site points (018, 019, 012, 010) are ~28-36 m from the bank, Loop A's (002-008) ~60-115 m, all under a continuous Douglas-fir/broadleaf canopy that also fills the belt to the water; the stored pin sits on the river",
+  "USGS EPQS (2026-12-10): 44.1756,-122.1743 = 407.8 m"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14, "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}], "note": "First-come sites (006, 013, 014, 015, 017) pay on site with Scan & Pay; stay limit 14 nights in any 60 days."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/231985 (minWeekendStay 2, minHolidayWeekendStay 3, maxStay 14 nights rolling 60 days; 'This facility has first-come, first-served sites') + rec.gov catalog (5 of 18 listed sites 'Not Reservable'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 25, "nightly_high": 25, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 9, "per": "night"}, "note": "Double sites $50 a night on Recreation.gov ($48 on the Forest Service page)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/231985/rates (2026 and 2027 Peak $25 standard, $50 double) + https://www.fs.usda.gov/r06/willamette/recreation/mckenzie-bridge-campground ('Additional Vehicle Fee: $9 per vehicle per night'; page still says $24/$48) + rec.gov notice 'Limit 1 vehicle per site', read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"opens": "04-01", "closes": "09-30", "note": "Forest Service: 'April - September'; Recreation.gov sells nights April 9-September 11 (2026 and 2027)."},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/mckenzie-bridge-campground ('Seasons of Use April - September') + rec.gov rates (Peak 04-09 to 09-11), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 20, "max_rig_ft": 35},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/mckenzie-bridge-campground ('This 20-site campground'; 'Maximum trailer length 35 feet.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/231985 ('No electric hookups at this facility'; every site STANDARD NONELECTRIC; water is 'drinking water ... provided', not at sites), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/mckenzie-bridge-campground ('Vault toilets and drinking water are provided.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {"interagency_senior_access": true},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/mckenzie-bridge-campground ('Interagency Senior and Access Passes ... may receive a 50% discount on the use fee for individual campsites') + rec.gov notice ('Any accepted senior passes must be entered for the discount at the time of booking for single sites only.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Willamette NF (McKenzie River RD) campground in a grove of Douglas fir and western red cedar along the McKenzie River, less than a mile west of McKenzie Bridge on OR-126, about an hour east of Eugene. Boat ramp on site; catch-and-release trout and steelhead fishing, and the McKenzie River National Recreation Trail starts nearby. One vehicle per site. --Claude",
+ "summary": "FS page + rec.gov 231985 (record, catalog, rates) + OSM + Esri: 'Closed for the 2026 season. Opening again in the spring of 2027' = end-of-season wording (no status); season April-September; fee 24 -> 25 (rec.gov 2026/2027) + $9 vehicle; 20 sites, 35-ft trailer max, no hookups, vault toilets + water confirmed; booking: some first-come, 14-night max, 2-night weekend / 3-night holiday minimums added; WATERFRONT riverfront -> recommend riverview (unsure -> down: nearest site points ~28-36 m from the bank under continuous canopy); pin is in the river -> 44.1756,-122.1743.",
+ "flags": [
+  "WATERFRONT riverfront -> recommend riverview (no --AWH; unsure -> down). The McKenzie is ~30-40 m wide here, so riverfront is the right vocabulary if earned. The FS says 'all have riverfront access' and rec.gov 'many have riverfront access', tagging 002-005, 007, 008, 011, 016 and 020 'Riverfront'. But plotted on Esri (0.26 m/px), the closest rec.gov site points - Loop B's 018 (44.17480,-122.17579), 019 (44.17491,-122.17617), 012 (44.17476,-122.17547) and 010 (44.17470,-122.17491) - sit ~28-36 m from the bank, and those four are NOT tagged; the tagged Loop A sites (002-008) are ~60-115 m from the river; a continuous Douglas-fir/broadleaf canopy fills the belt to the water, so open ground can't be shown. The tags look loose (farther sites tagged, nearer ones not). Reviewer alternative: keep riverfront on the FS's 'all have riverfront access' if the understory between Loop B and the bank is open (trail access to the water within ~30 m) - a site visit or site photos would settle it.",
+  "PIN: stored 44.1745,-122.1742 sits on the McKenzie River channel (Esri). Move to the campground's OSM centroid at the entrance between Loop A and Loop B: 44.1756,-122.1743 (NED/EPQS 407.8 m; stored elevation 429), ~123 m N. The FS point 44.17556,-122.17405 is ~25 m from it.",
+  "STATUS: the FS banner 'Closed for the 2026 season. Opening again in the spring of 2027' (Current Conditions says 'summer of 2027') was posted with the page update of September 30, 2026, at the end of the April-September season; rec.gov sells 2027 nights from April 9 - end-of-season wording, no status written. If 'Closed for 2026 season' meant the whole 2026 season, it would still be a dated reopening (temporarily_closed, not a drop).",
+  "FEES: rec.gov 2026/2027 standard $25 (double $50); FS page says $24 ($48 double) - wrote rec.gov's.",
+  "SITES: FS and the old note say 20 sites; rec.gov lists only 18 (001 and 009 absent). Sites 015 and 017 cap vehicles at 20 ft; every other site takes 24 ft+. PHONE 541-822-3381 (McKenzie River Ranger Station) confirmed; 801-226-3564 is the concessionaire (American Land & Leisure). Both WEBSITES belong to this campground."
+ ]
+}

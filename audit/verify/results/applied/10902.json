@@ -1,0 +1,78 @@
+{
+ "id": 10902,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/fremont-winema/recreation/marsters-spring-campground (plain curl 2026-12-10; last updated May 19, 2026): banner 'Site Closed'; 'a rustic and peaceful campground along the banks of the Chewaucan River'; 'Ten widely spaced campsites offer privacy. All sites have picnic tables and fire grates, and there are two vault toilets. A hand pump gives access to fresh, potable water.'; 'There are no garbage receptacles'; 'Seasons of Use 05/15 - 10/15; 10/16-05/14 Open with reduced services'; '$6/Night for single unit, $2/Night for extra vehicle'; Facility section 'Potable water is not available at this site.' (contradicts the prose); FS point 42.624189,-120.605636; no length stated",
+  "https://www.fs.usda.gov/r06/fremont-winema/alerts (plain curl 2026-12-10): only the Edison Land Trust closure (Chiloquin RD) and the forest-wide 14-day stay limit (Order 06-02-25-01: 14 days, 28 days a calendar year) - nothing for Marsters Spring or FS Rd 33",
+  "https://www.recreation.gov/api/camps/campgrounds/10382543 (plain curl 2026-12-10): 'Marsters Spring Campground', not deactivated, rules scanAndPay 'S&P Only'; notice 'Campsites are operated on a first come-first serve basis, and must be occupied within the first 24 hours. Camping stay is only allowed for 14 days maximum.' and 'Potable water is only available during the fee-season, at spigots scattered across the campground. Water system is turned off and drained during the winter months.'; facilities '2 vault toilets, trash receptacles, and water (hand pump)'; phone (541) 943-3114",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10382543 + /api/camps/campgrounds/10382543/campsites (plain curl 2026-12-10): 10 sites 01-10, loop A, all STANDARD NONELECTRIC 'Not Reservable' (Scan & Pay), no lengths, no equipment list, no coordinates",
+  "https://www.recreation.gov/api/camps/campgrounds/10382543/rates (plain curl 2026-12-10): 'First-come, First-served Season' 2026-05-11 to 2026-10-15, Standard Nonelectric $6, Extra Vehicle Fee $2",
+  "https://api.openstreetmap.org/api/0.6/map (bbox around the campground, 2026-12-10): camp_site outline 'Marster Spring Campground' 42.6220-42.6245 N between FS Rd 33 and the river, loop road ~42.6224-42.6243",
+  "Esri World_Imagery exports (plain curl 2026-12-10) at 0.4 and 0.9 m/px: the Chewaucan's channel is ~10-15 m wide; the campground fills a pine/alder strip ~50-60 m wide between FS Rd 33 and the river, the loop road ~35-45 m from the channel, pads under canopy"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "fcfs": "always",
+    "max_stay_nights": 14,
+    "note": "First-come only (Scan & Pay on Recreation.gov); a site must be occupied within 24 hours of paying."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10382543 (scanAndPay 'S&P Only'; 'Campsites are operated on a first come-first serve basis, and must be occupied within the first 24 hours. Camping stay is only allowed for 14 days maximum.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 6,
+    "nightly_high": 6,
+    "currency": "USD",
+    "extra_vehicle": {
+     "amount": 2,
+     "per": "night"
+    }
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10382543/rates (2026 first-come season: Standard Nonelectric $6, Extra Vehicle Fee $2) + https://www.fs.usda.gov/r06/fremont-winema/recreation/marsters-spring-campground ('$6/Night for single unit, $2/Night for extra vehicle'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": true,
+    "note": "Full services (water, fee) May 15-Oct 15; the Forest Service lists Oct 16-May 14 as 'open with reduced services', though its page banner read 'Site Closed' in December 2026."
+   },
+   "source": "https://www.fs.usda.gov/r06/fremont-winema/recreation/marsters-spring-campground ('Seasons of Use 05/15 - 10/15; 10/16-05/14 Open with reduced services'; banner 'Site Closed'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 10
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10382543 (10 sites 01-10) + FS page ('Ten widely spaced campsites'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10382543 (all 10 sites STANDARD NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": true,
+    "note": "Water (hand pump / spigots) only in the fee season; the system is drained in winter."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10382543 ('2 vault toilets'; 'Potable water is only available during the fee-season, at spigots scattered across the campground. Water system is turned off and drained during the winter months.') + FS prose ('A hand pump gives access to fresh, potable water.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Fremont-Winema NF (Paisley RD) campground in pine and alder along the Chewaucan River, about 20 minutes south of Paisley on paved FS Rd 33. Ten widely spaced sites; the Chewaucan Crossing trailhead (National Recreation Trail #160) is 1.5 miles up the road. Catch-and-release fishing. No length is posted (sources range 22-35 ft): call the Paisley Ranger District to confirm fit for a 23-ft rig. --Claude",
+ "summary": "FS page + Fremont-Winema alerts + rec.gov 10382543 (record, sites, rates) + OSM + Esri: open, no fire/closure order; first-come only (rec.gov 'S&P Only', 14-night max); $6 + $2 vehicle confirmed; 10 sites, no electric; vault toilets; water seasonal (FS page contradicts itself; rec.gov: fee-season spigots); season year-round with full services May 15-Oct 15; WATERFRONT riverfront -> recommend creekside (Chewaucan ~10-15 m wide); pin ~125 m N of the loop centroid (inside 250 m).",
+ "flags": [
+  "WATERFRONT riverfront -> recommend creekside (no --AWH): the Chewaucan's channel measures ~10-15 m wide on Esri at the campground, under the ~30 m riverfront line. The campground (OSM outline 42.6220-42.6245 N) is a pine/alder strip between FS Rd 33 and the river with its east edge ~15-20 m from the channel and the loop road ~35-45 m from it; the FS says 'along the banks of the Chewaucan River'. Pads sit under canopy and rec.gov publishes no site points or water tags, so individual sites can't be named; creekside rests on the agency's 'along the banks' plus the strip's width. Reviewer alternative: not waterfront if an alder belt is judged a screen.",
+  "FACILITIES conflict: the FS page prose says 'A hand pump gives access to fresh, potable water' but its facility box says 'Potable water is not available at this site'; rec.gov says water is on at spigots only in the fee season. Wrote potable_water true with a seasonal note. The FS page also says 'no garbage receptacles' while rec.gov lists trash receptacles with weekly summer pickup.",
+  "SEASON/STATUS: the FS banner read 'Site Closed' on 2026-12-10 while the same page lists winter as 'Open with reduced services'; no alert or order names the campground and rec.gov's 2026 fee season ran May 11-Oct 15, so this reads as off-season wording - no status written.",
+  "FIT: no agency length anywhere (FS page, rec.gov catalog). Kept with the call-to-confirm line in the note.",
+  "PIN 42.62433,-120.60557 is at the north end of the campground strip, ~125 m N of the loop centroid (~42.6232,-120.6055) - inside 250 m. PHONE 541-943-3114 (Paisley RD, also rec.gov's facility phone) confirmed. WEBSITE belongs to this campground; rec.gov link https://www.recreation.gov/camping/campgrounds/10382543 could be added (Scan & Pay only)."
+ ]
+}
