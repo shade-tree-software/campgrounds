@@ -1,0 +1,53 @@
+{
+ "id": 10904,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/mthood/recreation/nottingham-campground-day-use (plain curl 2026-12-10; last updated October 1, 2026): 'The Hood River runs next to the campground, with most of the sites having direct access to the river.'; 'Nottingham Campground accepts reservations but some campsites are also first come, first served.'; 'This site is operated by a concessionaire, Lost Lake Resort.'; 'There is no vehicle access to the campground after its seasonal closure in October.'; 'Seasons of Use May 1, 2026 to September 15, 2026'; 'Vehicles 32 ft. max.'; 'Single Site: $30 per night / Additional Vehicle Fee: $10 per night'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; Hood River RD 541-352-6002; FS point 45.3671,-121.5677",
+  "https://www.recreation.gov/api/camps/campgrounds/272096 (plain curl 2026-12-10): 'There are no water, sewer or power hookups.'; 'Several of the campsites are right on the river'; 'For facility specific information, please call (541) 806-0785.'; 'Site Fee includes ONE vehicle.'; Tamanawas Falls trailhead next to the campground; maxConsecutiveStay 14",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A272096&size=200 (plain curl 2026-12-10): 21 sites 001-021; 7 TENT ONLY (008, 009, 011, 013, 014, 018, 021); 14 RV NONELECTRIC of which 7 take a rig over 16 ft (003, 004, 006, 007, 012, 020 at 26 ft; 016 at 24 ft); 12 reservable (006-010, 015-021), 9 first-come; Riverfront tag on 006-021",
+  "https://www.recreation.gov/api/camps/campgrounds/272096/rates (plain curl 2026-12-10): Peak $38.56 for RV and tent sites, unchanged 2020-2028; 2026 and 2027 Peak seasons May 1-Sept 15",
+  "Esri World_Imagery exports (plain curl 2026-12-10), 440 m frame at 0.44 m/px and 260 m frame at 0.33 m/px, with the 21 rec.gov points: loops in mixed conifer between Hwy 35 and the East Fork Hood River; wetted channel ~10-15 m in a braided gravel bed ~20-40 m wide; 016 ~20-25 m from the channel, 006/007 ~35-50 m and 012 ~45-50 m, through trees",
+  "USGS EPQS (NED) 2026-12-10: site centroid 45.36869,-121.57003 = 1,003.0 m"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A272096 (12 reservable, 9 first-come) + rules maxConsecutiveStay 14 + FS page ('accepts reservations but some campsites are also first come, first served'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 38.56, "nightly_high": 38.56, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/272096/rates ($38.56 Peak 2026-2028) + FS page ('Additional Vehicle Fee: $10 per night') + rec.gov notice ('Site Fee includes ONE vehicle'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 21, "max_rig_ft": 26},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A272096 (21 sites; RV/trailer max lengths 16-26 ft), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/272096 ('There are no water, sewer or power hookups.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/mthood/recreation/nottingham-campground-day-use ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "09-15", "note": null},
+   "source": "https://www.fs.usda.gov/r06/mthood/recreation/nottingham-campground-day-use ('Seasons of Use May 1, 2026 to September 15, 2026') + rec.gov rates (2027 Peak May 1-Sept 15), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Mt. Hood NF campground run by a concessionaire (Lost Lake Resort) beside the East Fork Hood River right off Hwy 35, next to the Tamanawas Falls trailhead. Only 7 of the 21 sites take a 23-ft rig (003, 004, 006, 007, 012, 016 and 020; the rest are tent-only or capped at 16 ft); 006, 007, 012, 016 and 020 sit along the river. No vehicle access after the October closure. Bring water. --Claude",
+ "summary": "FS page + rec.gov 272096 (record, catalog, rates) + Esri + NED: 21 sites (7 fit a 23-ft rig, max 26 ft), no hookups, vault toilets, no water, $38.56 (rec.gov; FS says $30) + $10 extra vehicle, 12 reservable/9 first-come, 14-night limit, season May 1-Sept 15 - written; riverfront -> creekside recommended (East Fork Hood ~10-15 m wetted); pin ~220 m E of the loops (optional move).",
+ "flags": [
+  "WATERFRONT riverfront -> creekside (default down by width; no --AWH): the East Fork Hood River at the campground is a ~10-15 m wetted channel in a braided gravel bed ~20-40 m wide (Esri 0.33-0.44 m/px) - under the ~30 m riverfront bar. Creekside is earned: rec.gov tags 006-021 Riverfront and says 'Several of the campsites are right on the river'; the rig-fitting tagged sites 006 (45.36652,-121.57162), 007 (45.36676,-121.57139), 012 (45.36888,-121.56927), 016 (45.37025,-121.56941) and 020 (45.37167,-121.56882) lie ~20-50 m from the channel through scattered trees, all sold by the night (006, 007, 016, 020 reservable; 012 first-come). Replacement evidence: 'rec.gov 272096 catalog (2026-12-10): Riverfront tag on rig-fitting sites 006/007/012/016/020; Esri 0.33-0.44 m/px: East Fork Hood ~10-15 m wetted in a 20-40 m braided gravel bed, sites ~20-50 m back through scattered conifers -> creekside by width.'",
+  "FIT (no drop): only 7 of 21 sites take a 23-ft rig - 003, 004, 006, 007, 012, 020 (26 ft) and 016 (24 ft); 001, 002, 005, 010, 015, 017, 019 are RV sites capped at 16 ft and 7 are tent-only. FS page says 'Vehicles 32 ft. max.'; wrote the catalog's 26 ft. Stored max_rig_ft 32 (derived) replaced.",
+  "FEES: FS page $30/night vs rec.gov $38.56 (rate table unchanged since 2020, 2027-2028 loaded) - wrote rec.gov per the standing rule. Senior/Access pass 50% off (FS).",
+  "PIN (optional, under 250 m): stored 45.36720,-121.56820 sits in forest ~220 m ESE of the loops near Hwy 35; rec.gov site centroid 45.36869,-121.57003 (NED 1,003.0 m; stored elevation_meters 1013).",
+  "PHONE 541-806-0785 confirmed (rec.gov concessionaire line; FS district 541-352-6002). WEBSITE both links confirmed (FS page + rec.gov 272096). STATUS: FS 'Site Closed' banner is end-of-season (season May 1-Sept 15). Rec.gov minConsecutiveStay 2 is dated 2020 only - not written."
+ ]
+}

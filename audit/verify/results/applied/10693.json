@@ -1,0 +1,50 @@
+{
+ "id": 10693,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/willamette/recreation/paradise-campground (plain curl 2026-12-10): 'Closed for 2026 season. Opening again in summer of 2027.'; 'it offers a rare opportunity to camp in the middle of a lush, old growth grove of Douglas fir and western red cedar while viewing the McKenzie River's famous white water. A number of the 64 sites face the river, while many others are tucked into the scenic forest. Flush toilets are dispersed throughout the campground and parking spurs are paved.'; 'Fire rings, boat launch, amphitheater'; 'Seasons of Use May - September'; 'Camping is not allowed more than 14 days in a 60 day period.'; 'Single Site: $29 per night / Double Site $58 / Additional Vehicle Fee: $10 per vehicle per day'; Scan and Pay; 'Flush toilet(s) and Vault Toilets'; 'Potable water is available at this site.'; McKenzie River Ranger Station; FS point 44.18611,-122.09611",
+  "https://www.recreation.gov/api/camps/campgrounds/231986 (plain curl 2026-12-10): 'No electric hookups at this facility'; 'This campground has first-come, first-served sites'; 'Customer Service Contact 801-226-3564 or Help.Willamette.McKenzieRiver@AmericanLL.com'; 'Paradise sits on a bend of the river'; rules maxStay 14 nights rolling 60 days, minWeekendStay 2, minHolidayWeekendStay 3 (2008-2050), scanAndPay",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A231986&size=200 (plain curl 2026-12-10): 59 listed sites, all STANDARD NONELECTRIC (RV 20-80 ft; 6 capped at 20-22 ft); 30 reservable with points; Riverfront tag on 003, 005, 006, 008-010, 017, 019, 021-023, 038, 044, 045, 047, 048, 051-056",
+  "https://www.recreation.gov/api/camps/campgrounds/231986/rates (plain curl 2026-12-10): $30 standard, $60 double; Peak Apr 30-Oct 10 in 2026-2028",
+  "Esri World_Imagery export (plain curl 2026-12-10), 580 m frame at 0.58 m/px with the rec.gov points: continuous old-growth canopy over both loops; the McKenzie ~25-32 m wide with whitewater along the north edge; the Riverfront-tagged sites plot ~50-70 m from the water under the trees (021, 048-051 ~55 m; 017, 010 ~65-70 m)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14, "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}]},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/231986 (rules minWeekendStay 2, minHolidayWeekendStay 3, maxStay 14 rolling 60 days; 'This campground has first-come, first-served sites') + catalog (30 reservable), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "note": "Double sites $60."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/231986/rates ($30 standard, $60 double, 2026-2028) + FS page ('Additional Vehicle Fee: $10 per vehicle per day'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 64, "max_rig_ft": 60},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/paradise-campground ('A number of the 64 sites') + rec.gov catalog (site 017 RV/trailer 60 ft, driveway 100 ft), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/231986 ('No electric hookups at this facility'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"flush_toilets": true, "vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/paradise-campground ('Flush toilet(s) and Vault Toilets'; 'Potable water is available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-01", "closes": "09-30", "note": "The Forest Service gives May - September; recreation.gov sells nights April 30 - October 10."},
+   "source": "https://www.fs.usda.gov/r06/willamette/recreation/paradise-campground ('Seasons of Use May - September') + rec.gov rates (Peak Apr 30-Oct 10), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Willamette NF (McKenzie River RD) campground built by the CCC in the 1930s, in an old-growth grove of Douglas fir and western red cedar on a bend of the McKenzie River, 4 mi east of McKenzie Bridge on Hwy 126; run by a concessionaire (American Land & Leisure). A number of sites face the river's whitewater through the trees; paved spurs, boat launch, amphitheater. Some sites are capped at 20-22 ft - pick one listed for a longer rig. --Claude",
+ "summary": "FS page + rec.gov 231986 (record, catalog, rates) + Esri: 64 sites, paved, no electric, flush + vault toilets, water, $30 (rec.gov; FS $29) + $10 vehicle, reservable + first-come, 2-night weekend / 3-night holiday minimums, 14 nights in 60, season May-September - written; riverfront -> riverview recommended (Riverfront-tagged sites plot 50-70 m from a ~25-32 m river under continuous old growth).",
+ "flags": [
+  "WATERFRONT riverfront -> riverview (default down; no --AWH): the McKenzie at Paradise is ~25-32 m wide (Esri 0.58 m/px) - borderline on the ~30 m bar - and both loops sit under continuous old-growth canopy. rec.gov tags 20 sites Riverfront, but their points plot ~50-70 m from the water through the trees (e.g. 021 44.18712,-122.09517 ~55 m; 048 44.18696,-122.09808 ~55 m; 010 44.18635,-122.09358 ~70 m), and rec.gov tags under continuous canopy at 40 m+ do not earn on-water (lessons). The FS supports a view: 'viewing the McKenzie River's famous white water. A number of the 64 sites face the river'. Replacement evidence: 'rec.gov 231986 Riverfront sites plot ~50-70 m from the ~25-32 m McKenzie under continuous old-growth canopy (Esri 0.58 m/px, 2026-12-10); FS \"A number of the 64 sites face the river\" -> riverview.' LEAD: a site map or photos showing named sites on the bank could restore an on-water value (creekside if the width reads under 30 m).",
+  "FEES: FS $29 vs rec.gov $30 (2026-2028) - wrote rec.gov. SITES: stored max_rig_ft 50 (derived) -> 60 (rec.gov 017; 054 lists 70 and first-come 058 80 with no driveway figures - not used). pull_through true (derived, from note prose '8 pull-through') left - no current page states it. Six sites are capped at 20-22 ft (028-031, 037, 040) - a fit note line added.",
+  "OPERATOR: concessionaire American Land & Leisure (rec.gov contact 801-226-3564); ownership federal stays. PHONE 541-822-3381 (McKenzie River RS) confirmed. PIN 44.18600,-122.09500 sits ~110 m SE of the site centroid 44.18642,-122.09629 inside the campground - fine. STATUS: FS end-of-season wording only. WEBSITE both links confirmed."
+ ]
+}

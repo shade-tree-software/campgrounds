@@ -2063,3 +2063,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10753 North Davis Creek (p3-963, not waterfront kept): rec.gov tags 002/003/005/007 'Lakefront'; NED puts Wickiup full pool (4,337.66 ft) ~35-50 m from 005 and 007 over a gentle slope - lakefront lead (two measured sites; 002/003 unmeasured).
 - 10772 North Fork (p3-963, creekside -> not): rec.gov 'Riverfront' tags 06/07/08 - creekside lead if photos appear.
 - 10922 North Fork Malheur (p3-963, riverfront -> not): creekside lead.
+- 10997 Packard Creek (p3-964, lakefront -> lakeview): FS 'Some sites have individual boat docks' - lakefront lead if the dock sites can be named.
+- 10693 Paradise / 10923 Parish Cabin (p3-964): site maps would settle riverfront/creekside leads.
+- 10659 Oak Flat (p3-964, riverfront kept on unnumbered open-flat camping 25-40 m from the ~100 m Illinois): goes to riverview if named sites are required.
