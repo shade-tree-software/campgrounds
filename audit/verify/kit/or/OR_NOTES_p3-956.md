@@ -1,0 +1,12 @@
+# OR_NOTES p3-956 (2026-12-10)
+- 10657 Grassy Flats: FS page (2026-08-17) names 5 dispersed sites; free, FCFS, 14 d; no road wording; no rec.gov; no alert. Keep with call line. Done.
+- 10715 Grayback: FS + rec.gov 10386605 (S&P, 39 nonres); pin 750 m -> 42.1423,-123.4617 (NED 556.4); creekside lead (Sucker Creek, no site map). Done.
+- 10944 Green Canyon: $25/$8, 22-ft max (keep caveat), season 5/22-9/30, no rec.gov -> FCFS; riverview -> not (Salmon ~15-21 m, canopy). Done.
+- 10900 Happy Camp: free, 9 sites, year-round reduced services; creekside lead (FS 'stream flows through the middle'); phone -> 541-943-3114. Done.
+- 10908 Hart Mtn Hot Springs: FWS free FCFS 14/30, 24-ft trailer, no 4WD for Hot Springs Rd; phone -> 541-947-2731; website redirect. Done.
+- 10844 Hart-tish: rec.gov RV1-RV8 40 ft, $30, lakefront confirmed, count 17, pin 390 m -> 42.0511,-123.1254 (NED 607.95). Done.
+- 10719 Head of the River: DROP CANDIDATE FS 'Due to small turn arounds, RV's not recommended.'; riverview kept, creekside lead. Done.
+- 10951/10952 Hemlock Lake/Meadows: separate (~700 m, own FS pages + rec.gov facilities); both not waterfront confirmed; 10951 count 14, 35 ft cleared; 10952 4 sites 35 ft. Done.
+- 10995 Hidden: S&P only -> FCFS; riverfront -> creekside (14-25 m); phone -> 541-426-5546. Done.
+- 10878 Holbrook: free, 12 sites, lakeview kept (open pine 40-120 m), season year-round reduced. Done.
+- apply.py dry run: 11 results ready, 11 note rewrites, no !!.

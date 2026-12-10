@@ -1,0 +1,79 @@
+{
+ "id": 10952,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/umpqua/recreation/hemlock-meadows-campground (plain curl 2026-12-10; last updated January 20, 2026): 'Campsites sit along the south edge of Yellowjacket Glade, a roadless area known for its populations of elk, sooty grouse, black bear, and black-tailed deer. Hemlock Lake offers fishing and swimming, and visitors can use a boat launch with its own parking located at the edge of the campground. There are no garbage services at this campground'; alert 'Forest-operated Developed Recreation Sites are No Longer Accepting Cash or Check'; 'Maximum length of stay anywhere on the Forest is 14 days.'; 'First-come, first-serve ... Single site: $10 per night / Additional vehicle fee: $5 per vehicle per night'; 'Holders of a Golden Age and Golden Access Passports and Senior and Access Passes are entitled to ... A 50 percent discount on the fee for a single camping unit'; North Umpqua Ranger Station 541-496-3532; Latitude 43.18842 / Longitude -122.6953; 'Little River Road / Forest Road 17 for 32 miles ... Hemlock Meadows Campground is located 0.5 mile around the east arm of the lake.'; 'Parking: Max vehicle length 35 feet. $5 for an extra vehicle.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10377538 (plain curl 2026-12-10): 'Vault Toilet / Boat Ramp / Each site has a picnic table and fire ring / Four tent/trailer sites'; 'For facility specific information, please call (541) 440-4930.'; notice 'Electric or water hook ups are not available. Drinking water is not available ... Trash facilities are not available ... There is no cell phone coverage ... Must pay via Scan & Pay onsite with the Recreation.gov app. Campground may not be accessible during the winter months.'; rule scanAndPay 'S&P Only'; recreation lists 'OHV Trail Access'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10377538 (plain curl 2026-12-10): sites 1-4 (plus an 'Extra Vehicle' placeholder), STANDARD NONELECTRIC, non-reservable, every site permitting RV and Trailer, no lengths; site 1 43.18973,-122.69623, 2 43.18930,-122.69590, 3 43.18868,-122.69615 (tag 'Lakefront'), 4 43.18847,-122.69640 (tag 'Lakefront')",
+  "https://www.recreation.gov/api/camps/campgrounds/10377538/rates (plain curl 2026-12-10): 2026 WalkInStandard $10, extra vehicle $5",
+  "https://www.fs.usda.gov/r06/umpqua/alerts (plain curl 2026-12-10): nothing names Hemlock Meadows or Little River Road",
+  "Esri World_Imagery exports (plain curl 2026-12-10), ~1.2 km frame and a ~400 x 310 m frame at ~0.45 m/px: a gravel clearing and road along the east arm, from the boat launch apron at the water's edge (west end) ~160 m east into the forest; sites 3 and 4 plot at the clearing's east end, ~100-150 m from open water, with a belt of conifers and then a wet meadow / marsh between them and the lake's east tip; sites 1-2 plot in forest to the north"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "none",
+    "fcfs": "always",
+    "max_stay_nights": 14
+   },
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/hemlock-meadows-campground ('First-come, first-serve'; 'Maximum length of stay anywhere on the Forest is 14 days.') + https://www.recreation.gov/api/camps/campgrounds/10377538 (sites non-reservable, S&P Only), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 10,
+    "nightly_high": 10,
+    "currency": "USD",
+    "extra_vehicle": {
+     "amount": 5,
+     "per": "night"
+    },
+    "note": "Cashless: pay on site with Scan & Pay in the Recreation.gov app (no cell service at the campground - download the app first)."
+   },
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/hemlock-meadows-campground ('Single site: $10 per night / Additional vehicle fee: $5'; alert 'No Longer Accepting Cash or Check') + rec.gov rates 10377538 ($10 / $5, 2026), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 4,
+    "max_rig_ft": 35
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377538 ('Four tent/trailer sites') + https://www.fs.usda.gov/r06/umpqua/recreation/hemlock-meadows-campground ('Max vehicle length 35 feet.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/hemlock-meadows-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377538 ('Electric or water hook ups are not available.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {
+    "interagency_senior_access": true
+   },
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/hemlock-meadows-campground ('Senior and Access Passes are entitled to ... A 50 percent discount on the fee for a single camping unit'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Umpqua NF (North Umpqua RD) four-site campground on the south edge of Yellowjacket Glade, a roadless area with elk, grouse and deer, half a mile around the east arm of Hemlock Lake (28-acre reservoir; fishing, swimming, non-motorized boats) from Hemlock Lake Campground, 32 miles up Little River Road (FS Road 27). A boat launch with its own parking sits at the edge of the campground. No trash service (pack it out); no cell service. May not be reachable in winter. --Claude",
+ "summary": "FS page + rec.gov 10377538 (S&P, 4 sites) + Esri: confirmed $10 (+$5 vehicle, cashless), first-come, 14 nights, 35-ft max, no hookups, vault toilet, no water (manual); added count 4 and interagency 50%; not waterfront confirmed (rec.gov 'Lakefront' tags on sites 3/4 are ~100-150 m back across trees and marsh); separate campground from 10951 - keep both.",
+ "flags": [
+  "DUPLICATE CHECK (brief item): not a duplicate of 10951 Hemlock Lake - see that result. Hemlock Meadows has its own FS page and rec.gov facility (10377538, sites 1-4), sits ~700 m east of Hemlock Lake's sites at the east arm (centroid ~43.1890,-122.6962) on its own road. Keep both.",
+  "WATERFRONT not waterfront CONFIRMED (no --AWH): rec.gov tags sites 3 and 4 'Lakefront', but their points (43.18868,-122.69615; 43.18847,-122.69640) fall at the east end of the gravel clearing ~100-150 m from open water, with a conifer belt and then the wet meadow/marsh at the arm's head between them and the lake (Esri 0.45 m/px). Only the boat-launch apron at the clearing's west end reaches the water, and that is the launch's own parking (day use), not a site. The rec.gov tag is loose (lessons p3-586). No full-pool figure found; the lake is full to the treeline in the imagery. A site photo showing a pad at the launch end would be a lake lead.",
+  "PAYMENT: the FS fee box still describes 'pay envelopes and fee tubes', but the page's own alert says forest sites no longer accept cash or check and rec.gov is 'S&P Only' - fees.note says cashless.",
+  "OHV: rec.gov lists 'OHV Trail Access'; OHV use is prohibited in the campground - general campground with an OHV side, kept.",
+  "PIN 43.18842,-122.69530 (= FS point) is ~100 m SE of the site centroid - no move. PHONE 541-440-4930 confirmed (rec.gov facility line); FS names the North Umpqua Ranger Station 541-496-3532. The stored note's 'Diamond Lake RD' is wrong - the FS page lists the North Umpqua Ranger District. WEBSITES confirmed."
+ ]
+}

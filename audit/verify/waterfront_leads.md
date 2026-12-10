@@ -2039,3 +2039,8 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10695 Gerber Reservoir (p3-955, not waterfront kept): Gerber South loop's south end ~25 m from the water over a rocky bank (loop NED 1479 m vs full pool ~1474 m) - lakefront/lakeview lead, no pads named.
 - 10739 Gold Lake (p3-955, not waterfront kept): FS 'some sites adjacent' to the lake, under canopy - lakeview/lakefront lead.
 - 10990 Frog Heaven (p3-955, not waterfront kept): RVs park on open grass 20-40 m from two ~0.3 ha ponds (45.2142,-118.6045), dispersed, no numbered sites - pond lead.
+- 10715 Grayback (p3-956, not waterfront kept): FS 'several [sites] are located along Sucker Creek', loops under canopy - creekside lead.
+- 10900 Happy Camp (p3-956, not waterfront kept): FS 'The stream flows through the middle of the campground' (Dairy Creek), no site numbers - creekside lead.
+- 10944 Green Canyon (p3-956, riverview -> not waterfront): Salmon River ~15-21 m wide under canopy - creekside lead.
+- 10878 Holbrook Reservoir (p3-956, lakeview kept): open pine 40-120 m from the high-water line, pads not located; stored pin in dense forest ~150 m S of the shore - re-pin when the sites can be found.
+- 10952 Hemlock Meadows (p3-956, not waterfront kept): rec.gov tags sites 3 and 4 'Lakefront' but they sit ~100-150 m from open water behind a tree belt and marsh.

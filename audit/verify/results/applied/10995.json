@@ -1,0 +1,66 @@
+{
+ "id": 10995,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/hidden-campground (plain curl 2026-12-10; last updated June 3, 2026): 'Current Conditions: Not maintained in the off-season.'; 'Hidden Campground is a small, rustic facility along the Wild and Scenic Imnaha River. The campground offers 10 tent/trailer sites with 3 of these being fully accessible. Drinking water is located at the Indian Crossing and Ollokot Campgrounds seasonally.'; 'Seasons of Use June - September'; 'Single Site: $10 per night'; 'A self-service fee station is available at the campground.'; Latitude 45.1132088 / Longitude -116.9787409; directions via Wallowa Loop Road / Forest Road 39 (Hells Canyon Scenic Byway) then 'Forest Road 3960 and go 7 miles to campground; Campground entrance is signed on left near the Imnaha River' (no road or rig warning); 'Vault toilet(s)'; 'Potable water is not available at this site.'; picnic tables 'At each campsite'. The page's only phone is the forest footer (541) 523-6391.",
+  "https://www.recreation.gov/api/camps/campgrounds/10364898 (plain curl 2026-12-10): 'Hidden Campground (OR)'; 'Hidden Campground has 10 campsites each with a picnic table, fire ring and parking. Three campsites are accessible'; 'Use season is generally June through September.'; rule scanAndPay 'S&P Only'; amenities Self Pay Station, Vault Toilets; mailing address 201 East 2nd Street, Joseph (the Wallowa Mountains Office)",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10364898 (plain curl 2026-12-10): 10 STANDARD NONELECTRIC sites, all non-reservable, no coordinates, lengths or equipment",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/offices (plain curl 2026-12-10): 'Wallowa Mountains Office / Address: 201 East Second Street Joseph, OR 97846 / Phone: (541) 426-5546'",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/alerts (plain curl 2026-12-10): 11 alerts, none naming Hidden, the Imnaha, FR 3960 or FR 39",
+  "https://api.openstreetmap.org/api/0.6/map?bbox=-116.9850,45.1100,-116.9730,45.1170 (OSM API, plain curl 2026-12-10): tourism=camp_site node 'Hidden Campground' at 45.1138,-116.9773; Imnaha River (waterway=river) along the campground; Upper Imnaha Road NF 3960 to the north",
+  "Esri World_Imagery exports (plain curl 2026-12-10), ~710 x 500 m and ~315 x 220 m frames (~0.35 m/px): the campground occupies the forested flat inside a bend of the Imnaha between FR 3960 and the river; the river channel is ~18-25 m wide on the east reach and ~14-21 m on the south reach (banks included); vehicles/tents in small clearings at ~45.1131,-116.9767 (two-three, ~20-30 m from the south and east banks, open gravel edge between) and ~45.1132,-116.9778 (~35-40 m from the bank through trees); the rest under conifer canopy"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "none",
+    "fcfs": "always"
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364898 (rule scanAndPay 'S&P Only'; all 10 sites non-reservable) + https://www.fs.usda.gov/r06/wallowa-whitman/recreation/hidden-campground ('A self-service fee station is available at the campground.'), read 2026-12-10 - a Scan & Pay-only rec.gov listing is first-come (lessons p3-614/p3-621)",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 10,
+    "nightly_high": 10,
+    "currency": "USD",
+    "note": "Pay on site at the self-service fee station or with Scan & Pay in the Recreation.gov app."
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/hidden-campground ('Single Site: $10 per night'; 'Single unit campsites = $10.00/night; A self-service fee station is available'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 10
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/hidden-campground ('10 tent/trailer sites with 3 of these being fully accessible') + rec.gov catalog 10364898 (10 sites), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/hidden-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "06-01",
+    "closes": "09-30"
+   },
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/hidden-campground ('Seasons of Use June - September'; 'Not maintained in the off-season.') + rec.gov ('Use season is generally June through September.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Wallowa-Whitman NF small rustic campground in the trees along the Wild and Scenic Imnaha River, 7 miles up FS Road 3960 off the Hells Canyon Scenic Byway (FS Road 39) southeast of Joseph. Not maintained in the off-season. Drinking water is at Indian Crossing and Ollokot campgrounds in season. No site lengths are published: call the Wallowa Mountains Office to confirm fit. --Claude",
+ "summary": "FS page + rec.gov 10364898 (S&P Only) + OSM/Esri: booking reservable/rec.gov -> first-come (Scan & Pay only, self-pay station); confirmed $10, 10 sites, vault toilet, no water (manual); season June-September; riverfront -> creekside recommended (Imnaha ~14-25 m wide at the camp; sites in clearings ~20-30 m from the bank); phone empty -> (541) 426-5546.",
+ "flags": [
+  "BOOKING: stored reservable true / platform recreation.gov (note prose) was wrong - rec.gov lists Hidden as 'S&P Only' with all 10 sites non-reservable, and the FS page has a self-service fee station: first-come. The stored note's 'Reservable on recreation.gov' is dropped. Keep the rec.gov link as the Scan & Pay listing.",
+  "WATERFRONT riverfront -> CREEKSIDE recommended (no --AWH): at the campground the Imnaha is ~18-25 m wide on the east reach and ~14-21 m on the south reach (Esri ~0.35 m/px, banks included) - under the ~30 m line, so by size it is creekside, not riverfront. Imagery shows vehicles in small clearings at ~45.1131,-116.9767, ~20-30 m from the south/east bank with an open gravel edge between (an easy walk down - the creekside test), and one more at ~45.1132,-116.9778 ~35-40 m back through trees. Site numbers can't be tied to those clearings (rec.gov has no site points or photos), so if the reviewer holds to the named-site rule the fallback is not waterfront. Replacement evidence: 'Esri 2026-12-10 0.35 m/px: Imnaha 14-25 m wide at the camp (creek-sized); vehicles in clearings at ~45.1131,-116.9767 ~20-30 m from the bank over an open gravel edge; rest under canopy; no rec.gov site points -> creekside (sites unnumbered)'.",
+  "PIN 45.11321,-116.97874 (= FS point) is in forest at the west end of the camp flat, ~100 m from the occupied clearings and ~120 m from the OSM node 45.1138,-116.9773 - under 250 m, no move.",
+  "PHONE empty -> (541) 426-5546 (Wallowa Mountains Office, Joseph - rec.gov's mailing address for the campground; FS offices page). apply.py does not write phones. WEBSITES confirmed. STATUS: no alert; 'Not maintained in the off-season' is seasonal."
+ ]
+}
