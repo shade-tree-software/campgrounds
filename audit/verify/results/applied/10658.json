@@ -1,0 +1,60 @@
+{
+ "id": 10658,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/island-campground (plain curl 2026-12-10; last updated September 21, 2026; no closure banner): 'Island Campground is a small campground with 5 sites, located along the South Fork of the Coquille River, and offer the cool of shade during the heat of summer.'; 'All sites are first come, first serve.'; 'This site is fully cashless. Visitors will need to pay on-site using the Scan and Pay feature of the Recreation.gov app.'; 'OHV/ATV use prohibited in the campground'; 'Maximum length of stay: 14 days'; 'The South Fork Coquille River is closed to all angling between the Forest boundary and Coquille River Falls.'; 'Single Site: $10 per night / Additional Vehicle Fee: $3 per vehicle per night'; 'Powers Ranger District ... Phone: (541) 439-6200'; Latitude 42.72201 / Longitude -124.04001; 'From Powers, OR, go south on Forest Road 3300 for 17 miles.'; 'Vault toilets are available.'; 'Potable water is not available at this site. Surface water should be treated.'; 'Garbage disposal from Memorial Day weekend through October.'",
+  "https://www.recreation.gov/api/search?q=Island&lat=42.722&lng=-124.04&radius=15 (plain curl 2026-12-10): facility 10393371 'Island Campground (Rogue River-Siskiyou)' at the FS point",
+  "https://www.recreation.gov/api/camps/campgrounds/10393371 (plain curl 2026-12-10): 'Small campground with 5 sites Vault toilets are available. Potable water is not available'; rule scanAndPay 'S&P Only'; 'please call (541) 439-6200'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10393371 (plain curl 2026-12-10): sites 1-5, STANDARD NONELECTRIC, non-reservable; no lengths or coordinates",
+  "Esri World_Imagery export (plain curl 2026-12-10), 360 x 360 m at 0.40 m/px: dense conifer; FR 3300 and a gravel clearing NE of the FS point, which sits on the river's north bank; the stored pin is ~205 m W of the FS point in unbroken forest on the point of land inside the river bend; the river is mostly in shadow; no campsites distinguishable"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": false,
+    "platform": "none",
+    "fcfs": "always",
+    "max_stay_nights": 14
+   },
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/island-campground ('All sites are first come, first serve.'; 'Maximum length of stay: 14 days') + rec.gov 10393371 ('S&P Only'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 10,
+    "nightly_high": 10,
+    "currency": "USD",
+    "extra_vehicle": {
+     "amount": 3,
+     "per": "night"
+    },
+    "note": "Cashless: pay on site with Scan & Pay in the Recreation.gov app (set it up before arriving)."
+   },
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/island-campground ('Single Site: $10 per night / Additional Vehicle Fee: $3 per vehicle per night'; 'This site is fully cashless'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 5
+   },
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/island-campground ('a small campground with 5 sites'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": false
+   },
+   "source": "https://www.fs.usda.gov/r06/rogue-siskiyou/recreation/island-campground ('Vault toilets are available.'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Rogue River-Siskiyou NF (Powers RD) small primitive five-site campground in a shady myrtlewood grove along the South Fork Coquille River, 17 miles south of Powers on Forest Road 3300; gravel drive-in access with a small parking area, best for smaller rigs - no site lengths are published, so call the Powers Ranger District to confirm fit. The Coquille River Falls Trail is nearby; the river is closed to angling from the forest boundary up to Coquille River Falls. Garbage service Memorial Day weekend through October only. --Claude",
+ "summary": "FS page + rec.gov 10393371 (S&P listing) + Esri: confirmed first-come (cashless Scan & Pay), $10 (+$3 vehicle), 5 sites, vault toilets, no potable water, 14 nights (manual); rec.gov listing exists - add link; not waterfront kept (sites can't be located); pin ~205 m W of the FS point.",
+ "flags": [
+  "WATERFRONT not waterfront KEPT (no --AWH): the FS says only 'located along the South Fork of the Coquille River'; Esri (0.40 m/px) shows unbroken conifer canopy with the river in shadow and no site or spur visible; rec.gov gives no site points. A creekside/riverfront value would need sites tied to the bank - none found.",
+  "PIN 42.7222,-124.0425 is ~205 m W of the FS/rec.gov point 42.72201,-124.04001 (which sits on the north bank by FR 3300 and a gravel clearing); neither can be checked against visible pads, so no move is proposed (under 250 m).",
+  "WEBSITE: add https://www.recreation.gov/camping/campgrounds/10393371 (Scan & Pay listing) beside the FS page. PHONE (541) 439-6200 confirmed. STATUS: no alert; open.",
+  "FIT: no agency length is published; the stored note's \"gravel drive-in access (any vehicle) ... best for smaller rigs\" is kept (minus \"any vehicle\", which no current page states) with a call line."
+ ]
+}

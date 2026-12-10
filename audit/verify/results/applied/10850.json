@@ -1,0 +1,49 @@
+{
+ "id": 10850,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/indian-crossing-campground (plain curl 2026-12-10; last updated August 20, 2026; no closure banner, no alert): 'Not maintained in the off-season.'; 'Located at the 'end of the road', this small campground allows visitors to explore the Hells Canyon National Recreation Area, Eagle Cap Wilderness and the Wild and Scenic Imnaha River from one location. Campsites are near the river with large pine and fir trees overhead. Popular activities include fishing, hiking, and horseback riding.'; 'Single Site: $15 per night'; 'The Indian Crossing Trailhead is located on the northside of the Imnaha River and has an overflow site south of the river. ... The Indian Crossing Campground is located across the bridge south of the Imnaha River. It has a fee of $15.00/night for single family tent or trailer sites ... and can be paid for at Recreation.gov'; Latitude 45.11138231 / Longitude -117.0148768; directions 'Forest Road 3960 and go 9 miles along Imnaha River to the end of the road ... Campground entrance is across the Imnaha River bridge.'; 'Vault toilet(s)'; 'Potable water is available at this site. Available at the trailhead during open season.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10364909 (plain curl 2026-12-10): 'this 10-unit campground ... The campsites are near the river with large pine and fir trees overhead ... Use season is generally June through September.'; rule scanAndPay 'S&P Only'; amenities Drinking Water (hand pump), Vault Toilets, River Access, Self Pay Station",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10364909 (plain curl 2026-12-10): 10 sites, all STANDARD NONELECTRIC and non-reservable; no lengths, equipment or coordinates",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/alerts (plain curl 2026-12-10): McCully Fire (Elkhorns/Baldy Creek), Anthony Fire, 14-day order 06-16-00-26-00, Snake River and wilderness orders - nothing names Indian Crossing, FR 3960 or the upper Imnaha",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/offices (plain curl 2026-12-10): 'Wallowa Mountains Office ... Phone: (541) 426-5546'",
+  "Esri World_Imagery export (plain curl 2026-12-10), 400 x 400 m at 0.44 m/px: the Imnaha's channel (water and gravel bars) is ~22-30 m wide at the bridge; the stored pin is in the trailhead clearing on the NORTH bank; the campground is south of the bridge and east along the south bank in open pine/fir, with vehicles parked ~10-20 m from the channel edge behind a broken line of bank trees",
+  "https://epqs.nationalmap.gov/v1/json?x=-117.01347&y=45.11166 (USGS EPQS 2026-12-10): 1378.2 m at the proposed campground point"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364909 (rule 'S&P Only'; all 10 sites non-reservable) + https://www.fs.usda.gov/r06/wallowa-whitman/alerts (14 DAY STAY LIMIT order 06-16-00-26-00), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 15, "nightly_high": 15, "currency": "USD", "note": "Pay on site with Scan & Pay in the Recreation.gov app. Parking at the trailhead for backcountry trips needs a Northwest Forest Pass ($5 a day, $30 a year)."},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/indian-crossing-campground ('Single Site: $15 per night'; 'Day Use: $5 per vehicle per day $30 per annual'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 10},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364909 ('this 10-unit campground'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/indian-crossing-campground ('Vault toilet(s)'; 'Potable water is available at this site. Available at the trailhead during open season.') + rec.gov 'Drinking Water (hand pump)', read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "06-01", "closes": "09-30", "note": "Approximate: 'Use season is generally June through September'; not maintained in the off-season."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10364909 ('Use season is generally June through September.') + FS page ('Not maintained in the off-season.'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Wallowa-Whitman NF campground at the end of Forest Road 3960, 9 miles of road up the Wild and Scenic Imnaha River from FR 39, under big pine and fir across the bridge on the south bank; a base for the Hells Canyon NRA and the Eagle Cap Wilderness (Indian Crossing Trailhead and its overflow area are beside it; wilderness permits self-issued at the trailhead). Popular for fishing, hiking and horseback riding. No site lengths are published: call the Wallowa Mountains Office to confirm fit. --Claude",
+ "summary": "FS page + rec.gov 10364909 (S&P only) + alerts/offices + Esri + EPQS: booking reservable -> first-come (S&P only); confirmed $15, 10 sites, vault toilets, hand-pump water, Jun-Sep (manual); WATERFRONT riverfront -> creekside recommended (channel ~22-30 m incl. bars); pin on the north-bank trailhead - re-pin ~155 m to the campground; phone empty -> (541) 426-5546; no closure.",
+ "flags": [
+  "WATERFRONT riverfront -> CREEKSIDE recommended (by size; no --AWH): at the campground the Imnaha's whole channel (water plus gravel bars) is ~22-30 m wide on Esri 0.44 m/px, the wetted channel narrower - under the ~30 m line, so on-water is creekside, not riverfront. The campground's pads lie along the south bank east of the bridge in open pine/fir, vehicles parked ~10-20 m from the channel edge behind a broken line of bank trees (FS: 'Campsites are near the river'; rec.gov amenity 'River Access') - an easy walk down. Sites are unnumbered on every agency page and rec.gov gives no site points, so no site number can be named; if the reviewer wants named sites, the fallback is riverview.",
+  "PIN 45.11224,-117.01526 sits in the Indian Crossing TRAILHEAD clearing on the north bank, across the river from the campground. Proposed: 45.11166,-117.01347 (south-bank camp area east of the bridge; NED/EPQS 1378.2 m; ~155 m from the stored pin). The FS point 45.11138,-117.01488 is at the south end of the bridge.",
+  "BOOKING: stored reservable true is wrong - rec.gov is 'S&P Only' with all 10 sites non-reservable (first-come, pay on site).",
+  "NOTE: the stored note's 'tent/RV/equestrian sections' has no source on either agency page (horseback riding is listed as an activity; the trailhead serves stock users) - dropped. No horse sites are named, so no horse-camp question.",
+  "PHONE empty -> (541) 426-5546 (Wallowa Mountains Office, FS offices page; the FS page names no office). WEBSITES confirmed. STATUS: open in season; no fire or road alert."
+ ]
+}

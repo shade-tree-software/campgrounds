@@ -1,0 +1,46 @@
+{
+ "id": 10849,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/hurricane-creek-campground (plain curl 2026-12-10; last updated August 20, 2026): banner 'Site Closed'; 'Current Conditions Not maintained in the off-season.'; 'Located along the Hurricane Creek riparian area, this Hurricane Creek Campground offers 3 tent/small trailer sites and 8 tent-only sites. Three of the campsites are now accessible for people with disabilities. The access road to this campground is rough and not recommended for low clearance RVs and trailers.'; 'Seasons of Use Typically June - September'; 'Single Site: $10 per night ... fee station available at the campground.'; Latitude 45.33571 / Longitude -117.296289; directions 'From Enterprise ... Hurricane Creek Road/ South River Street and go about 7.5 miles to campground; Entrance is signed on left side of road just after Forest boundary.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10363583 (plain curl 2026-12-10): 'Hurricane Creek campground provides 12 campsites ... The campsites include 4 tent or small trailer sites and 8 tent only sites. The access road to this campground is rough and is not recommended for low clearance RVs or trailers. Season of use is typically June through September.'; rule scanAndPay 'S&P Only'; amenities Non-Potable Water, Vault Toilets, Self Pay Station",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10363583 (plain curl 2026-12-10): sites 01-12, all STANDARD NONELECTRIC, every one non-reservable; no lengths, equipment or coordinates",
+  "https://www.fs.usda.gov/r06/wallowa-whitman/offices (plain curl 2026-12-10): 'Wallowa Mountains Office ... Joseph, OR 97846 Phone: (541) 426-5546'",
+  "Esri World_Imagery export (plain curl 2026-12-10), 360 x 360 m at 0.40 m/px on the pin: Hurricane Creek Road along the forest edge; the campground's spurs are hidden under continuous conifer canopy SE of the road; the creek's gravel bar shows ~100-150 m SE of the pin"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always", "url": null},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10363583 (rule 'S&P Only'; all 12 sites non-reservable) + FS page ('fee station available at the campground'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "note": "Pay on site at the fee station or with Scan & Pay in the Recreation.gov app."},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/hurricane-creek-campground ('Single Site: $10 per night'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 12, "max_rig_ft": null},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10363583 ('12 campsites ... 4 tent or small trailer sites and 8 tent only sites'); the stored 28-ft max rested only on a Campendium report and no agency page states a length - cleared, read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/hurricane-creek-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "06-01", "closes": "09-30", "note": "Approximate: 'Typically June - September'; not maintained in the off-season."},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/hurricane-creek-campground ('Seasons of Use Typically June - September'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Wallowa-Whitman NF campground in the Hurricane Creek riparian area, about 7.5 miles south of Enterprise on Hurricane Creek Road just inside the forest boundary; a jumping-off point for the Eagle Cap Wilderness. Only the 4 tent-or-small-trailer sites take an RV (the FS page says 3); the other 8 are tent-only. The Forest Service says the access road is rough and not recommended for low-clearance RVs and trailers: call the Wallowa Mountains Office to confirm before taking an RV. --Claude",
+ "summary": "FS page + rec.gov 10363583 (S&P only) + offices + Esri: DROP CANDIDATE on agency access wording ('rough and not recommended for low clearance RVs and trailers'); booking reservable/rec.gov -> first-come (S&P only, no reservable site); $10, 12 sites (4 small-trailer + 8 tent), vault toilet, no potable water confirmed; season Jun-Sep added; Campendium 28-ft max cleared; phone empty -> (541) 426-5546; not waterfront kept (canopy).",
+ "flags": [
+  "DROP CANDIDATE (access, agency wording): FS page 'The access road to this campground is rough and not recommended for low clearance RVs and trailers.' and rec.gov 'The access road to this campground is rough and is not recommended for low clearance RVs or trailers.' - a clearance warning on the only road in, which the batch rules treat like a high-clearance recommendation (AZ round: 'high-clearance' wording, even 'recommended', is a drop). The entry was kept at the sweep with the warning in its note, on Campendium reports of ~28-ft rigs; no --AWH text. Also FIT: only 4 of 12 sites are 'tent or small trailer' (FS: 3), no site length is published anywhere - the 'small trailer' wording singles this campground out. If kept, the proposed note carries the road warning and a call line.",
+  "BOOKING: stored reservable true / platform recreation.gov is wrong - rec.gov is 'S&P Only' with all 12 sites non-reservable (first-come, pay on site). Website's rec.gov link stays (Scan & Pay listing).",
+  "WATERFRONT not waterfront KEPT (no --AWH): the sites can't be seen under continuous canopy (Esri 0.40 m/px) and rec.gov gives no site points; the creek bar is ~100-150 m SE of the pin. Hurricane Creek is creek-sized; a creekside value would need sites tied to the bank (none found).",
+  "PHONE empty -> (541) 426-5546 (Wallowa Mountains Office, FS offices page). WEBSITES confirmed. PIN 45.33591,-117.29613 ~25 m from the FS point - no move. STATUS: 'Site Closed' banner is the off-season ('Not maintained in the off-season'), not a closure; no alert found."
+ ]
+}

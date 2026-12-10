@@ -1,0 +1,52 @@
+{
+ "id": 13660,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/umpqua/recreation/island-campground (plain curl 2026-12-10): banner 'Site Open'; 'This campground is operated by a concessionaire under permit from the Umpqua National Forest.'; 'Located right off of Highway 138 is the small seven-site Island Campground. Enjoy the shade on a summer day and the sounds of the North Umpqua River. ... There are no garbage services at this campground'; 'Reservations First-come, first-serve'; 'Check-in 1 p.m., Check-out 11 a.m.'; 'Maximum length of stay anywhere on the Forest is 14 days.'; 'North Umpqua Ranger Station ... Phone: 541-496-3532'; Latitude 43.339747 / Longitude -122.7217; 'Continue on OR-138 approximately 40 miles. Island Campground is on the right side of the road, shortly after the turnoff for Steamboat Creek Ball Field.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/10377543 (plain curl 2026-12-10): 'Vault toilet Seven tent/trailer sites Open year-round; first come, first serve Each site has a picnic table and fire ring Maximum trailer length: 24 feet'; 'For facility specific information, please call (541) 440-4930.'; rule scanAndPay 'S&P Only'; amenity River Access",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10377543 (plain curl 2026-12-10): sites 1-7 (plus an Extra Vehicle placeholder with Max Vehicle Length 24), STANDARD NONELECTRIC, non-reservable, RV/Trailer permitted; every site tagged Proximity to Water 'Riverfront'; points 1 43.33791,-122.72174 ... 7 43.33960,-122.72320",
+  "https://www.recreation.gov/api/camps/campgrounds/10377543/rates (plain curl 2026-12-10): 2026 WalkIn/Peak Standard $16 all year, extra vehicle $5",
+  "recreation.gov site photos (cdn.recreation.gov, January 2026, leaf-off) for sites 4, 6 and 7: each table sits on open forest floor with the wide North Umpqua immediately beyond, nothing but scattered trunks between",
+  "https://www.fs.usda.gov/r06/umpqua/alerts (plain curl 2026-12-10): nothing names Island Campground or OR-138 near Steamboat",
+  "Esri World_Imagery export (plain curl 2026-12-10), 300 x 300 m at 0.33 m/px with the rec.gov points: the sites string along the strip between OR-138 and the North Umpqua under riparian canopy; the river is ~50-65 m wide; sites 2-7 plot ~23-29 m and site 1 ~45 m from the water's edge"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377543 ('first come, first serve'; S&P Only) + FS page ('First-come, first-serve'; 'Maximum length of stay anywhere on the Forest is 14 days.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 16, "nightly_high": 16, "currency": "USD", "extra_vehicle": {"amount": 5, "per": "night"}, "note": "Pay on site with Scan & Pay in the Recreation.gov app."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377543/rates (Standard $16, extra vehicle $5, 2026), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 7, "max_rig_ft": 24},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377543 ('Seven tent/trailer sites'; 'Maximum trailer length: 24 feet'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/island-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": true},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377543 ('Open year-round'; rate seasons cover all of 2026), read 2026-12-10",
+   "method": "manual"
+  },
+  "status": {
+   "values": {"operating": "open"},
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/island-campground (banner 'Site Open'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Small Umpqua NF concession campground in shade on the strip between OR-138 and the North Umpqua River, about 40 miles east of Roseburg just past the Steamboat Creek turnoff; the sites sit at the river's edge. A 24-ft trailer limit means a 23-ft rig only just fits. No trash service: pack it out. Highway noise. --Claude",
+ "summary": "FS page + rec.gov 10377543 (facility, catalog, rates, site photos) + alerts + Esri: riverfront CONFIRMED (photos of sites 4, 6, 7 show the river right past the tables; points ~23-29 m from a ~50-65 m river); confirmed 7 sites, 24-ft trailer max, first-come (S&P), $16 (+$5 vehicle), vault toilet, no water, year-round, open (manual); phone empty -> 541-496-3532.",
+ "flags": [
+  "WATERFRONT riverfront CONFIRMED on a hard check (no --AWH): the North Umpqua is ~50-65 m wide here (river-sized). rec.gov tags all seven sites 'Riverfront'; plotted points put sites 2-7 ~23-29 m and site 1 ~45 m from the water's edge (Esri 0.33 m/px, under leafy canopy); rec.gov's own January 2026 site photos of sites 4, 6 and 7 show the table on open forest floor with the river immediately beyond and only scattered trunks between - an easy walk to the water. Named sites: 2-7 (all first-come, all RV/trailer).",
+  "FIT: rec.gov 'Maximum trailer length: 24 feet' (FS page no longer states it) - passes a 23-ft rig narrowly; kept in the note.",
+  "PHONE empty -> 541-496-3532 (North Umpqua Ranger Station, the office the FS page names); rec.gov lists (541) 440-4930 for facility questions. WEBSITES confirmed. PIN 43.338734,-122.723013 is on site 4 - no move. STATUS open (no Archie Creek or other fire alert)."
+ ]
+}

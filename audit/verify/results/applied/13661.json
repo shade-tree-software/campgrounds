@@ -1,0 +1,43 @@
+{
+ "id": 13661,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/malheur/recreation/idlewild-campground (plain curl 2026-12-10; last updated March 31, 2026): banner 'Site Temporarily Closed' (no reason or order given; no alert on the page); 'Constructed by the Civilian Conservation Corps in the 1930's, Idlewild Campground is an easily accessible campground located just off of US Highway 395. The campground is lightly used and only becomes busy during the fall hunting season. ... there is no trash service'; 'Drinking water is available only during warmer months; water will be shut off from early to mid-October until mid to late May or early June depending on temperatures.'; 'Check in: 2:00 p.m.; Check-out: 12:00 p.m.'; 'Restrictions: This campground can accomodate camp trailers 20 ft and under in length.'; 'Oregon State Sno-Park Permit is required from November 1st through April 30th.'; 'Single Site: $10 per night / Additional Vehicle Fee: $5 per vehicle per day'; pavilion reservable on Recreation.gov; 'Emigrant Creek Ranger District ... Phone: (541) 573-4300'; Latitude 43.799597 / Longitude -118.989938; 'Vault toilet(s)'; amenity box 'Potable water is not available at this site.'",
+  "https://web.archive.org/web/20260707032409/https://www.fs.usda.gov/r06/malheur/recreation/idlewild-campground (Wayback capture 2026-07-07, same 'last updated March 31, 2026'): banner 'Site Open' - the 'Temporarily Closed' banner went up after July 2026",
+  "https://www.fs.usda.gov/r06/malheur/alerts (plain curl 2026-12-10): Second Flat Fire FSR 41 closure (06-04-02-26-21, through 2026-12-31 - FSR 41 only, read the order at /alerts/second-flat-fire-closure), Bald Butte lookout, Egypt Fire FSR 41, 14-day order 06-04-00-26-02; nothing names Idlewild, US-395 or FR 2820",
+  "https://www.recreation.gov/api/camps/campgrounds/10372497 (plain curl 2026-12-10): 'For local information, please call (541) 573-4300'; rule scanAndPay 'S&P Only'; amenities Accessible Drinking Water, Water Spigot, Accessible Vault Toilets; group picnic shelter reservable",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10372497 (plain curl 2026-12-10): 26 sites 01-26, all STANDARD NONELECTRIC, all non-reservable; only site 04 lists RV/Trailer/Fifth Wheel equipment (no lengths), 02-03 tent/vehicle only, the rest blank",
+  "Esri World_Imagery export (plain curl 2026-12-10), 500 x 500 m at 0.56 m/px: the stored pin (= FS point) sits among the campground's spurs in open ponderosa SE of US-395; no water"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always", "max_stay_nights": 14},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10372497 (rule 'S&P Only'; all 26 sites non-reservable) + https://www.fs.usda.gov/r06/malheur/alerts (14 DAY STAY LIMIT, order 06-04-00-26-02), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "extra_vehicle": {"amount": 5, "per": "night"}, "note": "Pay on site with Scan & Pay in the Recreation.gov app. An Oregon Sno-Park permit is required November 1 - April 30."},
+   "source": "https://www.fs.usda.gov/r06/malheur/recreation/idlewild-campground ('Single Site: $10 per night / Additional Vehicle Fee: $5'; 'Oregon State Sno-Park Permit is required from November 1st through April 30th.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 26, "max_rig_ft": 20},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10372497 (26 sites) + https://www.fs.usda.gov/r06/malheur/recreation/idlewild-campground ('This campground can accomodate camp trailers 20 ft and under in length.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true, "note": "Drinking water in the warmer months only: shut off from early/mid-October until late May or early June. No trash service."},
+   "source": "https://www.fs.usda.gov/r06/malheur/recreation/idlewild-campground ('Vault toilet(s)'; 'Drinking water is available only during warmer months ...') + rec.gov 10372497 amenities (Water Spigot), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "CCC-built Malheur NF (Emigrant Creek RD) campground in ponderosa pine about a mile off US-395, 17 miles north of Burns - an easy overnight stop, lightly used except in fall hunting season. The Forest Service says the campground takes camp trailers 20 ft and under; camper reports put larger rigs in a few of the bigger sites (site 1 paved and roomy), but most sites are short and sloped: call the Emigrant Creek Ranger District to confirm fit. Pack out trash. Idlewild Loop Trail and a Sno-Park on site; reservable group pavilion. --Claude",
+ "summary": "FS page (+ July 2026 Wayback) + rec.gov 10372497 + alerts + Esri: DROP CANDIDATE on the FS 'camp trailers 20 ft and under' limit; confirmed first-come (S&P only), $10 (+$5 vehicle), vault toilets, seasonal water; count 24 -> 26 (rec.gov); max_rig_ft 20 added; 14-night order; FS banner now 'Site Temporarily Closed' (was 'Site Open' July 2026, no reason or order) - flagged, status not set; pin fine.",
+ "flags": [
+  "DROP CANDIDATE (fit, agency limit): FS Restrictions 'This campground can accomodate camp trailers 20 ft and under in length.' A posted trailer limit under 23 ft counts for the motorhome (p3-173 Chapman Reservoir; a 22-ft limit passes, 20 does not). The entry was kept at the sweep on Campendium reports of 23-36 ft rigs in 4-5 bigger sites (stored inclusion_evidence) - aggregator corroboration only; rec.gov gives no lengths (only site 04 lists RV/trailer equipment). No --AWH text. If the reviewer keeps it, the proposed note carries the limit and a call line ((541) 573-4300).",
+  "STATUS: the FS page now shows 'Site Temporarily Closed' with no reason, alert or order; the 2026-07-07 Wayback capture of the same page (same 'last updated' date) showed 'Site Open'. Probably the winter setting (water off mid-October to late May; Sno-Park Nov-Apr), so status was NOT set; stored season year_round (derived from note prose) left alone but unconfirmed - a reviewer may prefer a season May/June-October. Recheck in spring.",
+  "WATER: the FS amenity box says 'Potable water is not available at this site' while the same page says drinking water runs in the warmer months and rec.gov lists water spigots - written potable_water true with the seasonal note.",
+  "SITES: rec.gov lists 26 sites (stored 24 from note prose).",
+  "PIN 43.799597,-118.989938 is on the campground spurs - no move. PHONE (541) 573-4300 confirmed (Emigrant Creek RD). WEBSITES confirmed. WATERFRONT not waterfront confirmed (no water nearby)."
+ ]
+}

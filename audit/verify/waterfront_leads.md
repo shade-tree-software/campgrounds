@@ -2044,3 +2044,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10944 Green Canyon (p3-956, riverview -> not waterfront): Salmon River ~15-21 m wide under canopy - creekside lead.
 - 10878 Holbrook Reservoir (p3-956, lakeview kept): open pine 40-120 m from the high-water line, pads not located; stored pin in dense forest ~150 m S of the shore - re-pin when the sites can be found.
 - 10952 Hemlock Meadows (p3-956, not waterfront kept): rec.gov tags sites 3 and 4 'Lakefront' but they sit ~100-150 m from open water behind a tree belt and marsh.
+- 10761 Humbug (p3-957, riverview -> not waterfront): sites 15 and 17-19 nearest the Breitenbush (~20-25 m wide) - creekside lead if a site photo ever shows the water.
+- 10776 Irondyke (p3-957, riverfront -> not waterfront): Lostine 6-10 m wide, sites not locatable - creekside lead.
+- 10658 Island, Powers (p3-957, not waterfront kept): South Fork Coquille under canopy, sites not locatable.
