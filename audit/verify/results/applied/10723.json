@@ -1,0 +1,52 @@
+{
+ "id": 10723,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/mthood/recreation/pine-point-campground-timothy-lake (plain curl 2026-12-10; last updated September 28, 2026): 'Pine Point Campground is located on the southwest side of Timothy Lake ... There is a large parking area on the lakeshore for boaters ... A reservable group campground with two camping loops each accommodating 36 people is across the road from the day use area.'; 'All sites at Pine Point Campground are reservable. If reservable sites are open, they are first come, first served for one night.'; 'This site is operated by Portland General Electric in partnership with the US Forest Service.'; 'Open Friday of Memorial Day weekend through September 27 at 12 p.m.'; fees 'Single Site: $28 per night / Double Site: $56 per night / Group Site: $168 per night / Additional Vehicle Fee: $10 per vehicle per night / Holiday Weekend Fee: $2 per night / Premium (lakeside) Site: $2 per night / Day Use: $10 per vehicle per day'; Contact 'PGE Parks & Campgrounds 503-464-8515'; Zigzag Ranger District 503-622-3191; elevation 3,227 ft; 'Vault toilet(s)'; 'Potable water is available at this site.'",
+  "https://www.recreation.gov/api/camps/campgrounds/232865 (plain curl 2026-12-10): 'Pine Point Campground (Timothy Lake, OR)'; 'The campground is nestled in a mixed conifer forest, with many sites with views of the water's edge.'; staffed 05/17/2027-09/26/2027 '(503) 834-2215', otherwise '(503) 464-8515'; notices: 'Pine Point campground accommodates larger groups and is next to a day use area. Sound travels easily'; 'Generator use is permitted from 8:00 AM to 8:00 PM ... refrain from using open-frame, construction-style generators'; 'There is a $10 fee per day for each extra vehicle. One vehicle is included with single campsite, two with a double site.'; 'Standard Sites = 6 persons. Double Site = 12 persons.'; 'Please fill your water tanks before arriving. We do not have fill stations. Filling at campsite water standpipes is prohibited.'; rules maxConsecutiveStay 9, minWeekendStay 0",
+  "https://www.recreation.gov/api/camps/campgrounds/232865/campsites + /api/search/campsites?fq=asset_id%3A232865 (plain curl 2026-12-10): family sites 001-025 (13 single, 12 'Double Site'), all STANDARD/GROUP STANDARD NONELECTRIC, drive-in gravel back-ins; 001 and 003 not reservable; every site 'Driveway Length 40' (uniform) with per-site 'site_length' 24-60 ft where given; East and West Loop Group Camps (6 sites / 36 people each, driveway 50)",
+  "https://www.recreation.gov/api/camps/campgrounds/232865/rates (plain curl 2026-12-10): STANDARD NONELECTRIC $28, Premium Non-Electric $30, DOUBLE $56, Premium Double $58, group $168; Peak 2026-05-22..09-26, 2027-05-28..09-25",
+  "Esri World_Imagery exports (plain curl 2026-12-10) at 0.44 and 0.22 m/px with the rec.gov site points: Timothy Lake lies E of the loops; the shoreline trail runs along the bank behind a continuous fringe of conifers; nearest sites 019 (45.11292,-121.79906) ~37 m, 020 ~40 m, 022 ~40 m, 018 ~46 m, 015/013 ~53-55 m from the water edge, all with the tree fringe and trail between; the day-use/boat parking is NW of the loops",
+  "USGS EPQS (NED) 2026-12-10: site 019 = 987.8 m; lake surface 45.1130,-121.7975 = 984.7 m (3,231 ft; FS gives the campground 3,227 ft) - gentle bank, height not a factor"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 9},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232865 (rules maxConsecutiveStay 9) + catalog (001/003 first-come) + FS page ('If reservable sites are open, they are first come, first served for one night.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 28, "nightly_high": 28, "currency": "USD", "surcharges": {"premium_site": 2, "holiday": 2}, "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "extra_person": {"max_people": 6}, "note": "Double sites $56 ($58 premium; two vehicles, 12 people); group loops $168. Premium sites are the lakeside ones."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232865/rates ($28/$30/$56/$58/$168, 2026-2028 seasons) + FS fee block ('Holiday Weekend Fee: $2 per night / Premium (lakeside) Site: $2 per night'; 'Additional Vehicle Fee: $10') + rec.gov notices, read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 25, "max_rig_ft": null},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/232865/campsites (family sites 001-025 plus two group loops; 'Driveway Length 40' identical on every site = placeholder, site_length 24-60 ft; the stored 32 ft came from note prose with no current source), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232865 (all NONELECTRIC) + notice ('Filling at campsite water standpipes is prohibited.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.fs.usda.gov/r06/mthood/recreation/pine-point-campground-timothy-lake ('Vault toilet(s)'; 'Potable water is available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-28", "closes": "09-27", "note": "Friday of Memorial Day weekend through late September (FS: September 27 at noon in 2026; recreation.gov's 2027 season runs May 28 - September 25)."},
+   "source": "https://www.fs.usda.gov/r06/mthood/recreation/pine-point-campground-timothy-lake ('Open Friday of Memorial Day weekend through September 27 at 12 p.m.') + rec.gov rates (Peak 2027-05-28..09-25), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Mt. Hood NF (Zigzag RD) campground on the southwest shore of Timothy Lake, run by Portland General Electric with the Forest Service. Family sites (about half of them doubles) sit in mixed conifer above the shore; the lakeside sites look at the water through a fringe of trees along the shoreline trail. Two reservable group loops sit across the road beside the day-use area and boaters' lakeshore parking, so expect noise on busy weekends. Fill water tanks before arriving (no fill station; filling at the site standpipes is prohibited). Generators 8 am-8 pm only, no open-frame generators. --Claude",
+ "summary": "FS page + rec.gov 232865 (record, sites, rates) + Esri + NED: 25 family sites (12 doubles) + 2 group loops, reservable with 001/003 first-come, 9-night max, $28 (+$2 lakeside premium, +$2 holiday, +$10 vehicle), no hookups, vault toilets, drinking water, season Memorial Day Friday-late Sept - written; stored 32-ft max cleared (no source; rec.gov 40 ft on every site is a placeholder); lakeview confirmed (shore sites 019/020/022/018 ~37-46 m behind a tree fringe and the shoreline trail).",
+ "flags": [
+  "WATERFRONT lakeview CONFIRMED (no --AWH): on Esri 0.22 m/px the nearest sites 019 (45.11292,-121.79906) ~37 m, 020/022 ~40 m, 018 ~46 m and 015/013 ~53-55 m lie behind a continuous fringe of conifers with the shoreline trail between them and Timothy Lake (PGE storage reservoir held near full in summer; NED lake surface 984.7 m, site 019 987.8 m, so a gentle bank). Not open ground to the water -> no lakefront. The FS 'Premium (lakeside) Site' class and rec.gov's 'many sites with views of the water's edge' support the view. The stored evidence's 'day-use beach/swim complex ... between sites and water' is wrong (the day-use/boat parking is NW of the loops). Replacement evidence: 'rec.gov 232865 points + Esri 0.22 m/px (2026-12-10): shore sites 019/020/022/018 ~37-46 m from Timothy Lake behind a continuous tree fringe and the shoreline trail; FS premium lakeside sites, rec.gov views of the water -> lakeview.'",
+  "OPERATOR: FS 'This site is operated by Portland General Electric in partnership with the US Forest Service.' FS land, rec.gov booking - ownership federal stays (Perry South precedent). The FS page now files it under the ZIGZAG Ranger District; the stored note's 'Clackamas River RD' is corrected in the proposed note.",
+  "PHONE empty -> 503-464-8515 (PGE Parks & Campgrounds, the FS contact line and rec.gov facility phone); in season the campground office is (503) 834-2215 (rec.gov, staffed 05/17-09/26/2027); Zigzag RD 503-622-3191. Reviewer's choice. WEBSITE both links confirmed (FS page and rec.gov 232865 are this campground).",
+  "PIN 45.11300,-121.80170 ~160 m W of the family-site centroid ~45.1128,-121.7997 (between the loops and the road) - inside the campground area, no move proposed."
+ ]
+}

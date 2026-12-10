@@ -1,0 +1,15 @@
+# p3-965 working notes
+- 10680 Pine Mountain: DONE. FS no road wording, spur 40, fee block empty, no rec.gov. phone -> 541-383-5300. count cleared.
+- 10723 Pine Point: FS Zigzag RD, PGE operated, $28 single/$56 dbl/$168 group, premium lakeside +$2 ($30/$58), 25 sites (12 double) + 2 group loops; driveway 40 uniform; imagery: shore sites 019-022, 018 35-47 m behind tree fringe + shoreline trail -> lakeview confirm. NED site019 987.8 m, lake 984.7 m.
+- 10723 DONE
+- 10750 DONE riverfront confirmed, fees 34/36 recgov vs FS 30/32
+- 10754 DONE lakefront confirmed
+- 13613 DONE
+- 10788 DONE creekside->not waterfront (unnamed sites), potable false
+- 10755 DONE lakeview->not waterfront
+- 10784 DONE pin move 45.0764,-122.0458 NED 427.0
+- 10791 DONE DROP 16 ft
+- 10698 DONE keep w call line
+- 10869 DONE DROP candidate closure since <=May 2024; lakeview confirmed
+- apply.py dry run: 11 ready, no !!
+- slip: one Bash call chained cat;echo;curl (CDX for Rainbow) - result unused

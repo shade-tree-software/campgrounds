@@ -1,0 +1,44 @@
+{
+ "id": 10791,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/mthood/recreation/ripplebrook-campground (plain curl 2026-12-10; last updated September 1, 2026): 'Ripplebrook Campground sits along the Oak Grove Fork Clackamas River. ... The small campground is geared more toward tent camping, but tent trailers and small RVs are welcome. Following the 2020 Riverside Fire, some sites don't have much shade yet'; 'This campground is first come, first served and does not take reservations.'; 'Seasons of Use 5/23/2026 - 9/30/2026'; 'Vehicles must not surpass the maximum length of 16 feet.'; 'Single Site: $19 per night / Additional Vehicle Fee: $8 per vehicle per night / Day Use: $5 per vehicle per day'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; Clackamas River RD 971-333-4100; FS point 45.0801,-122.042531",
+  "https://www.fs.usda.gov/r06/mthood/fire/management/upper-clackamas-corridor-campground-redesign (plain curl 2026-12-10): 'Riverside, Rainbow, Ripplebrook, Armstrong, and Riverford Campgrounds have been repaired and reopened and are being operated by a concessionaire.' - Ripplebrook is not one of the seven redesign campgrounds",
+  "https://www.recreation.gov/api/camps/campgrounds/232844 + /api/search/campsites?fq=asset_id%3A232844 (plain curl 2026-12-10): pre-fire 'RIPPLEBROOK' listing: 'The small facility is geared more toward tent camping, however, tent trailers and RVs under 19 feet are welcome.'; 13 sites - 9 TENT ONLY, 4 STANDARD (003, 006, 010, 012) with a 24-ft max; rules dated 2018-2023; not the booking channel (FS: no reservations)",
+  "Esri World_Imagery export (plain curl 2026-12-10, 0.58 m/px) with the rec.gov points: sites 001-014 strung along the Oak Grove Fork NE of the Rd 46 bridge; stored pin at the W end by the bridge, ~200 m W of the site centroid ~45.0804,-122.0402"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always"},
+   "source": "https://www.fs.usda.gov/r06/mthood/recreation/ripplebrook-campground ('This campground is first come, first served and does not take reservations.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 19, "nightly_high": 19, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 8, "per": "night"}},
+   "source": "https://www.fs.usda.gov/r06/mthood/recreation/ripplebrook-campground ('Single Site: $19 per night / Additional Vehicle Fee: $8 per vehicle per night'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"max_rig_ft": 16},
+   "source": "https://www.fs.usda.gov/r06/mthood/recreation/ripplebrook-campground ('Vehicles must not surpass the maximum length of 16 feet.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/mthood/recreation/ripplebrook-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-23", "closes": "09-30"},
+   "source": "https://www.fs.usda.gov/r06/mthood/recreation/ripplebrook-campground ('Seasons of Use 5/23/2026 - 9/30/2026'), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Mt. Hood NF (Clackamas River RD) campground along the Oak Grove Fork of the Clackamas near the Ripplebrook junction, run by a concessionaire; repaired and reopened after the 2020 Riverside Fire, with little shade at some sites. Geared to tents; the Forest Service caps vehicles at 16 ft. --Claude",
+ "summary": "FS page + FS redesign page + old rec.gov listing + Esri: open, first-come, season May 23-Sept 30, $19 (+$8 vehicle), vault toilets, no water - written; FS 'maximum length of 16 feet' (rec.gov 'RVs under 19 feet') -> DROP CANDIDATE (vehicle limit under 21 ft); not in the Upper Clackamas redesign.",
+ "flags": [
+  "DROP CANDIDATE (agency vehicle limit under 21 ft): FS 'Vehicles must not surpass the maximum length of 16 feet.' and 'The small campground is geared more toward tent camping, but tent trailers and small RVs are welcome.'; the old rec.gov listing 232844 says 'tent trailers and RVs under 19 feet are welcome' (its 4 STANDARD sites show 24 ft, but the description and the current FS limit both exclude a 23-ft motorhome). No longer stated length admits a 23-ft rig.",
+  "STATUS (batch question): open - the redesign page lists Ripplebrook among campgrounds that 'have been repaired and reopened and are being operated by a concessionaire'; it is not one of the seven Upper Clackamas redesign campgrounds. 2026 season 5/23-9/30, first-come only.",
+  "WEBSITE: do not add the pre-fire rec.gov listing 232844 (FS: no reservations). FS link confirmed. PHONE 971-333-4100 confirmed. PIN 45.08003,-122.04282 = FS point, ~200 m W of the site centroid 45.0804,-122.0402 - under 250 m, no move (moot if dropped). WATERFRONT not waterfront left (rec.gov tags most sites 'Riverfront' on the Oak Grove Fork, a creek-sized channel - moot if dropped)."
+ ]
+}

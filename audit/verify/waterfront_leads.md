@@ -2066,3 +2066,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10997 Packard Creek (p3-964, lakefront -> lakeview): FS 'Some sites have individual boat docks' - lakefront lead if the dock sites can be named.
 - 10693 Paradise / 10923 Parish Cabin (p3-964): site maps would settle riverfront/creekside leads.
 - 10659 Oak Flat (p3-964, riverfront kept on unnumbered open-flat camping 25-40 m from the ~100 m Illinois): goes to riverview if named sites are required.
+- 10788 Puma (p3-965, creekside -> not): Fall Creek ~20-30 m from the loop over burned ground - creekside back if a site map names the sites.
+- 10784 Rainbow (p3-965, not waterfront kept): sites 012/015/016 ~25-45 m from the Oak Grove Fork/Clackamas under trees - lead.
+- 10750 Pioneer Ford (p3-965, riverfront confirmed): Metolius ~30-35 m - on the creekside line.

@@ -1,0 +1,91 @@
+{
+ "id": 10750,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/deschutes/recreation/pioneer-ford-campground (plain curl 2026-12-10; last updated September 28, 2026): 'Pioneer Ford Campground is located next to the Metolius River'; 'Tentative Opening: May 1, 2026 - September 27, 2026'; 'This campground will be closing at noon on September 27, 2026'; 'Maximum site spur length is 40 feet.'; 'Single Campsite Rate: $30/night / Premium Campsite Rate: $32/night / One vehicle included with reservation - Each Additional Vehicle: $10.00'; water system on in May, off by September 30; 'Vault toilet(s)'; 'Potable water is available at this site.'; Sisters Ranger District (541) 549-7700; FS point 44.55006,-121.62176",
+  "https://www.recreation.gov/api/camps/campgrounds/251566 (plain curl 2026-12-10): 'With 20 campsites Pioneer Ford Campground is well-suited to trailers, tents or RVs with its mix of back-in and pull-through sites. Many sites are right along the Metolius River and site 8 also has an adjacent picnic shelter. This facility has vault toilets as well as drinking water available.'; 'most of the sites are mostly private, shaded amongst a mixture of pine and cedar trees'; 'One RV with tow vehicle per single site ... Extra vehicle will be charged a per night fee and collected at the campground.'; rules maxConsecutiveStay 14, maxStay 28 nights each year, minWeekendStay 0; facility phone 541-323-1746",
+  "https://www.recreation.gov/api/camps/campgrounds/251566/campsites + /api/search/campsites?fq=asset_id%3A251566 (plain curl 2026-12-10): 001-020 = 17 STANDARD NONELECTRIC (RV/trailer 26-40 ft; 005, 015, 020 first-come, the rest reservable), tent-only 008/009, host 019; 8 pull-throughs (001, 002, 004, 011, 012, 014, 016 + host); 'Riverfront' proximity tag on RV sites 001, 002, 004, 006, 011, 012, 014, 016, 017 and tent 008/009",
+  "https://www.recreation.gov/api/camps/campgrounds/251566/rates (plain curl 2026-12-10): STANDARD NONELECTRIC $34, PREMIUM SITE $36 in every season 2025-2028; 'First-come, First-served Season' 2026-05-01..05-21 / 2027-04-30..05-20, Peak 2026-05-22..09-26 / 2027-05-21..09-25",
+  "https://www.recreation.gov/api/media/public/asset/251566 (5 facility photos, 2026-12-10): river photos show a clear ~30 m channel with grassy open banks below open ponderosa; no site in frame",
+  "Esri World_Imagery exports (plain curl 2026-12-10) at 0.29 and 0.22 m/px with the rec.gov points: the Metolius runs along the W edge of the loop, open channel ~30-35 m wide at sites 009-014; RV sites 012 (44.55193,-121.62326) ~17 m, 011 (44.55223,-121.62323) ~20-23 m, 014 (44.55161,-121.62304) ~23 m, 006 (44.55285,-121.62282) ~25-30 m from the water, under pine crowns with no road between; stored pin ~215 m E of the site centroid ~44.5522,-121.6228"
+ ],
+ "groups": {
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "recreation.gov",
+    "fcfs": "some_sites",
+    "max_stay_nights": 14,
+    "season": {
+     "opens": "05-21",
+     "closes": "09-25"
+    },
+    "note": "All sites are first-come from opening to about May 20; sites 005, 015 and 020 are first-come all season. 28 nights a year at most."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251566 (maxConsecutiveStay 14; maxStay 28 'Each Year') + rates ('First-come, First-served Season' 2027-04-30..05-20, Peak 2027-05-21..09-25) + catalog (005/015/020 not reservable), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {
+    "nightly_low": 34,
+    "nightly_high": 34,
+    "currency": "USD",
+    "surcharges": {
+     "premium_site": 2
+    },
+    "extra_vehicle": {
+     "included": 1,
+     "amount": 10,
+     "per": "night"
+    },
+    "note": "The Forest Service page still posts $30 single / $32 premium; recreation.gov charges $34 / $36."
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251566/rates (STANDARD NONELECTRIC $34, PREMIUM SITE $36, 2025-2028) + FS page ('Single Campsite Rate: $30/night / Premium Campsite Rate: $32/night ... Each Additional Vehicle: $10.00'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 19,
+    "max_rig_ft": 40,
+    "pull_through": true
+   },
+   "source": "https://www.recreation.gov/api/camps/campgrounds/251566/campsites (19 public sites besides host 019: 17 RV/trailer 26-40 ft + 2 tent-only; 7 public pull-throughs) + FS ('Maximum site spur length is 40 feet.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A251566 (all NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "vault_toilets": true,
+    "potable_water": true
+   },
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/pioneer-ford-campground ('Vault toilet(s)'; 'Potable water is available at this site.') + rec.gov ('vault toilets as well as drinking water'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "09-27",
+    "note": "2026 dates (FS 'Tentative Opening'); recreation.gov's 2027 season runs April 30 - September 25. Drinking water runs May to no later than September 30."
+   },
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/pioneer-ford-campground ('Tentative Opening: May 1, 2026 - September 27, 2026') + rec.gov rates (2027-04-30..09-25), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Deschutes NF (Sisters RD) campground on the east bank of the Metolius River ~23 mi north of Sisters, in pine and cedar shade; the riverside sites sit a few steps from a clear, fast ~30 m channel, and site 8 has a stone picnic shelter. --Claude",
+ "summary": "FS page + rec.gov 251566 (record, sites, rates, photos) + Esri: 19 public sites (17 RV 26-40 ft incl. 7 pull-throughs, 2 tent-only) + host, reservable in peak with 3 first-come sites and an all-first-come opening month, 14-night stay / 28 a year, $34 (+$2 premium, +$10 vehicle) per rec.gov vs FS $30/$32, no hookups, vault toilets, drinking water, season May 1-Sept 27 (2027: Apr 30-Sept 25) - written; riverfront confirmed (RV sites 012/011/014/006 ~17-30 m from a ~30-35 m channel, rec.gov Riverfront tags on 9 RV sites).",
+ "flags": [
+  "WATERFRONT riverfront CONFIRMED (no --AWH): the Metolius along the W edge of the loop measures ~30-35 m of open channel on Esri 0.22 m/px (at the riverfront/creekside line, like Lower Bridge 10747 just downstream, confirmed at 30-35 m). rec.gov tags RV sites 001, 002, 004, 006, 011, 012, 014, 016, 017 'Riverfront' (all nightly; 005/015/020 are the first-come non-riverfront ones); plotted, 012 (44.55193,-121.62326) is ~17 m, 011 (44.55223,-121.62323) ~20-23 m, 014 (44.55161,-121.62304) ~23 m and 006 (44.55285,-121.62282) ~25-30 m from the water with no road between. Pine crowns hide the ground, but rec.gov's own photos show open grassy banks under open ponderosa. Replacement evidence: 'rec.gov 251566 points + Esri 0.22 m/px (2026-12-10): Metolius ~30-35 m wide along the W edge; Riverfront-tagged RV sites 012/011/014/006 ~17-30 m from the water, no road between; rec.gov photos show open grassy banks -> riverfront.' If the reviewer reads ~30 m as creek-sized, creekside is the alternative; the campground is on the EAST bank.",
+  "FEES conflict: FS page '$30/night' single, '$32/night' premium; rec.gov rate table $34 / $36 for every season 2025-2028 (rule hasTaxes - the rec.gov figure may include tax). rec.gov written per the batch rule; stored $30-32 replaced.",
+  "PIN: stored 44.5522,-121.6201 is ~215 m E of the site centroid ~44.5522,-121.6228 (in forest east of the loop); under 250 m, optional move to 44.5522,-121.6228. FS point 44.55006,-121.62176 is at the south end by the entrance.",
+  "PHONE 541-549-7700 (Sisters RD, FS page) confirmed; rec.gov facility phone 541-323-1746 (concessionaire line). WEBSITE both links confirmed. The stored '20 sites' counted the host site; rec.gov sells 19."
+ ]
+}

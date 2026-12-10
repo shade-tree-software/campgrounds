@@ -1,0 +1,51 @@
+{
+ "id": 10754,
+ "checked": "2026-12-10",
+ "sources": [
+  "https://www.fs.usda.gov/r06/deschutes/recreation/point-campground (plain curl 2026-12-10; last updated September 28, 2026): 'Located next to Elk Lake, this campground provides access to fishing, hiking, and horseback riding.'; 'There is a boat launch area within this campground.'; 'Tentative Opening: May 29, 2026 - September 27, 2026'; 'Maximum site spur length is 40 feet.'; 'Single Campsite Rate: $23/night / One vehicle included with reservation - Each Additional Vehicle: $10.00'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; Bend-Fort Rock Ranger District (541) 383-5300; FS point 43.96658889,-121.8082583",
+  "https://www.recreation.gov/api/camps/campgrounds/267560 (plain curl 2026-12-10): 'POINT CAMPGROUND - DESCHUTES'; 'Point Campground can accommodate RV, trailer or tent-campers, however, electric hookups are not available ... vault toilets ... a boat ramp to provide access to Elk Lake.'; 'One RV with tow vehicle per single site ... Two RV'S with tow vehicle per double site ... Extra vehicle will be charged a per night fee'; rules maxConsecutiveStay 14, maxStay 28 each year, minWeekendStay 0; concessionaire phone 541-323-1746",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A267560 (plain curl 2026-12-10): 9 STANDARD NONELECTRIC sites 001-009 (RV/trailer 24-40 ft; 007 'Multi' = double, 36 ft); 001 first-come, 002-009 reservable",
+  "https://www.recreation.gov/api/camps/campgrounds/267560/rates (plain curl 2026-12-10): STANDARD NONELECTRIC $26, DOUBLE $52 (2025-2028); Peak 2026-05-29..09-26, 2027-05-28..09-25",
+  "Esri World_Imagery export (plain curl 2026-12-10) at 0.24 m/px with the rec.gov points: small loop on a sandy point on the W shore of Elk Lake; sites 006 (43.96657,-121.80790) ~30 m, 007 (43.96630,-121.80792) ~35 m, 004 (43.96661,-121.80802) and 003 (43.96672,-121.80809) ~40 m from the water across an open sand apron with scattered small pines and no road between; 008/009 sit by the boat-launch sand flat at the S end"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14, "note": "Site 001 is first-come; 28 nights a year at most."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267560 (maxConsecutiveStay 14; maxStay 28 'Each Year') + catalog (001 not reservable), read 2026-12-10",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 26, "nightly_high": 26, "currency": "USD", "extra_vehicle": {"included": 1, "amount": 10, "per": "night"}, "note": "Double site 007 $52. The Forest Service page still posts $23."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267560/rates (STANDARD NONELECTRIC $26, DOUBLE $52) + FS ('Single Campsite Rate: $23/night ... Each Additional Vehicle: $10.00'), read 2026-12-10",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 9, "max_rig_ft": 40},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A267560 (9 sites, RV 24-40 ft) + FS ('Maximum site spur length is 40 feet.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/267560 ('electric hookups are not available') + catalog (all NONELECTRIC), read 2026-12-10",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/point-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-10",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-29", "closes": "09-27", "note": "2026 dates (FS 'Tentative Opening'); recreation.gov's 2027 season runs May 28 - September 25."},
+   "source": "https://www.fs.usda.gov/r06/deschutes/recreation/point-campground ('Tentative Opening: May 29, 2026 - September 27, 2026') + rec.gov rates (Peak 2027-05-28..09-25), read 2026-12-10",
+   "method": "manual"
+  }
+ },
+ "note": "Deschutes NF (Bend-Fort Rock RD) campground on a small sandy point on the west shore of Elk Lake off the Cascade Lakes Hwy, ~34 mi SW of Bend, with its own boat launch; no drinking water. --Claude",
+ "summary": "FS page + rec.gov 267560 (record, catalog, rates) + Esri: 9 sites (RV 24-40 ft, 007 double), reservable with 001 first-come, 14-night stay / 28 a year, $26 per rec.gov (FS still $23), +$10 vehicle, no hookups, vault toilets, NO drinking water, season late May-late Sept - written; lakefront confirmed (006/007/004/003 ~30-40 m over open sand).",
+ "flags": [
+  "WATERFRONT lakefront CONFIRMED (no --AWH): Elk Lake is a natural lake. On Esri 0.24 m/px, nightly RV sites 006 (43.96657,-121.80790) ~30 m, 007 (43.96630,-121.80792, double) ~35 m, 004 (43.96661,-121.80802) and 003 (43.96672,-121.80809) ~40 m lie above an open sand apron with only scattered small pines and no road between them and the water; the boat-launch sand flat is south, by 008/009, not between. Kayak test passes (easy walk onto the sand). Stored evidence stands; replacement with site numbers: 'rec.gov 267560 points + Esri 0.24 m/px (2026-12-10): sites 006/007/004/003 ~30-40 m from Elk Lake over an open sand apron, no road between -> lakefront.'",
+  "FEES conflict: FS page '$23/night'; rec.gov rate table $26 (double $52) for 2025-2028. rec.gov written; stored $23 replaced.",
+  "FACILITIES: no drinking water (FS 'Potable water is not available at this site.') - written as potable_water false.",
+  "PHONE empty -> 541-383-5300 (Bend-Fort Rock RD, FS page); concessionaire line 541-323-1746 (rec.gov). WEBSITE both links confirmed. PIN 43.96659,-121.80826 is inside the loop (FS point) - no move."
+ ]
+}
