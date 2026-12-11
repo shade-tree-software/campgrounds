@@ -17,6 +17,7 @@ import androidx.car.app.Session
 import androidx.car.app.constraints.ConstraintManager
 import androidx.car.app.model.Action
 import androidx.car.app.model.ActionStrip
+import androidx.car.app.model.CarIcon
 import androidx.car.app.model.ItemList
 import androidx.car.app.model.ListTemplate
 import androidx.car.app.model.MessageTemplate
@@ -24,6 +25,7 @@ import androidx.car.app.model.Row
 import androidx.car.app.model.Template
 import androidx.car.app.validation.HostValidator
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.IconCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import java.time.LocalDate
@@ -92,11 +94,14 @@ class StopsScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycle
             }
         }
         io.execute {
-            DataStore.loadCached(carContext)
-            val prefs = Prefs(carContext)
-            // Refresh on start when the copy is over an hour old; the saved copy serves meanwhile.
-            if (System.currentTimeMillis() - prefs.fetchedAt > 3600_000L) status = DataStore.refresh(carContext)
-            loadPlan()
+            // An exception on this thread would kill the whole app, car screen included.
+            try {
+                DataStore.loadCached(carContext)
+                val prefs = Prefs(carContext)
+                // Refresh on start when the copy is over an hour old; the saved copy serves meanwhile.
+                if (System.currentTimeMillis() - prefs.fetchedAt > 3600_000L) status = DataStore.refresh(carContext)
+                loadPlan()
+            } catch (e: Exception) { status = "Could not load stops: " + (e.message ?: e.javaClass.simpleName) }
             main.post { loading = false; invalidate() }
         }
     }
@@ -147,16 +152,23 @@ class StopsScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycle
         if (!hasLocation()) return message("Open EKKO Stops on the phone and allow location.")
         val snap = DataStore.snapshot
         val loc = here
+        // A list template's action strip allows two actions but only ONE with a
+        // text title (the library throws otherwise, which the car shows as an
+        // "unexpected error"), so Refresh is an icon.
         val actions = ActionStrip.Builder()
             .addAction(Action.Builder().setTitle(if (reverse) "Ahead" else "Reverse").setOnClickListener {
                 reverse = !reverse; invalidate()
             }.build())
-            .addAction(Action.Builder().setTitle("Refresh").setOnClickListener {
+            .addAction(Action.Builder().setIcon(
+                CarIcon.Builder(IconCompat.createWithResource(carContext, R.drawable.ic_refresh)).build()
+            ).setOnClickListener {
                 loading = true; invalidate()
                 io.execute {
-                    status = DataStore.refresh(carContext)
-                    planKey = null
-                    loadPlan()
+                    try {
+                        status = DataStore.refresh(carContext)
+                        planKey = null
+                        loadPlan()
+                    } catch (e: Exception) { status = "Could not refresh: " + (e.message ?: e.javaClass.simpleName) }
                     main.post { loading = false; invalidate() }
                 }
             }.build())
