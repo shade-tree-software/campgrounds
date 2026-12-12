@@ -2088,3 +2088,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 13197 Tollgate (p3-970, riverfront -> riverview): rig sites 005/007 2-19 m from the Zigzag - creekside lead (two sites).
 - 10942 Vincent Creek (p3-971, riverview kept): BLM map puts 4 sites ~17-26 m from the Smith River bank under canopy - riverfront lead.
 - 13663 Walla Walla (p3-971, not waterfront kept): one site at the loop's west end within ~20 m of the creek-sized Lostine.
+- 11007 Willow Point (p3-972, lakeview kept): county "prime lakefront sites"; its GIS map puts 29-31 and 33-35 ~26-35 m from the high-water vegetation line, but the scale was estimated from the ramp lot - lakefront lead (measure on imagery).
+- 10883 Willow Creek Fremont-Winema (p3-972, not waterfront kept): FS "located on the banks of Willow Creek"; pads unplaceable - creekside lead.
+- 10935 Wildcat Ochoco (p3-972, creekside -> not): site 1 ~25 m from Mill Creek, the loop 40-50 m.

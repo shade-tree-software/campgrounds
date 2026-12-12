@@ -1,0 +1,51 @@
+{
+ "id": 10665,
+ "checked": "2026-12-12",
+ "sources": [
+  "https://www.blm.gov/visit/hyatt-lake-recreation-area (plain curl 2026-12-12): 'Wildcat Campground offers a primitive camping experience with 12 campsites, an undeveloped boat launch, well hand pump for potable water, and two vault toilets in a more open setting.'; 'For horse-campers, five equestrian-only campsites, each with a corral, are available for reservation in the Equestrian Campground'; 'To get to Wildcat Campground and the Equestrian Campground continue past the entrance booth and Hyatt Lake Campground entrance for approximately 2 miles on East Hyatt Lake road and the entrance to Wildcat Campground and the Equestrian Campground will be on the left.'; 'All campsites at Hyatt Lake Campground, Wildcat Campground, and the Equestrian Campground ... can be reserved online at Recreation.gov . Campsites at Hyatt Lake Campground are $12.00/ night weekdays and $15.00/ night weekends, campsites at Wildcat Campground are $7.00/ night, campsites at the Equestrian Campground are $10/ night.'; 'For facility specific information, please call (541) 618-2200.'; managed by Medford District Office; no closure notice",
+  "https://www.recreation.gov/api/camps/campgrounds/250031 (Hyatt Lake Recreation Area, plain curl 2026-12-12): notice 'Wildcat Campground opens end of May and closes on the first of October, weather depending.'; same facilities text as BLM; 'please call (541) 618-2200'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A250031 (2026-12-12): loop WILDCAT sites 01-12, all STANDARD NONELECTRIC, reservable, equipment Trailer/Tent/RV with max lengths 30-50 ft (09: 30; 02, 12: 40; 07: 43; 01: 44; 10: 45; the rest 50); points 42.18242-42.18377, -122.44774..-122.44983 (centroid 42.18307,-122.44882); Equestrian Campground sites 01-05 (Horse only) at 42.18034-42.18067, -122.45258..-122.45398",
+  "https://www.recreation.gov/api/camps/campgrounds/250031/rates (2026-12-12): 'Peak Season' 2026-05-23..09-06 and 2027-05-23..09-06 'PeakWILDCAT-STANDARD NONELECTRIC' $7 (Hyatt main $12, Equestrian $10)",
+  "Esri World_Imagery (0.58 m/px 520 m frame and 0.24 m/px 220 m frame, 2026-12-12): Wildcat's sites sit in open ponderosa pine on a grassy point with the lake on three sides; the stored pin is on the Equestrian Campground ~410 m SW. USGS EPQS (NED) 2026-12-12: 1530.6 m at the Wildcat site centroid, 1530.1 m on the lidar water surface just off the point's tip"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": true, "platform": "recreation.gov"},
+   "source": "https://www.blm.gov/visit/hyatt-lake-recreation-area ('All campsites at ... Wildcat Campground ... can be reserved online at Recreation.gov') + catalog (sites 01-12 reservable), read 2026-12-12",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 7, "nightly_high": 7, "currency": "USD", "checked": "2026-12"},
+   "source": "https://www.blm.gov/visit/hyatt-lake-recreation-area ('campsites at Wildcat Campground are $7.00/ night') + recreation.gov rates (PeakWILDCAT-STANDARD NONELECTRIC $7, 2026-2027), read 2026-12-12; the stored $12 high was the main Hyatt Lake Campground's weekday rate",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-23", "closes": "10-01", "note": "recreation.gov: 'Wildcat Campground opens end of May and closes on the first of October, weather depending.' The opening date is the start of the posted peak rate season."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/250031 (notice 'Wildcat Campground opens end of May and closes on the first of October, weather depending.'; peak season from 05-23 in 2026 and 2027), read 2026-12-12",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 12, "max_rig_ft": 50},
+   "source": "https://www.blm.gov/visit/hyatt-lake-recreation-area ('12 campsites') + recreation.gov catalog (WILDCAT 01-12, RV/Trailer max 30-50 ft), read 2026-12-12",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": true},
+   "source": "https://www.blm.gov/visit/hyatt-lake-recreation-area ('well hand pump for potable water, and two vault toilets'), read 2026-12-12",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A250031 (WILDCAT 01-12 all NONELECTRIC), read 2026-12-12",
+   "method": "manual"
+  }
+ },
+ "note": "BLM campground on an open, pine-dotted point of Hyatt Lake in the Cascade-Siskiyou National Monument, about 2 miles past the main Hyatt Lake Campground on East Hyatt Lake Road (20 miles east of Ashland), with an undeveloped boat launch. The separate five-site Equestrian Campground shares its entrance. --Claude",
+ "summary": "BLM page + rec.gov (Hyatt Lake Recreation Area 250031, WILDCAT loop): 12 reservable sites, $7 (stored $12 high was the main campground's), RV/trailer 30-50 ft, hand-pump water, two vault toilets, nonelectric, open end of May to Oct 1 - derived -> manual. PIN MOVE ~410 m: stored pin sits on the Equestrian Campground. WATERFRONT UPGRADE LEAD not waterfront -> lakefront (sites 03, 04, 09, 10, 12 ~35-48 m over open grass to the shore; old evidence was read at the horse-camp pin). Horse camp is a separate spur - no horse flag. Phone '' -> 541-618-2200.",
+ "flags": [
+  "PIN MOVE: stored 42.18076,-122.45273 sits on the Equestrian Campground (rec.gov horse sites E01-E05 at 42.18034-42.18067, -122.45258..-122.45398) -> 42.18307,-122.44882, the centroid of recreation.gov's 12 WILDCAT site points (~410 m NE). NED (USGS EPQS) at the target: 1530.6 m (stored elevation 1537).",
+  "WATERFRONT UPGRADE LEAD not waterfront -> lakefront (no --AWH on the value): the stored evidence ('sites under dense forest canopy ... behind a continuous shoreline treeline/drawdown beach') was read at the wrong pin, on the horse camp. At the real loop (Esri 0.24 m/px) Wildcat occupies an open grassy point with scattered ponderosa pine and the lake on three sides; measured from rec.gov site points to the grass/beach edge: site 12 (42.18377,-122.44964) ~36 m to the north shore, site 10 (42.18320,-122.44961) ~37 m and site 09 (42.18321,-122.44939) ~48 m to the SW shore across open lawn, site 03 (42.18280,-122.44774) ~44 m and site 04 (42.18306,-122.44825) ~45 m to the NE shore over grass with scattered trees; the loop road runs down the point's spine, not between these sites and the water. NED: site centroid 1530.6 m vs lidar water surface 1530.1 m - a low, gentle point, and the imagery shows the water near the grass line (not drawn down). All 12 sites are sold by the night on recreation.gov; BLM's 'undeveloped boat launch' is on the point. Kayak test passes from 09/10. No published full-pool elevation was found (BLM gives 'At 5,200 feet in elevation' for the area) - measured to the vegetation line.",
+  "HORSES: the five-site Equestrian Campground (horse-only, corrals) is a separate spur ~400 m SW sharing the Wildcat entrance ('the entrance to Wildcat Campground and the Equestrian Campground will be on the left'); Wildcat's own sites permit Trailer/Tent/RV only. A horse camp beside a general campground with its own loop is not the entry - no criteria flag.",
+  "PHONE: stored '' -> 541-618-2200 (BLM page and rec.gov 'For facility specific information, please call (541) 618-2200.'; Medford District). WEBSITES: both links cover the Hyatt Lake Recreation Area including Wildcat - keep. STATUS: no closure on the BLM page or rec.gov. The old note's 'west side of Hyatt Reservoir' is wrong (Wildcat is reached on East Hyatt Lake Road, on a point on the east shore) - corrected."
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": 10725,
+ "checked": "2026-12-12",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10377616 (plain curl 2026-12-12): Facilities 'Vault toilet / Five tent/trailer sites / Each site has a picnic table and fire ring / Maximum trailer length: 25 feet'; Overview 'White Horse Falls Campground has five campsite that sit beneath a sheltering canopy of old growth Douglas-fir. Enjoy the sounds of the Clearwater River as it tumbles into a tranquil pool nearby.'; notices 'Electric or water hook ups are not available.', 'Drinking water is not available, please bring your own.', 'Trash facilities are not available; pack it in, pack it out.', 'There is no cell phone coverage', 'Maximum length of stay anywhere on the forest is 14 days.', 'Must pay via Scan & Pay onsite with the Recreation.gov app.'; rule scanAndPay 'S&P Only'; 'For facility specific information, please call (541) 496-3532.'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10377616 (2026-12-12): sites 1-5 STANDARD NONELECTRIC, all non-reservable, permitted equipment Tent/Small Tent/Pickup Camper/Pop up/Caravan-Camper Van/Car/Vehicle/Hammock (no Trailer or RV type, no lengths), proximity 'Riverfront' on all; points 43.2477-43.2482, -122.3026..-122.3033",
+  "https://www.recreation.gov/api/camps/campgrounds/10377616/rates (2026-12-12): 'First-come, First-served Season' WalkInStandard $10, extra vehicle $5, 2026-10-02..2028-12-31",
+  "https://www.fs.usda.gov/r06/umpqua/recreation/whitehorse-falls-campground (plain curl 2026-12-12; 'Site Open'; 'Last updated May 29, 2026'): 'This campground is operated by a concessionaire under permit from the Umpqua National Forest.'; 'First-come, first-serve, pay envelopes and fee tubes or boxes are located on site: Single site: $10 per night / Additional vehicle fee: $5 per vehicle per night'; 'Max vehicle length 25 feet.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; 'Horse/Pack animals are not allowed at this site.'; 'OHV/ATV use prohibited in the campground.'; North Umpqua Ranger Station 'Phone: 541-496-3532'; 'Latitude: 43.246982 Longitude: -122.3027'",
+  "Esri World_Imagery (0.33 m/px, 300 m frame, 2026-12-12) + USGS NHD flowlines (hydro.nationalmap.gov nhd/MapServer/6, 2026-12-12): unbroken old-growth canopy over all five site points; the Clearwater River line runs 37 m (site 5), 49 m (4), 61 m (3), 77 m (1) and 90 m (2) from the sites, nowhere visible through the canopy"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14, "note": "First-come only. recreation.gov says payment is by Scan & Pay on site with the Recreation.gov app; the Forest Service page still describes pay envelopes and fee tubes."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377616 (rule scanAndPay 'S&P Only'; 'Must pay via Scan & Pay onsite with the Recreation.gov app.'; 'Maximum length of stay anywhere on the forest is 14 days.') + FS page ('First-come, first-serve, pay envelopes and fee tubes'), read 2026-12-12",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2026-12", "extra_vehicle": {"amount": 5, "per": "night"}},
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/whitehorse-falls-campground ('Single site: $10 per night'; 'Additional vehicle fee: $5 per vehicle per night') + recreation.gov rates (WalkInStandard $10, extra vehicle $5), read 2026-12-12",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 5, "max_rig_ft": 25, "note": "The Forest Service posts a 25-ft maximum vehicle length and recreation.gov's description says 'Maximum trailer length: 25 feet', but recreation.gov's per-site catalog lists no trailer or RV equipment type (pickup camper, pop-up and camper van only)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377616 ('Five tent/trailer sites'; 'Maximum trailer length: 25 feet') + FS page ('Max vehicle length 25 feet.') + catalog (5 sites), read 2026-12-12",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/umpqua/recreation/whitehorse-falls-campground ('Vault toilet(s)'; 'Potable water is not available at this site.') + recreation.gov ('Drinking water is not available'), read 2026-12-12",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0, "water": false, "sewer": false},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10377616 ('Electric or water hook ups are not available.'; all 5 sites NONELECTRIC), read 2026-12-12",
+   "method": "manual"
+  }
+ },
+ "note": "Umpqua NF campground beside Whitehorse Falls on the Clearwater River, under old-growth Douglas-fir off Hwy 138 about 66 miles east of Roseburg; run by a concessionaire. No trash service (pack it out) and no cell coverage. --Claude",
+ "summary": "FS page (updated 2026-05-29) + rec.gov record/catalog/rates: 5 first-come sites (Scan & Pay only), $10 + $5 extra vehicle, 25-ft max vehicle, vault toilet, no water, no hookups, 14-night limit - derived -> manual. Not waterfront kept (Clearwater River 37-90 m from the sites under unbroken canopy, creek-sized). Concessionaire-run. Pin fine.",
+ "flags": [
+  "FIT (keep, OR standing rule d): recreation.gov's catalog permits only Tent/Pickup Camper/Pop up/Caravan-Camper Van/Car on all five sites (no Trailer or RV type, no lengths), but the FS page says 'Max vehicle length 25 feet.' and rec.gov's own description 'Five tent/trailer sites ... Maximum trailer length: 25 feet' - a stated length admitting a 23-ft rig, so the catalog is boilerplate; caveat put in sites.note.",
+  "WATERFRONT not waterfront KEPT (no --AWH): rec.gov tags all five sites 'Riverfront', but the NHD Clearwater River line runs 37 m (site 5 at 43.24809,-122.30328), 49 m (4), 61 m (3), 77 m (1) and 90 m (2) from the site points under unbroken old-growth canopy (Esri 0.33 m/px), and the Clearwater here above the falls is creek-sized (well under 30 m). No site shown at the water.",
+  "PAYMENT CONFLICT: rec.gov 'S&P Only' / 'Must pay via Scan & Pay onsite with the Recreation.gov app' vs the FS page's 'pay envelopes and fee tubes or boxes are located on site' - both in booking.note. The forest's alert 'Forest-operated Developed Recreation Sites are No Longer Accepting Cash or Check' may not apply (this site is concessionaire-run).",
+  "OPERATOR: FS 'operated by a concessionaire under permit from the Umpqua National Forest' - ownership federal stands. The FS page files it under 'Recreation Region: Diamond Lake Ranger District' with the North Umpqua Ranger Station as the office; the old note's 'North Umpqua RD' dropped.",
+  "SEASON left unset: neither page states one (rec.gov's first-come rate season runs through the whole year). STATUS: 'Site Open', no closure alert. PHONE 541-496-3532 confirmed (FS + rec.gov). WEBSITES: both links are this campground. PIN 43.24698,-122.30270 (FS/rec.gov facility point) is ~120 m south of the site centroid 43.2480,-122.3029 - under 250 m, left."
+ ]
+}

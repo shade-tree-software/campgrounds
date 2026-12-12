@@ -1,0 +1,50 @@
+{
+ "id": 13662,
+ "checked": "2026-12-12",
+ "sources": [
+  "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/williamson-campground (plain curl 2026-12-12; 'Last updated May 22, 2026'; current conditions 'Not maintained in the off-season.'): 'Situated along the Wild and Scenic Lostine River ... The facility offers 8 tent/trailer sites and 5 tent-only sites which located below the campground road. Some of the favorite sites during weekends and holidays are next to the river.'; 'Seasons of Use June'; 'Single Site: $10 per night'; 'Single unit campsites = $10.00/night. A self-service fee station is available at the campground.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; 'Latitude: 45.3422497 Longitude: -117.41162'; footer (541) 523-6391; only alert linked: Anthony Fire Area Closure (Elkhorns, not the Lostine)",
+  "https://www.recreation.gov/api/camps/campgrounds/10363807 (plain curl 2026-12-12): 'The facility offers 8 tent/trailer sites and 5 tent-only sites which are located below the campground road.'; 'The primary season of use is generally June through October.'; rule scanAndPay 'S&P Only'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10363807 (2026-12-12): 9 sites (01-09) STANDARD NONELECTRIC, all non-reservable, no permitted equipment, lengths or coordinates",
+  "https://www.recreation.gov/api/camps/campgrounds/10363807/rates (2026-12-12): first-come WalkInS&PStandard $10 (2026 05-19..10-12; 2027-2028 06-01..10-31)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "note": "First-come only; pay with the Recreation.gov app (Scan & Pay) or at the self-service fee station."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10363807 (rule scanAndPay 'S&P Only'; all sites non-reservable) + FS page ('A self-service fee station is available at the campground.'), read 2026-12-12",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 10, "nightly_high": 10, "currency": "USD", "checked": "2026-12"},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/williamson-campground ('Single Site: $10 per night') + recreation.gov rates ($10), read 2026-12-12",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "06-01", "closes": "10-31", "note": "recreation.gov: 'The primary season of use is generally June through October.' Not maintained in the off-season."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10363807 ('The primary season of use is generally June through October.') + FS page ('Seasons of Use June'; 'Not maintained in the off-season.'), read 2026-12-12",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 13, "note": "8 tent/trailer sites and 5 tent-only sites; recreation.gov's catalog lists 9."},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/williamson-campground + recreation.gov description ('8 tent/trailer sites and 5 tent-only sites'), read 2026-12-12; catalog lists 01-09",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/wallowa-whitman/recreation/williamson-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-12",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10363807 (all 9 sites NONELECTRIC), read 2026-12-12",
+   "method": "manual"
+  }
+ },
+ "note": "The largest of the small Wallowa-Whitman NF forest camps along the Wild and Scenic Lostine River, 11 miles up the Lostine River Road (FR 8210, paved then washboard gravel) from Lostine, in shady pine and fir. 8 tent/trailer sites above the road-side bench plus 5 tent-only sites down by the river; reviewers have fit 23- and 31-ft travel trailers. No cell service. --Claude",
+ "summary": "FS page (updated 2026-05-22) + rec.gov: first-come Scan & Pay / fee station, $10, 13 sites (8 tent/trailer + 5 tent-only; catalog lists 9), season generally June-October, vault toilets, no water, nonelectric - derived -> manual. Not waterfront kept (trailer sites on the bench above the road; tent-only sites by the river). Note: 'Two vault toilets' dropped (facilities field).",
+ "flags": [
+  "WATERFRONT not waterfront KEPT (no --AWH): FS 'The facility offers 8 tent/trailer sites and 5 tent-only sites which located below the campground road. Some of the favorite sites during weekends and holidays are next to the river.' - the river sites are the tent-only ones; the trailer sites sit above the road. The Lostine here is creek-sized. rec.gov gives no site coordinates. Stored evidence stands.",
+  "FIT: rec.gov's catalog lists no permitted equipment or lengths on its 9 sites; FS and rec.gov both call 8 sites 'tent/trailer'. No length posted anywhere; the note's camper reports of 23- and 31-ft trailers (Campendium, stored inclusion evidence) remain the fit evidence - no flag.",
+  "SITE COUNT: FS/rec.gov text 13 (8 + 5) vs rec.gov catalog 9 (01-09) - wrote 13 with the catalog figure in sites.note.",
+  "STATUS: no closure (only the Anthony Fire Area Closure in the Elkhorns is linked). PHONE 541-523-6391 (Wallowa-Whitman SO, FS page footer) kept. WEBSITES both this campground. PIN 45.342249,-117.41162 = FS/rec.gov point, no site coordinates to check against - left."
+ ]
+}

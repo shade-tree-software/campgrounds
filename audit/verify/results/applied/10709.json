@@ -1,0 +1,47 @@
+{
+ "id": 10709,
+ "checked": "2026-12-12",
+ "sources": [
+  "https://www.recreation.gov/api/camps/campgrounds/10372693 (plain curl 2026-12-12): 'Wickiup Campground sets off of Forest Road 15 tucked amongst trees, next to Canyon Creek, the perfect place to relax in the shade during the summer months and listen to the creek flow past.'; notices '14 Day Stay Limit', 'No cell phone coverage. Verizon cell phone coverage in Canyon City, Oregon', 'No trash service; Pack it in/Pack it out'; rules maxStay 14 nights (rolling 30 days), scanAndPay 'S&P Only'; 'For facility specific information, please call (541) 575-3000.'; directions 'From John Day, OR. travel south on US Highway 395 approximately 10 miles to the junction with County Road 65. Follow County Road 65 approximately 7 miles the campground will be on the right.'",
+  "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10372693 (2026-12-12): sites 01-06 STANDARD NONELECTRIC, all non-reservable, permitted equipment includes RV, Trailer and Fifth Wheel; site 01 Max Vehicle Length 50 / driveway 50, sites 02-06 driveways 45, 45, 65, 47, 65 ft; no site coordinates, no proximity tags",
+  "https://www.recreation.gov/api/camps/campgrounds/10372693/rates (2026-12-12): 'First-come, First-served Season' 05-01..10-31 (2025-2028) WalkInStandard $6",
+  "https://www.fs.usda.gov/r06/malheur/recreation/wickiup-campground (plain curl 2026-12-12; banner 'Site Temporarily Closed'; 'Last updated May 4, 2026'): 'Single Site: $6 per night / Additional Vehicle Fee: $3 per vehicle per day'; 'Please DO NOT pasture horses on Wickiup Creek or in the riparian area. Horses are not allowed within the campground perimeter except for loading or unloading.'; 'Vault toilet(s)'; 'Potable water is not available at this site.'; Malheur NF Headquarters / Blue Mountain Ranger District 'Phone: (541) 575-3000'; 'Latitude: 44.2170081 Longitude: -118.8529284'",
+  "https://www.fs.usda.gov/r06/malheur/alerts (2026-12-12): Second Flat Fire Closure (FSR 41, Emigrant Creek RD, 2026-09-24..12-31), Bald Butte Lookout deconstruction, Egypt Fire FSR 41 road closure - none on County Road 65 / FR 15; https://www.fs.usda.gov/r06/malheur/recreation/parish-cabin-campground (same district, updated 2026-10-15) carries the same 'Site Temporarily Closed' banner (end of season)",
+  "Esri World_Imagery (0.24 m/px, 220 m frame and 0.33 m/px, 300 m frame, 2026-12-12) + USGS NHD flowlines (2026-12-12): the campground spur runs NW from the FS point; vehicles/pads at about 44.2175,-118.8537 and a table/shelter near 44.2180,-118.8539 sit 30-40 m west of the brushy Canyon Creek riparian strip with conifers between; the channel itself is hidden by riparian canopy and is creek-sized (a few metres)"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "fcfs": "always", "max_stay_nights": 14, "note": "First-come only; pay on site with the Recreation.gov app (Scan & Pay)."},
+   "source": "https://www.recreation.gov/api/camps/campgrounds/10372693 (rules scanAndPay 'S&P Only', maxStay 14; all 6 sites non-reservable), read 2026-12-12",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 6, "nightly_high": 6, "currency": "USD", "checked": "2026-12", "extra_vehicle": {"amount": 3, "per": "night"}},
+   "source": "https://www.fs.usda.gov/r06/malheur/recreation/wickiup-campground ('Single Site: $6 per night'; '$3/Night for extra vehicle') + recreation.gov rates (WalkInStandard $6, 2026-2028), read 2026-12-12",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 6, "max_rig_ft": 50, "note": "recreation.gov gives site 01 a 50-ft maximum vehicle length; the other five list driveways of 45-65 ft."},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10372693 (6 sites; RV/Trailer/Fifth Wheel permitted; site 01 Max Vehicle Length 50; driveways 45-65), read 2026-12-12",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"vault_toilets": true, "potable_water": false},
+   "source": "https://www.fs.usda.gov/r06/malheur/recreation/wickiup-campground ('Vault toilet(s)'; 'Potable water is not available at this site.'), read 2026-12-12",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 0},
+   "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10372693 (all 6 sites NONELECTRIC), read 2026-12-12",
+   "method": "manual"
+  }
+ },
+ "note": "Malheur NF (Blue Mountain RD) campground in conifers beside Canyon Creek on Forest Road 15, about 7 miles up County Road 65 from US 395 south of John Day. Horses are allowed in the campground only for loading and unloading. No trash service (pack it out) and no cell coverage. --Claude",
+ "summary": "rec.gov record/catalog/rates + FS page (updated 2026-05-04): 6 first-come Scan & Pay sites, $6 + $3 extra vehicle, RV/trailer/fifth-wheel permitted (50-ft max vehicle on 01, driveways 45-65 ft), vault toilet, no water, nonelectric, 14-night limit - derived -> manual (max_rig_ft added). WATERFRONT: creekside not supported by imagery (pads 30-40 m from a canopy-hidden creek) - downgrade lead to not waterfront. FS 'Site Temporarily Closed' banner is end-of-season (district-wide), no closure order.",
+ "flags": [
+  "WATERFRONT DOWNGRADE LEAD creekside -> not waterfront (stored value has no --AWH; unsure after every source = down): rec.gov has no site coordinates and no proximity tags, only the prose 'next to Canyon Creek ... listen to the creek flow past' (marketing, not evidence). Esri 0.24 m/px shows the campground spur running NW from the FS point (44.21701,-118.85293) with vehicles/pads near 44.2175,-118.8537 and a table/shelter near 44.2180,-118.8539, 30-40 m west of the brushy Canyon Creek riparian strip with conifers between; the creek (a few metres wide) is not visible through the riparian canopy. No 3 pads can be shown within ~50 m over open ground. The stored evidence ('riparian corridor immediately adjacent to the 6-site loop') was read at the rec.gov facility point 44.21654,-118.85245, which sits in the riparian brush east of the spur, not at a site.",
+  "STATUS: FS banner 'Site Temporarily Closed' (page updated 2026-05-04) - read as end-of-season: Parish Cabin on the same district shows the same banner (updated 2026-10-15), rec.gov's first-come season is 05-01..10-31, and the forest's closure orders (Second Flat Fire FSR 41, Egypt Fire FSR 41, Bald Butte Lookout) are on other roads/districts. status not written. SEASON left unset (only a rate season is published).",
+  "HORSES: FS 'Horses are not allowed within the campground perimeter except for loading or unloading.' - no horse camp; caveat line kept in the note.",
+  "FIT: the old note's 'small/mid RVs' is contradicted by rec.gov (RV/Trailer/Fifth Wheel on all 6 sites, driveways 45-65 ft) - dropped. PHONE 541-575-3000 confirmed. WEBSITES: both links are this campground. PIN 44.21654,-118.85245 (rec.gov facility point) is ~150 m SE of the spur's pads (~44.2175,-118.8537) - under 250 m, left."
+ ]
+}
