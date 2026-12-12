@@ -7,7 +7,7 @@ metadata:
 State at end of 2026-12-09 (everything committed, pushed and deployed, PA healthy; the three plans in sync with PA as of the 2026-12-08 Mill Creek swap — AWH edits plans on PA, so `./plan-pa.sh pull` before touching one here).
 
 **Paused / dated**
-- **Phase 7 PAUSED 2026-12-10 after OR p3-971** (AWH; committed, NOT pushed or deployed); resume at p3-972 via `audit/verify/kit/or/RESUME_OR.md` (18 OR entries left incl. unread 10630/11014/11053/11092, then 13 OR leads; the per-batch extra-rules paragraph is `kit/or/extra_rules.txt`).
+- **Phase 7 OR RESUMED 2026-12-12 at p3-972** (AWH). Everything through p3-971 is pushed and deployed (2026-12-10). If p3-972 is not in git log, its verifier died with the old session: clear its uncommitted result files and rerun it (details at the top of `audit/verify/kit/or/RESUME_OR.md`). Then ~1 batch of leftovers (unread 10630/11014/11053/11092), then 13 OR leads; per-batch brief = `kit/or/extra_rules.txt`.
 - **2027-01-01:** also re-read 13191 Delintment Lake (Second Flat Fire, FSR 41 order to 2026-12-31).
 - **2027-01-01:** also re-read 10813 Mud Lake (Forest Order 06-16-01-26-03, Jul 21-Dec 31 2026, "The entire Mud Lake Campground"; with Anthony Lake 10666).
 - **2027-01-01:** also re-read 10996 North Waldo (same Cedar Creek order as Islet).

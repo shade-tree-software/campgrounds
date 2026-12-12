@@ -1,6 +1,6 @@
 ---
 name: project-phase7-verification
-description: state-by-state; AR COMPLETE 2026-12-07; OR PAUSED 2026-12-10 after p3-971, resume at p3-972 via kit/or/RESUME_OR.md (18 OR entries left, ~2 batches; then 13 OR leads)
+description: state-by-state; AR COMPLETE 2026-12-07; OR RESUMED 2026-12-12 at p3-972 (if not in git log, rerun it) via kit/or/RESUME_OR.md (18 OR entries left, ~2 batches; then 13 OR leads)
 metadata:
   node_type: memory
   type: project
