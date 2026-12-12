@@ -169,3 +169,4 @@
 - [Google review counts via allcampsandparks](reference_google_review_counts.md) — headless Google hides counts; allcampsandparks.com says "N/5 based on M Google reviews" (match the phone)
 - [Overpass bans the dev box](reference_overpass_ban_dev_box.md) — 2026-12-09: overpass-api.de permanently bans this machine; app's nearby-places fails locally, PA unchecked; never contact them
 - [BLM site GIS + GeoPDFs](reference_blm_site_gis.md) — per-campsite points (MapServer layer 3) and orwa-<name>-map.pdf site maps: count/place BLM sites
+- [Closed welcome desk is still a stop](feedback_roadside_closed_desk_ok.md) — rest area with its desk shut still qualifies if the lot is open (AWH 2026-12-12)
