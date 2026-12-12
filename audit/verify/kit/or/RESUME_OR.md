@@ -83,3 +83,4 @@ OR LEADS STARTED 2026-12-12 (standing go-ahead): lead 1 fish-lake-rogue launched
 - OR lead 4 (2026-12-12): lake-selmac-split SPLIT - 11082 -> Osprey Loop (parent_edits applied), Mallard Loop 15938 (15 FHU 50A, not waterfront, season blank: CampLife sold no Jan dates). New leads 14 (Eagle/Heron self-contained RV sites, Water-front tags) and 15 (Lake Selmac Resort). Next id 15939.
 - OR lead 5 (2026-12-12): valley-view-rv-silver-lake ADD as 'Valley View RV Park (Silver Lake)' (name reused by NV 14697) - borderline long-stay/workforce keep, ruling 10; ask logged. New lead 16. Next id 15940.
 - OR lead 6 (2026-12-12): miller-lane-phillips SKIP - duplicate of 10667 Millers Lane (FS pin identical). Next id 15940.
+- OR lead 7 (2026-12-12): pine-meadows-split SKIP (no split); 10727 season/note/evidence corrected. Next id 15940.
