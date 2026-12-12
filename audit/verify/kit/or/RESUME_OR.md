@@ -85,3 +85,4 @@ OR LEADS STARTED 2026-12-12 (standing go-ahead): lead 1 fish-lake-rogue launched
 - OR lead 6 (2026-12-12): miller-lane-phillips SKIP - duplicate of 10667 Millers Lane (FS pin identical). Next id 15940.
 - OR lead 7 (2026-12-12): pine-meadows-split SKIP (no split); 10727 season/note/evidence corrected. Next id 15940.
 - OR lead 8 (2026-12-12): loon-lake-east-shore SKIP - tent-only per BLM rec.gov listing, max 15 ft (ruling 1); separate from 10940 (own facility 10191050). Next id 15940.
+- OR lead 9 (2026-12-12): loon-lake-lodge-rv SKIP - price $64 ($57.60 GS), no gateway, Google 3.9 / RV Life 3.5 (tiebreaker); not 10940 (2.3 km SE, operator says unassociated). Reversible: add-ready fields in the result. Next id 15940.
