@@ -44,6 +44,7 @@ class MainActivity : Activity() {
     private var lastRanked: Location? = null
     private var reverse = false
     private val plans = PlanPicker()
+    private val detour = Detour()
     private val periodic = Runnable { refresh(quiet = true) }
     private var busy = false
     private var status: String? = null
@@ -298,8 +299,9 @@ class MainActivity : Activity() {
             else -> {
                 lastRanked = loc
                 val heading = travel.bearing()
-                val result = Ranker.rank(snap, loc.latitude, loc.longitude, heading, reverse,
-                    plans.pick(loc.latitude, loc.longitude, heading), PHONE_ROWS)
+                val plan = plans.pick(loc.latitude, loc.longitude, heading)
+                val det = detour.get(snap, plan, loc.latitude, loc.longitude, heading, io) { main.post { draw() } }
+                val result = Ranker.rank(snap, loc.latitude, loc.longitude, heading, reverse, plan, PHONE_ROWS, det)
                 title.text = "Next stops · " + result.mode
                 val real = result.entries.filter { it.place != null }
                 val shown = if (real.isEmpty()) result.entries.take(1) else real

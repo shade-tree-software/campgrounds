@@ -34,17 +34,27 @@ hidden; the label tells you which side it's on.
    campground with an outing is followed the same way: the outing is a loop from the campground
    and back, and the car's heading decides which way along it you're going when it uses the same
    road out and back.
-2. **No plan, or off the plan's line:** the direction of the last ~1.5 km driven at road speed
+2. **Off the plan's line, still bound for the day's campground** (AWH 2026-12-12): after a detour,
+   the app asks OSRM for the fastest road from where the car is to the day's destination (tonight's
+   campground, an outing's campground, or the plan's end point) and ranks stops along it exactly as
+   on a plan day; the header reads "New route to camp". It keeps that line while the car stays within
+   3 km of it and is going its way, and asks again at most every two minutes. It asks only while the
+   car is moving at road speed, only while the screen is up (nothing runs in the background), and
+   never within 15 km of a plan's starting point near home or of a plan stop that isn't a campground.
+   Without signal, or while heading away from the campground, it falls back to step 3.
+3. **No plan, or off the plan's line with no new route:** the direction of the last ~1.5 km driven at road speed
    (over ~20 mph). It survives stops, so a gas station or parking lot doesn't scramble it, and
    expires after 20 minutes without road-speed driving. Stops within 50° of that direction count.
-3. **No recent road-speed travel:** the nearest stops in every direction. The arrow leads the
+4. **No recent road-speed travel:** the nearest stops in every direction. The arrow leads the
    distance ("↙ 1.2 mi SW") and points from you to the stop; it says nothing about which side of
    the road the stop serves (that's the "NB side" label).
 
 **Reverse** on the car screen flips "ahead" (for when you've turned around). **Refresh** re-downloads.
 
 The road line for a plan day is fetched from the public OSRM server using the plan's own points
-(its public route anchor, via points and stops), never the phone's position.
+(its public route anchor, via points and stops), never the phone's position. The one exception is
+the new route after a detour (step 2): its start is the car's position rounded to about 1 km, sent
+only under the conditions above, and never saved.
 
 ## Data
 

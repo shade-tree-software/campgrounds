@@ -7,7 +7,8 @@ class Result(val mode: String, val entries: List<Entry>)
 
 /**
  * Picks the next stops. Order of trust: today's plan route (when the car is
- * within 3 km of it), then the remembered direction of travel, then every
+ * within 3 km of it), then a fresh route to the day's campground when the car
+ * has left the plan's, then the remembered direction of travel, then every
  * direction with an arrow. `reverse` flips "ahead" for a car going back.
  */
 object Ranker {
@@ -22,18 +23,24 @@ object Ranker {
     // tracks (2022-2026, ~36,000 mi; AWH 2026-12-08). Stops are not included.
     private const val EKKO_PER_OSRM = 0.89
 
+    /** `detour`: the route is a fresh one from where the car left the plan (see Detour). */
     class PlanState(val leg: Leg, val route: Route,
-                    val roadside: List<Route.OnRoute>, val camps: List<Route.OnRoute>) {
+                    val roadside: List<Route.OnRoute>, val camps: List<Route.OnRoute>,
+                    val detour: Boolean = false) {
         /** The day's planned stops (the route runs through them), where they fall along it. */
         val planned: List<Route.OnRoute> = route.near(leg.stops, 3 * MI)
     }
 
     fun rank(snap: Snapshot, lat: Double, lng: Double, heading: Double?, reverse: Boolean,
-             plan: PlanState?, rows: Int): Result {
+             plan: PlanState?, rows: Int, detour: PlanState? = null): Result {
         val roadsideRows = maxOf(2, rows - 3)
         plan?.let { ps ->
             val here = ps.route.project(lat, lng, heading)
             if (here.offM <= 3000) return planRank(ps, here, reverse, rows, roadsideRows)
+        }
+        // Off the plan but still bound for the day's campground: the fastest road there.
+        if (detour != null && !reverse) {
+            return planRank(detour, detour.route.project(lat, lng, heading), false, rows, roadsideRows)
         }
         if (heading != null) {
             val dir = if (reverse) (heading + 180) % 360 else heading
@@ -102,7 +109,8 @@ object Ranker {
         camps.filter { it.place.id != tonightId }.take(if (picked.isEmpty()) 3 else 2)
             .forEach { picked.add(entry(it.place, dist(it), eta(it), null, false)) }
         val all = (road + picked).toMutableList()
-        val label = if (ps.leg.outing) (if (reverse) "Outing, reversed" else "Outing")
+        val label = if (ps.detour) (if (ps.leg.campgroundId != null) "New route to camp" else "New route")
+            else if (ps.leg.outing) (if (reverse) "Outing, reversed" else "Outing")
             else (if (reverse) "Back along " else "Plan ") + (ps.leg.day?.let { "day $it" } ?: "route")
         return Result(label, pad(all, rows, "Nothing else along today's route"))
     }

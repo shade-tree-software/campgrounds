@@ -126,19 +126,30 @@ class Route(val pts: List<DoubleArray>, val cumM: DoubleArray, val cumS: DoubleA
             if (pts.size < 2) return null
             val coords = pts.joinToString(";") { String.format(java.util.Locale.US, "%.5f,%.5f", it[1], it[0]) }
             val cache = File(context.cacheDir, "route_" + Integer.toHexString(coords.hashCode()) + ".json")
-            val text = if (cache.exists()) cache.readText() else try {
-                val conn = URL("https://router.project-osrm.org/route/v1/driving/$coords" +
-                    "?overview=full&geometries=geojson&annotations=duration,distance").openConnection() as HttpURLConnection
-                conn.connectTimeout = 15000; conn.readTimeout = 60000
-                try {
-                    if (conn.responseCode != 200) return null
-                    conn.inputStream.bufferedReader().use { it.readText() }.also { cache.writeText(it) }
-                } finally { conn.disconnect() }
-            } catch (e: Exception) {
-                return null
-            }
+            val text = if (cache.exists()) cache.readText() else osrm(coords)?.also { cache.writeText(it) } ?: return null
             return try { parse(text) } catch (e: Exception) { cache.delete(); null }
         }
+
+        /**
+         * A fresh line from where the car is to `to` (AWH 2026-12-12), for a car that
+         * has left the plan's route but is still going to the day's campground. Never
+         * cached. The start is rounded to 0.01 degree (about 1 km): OSRM snaps it to a
+         * road anyway, and the phone's exact position stays on the phone.
+         */
+        fun detour(lat: Double, lng: Double, to: DoubleArray): Route? {
+            val coords = String.format(java.util.Locale.US, "%.2f,%.2f;%.5f,%.5f", lng, lat, to[1], to[0])
+            val text = osrm(coords) ?: return null
+            return try { parse(text) } catch (e: Exception) { null }
+        }
+
+        private fun osrm(coords: String): String? = try {
+            val conn = URL("https://router.project-osrm.org/route/v1/driving/$coords" +
+                "?overview=full&geometries=geojson&annotations=duration,distance").openConnection() as HttpURLConnection
+            conn.connectTimeout = 15000; conn.readTimeout = 60000
+            try {
+                if (conn.responseCode != 200) null else conn.inputStream.bufferedReader().use { it.readText() }
+            } finally { conn.disconnect() }
+        } catch (e: Exception) { null }
 
         private fun parse(text: String): Route? {
             val route = JSONObject(text).optJSONArray("routes")?.optJSONObject(0) ?: return null

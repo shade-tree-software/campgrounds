@@ -47,6 +47,13 @@ class Snapshot(
     val camps: List<Place>,
     val legs: List<Leg>,
     val generated: String,
+    /**
+     * Plan points that stand for somewhere private: each plan's starting point (its
+     * public route anchor, a few km from home) and every stop that isn't a campground
+     * (a relative's house, a motel). The car's own position is never sent anywhere
+     * near one of these (see Detour).
+     */
+    val guard: List<DoubleArray> = emptyList(),
 ) {
     val campById: Map<Int, Place> = camps.associateBy { it.id }
 }
@@ -175,12 +182,16 @@ object DataStore {
             }
         }
         val legs = ArrayList<Leg>()
+        val guard = ArrayList<DoubleArray>()
+        val campIds = camps.mapTo(HashSet()) { it.id }
         root.optJSONArray("plans")?.let { plans ->
             for (p in 0 until plans.length()) {
                 val ls = plans.getJSONObject(p).optJSONArray("legs") ?: continue
                 for (i in 0 until ls.length()) {
                     val o = ls.getJSONObject(i)
                     val to = point(o.optJSONArray("to")) ?: continue
+                    if (i == 0) point(o.optJSONArray("from"))?.let(guard::add)
+                    if (o.isNull("campground_id") || o.optInt("campground_id") !in campIds) guard.add(to)
                     val via = ArrayList<DoubleArray>()
                     o.optJSONArray("via")?.let { v -> for (j in 0 until v.length()) point(v.getJSONArray(j))?.let(via::add) }
                     val stops = ArrayList<Place>()
@@ -209,6 +220,6 @@ object DataStore {
                 }
             }
         }
-        return Snapshot(roadside, camps, legs, root.optString("generated"))
+        return Snapshot(roadside, camps, legs, root.optString("generated"), guard)
     }
 }

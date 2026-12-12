@@ -56,6 +56,7 @@ class StopsScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycle
     private var reverse = false
     private var status: String? = null
     private val plans = PlanPicker()
+    private val detour = Detour()
     private val periodic = Runnable { backgroundRefresh() }
     private var loading = true
 
@@ -179,8 +180,9 @@ class StopsScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycle
         }
         lastRanked = loc
         val heading = travel.bearing()
-        val result = Ranker.rank(snap, loc.latitude, loc.longitude, heading, reverse,
-            plans.pick(loc.latitude, loc.longitude, heading), rows)
+        val plan = plans.pick(loc.latitude, loc.longitude, heading)
+        val det = detour.get(snap, plan, loc.latitude, loc.longitude, heading, io) { main.post { invalidate() } }
+        val result = Ranker.rank(snap, loc.latitude, loc.longitude, heading, reverse, plan, rows, det)
         val list = ItemList.Builder()
         for (e in result.entries) {
             val row = Row.Builder().setTitle(e.title).addText(e.text)
