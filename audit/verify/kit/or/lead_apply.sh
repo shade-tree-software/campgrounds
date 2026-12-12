@@ -12,7 +12,7 @@ m=re.search(r'next id (\d+)', sys.argv[1], re.I)
 if m: s=re.sub(r'Next id \d+\.', f'Next id {m.group(1)}.', s, count=1)
 open(p,'w').write(s)
 PY
-git add campgrounds.json campgrounds_audit.json audit/verify/leads/results/$1.json audit/verify/leads/verdicts.jsonl audit/verify/asks.md audit/verify/kit/or/RESUME_OR.md
+git add campgrounds.json campgrounds_audit.json audit/verify/leads/results audit/verify/leads/verdicts.jsonl audit/verify/asks.md audit/verify/kit/or/RESUME_OR.md
 git commit -q -m "$2
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>${CLAUDE_SESSION_URL:+
