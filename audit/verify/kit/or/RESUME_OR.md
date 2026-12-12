@@ -97,3 +97,4 @@ OR LEADS STARTED 2026-12-12 (standing go-ahead): lead 1 fish-lake-rogue launched
 - OR lead 11g (2026-12-12): Poison Butte ADD (riverfront site 5; river ~30 m, at the river/creek line). Next id 15947.
 - OR lead 11h (2026-12-12): Big Bend ADD (riverview; tree band to the water). Lead 11 (Lower Crooked River) COMPLETE. Next id 15948.
 - OR lead 12 (2026-12-12): Gerber split (South = 10695, North ADD; counts from BLM recreation-site GIS layer 3, 14+17 vs BLM's 50). Next id 15949.
+- OR lead 13 (2026-12-12): Broadway RV Park SKIP on presence (site 522 since ~May 2026, 3 Google reviews); reversible, add from the result if the site returns. Next id 15949.
