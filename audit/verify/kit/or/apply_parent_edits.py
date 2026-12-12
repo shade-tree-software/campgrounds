@@ -37,6 +37,8 @@ for k in GROUPS:
         c['provenance'][k] = {'source': v.get('provenance_source') or v.get('source') or f'lead {slug}', 'checked': D, 'method': 'manual'}
 for k in ('waterfront_evidence', 'inclusion_evidence'):
     v = pe.get(k)
+    if isinstance(v, dict):
+        v = v.get('append')
     if isinstance(v, str) and v.strip():
         c[k] = (c.get(k) or '').rstrip() + f' | {slug} ({D}): ' + v.strip()
         print(f'{k}: appended {len(v)} chars')
