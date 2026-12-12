@@ -7,7 +7,7 @@ metadata:
 State at end of 2026-12-09 (everything committed, pushed and deployed, PA healthy; the three plans in sync with PA as of the 2026-12-08 Mill Creek swap — AWH edits plans on PA, so `./plan-pa.sh pull` before touching one here).
 
 **Paused / dated**
-- **Phase 7 PAUSED 2026-12-12 after OR p3-972** (AWH; committed, pushed, deployed). Resume at p3-973 via `audit/verify/kit/or/RESUME_OR.md`: the last 7 OR entries (10630, 10803, 10818, 11014, 11033, 11053, 11092; four bot-walled), then the 13 OR leads; per-batch brief = `kit/or/extra_rules.txt`.
+- **Phase 7 RESTARTED 2026-12-12 (AWH):** OR queue DONE with p3-973 (committed, not pushed); now the 13 OR leads, one agent at a time, via `audit/verify/kit/or/RESUME_OR.md`. Then the next state by queue ranking = ON (Ontario). AWH 2026-12-12: phase 7 stays one thread, but extra threads are fine for side questions (e.g. roadside-stop research). Open call: Yellowjacket 10818, Emigrant Creek RD (541) 573-4300 (asks.md).
 - **2027-01-01:** also re-read 13191 Delintment Lake (Second Flat Fire, FSR 41 order to 2026-12-31).
 - **2027-01-01:** also re-read 10813 Mud Lake (Forest Order 06-16-01-26-03, Jul 21-Dec 31 2026, "The entire Mud Lake Campground"; with Anthony Lake 10666).
 - **Spring 2027:** re-read 10935 Wildcat (Ochoco; "Closed due to fire impacts" since ~2026-07, no date; drop at ~18 months, ~2028-01) and 10883 Willow Creek (Fremont-Winema) banner.

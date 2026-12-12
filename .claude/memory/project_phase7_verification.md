@@ -1,6 +1,6 @@
 ---
 name: project-phase7-verification
-description: state-by-state; AR COMPLETE 2026-12-07; OR PAUSED 2026-12-12 after p3-972, resume at p3-973 (last 7 entries, then 13 leads) via kit/or/RESUME_OR.md (18 OR entries left, ~2 batches; then 13 OR leads)
+description: state-by-state; AR COMPLETE 2026-12-07; OR QUEUE DONE 2026-12-12 (p3-973), OR leads 1-13 under way via kit/or/RESUME_OR.md; next state by queue ranking = ON
 metadata:
   node_type: memory
   type: project
@@ -157,3 +157,5 @@ Folders under `audit/` that this note cites were removed from the working tree o
 **2026-12-05:** OK finished (leads 1-25: splits Foss/Great Plains/Salt Plains/Quartz Mtn/Sequoyah/Bell Cow/Thunderbird/Beavers Bend Quail-Turkey + Fern; horse loops Bitter Creek and Sportsman Cove 1 skipped). Same day: --AWH-note audit (audit/awh_note_audit/), waterfront rulings on 3/17/650/661/698/709, Patoka 792 split (+15926 Fishermen), Gary's 130 dropped after AWH re-pointed trip 71. AR kit built from kit/ok/ (ar_head.txt); first batch p3-892.
 
 **2026-12-07: ARKANSAS COMPLETE** (queue p3-892..915 + leads 1-10: adds 15929-15932, Jefferson Ridge 5206 repinned out of the lake). Next id 15933. Next per AWH 2026-11-29 standing go-ahead: every remaining state in succession, one agent at a time, no per-state ask; build kit/<st>/ from kit/ar (state brief, lessons, templates).
+
+**2026-12-12 (later):** AWH "restart phase 7" - p3-973 (the last 7 OR entries) applied and committed (908cc5a2): OR QUEUE DONE. build_batch.sh misses leftovers that still sit in older batches/*.json (queue.py treats every batch file as pending) - write such a batch by hand with queue.dossier(). Now the 13 OR leads. **Next state after OR: Ontario** (top non-OR state in queue ranking; by size BC would be next - AWH asked which, answer given). Status 2026-12-12: 41 states/provinces complete; AR 14665 (cmausa.org 403) and OK 6623 (restored, no stamp) each one short; not started: BC WA ID ON QC AL MS LA NV MB NS NB NL PE (~2,940).
