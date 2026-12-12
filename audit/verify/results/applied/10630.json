@@ -1,0 +1,48 @@
+{
+ "id": 10630,
+ "checked": "2026-12-12",
+ "sources": [
+  "https://www.oregon.gov/odf/recreation/pages/camp.aspx (plain curl 2026-12-12): 'Campgrounds are first come, first served, except: Group campsites in the Tillamook State Forest - Jones Creek Campground, Nehalem Falls Campground'; 'Drive-in campsite: $20 per night (includes two vehicles)'; 'Walk-in tent site: $15 per night (includes two vehicles)'; 'developed campgrounds are generally open from mid-May through early-October'; 'Limit of 8 people and 2 vehicles per campsite'",
+  "https://www.oregon.gov/odf/recreation/_api/web/GetList('/odf/recreation/Lists/guides')/items (the SharePoint list behind camp.aspx's 'Find a camping area' table - sharePointListUrl '/odf/recreation/Lists/guides', view 'Campgrounds'; plain curl 2026-12-12, row modified 2026-10-05): 'Nehalem Falls Campground & Day-use Area'; Season 'Late-May to early-October'; status 'Closed for season'; Number of sites '14 vehicle sites, 6 walk-in tent sites. 1 group campsite (Reservations required, see notes*)'; Overnight fee '$20 vehicle sites, $15 walk-in tent sites, $5 extra vehicle'; Amenities 'Camp host, restrooms, picnic tables, fire rings, potable water, trash service, firewood available for purchase, river access, swimming'; Notes '*Reservations required for the group campsite at reserveamerica.com' (https://www.reserveamerica.com/explore/nehalem-falls-campground/OR/412154/overview), 'Day-use parking for river access.'; Contact 'Tillamook District, 503-842-2545'",
+  "https://www.oregon.gov/odf/recreation/guides/nehalem-falls-campground-map.pdf (ODF map, PDF dated 2025-04-17, plain curl 2026-12-12): drive-in sites A1-A11 and A13-A15 (14; no A12) on one loop between Foss Road and the Nehalem River, walk-in T1-T6 at the east end, Group, Host, restrooms, drinking water, day-use area by Foss Rd at the west end; facility trails from the loop to the river",
+  "https://www.oregon.gov/odf/recreation/pages/tillamookrec.aspx (stored website): HTTP 404 on 2026-12-12",
+  "Esri World_Imagery 500 m export at the pin (2026-12-12): the pin is on the wooded bench between the Nehalem (wetted channel ~20-35 m over bedrock and gravel bars) and Foss Road; the loop is under continuous canopy - no pad or bank visible"
+ ],
+ "groups": {
+  "booking": {
+   "values": {"reservable": false, "platform": "none", "fcfs": "always"},
+   "source": "https://www.oregon.gov/odf/recreation/pages/camp.aspx ('Campgrounds are first come, first served, except' the group sites at Jones Creek and Nehalem Falls; Nehalem Falls row '*Reservations required for the group campsite'), read 2026-12-12",
+   "method": "manual"
+  },
+  "fees": {
+   "values": {"nightly_low": 20, "nightly_high": 20, "currency": "USD", "extra_vehicle": {"included": 2, "amount": 5, "per": "night"}, "note": "Walk-in tent sites $15. The group site is reserved through ReserveAmerica."},
+   "source": "https://www.oregon.gov/odf/recreation/pages/camp.aspx (Nehalem Falls row '$20 vehicle sites, $15 walk-in tent sites, $5 extra vehicle'; 'Drive-in campsite: $20 per night (includes two vehicles)'), read 2026-12-12",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 14},
+   "source": "https://www.oregon.gov/odf/recreation/pages/camp.aspx (Nehalem Falls row '14 vehicle sites, 6 walk-in tent sites. 1 group campsite'), read 2026-12-12; ODF map PDF (A1-A11, A13-A15)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"potable_water": true},
+   "source": "https://www.oregon.gov/odf/recreation/pages/camp.aspx (Nehalem Falls row 'Camp host, restrooms, picnic tables, fire rings, potable water, trash service, firewood available for purchase, river access, swimming'), read 2026-12-12",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-25", "closes": "10-05", "note": "ODF: campground open late May to early October."},
+   "source": "https://www.oregon.gov/odf/recreation/pages/camp.aspx (Nehalem Falls row Season 'Late-May to early-October'; 'Closed for season' in December), read 2026-12-12",
+   "method": "manual"
+  }
+ },
+ "note": "Oregon Department of Forestry campground in the Tillamook State Forest along the Nehalem River, about 13 miles east of Manzanita on Foss Road: one drive-in loop, walk-in tent sites and a group site, with camp host, firewood for sale, river access and swimming at the falls day-use area. ODF publishes no vehicle length: call the Tillamook District to confirm fit. --Claude",
+ "summary": "ODF camp.aspx + its SharePoint campground list (row modified 2026-10-05) + ODF map PDF + imagery: $20 (+$5 extra vehicle past two), 14 drive-in sites, potable water and first-come (group site only on RA) confirmed; season added late May-early October; not waterfront stands (canopy); phone empty -> 503-842-2545; website tillamookrec.aspx 404 -> camp.aspx.",
+ "flags": [
+  "WEBSITE: stored https://www.oregon.gov/odf/recreation/pages/tillamookrec.aspx answers 404 -> replace with https://www.oregon.gov/odf/recreation/pages/camp.aspx (keep the map PDF https://www.oregon.gov/odf/recreation/guides/nehalem-falls-campground-map.pdf, live 2026-12-12).",
+  "PHONE: empty -> 503-842-2545 (ODF Tillamook District, the list row's Contact).",
+  "FIT: ODF states no vehicle length anywhere. The old note's 'Max length listed to 40 ft' (from oregonsbestcamping, an aggregator) is dropped and a call-the-district line added; the loop is a two-way forest road with back-in spurs on the map, nothing suggesting a limit under 23 ft.",
+  "WATERFRONT: not waterfront stands. The Nehalem here is ~20-35 m wetted over bedrock and gravel bars (riverfront/creekside borderline by width), but the whole loop is under continuous canopy; ODF's map puts the river-side sites (A6, A7, A9, A11) behind a facility trail through forest, and no page or photo ties a site to the bank. A lead only: a river-side site check (photos) could earn a view or creekside value for A7/A9/A11.",
+  "STATUS: list row 'Closed for season' is the normal off-season (season late May to early October) - not a closure.",
+  "PIN fine: stored 45.72643,-123.77123 = Google's pin, on the wooded bench inside the river bend; canopy hides the loop, so no move proposed."
+ ]
+}

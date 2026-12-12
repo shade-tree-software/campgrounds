@@ -2091,3 +2091,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 11007 Willow Point (p3-972, lakeview kept): county "prime lakefront sites"; its GIS map puts 29-31 and 33-35 ~26-35 m from the high-water vegetation line, but the scale was estimated from the ramp lot - lakefront lead (measure on imagery).
 - 10883 Willow Creek Fremont-Winema (p3-972, not waterfront kept): FS "located on the banks of Willow Creek"; pads unplaceable - creekside lead.
 - 10935 Wildcat Ochoco (p3-972, creekside -> not): site 1 ~25 m from Mill Creek, the loop 40-50 m.
+- 10630 Nehalem Falls (p3-973, not waterfront kept): river ~20-35 m; river-side sites A7/A9/A11 may sit on the bank under canopy - creekside/riverfront lead.
+- 11092 John P. Amacher (p3-973, not waterfront kept): North Umpqua ~40-70 m north behind a tree band and the river trail; the northern-edge sites may see the river - riverview lead (needs a site photo).
