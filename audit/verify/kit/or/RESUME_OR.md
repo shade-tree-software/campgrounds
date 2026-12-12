@@ -86,3 +86,4 @@ OR LEADS STARTED 2026-12-12 (standing go-ahead): lead 1 fish-lake-rogue launched
 - OR lead 7 (2026-12-12): pine-meadows-split SKIP (no split); 10727 season/note/evidence corrected. Next id 15940.
 - OR lead 8 (2026-12-12): loon-lake-east-shore SKIP - tent-only per BLM rec.gov listing, max 15 ft (ruling 1); separate from 10940 (own facility 10191050). Next id 15940.
 - OR lead 9 (2026-12-12): loon-lake-lodge-rv SKIP - price $64 ($57.60 GS), no gateway, Google 3.9 / RV Life 3.5 (tiebreaker); not 10940 (2.3 km SE, operator says unassociated). Reversible: add-ready fields in the result. Next id 15940.
+- OR lead 10 (2026-12-12): deschutes-rv-maupin SKIP - monthly-only posted rate (long-stay test 2); 385 m from 11056 Maupin City Park. Reversible: a 2025 RV Life camper booked 2 nights at $50 by phone. Next id 15940.
