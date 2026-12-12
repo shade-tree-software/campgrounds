@@ -25,8 +25,9 @@ heading, allowing for bends) and labels the rest "NB side", "EB side" and so on.
 anything else without a direction are offered either way. In "All directions" mode nothing is
 hidden; the label tells you which side it's on.
 
-1. **Plan day:** when a trip plan has a driving day dated today and the car is within 3 km of
-   that day's road line, stops are ordered by where they fall further along the line. Times are
+1. **Plan day:** when the car is within 3 km of a plan day's road line, stops are taken from that
+   day. Days dated up to two days either side of today count, so a trip running a day late or early
+   still follows its route (the one nearest today's date wins; AWH 2026-12-12). On that line, stops are ordered by where they fall further along the line. Times are
    0.89 × OSRM's car times (EKKO's measured pace at the wheel, no stops); a stop off the route adds
    its detour at about 30 mph. The day's own planned stops (a museum, a viewpoint, added on the plan
    page) lead the list as "Planned: …", up to two, with the time planned there. A day spent at a
@@ -48,8 +49,9 @@ The road line for a plan day is fetched from the public OSRM server using the pl
 ## Data
 
 `GET /api/car/data` on the site, with a per-phone key (`Authorization: Bearer`). The app keeps the
-last download for dead zones and re-checks when the car screen opens if the copy is over an hour
-old (a 304 costs almost nothing). The response never includes the home address or family
+last download for dead zones, shows it at once, and checks the site each time a screen comes to the
+front and every 30 minutes while one stays up, never in the background (AWH 2026-12-12; a 304
+costs almost nothing). The response never includes the home address or family
 locations.
 
 ## Install

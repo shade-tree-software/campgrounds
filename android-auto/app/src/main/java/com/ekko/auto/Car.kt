@@ -28,7 +28,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
-import java.time.LocalDate
 import java.util.concurrent.Executors
 
 class StopsCarAppService : CarAppService() {
@@ -56,8 +55,8 @@ class StopsScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycle
     private var lastRanked: Location? = null
     private var reverse = false
     private var status: String? = null
-    private var plan: Ranker.PlanState? = null
-    private var planKey: String? = null
+    private val plans = PlanPicker()
+    private val periodic = Runnable { backgroundRefresh() }
     private var loading = true
 
     private val rows: Int by lazy {
@@ -97,34 +96,35 @@ class StopsScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycle
             // An exception on this thread would kill the whole app, car screen included.
             try {
                 DataStore.loadCached(carContext)
-                val prefs = Prefs(carContext)
-                // Refresh on start when the copy is over an hour old; the saved copy serves meanwhile.
-                if (System.currentTimeMillis() - prefs.fetchedAt > 3600_000L) status = DataStore.refresh(carContext)
-                loadPlan()
+                plans.load(carContext)
             } catch (e: Exception) { status = "Could not load stops: " + (e.message ?: e.javaClass.simpleName) }
             main.post { loading = false; invalidate() }
+        }
+        // The saved copy shows at once; then ask the site whether anything changed
+        // (AWH 2026-12-12: on every return to the screen, and every half hour while
+        // it stays up; never in the background).
+        backgroundRefresh()
+    }
+
+    private fun backgroundRefresh() {
+        main.removeCallbacks(periodic)
+        main.postDelayed(periodic, REFRESH_EVERY_MS)
+        if (!Prefs(carContext).configured) return
+        io.execute {
+            try {
+                status = DataStore.refresh(carContext)
+                plans.load(carContext)
+            } catch (e: Exception) { status = "Could not refresh: " + (e.message ?: e.javaClass.simpleName) }
+            main.post { if (DataStore.snapshot != null) loading = false; invalidate() }
         }
     }
 
     override fun onStop(owner: LifecycleOwner) {
+        main.removeCallbacks(periodic)
         try { carContext.getSystemService(LocationManager::class.java).removeUpdates(listener) } catch (e: Exception) {}
     }
 
     override fun onDestroy(owner: LifecycleOwner) { io.shutdown() }
-
-    /** Today's plan leg and its road line, measured against the stops once. */
-    private fun loadPlan() {
-        val snap = DataStore.snapshot ?: return
-        val leg = snap.legs.firstOrNull { it.date == LocalDate.now().toString() }
-        if (leg == null) { plan = null; planKey = null; return }
-        val key = leg.date + leg.name
-        if (key == planKey && plan != null) return
-        val route = Route.forLeg(carContext, leg)
-        plan = route?.let {
-            Ranker.PlanState(leg, it, it.near(snap.roadside, 3 * 1609.344), it.near(snap.camps, 5 * 1609.344))
-        }
-        planKey = key
-    }
 
     private fun onLocation(loc: Location) {
         if (here != null && loc.accuracy > 200 && loc.provider == LocationManager.NETWORK_PROVIDER &&
@@ -166,8 +166,7 @@ class StopsScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycle
                 io.execute {
                     try {
                         status = DataStore.refresh(carContext)
-                        planKey = null
-                        loadPlan()
+                        plans.load(carContext, force = true)
                     } catch (e: Exception) { status = "Could not refresh: " + (e.message ?: e.javaClass.simpleName) }
                     main.post { loading = false; invalidate() }
                 }
@@ -179,7 +178,9 @@ class StopsScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycle
             return builder.setTitle("Next stops").setLoading(true).build()
         }
         lastRanked = loc
-        val result = Ranker.rank(snap, loc.latitude, loc.longitude, travel.bearing(), reverse, plan, rows)
+        val heading = travel.bearing()
+        val result = Ranker.rank(snap, loc.latitude, loc.longitude, heading, reverse,
+            plans.pick(loc.latitude, loc.longitude, heading), rows)
         val list = ItemList.Builder()
         for (e in result.entries) {
             val row = Row.Builder().setTitle(e.title).addText(e.text)

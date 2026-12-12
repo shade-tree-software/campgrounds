@@ -23,7 +23,6 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import java.text.DateFormat
-import java.time.LocalDate
 import java.util.Date
 import java.util.concurrent.Executors
 
@@ -44,8 +43,8 @@ class MainActivity : Activity() {
     private var here: Location? = null
     private var lastRanked: Location? = null
     private var reverse = false
-    private var plan: Ranker.PlanState? = null
-    private var planKey: String? = null
+    private val plans = PlanPicker()
+    private val periodic = Runnable { refresh(quiet = true) }
     private var busy = false
     private var status: String? = null
 
@@ -111,13 +110,15 @@ class MainActivity : Activity() {
         busy = true
         draw()
         io.execute {
-            DataStore.loadCached(applicationContext)
-            val prefs = Prefs(applicationContext)
-            if (prefs.configured && System.currentTimeMillis() - prefs.fetchedAt > 3600_000L)
-                status = DataStore.refresh(applicationContext)
-            loadPlan()
+            try {
+                DataStore.loadCached(applicationContext)
+                plans.load(applicationContext)
+            } catch (e: Exception) { status = "Could not load stops: " + (e.message ?: e.javaClass.simpleName) }
             main.post { busy = false; draw() }
         }
+        // Check the site on every return to the screen and every half hour while
+        // it stays up (an unchanged check is a cheap 304); the saved copy shows meanwhile.
+        refresh(quiet = true)
     }
 
     override fun onResume() {
@@ -132,6 +133,7 @@ class MainActivity : Activity() {
 
     override fun onStop() {
         super.onStop()
+        main.removeCallbacks(periodic)
         try { getSystemService(LocationManager::class.java).removeUpdates(listener) } catch (e: Exception) {}
     }
 
@@ -184,31 +186,23 @@ class MainActivity : Activity() {
         draw()
     }
 
-    private fun refresh() {
+    /** `quiet`: the automatic check, which keeps the list showing while it runs. */
+    private fun refresh(quiet: Boolean = false) {
+        main.removeCallbacks(periodic)
+        main.postDelayed(periodic, REFRESH_EVERY_MS)
         if (!Prefs(this).configured) { draw(); return }
-        busy = true
-        status = "Downloading…"
-        draw()
+        if (!quiet) {
+            busy = true
+            status = "Downloading…"
+            draw()
+        }
         io.execute {
-            status = DataStore.refresh(applicationContext)
-            planKey = null
-            loadPlan()
+            try {
+                status = DataStore.refresh(applicationContext)
+                plans.load(applicationContext, force = !quiet)
+            } catch (e: Exception) { status = "Could not refresh: " + (e.message ?: e.javaClass.simpleName) }
             main.post { busy = false; draw() }
         }
-    }
-
-    /** Today's plan leg and its road line, measured against the stops once (off the main thread). */
-    private fun loadPlan() {
-        val snap = DataStore.snapshot ?: return
-        val leg = snap.legs.firstOrNull { it.date == LocalDate.now().toString() }
-        if (leg == null) { plan = null; planKey = null; return }
-        val key = leg.date + leg.name
-        if (key == planKey && plan != null) return
-        val route = Route.forLeg(applicationContext, leg)
-        plan = route?.let {
-            Ranker.PlanState(leg, it, it.near(snap.roadside, 3 * 1609.344), it.near(snap.camps, 5 * 1609.344))
-        }
-        planKey = key
     }
 
     private fun onLocation(loc: Location) {
@@ -303,7 +297,9 @@ class MainActivity : Activity() {
             loc == null -> message("Waiting for a location fix…")
             else -> {
                 lastRanked = loc
-                val result = Ranker.rank(snap, loc.latitude, loc.longitude, travel.bearing(), reverse, plan, PHONE_ROWS)
+                val heading = travel.bearing()
+                val result = Ranker.rank(snap, loc.latitude, loc.longitude, heading, reverse,
+                    plans.pick(loc.latitude, loc.longitude, heading), PHONE_ROWS)
                 title.text = "Next stops · " + result.mode
                 val real = result.entries.filter { it.place != null }
                 val shown = if (real.isEmpty()) result.entries.take(1) else real

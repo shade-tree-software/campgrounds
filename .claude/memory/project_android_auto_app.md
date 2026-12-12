@@ -18,3 +18,4 @@ AWH 2026-12-07 replaced "add roadside stops to the Florida plan" with a sideload
 
 2026-12-11: UnknownAuto install WORKED - app in the AA launcher and on the car screen. Launch then showed 'unexpected error': ListTemplate's action strip (ACTIONS_CONSTRAINTS_SIMPLE) allows only ONE titled action and ours had two (Reverse + Refresh) - Refresh made an icon action, background loads wrapped in try/catch. Updates must be installed through UnknownAuto every time.
 2026-12-12: build 7 (icon Refresh) WORKS on the car screen (AWH). Car side verified on a real car.
+2026-12-12 (AWH 'do that now'): build 8 changes - checks the site on every return to the screen + every 30 min while up (saved copy shown first, never in the background); PlanPicker follows whichever plan leg dated within +-2 days the car is on (nearest date wins), so a trip a day late/early keeps plan mode. Needs a UnknownAuto install; untested until AWH drives with it.
