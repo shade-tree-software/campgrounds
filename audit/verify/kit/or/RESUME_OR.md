@@ -82,3 +82,4 @@ OR LEADS STARTED 2026-12-12 (standing go-ahead): lead 1 fish-lake-rogue launched
 - OR lead 3 (2026-12-12): silver-fox-rv SKIP - renamed Clackamas River RV Park; $60.12 overnight (operator, 2025-04-01), no gateway (Portland 47 km), Google 3.8/78, spaces 1-119 monthly leases. Next id 15938.
 - OR lead 4 (2026-12-12): lake-selmac-split SPLIT - 11082 -> Osprey Loop (parent_edits applied), Mallard Loop 15938 (15 FHU 50A, not waterfront, season blank: CampLife sold no Jan dates). New leads 14 (Eagle/Heron self-contained RV sites, Water-front tags) and 15 (Lake Selmac Resort). Next id 15939.
 - OR lead 5 (2026-12-12): valley-view-rv-silver-lake ADD as 'Valley View RV Park (Silver Lake)' (name reused by NV 14697) - borderline long-stay/workforce keep, ruling 10; ask logged. New lead 16. Next id 15940.
+- OR lead 6 (2026-12-12): miller-lane-phillips SKIP - duplicate of 10667 Millers Lane (FS pin identical). Next id 15940.
