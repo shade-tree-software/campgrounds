@@ -118,12 +118,13 @@ object Ranker {
     private fun coneRank(snap: Snapshot, lat: Double, lng: Double, dir: Double,
                          rows: Int, roadsideRows: Int, leg: Leg?): Result {
         fun inCone(p: Place) = Geo.angleDiff(Geo.bearing(lat, lng, p.lat, p.lng), dir) <= 50
+        val planned = plannedOffRoute(leg, lat, lng)
         val road = snap.roadside.asSequence()
             .map { it to Geo.meters(lat, lng, it.lat, it.lng) }
             // Off the plan only the car's heading is known and the road may bend before
             // the stop, so only a clearly opposite carriageway (over 120 degrees) is hidden.
             .filter { (p, d) -> d in 300.0..(100 * MI) && inCone(p) && !wrongSide(p, dir, 120.0) }
-            .sortedBy { it.second }.take(roadsideRows)
+            .sortedBy { it.second }.take(maxOf(1, roadsideRows - planned.size))
             .map { (p, d) -> entry(p, d * ROAD_FACTOR, d * ROAD_FACTOR / ROAD_SPEED, null, false) }.toList()
         val maxCampM = CAMP_HORIZON_S * ROAD_SPEED / ROAD_FACTOR
         val camps = snap.camps.asSequence().filter { !it.closed }
@@ -138,14 +139,16 @@ object Ranker {
         camps.filter { it.first.id != leg?.campgroundId }.take(if (picked.isEmpty()) 3 else 2)
             .forEach { (p, d) -> picked.add(entry(p, d * ROAD_FACTOR, d * ROAD_FACTOR / ROAD_SPEED, null, false)) }
         return Result("Heading " + Geo.compass(dir).substringAfter(' '),
-            pad((road + picked).toMutableList(), rows, "Nothing else ahead within range"))
+            pad((planned + road + picked).toMutableList(), rows, "Nothing else ahead within range"))
     }
 
     private fun allRank(snap: Snapshot, lat: Double, lng: Double, rows: Int, roadsideRows: Int, leg: Leg?): Result {
         fun e(p: Place, d: Double, tonight: Boolean) = entry(p, d * ROAD_FACTOR, d * ROAD_FACTOR / ROAD_SPEED,
             null, tonight, toward = Geo.bearing(lat, lng, p.lat, p.lng))
+        val planned = plannedOffRoute(leg, lat, lng)
         val road = snap.roadside.map { it to Geo.meters(lat, lng, it.lat, it.lng) }
-            .filter { it.second >= 300 }.sortedBy { it.second }.take(roadsideRows).map { e(it.first, it.second, false) }
+            .filter { it.second >= 300 }.sortedBy { it.second }.take(maxOf(1, roadsideRows - planned.size))
+            .map { e(it.first, it.second, false) }
         val maxCampM = CAMP_HORIZON_S * ROAD_SPEED / ROAD_FACTOR
         val camps = snap.camps.filter { !it.closed }.map { it to Geo.meters(lat, lng, it.lat, it.lng) }
             .filter { it.second in 300.0..maxCampM }.sortedBy { it.second }
@@ -153,6 +156,20 @@ object Ranker {
         leg?.campgroundId?.let { id -> camps.firstOrNull { it.first.id == id }?.let { picked.add(e(it.first, it.second, true)) } }
         camps.filter { it.first.id != leg?.campgroundId }.take(if (picked.isEmpty()) 3 else 2)
             .forEach { picked.add(e(it.first, it.second, false)) }
-        return Result("All directions", pad((road + picked).toMutableList(), rows, "Nothing else within range"))
+        return Result("All directions", pad((planned + road + picked).toMutableList(), rows, "Nothing else within range"))
     }
+
+    /**
+     * Today's planned stops while the car is not yet on the plan's route (AWH
+     * 2026-12-13): the route starts at the plan's public start point, not at
+     * home, so in the driveway, or anywhere over 3 km from the line, the plan
+     * list never showed them. Up to two, in the plan's order, each with an arrow
+     * and distance from the car; a stop the car is at (within 300 m) is skipped.
+     * Shown whatever the heading, since leaving home can point anywhere.
+     */
+    private fun plannedOffRoute(leg: Leg?, lat: Double, lng: Double): List<Entry> =
+        (leg?.stops ?: emptyList()).map { it to Geo.meters(lat, lng, it.lat, it.lng) }
+            .filter { it.second >= 300 }.take(2)
+            .map { (p, d) -> entry(p, d * ROAD_FACTOR, d * ROAD_FACTOR / ROAD_SPEED, null, false,
+                toward = Geo.bearing(lat, lng, p.lat, p.lng)) }
 }

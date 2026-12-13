@@ -49,6 +49,12 @@ hidden; the label tells you which side it's on.
    distance ("↙ 1.2 mi SW") and points from you to the stop; it says nothing about which side of
    the road the stop serves (that's the "NB side" label).
 
+   In steps 3 and 4, a day with a plan still leads with that day's planned stops, up to two in the
+   plan's order, each with its arrow and distance from the car, whatever the heading (AWH
+   2026-12-13). The plan's line starts at its public start point, not at home, so in the driveway
+   (or anywhere over 3 km from the line) step 1 can't show them. A stop you're at (within 300 m)
+   is skipped.
+
 **Reverse** on the car screen flips "ahead" (for when you've turned around). **Refresh** re-downloads.
 
 The road line for a plan day is fetched from the public OSRM server using the plan's own points
