@@ -32,21 +32,39 @@ object Ranker {
     }
 
     fun rank(snap: Snapshot, lat: Double, lng: Double, heading: Double?, reverse: Boolean,
-             plan: PlanState?, rows: Int, detour: PlanState? = null): Result {
+             plan: PlanState?, rows: Int, detour: PlanState? = null, home: DoubleArray? = null): Result {
         val roadsideRows = maxOf(2, rows - 3)
         plan?.let { ps ->
             val here = ps.route.project(lat, lng, heading)
-            if (here.offM <= 3000) return planRank(ps, here, reverse, rows, roadsideRows)
+            if (here.offM <= 3000) return withHome(planRank(ps, here, reverse, rows, roadsideRows), home, lat, lng, ps.leg.toEnd)
         }
         // Off the plan but still bound for the day's campground: the fastest road there.
         if (detour != null && !reverse) {
-            return planRank(detour, detour.route.project(lat, lng, heading), false, rows, roadsideRows)
+            return withHome(planRank(detour, detour.route.project(lat, lng, heading), false, rows, roadsideRows),
+                home, lat, lng, detour.leg.toEnd)
         }
         if (heading != null) {
             val dir = if (reverse) (heading + 180) % 360 else heading
-            return coneRank(snap, lat, lng, dir, rows, roadsideRows, plan?.leg)
+            return withHome(coneRank(snap, lat, lng, dir, rows, roadsideRows, plan?.leg), home, lat, lng, true)
         }
-        return allRank(snap, lat, lng, rows, roadsideRows, plan?.leg)
+        return withHome(allRank(snap, lat, lng, rows, roadsideRows, plan?.leg), home, lat, lng, true)
+    }
+
+    /**
+     * The phone's saved home as the list's last row (AWH 2026-12-13): on a plan's
+     * drive home (or a day trip), and whenever the car isn't following a plan.
+     * It takes the first empty row, else the last one; not shown once home.
+     */
+    private fun withHome(res: Result, home: DoubleArray?, lat: Double, lng: Double, show: Boolean): Result {
+        if (!show || home == null || res.entries.isEmpty()) return res
+        val d = Geo.meters(lat, lng, home[0], home[1])
+        if (d < 300) return res
+        val e = entry(Home.place(home), d * ROAD_FACTOR, d * ROAD_FACTOR / ROAD_SPEED, null, false,
+            toward = Geo.bearing(lat, lng, home[0], home[1]))
+        val list = res.entries.toMutableList()
+        val i = list.indexOfFirst { it.place == null }
+        list[if (i >= 0) i else list.size - 1] = e
+        return Result(res.mode, list)
     }
 
     private fun miles(m: Double) = if (m < 10 * MI) String.format("%.1f mi", m / MI) else "${Math.round(m / MI)} mi"

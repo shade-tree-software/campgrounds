@@ -55,6 +55,7 @@ class MainActivity : Activity() {
     private lateinit var reverseBtn: Button
     private lateinit var info: TextView
     private lateinit var navBtn: Button
+    private lateinit var homeBtn: Button
 
     private val listener = object : LocationListener {
         override fun onLocationChanged(location: Location) = onLocation(location)
@@ -89,6 +90,9 @@ class MainActivity : Activity() {
         navBtn = Button(this).apply { textSize = 16f; setOnClickListener { pickNavApp() } }
         root.addView(navBtn, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(52)))
         showNavApp()
+        homeBtn = Button(this).apply { textSize = 16f; setOnClickListener { homeTapped() } }
+        root.addView(homeBtn, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(52)))
+        showHome()
         list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(8), 0, dp(8)) }
         info = TextView(this).apply { textSize = 13f; setPadding(0, dp(16), 0, dp(16)); alpha = 0.7f }
         val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -217,6 +221,41 @@ class MainActivity : Activity() {
         if (moved > 400f) draw()
     }
 
+    private fun showHome() {
+        homeBtn.text = if (Home.get(this) == null) "Set home here" else "Home saved · Forget home"
+    }
+
+    /**
+     * Save where the phone is as home, or forget it (AWH 2026-12-13). Kept on this
+     * phone only; see Home. Plans are re-joined to it right away.
+     */
+    private fun homeTapped() {
+        if (Home.get(this) != null) {
+            AlertDialog.Builder(this).setTitle("Forget home?")
+                .setMessage("The Home row and the plan drives' last stretch to the house go away until you set it again.")
+                .setPositiveButton("Forget") { _, _ -> Home.clear(this); homeChanged() }
+                .setNegativeButton("Cancel", null).show()
+            return
+        }
+        val loc = here
+        if (loc == null || loc.accuracy > 100) {
+            status = "Waiting for an accurate location fix before saving home."
+            draw(); return
+        }
+        AlertDialog.Builder(this).setTitle("Set home here?")
+            .setMessage("Saves where this phone is now as home. It stays on this phone and is never sent anywhere.")
+            .setPositiveButton("Save") { _, _ -> Home.set(this, loc.latitude, loc.longitude); homeChanged() }
+            .setNegativeButton("Cancel", null).show()
+    }
+
+    private fun homeChanged() {
+        showHome()
+        io.execute {
+            try { plans.load(applicationContext) } catch (e: Exception) {}
+            main.post { draw() }
+        }
+    }
+
     private fun showNavApp() {
         navBtn.text = "Navigate with: " + NAV_LABELS[NAV_KEYS.indexOf(Prefs(this).navApp).coerceAtLeast(0)]
     }
@@ -302,7 +341,7 @@ class MainActivity : Activity() {
                 val plan = plans.pick(loc.latitude, loc.longitude, heading)
                 val det = detour.get(snap, plan, loc.latitude, loc.longitude, heading, io) { main.post { draw() } }
                 Visited.note(this@MainActivity, plan, loc.latitude, loc.longitude, heading, reverse)
-                val result = Ranker.rank(snap, loc.latitude, loc.longitude, heading, reverse, plan, PHONE_ROWS, det)
+                val result = Ranker.rank(snap, loc.latitude, loc.longitude, heading, reverse, plan, PHONE_ROWS, det, Home.get(this@MainActivity))
                 title.text = "Next stops · " + result.mode
                 val real = result.entries.filter { it.place != null }
                 val shown = if (real.isEmpty()) result.entries.take(1) else real

@@ -28,10 +28,13 @@ class PlanPicker {
             val off = Math.abs(ChronoUnit.DAYS.between(today, d)).toInt()
             if (off <= WINDOW_DAYS) off to leg else null
         }.sortedBy { it.first }
-        val k = today.toString() + "|" + snap.generated + "|" + legs.joinToString(",") { it.second.date + it.second.name }
+        val home = Home.get(context)
+        val k = today.toString() + "|" + snap.generated + "|" + legs.joinToString(",") { it.second.date + it.second.name } +
+            "|" + (home?.joinToString(",") ?: "")
         if (!force && k == key) return
         cands = legs.mapNotNull { (off, leg) ->
-            Route.forLeg(context, leg)?.let { r ->
+            Route.forLeg(context, leg)?.let { r0 ->
+                val r = home?.let { r0.withHome(it, leg.fromStart, leg.toEnd) } ?: r0
                 Cand(off, Ranker.PlanState(leg, r, r.near(snap.roadside, 3 * MI), r.near(snap.camps, 5 * MI)))
             }
         }
@@ -93,6 +96,7 @@ class Detour {
         }
         if (Geo.meters(lat, lng, leg.to[0], leg.to[1]) < ARRIVED_M) return null
         if (snap.guard.any { Geo.meters(lat, lng, it[0], it[1]) < GUARD_M }) return null
+        Home.point?.let { if (Geo.meters(lat, lng, it[0], it[1]) < GUARD_M) return null }
         val now = SystemClock.elapsedRealtime()
         if (pending || (lastTry != 0L && now - lastTry < RETRY_MS)) return null
         pending = true; lastTry = now

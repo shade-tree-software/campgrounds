@@ -112,6 +112,25 @@ class Route(val pts: List<DoubleArray>, val cumM: DoubleArray, val cumS: DoubleA
         return out
     }
 
+    /**
+     * This line joined to the phone's saved home by a straight segment at either
+     * end (AWH 2026-12-13): no request is made, so home never leaves the phone.
+     * The segment counts 1.3 road metres per straight metre at about 35 mph.
+     */
+    fun withHome(home: DoubleArray, atStart: Boolean, atEnd: Boolean): Route {
+        if (!atStart && !atEnd) return this
+        val p = ArrayList<DoubleArray>(); val m = ArrayList<Double>(); val s = ArrayList<Double>()
+        fun seg(a: DoubleArray, b: DoubleArray) {
+            val d = Geo.meters(a[0], a[1], b[0], b[1]) * 1.3
+            m.add(m.last() + d); s.add(s.last() + d / 15.6); p.add(b)
+        }
+        p.add(if (atStart) home else pts[0]); m.add(0.0); s.add(0.0)
+        if (atStart) seg(home, pts[0])
+        for (i in 1 until pts.size) { p.add(pts[i]); m.add(m.last() + cumM[i] - cumM[i - 1]); s.add(s.last() + cumS[i] - cumS[i - 1]) }
+        if (atEnd) seg(pts.last(), home)
+        return Route(p, m.toDoubleArray(), s.toDoubleArray())
+    }
+
     companion object {
         /**
          * Fetch the leg's road line from the public OSRM server and keep it as a

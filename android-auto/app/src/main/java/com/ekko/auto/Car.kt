@@ -183,7 +183,7 @@ class StopsScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycle
         val plan = plans.pick(loc.latitude, loc.longitude, heading)
         val det = detour.get(snap, plan, loc.latitude, loc.longitude, heading, io) { main.post { invalidate() } }
         Visited.note(carContext, plan, loc.latitude, loc.longitude, heading, reverse)
-        val result = Ranker.rank(snap, loc.latitude, loc.longitude, heading, reverse, plan, rows, det)
+        val result = Ranker.rank(snap, loc.latitude, loc.longitude, heading, reverse, plan, rows, det, Home.get(carContext))
         val list = ItemList.Builder()
         for (e in result.entries) {
             val row = Row.Builder().setTitle(e.title).addText(e.text)

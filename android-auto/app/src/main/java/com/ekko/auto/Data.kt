@@ -40,6 +40,9 @@ data class Leg(
     val campgroundId: Int?,
     val stops: List<Place> = emptyList(),
     val outing: Boolean = false,
+    /** Leaves from the plan's public start point (its first drive), or ends at it (the drive home). */
+    val fromStart: Boolean = false,
+    val toEnd: Boolean = false,
 )
 
 class Snapshot(
@@ -216,7 +219,9 @@ object DataStore {
                     legs.add(Leg(o.optString("date"), if (o.isNull("day")) null else o.optInt("day"),
                         point(o.optJSONArray("from")), via, to, o.optString("name"),
                         if (o.isNull("campground_id")) null else o.optInt("campground_id"),
-                        stops, o.optBoolean("outing")))
+                        stops, o.optBoolean("outing"),
+                        fromStart = i == 0 && !o.isNull("from"),
+                        toEnd = o.optString("name") == "Home" && o.isNull("campground_id") && !o.optBoolean("outing")))
                 }
             }
         }

@@ -57,6 +57,13 @@ hidden; the label tells you which side it's on.
    plan's line past it going the plan's way. The phone remembers those for the rest of the day
    (a restart keeps them), so the drive home doesn't point back at the store.
 
+**Home (AWH 2026-12-13).** The site never sends the home address, so the phone screen has **Set
+home here** (saves where the phone is, once its fix is within 100 m) and **Forget home**. It stays on
+the phone and is never sent anywhere. With it saved: a plan's first drive and its drive home are
+joined to it by a straight segment drawn on the phone (no OSRM request), so near the house you're on
+the plan's line; the list ends with a **Home** row (arrow, distance, tap to navigate) on a drive home
+or day trip and whenever no plan is being followed; and no new route is asked for within 15 km of it.
+
 **Reverse** on the car screen flips "ahead" (for when you've turned around). **Refresh** re-downloads.
 
 The road line for a plan day is fetched from the public OSRM server using the plan's own points
