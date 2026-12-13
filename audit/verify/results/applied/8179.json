@@ -1,0 +1,57 @@
+{
+  "id": 8179,
+  "checked": "2026-12-13",
+  "sources": [
+    "https://www.ontarioparks.ca/park/inverhuron (2026 Operating Dates 'Inverhuron [Day Use] [Camping] [Roofed Accommodation] April 24, 2026 to November 1, 2026'; facility icons 'Campsites (Car Camping) (240)', 'Campsites (Electrical) (222)', 'Campsites (RV Pullthrough) (47)', 'Campsites (Total) (242)', 'Comfort Station(s) (6)', Showers, 'Laundromat (0)', 'Park Store (1)', 'Toilets (Vault Privies) (6)', 'Trailer Dump / Fill Stations (1)', 'Boat Launch(es) (1)', 'Dog Beaches (1)'; Alerts 0; 'Phone: 519-368-1959'; 'Prized for its sandy beach, dunes and glorious sunsets')",
+    "https://www.ontarioparks.ca/park/inverhuron/camping ('Inverhuron has three campgrounds ... electrical service and pull-through sites ideal for larger RVs ... All sites are treed, spacious and have a level surface ... you need to bring an extra long extension cord to reach the electrical outlet'; poison ivy note; camp cabins 301-308 'a short walk away from a comfort station with flush toilets')",
+    "https://www.ontarioparks.ca/pdf/maps/inverhuron/campground_map.pdf (2025-09-25 campground map, 300 m scale bar: Gunn Point 1-76, Lime Kiln 101-186, Holmes Bay 201-278; electrical vs non-electrical sites; Chain Trail along the Lake Huron shore on the campgrounds' west and north edges) and https://www.ontarioparks.ca/pdf/maps/inverhuron/park_map.pdf (overview: campgrounds on the west point, sand beach and main parking to the south-east, exclusion zone 'No Public Access' to the north-west, park entrance on Jordan Rd); /park/inverhuron/maps 'Park Office Latitude: 44.30039235 Longitude: -81.57963959'",
+    "https://reservations.ontarioparks.ca/api/resourceLocation - one curl 2026-12-13: 403 Azure WAF captcha (not retried); audit/state_park_fees/on_booking_fees_2026-10-12.json used instead (Inverhuron Provincial Park, read 2026-10-12: Gunn Point / Lime Kiln / Holmes Bay; electrical 111 at 47.50 and 111 at 52.50, all 'Electrical Service=15/30 Amps'; non-electrical 18 (Lime Kiln) at 42.00; every schedule allows 'Trailer or RV up to 32ft'; 240 sites)",
+    "Esri World_Imagery exports around 44.3025,-81.5915 (1.3 m/px), 44.3022,-81.6000 (0.78 m/px), 44.3040,-81.5966 (0.29 m/px) and 44.3008,-81.6002 (0.22 m/px)"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {
+        "electric": 30
+      },
+      "source": "audit/state_park_fees/on_booking_fees_2026-10-12.json (reservations.ontarioparks.ca, read 2026-10-12): every Inverhuron electrical schedule 'Electrical Service=15/30 Amps'; park page 'Campsites (Electrical) (222)', read 2026-12-13",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 240,
+        "pull_through": true
+      },
+      "source": "https://www.ontarioparks.ca/park/inverhuron facility icons 'Campsites (Car Camping) (240)', 'Campsites (RV Pullthrough) (47)', read 2026-12-13",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "showers": true,
+        "flush_toilets": true,
+        "vault_toilets": true,
+        "dump": true,
+        "camp_store": true
+      },
+      "source": "https://www.ontarioparks.ca/park/inverhuron facility icons (active): Showers, 'Comfort Station(s) (6)', 'Toilets (Vault Privies) (6)', 'Trailer Dump / Fill Stations (1)', 'Park Store (1)'; /camping page 'comfort station with flush toilets', read 2026-12-13",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true
+      },
+      "source": "https://www.ontarioparks.ca/park/inverhuron ('Reserve Online' to reservations.ontarioparks.ca); GTC fee cache 2026-10-12 lists all 240 sites bookable, read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "Ontario Parks park on Lake Huron near Tiverton, north of Kincardine. Three campgrounds - Gunn Point (1-76), Lime Kiln (101-186) and Holmes Bay (201-278) - fill a wooded point between two bays, with the Chain Trail along the cobble shore at their edge; a sandy main beach with dunes lies just south-east. Sites are treed, level and spacious, but an electrical pedestal can be well away from the pad, so bring a long extension cord. Boat launch and dog beach. Poison ivy grows throughout the park, and a no-public-access exclusion zone borders its north-west end. --Claude",
+  "summary": "Park page (icons, dates, phone, alerts 0), camping page, 2025 campground and overview maps, GTC fee cache (live booking walled, one try) and imagery read. Season Apr 24 - Nov 1 2026 confirmed. Hookups electric 30 (15/30 A) added; sites 240 + pull-through confirmed (manual); showers, flush/vault toilets, dump, store added; reservable confirmed. Fees as stored confirmed. Waterfront lead coastal inland -> coastal shore. Note rewritten.",
+  "flags": [
+    "WATERFRONT LEAD (stored coastal inland; recommend COASTAL SHORE, reviewer decides): Lake Huron is a Great Lake. The three campgrounds fill the point and their north-west edge runs along the shore: on imagery (0.22-0.29 m/px) the nearest pads - e.g. a trailer pad at about 44.3009,-81.6002 and the Holmes Bay spurs near 44.3038,-81.5970 - are ~15-35 m from the open cobble shore, with only the Chain Trail and a thin strip of conifers between. By the map the edge sites are Gunn Point 59-61, Lime Kiln 157-166 and Holmes Bay 252-256. A lightly filtered view of the lake from those sites is very likely, and the brief and the park page ('Prized for its sandy beach, dunes and glorious sunsets') treat Inverhuron as a dune-shore park - but the campgrounds are on wooded ground behind a cobble shore, the open dunes are by the main beach to the south-east, and no site photo could be read (GoingToCamp walled), so the view rests on geometry under canopy. Not lakefront: no open apron (a tree strip lies between every pad and the shore).",
+    "FEES: stored 42.00 (non-electrical, 18 Lime Kiln sites) with electric +5.50 confirmed against the cache (electrical 47.50 for 111 sites and 52.50 for 116 premium sites - fee levels A and AA). Left as stored.",
+    "SITES: 222 of 240 electrical (15/30 A); every schedule allows 'Trailer or RV up to 32ft' (uniform - may be a placeholder). 8 camp cabins (301-308) on the north shore.",
+    "LAUNDRY: the park page shows the laundromat icon with a count of 0 while the campground map's legend draws a laundry - left unknown.",
+    "SPLIT: not a candidate - the three campgrounds are contiguous on one road system, centres ~0.3-0.5 km apart.",
+    "PHONE 519-368-1959 confirmed. WEBSITES: ontarioparks.ca page live; GoingToCamp deep link unopenable (WAF) - kept.",
+    "PIN fine: stored 44.3010,-81.5966 is inside the campground loops (the park office is ~1.4 km east at 44.30039,-81.57964)."
+  ]
+}

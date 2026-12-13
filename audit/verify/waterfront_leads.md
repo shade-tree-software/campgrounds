@@ -2115,3 +2115,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8256 Fushimi Lake (p3-980, ON, not kept): sites 14-22 and 42-44 - lakeview lead.
 - 8368 Fort William Historical Park (p3-980, ON, not kept): Kaministiquia 40-60 m behind a treed bank - riverview lead.
 - 8229 Halfway Lake (p3-980, ON, lakeview -> not): Wild Rose 42-53 may glimpse Raven Lake.
+- 8179 Inverhuron PP (p3-981, ON, coastal inland kept): edge sites Gunn Point 59-61, Lime Kiln 157-166, Holmes Bay 252-256 are 15-35 m from the Lake Huron cobble shore behind a thin conifer strip (44.3009,-81.6002 / 44.3038,-81.5970) - coastal shore lead if the lake is shown in sight from them (site photos behind GoingToCamp).

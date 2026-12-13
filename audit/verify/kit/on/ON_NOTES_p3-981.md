@@ -1,0 +1,12 @@
+# Ontario notes, p3-981 (2026-12-13)
+- Happy Land (12662): Camping In Ontario slug happy-land-park -> 301 happy-land-park-ltd (0 Full Season / 10 tent / 90 RV).
+- Owen Sound (Harrison Park): owensoundtourism.ca camping page has 2026 fee (C$67.40 incl. HST + 4% MAT), season, site count, hookups; booking on cityofowensound.perfectmind.com (BookMe4 widget); map PDF is drawn north-left.
+- Ontario Parks: /park/<slug>/camping gives per-campground counts for multi-campground parks (Lake Superior: Rabbit Blanket 60 sites / 20 electrical); the old stored counts were park-wide.
+- Killbear: booking cache has 10 sites 'Electrical Service=20/30/50 Amps' -> electric 50; cache electric count (433) disagrees with the park page (252).
+- Killbear/Kettle Lakes campground positions: park_map.pdf calibrated on the /maps points (gatehouse, day use, visitor centre) gives centroids to +/-150 m.
+- Jerlin RV (8362): business.site dead, no Google Maps listing by name or phone; RV Life Algolia (public key in audit/private_gap_list.py) gives star_rating + count.
+- DuckDuckGo html = human challenge; Bing returns junk for rare names.
+- Wix 'Table Master' rate tables load in an iframe (wix-visual-data.appspot.com) - pwframes.py (default-UA headless, prints every frame's text) reads them (Lakewood 2027 rates).
+- SCRCA (St. Clair Region CA): scrca.on.ca pages sit behind Cloudflare (403 / security check); wp-content PDFs fetch fine. 2026 fees: /wp-content/uploads/2026/03/SCRCA-2026-Approved-Fees.pdf (Schedule 2, tax included); policies /wp-content/uploads/2024/01/SC-*.pdf; park page via Wayback. stclair.goingtocamp.com = WAF 403.
+- Lazy Rock (12667): MotoPress categories /accommodation-category/rv-sites/lakeside-rv list the lakeside nightly sites; 2027 park map at /wp-content/uploads/2026/12/2027_Park_Map.jpg colours seasonal vs nightly.
+- Esri export 500 at ~75 m half-width near Mattawa; 160 m worked (crop + upscale instead).

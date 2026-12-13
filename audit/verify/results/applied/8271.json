@@ -1,0 +1,98 @@
+{
+  "id": 8271,
+  "checked": "2026-12-13",
+  "sources": [
+    "https://www.scrca.on.ca/portfolio/lorne-c-henderson-conservation-area/ - live page 403 to curl and a Cloudflare security check in headless Chromium (not attempted); read from the Wayback copy of 2025-08-03 (http://web.archive.org/web/20250803074532/https://www.scrca.on.ca/portfolio/lorne-c-henderson-conservation-area/): 'Vehicular access is restricted during the winter season (November – May) and washroom facilities are closed.'; 'This family-oriented campground is nestled among a series of wildlife ponds and nature trails. Amenities on the 135 ha (330 acre) site include nature trails, a 25 ft. x 50 ft. swimming pool, a modern washroom facility, and a mini-golf course. This Conservation Area offers both overnight and seasonal camping. Most sites are serviced with hydro and water. Radio-free unserviced sites are available.'; 'Phone: 519-882-2280 (in-season) 519-245-3710 (off-season)'; 'Reserve a Campsite' -> https://stclair.goingtocamp.com/",
+    "https://www.scrca.on.ca/wp-content/uploads/2026/03/SCRCA-2026-Approved-Fees.pdf (fetched directly, linked as 'SCRCA Fee Policy and Schedule of Fees – 2026' on the Wayback copy of /about-us/publications/ of 2026-05-01): Schedule 2 'Note: All fees include applicable taxes'; Reservation Fee $15.00, Cancellation $20.00, Change $6.00; 'Peak Season June 20, 2026 – September 1, 2026': Daily Unserviced $46.00, Serviced (hydro & water) $58.00, Serviced (hydro only) $52.00; 'Off-Peak: May 1 – June 18, 2026; September 2 – October 17, 2026 (excludes Victoria Day Weekend & Thanksgiving Weekend - long weekends at peak season rates)': Unserviced $38.00, hydro & water $45.00, hydro only $40.00; weekly/monthly rates; 'Seasonal Camping Season Fees – May 1 – October 18, 2026' $3,388; Overnight Visitors (per person) $10.00; Sewage Pump Out per service $55.00",
+    "https://www.scrca.on.ca/wp-content/uploads/2024/01/SC-Overnight-Camping-Reservation-Policy.pdf ('2025 Conservation Area Policies & Regulations - Overnight Camping Reservations': 'Reservations can be made on-line only at stclair.goingtocamp.com beginning Monday January 13 at 8:30am'; by phone from March 15; 'All campsite reservations are site specific' and paid in full; 'A 3 night reservation that includes either a Friday and Saturday, or a Saturday and Sunday, is required for the following holiday weekends: Victoria Day ... Canada Day long weekend when July 1 falls on a Friday, Saturday, Sunday, or Monday ... Civic ... Labour Day'; permit covers 'four adults or one family unit'; 'A maximum of six overnight campers including occupants and visitors'; check-in after 2 pm, check-out before noon)",
+    "https://www.scrca.on.ca/wp-content/uploads/2015/02/map-henderson-campgound.pdf (campground map dated 2015: serviced sites 1-145 in loops 1-51, 52-90, 91-126, 127-145 west of the pond chain; 'Radio Free Tent Camping (unserviced) 146-155'; washrooms/showers, dump stations (two), swimming pool, playground, visitor centre, viewing tower, trails)",
+    "https://stclair.goingtocamp.com/api/resourceLocation - one curl 2026-12-13: HTTP 403 (WAF), not retried",
+    "Esri World_Imagery exports around 42.8805,-82.1835 (0.93 m/px), 42.8790,-82.1858 (0.49 m/px) and 42.8772,-82.1852 (0.27 m/px)"
+  ],
+  "groups": {
+    "season": {
+      "values": {
+        "year_round": false,
+        "opens": "05-01",
+        "closes": "10-17"
+      },
+      "source": "https://www.scrca.on.ca/wp-content/uploads/2026/03/SCRCA-2026-Approved-Fees.pdf (overnight rates 'May 1 – June 18, 2026; September 2 – October 17, 2026' around the peak span; seasonal 'May 1 – October 18, 2026'); park page 'Vehicular access is restricted during the winter season (November – May)', read 2026-12-13",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "water": true,
+        "sewer": false
+      },
+      "source": "https://www.scrca.on.ca/wp-content/uploads/2026/03/SCRCA-2026-Approved-Fees.pdf (classes 'Serviced (hydro & water)', 'Serviced (hydro only)', 'Unserviced'; sewage pump-out sold as a service); park page 'Most sites are serviced with hydro and water', read 2026-12-13. Amperage not published",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 155
+      },
+      "source": "https://www.scrca.on.ca/wp-content/uploads/2015/02/map-henderson-campgound.pdf (serviced 1-145 plus radio-free unserviced tent sites 146-155), read 2026-12-13",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "showers": true,
+        "flush_toilets": true,
+        "dump": true
+      },
+      "source": "https://www.scrca.on.ca/wp-content/uploads/2015/02/map-henderson-campgound.pdf (legend 'Washrooms/Showers', 'Dump Station'); park page 'a modern washroom facility', read 2026-12-13",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "goingtocamp",
+        "url": "https://stclair.goingtocamp.com/",
+        "min_stay": [
+          {
+            "nights": 3,
+            "applies": "holiday"
+          }
+        ],
+        "note": "Online booking opens in mid-January for the season; by phone from March 15. Reservations are site-specific and paid in full."
+      },
+      "source": "https://www.scrca.on.ca/wp-content/uploads/2024/01/SC-Overnight-Camping-Reservation-Policy.pdf (2025 policy), read 2026-12-13",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {
+        "nightly_low": 38,
+        "nightly_high": 58,
+        "currency": "CAD",
+        "reservation_fee": 15,
+        "tax": {
+          "included": true
+        },
+        "seasonal": [
+          {
+            "name": "peak",
+            "opens": "06-20",
+            "closes": "09-01",
+            "nightly_low": 46,
+            "nightly_high": 58
+          }
+        ],
+        "checked": "2026",
+        "note": "Off-peak: unserviced C$38, hydro only C$40, hydro and water C$45. Peak (late June to Labour Day, plus the Victoria Day and Thanksgiving weekends): C$46 / C$52 / C$58."
+      },
+      "source": "https://www.scrca.on.ca/wp-content/uploads/2026/03/SCRCA-2026-Approved-Fees.pdf, Schedule 2 Conservation Areas Fees ('All fees include applicable taxes'), read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "St. Clair Region Conservation Authority campground just west of Petrolia, with overnight and seasonal sites in wooded loops beside a chain of wildlife ponds and nature trails. Swimming pool, mini-golf, playground and a viewing tower; radio-free tent sites. Vehicle access closes November to May. --Claude",
+  "summary": "Park page (Wayback 2025-08; live page behind Cloudflare), SCRCA 2026 approved fee schedule, overnight reservation policy, campground map and imagery read. Current rate found: C$40 hydro only / C$45 hydro and water off-peak, C$52 / C$58 peak (tax included). Season May 1 - Oct 17 written; hookups water yes, sewer no; sites 145 -> 155 (incl 10 tent); showers/flush toilets/dump; booking GoingToCamp + 3-night holiday minimum; fees + $15 reservation fee written. Not waterfront confirmed. PIN MOVE ~350 m to the campground. Note rewritten.",
+  "flags": [
+    "RATE (requested): 2026 nightly C$40 (hydro only) / C$45 (hydro and water) off-peak May 1 - June 18 and Sept 2 - Oct 17; C$52 / C$58 peak June 20 - Sept 1 and on the Victoria Day and Thanksgiving weekends; unserviced C$38 / C$46. All include tax; C$15 reservation fee. The schedule is SCRCA-wide (also A.W. Campbell and Warwick).",
+    "PIN MOVE ~350 m: stored 42.88140,-82.18350 sits in the open trail/meadow ground north of the ponds by Petrolia Line, not in the campground. Target 42.8786,-82.1855 (washroom/showers and pool between the site loops; loops 1-90 run north-east of it and 91-145 south-west). Open-Meteo elevation 203.0 m (stored 201).",
+    "WATERFRONT: stored not waterfront CONFIRMED. Loops 1-90 sit ~50 m from the larger east pond behind continuous forest; the south loop (sites ~112-145) backs onto a small pond, ~160 x 40-60 m (about 0.8 ha, under 5 acres - no pond value) behind trees.",
+    "LONG-STAY (unread): the page offers 'both overnight and seasonal camping' and imagery shows many loops of set-up seasonal trailers; the overnight/seasonal split is not published (the GoingToCamp catalog is WAF-blocked). Local agency with posted nightly rates and online booking - reviewer may want the split.",
+    "HOOKUPS: amperage not published; electric left absent. The derived sites count 145 counted only serviced sites; the map adds tent sites 146-155.",
+    "PHONE: stored 519-882-2280 confirmed as the in-season number; the page adds '519-245-3710 (off-season)' (SCRCA head office) - a reviewer may append it. WEBSITES: the portfolio page URL is live (Cloudflare-checked); the second stored URL, the 2015 campground map PDF, still serves (HTTP 200) - kept, but it is a PDF rather than a page.",
+    "SOURCE AGE: the park-page text is the Aug 2025 Wayback copy (live page unreadable); the 2026 fee schedule was read live."
+  ]
+}
