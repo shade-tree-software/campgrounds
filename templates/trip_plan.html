@@ -821,7 +821,11 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     ed.where.textContent = edPt ? `Location: ${edPt[0].toFixed(5)}, ${edPt[1].toFixed(5)}`
                                 : 'No location yet: find it above, or pick it on the map.';
   }
-  function closeEditor() { editor.hidden = true; pickMode = false; edTarget = null; }
+  // The add button that opened the editor hides while it is open: the editor's own title and
+  // Cancel take its place, so the card never shows the same label twice.
+  let edOpener = null;
+  function showOpener(b) { if (edOpener) edOpener.hidden = false; edOpener = b; if (b) b.hidden = true; }
+  function closeEditor() { editor.hidden = true; pickMode = false; edTarget = null; showOpener(null); }
   // target: {kind: 'leg', leg, vi} or {kind: 'outing', stop, date, k}; vi / k null when adding.
   function openEditor(target, host, item) {
     edTarget = target; edPt = item ? item.pt.slice() : null; pickMode = false;
@@ -837,6 +841,7 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     ed.save.disabled = false;
     showWhere();
     host.appendChild(editor);
+    showOpener(item ? null : host.querySelector(target.kind === 'outing' ? '.add-outing-btn' : '.add-stop-btn'));
     editor.hidden = false;
     (item ? ed.name : ed.q).focus();
   }
