@@ -113,7 +113,7 @@ object Ranker {
         // On the plan the route's own heading at the stop is known, so the test is tight.
         fun travelAt(o: Route.OnRoute) = (ps.route.bearingAt(o.alongM) + if (reverse) 180.0 else 0.0) % 360
         // The day's own planned stops lead (AWH 2026-12-08), up to two, then roadside stops.
-        val planned = ps.planned.filter { ahead(it) }.sortedBy { (it.alongM - here.alongM) * dir }.take(2)
+        val planned = ps.planned.filter { ahead(it) && !Visited.isDone(it.place) }.sortedBy { (it.alongM - here.alongM) * dir }.take(2)
             .map { entry(it.place, dist(it), eta(it), null, false) }
         val road = planned + ps.roadside.filter { ahead(it) && !wrongSide(it.place, travelAt(it), 90.0) }.sortedBy { (it.alongM - here.alongM) * dir }
             .take(maxOf(1, roadsideRows - planned.size)).map {

@@ -65,7 +65,10 @@ class Route(val pts: List<DoubleArray>, val cumM: DoubleArray, val cumS: DoubleA
      * With the car's `heading`, a stretch running the other way counts as 500 m
      * further off: an outing that goes out and back on one road (AWH 2026-12-08)
      * is then matched to the way the car is actually going. Ties keep the first
-     * stretch, so at a loop's campground the loop starts at its beginning.
+     * stretch, so at a loop's campground the loop starts at its beginning. A tie
+     * is anything within a metre: a day trip joined to home starts and ends on the
+     * same straight segment, and rounding could pick the end, which put the whole
+     * day behind a phone sitting at home (AWH 2026-12-13).
      */
     fun project(lat: Double, lng: Double, heading: Double? = null): Proj {
         val kx = 111320.0 * cos(Math.toRadians(lat)); val ky = 110540.0
@@ -81,7 +84,7 @@ class Route(val pts: List<DoubleArray>, val cumM: DoubleArray, val cumS: DoubleA
                 val segBearing = (Math.toDegrees(atan2(dx, dy)) + 360) % 360
                 if (Geo.angleDiff(segBearing, heading) > 90) score += 500.0
             }
-            if (score < best) { best = score; bestD = d; bi = i; bt = t }
+            if (score < best - TIE_M) { best = score; bestD = d; bi = i; bt = t }
         }
         val m = cumM[bi - 1] + bt * (cumM[bi] - cumM[bi - 1])
         val s = cumS[bi - 1] + bt * (cumS[bi] - cumS[bi - 1])
@@ -132,6 +135,8 @@ class Route(val pts: List<DoubleArray>, val cumM: DoubleArray, val cumS: DoubleA
     }
 
     companion object {
+        private const val TIE_M = 1.0
+
         /**
          * Fetch the leg's road line from the public OSRM server and keep it as a
          * file. The points are the plan's own (its route anchor, vias, stops), never

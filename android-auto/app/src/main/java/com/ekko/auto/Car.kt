@@ -200,7 +200,8 @@ class StopsScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycle
             e.place?.let { p -> row.setOnClickListener { navigate(p) } }
             list.addItem(row.build())
         }
-        return builder.setTitle("Next stops · " + result.mode).setSingleList(list.build()).build()
+        val mode = if (plan == null && plans.loading) "loading plan…" else result.mode
+        return builder.setTitle("Next stops · " + mode).setSingleList(list.build()).build()
     }
 
     private fun message(text: String): Template =

@@ -353,6 +353,8 @@ class MainActivity : Activity() {
                 Visited.note(this@MainActivity, plan, loc.latitude, loc.longitude, heading, reverse)
                 val result = Ranker.rank(snap, loc.latitude, loc.longitude, heading, reverse, plan, PHONE_ROWS, det, Home.get(this@MainActivity))
                 title.text = "Next stops · " + result.mode
+                // Until today's plan line has loaded the list isn't the plan's (AWH 2026-12-13).
+                if (plan == null && plans.loading) statusView.text = "Loading today's plan…"
                 val real = result.entries.filter { it.place != null }
                 val shown = if (real.isEmpty()) result.entries.take(1) else real
                 shown.forEachIndexed { i, e ->

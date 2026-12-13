@@ -19,6 +19,9 @@ class PlanPicker {
     @Volatile private var cands: List<Cand> = emptyList()
     private var key: String? = null
     @Volatile private var missed = false
+    /** True while plan lines are being fetched, so a screen can say the list isn't final yet. */
+    @Volatile var loading = false
+        private set
     @Volatile private var retrying = false
     private var lastRetry = 0L
 
@@ -48,6 +51,12 @@ class PlanPicker {
         val k = today.toString() + "|" + snap.generated + "|" + legs.joinToString(",") { it.second.date + it.second.name } +
             "|" + (home?.joinToString(",") ?: "")
         if (!force && k == key) return
+        loading = true
+        try { routeLegs(context, snap, legs, k) } finally { loading = false }
+    }
+
+    private fun routeLegs(context: Context, snap: Snapshot, legs: List<Pair<Int, Leg>>, k: String) {
+        val home = Home.get(context)
         var missed = false
         cands = legs.mapNotNull { (off, leg) ->
             Route.forLeg(context, leg)?.let { r0 ->
@@ -154,6 +163,9 @@ class Detour {
  * day it happened, so a restart doesn't bring it back; a new day forgets it.
  */
 object Visited {
+    // Renamed from "ekko_visited" (2026-12-13): builds 11-15 could mark a day
+    // trip's stop done from home (see Route.project), so their record is dropped.
+    private const val PREFS = "ekko_visited2"
     private const val AT_M = 300.0
     private const val ON_ROUTE_M = 3000.0
     private const val PAST_M = 150.0
@@ -165,7 +177,7 @@ object Visited {
     private fun sync(context: Context) {
         val today = LocalDate.now().toString()
         if (day == today) return
-        val sp = context.getSharedPreferences("ekko_visited", Context.MODE_PRIVATE)
+        val sp = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         done.clear()
         if (sp.getString("day", null) == today) done.addAll(sp.getStringSet("done", emptySet()) ?: emptySet())
         else sp.edit().putString("day", today).putStringSet("done", emptySet()).apply()
@@ -186,7 +198,7 @@ object Visited {
             }
         }
         if (done.size != before) {
-            context.getSharedPreferences("ekko_visited", Context.MODE_PRIVATE).edit()
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                 .putString("day", day).putStringSet("done", HashSet(done)).apply()
         }
     }
