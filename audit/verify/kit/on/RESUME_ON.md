@@ -6,7 +6,7 @@ Kit (built 2026-12-13 from kit/or/): on_head.txt (province brief), mkpara_on.py 
 
 Per batch: same recipe as kit/or/RESUME_OR.md with kit/on paths: `SCRATCH=$S audit/verify/kit/on/build_batch.sh p3-NNN` (fix the "(12 entries)" count in $S/p3-NNN_prompt.txt), ONE general-purpose agent: "Read and follow $S/p3-NNN_agent.txt exactly." + extra_rules.txt + batch sentences. Apply: drops -> criteria_drops.py `# Ontario phase 7` block + --apply + mv results to applied/; `python3 -I audit/verify/apply.py --apply <kept>`; post script via kit/post_head.py; append waterfront_leads.md / criteria_followups.md / leads/on_leads.txt; then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/on/commit_batch.sh p3-NNN "<resume line>" "<commit subject>"`.
 
-NEXT: p3-985.
+NEXT: p3-986.
 
 ## Batches
 - p3-974 (2026-12-13): 11 of 11 (first Ontario batch); drop 12638 Bayview Lodge (test 4, ~5.8% nightly) and 8366 Deer Path Lodge (spam-hijacked site, no price/presence - reversible on a call); 8238 Kiosk lakeview->not, 8217 Bonnechere riverview->not (creek-width); pins Rock Lake 295 m, Big Bend 370 m; 2 phones, 2 booking links; Ontario Parks booking site/API now behind an Azure WAF captcha (use the 2026-10-12 caches).
@@ -23,3 +23,4 @@ Resume at p3-978: `SCRATCH=$S audit/verify/kit/on/build_batch.sh p3-978`, then w
 - p3-982 (2026-12-13): 11 of 11, no drops; Neys coastal inland->coastal shore, Nicolston Dam riverfront->creekside; pins Marten River, Mikisew; Mooretown rate; Niagara KOA kept on gateway; Hoople Island lead.
 - p3-983 (2026-12-13): 11 of 11, no drops; Pancake Bay coastal inland->coastal shore, Pinery riverfront->coastal shore; pins Pancake Bay, Presqu'ile, Whitesand; Presqu'ile lakefront lead; Pinery + Quetico split candidates.
 - p3-984 (2026-12-13): 11 of 11; drop 12701 Sleepy Hollow (C$75, no exception); Rocher Rouge coastal shore->coastal inland, Sandbanks lakefront->coastal shore, Selkirk not->coastal inland, Sharbot lakefront->lakeview; pins Rondeau, Sleeping Giant; Sandbanks split candidate.
+- p3-985 (2026-12-13): 11 of 11; drop 12705 Spring Valley and 12713 Veilleux (strict 1-in-10); Sutton Bay lakefront->lakeview; Tobermory + Windmill Point kept on gateways; 2 phones; Waterford/Windmill/Two Rivers/Anicinabe leads.
