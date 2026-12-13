@@ -1,0 +1,56 @@
+{
+  "id": 15105,
+  "checked": "2026-12-13",
+  "sources": [
+    "https://greatcanadiancampgrounds.ca/ (Great Canadian Resorts & Campgrounds, 'CALL FOR SEASONAL RATES'; pull-through, back-in, tent and seasonal sites, 5 log cabins, 2 trailer rentals; 'Book Online' -> https://www.campspot.com/book/great-canadian-campground; 178 KOA Campground Road, Marmora; 613-472-5636)",
+    "https://greatcanadiancampgrounds.ca/sites-%26-accommodations ('26 Pull Through Sites', '39 Back In Sites', '5 Rustic Log Cabin Rentals', 'Our Resort features 45 Tent Sites with power', '140 Seasonal Sites ... LOTS ARE FILLING FAST')",
+    "https://greatcanadiancampgrounds.ca/rates ('We offer Seasonal Rates for our Deluxe, Premium, and our Great Canadian sites. For information about fees and booking rates, please contact us or find the perfect site with our online booking.' - no figure); Wayback capture https://web.archive.org/web/20240130051303/https://greatcanadiancampgrounds.ca/rates also has no figure",
+    "https://www.campspot.com/book/great-canadian-campground (headless Chromium, default UA, 2026-12-13): park record /api/gator-core/v2/parks/slug/great-canadian-campground (park 3045, CAD, legal name 'Great Canadian Campgrounds Inc., a Ontario Corporation', phone 6134725636, campspotRating 4.1 from 17, resortClosedDates 2026-10-13 to 2027-05-13, packages 'Winter Promo. Book before Feb 15, 2027 and get 30% off overnight/transient sites.', 'Holiday Promo. 40% off overnight/transient sites.', 'Monthly rate 2024'; terms: check-in 3pm, check-out 11am, 'All reservations include a maximum of 6 guests', 'You can have 2 vehicles registered to your site', 'The use of generators is not permitted on the property', 'Showers are located in both restroom locations. Washers and dryers are located in the main office building and are coin operated', 'GENERAL RULES - Seasonal & Overnight Campers', cancellation 30+ days $30+HST); search for 2027-06-08 one night: 'Sorry, there are no sites available' / availability API [] (2027 inventory not loaded)",
+    "audit/price_research/private_no_rate_2026-10-11.json (15105: RV Life 'Great Canadian Campground' price_level 3, avg_rate 53, 4.5 stars; earlier Camp Engine widget; a second RV Life listing 'Heritage Trails Campground' at the same address)",
+    "Google Maps panel 'Great Canadian Campgrounds' (headless, 2026-12-13): 4.0, review count hidden (sweep recorded 'over 70 reviews'), phone +1 613-472-5636, 178 KOA Campground Rd, Marmora, ll 44.488863,-77.6251717",
+    "Esri World_Imagery export around 44.4880,-77.6262 (0.78 m/px)"
+  ],
+  "groups": {
+    "season": {
+      "values": {"year_round": false, "opens": "05-13", "closes": "10-12", "note": "From the booking engine's closed dates (October 13, 2026 - May 13, 2027); no season is stated on the park's own pages."},
+      "source": "https://www.campspot.com/api/gator-core/v2/parks/slug/great-canadian-campground resortClosedDates {'startDateInParkTimeZone': '2026-10-13', 'endDateInParkTimeZone': '2027-05-13'} (loaded by the operator's 'Book Online' page), read 2026-12-13",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 250, "pull_through": true},
+      "source": "https://greatcanadiancampgrounds.ca/sites-%26-accommodations ('26 Pull Through Sites', '39 Back In Sites', '45 Tent Sites with power', '140 Seasonal Sites'), read 2026-12-13",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true},
+      "source": "Campspot park terms for great-canadian-campground: 'Showers are located in both restroom locations. Washers and dryers are located in the main office building and are coin operated.', read 2026-12-13",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "campspot",
+        "url": "https://www.campspot.com/book/great-canadian-campground",
+        "note": "Overnight cancellations 30+ days out cost C$30 + HST (or a credit); none within 30 days. Check-in 3 pm, check-out 11 am."
+      },
+      "source": "https://greatcanadiancampgrounds.ca/rates ('find the perfect site with our online booking' -> campspot.com/book/great-canadian-campground); Campspot park record terms and cancellation policy, read 2026-12-13",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"currency": "CAD", "extra_person": {"max_people": 6}},
+      "source": "Campspot park terms: 'All reservations include a maximum of 6 guests unless otherwise stated.'; park currencyUnit CAD, read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "Mostly seasonal: about 110 of its 250 sites are sold by the night (26 pull-through and 39 back-in RV sites and 45 tent sites with power), the rest by the season. Wooded park just off Highway 7 at Marmora, between Peterborough and Belleville, with a pool, splash pad and hot tub, log cabins and trailer rentals. Generators are not allowed. --Claude",
+  "summary": "Operator home, sites and rates pages (+2024 Wayback), Campspot booking page/park record (2027 inventory not loaded), Google panel, RV Life cache and imagery read. No nightly rate anywhere: price gate UNMEASURED (RV Life $$$ avg C$53; Campspot engine live but empty for 2027). Nightly share 110 of 250 (44%) - keep band. Season (from Campspot closed dates), sites 250 + pull-through, showers/laundry, Campspot booking, 6-person cap added. Google 4.0, Campspot 4.1 (17). Note rewritten.",
+  "flags": [
+    "PRICE GATE UNMEASURED (reviewer): the operator posts no nightly figure (rates page and its 2024 capture point to 'contact us' or the online booking), and the Campspot engine returns no sites for 2027 yet (park closed to 2027-05-13; a June 2027 search shows 'no sites available', availability API []). RV Life lists it $$$ with avg_rate C$53 (aggregator). Presence passes (operator site + phone + live Campspot engine); an active booking engine is the price indicator. Recommend keep with a re-quote once the 2027 inventory loads; the engine advertises 30-40% promos on 'overnight/transient sites'.",
+    "LONG-STAY (10-50% band, keep with caveat): the sites page counts 26 pull-through + 39 back-in + 45 powered tent sites (110 nightly) against 140 seasonal - 44% nightly. A 'Monthly Rate' package exists alongside nightly booking. No lot sales seen. Note leads with 'Mostly seasonal'.",
+    "GOOGLE: 4.0 (count hidden; the sweep recorded 70+), Campspot 4.1 from 17 ratings, RV Life 4.5 from 2 - at the line, not under 4.0.",
+    "NAME: the operator and engine use 'Great Canadian Resorts & Campgrounds' (Google: 'Great Canadian Campgrounds'); stored 'Great Canadian Campground' is close enough - optional rename to 'Great Canadian Resorts & Campgrounds'.",
+    "WEBSITE: stored http://greatcanadiancampgrounds.ca/ now redirects to https - give https://greatcanadiancampgrounds.ca/. Booking link added to booking.url. PHONE 613-472-5636 confirmed.",
+    "PIN fine: stored 44.4889,-77.6252 (Google's point) sits by the office ~100 m NE of the loops' centre (~44.4882,-77.6262). Campspot's own point 44.484218,-77.633645 is ~850 m SW in woods - not the campground; don't use it.",
+    "WATERFRONT: not waterfront confirmed - a creek and marsh lie ~200+ m west of the westernmost loop behind woods."
+  ]
+}

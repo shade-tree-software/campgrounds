@@ -2112,3 +2112,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8350 Brownlee Lake (p3-979, ON, not kept): west cluster (~46.2994,-83.4352) may see the lake - lakeview lead; Google's pin is ~340 m east of the stored one (left).
 - 8185 Emily PP (p3-979, ON, not kept): Hilltop sites 312-316 may be lakeview.
 - 8223 Chutes PP (p3-979, ON, riverview kept, lean): Big Chute Crescent sites 95-100 30-45 m from a ~150 m pool under pines.
+- 8256 Fushimi Lake (p3-980, ON, not kept): sites 14-22 and 42-44 - lakeview lead.
+- 8368 Fort William Historical Park (p3-980, ON, not kept): Kaministiquia 40-60 m behind a treed bank - riverview lead.
+- 8229 Halfway Lake (p3-980, ON, lakeview -> not): Wild Rose 42-53 may glimpse Raven Lake.
