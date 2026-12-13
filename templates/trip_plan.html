@@ -850,7 +850,12 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     ed.results.innerHTML = '';
     if (q.length < 3) return;
     try {
-      const r = await fetch('/api/geocode?q=' + encodeURIComponent(q));
+      // Search what the map shows first (at most ~1.5° around its centre, so a
+      // continent-wide view still means "near here"); the server widens if empty.
+      const c = map.getCenter(), b = map.getBounds(), h = 0.75;
+      const near = [Math.max(b.getWest(), c.lng - h), Math.max(b.getSouth(), c.lat - h),
+                    Math.min(b.getEast(), c.lng + h), Math.min(b.getNorth(), c.lat + h)].map(v => v.toFixed(4)).join(',');
+      const r = await fetch('/api/geocode?q=' + encodeURIComponent(q) + '&near=' + near);
       const rows = r.ok ? await r.json() : null;
       if (!rows) { ed.results.innerHTML = '<li>Search unavailable right now.</li>'; return; }
       if (!rows.length) { ed.results.innerHTML = '<li>Nothing found.</li>'; return; }

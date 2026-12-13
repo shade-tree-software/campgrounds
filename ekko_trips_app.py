@@ -7104,12 +7104,34 @@ def api_geocode():
     q = request.args.get('q', '').strip()
     if not q:
         return jsonify([])
+    # Optional `near=west,south,east,north`: the area the caller's map shows.
+    # Searched first, bounded, because a bare Nominatim search is worldwide
+    # and a store or park name matches hundreds of places; only when that area
+    # has no match does the search widen to everywhere (a town in the next
+    # state, typed while the map shows home, still works).
+    near = None
+    parts = request.args.get('near', '').split(',')
+    if len(parts) == 4:
+        try:
+            w, s_, e, n = (float(v) for v in parts)
+            if -180 <= w < e <= 180 and -90 <= s_ < n <= 90:
+                near = (w, s_, e, n)
+        except ValueError:
+            near = None
     try:
         import urllib.request
-        url = f"https://nominatim.openstreetmap.org/search?format=json&limit=8&q={urllib.parse.quote(q)}"
-        req = urllib.request.Request(url, headers={"User-Agent": _OUTBOUND_UA})
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.loads(resp.read())
+        base = f"https://nominatim.openstreetmap.org/search?format=json&limit=8&q={urllib.parse.quote(q)}"
+
+        def lookup(url):
+            req = urllib.request.Request(url, headers={"User-Agent": _OUTBOUND_UA})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                return json.loads(resp.read())
+
+        data = []
+        if near:
+            data = lookup(base + "&bounded=1&viewbox=" + ",".join(f"{v:.5f}" for v in near))
+        if not data:
+            data = lookup(base)
         return jsonify([{"name": r["display_name"], "lat": r["lat"], "lon": r["lon"]} for r in data])
     except Exception as e:
         return jsonify({"error": f"Geocoding lookup failed: {e}"}), 502

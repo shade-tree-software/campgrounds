@@ -971,3 +971,42 @@ class TestQuickReverseGeocode(unittest.TestCase):
             urllib.request.urlopen, A._nominatim_nearest_poi, A._overpass_nearest_named_poi = saved
         self.assertEqual((r["name"], r["locale"], r["state"]), ("Interstate 40", "Testville", "ZZ"))
         self.assertEqual(calls, [])
+
+
+class TestGeocodeNearTheMap(unittest.TestCase):
+    """The plan page's place search looks where the map is before looking
+    worldwide: a store name typed near home matched stores states away."""
+
+    def _run(self, answers, qs):
+        import io, urllib.request
+        urls, saved = [], urllib.request.urlopen
+        def fake(req, timeout=None):
+            urls.append(req.full_url)
+            return io.BytesIO(json.dumps(answers[len(urls) - 1]).encode())
+        urllib.request.urlopen = fake
+        try:
+            r = _client("admin").get("/api/geocode?q=Corner+Market" + qs)
+        finally:
+            urllib.request.urlopen = saved
+        return r.get_json(), urls
+
+    def test_searches_the_map_area_first(self):
+        near = [{"display_name": "Corner Market, Testville", "lat": "35.1", "lon": "-110.1"}]
+        rows, urls = self._run([near], "&near=-111,34.5,-109.5,36")
+        self.assertEqual(len(urls), 1)
+        self.assertIn("bounded=1", urls[0])
+        self.assertIn("viewbox=-111.00000,34.50000,-109.50000,36.00000", urls[0])
+        self.assertEqual(rows[0]["name"], "Corner Market, Testville")
+
+    def test_widens_to_everywhere_when_the_area_has_nothing(self):
+        far = [{"display_name": "Corner Market, Elsewhere", "lat": "40", "lon": "-90"}]
+        rows, urls = self._run([[], far], "&near=-111,34.5,-109.5,36")
+        self.assertEqual(len(urls), 2)
+        self.assertNotIn("viewbox", urls[1])
+        self.assertEqual(rows[0]["name"], "Corner Market, Elsewhere")
+
+    def test_no_or_bad_area_is_one_worldwide_search(self):
+        for qs in ("", "&near=1,2,3", "&near=10,0,5,1", "&near=a,b,c,d"):
+            _, urls = self._run([[]], qs)
+            self.assertEqual(len(urls), 1, qs)
+            self.assertNotIn("viewbox", urls[0], qs)
