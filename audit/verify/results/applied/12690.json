@@ -1,0 +1,71 @@
+{
+  "id": 12690,
+  "checked": "2026-12-13",
+  "sources": [
+    "https://riverplacecampground.com/ (plain curl: HTTP 403 'Malware detected' on both the bare and www host; read in the headless browser with its default user agent, 2026-12-13)",
+    "https://riverplacecampground.com/overnight and its rate image https://riverplacecampground.com/images/2025Rates.webp ('2025 Overnight Camping Rates'; '2026 Camping Rates to be updated soon!') - headless browser",
+    "https://riverplacecampground.com/facilities - headless browser",
+    "https://riverplacecampground.com/images/CampgroundMap/RiverPlaceMap_2023.pdf (sections 100-800, no legend) - headless browser",
+    "https://booking.staylist.app/riverplace/v3 (Staylist engine: types 30 AMP Hydro and Water, Full service back in, Full service pull through, Hillside - no services, Tenting - no services; prices need a date search, not run) and https://booking.staylist.app/riverplace/llms.txt",
+    "https://campinginontario.ca/campgrounds/river-place-campground-ltd/ (operator-supplied OPCA listing: open May 15 - Oct 15, 138 Full Season, 32 Overnight RV Sites, 145 E+W+S, 18 E+W, 7 no services, 30 A max, 40 ft max, '$80 - $80 Daily Rate')",
+    "Google Maps place panel (headless, 2026-12-13): 'River Place Campground' 4.7, review count hidden, phone +1 800-265-2551",
+    "audit/price_research/gateways.py 44.07046,-80.83284 (none within 40 km; Toronto 125 km)",
+    "Esri World Imagery over the park and the Beatty Saugeen River"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 70.79,
+        "nightly_high": 70.79,
+        "currency": "CAD",
+        "checked": "2025",
+        "tax": {"percent": 13},
+        "extra_person": {"max_people": 6},
+        "note": "2025 rates (2026 not yet posted): a serviced site C$70.79 a night or C$424.77 a week (C$80 / C$480 with 13% HST); tent and rough camping C$22.12 an adult a night. At most 6 people and 4 adults on a serviced site. Online bookings through Staylist add a 3% Staylist fee (capped at C$15) and a 3% card-processing fee."
+      },
+      "source": "https://riverplacecampground.com/images/2025Rates.webp (headless browser): 'Serviced Site Nightly Site $70.79 $9.12 $80.00', 'Weekly Site (7 Nights) $424.77', 'For serviced sites, a maximum of 6 people per site (of which a maximum of 4 adults)', 'Nightly Tent/Rough Camping Site $22.12 ... rate is based per adult, per night'; https://riverplacecampground.com/overnight: '2025 Overnight Camping Rates', '2026 Camping Rates to be updated soon!', '3% Staylist service fee (capped at $15) and a 3% Stripe service fee', read 2026-12-13",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "operator",
+        "url": "https://booking.staylist.app/riverplace/v3",
+        "note": "Book online (Staylist) or by phone; the campground office is closed off-season and calls go to the Pike Lake Golf Centre office, weekdays 9-4. Cancel 7 days ahead or pay one night. Check-in 2 pm, check-out noon. During Starfest (mid-August) the astronomy club books the overnight sites."
+      },
+      "source": "https://riverplacecampground.com/overnight: 'NEW - BOOK YOUR OVERNIGHT SITE ONLINE!' (https://riverplacecampground.com/overnight/new-book-online -> https://booking.staylist.app/riverplace/v3); home: 'For Overnight Campsite reservations ... please call the Pike Lake Office at 1-800-265-2551 ext. 243', 'River Place staff do not look after site bookings for those staying for Starfest'; 2025 rate image: 'We require seven (7) days notice when cancelling overnight sites', 'DAILY CHECK IN: 2:00PM CHECK OUT: 12:00PM', read 2026-12-13",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "dump": true},
+      "source": "https://riverplacecampground.com/facilities (headless browser): 'Hot Showers', 'Public Washrooms with Showers', 'Laundromat', 'Dump Station', read 2026-12-13",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30, "water": true, "sewer": true},
+      "source": "https://campinginontario.ca/campgrounds/river-place-campground-ltd/ (operator-supplied): '145 ELECTRICAL + WATER + SEWER', '18 ELECTRICAL + WATER', '30 MAX AMPERAGE'; Staylist types 'Full service back in', 'Full service pull through', '30 AMP Hydro and Water', read 2026-12-13",
+      "method": "reported"
+    },
+    "sites": {
+      "values": {"count": 170, "max_rig_ft": 40, "pull_through": true},
+      "source": "https://campinginontario.ca/campgrounds/river-place-campground-ltd/ (operator-supplied): 138 Full Season + 32 Overnight RV Sites = 170, '40ft RV MAX LENGTH'; Staylist type 'Full service pull through', read 2026-12-13",
+      "method": "reported"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-15", "closes": "10-15"},
+      "source": "https://campinginontario.ca/campgrounds/river-place-campground-ltd/ (operator-supplied): 'Open May 15 - Oct 15'; Staylist: 'The camping season runs from May to October', read 2026-12-13",
+      "method": "reported"
+    }
+  },
+  "note": "Mostly seasonal: about 32 of its 170 sites are sold by the night. Wooded 175-acre campground in a bend of the Beatty Saugeen River in West Grey, laid out in numbered sections 100-800; the overnight sites are the sunnier ones. Heated outdoor pool, recreation hall, ball diamond and two dump stations, one for large units. Host of the Starfest star party each August. --Claude",
+  "summary": "Operator site (403 'Malware detected' to curl; read in the headless browser), 2025 rate image, map, Staylist engine, OPCA listing, Google panel, gateways and imagery read. Fees now C$70.79 serviced (2025; 2026 not posted) + tax/extra-person; booking = Staylist online; facilities, hookups 30 A/W/S, 170 sites / 40 ft / pull-through, season May 15 - Oct 15 (reported, OPCA). PRICE GATE: C$70.79 > C$69, no gateway - borderline drop candidate. Mostly seasonal ~19% nightly. Riverfront -> NOT WATERFRONT recommended (river under ~30 m wide; nightly sites by the river not shown). Note rewritten.",
+  "flags": [
+    "PRICE GATE - BORDERLINE DROP CANDIDATE (reviewer call; AWH 2026-12-07 borderline-price = keep with caveat): the only posted serviced rate is 2025 'Nightly Site $70.79' (+HST = $80.00; OPCA '$80 - $80 Daily Rate'), C$1.79 over C$69, every night, no shoulder rate; '2026 Camping Rates to be updated soon!'. The weekly rate works out to C$60.68 a night but a single night is C$70.79. Staylist sells a cheaper-sounding '30 AMP Hydro and Water' type, but the engine shows prices only after a date search (not run) and the rate card has a single 'Serviced Site' price. gateways.py: none within 40 km (Toronto 125 km). No member discount posted. Google 4.7 (count hidden), RV Life 5*/$$$ stored.",
+    "LONG-STAY (kept with caveat): OPCA listing 138 Full Season vs 32 Overnight RV Sites (~19% nightly); trailers for sale on seasonal lots (pikelake.com 'Seasonal-Trailers-By-Owner', e.g. 'riverplace-campground-lot-102'); nothing discouraging nightly guests ('Stay for a weekend or stay for a week!'); Staylist books overnight sites online. Starfest (Aug 10-16/26, 2026 - the site gives both) takes the overnight sites through the astronomy club.",
+    "WATERFRONT (stored riverfront; recommend NOT WATERFRONT): the Beatty Saugeen here is a narrow river, ~10-17 m wide on Esri imagery (under ~30 m = creekside by width, never riverfront). The 2023 map draws the 800 Section (sites ~801-846) and parts of the 100/200 Sections beside the river, but the map has no legend saying which sites are overnight, the river banks are under continuous canopy, and on imagery the loops nearest the water (around 44.0700,-80.8320) sit ~20-40 m from a channel mostly hidden by trees. No nightly site can be named with open ground to the water: unsure -> down. Creekside is the ceiling if the reviewer can tie overnight sites to the 800 Section.",
+    "WEBSITE ACCESS: plain curl of https://riverplacecampground.com/ and https://www.riverplacecampground.com/ answers '403: Access Forbidden / Malware detected.' (a host bot/malware filter); the headless browser loads the real site. Keep the website (it is the operator's own, live). Online booking: https://booking.staylist.app/riverplace/v3.",
+    "PHONE: stored 519-338-3010 is posted on the site ('519-338-3010 ext. 222'); the campground office is closed off-season and reservations go to 1-800-265-2551 ext. 243 (Pike Lake office). Suggest phone 519-338-3010 kept, or 1-800-265-2551 (what Google shows).",
+    "PIN: stored 44.07046,-80.83284 is inside the trailer loops - fine (Google 44.07650,-80.83274 is the office/sales area by the road, ~670 m north).",
+    "GOOD SAM: stored discounts.good_sam false (directory); not on any operator page - left."
+  ]
+}

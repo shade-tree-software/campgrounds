@@ -2100,3 +2100,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8225 Agawa Bay (p3-975, ON, now coastal shore): beach-row sites 322-344 / 227-255 / 142-144 behind 30-60 m of open sand - lakefront lead.
 - 8200 Lake St. Peter (p3-975, ON, lakeview kept): sites 48, 63, 64 about 10-20 m from the inlet by the park map - lakefront lead (two-three sites).
 - 8340 Fair Havens (p3-975, dropped) - n/a. 12663 Grand Valley (dropped) - n/a.
+- 12690 River Place (p3-976, ON, riverfront -> not): river 10-17 m; creekside lead if overnight sites sit in the 800 Section on the bank.
+- 8323 Shelter Valley (p3-976, ON, not kept): Maitland 30-80 m wide; only R1A (35 ft) is a rig-fitting nightly riverfront site - lead.
+- 12673 Mindemoya Court (p3-976, ON, not kept): 'Scenic Overlook' by sites 2-4 over Lake Mindemoya - lakeview lead (no photo).

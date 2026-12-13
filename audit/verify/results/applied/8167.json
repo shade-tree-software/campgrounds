@@ -1,0 +1,46 @@
+{
+  "id": 8167,
+  "checked": "2026-12-13",
+  "sources": [
+    "https://www.ontarioparks.ca/park/pointfarms (2026 Operating Dates, facility icon counts, phone)",
+    "https://www.ontarioparks.ca/park/pointfarms/camping",
+    "https://www.ontarioparks.ca/park/pointfarms/alerts (as of December 13, 2026)",
+    "https://www.ontarioparks.ca/park/pointfarms/maps and https://www.ontarioparks.ca/pdf/maps/pointfarms/park_map.pdf (published March 2024, 100 m scale bar)",
+    "https://www.ontarioparks.ca/fees/camping/2026 (Fee Level A: electrical 47.50, non-electrical 42.00; Level AA electrical 52.50)",
+    "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp fee schedules for resourceLocationId -2147483566, read 2026-10-12; reservations.ontarioparks.ca not retried - Azure WAF captcha per p3-974/975)",
+    "Esri World Imagery over the park (wide and over Colborne)",
+    "https://api.open-meteo.com/v1/elevation?latitude=43.8068&longitude=-81.7228 (205 m)"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 209, "pull_through": true},
+      "source": "https://www.ontarioparks.ca/park/pointfarms facility icons: 'Campsites (Car Camping) (209)', 'Campsites (Electrical) (151)', 'Campsites (RV Pullthrough) (9)', 'Campsites (Group) (6)', 'Campsites (Total) (215)'; camping page: 'Several pull-through sites are available.', read 2026-12-13. The GoingToCamp cache (2026-10-12) holds 58 non-electric + 151 electric = 209 campsites.",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30},
+      "source": "Ontario Parks GoingToCamp fee schedules for Point Farms (audit/state_park_fees/on_booking_fees_2026-10-12.json, read 2026-10-12): every electric schedule (122 + 18 + 11 sites) 'Electrical Service=15/30 Amps'; camping page: 'Many campsites offer electrical hook-up.', read 2026-12-13",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"dump": true, "laundry": true, "showers": true, "flush_toilets": true, "vault_toilets": true},
+      "source": "https://www.ontarioparks.ca/park/pointfarms icons: 'Trailer Dump / Fill Stations (2)', 'Laundromat (2)', 'Comfort Station(s) (3)', 'Toilets (Vault Privies) (9)'; camping page: 'comfort stations, laundry facilities' and 'showers are located in nearby campgrounds', read 2026-12-13",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-08", "closes": "10-13", "note": "2026 dates."},
+      "source": "https://www.ontarioparks.ca/park/pointfarms: '2026 Operating Dates ... Point Farms May 8, 2026 to October 13, 2026', read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "Ontario Parks park on a 20 m wooded bluff above Lake Huron north of Goderich, with two car campgrounds: Colborne, which takes all equipment types, and radio-free Huron, for tents to mid-size trailers. Stairways lead down to a long sandy beach and a dog beach. A 2026 park notice warns of daytime construction noise and traffic in the campground while more campsites are built. --Claude",
+  "summary": "Park page, camping page, alerts, park map, 2026 fee table, GTC cache and imagery read. Sites 209 car sites (151 electric, 9 pull-through) + 6 group - stored 200/131 replaced; hookups 30 A (15/30) added; facilities dump/laundry/showers/toilets; season May 8 - Oct 13 2026 confirmed (manual). Stored fees match Level A (42.00 / 47.50; premium 52.50). Not waterfront -> COASTAL INLAND recommended. Pin ~400-500 m from both campgrounds. Note rewritten.",
+  "flags": [
+    "WATERFRONT (stored not waterfront; recommend COASTAL INLAND): both campgrounds sit back from a ~20 m bluff over Lake Huron (a Great Lake) under continuous forest canopy (Esri imagery shows no open ground between the Colborne loops and the bluff edge, so no lake-in-sight can be shown: not coastal shore). The park map shows beach stairs and the Bluff Trail from Colborne ('8 mins') and from Huron ('5 mins') down to the park's own beach, with nothing but park trails between - no highway, town or cottage strip. Colborne's west loop is ~40-60 m from the bluff edge (map scale). That meets coastal inland (easy walk to the shore, ~1 mile).",
+    "PIN (~400-500 m off the campsites): stored 43.8052,-81.7185 is in forest by the main park road between the two campgrounds. Colborne Campground (the all-equipment one) is around 43.8068,-81.7228 (from the park map's 100 m scale against imagery; loops under canopy, ±100 m), Open-Meteo 205 m; Huron Campground is around 43.8010,-81.7214. The two are ~0.7 km apart on one park road system from the same entrance - not a split.",
+    "FEES: stored C$42 non-electrical / C$47.50 electrical / C$52.50 premium electrical (2026, before HST) match the 2026 Ontario Parks table (Level A regular 42.00 / 47.50; the 29 sites at 52.50 = Level AA electrical) and the GTC cache for 2026-07-14, 2026-07-18 and 2027-07-13. Left as stored.",
+    "FIT: the GTC cache lists 'Trailer or RV up to 25ft (7.6m)' as the longest equipment on the 58 non-electric sites and 'up to 32ft' on the electric sites; Huron is 'tents to mid-size trailers'. A 23-ft rig fits both classes.",
+    "STATUS: open; the only alert is a park notice of campground construction ('create more camping opportunities ... expect increased noise and construction related traffic throughout the campground between 7:00 am - 6:00 pm'), written into the note. Point Farms Beach posted for bacteria on 2026-09-01.",
+    "PHONE: (519) 524-7124 confirmed (park page). WEBSITE: both stored links are the park page and its GoingToCamp deep link - fine."
+  ]
+}
