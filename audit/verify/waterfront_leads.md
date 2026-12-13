@@ -2097,3 +2097,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8204 Algonquin Rock Lake (p3-974, ON, not waterfront kept): Section B sites 106-122 may sit on Rock Lake - lakefront/lakeview lead (site photos behind the Ontario Parks captcha).
 - 8275 Big Bend CA (p3-974, ON, not waterfront kept): river sites R1-R10 on the Thames; only R9/R10 take 25 ft (R1-R8 capped at 20 ft), so at most two RV-fit sites - lead only.
 - 8217 Bonnechere (p3-974, ON, riverview -> not waterfront): River Loop sites 73-91 sit 10-25 m from the ~20-27 m Little Bonnechere - creekside lead if a site photo shows open ground and RV-fit sites (park says 'tents to small trailers', booking site allows 32 ft).
+- 8225 Agawa Bay (p3-975, ON, now coastal shore): beach-row sites 322-344 / 227-255 / 142-144 behind 30-60 m of open sand - lakefront lead.
+- 8200 Lake St. Peter (p3-975, ON, lakeview kept): sites 48, 63, 64 about 10-20 m from the inlet by the park map - lakefront lead (two-three sites).
+- 8340 Fair Havens (p3-975, dropped) - n/a. 12663 Grand Valley (dropped) - n/a.

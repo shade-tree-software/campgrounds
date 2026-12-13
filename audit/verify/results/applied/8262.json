@@ -1,0 +1,47 @@
+{
+  "id": 8262,
+  "checked": "2026-12-13",
+  "sources": [
+    "https://www.ontarioparks.ca/park/eskerlakes (2026 Operating Dates, General Information, facility icons with counts)",
+    "https://www.ontarioparks.ca/park/eskerlakes/camping",
+    "https://www.ontarioparks.ca/park/eskerlakes/maps (Gatehouse point 48.281932,-79.872539)",
+    "https://www.ontarioparks.ca/pdf/maps/eskerlakes/esker_lakes_campground_map.pdf (campground map, 2022, sites 1-103 with electrical sites in red, scale bar)",
+    "https://www.ontarioparks.ca/fees/camping/2026",
+    "audit/state_park_fees/on_booking_fees_2026-10-12.json (reservations.ontarioparks.ca fee schedules for Esker Lakes, read 2026-10-12; the live booking site answered an Azure WAF captcha on 2026-12-13)",
+    "Esri World Imagery over the loops and the Panagapka Lake shore"
+  ],
+  "groups": {
+    "season": {
+      "values": {"year_round": false, "opens": "05-15", "closes": "09-27", "note": "2026 dates."},
+      "source": "https://www.ontarioparks.ca/park/eskerlakes: '2026 Operating Dates ... Esker Lakes May 15, 2026 to September 27, 2026', read 2026-12-13",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 103, "pull_through": false},
+      "source": "https://www.ontarioparks.ca/park/eskerlakes facility icons: 'Campsites (Car Camping) (103)', 'Campsites (Electrical) (65)', 'Campsites (Seasonal Campsite Rental) (45)', 'Campsites (RV Pullthrough)' marked unavailable; campground map PDF numbers sites 1-103, read 2026-12-13",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30},
+      "source": "reservations.ontarioparks.ca fee schedules for Esker Lakes (audit/state_park_fees/on_booking_fees_2026-10-12.json, read 2026-10-12): electric sites 'Electrical Service=15/30 Amps'",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "dump": true, "flush_toilets": true, "potable_water": true},
+      "source": "https://www.ontarioparks.ca/park/eskerlakes facility icons: 'Comfort Station(s) (2)', 'Showers', 'Laundromat (1)', 'Trailer Dump / Fill Stations (1)'; campground map PDF: water taps, trailer sanitation and filling stations, laundromat, comfort station symbols, read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "Quiet campground NE of Kirkland Lake beside Panagapka Lake, in an esker landscape of small kettle lakes, about 30 km off Highway 66 on Highway 672. Sites 44-48 on the west side of the main loop sit about 20-35 m from the lake behind a thin belt of trees. 45 of the car-camping sites are let through Ontario Parks' seasonal campsite program, so fewer are free by the night. --Claude",
+  "summary": "Ontario Parks page (dates, icons with counts, phone), camping page, campground map PDF, fee table, the 2026-10-12 booking-site cache and imagery read. Season now May 15 - Sep 27, 2026 (manual; stored 09-30 was approximate). Sites 103 car-camping / 65 electrical / no pull-throughs confirmed (manual); 30 A (15/30 A service); showers, laundry, dump, flush toilets, water confirmed. Fees left as stored (match fee level C: C$34.25 non-electrical, C$38.75 electrical; 4 sites at C$43.75). Lakeview kept on sites 44-48. Note rewritten.",
+  "flags": [
+    "WATERFRONT: stored lakeview kept. On the Ontario Parks campground map, sites 44-48 lie on the outer (lake) side of the main loop's west road facing Lac Panagapka. On Esri imagery the loop's west road runs about 25-40 m from the shore (around 48.2898,-79.8765) with a thin, partly open belt of trees between; the pads would be ~20-35 m from the water. No site photos could be read (booking site walled), so an on-water value can't be shown; the trees make it a view. Sites 62-68 on the road north of the loop are ~65-100 m from the shore.",
+    "SEASONAL SITES: the park page's icon reads 'Campsites (Seasonal Campsite Rental) (45)' of 103 car-camping sites (Ontario Parks seasonal campsite program); the booking site's 2026-10-12 fee schedules listed only 66 reservable sites (32 electrical 15/30 A, 34 non-electrical). Provincial park: no long-stay test, mentioned in the note.",
+    "SITE COUNT: 103 car-camping sites (icon) + 3 group + 3 backcountry = 'Campsites (Total) (109)'. Electrical 65 (icon and red numbers 1-65 on the map) - the stored note's figures were right.",
+    "PIN: stored 48.29100,-79.87200 sits in the campground's north-east rows among the RV pads - fine. The Gatehouse is ~1 km south (48.281932,-79.872539).",
+    "PHONE: 705-568-7677 confirmed (park page: '705-568-7677 (summer)'; winter 705-235-1384).",
+    "FEES: stored C$34.25 non-electrical / C$38.75 electrical match fee level C on https://www.ontarioparks.ca/fees/camping/2026; the booking site also charged C$43.75 (level B electrical) on 4 sites. Left as stored.",
+    "BOOKING SITE REFUSED: reservations.ontarioparks.ca/api/resourceLocation answered HTTP 403 with an Azure WAF captcha page to one plain curl on 2026-12-13. Not solved or retried; per-site lengths, waterfront attributes and photos unread.",
+    "WEBSITE: both stored links are the park's (ontarioparks.ca page live; GoingToCamp deep link not openable through the WAF, kept)."
+  ]
+}
