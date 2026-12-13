@@ -1,0 +1,48 @@
+{
+  "id": 15481,
+  "sources": [
+    "https://koa.com/campgrounds/niagara-falls-ontario/reserve/ - not re-read live (koa.com refuses bots - Cloudflare, ON_NOTES p3-977); the operator's booking form as captured 2026-10-19 in audit/koa_backlog_2026-10-19/quotes.jsonl and dumps/niagara-falls-ontario_05.txt (one night from 2027-05-18, RV, 2 adults: 'Your search returned 10 out of 15 site types'; 'Back In, 30 Amps, Water/Electric' $80.00; 'Back In, 30/20 Amps, Full Hookups Fire Ring, Picnic Table' $90.00; 'Back In, 30/20 Amps, Full Hookups Paved with Cable TV' $95.00; 'Back In, 50/30 Amps, Full Hookups' $105.00; pull-throughs 30/20 A $110-120 and 50/30 A 'Big Rig Friendly - 100ft. long' $125; 'Pull Thru, 50/30 Amps, Full Hookups, KOA Patio ®' $145.00; 'Back In, 15 Amps, Water/Electric Grassy tent sites' unpriced; 'Tents are not permitted' on the RV types; bathhouse, laundry, pools, playground)",
+    "python3 -I audit/price_research/gateways.py 43.09035,-79.14206 -> 'Niagara Falls (attraction, 5 km); Buffalo (metro, 31 km)' (run 2026-12-13)",
+    "Google Maps panel 'Niagara Falls KOA Holiday' (headless, 2026-12-13): 4.4, review count hidden, Campground, +1 905-356-2267, koa.com/campgrounds/niagara-falls-ontario/, 8625 Lundy's Ln, Niagara Falls, ll 43.08909,-79.14239",
+    "https://campinginontario.ca/campgrounds/niagara-falls-koa-holiday/ and .../niagara-falls-koa-holiday-campground/ -> 404 (no listing found)"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {
+        "electric": 50,
+        "water": true,
+        "sewer": true
+      },
+      "source": "Operator booking form koa.com/campgrounds/niagara-falls-ontario/reserve/ as captured 2026-10-19 (audit/koa_backlog_2026-10-19/dumps/niagara-falls-ontario_05.txt: 'Back In, 50/30 Amps, Full Hookups', 'Pull Thru, 50/30 Amps, Full Hookups'), read 2026-12-13",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "pull_through": true
+      },
+      "source": "Operator booking form capture 2026-10-19 ('Pull Thru, 30/20 Amps, Full Hookups', 'Pull Thru, 50/30 Amps, Full Hookups Big Rig Friendly - 100ft. long'), read 2026-12-13",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {
+        "nightly_low": 80,
+        "nightly_high": 145,
+        "currency": "CAD",
+        "checked": "2026",
+        "note": "One night from 18 May 2027, 2 adults: back-in 30 A water/electric C$80, back-in full hookups C$90-105, pull-through full hookups C$110-125, patio sites up to C$145."
+      },
+      "source": "Operator booking form koa.com/campgrounds/niagara-falls-ontario/reserve/ as captured 2026-10-19 (audit/koa_backlog_2026-10-19/quotes.jsonl: 2027-05-18, cheapest RV type 'Back In, 30 Amps, Water/Electric' 80.0, dearest priced 'Pull Thru, 50/30 Amps, Full Hookups, KOA Patio ®' 145.0), read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "KOA Holiday on Lundy's Lane about 5 km west of the falls, with pools, playground, bathhouse and laundry; tents are not allowed on the RV sites. --Claude",
+  "summary": "koa.com refuses bots, so the 2026-10-19 booking-form capture (repo cache), gateways.py and the Google panel were read. Fees C$80-145 confirmed (2027-05-18 quote); over the C$69 gate but KEPT on the gateway exception (Niagara Falls attraction 5 km). Hookups electric 50 added, water/sewer and pull-through confirmed (manual from the operator form capture). Google 4.4. Season, site count and nightly share not read (no live operator page). Note rewritten.",
+  "flags": [
+    "PRICE GATE: cheapest real RV night C$80 (back-in 30 A water/electric, one night from 2027-05-18, 2 adults, operator booking form captured 2026-10-19) - over C$69, but gateways.py finds 'Niagara Falls (attraction, 5 km)' within 40 km (and Buffalo metro 31 km), so the GATEWAY exception keeps it. No member discount needed. Google 4.4 (count hidden); RV Life 4.5 / $$$$ stored.",
+    "LONG-STAY: the booking form sells 15 site types by the night with no seasonal wording; not on Camping In Ontario (two slugs 404). A transient KOA - passes, but the nightly share is not measured from a site count.",
+    "UNREAD: koa.com live pages (Cloudflare; not retried) - so the 2027 season dates, site count and any current notices are unread. The stored rate rests on the 2026-10-19 capture.",
+    "PHONE 905-356-2267 confirmed (Google). WEBSITE https://koa.com/campgrounds/niagara-falls-ontario/ kept (operator's page; Google's website link points there).",
+    "PIN fine: stored 43.09035,-79.14206 vs Google 43.08909,-79.14239 (~140 m, inside the campground on Lundy's Lane). Not waterfront kept."
+  ],
+  "checked": "2026-12-13"
+}

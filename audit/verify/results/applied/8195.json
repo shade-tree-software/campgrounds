@@ -1,0 +1,66 @@
+{
+  "id": 8195,
+  "sources": [
+    "https://www.ontarioparks.ca/park/mikisew (2026 Operating Dates 'Mikisew May 8, 2026 to October 13, 2026'; Alerts 0; facility icons (active) 'Campsites (Car Camping) (241)', 'Campsites (Electrical) (94)', 'Campsites (Group) (2)', 'Campsites (RV Pullthrough) (8)', 'Campsites (Seasonal Campsite Rental) (17)', 'Campsites (Total) (243)', 'Comfort Station(s) (2)', Showers, 'Laundromat (2)', 'Park Store (1)', 'Toilets (Vault Privies) (8)', 'Trailer Dump / Fill Stations (1)', 'Boat Launch(es) (1)', Disc Golf, bike and SUP rentals; 'Phone: (705) 386-7762 (May – September) (705) 729-2010 (October – April)')",
+    "https://www.ontarioparks.ca/park/mikisew/camping ('Mikisew offers camping in two campgrounds: The Hardwoods and The Pines. Comfort stations are centrally located in each campground and include amenities such as flush toilets, showers and laundry facilities.'; 'Campsites accommodate most any size camping equipment from tents to RVs.'; group sites Bonfire (502) and Woodlot (501); seasonal leasing in the Hardwoods and Pines)",
+    "https://www.ontarioparks.ca/park/mikisew/maps (Gatehouse 45.821413,-79.512874) and https://www.ontarioparks.ca/pdf/maps/mikisew/Mikisew_CampgroundMap.pdf (100 m scale bar, NAD83 UTM: Hardwood Campground sites 100-262, Pines Campground sites 300-465, electrical and pull-through sites marked; two swimming beaches on Eagle Lake by the 200s loop; sites 252-262 on the loop's east edge and 128-135 by the south beach nearest the shore)",
+    "https://reservations.ontarioparks.ca/api/resourceLocation - not requested this batch (Azure WAF captcha, per p3-974..981); audit/state_park_fees/on_booking_fees_2026-10-12.json used instead (Mikisew -2147483584: maps 100's-400's Campground; 137 non-electrical at 38.75, 6 at 42.00; 74 electrical at 43.75, 13 at 47.50 (two 'Electrical Service=15/30/50 Amps'), 7 at 52.50; equipment to 32 ft or over on every schedule; 237 bookable)",
+    "Esri World_Imagery exports around 45.8230,-79.5100 (0.89 m/px) and 45.8235,-79.5100 (0.51 m/px)",
+    "https://api.open-meteo.com/v1/elevation?latitude=45.8236&longitude=-79.5112 -> 385.0 m"
+  ],
+  "groups": {
+    "season": {
+      "values": {
+        "year_round": false,
+        "opens": "05-08",
+        "closes": "10-13"
+      },
+      "source": "https://www.ontarioparks.ca/park/mikisew 2026 Operating Dates 'Mikisew May 8, 2026 to October 13, 2026', read 2026-12-13",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 50
+      },
+      "source": "audit/state_park_fees/on_booking_fees_2026-10-12.json (reservations.ontarioparks.ca, read 2026-10-12): Mikisew electrical schedules 'Electrical Service=15/30 Amps' and two sites 'Electrical Service=15/30/50 Amps'; park page 'Campsites (Electrical) (94)', read 2026-12-13",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 241,
+        "pull_through": true
+      },
+      "source": "https://www.ontarioparks.ca/park/mikisew facility icons 'Campsites (Car Camping) (241)', 'Campsites (RV Pullthrough) (8)', read 2026-12-13",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "showers": true,
+        "flush_toilets": true,
+        "laundry": true,
+        "vault_toilets": true,
+        "dump": true,
+        "camp_store": true
+      },
+      "source": "https://www.ontarioparks.ca/park/mikisew/camping ('comfort stations ... include amenities such as flush toilets, showers and laundry facilities'); park page icons 'Toilets (Vault Privies) (8)', 'Trailer Dump / Fill Stations (1)', 'Park Store (1)', read 2026-12-13",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true
+      },
+      "source": "https://www.ontarioparks.ca/park/mikisew (Reserve links to reservations.ontarioparks.ca); GTC fee cache 2026-10-12 lists 237 bookable sites, read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "Ontario Parks park on the west shore of Eagle Lake near South River. Two campgrounds: The Hardwoods (sites 100-262) in maple and oak forest beside the two main beaches, and The Pines (300-465) in red pine. About 17 sites are rented by the season through Ontario Parks' seasonal program. Disc golf, bike and paddleboard rentals. --Claude",
+  "summary": "Park page (icons, dates, phones, alerts 0), camping page, campground map, GTC fee cache (live booking walled) and imagery read. Season May 8 - Oct 13 2026 confirmed (manual). Hookups electric 50 added (two 15/30/50 A sites; the rest 15/30 A); sites 241 + pull-through added; flush toilets, showers, laundry, vault toilets, dump, store confirmed/added; reservable confirmed. Fees as stored confirmed. PIN ~300 m off (park office) - re-pin given. Not waterfront kept; lakeview lead. Note rewritten.",
+  "flags": [
+    "PIN MOVE (~300 m): stored 45.82100,-79.51200 sits at the park office/gatehouse area (gatehouse 45.821413,-79.512874), south-west of both campgrounds. Target: 45.8236,-79.5112 (between the Hardwoods and Pines loops), Open-Meteo elevation 385.0 m (stored 369). Placed from the scaled campground map tied to the two beaches on imagery (loops are under continuous canopy) - accurate to roughly +/-60 m.",
+    "WATERFRONT: stored not waterfront KEPT, lakeview LEAD. The stored evidence ('loops set back ~150m behind forest') is not borne out by the 2026 campground map: Hardwoods sites 252, 254, 256, 258, 260 on the 200s loop's east edge and 128, 130, 135 by the south beach sit ~20-40 m from Eagle Lake (scaled map), with the two swimming beaches (day use) beside them. On imagery (0.51 m/px) the forest runs unbroken to the water between the beaches (~45.8232-45.8239, -79.5092), so no open apron; GoingToCamp site photos/tags are walled, so a filtered view can't be shown - lead only, no upgrade.",
+    "FEES: stored 38.75 / 42.00 (non-electrical) with electric +5 confirmed against the cache (electrical 43.75 / 47.50 / 52.50). Left as stored.",
+    "SITES: 94 of 241 car sites electrical; 17 'Seasonal Campsite Rental' (Ontario Parks' seasonal program - provincial, no long-stay test); 2 group sites (501, 502). Every schedule allows a 32-ft+ trailer/RV (uniform).",
+    "PHONE (705) 386-7762 confirmed (May-September); off-season (705) 729-2010. WEBSITES: ontarioparks.ca page live; GoingToCamp deep link unopenable (WAF) - kept."
+  ],
+  "checked": "2026-12-13"
+}

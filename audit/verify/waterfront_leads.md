@@ -2116,3 +2116,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8368 Fort William Historical Park (p3-980, ON, not kept): Kaministiquia 40-60 m behind a treed bank - riverview lead.
 - 8229 Halfway Lake (p3-980, ON, lakeview -> not): Wild Rose 42-53 may glimpse Raven Lake.
 - 8179 Inverhuron PP (p3-981, ON, coastal inland kept): edge sites Gunn Point 59-61, Lime Kiln 157-166, Holmes Bay 252-256 are 15-35 m from the Lake Huron cobble shore behind a thin conifer strip (44.3009,-81.6002 / 44.3038,-81.5970) - coastal shore lead if the lake is shown in sight from them (site photos behind GoingToCamp).
+- 8233 Marten River PP (p3-982, ON, lakeview kept): the stored value names the wrong water - it is the Marten River. Shore sites Assinika 146-155, 178, 179A, 183-189 and Chicot 33-43 are 10-30 m from the river under canopy with a marsh fringe: riverview if a view is shown, otherwise down to not waterfront.
+- 8195 Mikisew PP (p3-982, ON, not kept): sites 252-260 even and 128, 130, 135 are 20-40 m from Eagle Lake under unbroken canopy - lakeview lead.
