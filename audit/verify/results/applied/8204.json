@@ -1,0 +1,48 @@
+{
+  "id": 8204,
+  "checked": "2026-12-13",
+  "sources": [
+    "https://www.ontarioparks.ca/park/algonquin (2026 operating dates table)",
+    "https://www.ontarioparks.ca/park/algonquin/rocklake/camping",
+    "https://www.ontarioparks.ca/park/algonquin/rocklake/facilities",
+    "https://www.ontarioparks.ca/park/algonquin/kiosk/alerts (Algonquin-wide alerts, as of 2026-12-13)",
+    "https://www.ontarioparks.ca/park/algonquin/kiosk/maps (Rock Lake Campground point 45.526070,-78.409959)",
+    "https://www.ontarioparks.ca/fees/camping/2026 and /2027",
+    "https://www.algonquinpark.on.ca/visit/camping/rock-lake-campground.php and its map https://www.algonquinpark.on.ca/images/map_campground_rock.jpg (The Friends of Algonquin Park)",
+    "audit/state_park_fees/on_booking_fees_2026-10-12.json (reservations.ontarioparks.ca fee schedules for 'Algonquin - Rock Lake et Raccoon Lake', maps Somogneche and Tanakiwin, read 2026-10-12; the live booking site now answers an Azure WAF captcha)",
+    "Esri World Imagery over both sections",
+    "https://api.open-meteo.com/v1/elevation?latitude=45.52457&longitude=-78.40727 (413 m)"
+  ],
+  "groups": {
+    "season": {
+      "values": {"year_round": false, "opens": "05-08", "closes": "10-18", "note": "2026 dates; the Friends of Algonquin Park give 'mid-May to October'. The bridge into the campground is gated from Thanksgiving to the fourth Thursday of April."},
+      "source": "https://www.ontarioparks.ca/park/algonquin (2026 Operating Dates: 'Algonquin - Rock Lake ... May 8, 2026 to October 18, 2026', Camping); Friends of Algonquin map: 'Bridge is gated from Thanksgiving to fourth Thursday of April', read 2026-12-13",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30, "water": false, "sewer": false},
+      "source": "Friends of Algonquin campground map https://www.algonquinpark.on.ca/images/map_campground_rock.jpg: 'Campsites with electricity have the standard trailer hookup - a 15 A duplex receptacle and a 30 A receptacle. Note: Campsite #123 offers no electrical hookup' (water from shared taps); booking-site schedules: 72 sites 'Electrical Service=15/30 Amps', read 2026-12-13",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 121, "note": "Section A (sites 1-72 and 123) holds the 72 electrical sites; Section B (73-122) is non-electrical along Rock Lake. On the booking site 117 sites take a trailer or RV of 25 ft or more (30 of them over 32 ft); four electrical sites are capped at 18 ft."},
+      "source": "https://www.algonquinpark.on.ca/visit/camping/rock-lake-campground.php: '121 campsites'; https://www.ontarioparks.ca/park/algonquin/rocklake/camping: 'over 100 campsites, over half of which have electrical hook-ups. Sites can accommodate all types of equipment ranging from tents to larger vehicles'; booking-site fee schedules (audit/state_park_fees/on_booking_fees_2026-10-12.json, read 2026-10-12): Somogneche 30 + 38 + 4 electrical, Tanakiwin 19 + shared 30 non-electrical = 121, equipment lists per schedule",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "showers": true, "laundry": true, "dump": true, "potable_water": true},
+      "source": "https://www.ontarioparks.ca/park/algonquin/rocklake/facilities: 'A comfort station with flush toilets, showers and laundry is located close to the park office'; Friends of Algonquin map: 'Trailer Sanitation Station' by the office and 'Water Tap' symbols through both sections; alerts 2026-12-13: 'Trailer Sanitation Stations: ... Rock Lake: Closed' (end of season), read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "Drive-in campground in Algonquin, 8 km down the gravel Rock Lake Road from km 40.3 of Highway 60. Section A holds the electrical sites near the office and comfort station; Section B runs along the east shore of Rock Lake toward the Booth's Rock Trail. Pine forest with little site seclusion; beach, boat launch (20 hp limit on Rock Lake) and a leashed-pet beach. --Claude",
+  "summary": "Ontario Parks + Friends of Algonquin pages/map read. Confirmed 2026 season May 8 - Oct 18 (manual), 30 A electric (15 A + 30 A receptacles, no water/sewer at sites), 121 sites (72 electric), flush toilets/showers/laundry; added dump and potable water. Fees as stored match the posted table (A 42.00 / AA 46.50 non-electrical, electrical 47.50 / 52.50). No split (Section B is the same road, ~640-790 m on). Pin at the office ~295 m from Section A: move proposed. Note rewritten.",
+  "flags": [
+    "PIN: stored 45.52647,-78.40990 is the campground office/gatehouse west of the river bridge (= the Friends of Algonquin point). Section A's loops centre on about 45.52457,-78.40727 (~295 m SE; Open-Meteo elevation 413 m, stored 399). Section B's loop centres on about 45.5188,-78.4014, 640-790 m further SE along the same road. Proposed pin 45.52457,-78.40727 (Section A, the electrical sites).",
+    "SPLIT: none. Rock Lake Campground has two sections on one road: A (sites 1-72, 123; ~45.5246,-78.4073) and B (73-122; ~45.5188,-78.4014), ~640-790 m apart, B being the continuation of the campground road past A - under 1 km and not its own road. Raccoon Lake Campground (booked under the same 'Rock Lake et Raccoon Lake' location, own point 45.538553,-78.405518, ~1.4 km N) is a separate campground: 47 sites all capped at 'Trailer or RV up to 18ft' + 1 tent site, so not a lead.",
+    "WATERFRONT LEAD (stored not waterfront, not changed): the Friends of Algonquin map draws Section B's sites 106-122 (and 73-81) between the loop road and Rock Lake; on Esri imagery the south side of the Section B loop (~45.5185,-78.4015) shows small clearings roughly 10-30 m from a sandy shore with scattered trees. The booking site prices 19 Tanakiwin (Section B) non-electrical sites at the top AA level (C$46.50), which is typically the premium/waterfront row, but the per-site waterfront attribute and photos are behind the Azure WAF captcha (unread). Not enough to upgrade under canopy; a reviewer with GoingToCamp photos of 110-122 could earn lakefront.",
+    "FEES: stored C$42.00 / 46.50 non-electrical and C$47.50 / 52.50 electrical (surcharge 5.50) match fee levels A and AA on https://www.ontarioparks.ca/fees/camping/2026; the 2027 table (April 1, 2027 - March 31, 2028) is the same. Unchanged.",
+    "PHONE: stored 705-633-5572 is Algonquin's information line (alerts page: 'For general inquiries please call our information line: 705-633-5572 (press 7)'). Kept.",
+    "BOOKING SITE REFUSED: reservations.ontarioparks.ca answers an Azure WAF CAPTCHA (403) to curl and headless Chromium (2026-12-13); per-site lengths/waterfront attributes unread live - the 2026-10-12 repo cache was used."
+  ]
+}

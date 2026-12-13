@@ -1,0 +1,47 @@
+{
+  "id": 8217,
+  "checked": "2026-12-13",
+  "sources": [
+    "https://www.ontarioparks.ca/park/bonnechere (2026 operating dates, phone, facility icons)",
+    "https://www.ontarioparks.ca/park/bonnechere/camping",
+    "https://www.ontarioparks.ca/park/bonnechere/facilities",
+    "https://www.ontarioparks.ca/park/bonnechere/alerts (as of 2026-12-13)",
+    "https://www.ontarioparks.ca/pdf/maps/bonnechere/park_map.pdf (park map with scale bar, created 2025-04-22)",
+    "https://www.ontarioparks.ca/fees/camping/2026 and /2027",
+    "audit/state_park_fees/on_booking_fees_2026-10-12.json (reservations.ontarioparks.ca fee schedules for Bonnechere, read 2026-10-12; the live booking site now answers an Azure WAF captcha)",
+    "Esri World Imagery over the campgrounds and the river"
+  ],
+  "groups": {
+    "season": {
+      "values": {"year_round": false, "opens": "05-08", "closes": "10-18", "note": "2026 dates."},
+      "source": "https://www.ontarioparks.ca/park/bonnechere (2026 Operating Dates: 'Bonnechere ... May 8, 2026 to October 18, 2026', Day Use + Camping + Roofed Accommodation), read 2026-12-13",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30, "water": false, "sewer": false},
+      "source": "https://www.ontarioparks.ca/park/bonnechere/camping: 'Tall Pines Campground consists of 59 campsites ... 43 of these campsites offer electrical hook up', 'All campgrounds provide access to a central comfort station, laundry facilities and water taps'; booking-site schedules: electrical sites 'Electrical Service=15/30 Amps'; facilities page: '30 AMP and 15 AMP extension cords are available for rent', read 2026-12-13",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 129, "note": "Three car campgrounds: Tall Pines (59 sites, 43 electrical, tents to large trailers), River Loop (55 non-electrical, 'tents to small trailers', many on the Bonnechere River) and Sandy Flats (15 non-electrical, radio- and generator-free, 'tents to small trailers'). The booking site still lets most River Loop sites take a trailer or RV up to 32 ft."},
+      "source": "https://www.ontarioparks.ca/park/bonnechere/camping ('Bonnechere offers car camping in three campgrounds: Tall Pines, River Loop, and Sandy Flats', 59 / 55 / 15 campsites, equipment wording); booking-site fee schedules (audit/state_park_fees/on_booking_fees_2026-10-12.json) for equipment, read 2026-12-13",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true, "dump": true, "potable_water": true, "vault_toilets": true},
+      "source": "https://www.ontarioparks.ca/park/bonnechere/facilities: 'A full-service comfort station is centrally located which provides access to flush toilets, showers and laundry facilities'; camping page: 'water taps, and vault privy outhouses are available throughout campgrounds'; park page icon 'Trailer Dump / Fill Stations (1)'; park map: 'Trailer Sanitary Station', 'Trailer Water Fill Station', read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "Ontario provincial park on Round Lake at the mouth of the Bonnechere River in the Ottawa Valley near Killaloe. Tall Pines sits among old white pines and takes large trailers; River Loop and Sandy Flats suit smaller units, and many River Loop sites are right on the Bonnechere River. Long sandy beach on Round Lake. Only one vehicle may park on a site; extra vehicles park in a designated lot. Rustic cabins and a cottage are rented. --Claude",
+  "summary": "Ontario Parks Bonnechere pages + scaled park map + 2026-10-12 booking-site cache. Season May 8 - Oct 18 2026 (manual); hookups 30 A, no water/sewer at sites; 129 sites in three campgrounds (Tall Pines 59/43 electric, River Loop 55, Sandy Flats 15); facilities incl. dump/fill station. Fees as stored match the posted table. River is ~20-27 m wide at the River Loop: stored riverview needs re-judging as creekside (lead) or not waterfront. No split (three campgrounds within ~500 m on one park road). Note rewritten.",
+  "flags": [
+    "WATERFRONT (stored riverview): on Esri imagery the Bonnechere River at the River Loop is only about 20-27 m wide (a meandering channel, e.g. 45.6597,-77.5703), so by the curation size rule it is creekside, not a river - a 'riverview' value is the wrong family. The park says 'Many of the campsites [River Loop] are located immediately adjacent to the Bonnechere River, providing direct access to water activities such as boating, canoeing, fishing', and the scaled park map puts sites 73-91 (73, 75, 76, 77, 79, 81, 83, 85, 87, 88, 89, 91) roughly 10-25 m from the bank; imagery shows open sandy clearings at the bank under broken canopy. The booking site lets River Loop sites take trailers to 32 ft (6 of them priced at the top AA level, likely the riverside premium sites), but the park text says River Loop takes 'tents to small trailers'. LEAD: creekside for River Loop 73-91 if a reviewer accepts the booking site's fit; otherwise not waterfront. Round Lake: Tall Pines 53-56 are the closest sites, ~40 m back with the boat launch and day-use beach between - no lake value.",
+    "FIT: Ontario Parks: River Loop and Sandy Flats 'can accommodate tents to small trailers'; Tall Pines 'tents to large trailers'. The 59 Tall Pines sites (43 electrical) alone keep the entry for a 23-ft rig; the booking site's equipment lists are broader.",
+    "SPLIT: none. Tall Pines (sites 1-58, 114) and River Loop (59-113) share one loop road; Sandy Flats (201-215) is ~400 m SW near the entrance on the same park road.",
+    "FEES: stored C$38.75 / 42.00 / 46.50 non-electrical and C$43.75 / 47.50 / 52.50 electrical match levels B / A / AA on https://www.ontarioparks.ca/fees/camping/2026 (2027 identical). Unchanged.",
+    "PIN: stored 45.65675,-77.56786 is the park store/day-use lot (Ontario Parks 'Park Store' 45.65647,-77.56783), ~100-200 m from the Tall Pines sites - within tolerance.",
+    "PHONE: 613-757-2103 confirmed on the park page.",
+    "BOOKING SITE REFUSED: reservations.ontarioparks.ca answers an Azure WAF CAPTCHA (403) to curl and headless Chromium (2026-12-13)."
+  ]
+}

@@ -2093,3 +2093,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 10935 Wildcat Ochoco (p3-972, creekside -> not): site 1 ~25 m from Mill Creek, the loop 40-50 m.
 - 10630 Nehalem Falls (p3-973, not waterfront kept): river ~20-35 m; river-side sites A7/A9/A11 may sit on the bank under canopy - creekside/riverfront lead.
 - 11092 John P. Amacher (p3-973, not waterfront kept): North Umpqua ~40-70 m north behind a tree band and the river trail; the northern-edge sites may see the river - riverview lead (needs a site photo).
+- 8365 Abram Lake Park (p3-974, ON, not waterfront kept): operator map labels sites 61-83 'all shoreline' (61-77 water/electric) along the east shore near 50.0615,-91.9566, under continuous canopy; a ground photo of 61-77 could earn lakefront.
+- 8204 Algonquin Rock Lake (p3-974, ON, not waterfront kept): Section B sites 106-122 may sit on Rock Lake - lakefront/lakeview lead (site photos behind the Ontario Parks captcha).
+- 8275 Big Bend CA (p3-974, ON, not waterfront kept): river sites R1-R10 on the Thames; only R9/R10 take 25 ft (R1-R8 capped at 20 ft), so at most two RV-fit sites - lead only.
+- 8217 Bonnechere (p3-974, ON, riverview -> not waterfront): River Loop sites 73-91 sit 10-25 m from the ~20-27 m Little Bonnechere - creekside lead if a site photo shows open ground and RV-fit sites (park says 'tents to small trailers', booking site allows 32 ft).

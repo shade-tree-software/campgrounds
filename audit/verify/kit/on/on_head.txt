@@ -1,0 +1,90 @@
+The eleven are all ONTARIO (Canada). This is the first Ontario round of phase 7: 305 entries (140 private, 100 provincial, 63 local, 2 federal). Most came from the 2026-07-08 Ontario sweep (ids 8164-8371, the Canada pilot). The rest are later private-gap and CAD top-up adds. FIRST read /home/andrew/Dev/campgrounds/audit/verify/kit/ab/ALBERTA_NOTES.md (the Alberta round's Canadian method: Campspot, Let's Camp, Parks Canada, Google panels) and every file in /home/andrew/Dev/campgrounds/audit/verify/kit/on/ whose name starts ON_NOTES (what earlier Ontario batches learned). Keep your own notes file in your scratch directory with anything new.
+
+CANADA RULES: every money figure is in Canadian dollars. Write fees with currency "CAD" and never convert. The private price gate is C$69: the base nightly rate of the cheapest real RV night (an electric site a 23-ft motorhome can book) in ANY season, 2 adults. Mandatory per-person or grounds fees are included; HST, reservation fees and card fees are excluded. Over C$69 is a drop candidate unless audit/price_research/gateways.py finds a gateway within 40 km (Toronto, Ottawa and Niagara Falls are on its list) or an operator-posted member discount brings it under. There is no Good Sam test in Canada beyond what the operator posts. WHEREVER THE GENERAL METHOD OR THE LESSONS BELOW SAY 'US$50' OR TEST A GOOD SAM PARK DISCOUNT, READ C$69 AND NO GOOD SAM TEST: they were written for US states. Elevation: the USGS EPQS/NED service does not cover Canada. For a pin move, give the target point's elevation from Open-Meteo (one plain curl of https://api.open-meteo.com/v1/elevation?latitude=<lat>&longitude=<lng>), which is the database's own convention.
+
+OWNERSHIP (load-bearing in Ontario):
+- `provincial` = Ontario Parks (ontarioparks.ca), the St. Lawrence Parks Commission (stlawrenceparks.com; Farran Park, Riverside-Cedar, McLaren, Mille Roches, Woodlands, Ivy Lea, Brown's Bay, Upper Canada Migratory Bird Sanctuary), the Niagara Parks Commission, and other Ontario Crown agencies (Fort William Historical Park).
+- `federal` = Parks Canada only (Bruce Peninsula's Cyprus Lake, Pukaskwa's Hattie Cove, and similar).
+- `local` = every CONSERVATION AUTHORITY park. These are watershed agencies of member municipalities, NOT the province, whatever RV Life or the stored note says. Examples: Grand River (GRCA: Elora Gorge, Conestogo Lake, Belwood, Guelph Lake, Laurel Creek, Pinehurst, Rockwood, Brant, Byng Island), Long Point Region (Backus, Haldimand, Deer Creek, Norfolk), Niagara Peninsula (Chippawa Creek, Long Beach), St. Clair Region (Warwick, Lorne C. Henderson, Coldstream), Upper Thames (Fanshawe, Pittock, Wildwood), Lower Thames (C.M. Wilson, Sharon Creek), Kettle Creek, Catfish Creek (Springwater), Ausable Bayfield, Maitland Valley (Falls Reserve), Saugeen Valley (Saugeen Bluffs, Durham, Brucedale), Hamilton (Valens, Fifty Point), Halton, Toronto Region (Albion Hills, Indian Line, Glen Rouge), Credit Valley, Quinte, Cataraqui, Rideau Valley, Mississippi Valley and Lake Simcoe Region. Some are named without "Conservation" (Brant Park, C.M. Wilson, Crowe Bridge, Elora Gorge). `local` also covers township, town, city, county and First Nation band campgrounds on public land run as municipal parks, and fair/exhibition grounds.
+- `private` = commercial parks, resorts, marinas and lodges.
+- A campground run commercially by a First Nation or its development corporation is `private` (memory feedback_tribal_parks_private).
+
+Report any entry whose stored ownership breaks this.
+
+ONTARIO PARKS (provincial): the provincial:ON row in /home/andrew/Dev/campgrounds/campground_policies.json already holds the booking system (reservations.ontarioparks.ca, a GoingToCamp host), the 5-month window, booking until 9 p.m. on arrival day, the 23-night maximum, the $11 reservation fee, additional-vehicle fees and the 13% HST. Do not write any of that per entry, and strip booking/fee boilerplate from notes (the fields show it). Stored fees on most Ontario Parks entries came from audit/price_research/on_fees_2026-10-12.json. They are the posted 2026 camping fees, before HST: confirm them against ontarioparks.ca/fees (the camping-fees page by fee level and site type) rather than rebuilding them.
+
+Per park, confirm from these sources:
+- The park's own ontarioparks.ca/park/<name> page: camping section, operating dates, and the alerts/closures banner.
+- Its GoingToCamp map and site list. The API answers plain JSON: GET https://reservations.ontarioparks.ca/api/resourceLocation (parks), /api/maps?resourceLocationId=<id> (campgrounds and loops), /api/resource/details?resourceId=<id> (a site's attributes, such as electrical service, max equipment length, waterfront and accessibility). POST /api/resource/feeDetails is what audit/price_research/gtc_prices.py uses for a site's fee. FOUND IN p3-974: reservations.ontarioparks.ca, its /api included, now answers an Azure WAF captcha to plain curl AND the headless browser - try ONE request; if it is walled, don't solve or retry it, and use the repo caches audit/price_research/on_fees_2026-10-12.json (fee schedules) plus the park pages, Friends-of-park maps and ontarioparks.ca campground maps (say which). allcampsandparks.com has no Ontario pages: read Google counts from the panel or say they're hidden.
+
+What to report per park:
+- Which campgrounds/loops it has.
+- Site classes (non-electrical, electrical, premium, radio-free) and how many electric sites.
+- Amperage where the site details give it (Ontario Parks electrical sites are mostly 15 or 30 amp).
+- Water/sewer: most have neither at the site, and comfort stations do not count.
+- Site count.
+- How many sites take a 23-ft rig. A uniform max length on every site may be a placeholder.
+- Reservable versus first-come.
+- The 2026 operating dates. Say which parks run winter camping and with what services: Algonquin's Mew Lake, Killarney, Pinery, Arrowhead, Frontenac, MacGregor Point, Silent Lake, Windy Lake and a few others do.
+- Dump station and the park's own phone.
+
+Several northern parks and the "non-operating" or recreation-class parks have no facilities or are self-registration only: record what the page says. Website: the park's ontarioparks.ca page plus its GoingToCamp deep link (create-booking/results?resourceLocationId=<id>&mapId=<id>&bookingCategoryId=0). Drop any session or queue token.
+
+Splits: Ontario Parks with several named campgrounds ~1 km+ apart on their own roads (Algonquin's Highway 60 campgrounds, Sandbanks' Outlet River vs Richardson's, Killbear's seven campgrounds, Bon Echo, Sauble Falls, Sibbald Point) are split candidates where the database holds one entry for the whole park. Flag, don't split: give per-campground site counts and centroids and the measured distance.
+
+ST. LAWRENCE PARKS (provincial): stlawrenceparks.com campground pages and reservations.parks.on.ca. Its booking system differs from Ontario Parks, so an entry whose policy_ref is null may wrongly inherit the provincial:ON row. Say what booking, fee and stay rules the SLPC posts, and recommend policy_ref none with its own booking/fees groups if they differ.
+
+PARKS CANADA (federal): parks.canada.ca campground pages and the park's fees page. reservation.pc.gc.ca answers 403, so do not retry it. The federal:parks-canada row covers the generic booking. Give the site count, electric, length limits, season and the 2026 rate.
+
+CONSERVATION AREAS and other LOCAL entries: the price gate does not apply, but report:
+- The current RV rate and its source: the CA's own camping page or its booking engine (grcacamping.ca, longpoint.goingtocamp.com, <name>.camp.zone, hcareservations.ca, CampLife, Campspot, Let's Camp, ReserveAmerica).
+- Who runs it, how it is booked, hookups and amps, the season (most CA campgrounds open early May to mid-October), the site count and max length.
+- Whether it is a real public campground rather than a seasonal-lease park.
+
+Many CA and township campgrounds sell a large share of serviced sites by the season. Measure the nightly share, quote any wording that discourages nightly guests, and give the Google rating + count. A mostly-seasonal local park faces the long-stay tests like a private park. A campground that has closed, been sold or become seasonal-only is a drop candidate: quote the evidence.
+
+PRIVATE (most of this round, and the hardest): Ontario's private campgrounds are overwhelmingly seasonal trailer parks (cottage country: Muskoka, Haliburton, Kawarthas, Bruce/Grey, Prince Edward County, the Ottawa Valley). Parkbridge, Holiday/RV resort chains and family parks often sell 80-95% of sites by the season, plus park-model lots.
+
+For every private park give:
+- The price for a 23-ft motorhome (cheapest real electric night in any season; give rate, date and source).
+- The Google rating and count (under 4.0 with 25+ reviews = drop candidate).
+- The RV Life rating and price tier where stored.
+- The price indicator (posted rate, active booking engine, or RV Life $/$$).
+- The presence indicator (working website with a phone, or Google open with 25+ reviews and a phone).
+- The five long-stay tests: measure the nightly or "transient" share, and quote "seasonal sites only", "transient sites limited", "call for availability" or minimum-stay wording.
+
+Further private-park rules:
+- Age rules are a note line, never a drop.
+- A park whose only posted rate is seasonal fails test 2.
+- Under 1 site in 10 nightly fails test 4.
+- A park that sells or leases lots fails test 5.
+- Borderline long-stay, price or ATV cases are kept with a caveat (AWH 2026-12-07): flag them for the reviewer.
+- KOAs: price with koa.py.
+- Clearance: a posted height limit of 10.5 ft or more passes.
+
+WATERFRONT (confirm, log a lead, or recommend a downgrade; never upgrade without named sites). The Ontario sweep's waterfront audit UPGRADED 93 entries from a placeholder, so treat every stored water value with suspicion.
+
+GREAT LAKES: Lake Superior, Lake Huron incl. Georgian Bay and the North Channel, Lake Erie and Lake Ontario are Great Lakes. Apply the coastal shore / coastal inland rules (memory feedback_coastal_shore_inland; docs/campground-curation.md):
+- `coastal shore` = sites in the shore dunes (Pinery, Long Point, Sandbanks, Wasaga, Sauble, Inverhuron), or the Great Lake in sight from the RV sites within about a mile.
+- `coastal inland` = no view but an easy walk to that shore, with only the park's own beach, parking and roads between. A highway, a town or a cottage strip between disqualifies.
+- On-water lakefront needs an open apron within ~50 m. `lakeview` on a Great Lake is replaced by `coastal shore`.
+- Old values from the sweep (coastal woods / coastal dunes) were migrated on 2026-11-28, so re-judge them.
+
+Other water:
+- The St. Lawrence River through the Thousand Islands and the SLPC parks is a river (riverfront/riverview), as are the Ottawa, French, Grand and Thames.
+- Streams under ~30 m wide are creekside.
+- Canadian Shield lakes (Algonquin, Kawarthas, Muskoka, Haliburton, Northern Ontario) sit under continuous canopy: satellite can only veto, and a lakefront needs named sites with an open path to the water. GoingToCamp's per-site attributes and site photos are the best evidence.
+- Conservation-authority reservoirs (Conestogo, Belwood/Lake Belwood, Guelph Lake, Fanshawe, Wildwood, Pittock) draw down: measure to the high-water edge.
+- For every entry beside water, say how far the nearest sites are and what lies between, with site numbers.
+
+PINS: read every pin against Esri imagery and report one more than about 250 m off the campsites, with corrected coordinates. Ontario pins often sit at a park gate, a day-use beach or a CA office.
+
+Found in the Alberta and Saskatchewan rounds (the nearest precedents):
+- No drops among provincial parks.
+- Many empty or wrong phones.
+- First-come campgrounds stored as reservable.
+- Club/Lions campgrounds stored private that are municipal.
+- Dead or hijacked old domains: never cite one.
+- About half of stored waterfront values downgraded.
+
+Sources that refuse (don't retry): reservation.pc.gc.ca (403), Overpass (banned), Nominatim (access denied).
