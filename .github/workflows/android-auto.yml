@@ -52,9 +52,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android-auto/app/build/outputs/apk/release/app-release.apk ekko-stops.apk
+          # The file carries the build number (AWH 2026-12-13), the same number the
+          # phone screen shows as "App build N", so a download says which build it is.
+          APK="ekko-stops-build-${{ github.run_number }}.apk"
+          cp android-auto/app/build/outputs/apk/release/app-release.apk "$APK"
           gh release delete car-app-latest --yes --cleanup-tag || true
-          gh release create car-app-latest ekko-stops.apk \
+          gh release create car-app-latest "$APK" \
             --title "EKKO Stops (car app) build ${{ github.run_number }}" \
             --notes "Sideload build from ${{ github.sha }}. Install on the phone, then open the setup link from the site's Users page." \
             --target "${{ github.sha }}" --prerelease

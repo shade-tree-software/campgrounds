@@ -86,8 +86,9 @@ locations.
 
 ## Install
 
-1. Download `ekko-stops.apk` from the repo's **car-app-latest** release on the phone and install
-   it (allow installs from the browser when asked).
+1. Download `ekko-stops-build-<N>.apk` from the repo's **car-app-latest** release on the phone and
+   install it (allow installs from the browser when asked). `<N>` is the GitHub build number; the
+   phone screen shows the installed one as "App build N" at the bottom.
 2. Turn on Android Auto developer mode (Android Auto settings → tap *Version* ten times), then in
    its developer settings turn on **Unknown sources**.
 3. On the site, Users → **Car App Keys** → Create Key, then **Copy Setup Link**. Open that link on

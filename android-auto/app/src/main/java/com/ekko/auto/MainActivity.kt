@@ -365,6 +365,10 @@ class MainActivity : Activity() {
             if (prefs.configured) append("Site: ${prefs.server}\n")
             if (prefs.fetchedAt > 0) append("Data checked: ${DateFormat.getDateTimeInstance().format(Date(prefs.fetchedAt))}\n")
             if (snap != null) append("${snap.roadside.size} roadside stops, ${snap.camps.size} campgrounds, ${snap.legs.size} plan days saved\n")
+            // The build number is the GitHub run that made this APK (versionName 0.1.<run>),
+            // the same number in the release's file name (AWH 2026-12-13).
+            try { append("App build ${packageManager.getPackageInfo(packageName, 0).versionName?.substringAfterLast('.')}\n") }
+            catch (e: Exception) {}
             append("Keep this screen open while driving; it stays on and updates as you go. With Android Auto, the same list is on the car screen.")
         }
     }
