@@ -1,0 +1,85 @@
+{
+ "id": 15480,
+ "sources": [
+  "https://koa.com/campgrounds/barrie/reserve/ booking form as captured 2026-10-19 (audit/koa_backlog_2026-10-19/dumps/barrie_05.txt, quotes.jsonl; Tue 2027-05-18, 1 night, 2 adults, 23-ft motorhome)",
+  "https://koa.com/campgrounds/barrie/ - one plain curl 2026-12-13: HTTP 403 (bot wall); not retried",
+  "https://campinginontario.ca/campgrounds/barrie-koa-campground/ (Camping In Ontario listing, operator-supplied: 'Open May 1 - Oct 12', '$65 - $300 Daily Rate', (705) 726-6128 / (800) 562-7397, 50 Full Season / 10 Overnight Tenting / 110 Overnight RV / 22 Rental Units, 140 E+W+S, 30 E+W, max 50 A, RV max 90 ft)",
+  "audit/price_research/gateways.py 44.51552,-79.71576 (none within 40 km; Georgian Bay Islands NP 41 km, Toronto 99 km)",
+  "Google Maps panel 'Barrie KOA Holiday' (headless, 2026-12-13): 4.5, count hidden"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 64,
+    "nightly_high": 154,
+    "currency": "CAD",
+    "checked": "2026",
+    "note": "KOA booking form, one night Tuesday 2027-05-18, 2 adults, a 23-ft motorhome: back-in 30/20 A water/electric on grass (sites 71-77, 'suitable for tent trailers and small RV's alike') C$64; back-in 30 A water/electric on gravel (78-81) C$69; full hookups from C$79; adults-only Cedarwood patio sites C$114-154. 'KOA Select My Site' is +C$25 if wanted. Up to 6 people a site. Read 2026-10-19 (koa.com refused a re-read 2026-12-13). The park's Camping In Ontario listing gives '$65 - $300 Daily Rate'."
+   },
+   "source": "https://koa.com/campgrounds/barrie/reserve/ (audit/koa_backlog_2026-10-19/dumps/barrie_05.txt: '$64.00 avg/night' Back In, 30/20 Amps, Water/Electric ... '$154.00 avg/night' Back In, 50/30 Amps, Full Hookups, KOA Patio), read 2026-10-19",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://koa.com/campgrounds/barrie/reserve/",
+    "min_stay": [
+     {
+      "nights": 2,
+      "applies": "always"
+     }
+    ],
+    "note": "KOA's booking form: 'Stay requires a 2 Night Minimum if arriving on Sunday, Monday, Tuesday, Wednesday, Thursday, Friday or Saturday for stays between 06/05/2026 and 12/31/2027' (read 2026-10-19)."
+   },
+   "source": "https://koa.com/campgrounds/barrie/reserve/ (audit/koa_backlog_2026-10-19/dumps/barrie_05.txt), read 2026-10-19",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "KOA booking form site types 'Back In, 50/30 Amps, Full Hookups' ... 'Back In, 30/20 Amps, Water/Electric' (audit/koa_backlog_2026-10-19/dumps/barrie_05.txt, read 2026-10-19); Camping In Ontario listing: 140 E+W+S, 30 E+W, max 50 A",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 170,
+    "max_rig_ft": 90,
+    "pull_through": true
+   },
+   "source": "Camping In Ontario listing (operator-supplied directory) https://campinginontario.ca/campgrounds/barrie-koa-campground/: 50 Full Season + 10 Overnight Tenting + 110 Overnight RV = 170 sites (services 140 + 30 = 170), 'RV MAX LENGTH 90ft'; KOA form: 'Pull Thru' types and Cedarwood 'deluxe 90ft pads', read 2026-12-13",
+   "method": "reported"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "10-12"
+   },
+   "source": "Camping In Ontario listing (operator-supplied directory) https://campinginontario.ca/campgrounds/barrie-koa-campground/: 'Open May 1 - Oct 12', read 2026-12-13",
+   "method": "reported"
+  },
+  "discounts": {
+   "values": {
+    "koa_value_kard": true
+   },
+   "source": "KOA booking form: 'Save 10% at check out with KOA Rewards.' on every site type (audit/koa_backlog_2026-10-19/dumps/barrie_05.txt), read 2026-10-19",
+   "method": "manual"
+  }
+ },
+ "note": "KOA Holiday on 60 acres of pines off Penetanguishene Road north of Barrie, with two heated pools and a 1.5-acre pond. Cedarwood Country is a separate adults-only section holding the patio and long pull-through sites; the cheapest water/electric back-ins (71-77) sit on grass in the lower section and are billed for tent trailers and small RVs. About 50 of its 170 sites are seasonal. --Claude",
+ "summary": "KOA booking-form capture (2026-10-19; koa.com 403 today), Camping In Ontario listing, gateways and Google read. Price gate passes: C$64 (sites 71-77) and C$69 (78-81) water/electric on a May 2027 weeknight; high C$154. 2-night standing minimum through 2027 -> min_stay. 50 A FHU, 170 sites (110 nightly RV + 10 tent; 50 seasonal = 71% nightly), max 90 ft, pull-throughs, season May 1 - Oct 12, KOA Rewards. Google 4.5. Not waterfront kept. Pin fine.",
+ "flags": [
+  "PRICE GATE: passes, narrowly. Cheapest real RV night C$64 base (KOA form, Tue 2027-05-18, 2 adults, 23-ft motorhome: 'Back In, 30/20 Amps, Water/Electric', grass, sites 71-77, 'suitable for tent trailers and small RV's alike' - offered to the 23-ft motorhome search); next C$69 (sites 78-81, 30 A water/electric, gravel, 'suitable travel trailers and RV's alike') - at the C$69 line. Full hookups from C$79; summer prices were not read (May 2027 weeknight only). No gateway within 40 km (Georgian Bay Islands NP 41 km, Toronto 99 km). Google 4.5 (count hidden; RV Life 4.5 / $$$$ stored). The Camping In Ontario listing's '$65 - $300' agrees with the floor. Could not re-read koa.com (HTTP 403, 2026-12-13); the floor is the 2026-10-19 capture.",
+  "MINIMUM STAY: a 2-night minimum on every arrival day from 06/05/2026 to 12/31/2027 (KOA form) - written to booking.min_stay; 2 nights is not a drop (only 3+ standing minimums are).",
+  "LONG-STAY: passes - 110 overnight RV + 10 tent of 170 sites (71% nightly), 50 full-season; 22 rental units. Adults-only applies only to the Cedarwood section, not the park (no AGE-RESTRICTED line).",
+  "WATERFRONT: not waterfront kept - the only water is the park's 1.5-acre pond (under 5 acres = pond; no pond-view).",
+  "PHONE: stored 800-562-7397 is the park's KOA reservation line (on the booking form); the park's local number is (705) 726-6128 (Camping In Ontario listing) - reviewer may add it: '800-562-7397' -> '705-726-6128' or keep both.",
+  "DISCOUNTS: KOA Rewards 10% (koa_value_kard) written; good_sam false (Good Sam directory, derived) left.",
+  "PIN: stored 44.51552,-79.71576 vs Google 44.5158768,-79.7147933 (~90 m) - fine."
+ ],
+ "checked": "2026-12-13"
+}

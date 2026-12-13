@@ -2106,3 +2106,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8285 Albion Hills (p3-977, ON, not kept): park map draws the Humber (a small stream) along River Glen ~13-19 and Humberside ~74-82 - creekside lead, imagery unconfirmed.
 - 8191 Canisbay (p3-977, ON, not kept): map puts sites 222-225 and 76-79 by Canisbay Lake under full canopy - lakefront/lakeview lead.
 - 12712 Twin Lakes (p3-977, ON, lakefront -> lakeview): nightly sites 4C/4D/5 15-20 m from Lake 1 behind the lakeside path - if read as on the water, lakefront could return.
+- 8171 Brant CA (p3-978, ON, not kept): GRCA sells 'Premium Unserviced (waterfront)' at C$58/night; Riverview sites 193-198 and 570-577 sit on open grass 20-35 m from the ~110 m Grand River (43.1575,-80.3048 / 43.1576,-80.3010) - riverfront lead once those sites are shown to be nightly (grcacamping.ca 403).
+- 8330 Breakwater Park (p3-978, ON, bayfront -> coastal shore): sites 13-15 photos could earn bayfront.
+- 8192 Pog Lake (p3-978, ON, not kept): canopy hides any lake-side sites; GoingToCamp site data behind captcha.
