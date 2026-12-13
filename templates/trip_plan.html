@@ -325,7 +325,7 @@
     {% set end = plan.end or {} %}
     {% if end %}
     {% set end_levels = end_findings | map(attribute='level') | list %}
-    <li class="day-card home{% if 'problem' in end_levels %} has-problem{% elif 'warn' in end_levels %} has-warn{% endif %}" id="day-end">
+    <li class="day-card home{% if 'problem' in end_levels %} has-problem{% elif 'warn' in end_levels %} has-warn{% endif %}" id="day-end"{% if not stops %} data-add-title="Add a place to visit"{% endif %}>
       <div class="day-head"><span class="day-num">⌂</span><span class="day-date">{{ end_label or end.date or '' }}</span><span class="day-name">{{ 'Home' if stops else 'Day trip: from home and back' }}</span></div>
       <div class="day-leg">{% if end.miles is not none %}{{ fmt_num(end.miles) }} mi{% endif %}{% if end_wheel_hours %} · ~{{ fmt_num(end_wheel_hours) }} h driving{% endif %}{% if end_door_hours %} · ~{{ fmt_num(end_door_hours) }} h door to door{% if end_stop_minutes %} with {{ hm(end_stop_minutes) }} at stops{% endif %}{% endif %}{% if end.route %} · {{ end.route }}{% endif %}</div>
       {{ stop_list(end_planned, 'data-leg="' ~ (stops | length) ~ '"') }}
@@ -826,7 +826,8 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
   function openEditor(target, host, item) {
     edTarget = target; edPt = item ? item.pt.slice() : null; pickMode = false;
     ed.title.textContent = item ? `Edit ${item.name}`
-      : target.kind === 'outing' ? 'Add a place to this day’s outing' : 'Add a stop on this drive';
+      : target.kind === 'outing' ? 'Add a place to this day’s outing'
+      : (host.dataset.addTitle || 'Add a stop on this drive');
     ed.q.value = ''; ed.results.innerHTML = '';
     ed.name.value = item ? item.name : '';
     ed.hours.value = item && item.minutes ? +(item.minutes / 60).toFixed(2) : '';
