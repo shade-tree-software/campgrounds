@@ -4466,6 +4466,10 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   };
   box.addTo(map);
   const boxEl = box.getContainer();
+  // Leaflet stacks a later bottom-corner control above the earlier ones, which put
+  // this box over the legend; it goes below instead, the wider box at the bottom
+  // and the narrower legend on it, growing upward when opened (AWH 2026-12-13).
+  boxEl.parentNode.appendChild(boxEl);
   const msg = boxEl.querySelector('.msg');
   const chips = [...boxEl.querySelectorAll('.near button')];
   chips.forEach(b => b.disabled = true);
