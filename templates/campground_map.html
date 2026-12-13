@@ -4432,7 +4432,10 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   box.onAdd = () => {
     const d = L.DomUtil.create('div', 'cg-plan-box');
     d.innerHTML = `<div class="t">🧭 ${escapeHtml(PLAN.title)}</div>`
-      + (PLAN_SHARE ? '' : `<a href="/plans/${encodeURIComponent(PLAN.slug)}">Plan page</a>`)
+      // "Close plan" is the same map without the plan (AWH 2026-12-13); a plan
+      // link's guest has only the plan, so gets neither link.
+      + (PLAN_SHARE ? '' : `<a href="/plans/${encodeURIComponent(PLAN.slug)}">Plan page</a>`
+          + ` · <a href="/campgrounds/map" title="The campground map without this plan">Close plan</a>`)
       + `<div class="near">Near route: <button data-mi="0" class="on">All</button>`
       + `<button data-mi="5">5 mi</button><button data-mi="10">10 mi</button><button data-mi="25">25 mi</button></div>`
       + `<div class="msg"></div>`;
