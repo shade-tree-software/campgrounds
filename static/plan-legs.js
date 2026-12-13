@@ -26,6 +26,8 @@
 //   opts.hitBehind: true  the map's own canvas, sent to the back of it, so a
 //                         dot on the line still takes its own click (canvas maps).
 (function () {
+  // A device that can hover (a mouse or trackpad); a phone can't.
+  const CAN_HOVER = window.matchMedia ? window.matchMedia('(hover: hover)').matches : true;
   const esc = t => String(t == null ? '' : t)
     .replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const num = v => typeof v === 'number' && isFinite(v);
@@ -92,7 +94,9 @@
       else if (!opts.hitBehind) hitStyle.pane = style.pane;
       const hit = L.polyline(piece, hitStyle).addTo(g);
       if (opts.hitBehind) hit.on('add', () => hit.bringToBack());
-      hit.bindTooltip(`${esc(info.title)}: ${esc(figures(info))}`, { sticky: true });
+      // Hover devices only (AWH 2026-12-13): on a phone a tap opened the tooltip
+      // AND the click popup below, which says the same and more.
+      if (CAN_HOVER) hit.bindTooltip(`${esc(info.title)}: ${esc(figures(info))}`, { sticky: true });
       hit.on('mouseover', () => vis.setStyle({ weight: (style.weight || 3.5) + 2.5, opacity: 1 }));
       hit.on('mouseout', () => vis.setStyle({ weight: style.weight || 3.5, opacity: style.opacity == null ? 1 : style.opacity }));
       hit.on('click', (e) => {

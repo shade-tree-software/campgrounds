@@ -4276,7 +4276,12 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
 <style>
   .cg-plan-box { background: #fff; border-radius: 10px; box-shadow: 0 1px 6px rgba(0,0,0,.3);
     padding: .45rem .6rem; font-size: .85rem; max-width: 300px; line-height: 1.35; }
-  .cg-plan-box .t { font-weight: 700; color: var(--navy, #002868); }
+  .cg-plan-box .t { font-weight: 700; color: var(--navy, #002868); display: flex; align-items: center;
+    gap: .35rem; cursor: pointer; user-select: none; }
+  .cg-plan-box .t .tog { border: none; background: none; padding: 0 .1rem; font-size: .9rem; line-height: 1;
+    color: inherit; cursor: pointer; transition: transform .15s; }
+  .cg-plan-box.collapsed .t .tog { transform: rotate(-90deg); }
+  .cg-plan-box.collapsed .body { display: none; }
   .cg-plan-box a { color: var(--navy, #002868); }
   .cg-plan-box .near[hidden] { display: none; }
   .cg-plan-box .near { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; }
@@ -4309,6 +4314,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
     const s = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '');
     return nights > 1 ? `${s} · ${nights} nights` : s;
   }
+  const PLAN_CAN_HOVER = window.matchMedia ? window.matchMedia('(hover: hover)').matches : true;
   map.createPane('planPane');
   map.getPane('planPane').style.zIndex = 390;   // under the campground dots' popups, over tiles
   const layer = L.layerGroup().addTo(map);
@@ -4324,10 +4330,12 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
       iconSize: [24, 24], iconAnchor: [12, 12],
     });
     const nights = s.nights ? ` · ${s.nights} night${s.nights !== 1 ? 's' : ''}` : '';
-    L.marker(s.location, { icon, zIndexOffset: 1100 })
-      .bindTooltip(`Day ${s.day}: ${escapeHtml(s.name || '')}${nights}${s.reserved ? ' · Reserved' : ''}`)
+    const stopMarker = L.marker(s.location, { icon, zIndexOffset: 1100 })
       .on('click', () => { if (s.id != null) cgFlyToCamp(s.id); })
       .addTo(layer);
+    // Hover devices only (AWH 2026-12-13): a tap on a phone showed this AND the
+    // campground's popup; the date label beside the marker stays on every device.
+    if (PLAN_CAN_HOVER) stopMarker.bindTooltip(`Day ${s.day}: ${escapeHtml(s.name || '')}${nights}${s.reserved ? ' · Reserved' : ''}`);
     const label = planDateLabel(s.date, s.nights);
     if (label) L.marker(s.location, { icon: L.divIcon({ className: '', iconSize: [0, 0] }), interactive: false, keyboard: false })
       .bindTooltip(label, { permanent: true, direction: 'right', offset: [12, 0], className: 'plan-date-label' })
@@ -4352,10 +4360,8 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
     if (p.note) box.querySelectorAll('div')[1].textContent = p.note;
     const link = box.querySelector('a[target]');
     if (link) link.href = p.url;
-    L.marker(p.location, { icon: starIcon, zIndexOffset: 1050 })
-      .bindTooltip(`${escapeHtml(p.when)}: ${escapeHtml(p.name)}${stay}`)
-      .bindPopup(box)
-      .addTo(layer);
+    const star = L.marker(p.location, { icon: starIcon, zIndexOffset: 1050 }).bindPopup(box).addTo(layer);
+    if (PLAN_CAN_HOVER) star.bindTooltip(`${escapeHtml(p.when)}: ${escapeHtml(p.name)}${stay}`);
   });
   (PLAN.outings || []).forEach(o => {
     const loop = [o.from, ...o.places, o.from];
@@ -4431,14 +4437,29 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   const box = L.control({ position: 'bottomleft' });
   box.onAdd = () => {
     const d = L.DomUtil.create('div', 'cg-plan-box');
-    d.innerHTML = `<div class="t">🧭 ${escapeHtml(PLAN.title)}</div>`
+    // The title row collapses the box to itself (AWH 2026-12-13: on a phone it
+    // covered a lot of map); the choice is remembered on this device.
+    d.innerHTML = `<div class="t" title="Show or hide the plan's details"><button type="button" class="tog" aria-label="Collapse">▾</button>🧭 ${escapeHtml(PLAN.title)}</div><div class="body">`
       // "Close plan" is the same map without the plan (AWH 2026-12-13); a plan
       // link's guest has only the plan, so gets neither link.
       + (PLAN_SHARE ? '' : `<a href="/plans/${encodeURIComponent(PLAN.slug)}">Plan page</a>`
           + ` · <a href="/campgrounds/map" class="cg-plan-close" title="Take this plan off the map">Close plan</a>`)
       + `<div class="near">Near route: <button data-mi="0" class="on">All</button>`
       + `<button data-mi="5">5 mi</button><button data-mi="10">10 mi</button><button data-mi="25">25 mi</button></div>`
-      + `<div class="msg"></div>`;
+      + `<div class="msg"></div></div>`;
+    const KEY = 'cgmap.planBoxCollapsed';
+    const tog = d.querySelector('.tog');
+    const setCollapsed = (c) => {
+      d.classList.toggle('collapsed', c);
+      tog.setAttribute('aria-expanded', String(!c));
+      tog.setAttribute('aria-label', c ? 'Expand' : 'Collapse');
+    };
+    try { setCollapsed(localStorage.getItem(KEY) === '1'); } catch (e) { setCollapsed(false); }
+    d.querySelector('.t').addEventListener('click', () => {
+      const c = !d.classList.contains('collapsed');
+      setCollapsed(c);
+      try { localStorage.setItem(KEY, c ? '1' : '0'); } catch (e) { /* storage off */ }
+    });
     L.DomEvent.disableClickPropagation(d);
     L.DomEvent.disableScrollPropagation(d);
     return d;
