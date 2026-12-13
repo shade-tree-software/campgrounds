@@ -4390,11 +4390,14 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   layersControl.addOverlay(layer, '🧭 Plan');
 
   // "Put in plan": swap one of the plan's nights for the campground in this
-  // popup (AWH 2026-12-07), then go to the plan page, which recalculates the
-  // drives in and out of it.
+  // popup (AWH 2026-12-07), or add it as a new last night (2026-12-08). The map
+  // then finishes the job itself (AWH 2026-12-13: "keep it on the map"): it
+  // routes the drives the change left without figures, stores them, and
+  // reloads at the same view so the plan redraws from the saved file. A drive
+  // it can't route stays flagged, and the plan page routes it on its next open.
+  const RESUME_KEY = 'cgmap.planResume:' + PLAN.slug;
   if (!PLAN_SHARE) window.cgPlanPopupExtra = (cg) => {
     if (stopIds.has(cg.id)) return '';
-    // Replace a night, or (AWH 2026-12-08) add the campground as a new last night.
     const opts = PLAN.stops.map(s => `<option value="${s.idx}">instead of Day ${s.day}: ${escapeHtml(s.name || '')}</option>`).join('')
       + `<option value="add">as a new last night</option>`;
     return `<div class="cg-plan-use" style="margin-top:6px;padding-top:6px;border-top:1px solid #e3e6ec;font-size:.85em;">`
@@ -4405,21 +4408,57 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
     const sel = document.getElementById('cg-plan-day-' + id);
     if (!sel) return;
     const cg = (markers.find(m => m.cg.id === id) || {}).cg || {};
+    const name = cg.name || 'this campground';
     const label = sel.options[sel.selectedIndex].textContent;
     const adding = sel.value === 'add';
-    if (!confirm(`Put ${cg.name || 'this campground'} in the plan ${label}? The drives will be recalculated on the plan page.`)) return;
-    try {
-      const url = adding ? `/api/plans/${encodeURIComponent(PLAN.slug)}/stops`
-                         : `/api/plans/${encodeURIComponent(PLAN.slug)}/stops/${sel.value}/campground`;
-      const r = await fetch(url, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ campground_id: id }) });
+    if (!confirm(`Put ${name} in the plan ${label}?`)) return;
+    const slug = encodeURIComponent(PLAN.slug);
+    const api = async (method, url, body) => {
+      const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' },
+                                   body: body ? JSON.stringify(body) : undefined });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
-      location.href = `/plans/${encodeURIComponent(PLAN.slug)}#stop-${adding ? PLAN.stops.length : sel.value}`;
-    } catch (e) { window.toast(e.message, 'error'); }
+      return j;
+    };
+    try {
+      await api('POST', adding ? `/api/plans/${slug}/stops` : `/api/plans/${slug}/stops/${sel.value}/campground`,
+                { campground_id: id });
+    } catch (e) { window.toast(e.message, 'error'); return; }
+    map.closePopup();
+    window.toast('Recalculating the drives…', 'info');
+    let note = `${name} is in the plan ${label}.`, kind = 'success';
+    try {
+      const work = await api('GET', `/api/plans/${slug}/reroute`);
+      let version = work.version;
+      for (const l of work.legs) {
+        const r = await window.planOsrmRoute(l.points);
+        version = (await api('PUT', `/api/plans/${slug}/legs/${l.leg}`,
+          { via: l.via, miles: r.miles, drive_hours: r.hours, route: r.route, version })).version;
+      }
+      for (const o of work.outings) {
+        const r = await window.planOsrmRoute(o.points);
+        version = (await api('PUT', `/api/plans/${slug}/stops/${o.stop}/outings/${o.date}`,
+          { places: o.places, miles: r.miles, drive_hours: r.hours, route: r.route, version })).version;
+      }
+    } catch (e) {
+      note += ` A drive couldn't be recalculated here (${e.message}); the plan page will do it when opened.`;
+      kind = 'info';
+    }
+    try {
+      const c = map.getCenter();
+      sessionStorage.setItem(RESUME_KEY, JSON.stringify({ c: [c.lat, c.lng], z: map.getZoom(), note, kind, t: Date.now() }));
+    } catch (e) { /* storage off: the reload fits the plan instead */ }
+    location.reload();
   };
+  // Back from a "Put in plan" reload: the same view, and the toast it left.
+  let resume = null;
+  try { resume = JSON.parse(sessionStorage.getItem(RESUME_KEY) || 'null'); sessionStorage.removeItem(RESUME_KEY); }
+  catch (e) { resume = null; }
+  if (resume && !(Date.now() - resume.t < 120000)) resume = null;
+  if (resume && resume.note) window.toast(resume.note, resume.kind || 'success');
   const planBounds = PLAN.stops.map(s => s.location).concat((PLAN.planned || []).map(p => p.location), HOME ? [HOME] : []);
-  if (planBounds.length > 1) map.fitBounds(planBounds, { padding: [30, 30] });
+  if (resume && Array.isArray(resume.c)) map.setView(resume.c, resume.z);
+  else if (planBounds.length > 1) map.fitBounds(planBounds, { padding: [30, 30] });
   else if (planBounds.length) map.setView(planBounds[0], 9);
 
   const pts = PLAN.anchor ? [PLAN.anchor] : [];

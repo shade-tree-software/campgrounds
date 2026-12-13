@@ -933,6 +933,72 @@ def set_stop_nights(plan, idx, nights, today=None):
     return plan
 
 
+def _place_body(item, force_stop=False):
+    """A via/outing item as the browser sends it back (the plan page's placeBody):
+    name, "lat,lng" to 5 places, and a planned stop's own fields."""
+    pt = _via_points([item])
+    if not pt:
+        return None
+    name = (item.get("name") if isinstance(item, dict) else None) or ("Stop" if force_stop else "Waypoint")
+    out = {"name": name, "location": f"{pt[0][0]:.5f},{pt[0][1]:.5f}"}
+    if force_stop or (isinstance(item, dict) and item.get("stop")):
+        out.update({"stop": True, "minutes": item.get("minutes") or None,
+                    "note": item.get("note") or "", "url": item.get("url") or ""})
+    return out
+
+
+def reroute_work(plan, checked, anchor):
+    """The drives and outing loops a swap or new night left without figures
+    (AWH 2026-12-13: the campground map finishes a "Put in plan" itself).
+
+    {"legs": [{"leg", "points", "via"}], "outings": [{"stop", "date", "points",
+    "places"}]}. `points` is what the router is asked (the leg's two ends with
+    its waypoints between; an outing's loop from the campground and back), and
+    `via` / `places` is the body to send back unchanged. Leg i is the drive
+    INTO night i, leg len(stops) the drive home. A stop sits at its live entry's
+    pin when the entry exists, else the plan's own copy, exactly as on the plan
+    page; `anchor` stands in for home at both ends (None: home legs are skipped,
+    and home itself never appears).
+    """
+    stops = checked["stops"]
+    pts = []
+    for s in stops:
+        live = s.get("entry") or {}
+        p = _via_points([live.get("location") or s.get("location")])
+        pts.append(p[0] if p else None)
+    n = len(stops)
+
+    def ends(leg):
+        a = anchor if leg == 0 else pts[leg - 1]
+        b = anchor if leg == n else pts[leg]
+        return (a, b) if a and b else None
+
+    legs = []
+    raw_end = plan.get("end") or {}
+    flagged = [(i, s.get("via")) for i, s in enumerate(stops) if s.get("needs_route")]
+    if raw_end.get("needs_route"):
+        flagged.append((n, raw_end.get("via")))
+    for leg, raw in flagged:
+        e = ends(leg)
+        if not e:
+            continue
+        via = [b for b in (_place_body(v) for v in (raw if isinstance(raw, list) else [])) if b]
+        legs.append({"leg": leg, "via": via,
+                     "points": [list(e[0])] + [list(_via_points([v])[0]) for v in via] + [list(e[1])]})
+    outings = []
+    for i, s in enumerate(stops):
+        if not pts[i]:
+            continue
+        for o in s.get("outing_days") or []:
+            if not (o["places"] and o.get("needs_route")):
+                continue
+            places = [b for b in (_place_body(p, force_stop=True) for p in o["places"]) if b]
+            outings.append({"stop": i, "date": o["date"], "places": places,
+                            "points": [list(pts[i])] + [list(_via_points([p])[0]) for p in places]
+                                      + [list(pts[i])]})
+    return {"legs": legs, "outings": outings}
+
+
 def leg_summaries(plan, checked):
     """Each driving day's figures for the map's tooltips (AWH 2026-12-08):
     one per leg, the drive into each night then the drive home, from

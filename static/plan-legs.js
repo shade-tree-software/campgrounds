@@ -114,4 +114,41 @@
     }
     return g;
   };
+
+  // One leg or loop asked of the router with the figures a plan stores
+  // (shared by the plan page and the campground map's "Put in plan", AWH
+  // 2026-12-13, so both compute them the same way): the line, whole miles,
+  // OSRM hours to 0.01 h and the main roads. Cached per tab under 'planLeg:'.
+  //   planOsrmRoute([[lat, lng], ...]) -> Promise<{line, miles, hours, route}>
+  // "I 95;US 301" -> "I-95"; short connector steps are left out.
+  function roadSummary(route) {
+    const out = [];
+    (route.legs || []).forEach(l => (l.steps || []).forEach(st => {
+      const ref = String(st.ref || '').split(';')[0].trim();
+      // A numbered road counts from 3 km; a named local road only from 15 km.
+      if (st.distance < (ref ? 3000 : 15000)) return;
+      let r = ref || st.name || '';
+      r = r.replace(/^([A-Z]+) (\d+[A-Z]?)\b/, '$1-$2');
+      if (r && out[out.length - 1] !== r) out.push(r);
+    }));
+    return out.slice(0, 14).join(' → ');
+  }
+  window.planOsrmRoute = async function (p) {
+    const coords = p.map(([lat, lng]) => `${lng.toFixed(5)},${lat.toFixed(5)}`).join(';');
+    const key = 'planLeg:' + coords;
+    try { const hit = sessionStorage.getItem(key); if (hit) return JSON.parse(hit); } catch (e) { /* off */ }
+    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson&steps=true`);
+    if (!r.ok) throw new Error('router HTTP ' + r.status);
+    const j = await r.json();
+    const rt = j.routes && j.routes[0];
+    if (!rt) throw new Error(j.code || 'no route');
+    const out = {
+      line: rt.geometry.coordinates.map(([lng, lat]) => [+lat.toFixed(5), +lng.toFixed(5)]),
+      miles: Math.round(rt.distance / 1609.344),
+      hours: Math.round(rt.duration / 36) / 100,
+      route: roadSummary(rt),
+    };
+    try { sessionStorage.setItem(key, JSON.stringify(out)); } catch (e) { /* full */ }
+    return out;
+  };
 })();

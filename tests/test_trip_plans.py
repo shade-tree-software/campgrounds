@@ -693,6 +693,102 @@ class TestEditApi(unittest.TestCase):
         self.assertNotIn("reserved", self.load()["stops"][0])
 
 
+
+class TestRerouteFromTheMap(unittest.TestCase):
+    """AWH 2026-12-13: "Put in plan" on the campground map finishes the swap
+    there. /reroute lists the drives (and outing loops) the swap left without
+    figures, with the points to route and the body to send back; home never
+    appears, only the plan's public route anchor in its place."""
+
+    ENTRIES = TestEditApi.ENTRIES
+    HOME = (37.111, -79.222)            # made up
+
+    def setUp(self):
+        self._orig = (A._locations_by_id, A.HOME_FILE)
+        A._locations_by_id = lambda: dict(self.ENTRIES)
+        self.addCleanup(lambda: (setattr(A, "_locations_by_id", self._orig[0]),
+                                 setattr(A, "HOME_FILE", self._orig[1])))
+        tmp = tempfile.mkdtemp()
+        A.HOME_FILE = os.path.join(tmp, "home.json")
+        with open(A.HOME_FILE, "w") as f:
+            json.dump({"home_lat": self.HOME[0], "home_long": self.HOME[1],
+                       "home_altitude_meters": 100}, f)
+        self.path = os.path.join(A.TRIP_PLANS_DIR, "reroute-plan.json")
+        p = _plan(_stop(1, "2027-10-01", 1), _stop(2, "2027-10-02", 1, nights=2))
+        p["route_anchor"] = "38.9,-77.3"
+        p["stops"][1]["via"] = [{"name": "Pass", "location": "38.55,-110.05"},
+                                {"name": "Museum", "location": "38.56,-110.06", "stop": True, "minutes": 60}]
+        p["stops"][1]["outings"] = [{"date": "2027-10-03", "miles": 9, "drive_hours": .3,
+                                     # stored as the server saves places (5 decimals)
+                                     "places": [{"name": "Arch", "location": "38.62000,-110.15000", "stop": True}]}]
+        with open(self.path, "w") as f:
+            json.dump(p, f)
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(os.path.join(A.TRIP_PLANS_DIR, ".history"), ignore_errors=True)
+
+    def test_nothing_to_do_before_a_swap(self):
+        j = _client("uploader").get("/api/plans/reroute-plan/reroute").get_json()
+        self.assertEqual((j["legs"], j["outings"]), ([], []))
+        self.assertTrue(j["version"])
+
+    def test_swap_lists_the_drives_in_and_out_and_the_outing(self):
+        c = _client("uploader")
+        self.assertEqual(c.post("/api/plans/reroute-plan/stops/1/campground",
+                                json={"campground_id": 2}).status_code, 200)
+        r = c.get("/api/plans/reroute-plan/reroute")
+        self.assertEqual(r.status_code, 200)
+        j = r.get_json()
+        legs = {l["leg"]: l for l in j["legs"]}
+        self.assertEqual(sorted(legs), [1, 2])                 # into night 1, and home
+        self.assertEqual(legs[1]["points"], [[38.5, -110.0], [38.55, -110.05], [38.56, -110.06], [38.6, -110.1]])
+        self.assertEqual(legs[1]["via"], [
+            {"name": "Pass", "location": "38.55000,-110.05000"},
+            {"name": "Museum", "location": "38.56000,-110.06000", "stop": True, "minutes": 60, "note": "", "url": ""}])
+        self.assertEqual(legs[2]["points"], [[38.6, -110.1], [38.9, -77.3]])   # home leg ends at the anchor
+        self.assertEqual(j["outings"], [{"stop": 1, "date": "2027-10-03",
+                                         "places": [{"name": "Arch", "location": "38.62000,-110.15000",
+                                                     "stop": True, "minutes": None, "note": "", "url": ""}],
+                                         "points": [[38.6, -110.1], [38.62, -110.15], [38.6, -110.1]]}])
+        self.assertNotIn(str(self.HOME[0]), r.get_data(as_text=True))
+        # Sending each back with figures clears the flags: one Undo still takes the swap back.
+        v = j["version"]
+        for l in j["legs"]:
+            v = c.put(f"/api/plans/reroute-plan/legs/{l['leg']}",
+                      json={"via": l["via"], "miles": 50, "drive_hours": 1, "route": "I-70", "version": v}).get_json()["version"]
+        for o in j["outings"]:
+            r = c.put(f"/api/plans/reroute-plan/stops/{o['stop']}/outings/{o['date']}",
+                      json={"places": o["places"], "miles": 8, "drive_hours": .2, "version": v})
+            self.assertEqual(r.status_code, 200, r.data)
+        j = c.get("/api/plans/reroute-plan/reroute").get_json()
+        self.assertEqual((j["legs"], j["outings"]), ([], []))
+        self.assertEqual(c.post("/api/plans/reroute-plan/undo", json={}).status_code, 200)
+        with open(self.path) as f:
+            self.assertEqual(json.load(f)["stops"][1]["campground_id"], 1)
+
+    def test_without_home_the_home_legs_are_left_to_the_plan_page(self):
+        os.remove(A.HOME_FILE)
+        c = _client("uploader")
+        c.post("/api/plans/reroute-plan/stops/0/campground", json={"campground_id": 2})
+        legs = [l["leg"] for l in c.get("/api/plans/reroute-plan/reroute").get_json()["legs"]]
+        self.assertEqual(legs, [1])                            # leg 0 starts at home: skipped
+
+    def test_only_contributors(self):
+        share = A.app.test_client()
+        share.get("/s/" + TOKEN)
+        for label, c in (("viewer", _client("viewer")), ("camper", _client("camper")), ("share link", share)):
+            with self.subTest(who=label):
+                self.assertEqual(c.get("/api/plans/reroute-plan/reroute").status_code, 403)
+        self.assertEqual(_client("uploader").get("/api/plans/missing/reroute").status_code, 404)
+
+    def test_the_map_finishes_the_swap_itself(self):
+        html = _client("admin").get("/campgrounds/map?plan=reroute-plan").get_data(as_text=True)
+        self.assertIn("/reroute`", html)
+        self.assertIn("planOsrmRoute", html)
+        self.assertNotIn("location.href = `/plans/", html)
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -6003,6 +6003,27 @@ def api_plan_set_outing(slug, idx, day):
     return _plan_saved(slug)
 
 
+@app.route('/api/plans/<slug>/reroute')
+def api_plan_reroute(slug):
+    """The drives and outing loops a swap or new night left unrouted, with the
+    points to route and the body to send back (AWH 2026-12-13: the campground
+    map's "Put in plan" finishes the job there instead of on the plan page).
+    Home never appears: its legs run from the plan's public route anchor, and
+    are skipped when this host has no home or the plan no anchor."""
+    denied = _require_contributor()
+    if denied:
+        return denied
+    plan = trip_plans.load_plan(TRIP_PLANS_DIR, slug)
+    if plan is None:
+        return jsonify({"error": "No such plan"}), 404
+    checked = trip_plans.check_plan(plan, _locations_by_id(), _load_policies())
+    home_cfg = _load_json(HOME_FILE)
+    has_home = home_cfg.get("home_lat") is not None and home_cfg.get("home_long") is not None
+    anchor = trip_plans._via_points([plan.get("route_anchor")]) if has_home else []
+    work = trip_plans.reroute_work(plan, checked, anchor[0] if anchor else None)
+    return jsonify(dict(work, version=_plan_version(slug)))
+
+
 # ── Plans made on the page (AWH 2026-12-08) ──────────────────────────────
 
 @app.route('/api/plans', methods=['POST'])
