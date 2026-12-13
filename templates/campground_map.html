@@ -4435,7 +4435,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
       // "Close plan" is the same map without the plan (AWH 2026-12-13); a plan
       // link's guest has only the plan, so gets neither link.
       + (PLAN_SHARE ? '' : `<a href="/plans/${encodeURIComponent(PLAN.slug)}">Plan page</a>`
-          + ` · <a href="/campgrounds/map" title="The campground map without this plan">Close plan</a>`)
+          + ` · <a href="/campgrounds/map" class="cg-plan-close" title="Take this plan off the map">Close plan</a>`)
       + `<div class="near">Near route: <button data-mi="0" class="on">All</button>`
       + `<button data-mi="5">5 mi</button><button data-mi="10">10 mi</button><button data-mi="25">25 mi</button></div>`
       + `<div class="msg"></div>`;
@@ -4454,6 +4454,29 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   const syncNear = () => { near.hidden = !campgroundsOn; };
   syncNear();
   map.on('overlayadd overlayremove', syncNear);
+
+  // Close plan takes the plan off in place, keeping the view and every other
+  // setting (AWH 2026-12-13): its layers, this box, the near-route filter and the
+  // popups' "Put in plan" go, and the address drops ?plan= so a reload stays
+  // closed. The link's href is the plain map, for a middle-click or no script.
+  let closed = false;
+  boxEl.querySelector('.cg-plan-close')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    closed = true;
+    map.closePopup();
+    layer.remove();
+    box.remove();
+    map.off('overlayadd overlayremove', syncNear);
+    window.cgPlanNear = null;
+    window.cgPlanPopupExtra = null;
+    applyVisibility();
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete('plan');
+      u.hash = '';
+      history.replaceState(null, '', u.pathname + u.search);
+    } catch (err) { /* old browser: the address keeps ?plan= */ }
+  });
 
   // Distance from every campground to the line, once, through a coarse grid of
   // the line's segments (~0.25 deg cells), so 14k dots against a full-detail
@@ -4508,6 +4531,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   if (pts.length < 2) { msg.textContent = PLAN.stops.length ? 'Only one stop: nothing to route.' : 'Nothing to route yet.'; return; }
   const straight = window.planLegLayers(map, pts, majors, pieceStats, dashed, legOpts).addTo(layer);
   const draw = (line) => {
+    if (closed) return;
     straight.remove();
     window.planLegLayers(map, line, majors, pieceStats,
                          { pane: 'planPane', color: '#002868', weight: 4, opacity: .75 }, legOpts).addTo(layer);
