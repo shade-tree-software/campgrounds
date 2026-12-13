@@ -168,6 +168,10 @@ class Route(val pts: List<DoubleArray>, val cumM: DoubleArray, val cumS: DoubleA
             val conn = URL("https://router.project-osrm.org/route/v1/driving/$coords" +
                 "?overview=full&geometries=geojson&annotations=duration,distance").openConnection() as HttpURLConnection
             conn.connectTimeout = 15000; conn.readTimeout = 60000
+            // The public server refuses Android's default "Dalvik/..." User-Agent with a
+            // 403 (found 2026-12-13: no plan line had ever loaded); its usage policy asks
+            // for one naming the app. Nothing personal goes in it.
+            conn.setRequestProperty("User-Agent", "EKKOStops/1.0 (Android Auto companion app)")
             try {
                 if (conn.responseCode != 200) null else conn.inputStream.bufferedReader().use { it.readText() }
             } finally { conn.disconnect() }

@@ -72,7 +72,9 @@ the new route after a detour (step 2): its start is the car's position rounded t
 only under the conditions above, and never saved. A request OSRM doesn't answer (its public
 server returns 502 now and then) is retried once after 2 s; a plan day still without a line is
 tried again every two minutes while a screen is up (AWH 2026-12-13: before this, one failed
-request left a day trip unrouted until the data changed or Refresh was tapped).
+request left a day trip unrouted until the data changed or Refresh was tapped). Requests name the app
+(`EKKOStops/1.0` User-Agent): the public server answers Android's default `Dalvik/...` one with
+403, which until 2026-12-13 kept every plan line and detour from loading.
 
 ## Data
 
