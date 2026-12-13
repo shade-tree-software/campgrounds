@@ -2103,3 +2103,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12690 River Place (p3-976, ON, riverfront -> not): river 10-17 m; creekside lead if overnight sites sit in the 800 Section on the bank.
 - 8323 Shelter Valley (p3-976, ON, not kept): Maitland 30-80 m wide; only R1A (35 ft) is a rig-fitting nightly riverfront site - lead.
 - 12673 Mindemoya Court (p3-976, ON, not kept): 'Scenic Overlook' by sites 2-4 over Lake Mindemoya - lakeview lead (no photo).
+- 8285 Albion Hills (p3-977, ON, not kept): park map draws the Humber (a small stream) along River Glen ~13-19 and Humberside ~74-82 - creekside lead, imagery unconfirmed.
+- 8191 Canisbay (p3-977, ON, not kept): map puts sites 222-225 and 76-79 by Canisbay Lake under full canopy - lakefront/lakeview lead.
+- 12712 Twin Lakes (p3-977, ON, lakefront -> lakeview): nightly sites 4C/4D/5 15-20 m from Lake 1 behind the lakeside path - if read as on the water, lakefront could return.
