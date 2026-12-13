@@ -1,0 +1,39 @@
+{
+  "id": 8223,
+  "checked": "2026-12-13",
+  "sources": [
+    "https://www.ontarioparks.ca/park/chutes (2026 Operating Dates: Camping 'May 15, 2026 to October 13, 2026'; facility icons 'Campsites (Car Camping) (128)', 'Campsites (Electrical) (79)', 'Campsites (RV Pullthrough) (2)', 'Campsites (Seasonal Campsite Rental) (15)', 'Campsites (Group) (2)', 'Campsites (Total) (134)', 'Comfort Station(s) (1)', 'Laundromat (1)', Showers, 'Toilets (Vault Privies) (13)', 'Trailer Dump / Fill Stations (1)'; Alerts 0; Phone 705-865-2021)",
+    "https://www.ontarioparks.ca/park/chutes/camping ('Almost half of the sites in the park are electrical and all electrical sites are situated in a pine forest'; 'water taps containing potable water'; 'A comfort station ... has flush toilets, showers and laundry facilities'; 'Two campgrounds, A and B, offer electrical sites ... many large sites suitable for RVs and trailers although none are pull-through sites'; Campground C radio-free; 'The sound of the main waterfall can be heard from campsites #90-96')",
+    "https://www.ontarioparks.ca/pdf/maps/chutes/park_map.pdf (2018 campground map with 100 m scale bar: Red Pine Road, Seven Sisters Circle, Big Chute Crescent, Log Drive Lane, Trillium Trail; electrical sites in red; pull-through electrical sites 114 and 116 underlined; Aux Sables River and Falls Chutes)",
+    "https://reservations.ontarioparks.ca/api/resourceLocation - HTTP 403 Azure WAF captcha on 2026-12-13 (one try); audit/state_park_fees/on_booking_fees_2026-10-12.json used instead (Chutes: 80 electrical sites 'Electrical Service=15/30 Amps' at 43.75 / 47.50 / 52.50; 52 non-electrical at 38.75 / 42.00 / 46.50; 2026 and 2027 dates identical)",
+    "Esri World_Imagery export around 46.2185,-82.0715 (0.56 m/px; a 130 m half-width export answered HTTP 500)"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {"electric": 30},
+      "source": "audit/state_park_fees/on_booking_fees_2026-10-12.json (reservations.ontarioparks.ca, read 2026-10-12): every Chutes electrical schedule lists 'Electrical Service=15/30 Amps'; live site behind an Azure WAF captcha on 2026-12-13",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 128, "pull_through": true},
+      "source": "https://www.ontarioparks.ca/park/chutes facility icons 'Campsites (Car Camping) (128)', 'Campsites (Electrical) (79)', 'Campsites (RV Pullthrough) (2)'; park_map.pdf legend 'pull-through electrical site' on 114 and 116, read 2026-12-13",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "vault_toilets": true, "potable_water": true, "laundry": true, "dump": true},
+      "source": "https://www.ontarioparks.ca/park/chutes/camping ('vault toilets and water taps containing potable water', 'A comfort station at the centre of the campground has flush toilets, showers and laundry facilities'); park page icon 'Trailer Dump / Fill Stations (1)', read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "Ontario Parks campground beside the falls and gorge of the Aux Sables River at Massey, a kilometre off Highway 17. Electrical sites are in Campgrounds A and B in a pine forest near the comfort station; Big Chute Crescent's sites 93-100 sit nearest the pool below the main falls; C is radio-free; D lies near the day-use beach. Six-kilometre Twin Bridges trail along the gorge. --Claude",
+  "summary": "Park page, camping page, 2018 campground map, GTC fee cache (live site walled) and imagery read. Season May 15 - Oct 13 2026 already manual (confirmed). Sites 128 car-camping, pull_through true (114, 116) - camping page text says none, icons and map say 2; hookups electric 30 added; facilities expanded (flush + vault toilets, potable water, laundry; now manual). Fees as stored confirmed against the cache. Riverview kept (Big Chute Crescent 95-100 ~30-45 m from the ~150 m pool under pines with open rock between). Note rewritten.",
+  "flags": [
+    "WATERFRONT: stored riverview KEPT (lean). The Aux Sables below the falls is a pool ~150 m across on imagery (46.2198,-82.0700), well over creek width. On the 100 m-scaled park map Big Chute Crescent's east sites 95, 96, 97 and 100 (non-electric) sit ~30-45 m from the river edge; on imagery the loop is under pine canopy, with bare rock patches running from the loop's east edge (~46.2192,-82.0718) down to the pool - a filtered view is likely, on-water is not (gorge rock, rapids). The camping page says the falls can be heard from 90-96. Satellite can only veto under canopy and does not; no site photos readable (GoingToCamp walled). If the reviewer wants a photo-confirmed view, this goes down to not waterfront.",
+    "PULL-THROUGH CONFLICT: the camping page says 'none are pull-through sites', but the park page icon says 'Campsites (RV Pullthrough) (2)' and the map underlines 114 and 116 as 'pull-through electrical site'. Written pull_through true (two sites).",
+    "SEASONAL: 15 sites are in Ontario Parks' seasonal campsite rental program (icon) - provincial, no long-stay test.",
+    "FEES: stored nightly C$38.75-42 (non-electrical) with electric +5 confirmed against the cache; GTC also lists a 46.50 non-electric site (an 18-ft site) and electrical 43.75 / 47.50 / 52.50. Left as stored.",
+    "COUNT: icons give 128 car-camping (79 electrical) of 134 total; the GTC cache priced 132 sites (80 electrical). Stored note's '128-130' and '79 electrical' agree.",
+    "PHONE 705-865-2021 confirmed. WEBSITES: ontarioparks.ca page live; GoingToCamp deep link unopenable (WAF) - kept.",
+    "PIN fine: stored 46.21877,-82.07298 lies in the campground between Seven Sisters Circle and Big Chute Crescent (Ontario Parks' 'Park' point 46.217628,-82.070231 is the day-use/beach area ~230 m SE)."
+  ]
+}

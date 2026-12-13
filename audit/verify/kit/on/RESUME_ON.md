@@ -6,7 +6,7 @@ Kit (built 2026-12-13 from kit/or/): on_head.txt (province brief), mkpara_on.py 
 
 Per batch: same recipe as kit/or/RESUME_OR.md with kit/on paths: `SCRATCH=$S audit/verify/kit/on/build_batch.sh p3-NNN` (fix the "(12 entries)" count in $S/p3-NNN_prompt.txt), ONE general-purpose agent: "Read and follow $S/p3-NNN_agent.txt exactly." + extra_rules.txt + batch sentences. Apply: drops -> criteria_drops.py `# Ontario phase 7` block + --apply + mv results to applied/; `python3 -I audit/verify/apply.py --apply <kept>`; post script via kit/post_head.py; append waterfront_leads.md / criteria_followups.md / leads/on_leads.txt; then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/on/commit_batch.sh p3-NNN "<resume line>" "<commit subject>"`.
 
-NEXT: p3-979.
+NEXT: p3-980.
 
 ## Batches
 - p3-974 (2026-12-13): 11 of 11 (first Ontario batch); drop 12638 Bayview Lodge (test 4, ~5.8% nightly) and 8366 Deer Path Lodge (spam-hijacked site, no price/presence - reversible on a call); 8238 Kiosk lakeview->not, 8217 Bonnechere riverview->not (creek-width); pins Rock Lake 295 m, Big Bend 370 m; 2 phones, 2 booking links; Ontario Parks booking site/API now behind an Azure WAF captcha (use the 2026-10-12 caches).
@@ -17,3 +17,4 @@ NEXT: p3-979.
 Resume at p3-978: `SCRATCH=$S audit/verify/kit/on/build_batch.sh p3-978`, then write $S/p3-978_launch.txt = "Read and follow $S/p3-978_agent.txt exactly." + kit/on/launch_extra.txt + one or two batch sentences, and launch ONE general-purpose agent with "Read $S/p3-978_launch.txt and follow it exactly." Apply as for p3-974..977 (criteria_drops.py `# Ontario phase 7` block, apply.py --apply kept ids, post script via kit/post_head.py, logs, commit_batch.sh). Ontario rulings so far: under 1 in 10 nightly = drop (Bayview 5.8%, Grand Valley 6%); ~9.5% kept borderline (Stanley Park); compulsory per-adult facility fees count toward C$69 (Fair Havens); a service-club campground stays private.
 - p3-977 (2026-12-13): 11 of 11; drop 12711 Tomahawk RV (C$75 floor, no gateway, 3-night minimum); Stanley Park kept borderline at ~9.5% nightly; Mallorytown KOA passes on the Thousand Islands gateway; Stoney Lake Daiva + Twin Lakes lakefront->lakeview; 2 phones; January re-checks Algonquin Pines + Tiny Village Woodland rates. PAUSED here (AWH).
 - p3-978 (2026-12-13): 11 of 11; drop 12641 Blairton and 8351 Blueberry Hill (strict 1-in-10); Mew Lake lakeview->not, Beavermead not->creekside, Breakwater bayfront->coastal shore; pin Brant 740 m; 2 phones; Arrowhead split candidate logged.
+- p3-979 (2026-12-13): 11 of 11; drop 12643 Brennan Harbour (one transient site); Fairview riverfront->creekside; Elora Gorge + Falls Reserve rates written; Farran high fee fixed; 2 phones; Crystal Lake Google 3.9 ask.

@@ -2109,3 +2109,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8171 Brant CA (p3-978, ON, not kept): GRCA sells 'Premium Unserviced (waterfront)' at C$58/night; Riverview sites 193-198 and 570-577 sit on open grass 20-35 m from the ~110 m Grand River (43.1575,-80.3048 / 43.1576,-80.3010) - riverfront lead once those sites are shown to be nightly (grcacamping.ca 403).
 - 8330 Breakwater Park (p3-978, ON, bayfront -> coastal shore): sites 13-15 photos could earn bayfront.
 - 8192 Pog Lake (p3-978, ON, not kept): canopy hides any lake-side sites; GoingToCamp site data behind captcha.
+- 8350 Brownlee Lake (p3-979, ON, not kept): west cluster (~46.2994,-83.4352) may see the lake - lakeview lead; Google's pin is ~340 m east of the stored one (left).
+- 8185 Emily PP (p3-979, ON, not kept): Hilltop sites 312-316 may be lakeview.
+- 8223 Chutes PP (p3-979, ON, riverview kept, lean): Big Chute Crescent sites 95-100 30-45 m from a ~150 m pool under pines.
