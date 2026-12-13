@@ -46,6 +46,13 @@ class MainActivity : Activity() {
     private val plans = PlanPicker()
     private val detour = Detour()
     private val periodic = Runnable { refresh(quiet = true) }
+    // An unrouted plan leg is tried again every two minutes while the screen is up.
+    private val retryTick = object : Runnable {
+        override fun run() {
+            plans.retryIfMissed(applicationContext, io) { main.post { draw() } }
+            main.postDelayed(this, 2 * 60 * 1000L)
+        }
+    }
     private var busy = false
     private var status: String? = null
 
@@ -124,6 +131,8 @@ class MainActivity : Activity() {
         // Check the site on every return to the screen and every half hour while
         // it stays up (an unchanged check is a cheap 304); the saved copy shows meanwhile.
         refresh(quiet = true)
+        main.removeCallbacks(retryTick)
+        main.postDelayed(retryTick, 2 * 60 * 1000L)
     }
 
     override fun onResume() {
@@ -139,6 +148,7 @@ class MainActivity : Activity() {
     override fun onStop() {
         super.onStop()
         main.removeCallbacks(periodic)
+        main.removeCallbacks(retryTick)
         try { getSystemService(LocationManager::class.java).removeUpdates(listener) } catch (e: Exception) {}
     }
 

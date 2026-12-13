@@ -161,7 +161,10 @@ class Route(val pts: List<DoubleArray>, val cumM: DoubleArray, val cumS: DoubleA
             return try { parse(text) } catch (e: Exception) { null }
         }
 
-        private fun osrm(coords: String): String? = try {
+        /** One retry after 2 s: the public server answers 502 now and then. */
+        private fun osrm(coords: String): String? = osrmOnce(coords) ?: run { Thread.sleep(2000); osrmOnce(coords) }
+
+        private fun osrmOnce(coords: String): String? = try {
             val conn = URL("https://router.project-osrm.org/route/v1/driving/$coords" +
                 "?overview=full&geometries=geojson&annotations=duration,distance").openConnection() as HttpURLConnection
             conn.connectTimeout = 15000; conn.readTimeout = 60000

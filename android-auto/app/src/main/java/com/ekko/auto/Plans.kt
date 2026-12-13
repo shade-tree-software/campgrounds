@@ -18,6 +18,22 @@ class PlanPicker {
 
     @Volatile private var cands: List<Cand> = emptyList()
     private var key: String? = null
+    @Volatile private var missed = false
+    @Volatile private var retrying = false
+    private var lastRetry = 0L
+
+    /**
+     * While a nearby-dated leg is still unrouted, try again at most every two
+     * minutes as the screen redraws, rather than waiting for the half-hourly check.
+     */
+    fun retryIfMissed(context: Context, io: Executor, onDone: () -> Unit) {
+        val now = SystemClock.elapsedRealtime()
+        if (!missed || retrying || now - lastRetry < 2 * 60 * 1000L) return
+        retrying = true; lastRetry = now
+        try { io.execute {
+            try { load(context) } catch (e: Exception) {} finally { retrying = false; onDone() }
+        } } catch (e: java.util.concurrent.RejectedExecutionException) { retrying = false }
+    }
 
     /** Routes the candidate legs (cached on disk by Route.forLeg). Off the main thread. */
     fun load(context: Context, force: Boolean = false) {
@@ -32,13 +48,18 @@ class PlanPicker {
         val k = today.toString() + "|" + snap.generated + "|" + legs.joinToString(",") { it.second.date + it.second.name } +
             "|" + (home?.joinToString(",") ?: "")
         if (!force && k == key) return
+        var missed = false
         cands = legs.mapNotNull { (off, leg) ->
             Route.forLeg(context, leg)?.let { r0 ->
                 val r = home?.let { r0.withHome(it, leg.fromStart, leg.toEnd) } ?: r0
                 Cand(off, Ranker.PlanState(leg, r, r.near(snap.roadside, 3 * MI), r.near(snap.camps, 5 * MI)))
-            }
+            } ?: run { missed = true; null }
         }
-        key = k
+        // A leg OSRM didn't answer for (no signal, or its public server's 502s) is
+        // tried again on the next load instead of staying unrouted all day (AWH
+        // 2026-12-13: a day trip never showed because one request had failed).
+        key = if (missed) null else k
+        this.missed = missed
     }
 
     /** The leg the car is on (within Ranker's 3 km), else today's, else none. */

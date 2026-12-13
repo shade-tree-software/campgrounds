@@ -58,6 +58,13 @@ class StopsScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycle
     private val plans = PlanPicker()
     private val detour = Detour()
     private val periodic = Runnable { backgroundRefresh() }
+    // An unrouted plan leg is tried again every two minutes while the screen is up.
+    private val retryTick = object : Runnable {
+        override fun run() {
+            plans.retryIfMissed(carContext, io) { main.post { invalidate() } }
+            main.postDelayed(this, 2 * 60 * 1000L)
+        }
+    }
     private var loading = true
 
     private val rows: Int by lazy {
@@ -105,6 +112,8 @@ class StopsScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycle
         // (AWH 2026-12-12: on every return to the screen, and every half hour while
         // it stays up; never in the background).
         backgroundRefresh()
+        main.removeCallbacks(retryTick)
+        main.postDelayed(retryTick, 2 * 60 * 1000L)
     }
 
     private fun backgroundRefresh() {
@@ -122,6 +131,7 @@ class StopsScreen(carContext: CarContext) : Screen(carContext), DefaultLifecycle
 
     override fun onStop(owner: LifecycleOwner) {
         main.removeCallbacks(periodic)
+        main.removeCallbacks(retryTick)
         try { carContext.getSystemService(LocationManager::class.java).removeUpdates(listener) } catch (e: Exception) {}
     }
 

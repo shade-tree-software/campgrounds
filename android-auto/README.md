@@ -69,7 +69,10 @@ or day trip and whenever no plan is being followed; and no new route is asked fo
 The road line for a plan day is fetched from the public OSRM server using the plan's own points
 (its public route anchor, via points and stops), never the phone's position. The one exception is
 the new route after a detour (step 2): its start is the car's position rounded to about 1 km, sent
-only under the conditions above, and never saved.
+only under the conditions above, and never saved. A request OSRM doesn't answer (its public
+server returns 502 now and then) is retried once after 2 s; a plan day still without a line is
+tried again every two minutes while a screen is up (AWH 2026-12-13: before this, one failed
+request left a day trip unrouted until the data changed or Refresh was tapped).
 
 ## Data
 
