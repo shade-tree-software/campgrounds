@@ -170,3 +170,4 @@
 - [Overpass bans the dev box](reference_overpass_ban_dev_box.md) — 2026-12-09: overpass-api.de permanently bans this machine; app's nearby-places fails locally, PA unchecked; never contact them
 - [BLM site GIS + GeoPDFs](reference_blm_site_gis.md) — per-campsite points (MapServer layer 3) and orwa-<name>-map.pdf site maps: count/place BLM sites
 - [Closed welcome desk is still a stop](feedback_roadside_closed_desk_ok.md) — rest area with its desk shut still qualifies if the lot is open (AWH 2026-12-12)
+- [Rolling closures, strict 1-in-10 line](feedback_rolling_closures_and_nightly_line.md) — AWH 2026-12-13: yearly-renewed closure orders = indefinite (drop); 9.5% nightly dropped; C$1.79 over the gate kept
