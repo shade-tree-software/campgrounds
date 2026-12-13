@@ -164,12 +164,13 @@ object Ranker {
      * 2026-12-13): the route starts at the plan's public start point, not at
      * home, so in the driveway, or anywhere over 3 km from the line, the plan
      * list never showed them. Up to two, in the plan's order, each with an arrow
-     * and distance from the car; a stop the car is at (within 300 m) is skipped.
+     * and distance from the car; a stop the car is at (within 300 m) or has
+     * already done today (Visited) is skipped.
      * Shown whatever the heading, since leaving home can point anywhere.
      */
     private fun plannedOffRoute(leg: Leg?, lat: Double, lng: Double): List<Entry> =
         (leg?.stops ?: emptyList()).map { it to Geo.meters(lat, lng, it.lat, it.lng) }
-            .filter { it.second >= 300 }.take(2)
+            .filter { it.second >= 300 && !Visited.isDone(it.first) }.take(2)
             .map { (p, d) -> entry(p, d * ROAD_FACTOR, d * ROAD_FACTOR / ROAD_SPEED, null, false,
                 toward = Geo.bearing(lat, lng, p.lat, p.lng)) }
 }

@@ -118,3 +118,53 @@ class Detour {
         private const val MI = 1609.344
     }
 }
+
+/**
+ * Planned stops already done today (AWH 2026-12-13): the off-route lists lead
+ * with today's planned stops, and without this a stop you had been to came back
+ * as soon as you were over 3 km from the plan's line, pointing back at it (the
+ * last stretch home on every day trip, whose line ends at the public start
+ * point, not at home). A stop is done once the car has been within 300 m of it,
+ * or on the plan's line past it going the plan's way. Kept on the phone for the
+ * day it happened, so a restart doesn't bring it back; a new day forgets it.
+ */
+object Visited {
+    private const val AT_M = 300.0
+    private const val ON_ROUTE_M = 3000.0
+    private const val PAST_M = 150.0
+    private var day: String? = null
+    private val done = HashSet<String>()
+
+    private fun key(p: Place) = p.name + "@" + String.format(java.util.Locale.US, "%.4f,%.4f", p.lat, p.lng)
+
+    private fun sync(context: Context) {
+        val today = LocalDate.now().toString()
+        if (day == today) return
+        val sp = context.getSharedPreferences("ekko_visited", Context.MODE_PRIVATE)
+        done.clear()
+        if (sp.getString("day", null) == today) done.addAll(sp.getStringSet("done", emptySet()) ?: emptySet())
+        else sp.edit().putString("day", today).putStringSet("done", emptySet()).apply()
+        day = today
+    }
+
+    /** Marks what the car's position settles; call before ranking. */
+    fun note(context: Context, plan: Ranker.PlanState?, lat: Double, lng: Double,
+             heading: Double?, reverse: Boolean) {
+        sync(context)
+        val leg = plan?.leg ?: return
+        val before = done.size
+        for (p in leg.stops) if (Geo.meters(lat, lng, p.lat, p.lng) <= AT_M) done.add(key(p))
+        if (!reverse) {
+            val here = plan.route.project(lat, lng, heading)
+            if (here.offM <= ON_ROUTE_M) {
+                for (o in plan.planned) if (o.alongM < here.alongM - PAST_M) done.add(key(o.place))
+            }
+        }
+        if (done.size != before) {
+            context.getSharedPreferences("ekko_visited", Context.MODE_PRIVATE).edit()
+                .putString("day", day).putStringSet("done", HashSet(done)).apply()
+        }
+    }
+
+    fun isDone(p: Place): Boolean = key(p) in done
+}

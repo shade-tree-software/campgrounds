@@ -301,6 +301,7 @@ class MainActivity : Activity() {
                 val heading = travel.bearing()
                 val plan = plans.pick(loc.latitude, loc.longitude, heading)
                 val det = detour.get(snap, plan, loc.latitude, loc.longitude, heading, io) { main.post { draw() } }
+                Visited.note(this@MainActivity, plan, loc.latitude, loc.longitude, heading, reverse)
                 val result = Ranker.rank(snap, loc.latitude, loc.longitude, heading, reverse, plan, PHONE_ROWS, det)
                 title.text = "Next stops · " + result.mode
                 val real = result.entries.filter { it.place != null }

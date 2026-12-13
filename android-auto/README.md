@@ -53,7 +53,9 @@ hidden; the label tells you which side it's on.
    plan's order, each with its arrow and distance from the car, whatever the heading (AWH
    2026-12-13). The plan's line starts at its public start point, not at home, so in the driveway
    (or anywhere over 3 km from the line) step 1 can't show them. A stop you're at (within 300 m)
-   is skipped.
+   is skipped, and so is one already done today: the car came within 300 m of it, or was on the
+   plan's line past it going the plan's way. The phone remembers those for the rest of the day
+   (a restart keeps them), so the drive home doesn't point back at the store.
 
 **Reverse** on the car screen flips "ahead" (for when you've turned around). **Refresh** re-downloads.
 
