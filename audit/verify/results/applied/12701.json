@@ -1,0 +1,65 @@
+{
+  "id": 12701,
+  "checked": "2026-12-13",
+  "sources": [
+    "https://www.sleepyhollowcamping.com/rates.html (live, undated): 'Seasonal Campsite Rates Available - Please inquire'; 'Rates (Do Not Include Tax)'; Serviced Campsite '30 amp service', 'Spring Water at Site', 'Public Washrooms with Hot Showers', '500 ft. of Safe, Sandy Beach', '$75/Night $500/Week Extra Person Overnight + $10 each Black water dumping $30 ... Long Weekend Rate $225 NO REFUNDS'; Un-Serviced Campsite '$55/Night $350/Week ... Long Weekend Rate $165'; 'Septic Pump: $30 per pump-out for guests'; 'Boat Docking Fee: $20/day'; 'All Camping Rates based on 1 Family up to 5 people (2 adults and 3 children under 12 + 1 car)'; 'A non-refundable deposit of $75 will be collected by credit card or etransfer at time of reservation'; booking by request form",
+    "https://web.archive.org/web/20250720062751/https://sleepyhollowcamping.com/rates.html (July 2025 capture: serviced $65/Night, un-serviced $50/Night - so the live $75/$55 are the newer, 2026 figures; later capture 2026-08-08 exists)",
+    "https://www.sleepyhollowcamping.com/about.html ('56 SERVICED SITES | 20 TENT SITES'; '56 fully serviced sites with hydro, sewer and water. Campsites are large pull-thrus to easily accommodate any size trailer, RV or motorhome'; '500 feet of safe, sandy beach'; 'around the corner from a golf course, restaurants, ATV trails'); https://www.sleepyhollowcamping.com/ ('overlooking Pine Lake'; 1143 Nila Road, West Guilford; 705.754.3490)",
+    "Google Maps panel (headless, 2026-12-13): 'Sleepy Hollow Camping' 4.6, Campground, 1143 Nila Rd, West Guilford; +1 705-754-3490; website sleepyhollowcamping.com; point 45.117632,-78.592476 (count hidden)",
+    "RV Life Algolia (2026-12-13): 'Sleepy Hollow', West Guilford - star_rating 3.5, cg_rating_count 5, cg_site_count 93, price_level 3",
+    "python3 audit/price_research/gateways.py 45.11780,-78.59340 -> 'none within 40 km; nearest: Georgian Bay Islands NP 100 km; Toronto 175 km'",
+    "https://campinginontario.ca/campgrounds/sleepy-hollow-camping/ -> 404 (no OPCA listing under that slug)"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 55,
+        "nightly_high": 75,
+        "currency": "CAD",
+        "checked": "2026",
+        "extra_person": {
+          "included": 2,
+          "included_children": 3,
+          "amount": 10,
+          "per": "night"
+        },
+        "note": "Serviced site (30 A, spring water) C$75 a night, C$500 a week, C$225 a long weekend; unserviced C$55 / C$350 / C$165; for one family of up to 5 (2 adults and 3 children under 12) and 1 car, plus tax. Black-water dumping or a septic pump-out C$30. C$75 non-refundable deposit. July 2025 rates were C$65 / C$50."
+      },
+      "source": "https://www.sleepyhollowcamping.com/rates.html (serviced '$75/Night', un-serviced '$55/Night', 'Extra Person Overnight + $10 each', 'All Camping Rates based on 1 Family up to 5 people (2 adults and 3 children under 12 + 1 car)'), read 2026-12-13; Wayback 2025-07-20 capture showed $65 / $50",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 76,
+        "pull_through": true
+      },
+      "source": "https://www.sleepyhollowcamping.com/about.html ('56 SERVICED SITES | 20 TENT SITES'; 'Campsites are large pull-thrus'), read 2026-12-13; replaces the note-derived 63",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "showers": true,
+        "dump": true
+      },
+      "source": "https://www.sleepyhollowcamping.com/rates.html ('Public Washrooms with Hot Showers'; 'Black water dumping $30'), read 2026-12-13",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "phone"
+      },
+      "source": "https://www.sleepyhollowcamping.com/rates.html (Book Now request form; 'A non-refundable deposit of $75 will be collected by credit card or etransfer at time of reservation'), read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "summary": "Operator home, about and rates pages, July 2025 Wayback capture, Google, RV Life and gateways.py read. Rates now C$75 serviced / C$55 unserviced (2026; were 65/50 in 2025) + extra person; the serviced RV night is over the C$69 gate by C$6 with no gateway within 40 km -> DROP CANDIDATE on price. Sites 63 -> 76 + pull-through; showers + dump; booking by request/deposit (phone). Nightly share unmeasured. Sewer claim conflicts between pages (flag). Not waterfront stays. Note rewritten.",
+  "flags": [
+    "DROP CANDIDATE (price gate): the cheapest real RV night is the serviced site at C$75 (30 A + spring water, family of up to 5, before tax) - live rates page, raised from C$65 since the July 2025 capture. The only cheaper site is the C$55 unserviced one, which doesn't count as the RV night. C$75 is C$6 over the C$69 line - more than the 'dollar or two' borderline (River Place C$70.79). No shoulder or weekday rate is posted; weekly C$500 works out to C$71.43 a night, still over. gateways.py: nothing within 40 km (Georgian Bay Islands NP 100 km). No member discount posted. Google 4.6 (count hidden); RV Life 3.5/5, $$$.",
+    "LONG-STAY (unmeasured): 'Seasonal Campsite Rates Available - Please inquire' and a seasonal boat-docking rate; the site gives no seasonal count and there is no Camping In Ontario listing. Nightly booking is by request form with a deposit. The share of sites sold by the night could not be measured.",
+    "HOOKUPS conflict (left as stored): about page '56 fully serviced sites with hydro, sewer and water', but the rates page lists only '30 amp service' and 'Spring Water at Site' for serviced sites and charges 'Black water dumping $30' / 'Septic Pump: $30 per pump-out' - which reads as no sewer connection. Stored sewer true (derived from the about-page wording) not changed; electric 30 and water confirmed.",
+    "WATERFRONT: not waterfront stays (stored evidence: sites on a wooded slope behind a treed strip from Pine Lake; the 500-ft beach is the park's own day-use beach). PHONE 705-754-3490 and WEBSITE confirmed. PIN fine: stored 45.11780,-78.59340 is ~75 m from Google's 45.11763,-78.59248. Season not stated on any page.",
+    "NOTE rewritten: the stored note's '63 serviced sites ... plus about 30 unserviced/tent sites' was out of date (56 + 20), and its rate, deposit and booking sentences repeat fields."
+  ],
+  "note": "Over 90 acres of forest and trails overlooking Pine Lake at West Guilford, about ten minutes from Haliburton village, with a 500-ft sandy beach, spring water, a playground and boat docking. Black-water dumping and septic pump-outs are paid extras. Seasonal sites are also rented. ATV trails are nearby. --Claude"
+}

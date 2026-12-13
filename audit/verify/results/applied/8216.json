@@ -1,0 +1,43 @@
+{
+  "id": 8216,
+  "checked": "2026-12-13",
+  "sources": [
+    "https://www.ontarioparks.ca/park/sharbotlake (2026 Operating Dates 'Sharbot Lake [Day Use] [Camping] May 8, 2026 to October 12, 2026'; active icons 'Campsites (Car Camping) (145)', 'Campsites (Electrical) (38)', 'Campsites (RV Pullthrough) (3)', 'Campsites (Total) (176)', 'Campsites (Walk In) (31)', 'Comfort Station(s) (1)', 'Laundromat (1)', 'Park Store (1)', Showers, 'Toilets (Vault Privies) (18)', 'Trailer Dump / Fill Stations (1)', 'Boat Launch(es) (2)'; 'Phone: 613-335-2814'; Alerts 0)",
+    "https://www.ontarioparks.ca/park/sharbotlake/camping ('There are over 150 treed campsites, some with electricity and two that are barrier-free. Large trailers can be accommodated in the Beach Front and Maple Grove Campgrounds. A barrier-free comfort station with showers and drinking water')",
+    "https://www.ontarioparks.ca/pdf/maps/sharbotlake/park_map.pdf (park map, no scale bar: Beach Front, Maple Grove, The Point and Ridge View campgrounds between Highway 7 and Black Lake / Sharbot Lake; legend Regular / Electrical / Premium / Premium Electrical; premium (shore) sites 4-8, 55, 57, 59, 61, 62, 81-87 and The Point 120-122 etc. are non-electrical; premium electrical sites 10 and 12 at Beach Front's north end by the shore access road; other electrical sites inland in Beach Front and Maple Grove; two beaches on Black Lake)",
+    "https://www.ontarioparks.ca/park/sharbotlake/maps (only point 'Park Office Latitude: 44.764794 Longitude: -76.72384' - it lands on a wooded peninsula ~1.2 km south across Black Lake, not at the office)",
+    "https://www.ontarioparks.ca/fees/camping/2026 (Level B electrical $43.75 / non-electrical $38.75; Level A electrical $47.50 / non-electrical $42.00; AA electrical $52.50)",
+    "reservations.ontarioparks.ca not requested (Azure WAF captcha); audit/state_park_fees/on_booking_fees_2026-10-12.json (Sharbot Lake -2147483545: every NON-ELECTRICAL schedule 'Trailer or RV up to 18ft (5.5m)' - 103 at 38.75, 31 at 42.00, 3 at 46.50; electrical 33 at 43.75 (Beach Front + Maple Grove, to 32 ft), 3 at 47.50 (Maple Grove, to 32 ft), 2 at 52.50 (Beach Front, to 25 ft), all 'Electrical Service=15/30 Amps')",
+    "Esri World_Imagery exports 700 m half-width around 44.77563,-76.72400 and 44.7680,-76.7235 (1.40 m/px; canopy over the loops)"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {"electric": 30},
+      "source": "audit/state_park_fees/on_booking_fees_2026-10-12.json (reservations.ontarioparks.ca, read 2026-10-12): every Sharbot Lake electrical schedule 'Electrical Service=15/30 Amps'; park page 'Campsites (Electrical) (38)', read 2026-12-13",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 145, "pull_through": true},
+      "source": "https://www.ontarioparks.ca/park/sharbotlake icons 'Campsites (Car Camping) (145)', 'Campsites (RV Pullthrough) (3)', read 2026-12-13",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "flush_toilets": true, "vault_toilets": true, "dump": true, "potable_water": true, "camp_store": true},
+      "source": "https://www.ontarioparks.ca/park/sharbotlake icons (Showers, 'Comfort Station(s) (1)', 'Laundromat (1)', 'Toilets (Vault Privies) (18)', 'Trailer Dump / Fill Stations (1)', 'Park Store (1)') + camping page 'comfort station with showers and drinking water', read 2026-12-13",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true},
+      "source": "https://www.ontarioparks.ca/park/sharbotlake ('Reserve Online' to reservations.ontarioparks.ca); GTC fee cache 2026-10-12 lists the sites, read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "Ontario Parks park on Highway 7, about 5 km from Sharbot Lake village, on the neck of land between Black Lake and Sharbot Lake. Four campgrounds (Beach Front, Maple Grove, The Point, Ridge View) plus 31 walk-in sites. Only the electrical sites in Beach Front and Maple Grove take a rig over 18 ft; the premium lakeside sites are non-electrical and limited to 18 ft. Two beaches on Black Lake and two boat launches. --Claude",
+  "summary": "Park page (icons, dates, phone, no alerts), camping page, park map PDF, maps point, 2026 fees, GTC cache and imagery read. Season as stored (manual). Hookups electric 30 added; sites 145 + pull-through; facilities expanded; reservable confirmed; fees confirmed (electrical-only 43.75-52.50, every non-electrical site capped at 18 ft). Waterfront lakefront -> lakeview (shore sites are 18-ft non-electrical). Pin fine. Note rewritten.",
+  "flags": [
+    "WATERFRONT: stored lakefront -> lakeview (downgrade). Named nightly sites on the water: the map's premium (shore) sites on Black Lake - 4-8 at Beach Front's north end, 55, 57, 59, 61, 62 and 81-87 along Maple Grove's shore, and The Point's 120-122 and neighbours - are ALL non-electrical, and the GTC cache caps every non-electrical schedule at 'Trailer or RV up to 18ft', so a 23-ft rig can use none of them. The rig-fitting sites are the 38 electrical ones: premium electrical 10 and 12 (Beach Front, to 25 ft, C$52.50) sit by Black Lake's north shore with the shore-site access road between them and the water; the 3 C$47.50 Maple Grove electrical sites are not identifiable on the map; the rest are inland rows. Under continuous canopy (imagery 1.40 m/px) nothing more can be seen; the per-site GTC waterfront attributes are unreadable (WAF). So no rig-fitting site is shown on the water -> lakeview from sites 10/12 at best. The stored evidence ('electrical (RV) sites line the Black Lake shore') misread the map: the shore sites are the red-ringed premium NON-electrical ones.",
+    "FIT: only the 38 electrical sites (Beach Front + Maple Grove) take a 23-ft rig; the 107 non-electrical car sites (incl. all of The Point and Ridge View) are capped at 18 ft in the booking schedules - consistent with the camping page ('Large trailers can be accommodated in the Beach Front and Maple Grove Campgrounds'). Stored fees (43.75 / 47.50 / 52.50, electrical only) are right.",
+    "PHONE 613-335-2814 confirmed. WEBSITES kept (GoingToCamp link unopenable - WAF). The maps page's only point ('Park Office' 44.764794,-76.72384) is ~1.2 km south across Black Lake on a peninsula - an error on Ontario Parks' page, not used.",
+    "PIN fine: stored 44.77563,-76.72400 sits in Maple Grove between Highway 7 and Black Lake (imagery matches the map's layout: Black Lake north beach ~44.7776,-76.7229 to the north-east, The Point ~44.7735,-76.7252 to the south)."
+  ]
+}

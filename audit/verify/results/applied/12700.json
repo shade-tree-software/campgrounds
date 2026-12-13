@@ -1,0 +1,44 @@
+{
+  "id": 12700,
+  "checked": "2026-12-13",
+  "sources": [
+    "https://www.sleepycedarsfamilycamping.ca/ ('We are a local business that offers overnight camping'; 1893 Manotick Station Road, Greely; 'Phone : 613-821-0756'; office hours May 8 to October 14)",
+    "https://www.sleepycedarsfamilycamping.ca/rates ('Enjoy seasonal or daily camping on sites with picnic tables and fire pits. Choice of sites with 15 or 30 amp hydro/water hookups. The washroom facilities are centrally located ... with flush toilets and hot showers'; 'Pets are welcome, but please no more than (2) pets per family'; no outside firewood; 'Visit our on-line portal https://www.campspot.com/book/sleepy-cedars-family-camping to reserve your campsite'; 'A minimum 3-night stay applies on long weekends'; no rates posted on the page)",
+    "https://campinginontario.ca/campgrounds/sleepy-cedars-family-camping/ (operator-supplied: 'Open May 8 - Oct 15'; '$38 - $99 Daily Rate'; (613) 821-0756; 113 Full Season, 23 Overnight Tenting Sites, 42 Overnight RV Sites, 0 Wilderness, 1 Rental Unit; 127 ELECTRICAL + WATER + SEWER, 14 ELECTRICAL + WATER, 37 NO SERVICES; '30 MAX AMPERAGE'; '48ft RV MAX LENGTH')",
+    "audit/price_research/campspot_tier_2026-10-13.jsonl (Campspot park 3529, read 2026-10-13): RV types '15 Amp 2 Service' (3 sites, 30 ft) base C$61 and 'Deluxe 30 Amp Full Service' (11, 40 ft) C$65 on 2026-10-14, both allowing Motorhome; '30 Amp 2 service' (8, 45 ft) and '30 Amp 2 service Pull through' (4, 50 ft) listed at the same C$69 gross as the 15 A type; 'Administration Fee' C$5 per stay + Campspot C$3 booking fee; 23 tent sites, 1 cabin; closed 2026-10-15 to 2027-05-13; 2027 summer inventory not loaded",
+    "Google Maps panel (headless, 2026-12-13): 'Sleepy Cedars Family Camping' 4.5, Campground, 1893 Manotick Station Rd, Greely; +1 613-821-0756; website sleepycedarsfamilycamping.ca; point 45.218888,-75.5962626 (count hidden)",
+    "RV Life Algolia (2026-12-13): 'Sleepy Cedars Family Camping', Ottawa - star_rating 4.5, cg_rating_count 13, cg_site_count 143, price_level 3",
+    "python3 audit/price_research/gateways.py 45.21920,-75.59590 -> 'Ottawa (metro, 24 km)'"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {"electric": 30, "water": true, "sewer": true},
+      "source": "https://campinginontario.ca/campgrounds/sleepy-cedars-family-camping/ ('127 ELECTRICAL + WATER + SEWER', '30 MAX AMPERAGE') + Campspot 'Deluxe 30 Amp Full Service' (Sewer Hook-Up) sold by the night; rates page '15 or 30 amp hydro/water hookups', read 2026-12-13",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 178, "max_rig_ft": 48},
+      "source": "https://campinginontario.ca/campgrounds/sleepy-cedars-family-camping/ (113 Full Season + 23 tent + 42 RV = 178; services 127 + 14 + 37 = 178; '48ft RV MAX LENGTH'), read 2026-12-13",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "showers": true, "wifi": true},
+      "source": "https://www.sleepycedarsfamilycamping.ca/rates ('flush toilets and hot showers') + Campspot RV site amenities 'Wi-Fi' (cache 2026-10-13), read 2026-12-13",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/book/sleepy-cedars-family-camping", "note": "Long weekends take a 3-night minimum."},
+      "source": "https://www.sleepycedarsfamilycamping.ca/rates ('Visit our on-line portal https://www.campspot.com/book/sleepy-cedars-family-camping'; 'A minimum 3-night stay applies on long weekends'), read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "Mostly seasonal: about 65 of its 178 sites are sold by the night (42 RV, 23 tent). Family campground in Greely, about 25 minutes from Ottawa, with a pool (no lifeguard), kids' play areas, horseshoes and an RC track; Halloween is held over the Labour Day long weekend. Outside firewood is not allowed, pets are limited to two per site, aggressive dogs such as Pit Bulls and Rottweilers are not permitted, and visitors pay $5 a day. It also rents a bunky. --Claude",
+  "summary": "Operator home + rates page, Camping In Ontario listing, Campspot cache (live Campspot refuses curl), Google, RV Life and gateways.py read. Price gate passes (C$61 15 A + water, Oct 2026; Ottawa 24 km anyway). Nightly share 65/178 (~37%) -> keep with the 'Mostly seasonal' line. Fees as stored (61-65). Hookups 30/water/sewer confirmed; sites 178 / 48 ft added; facilities + wifi; booking Campspot URL + long-weekend minimum. Not waterfront stays. Note rewritten.",
+  "flags": [
+    "PRICE GATE passes: cheapest motorhome night C$61 ('15 Amp 2 Service', Campspot, Wed 2026-10-14, 2 adults; Deluxe 30 A full service C$65), plus a C$5 once-per-stay 'Administration Fee' (a booking-type fee, excluded) and Campspot's C$3. Summer 2026/2027 rates were not loaded in the cache and the operator page posts none; Camping In Ontario gives '$38 - $99 Daily Rate' (tent site to bunky). Even if summer runs over C$69, Ottawa is 24 km away (gateways.py). Google 4.5 (count hidden); RV Life 4.5/13, $$$.",
+    "LONG-STAY (keep with caveat): Camping In Ontario lists 113 Full Season, 42 Overnight RV, 23 Overnight Tenting, 1 rental - 65 of 178 sites nightly (~37%; RV-only 42/155 = 27%). Campspot sells 26 RV + 23 tent sites. The home page leads with 'overnight camping'; the rates page says 'seasonal or daily camping'. Passes test 4 (>1 in 10) and test 2 (Campspot). The stored inclusion evidence called it a transient park without the seasonal count.",
+    "MINIMUM: long weekends 3 nights only (time-of-year); Campspot also showed a 2-night rule on the 2026-10-16 weekend.",
+    "PHONE 613-821-0756 and WEBSITE https://www.sleepycedarsfamilycamping.ca/ confirmed; second website https://www.campspot.com/park/sleepy-cedars-family-camping is Campspot's marketplace page - the operator links https://www.campspot.com/book/sleepy-cedars-family-camping (now in booking.url).",
+    "PIN fine: stored 45.21920,-75.59590 is ~45 m from Google's 45.21889,-75.59626. OWNERSHIP private confirmed. Not waterfront stays (farm-belt park, only a pool)."
+  ]
+}

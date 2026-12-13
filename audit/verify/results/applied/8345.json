@@ -1,0 +1,55 @@
+{
+  "id": 8345,
+  "checked": "2026-12-13",
+  "sources": [
+    "https://www.sandlakecamping.com/rv-camping-rates (the stored /rv-camping-and-tenting redirects here): 'Camping Rates (May 14 - October 11, 2027)'; Seasonal RV Camping '2027 Season are Full', 'Electricity is metered and extra', Power 30 amp, Water, Sewer; 'Transient RV Camping 2027 Rates ... Overnight Site Daily $77/night Weekly $470/week Monthly $1,620/month Electricity Included Power - 30 amp Water Complimentary Dump Station Access, with Assistance Upon Request'; 'Rates are based on 2 adults and unmarried dependent children. Additional adults $15 each per night.'; BOOK NOW -> https://www.camplife.com/985/reservation/step1; 'Booking: 613-359-6361 General Info: 647-294-7188'",
+    "https://www.sandlakecamping.com/campground-map (map image static.wixstatic.com/media/598782_618d09d27df24ee39a9a16cf7f0e41a2~mv2.jpg: legend 'S/T Seasonal Site', 'O Overnight Site'; seasonal S1-S37 and T1-T6, overnight O1-O7 in one diagonal row on the inner loop behind the Playground; Sandy Beach, Dock #1/#2, swim raft, adult swim area, boat launch on the shore; Public Washroom, Dump Station, Office, chalets/cabins)",
+    "https://www.sandlakecamping.com/policies ('For Long Weekends , 3 day minimum stay with full payment required at the time of booking.'; 'Transient Sites: 14 days' cancellation notice; '$25.00 administration fee and online reservation fee will be charged on cancellations')",
+    "Rates-page gallery ('Transient Sites' / 'Seasonal Campers') photo static.wixstatic.com/media/598782_e1738f6dfe7a46db9c2c441bdd493b1c~mv2.jpg: a row of RVs on a gravel lane with Sand Lake visible at the end of the row",
+    "Google Maps panel (headless, 2026-12-13): 'Sand Lake Campground & Cottages' 4.7, Campground, 5 Powell Bay Rd, Elgin; +1 613-359-6361; website sandlakecamping.com; point 44.5864751,-76.2478825 (count hidden)",
+    "RV Life Algolia (2026-12-13): 'Sand Lake Campground & Cottages', Elgin - star_rating 4.5, cg_rating_count 4, cg_site_count 53, price_level 2",
+    "python3 audit/price_research/gateways.py 44.58583,-76.24792 -> 'Thousand Islands NP (national park, 32 km)'",
+    "Esri World_Imagery export 200 m half-width around the pin (0.40 m/px, winter, lake frozen)"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 77, "nightly_high": 77, "currency": "CAD", "checked": "2027", "extra_person": {"included": 2, "amount": 15, "per": "night"}, "note": "2027 overnight RV site (30 A and water, electricity included), 2 adults with their dependent children; weekly C$470, monthly C$1,620. The only nightly RV rate posted (2026 was C$75)."},
+      "source": "https://www.sandlakecamping.com/rv-camping-rates ('Overnight Site Daily $77/night Weekly $470/week Monthly $1,620/month Electricity Included'; 'Rates are based on 2 adults and unmarried dependent children. Additional adults $15 each per night.'), read 2026-12-13",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://www.camplife.com/985/reservation/step1", "note": "Long weekends take a 3-night minimum, paid in full when booked."},
+      "source": "https://www.sandlakecamping.com/rv-camping-rates (BOOK NOW -> camplife.com/985/reservation/step1) + /policies ('For Long Weekends , 3 day minimum stay'), read 2026-12-13",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30, "water": true, "sewer": null},
+      "source": "https://www.sandlakecamping.com/rv-camping-rates (Transient RV Camping features 'Power - 30 amp', 'Water', 'Complimentary Dump Station Access'; sewer is listed only for the seasonal sites, which are full), read 2026-12-13; clears the note-derived sewer true",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 50},
+      "source": "https://www.sandlakecamping.com/campground-map (S1-S37 + T1-T6 seasonal, O1-O7 overnight = 50), read 2026-12-13",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-14", "closes": "10-11"},
+      "source": "https://www.sandlakecamping.com/rv-camping-rates ('Camping Rates (May 14 - October 11, 2027)'), read 2026-12-13",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"dump": true},
+      "source": "https://www.sandlakecamping.com/rv-camping-rates ('Complimentary Dump Station Access') + campground map 'Dump Station', read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "Mostly seasonal: 7 of its 50 sites are sold by the night (overnight row O1-O7, on the inner loop behind the playground and beach common). Small campground on Powell Bay of Sand Lake (Rideau system) near Elgin, with a sandy beach, docks, a swim raft, boat rentals and cottages; a public boat launch is next door. --Claude",
+  "summary": "Rates page (2027), campground map, policies, gallery photo, Google, RV Life, gateways.py and imagery read. Fees 75 -> 77 (2027) + extra adult C$15; over the C$69 gate but Thousand Islands NP is 32 km away (gateway exception). Nightly share 7/50 (14%) -> keep with the 'Mostly seasonal' line. Booking CampLife (operator) URL + long-weekend minimum; hookups 30 A/water, derived sewer cleared; sites 50; season May 14 - Oct 11 2027; dump. Lakeview kept. Note rewritten.",
+  "flags": [
+    "PRICE GATE: over C$69 - the only nightly RV rate is C$77 (2027 overnight site, 30 A + water, 2 adults; 2026 was C$75); no cheaper season or site type is posted. KEPT ON THE GATEWAY EXCEPTION: gateways.py -> Thousand Islands National Park 32 km (within 40 km). No member discount posted. Google 4.7 (count hidden); RV Life 4.5/4, $$.",
+    "LONG-STAY (keep with caveat): the operator's map legend marks S1-S37 and T1-T6 seasonal and only O1-O7 'Overnight Site' - 7 of 50 sites nightly (14%), within the 10-50% band; seasonal sites for 2027 are 'Full'. A posted daily rate and CampLife booking pass test 2; no lot sales. Weekly/monthly transient rates are posted too.",
+    "WATERFRONT: lakeview kept. The overnight row O1-O7 sits on the inner loop behind the playground and the beach common (swim beach, docks, horseshoes, front-row seasonals S2-S10), so not on-water; the open lawn and a gallery photo of an RV row with Sand Lake visible at its end support a view from the overnight sites. The map is not to scale, so the distance (~40-80 m on imagery) is approximate.",
+    "PHONES: stored 613-359-6361 confirmed (site 'Booking: 613-359-6361'; Google the same); the site also lists 'General Info: 647-294-7188'. WEBSITES: stored https://www.sandlakecamping.com/rv-camping-and-tenting now redirects to https://www.sandlakecamping.com/rv-camping-rates - replace.",
+    "PIN fine: stored 44.58583,-76.24792 is ~100 m from Google's 44.58648,-76.24788, at the office end of the loop. OWNERSHIP private confirmed. Minimum: long weekends 3 nights only (time-of-year)."
+  ]
+}
