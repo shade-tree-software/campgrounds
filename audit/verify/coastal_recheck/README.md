@@ -21,4 +21,6 @@ operator prose only; Vanderbilt County Park 3963 (MI) turned out to have no view
 
 - cs-04 (2026-12-14): 8 kept coastal shore (Temperance River Lower, Buccaneer, Bay St. Louis Beachfront, Cap Lumiere, Plage Gagnon, Baie des Chaleurs, Murray Beach, Iles Jeannot), Lomond down to coastal inland, Bouctouche Baie down to not waterfront (Route 475 + houses between); pins Temperance River, Baie des Chaleurs.
 
-NEXT: cs-05.
+- cs-05 (2026-12-14): 7 kept coastal shore (Elliston, Landfall, Celtic Rendezvous, Harbour View, Oceanside Port au Choix, Shoal Point, Inverness Beach Village), Ocean View Little Bay to bayfront, Dildo Run and Harbour Light down to coastal inland; pins Shoal Point, Harbour View, Landfall.
+
+NEXT: cs-06.

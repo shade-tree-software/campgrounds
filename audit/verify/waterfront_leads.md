@@ -2151,3 +2151,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8244 Sandbar Lake (p3-991, ON, not kept): park page 'some offering a tantalizing glimpse of the lake' names no sites; lake-side row 2-23, 25-45 likely lakeview if site photos confirm.
 - 8234 Samuel de Champlain (p3-991, ON, now not waterfront): Jingwakoki 79-82, 115-120 and Babawasse 1-14 - lakeview lead.
 - 8181 Sauble Falls (p3-991, ON, now not waterfront): West 3-27 above the river behind a fence - riverview lead.
+- 13074 Dildo Run (coastal re-check cs-05, NL, now coastal inland): ParksNL photo of one car-camping site on the water + 2023 review naming site 4 - a third confirmed RV site restores coastal shore.
+- 12921 Harbour Light (coastal re-check cs-05, NS, now coastal inland): operator 'Site overlooking the Water' photo, probably near the tent sites - same.
