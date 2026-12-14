@@ -8,6 +8,7 @@ Per batch: same recipe as kit/or/RESUME_OR.md with kit/on paths: `SCRATCH=$S aud
 
 NEXT: p3-996.
 
+## PAUSED 2026-12-14 after p3-995 (AWH: "pause the phase 7 work, finish the coastal work, then push and deploy"). Resume at p3-996.
 ## (RESUMED 2026-12-14 at p3-987 - AWH: "push and deploy, then continue with phase 7"; price gate now counts unserviced RV sites)
 ## PAUSED 2026-12-13 after p3-986 (AWH: "Stop after the current batch, then save everything so a new session will know where to pick up, then push and deploy")
 State: p3-974..986 applied, committed, pushed and deployed. 143 ON entries verified, 19 dropped in batches + Stanley Park 8333 on AWH's ruling; ~162 ON left in the queue (queue.py --report). Do NOT build p3-987 until AWH says to resume.
