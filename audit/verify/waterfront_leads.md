@@ -2132,3 +2132,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8209 Charleston Lake (p3-987, ON, not kept): Bayside 236-266 and Shady Ridge 321-341 are 40-100 m from the water under canopy - lakeview lead.
 - 8210 Fitzroy (p3-987, ON, not kept): Ontario Parks 'Waterfront campsites are available on the Carp and Ottawa Rivers'; Pine Grove 2-8 and Two Rivers 283-300 are 20-40 m from a Carp channel 25-45 m wide, no open apron on imagery - riverfront/creekside lead.
 - 8304 Durham CA (p3-987, ON, not kept): Riverview loop 299-360 beside the Saugeen (22-35 m wide) under canopy; Campspot tags them 'Near River' - creekside lead.
+- 12756 Oceanside RV Resort (coastal re-check cs-01, BC, now coastal inland): outer pads of the north loop may see Cordova Channel across the lagoon tip and a low spit (200-350 m, no canopy on imagery) - coastal shore only if 3+ are nightly sites and a photo confirms open water.

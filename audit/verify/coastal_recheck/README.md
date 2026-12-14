@@ -13,4 +13,6 @@ operator prose only; Vanderbilt County Park 3963 (MI) turned out to have no view
   `python3 -I audit/verify/coastal_recheck/apply.py --apply <ids>` (dry run without
   --apply; note lines are printed for a hand edit), commit.
 
-NEXT: cs-01.
+- cs-01 (2026-12-14): 5 kept coastal shore (Garnet Rock, Port Browning, Thunderbird, Crystal Cove Moro, El Capitan), 2 up to bayfront (Meaher, Beachcomber - re-pinned 254 m to the spit), 3 down to coastal inland (Okeover Arm, Oceanside RV, Haydn Turner).
+
+NEXT: cs-02.
