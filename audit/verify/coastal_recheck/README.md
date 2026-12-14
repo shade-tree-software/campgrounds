@@ -27,4 +27,6 @@ operator prose only; Vanderbilt County Park 3963 (MI) turned out to have no view
 
 - cs-07 (2026-12-14): 5 kept coastal shore (Battery, Caribou-Munroes Island, Five Islands, Lake Erie SP, Long Point NY), Boylston down to not waterfront (wooded, uphill of a small harbour), Graves Island and Indian Island down to coastal inland, River Ryan to bayview (Lingan Bay); Evangola 322 HELD for AWH (asks.md); pins Battery, Boylston.
 
+cs-08 trimmed 2026-12-14: 8198 Sturgeon Bay, 8311 Thessalon Lakeside, 8328 Providence Bay and 12714 Victoria Park were already judged under the coastal rules in Ontario phase 7 batches p3-990..993 the same day.
+
 NEXT: cs-08.
