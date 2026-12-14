@@ -1,0 +1,50 @@
+{
+ "id": 8240,
+ "checked": "2026-12-14",
+ "sources": [
+  "https://www.ontarioparks.ca/park/driftwood (facility icons: 'Boat Launch(es) (1)', 'Campsites (Car Camping) (80)', 'Campsites (Electrical) (20)', 'Campsites (Group) (2)', 'Campsites (RV Pullthrough) (8)', 'Campsites (Total) (82)', 'Comfort Station(s) (1)', 'Laundromat (1)', 'Park Store (1)', 'Showers', 'Toilets (Vault Privies) (4)', 'Trailer Dump / Fill Stations (1)', 'Swimming'; 'Campsites (Seasonal Campsite Rental)' and winter camping 'Not available'; [Day Use][Camping] 'May 8, 2026 to October 13, 2026'; 'Phone: (613) 586-2553'; 'Waterfront campsites on the Ottawa River', 'Large sandy beach'; 'Alerts 0'), read 2026-12-14",
+  "https://www.ontarioparks.ca/park/driftwood/camping ('Ottawa Campground is the larger campground with two thirds of the park's campsites located here. There is a full-service, barrier-free comfort station that includes showers, flush toilets and laundry facilities. Many of the campsites are waterfront. All campsites are non-electrical'; 'All campsites in Brumm Campground are electrical and are geared toward larger trailer units and RVs. Pull-through campsites are available'), read 2026-12-14",
+  "https://www.ontarioparks.ca/park/driftwood/maps (Gatehouse given only as 46.18000,-77.84000) + /pdf/maps/driftwood/park_map.pdf (published June 2026, 25-200 m scale: Ottawa River West #1-27 and Ottawa River East #28-61 strung along the Driftwood Bay beach, sites 1-21 and 28-47 on the river side of the campground road; Brumm #100-146 electrical with pull-throughs 101-115 by the boat launch; water taps), read 2026-12-14",
+  "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp cache, resourceLocation -2147483620, read 2026-10-12): 36 non-electric C$42.00 + 6 C$46.50 (to over 32 ft), 15 non-electric C$38.75 ('Trailer or RV up to 18ft' only), 48 electrical C$43.75 + 2 C$47.50 (Brumm/East River), all 'Electrical Service=15/30 Amps' - reservations.ontarioparks.ca not requested (Azure WAF). Stored fees match (C$42.00 is the cheapest night a 23-ft rig fits).",
+  "Esri World_Imagery exports 450 m half-width at 46.1870,-77.8495 and 650 m half-width at 46.1915,-77.8475 (+ crops of the shore loop and Brumm)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {
+    "count": 80,
+    "pull_through": true
+   },
+   "source": "https://www.ontarioparks.ca/park/driftwood ('Campsites (Car Camping) (80)', 'Campsites (RV Pullthrough) (8)'), read 2026-12-14",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30
+   },
+   "source": "on_booking_fees_2026-10-12.json (every Driftwood electrical schedule 'Electrical Service=15/30 Amps') + park page ('Campsites (Electrical) (20)'), read 2026-12-14",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "vault_toilets": true,
+    "potable_water": true,
+    "laundry": true,
+    "camp_store": true,
+    "dump": true
+   },
+   "source": "https://www.ontarioparks.ca/park/driftwood (Comfort Station(s) (1), Laundromat (1), Park Store (1), Showers, Toilets (Vault Privies) (4), Trailer Dump / Fill Stations (1)) + /camping ('showers, flush toilets and laundry facilities') + park map water taps, read 2026-12-14",
+   "method": "manual"
+  }
+ },
+ "note": "Provincial park on the Ottawa River's Driftwood Bay off Highway 17 near Stonecliffe, looking across to the Laurentian Hills. The non-electric Ottawa River West and East loops run along a long sandy beach, many sites right on the water; the electric Brumm loop, with the pull-throughs, sits in the woods by the boat launch. --Claude",
+ "summary": "Park page (icons, 2026 dates, phone, alerts 0), camping page, maps + June 2026 park map PDF, fee cache and imagery read. 80 car sites / 20 electrical (15/30 A) / 8 pull-throughs; hookups 30 A and facilities added; fees C$42.00-46.50 and manual season May 8 - Oct 13 2026 confirmed. Riverfront kept (non-electric shore sites 1-21, 28-47). PIN was in the forest ~400 m south of the campground - move. Note rewritten.",
+ "flags": [
+  "PIN MOVE ~420 m: stored 46.1878,-77.8478 is in unbroken forest ~300 m south of the shore loop (imagery). Target 46.1913,-77.8497 - the comfort-station clearing where Ottawa River West meets East (Open-Meteo elevation 157 m; stored 201). Alternative if the RV loop is preferred: Brumm 46.1946,-77.8445 (193 m).",
+  "WATERFRONT riverfront kept (Ottawa River): the June 2026 park map puts sites 1-21 (West) and 28-47 (East) between the campground road and the beach, on imagery pads sit under pines on the sand edge with no road between; park page 'Waterfront campsites on the Ottawa River'. All of those are non-electric (C$42.00, take over 32 ft); the electric Brumm sites are inland, 100-300 m from the water.",
+  "RIG FIT: 15 non-electric sites (C$38.75) take 'Trailer or RV up to 18ft' only - excluded from nightly_low.",
+  "SEASON (manual, not touched): stored 05-08 / 10-13 matches the 2026 operating dates. No seasonal rental program. PHONE 613-586-2553 confirmed. WEBSITES fine.",
+  "COUNT MISMATCH (minor): the fee cache lists 107 schedule entries incl. 50 electrical across Brumm/East River, against the page's 80 car sites / 20 electrical (the map shows a few electrical/barrier-free sites in East, e.g. 51-54) - page counts written."
+ ]
+}

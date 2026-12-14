@@ -1,0 +1,12 @@
+# ON notes p3-994 (2026-12-14)
+- Helpers rebuilt in w/: satu.py (Esri export URL EPSG:3857, no UA), cross.py (crosshair + 100 m bar + marks), gm2.py (gm.py minus UA + SNIP), h2t.py.
+- 8313 Westview: city page + camp.zone 404; current = exploreelliotlake.com/places-to-stay + Let's Camp (westview-trailer-park; SVG map rendered via w/svgpng.py). Sites EAST of Hwy 108 -> not waterfront.
+- 8165 Wheatley: park_map + highlands-middlecreek-twocreeks.pdf (north-up, 100 m bar); 'creeks' are 100-200 m drowned mouths -> creekside vs riverfront lead.
+- 12716 Whistle Bare: home page '85 seasonal campsites, 7 overnight sites' -> 7.6% drop candidate; CampLife 1021; map wp-content/uploads/sites/7/2025/02/Whistlebare-Map-2025.jpg (needs -e referer). rvl.py rebuilt in w/.
+- 8270 Wildwood: wildwoodconservationarea.ca Wix (plain curl OK); 2026 campsite map PDF legend seasonal vs overnight (render 150 dpi crops); thamesriver fees from local_browser_2026-10-16 cache.
+- 8312 Bruce Mines: town page + Let's Camp bruce-mines-campground (9 RV + 5 tent online); stored pin in the bay.
+- 8241 Aaron / 8242 Blue Lake: Ontario Parks NW parks share off-season phone (807) 456-1872. Park map PDFs print sideways; rotate before reading.
+- 8186 Craigleith: Ontario Parks "Laundromat" icon says Not available although camping page + 2020 map show laundry - icons beat stale prose? left unwritten.
+- 8169 Darlington: "Campsites (Total)" includes group sites; use "Car Camping" for sites.count. Map marks "Caution Steep Embankment" along both shore loops.
+- 8240 Driftwood: maps-page gatehouse is a rounded placeholder (46.18,-77.84); stored pin was in forest. Fee cache entry count (107) disagrees with page (80).
+- apply.py dry run: 11 ready, no "!!".
