@@ -1,0 +1,78 @@
+{
+ "id": 8288,
+ "checked": "2026-12-14",
+ "sources": [
+  "https://npca.ca/parks-recreation/conservation-areas/long-beach (old /conservation-areas/long-beach 301s here; 'Reserve Campsite' -> niagara.goingtocamp.com; '905.788.3135', '12965 Lakeshore Rd, Wainfleet', '905.788.3135 x 421'; fees 'PRICE INCLUDES HST': 'Camping Non-Serviced (single night) - $59.02', '15Amp (single night) - $64.57', '15Amp Premium (single night) - $70.13', '30Amp (single night) - $72.91', '30Amp Premium (single night) - $75.69', 'Reservation Fee - $13.00', 'Change/Cancellation Fee - $9.00'; 'With only 225 serviced and unserviced campsites, the seasonal campgrounds sell out in a hurry'; 'Camping Season: Friday of the Victoria Day long weekend through Thanksgiving Monday'; seasonal rates C$3,469.61-4,738.69; rules 'Only two vehicles per site', 'Maximum number of 6 persons per campsite', 'Generators are only allowed for medical reasons', 'Gray water and sewage must be held and disposed of appropriately at the dumping station', 'please use the public stairs/access points to go to the beach'), read 2026-12-14",
+  "https://utility.arcgis.com/usrsvcs/servers/3930ce8bac174afa89080b74f2dd3d86/rest/services/Campsite_Area_Information_NPCA/MapServer/0 (NPCA open data 'Campsite Area Information NPCA', item modified 2023-11-13: 'campsite details mirrored in its online camping reservation system, including site number, servicing, eligible recreational structures'; Long Beach: 198 site polygons - 145 tagged '(Seasonal)', 53 nightly: Northside 31-66 Non-Serviced (20) + 42 'Unserviced (nightly) Premium', Lakeside 71-77, 93, 151-177 'Serviced: 15 amp' (20), 90 and 186 'Serviced: 30 amp', 87-89/91 30 A and 98/99 non-serviced '3 Tents/Shelters', 401-404 non-serviced untyped; EVERY nightly trailer site is EquipmentType \"Sm Trailer, up to 18'\"; seasonal sites carry 'Lg Trailer/Motorhome 18-32'' / 'XL Trailer/Motorhome 32'+'), read 2026-12-14",
+  "https://niagara.goingtocamp.com/api/resourceLocation - one curl, HTTP 403 Azure WAF (not retried), 2026-12-14",
+  "Esri World_Imagery export 300 m half-width at 42.8725,-79.4245 with the GIS site centroids marked"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 59.02,
+    "nightly_high": 75.69,
+    "currency": "CAD",
+    "reservation_fee": 13,
+    "extra_person": {
+     "max_people": 6
+    },
+    "checked": "2026",
+    "note": "NPCA nightly fees, HST included: non-serviced C$59.02, 15 A C$64.57 (premium C$70.13), 30 A C$72.91 (premium C$75.69); change/cancellation C$9. Up to two vehicles a site; extra vehicles need a permit. NPCA's site data types every nightly trailer site for a small trailer up to 18 ft."
+   },
+   "source": "https://npca.ca/parks-recreation/conservation-areas/long-beach (fee table, 'PRICE INCLUDES HST'; camping rules) + NPCA campsite GIS layer, read 2026-12-14",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "goingtocamp",
+    "url": "https://niagara.goingtocamp.com/"
+   },
+   "source": "https://npca.ca/parks-recreation/conservation-areas/long-beach ('Reserve Campsite'; 'Guests must have an account to reserve a campsite ... https://niagara.goingtocamp.com/login'), read 2026-12-14",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-15",
+    "closes": "10-12",
+    "note": "Friday of the Victoria Day long weekend through Thanksgiving Monday (2026 dates shown)."
+   },
+   "source": "https://npca.ca/parks-recreation/conservation-areas/long-beach ('Camping Season: Friday of the Victoria Day long weekend through Thanksgiving Monday'), read 2026-12-14",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 225
+   },
+   "source": "https://npca.ca/parks-recreation/conservation-areas/long-beach ('With only 225 serviced and unserviced campsites'), read 2026-12-14",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": null
+   },
+   "source": "NPCA campsite GIS layer (nightly sites 'Serviced: 15 amp' / 'Serviced: 30 amp'; water at the site not stated anywhere) + fee table, read 2026-12-14",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "dump": true
+   },
+   "source": "https://npca.ca/parks-recreation/conservation-areas/long-beach ('disposed of appropriately at the dumping station'), read 2026-12-14",
+   "method": "manual"
+  }
+ },
+ "note": "Niagara Peninsula Conservation Authority campground on Lake Erie in Wainfleet: Lakeside loops behind a treed bank above a long sandy beach (public stairs down), and the Northside loop across Lakeshore Road. Mostly seasonal: about 53 of the roughly 200 sites in NPCA's site data are sold by the night (Northside 31-66, Lakeside 71-77, 151-177 and a few tent sites), and NPCA's booking data allows only a small trailer up to 18 ft on each nightly trailer site. Generators only for medical reasons, with approval. --Claude",
+ "summary": "NPCA Long Beach page (fees HST-incl., season wording, rules, phone) and NPCA's campsite GIS layer (per-site servicing/equipment, 2023) read; niagara.goingtocamp.com = Azure WAF. Fees C$64.57-75.69 -> C$59.02-75.69 (non-serviced nightly sites exist) + reservation C$13, 6-person cap; booking GoingToCamp; season May 15 - Oct 12 2026; 225 sites; electric 30, water cleared (unsourced); dump. FIT: every nightly trailer site is typed 'small trailer up to 18 ft' - drop candidate for the reviewer. Waterfront not waterfront -> coastal inland recommended. Phone change. Note rewritten.",
+ "flags": [
+  "DROP CANDIDATE (fit, reviewer): NPCA's open-data campsite layer, whose site details are 'mirrored in its online camping reservation system, including ... eligible recreational structures', types EVERY nightly trailer site at Long Beach as \"Sm Trailer, up to 18'\" (Northside 31-66 incl. premium 42; Lakeside 71-77, 93, 151-177, 90, 186); only seasonal sites carry 'Lg Trailer/Motorhome 18-32'' or 'XL 32'+'. The pads themselves are 41-96 ft long, so the 18-ft class may be a booking restriction rather than a physical one, and the layer was last modified 2023-11-13; the live GoingToCamp site list (Azure WAF) could not be read. If the class is current, no nightly site admits a 23-ft motorhome.",
+  "LONG-STAY (local, mostly seasonal): 145 of the 198 site polygons are tagged '(Seasonal)'; 53 nightly (~27%, incl. 6 tent-only). The page says 'the seasonal campgrounds sell out in a hurry'. Over 1 in 10, so test 4 passes; the note says mostly seasonal.",
+  "WATERFRONT not waterfront -> COASTAL INLAND (recommend): Lake Erie is a Great Lake. The Lakeside nightly rows 151-177 and 186 sit ~60-110 m from the sand on imagery with a treed bank between (NPCA: 'please use the public stairs/access points to go to the beach'), 71-77 ~150 m; only the park's own loop road, trees and stairs lie between - an easy walk, no highway or cottage strip. No lake view from a nightly row could be shown through the tree belt (seasonal rows sit on the edge), so not coastal shore.",
+  "FEES: stored low C$64.57 skipped the non-serviced nightly class (C$59.02, HST incl.); written C$59.02-75.69. The 15 A/30 A 'Premium' nightly classes appear in the fee table but no nightly site in the 2023 layer is a serviced premium site.",
+  "SEASON derived 05-15/10-31 -> 05-15/10-12 (Friday of Victoria Day weekend to Thanksgiving Monday, 2026).",
+  "PHONE 905-899-3462 -> 905-788-3135 ext. 421: the Long Beach page lists '905.788.3135' (NPCA) and '905.788.3135 x 421' under the park address; 905-899-3462 appears nowhere on it (Google's panel still shows +1 905-899-3462, likely the old gatehouse line; the NPCA number is the operator's published one). Google Maps panel (headless, 2026-12-14): 'Long Beach Conservation Area and Campground' 4.1 (count hidden) - passes. WEBSITE: stored https://npca.ca/conservation-areas/long-beach 301s to https://npca.ca/parks-recreation/conservation-areas/long-beach - give the new URL. PIN fine (42.8730,-79.4235 on the Lakeside loops by the office)."
+ ]
+}

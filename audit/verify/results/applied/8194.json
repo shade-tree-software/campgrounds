@@ -1,0 +1,52 @@
+{
+ "id": 8194,
+ "checked": "2026-12-14",
+ "sources": [
+  "https://www.ontarioparks.ca/park/mcraepoint (facility icons: 'Campsites (Car Camping) (203)', 'Campsites (Electrical) (166)', 'Campsites (RV Pullthrough) (125)', 'Campsites (Total) (203)', 'Comfort Station(s) (5)', 'Showers', 'Toilets (Vault Privies) (3)', 'Trailer Dump / Fill Stations (1)', 'Boat Launch(es) (1)', 'Docks (3)'; 'Laundromat', 'Park Store', 'Campsites (Seasonal Campsite Rental)' Not available; [Day Use][Camping] 'May 8, 2026 to October 13, 2026'; 'Phone: 705-325-7290'; Alerts 1 = goose/beach-posting notice), read 2026-12-14",
+  "https://www.ontarioparks.ca/park/mcraepoint/camping ('McRae Point offers car camping in the North and South Campgrounds. The North Campground is fully serviced with electricity and has large pull-through sites that accommodate extra large trailers and motorhomes ... The South Campground is a campground that features both electrical and non-electrical campsites.'), read 2026-12-14",
+  "https://www.ontarioparks.ca/park/mcraepoint/maps (Gatehouse 44.569,-79.329) + /pdf/maps/mcraepoint/park_map.pdf (Feb 2026: North Campground electrical sites 1-125 in a grid, South Campground 126-166 electrical + 167-203 non-electrical, beach and day use at the point, Walker's Edge Trail along the shore, 0-80 m scale), read 2026-12-14",
+  "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp cache, resourceLocation -2147483586, read 2026-10-12): 159 electrical C$43.75 + 5 C$47.50 + 2 C$52.50 (North/South, 'Electrical Service=15/30 Amps', to over 32 ft), 37 non-electrical C$38.75 (South, to over 32 ft); reservations.ontarioparks.ca not requested (Azure WAF per p3-974). Stored fees match.",
+  "Esri World_Imagery exports 550-600 m half-width at 44.5670,-79.3255 / 44.5700,-79.3320 and 220 m half-width crops of the NW (44.5708,-79.3340) and SW/SE (44.5668,-79.3318) shore edges"
+ ],
+ "groups": {
+  "sites": {
+   "values": {
+    "count": 203,
+    "pull_through": true
+   },
+   "source": "https://www.ontarioparks.ca/park/mcraepoint ('Campsites (Car Camping) (203)', 'Campsites (RV Pullthrough) (125)'), read 2026-12-14",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30
+   },
+   "source": "on_booking_fees_2026-10-12.json (every McRae Point electrical schedule 'Electrical Service=15/30 Amps') + park page ('Campsites (Electrical) (166)'), read 2026-12-14",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "vault_toilets": true,
+    "dump": true
+   },
+   "source": "https://www.ontarioparks.ca/park/mcraepoint (Comfort Station(s) (5), Showers, Toilets (Vault Privies) (3), Trailer Dump / Fill Stations (1)) + /camping ('fully serviced washroom and shower buildings'), read 2026-12-14",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true
+   },
+   "source": "https://www.ontarioparks.ca/park/mcraepoint (Reserve Online), read 2026-12-14",
+   "method": "manual"
+  }
+ },
+ "note": "Provincial park on a wooded point on Lake Simcoe near Orillia. The North Campground is all electrical, with large pull-through sites for extra-large trailers and motorhomes; the South Campground mixes electrical and non-electrical sites. Both sit in woods behind a treed shoreline; the beach, docks and boat launch are in the day-use area at the point. --Claude",
+ "summary": "Park page (icons, 2026 dates, phone, alert), camping page, maps + park map PDF, fee cache and imagery read. 203 car sites / 166 electrical (15/30 A) / 125 pull-throughs; hookups, facilities, booking confirmed; manual season May 8 - Oct 13 2026 matches; fees C$38.75 confirmed. Lakeview -> not waterfront recommended (continuous treed shore belt, no view shown). Pin fine. Note rewritten.",
+ "flags": [
+  "WATERFRONT DOWNGRADE lakeview -> not waterfront (unsure = down): Lake Simcoe is not a Great Lake. On imagery the North Campground's NW edge rows sit ~40-80 m from the shore behind an unbroken belt of mature trees (the Walker's Edge Trail runs along it), and the South Campground's outer rows (map 141-160) ~65-100 m from the SE and W shores through continuous forest. The only open shore is the day-use beach/lawn and launch at the point. No official photo or page shows a lake view from any site (the camping page never mentions one), so the stored lakeview ('sites overlook water' in the old evidence) cannot be confirmed. GoingToCamp per-site photos (Azure WAF, unread) could re-earn a lakeview for the North rows nearest the NW shore.",
+  "SEASON (manual) 05-08/10-13 matches the 2026 operating dates; no winter camping.",
+  "PIN fine: 44.56945,-79.32721 is on the park road by the registration office, ~180 m SE of the North Campground's centre (~44.5703,-79.3291). PHONE 705-325-7290 confirmed. WEBSITES fine (GTC deep link not re-checked: Azure WAF)."
+ ]
+}

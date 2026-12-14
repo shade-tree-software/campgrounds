@@ -1,0 +1,54 @@
+{
+ "id": 8215,
+ "checked": "2026-12-14",
+ "sources": [
+  "https://www.ontarioparks.ca/park/ferris (facility icons: 'Campsites (Car Camping) (163)', 'Campsites (Electrical) (40)', 'Campsites (Total) (163)', 'Comfort Station(s) (3)', 'Showers', 'Toilets (Vault Privies) (6)', 'Trailer Dump / Fill Stations (1)', 'Boat Launch(es) (1)'; 'Campsites (RV Pullthrough)', 'Laundromat', 'Park Store', 'Campsites (Seasonal Campsite Rental)' Not available; [Day Use][Camping] 'May 8, 2026 to October 18, 2026'; 'Phone: 705-772-9561'; Alerts 1), read 2026-12-14",
+  "https://www.ontarioparks.ca/park/ferris/camping ('Ferris offers car camping on over 150 sites in two campground loops (Valleyview and Bedrock). These sites can accommodate equipment ranging from tents only to large trailers.' 'Valleyview Loop is set atop a forested drumlin, with some campsites providing a view across the Trent River Valley. The Bedrock Loop has some electrical campsites and is just a short walk to the playground and day use picnic areas.'), read 2026-12-14",
+  "https://www.ontarioparks.ca/park/ferris/alerts ('As of Monday October 19, 2026, Ferris is closed for the season. The park is expected to reopen in May 2027.' ... 'If you need to contact Park Staff during the off season, please call 613-475-4324'), read 2026-12-14",
+  "https://www.ontarioparks.ca/park/ferris/maps (Gatehouse 44.2908,-77.7858) + /pdf/maps/ferris/park_map.pdf (Valleyview Campground C: 1-56, Bedrock Campground C: 56-163, electric sites in red, trailer dumping location, River Gorge Trail between Bedrock and the Trent River, 0.6 km scale bar), read 2026-12-14",
+  "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp cache, resourceLocation -2147483615, read 2026-10-12): 123 non-electric C$38.75 (Bedrock, Valleyview; equipment to over 32 ft), 18 electrical C$43.75 + 2 C$47.50 (Valleyview), 20 electrical C$47.50 (Bedrock), all 'Electrical Service=15/30 Amps'; reservations.ontarioparks.ca not requested (Azure WAF per p3-974). Stored fees match.",
+  "Esri World_Imagery export 1000 m half-width at 44.2870,-77.7960; Open-Meteo elevation 44.2840,-77.7942 = 142 m"
+ ],
+ "groups": {
+  "sites": {
+   "values": {
+    "count": 163,
+    "pull_through": false
+   },
+   "source": "https://www.ontarioparks.ca/park/ferris ('Campsites (Car Camping) (163)'; 'Campsites (RV Pullthrough)' Not available), read 2026-12-14",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30
+   },
+   "source": "on_booking_fees_2026-10-12.json (every Ferris electrical schedule 'Electrical Service=15/30 Amps') + park page ('Campsites (Electrical) (40)'), read 2026-12-14",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "vault_toilets": true,
+    "dump": true
+   },
+   "source": "https://www.ontarioparks.ca/park/ferris (Comfort Station(s) (3), Showers, Toilets (Vault Privies) (6), Trailer Dump / Fill Stations (1)), read 2026-12-14",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true
+   },
+   "source": "https://www.ontarioparks.ca/park/ferris (Reserve Online) + /alerts ('Camping Reservations for the 2027 season can be made up to 5 months in advance'), read 2026-12-14",
+   "method": "manual"
+  }
+ },
+ "note": "Provincial park on the Trent River (Trent-Severn Waterway) at Ranney Gorge, beside Campbellford. Two loops on a wooded drumlin above the river gorge: Valleyview (sites 1-56, some looking across the Trent River valley) and Bedrock (56-163, near the playground and day-use area). Sites take tents to large trailers. Ranney Gorge suspension bridge and the Drumlin trails start in the park. --Claude",
+ "summary": "Park page (icons, 2026 dates, phone, alert), camping page, alerts, maps + park map PDF, fee cache and imagery read. 163 car sites / 40 electrical (15/30 A) / no pull-throughs confirmed; hookups 30 A, facilities and booking confirmed; manual season May 8 - Oct 18 2026 matches; fees C$38.75 confirmed. Not waterfront kept. Pin between the two loops (~290 m from Bedrock) - optional move given. Note rewritten.",
+ "flags": [
+  "PIN (optional move, ~290 m): stored 44.28639,-77.79225 sits in forest between the two loops (Valleyview centroid ~44.2886,-77.7911, Bedrock ~44.2838,-77.7941 on imagery, ~550 m apart on one park road - not a split). Suggested target: Bedrock, the larger loop (sites 56-163, 20 of the 40 electrical) at 44.2840,-77.7942, Open-Meteo elevation 142 m (stored 151 m).",
+  "WATERFRONT not waterfront kept: Bedrock's west edge is ~140-170 m from the Trent River through forest with the River Gorge Trail between; Valleyview is on the drumlin top ~600 m from the river ('some campsites providing a view across the Trent River Valley' - a valley view, not shown to be a water view).",
+  "SEASON (manual) 05-08/10-18 matches the 2026 operating dates; alert: closed for the season from Oct 19 2026, reopening May 2027; self-guided winter use only, no winter camping.",
+  "PHONE 705-772-9561 confirmed (park page); off-season staff line 613-475-4324 per the alert. WEBSITES fine (GTC deep link not re-checked: Azure WAF)."
+ ]
+}

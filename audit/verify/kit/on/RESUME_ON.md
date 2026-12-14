@@ -6,7 +6,7 @@ Kit (built 2026-12-13 from kit/or/): on_head.txt (province brief), mkpara_on.py 
 
 Per batch: same recipe as kit/or/RESUME_OR.md with kit/on paths: `SCRATCH=$S audit/verify/kit/on/build_batch.sh p3-NNN` (fix the "(12 entries)" count in $S/p3-NNN_prompt.txt), ONE general-purpose agent: "Read and follow $S/p3-NNN_agent.txt exactly." + extra_rules.txt + batch sentences. Apply: drops -> criteria_drops.py `# Ontario phase 7` block + --apply + mv results to applied/; `python3 -I audit/verify/apply.py --apply <kept>`; post script via kit/post_head.py; append waterfront_leads.md / criteria_followups.md / leads/on_leads.txt; then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/on/commit_batch.sh p3-NNN "<resume line>" "<commit subject>"`.
 
-NEXT: p3-995.
+NEXT: p3-996.
 
 ## (RESUMED 2026-12-14 at p3-987 - AWH: "push and deploy, then continue with phase 7"; price gate now counts unserviced RV sites)
 ## PAUSED 2026-12-13 after p3-986 (AWH: "Stop after the current batch, then save everything so a new session will know where to pick up, then push and deploy")
@@ -41,3 +41,4 @@ Resume at p3-978: `SCRATCH=$S audit/verify/kit/on/build_batch.sh p3-978`, then w
 - p3-992 (2026-12-14): p3-992 (2026-12-14): 11 of 11; drop 12702 Smith's, 15110 Sunset Shores (under 1 in 10 nightly), 12706 St. Clair Shores, 8371 Swan Lake (no presence); Smugglers Cove and South Side Landing to coastal shore, Sid Turcotte riverview; South Side Landing Google ask.
 - p3-993 (2026-12-14): p3-993 (2026-12-14): 11 of 11, no drops; Tiny Village riverfront->not, Upper Canada pond->not; Thessalon and Victoria Park coastal shore confirmed; three pins moved.
 - p3-994 (2026-12-14): p3-994 (2026-12-14): 11 of 11; drop 12716 Whistle Bare (7 of 92 nightly); Craigleith and Darlington to coastal shore, Westview and Wildwood to not waterfront; Westview renamed Westview Trailer Park; three pins moved.
+- p3-995 (2026-12-14): p3-995 (2026-12-14): 11 of 11; drop 8273 Holiday Beach (seasonal only); Long Beach 18-ft class ASK; McRae Point not, Poplar Lodge and Rushing River to lakeview, Long Beach coastal inland; Ferris re-pinned; split candidate Earl Rowe.

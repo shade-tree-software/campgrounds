@@ -2159,3 +2159,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8165 Wheatley (p3-994, ON, creekside kept): creek-mouth channels by Two Creeks 178-208 and Highlands 211-220 are 100-200 m wide (riverfront arguable); the footbridge to the Lake Erie beach would also make it coastal inland.
 - 8241 Aaron (p3-994, ON, not kept): sites 32-38 on a point with Thunder Lake 30-60 m away on both sides, under canopy - lakeview lead.
 - 8242 Blue Lake (p3-994, ON, not kept): first row 62-66, 229, 240 behind the shore road, beach and day-use area - lakeview lead.
+- 8268 Fanshawe (p3-995, ON, not kept): sites 324, 326 and 402 - lakeview lead (shore rows seasonal).
+- 8259 Missinaibi Barclay Bay (p3-995, ON, not kept): sites 7-9 by the launch - lakefront lead.
+- 8243 Rushing River (p3-995, ON, now lakeview): 'Many of the sites are waterfront' - premium point-loop sites 64, 69, 73-77 under pines with granite shore 30-50 m off; a site photo showing an open apron would restore lakefront.
