@@ -19,4 +19,6 @@ operator prose only; Vanderbilt County Park 3963 (MI) turned out to have no view
 
 - cs-03 (2026-12-14): 7 kept coastal shore (Gladstone Bay, Stafford, Caseville, Magnus, Little Girl's Point, L'Anse, Bay Ridge), 2 down to coastal inland (Lexington, St. James), Oak Beach down to not waterfront (M-25 between); pins Little Girl's Point and L'Anse. apply.py now holds --AWH entries.
 
-NEXT: cs-04.
+- cs-04 (2026-12-14): 8 kept coastal shore (Temperance River Lower, Buccaneer, Bay St. Louis Beachfront, Cap Lumiere, Plage Gagnon, Baie des Chaleurs, Murray Beach, Iles Jeannot), Lomond down to coastal inland, Bouctouche Baie down to not waterfront (Route 475 + houses between); pins Temperance River, Baie des Chaleurs.
+
+NEXT: cs-05.

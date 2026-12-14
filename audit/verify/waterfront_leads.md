@@ -2146,3 +2146,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8289 Pittock CA (p3-990, ON, lakeview kept): April 2026 map draws overnight rows Cedar Shore 301-335 (310-318 at the water's edge) and Trailside 401-417 along the reservoir; imagery shows a 20-60 m treed belt - lakefront lead. Stored evidence relied on the seasonal 'Lakeview' section.
 - 8197 Oastler Lake (p3-990, ON, now lakeview): Riverside 309 and 310 under canopy by the river - creekside lead.
 - 12681 Owen Sound KOA (p3-990, ON, not kept): sites 020 and 021 by the creek - two only.
+- 13012 Lomond (coastal re-check cs-04, NL, now coastal inland): drive-up loops 170-270 m from Bonne Bay in continuous forest; a Parks Canada photo of the water from the east loop (sites 22-27) would restore coastal shore.
