@@ -9,7 +9,7 @@ AWH 2026-12-14 (Sleepy Hollow 12701): the private price gate tests the cheapest 
 - Text triage of the 148 (`triage_148.json`): 135 no, 11 web_check, 2 restore_candidate.
 - Live re-read of the 13 (`web_check_13.json`): restored 3419 Hickory Oaks (WI, $40
   no-hookup, Class C allowed) and 5805 Steel Wheel (SD, $50 dry RV sites 39/40);
-  5 to AWH as calls (asks.md); 6 stay dropped.
+  5 offered to AWH as calls - AWH: too borderline, stay dropped; 6 stay dropped.
 - 10529 Wildwood RV Park (WA) stays dropped: its stored website and fee note belonged to
   Wildwood RV Park & Campground, Taylors Falls MN; the WA park has only an unclaimed
   RoverPass listing.
