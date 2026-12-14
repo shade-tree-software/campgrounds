@@ -4,10 +4,12 @@ description: Where things stood at the end of the 2026-12-09 session - what's pa
 metadata:
   type: project
 ---
-State at end of 2026-12-09 (everything committed, pushed and deployed, PA healthy; the three plans in sync with PA as of the 2026-12-08 Mill Creek swap — AWH edits plans on PA, so `./plan-pa.sh pull` before touching one here).
+State updated 2026-12-14 (pushed + deployed 4684bdac). Earlier state at end of 2026-12-09 (everything committed, pushed and deployed, PA healthy; the three plans in sync with PA as of the 2026-12-08 Mill Creek swap — AWH edits plans on PA, so `./plan-pa.sh pull` before touching one here).
 
 **Paused / dated**
-- **Phase 7: Ontario PAUSED 2026-12-13 after p3-986** (AWH: stop, save, push, deploy). Resume at p3-987 from the top section of audit/verify/kit/on/RESUME_ON.md; ~162 ON left, then QC. Oregon finished 2026-12-12 (RESUME_OR.md). Phase 7 stays one thread; extra threads are fine for side questions. Open ON asks: none (all resolved 2026-12-14). Open OR call: Yellowjacket 10818, Emigrant Creek RD (541) 573-4300 (asks.md).
+- **Phase 7: Ontario PAUSED 2026-12-14 after p3-995** (AWH: pause to finish the coastal re-check, then push + deploy - done, 4684bdac). Resume at p3-996 from audit/verify/kit/on/RESUME_ON.md (~108 ON left, then ON leads incl. Kittawa RV Resort on_leads.txt 2, then QC). One agent at a time. Coastal shore re-check COMPLETE 2026-12-14 ([[project_coastal_recheck]]).
+- **Follow-ups logged 2026-12-14 (criteria_followups.md):** inclusion checks 12939 Mountain Vista Seaside NS (may be cottages only), 10556 Summertide WA (RV sites still sold?), 13361 Sheridan Bay NY (seasonal-only?), 12921 Harbour Light NS (seasonal); status 13061 Shoal Point + 13031 Celtic Rendezvous NL (dead websites); split candidates 8180 MacGregor Point, 8172 Long Point Cottonwood, 8193 Earl Rowe; 8180 MacGregor Point season (winter is seasonal-only); 12937 Meat Cove booking (now FCFS by phone).
+- **2026-12-14:** two family entries added on PA (ids 15951-15952, in the gitignored family file); local family file copied from PA. Next free id 15953.
 - **2027-01-01:** also re-read 13191 Delintment Lake (Second Flat Fire, FSR 41 order to 2026-12-31).
 - **2027-01-01:** also re-read 10813 Mud Lake (Forest Order 06-16-01-26-03, Jul 21-Dec 31 2026, "The entire Mud Lake Campground"; with Anthony Lake 10666).
 - **Spring 2027:** re-read 10935 Wildcat (Ochoco; "Closed due to fire impacts" since ~2026-07, no date; drop at ~18 months, ~2028-01) and 10883 Willow Creek (Fremont-Winema) banner.
