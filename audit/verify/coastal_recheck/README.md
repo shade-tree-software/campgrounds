@@ -15,4 +15,6 @@ operator prose only; Vanderbilt County Park 3963 (MI) turned out to have no view
 
 - cs-01 (2026-12-14): 5 kept coastal shore (Garnet Rock, Port Browning, Thunderbird, Crystal Cove Moro, El Capitan), 2 up to bayfront (Meaher, Beachcomber - re-pinned 254 m to the spit), 3 down to coastal inland (Okeover Arm, Oceanside RV, Haydn Turner).
 
-NEXT: cs-02.
+- cs-02 (2026-12-14): 6 kept coastal shore (San Clemente, Port San Luis, Harbor RV Fort Bragg, Woodland Park, Baraga, Lakeport North), 3 down to coastal inland (Gaviota, Reach Knolls, Cheboygan); Lamoine 4173 HELD for AWH (firsthand bayview; asks.md); pins Cheboygan ~2 km, Lakeport North ~450 m.
+
+NEXT: cs-03.
