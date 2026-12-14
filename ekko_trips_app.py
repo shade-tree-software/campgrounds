@@ -5287,6 +5287,9 @@ def _plan_map_overlay(slug):
                       "date": s.get("date"), "location": pt[0],
                       "via": s.get("via_points") or [],
                       "problem": any(f["level"] == "problem" for f in s["findings"]),
+                      # The plan page rings a stop with only warnings in gold;
+                      # the map must ring the same stops (AWH 2026-12-14).
+                      "warn": any(f["level"] == "warn" for f in s["findings"]),
                       "reserved": bool(s.get("reserved") and s.get("bookable"))})
     # Planned stops and outing loops (AWH 2026-12-08), drawn as on the plan page.
     def star(p, when, card):

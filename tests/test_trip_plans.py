@@ -15,6 +15,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -326,6 +327,18 @@ class TestAccess(unittest.TestCase):
                 r = _client(user).get("/campgrounds/map?plan=test-plan")
                 self.assertEqual(r.status_code, 200)
                 self.assertNotIn(b"const PLAN =", r.data)
+
+    def test_map_rings_the_same_stops_as_the_plan_page(self):
+        # AWH 2026-12-14: the plan page rings a warn-only stop in gold and the
+        # map didn't, because the overlay carried only `problem`.
+        stops = [{"day": i + 1, "location": f"3{i}.0,-8{i}.0", "findings": [{"level": lv} for lv in lvs]}
+                 for i, lvs in enumerate([["warn"], ["problem", "warn"], [], ["info"]])]
+        with mock.patch.object(A.trip_plans, "load_plan", return_value={"stops": []}), \
+             mock.patch.object(A.trip_plans, "check_plan", return_value={"stops": stops, "end_planned": [], "end_via_points": []}):
+            got = [(s["problem"], s["warn"]) for s in A._plan_map_overlay("x")["stops"]]
+        self.assertEqual(got, [(False, True), (True, True), (False, False), (False, False)])
+        page = open(os.path.join(os.path.dirname(A.__file__), "templates", "campground_map.html")).read()
+        self.assertIn("const ring = !s.problem && s.warn ? '#c9a84c' : '#fff';", page)
 
     def test_not_on_the_campgrounds_only_allowlist(self):
         self.assertFalse({"plans_list", "plan_detail"} & A.CAMPGROUNDS_ONLY_ENDPOINTS)
