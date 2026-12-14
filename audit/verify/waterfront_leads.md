@@ -2153,3 +2153,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8181 Sauble Falls (p3-991, ON, now not waterfront): West 3-27 above the river behind a fence - riverview lead.
 - 13074 Dildo Run (coastal re-check cs-05, NL, now coastal inland): ParksNL photo of one car-camping site on the water + 2023 review naming site 4 - a third confirmed RV site restores coastal shore.
 - 12921 Harbour Light (coastal re-check cs-05, NS, now coastal inland): operator 'Site overlooking the Water' photo, probably near the tent sites - same.
+- 8299 Saugeen Bluffs (p3-992, ON, not kept): river sites 001-012, 016-022, 034, 080, 081 tagged 'Near River' behind solid canopy - riverview lead.
+- 12698 Serpent River (p3-992, ON, not kept): rail line between loops and river; riverside 15 A sites K3A and W1 - two only.

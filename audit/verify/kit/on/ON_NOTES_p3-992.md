@@ -1,0 +1,14 @@
+# ON_NOTES p3-992 (2026-12-14)
+- 8299 Saugeen Bluffs: SVCA 2026 fee schedule PDF (govstack co0fzppz) HST-incl; reserve page table still 2025; Campspot cache per-site types (T/S/TT/TE); map PDF not to scale.
+- Helpers in w/: satu.py (Esri export URL EPSG:3857, no UA), cross.py (crosshair + 100 m bar + marks), gm2.py (gm.py minus UA + SNIP), pwtext.py (headless render, all frames' text, default UA), h2t.py.
+- OPCA (campinginontario.ca) listing parse: strip svg/script, then '<h3>N x</h3> ... <p>Label</p>' = count then label. Slugs that worked: serenity-hills-rv-park, smiths-trailer-park-camp -> 301 smiths-trailer-park-camp-midland-limited, smugglers-cove-rv-resort, sunset-shores-resort. 404: south-side-landing-marina-rv-park, st-clair-shores-campground, swan-lake-campgrounds.
+- smithscamp.ca: Cloudflare challenge to curl; Wayback 2026-04-10 home; CAMPSITEMAP -> shopmidland.com PDF (2023 map; overnight F10-F22). OPCA 135 FS / 12 overnight -> 8.2% DROP CANDIDATE.
+- Sunset Shores: GoDaddy site (policies/trailer pages JS-only); RMS engine bookings13.rmscloud.com shows a reCAPTCHA checkbox -> rates unread. OPCA 108 FS / 10 overnight -> 8.5% DROP CANDIDATE. Water is the Batchawana River, not Lake Superior.
+- Sturgeon Bay 8198: stored pin is at the cottages EAST of Hwy 529; /maps Gatehouse 45.62355,-80.41577 sits mid-loops. Map PDF /pdf/maps/sturgeonbay/SturgeonBay_CampgroundMap.pdf (60 m bar).
+- Sid Turcotte: 2027 fees on /accommodations/rv-tent-sites/; 2026 map PNG wp-content/uploads/2026/10/map-colour-fixed-1-scaled.png (fetch with -e referer). Park road between Waterview row W78-W86 and the shore.
+- Smugglers Cove: map V9 (2025) - waterfront row inland of the park road; reservations = request form (phone).
+- South Side Landing: Facebook meta '17 transient rv sites'; southsidelanding.com = Sun Communities MD; Google phone 519-676-2136.
+- St. Clair Shores: camp.zone page unclaimed directory; no Google business listing.
+- Swan Lake: site 404 (Weebly) since Oct; no Wayback, no Google listing.
+- Saugeen Bluffs: 2026 SVCA fee schedule PDF (Schedule B incl. HST): serviced 63 / prime 68 / non-serviced 53 / off-season 50.
+- Bing search = junk again. No permission refusals this batch. apply.py dry run: 11 ready, 8 note rewrites, 0 '!!'.

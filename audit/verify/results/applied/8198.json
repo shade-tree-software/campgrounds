@@ -1,0 +1,48 @@
+{
+ "id": 8198,
+ "checked": "2026-12-14",
+ "sources": [
+  "https://www.ontarioparks.ca/park/sturgeonbay (facility icons: 'Campsites (Car Camping) (81)', 'Campsites (Electrical) (34)', 'Campsites (RV Pullthrough) (4)', 'Showers', 'Laundromat (1)', 'Park Store (1)', 'Toilets (Vault Privies) (2)', 'Trailer Dump / Fill Stations (1)', 'Boat Launch(es) (2)', 'Docks (6)', 'Rentals - Canoe'; Opening and Closing [Day Use] [Camping] [Roofed Accommodation] 'May 15, 2026 to October 13, 2026'; Phone (705) 366-2521; Alerts 0), read 2026-12-14",
+  "https://www.ontarioparks.ca/park/sturgeonbay/camping ('Sturgeon Bay offers car camping on 81 campsites. Many campsites offer electrical hook-up. ... Laundry facilities and showers are available on the cabin side of the park'; four cottages 'Located on the shore of Georgian Bay, these cottages are on the opposite side of Highway 529 from the main campground'), read 2026-12-14",
+  "https://www.ontarioparks.ca/park/sturgeonbay/maps ('Gatehouse Latitude: 45.62355 Longitude: -80.41577') + https://www.ontarioparks.ca/pdf/maps/sturgeonbay/SturgeonBay_CampgroundMap.pdf (2022 campground map with 60 m scale bar: loops 1-58 and 101-115/200-208 between the docks on the bay's inner arm and the sand swim beach / day-use area on 'Sturgeon Bay (Georgian Bay)'; Highway 529 on the east; cottages 1-4 east of the highway), read 2026-12-14",
+  "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp cache, resourceLocation -2147483535, read 2026-10-12: 39 non-electric sites C$38.75 (equipment to 32 ft), site 6 non-electric C$42.00 (18 ft only), 28 electrical C$43.75, 5 electrical C$47.50, site 201 electrical C$52.50; every electrical schedule 'Electrical Service=15/30 Amps' and rigs over 32 ft) - reservations.ontarioparks.ca itself not requested (Azure WAF captcha per p3-974)",
+  "https://www.ontarioparks.ca/fees/camping/2026 levels (B 43.75/38.75; per p3-989 notes) - stored fees match",
+  "Esri World_Imagery exports (plain curl): 300 m and 220 m half-width around 45.6250,-80.4160 / 45.6230,-80.4165, and 2.5 km around 45.6200,-80.4300"
+ ],
+ "groups": {
+  "sites": {
+   "values": {
+    "count": 81,
+    "pull_through": true
+   },
+   "source": "https://www.ontarioparks.ca/park/sturgeonbay ('Campsites (Car Camping) (81)', 'Campsites (RV Pullthrough) (4)') + /camping ('car camping on 81 campsites'), read 2026-12-14",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30
+   },
+   "source": "on_booking_fees_2026-10-12.json (every electrical schedule 'Electrical Service=15/30 Amps') + park page ('Campsites (Electrical) (34)'), read 2026-12-14",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "dump": true,
+    "showers": true,
+    "laundry": true,
+    "camp_store": true,
+    "vault_toilets": true
+   },
+   "source": "https://www.ontarioparks.ca/park/sturgeonbay (Trailer Dump / Fill Stations (1), Showers, Laundromat (1), Park Store (1), Toilets (Vault Privies) (2)), read 2026-12-14",
+   "method": "manual"
+  }
+ },
+ "note": "Small provincial park at the head of Sturgeon Bay, an inlet of Georgian Bay near Pointe au Baril, off Highway 69 by Highway 529. The loops run under pines between docks on the bay's inner arm and a sand swim beach, and a few sites by the beach look out over the bay; showers and laundry are on the cottage side of Highway 529. Canoe rentals, docks and a boat launch. --Claude",
+ "summary": "Park page (icons, dates, phone), camping page, maps page + campground map PDF, GoingToCamp fee cache and imagery read. 81 sites / 34 electrical (15/30 A) / 4 pull-throughs confirmed, hookups 30 A and facilities (dump, showers, laundry, store, vault toilets) added; fees 38.75 (+ electrical 43.75-52.50) and season May 15-Oct 13 2026 confirmed unchanged. Coastal shore kept (bay in sight over the beach from the RV pads beside it). Pin sits across Highway 529 at the cottages - move proposed. Note cleaned.",
+ "flags": [
+  "PIN MOVE (~240 m, across Highway 529): stored 45.62510,-80.41380 is on the EAST side of Highway 529 at the roofed-accommodation (cottage) side, not in the campground. Put it on the campground loops at ~45.6234,-80.4157 (Open-Meteo 186 m; stored 190), beside the park's /maps 'Gatehouse' point 45.62355,-80.41577, which on imagery sits in the middle of the loops between the docks and the swim beach (placed by matching the 2022 campground map's docks and beach to imagery; +/-80 m under canopy).",
+  "WATERFRONT kept coastal shore (evidence for the record): Sturgeon Bay is an arm of Georgian Bay (map label 'Sturgeon Bay (Georgian Bay)'); the campground is under continuous pine canopy except at the swim beach, where on imagery two RV pads sit ~45-55 m east of the waterline with only the open sand beach between - the bay is in sight from them (open sightline) -> coastal shore. Not lakefront: the beach is the designated swim beach (day use) and no pad has an open apron of its own; the north-arm rows (sites 4-9, ~25-35 m from the inlet on the map) are under canopy and site 6 (the premium C$42 non-electric site) is limited to 18-ft rigs.",
+  "FEES confirmed: 39 non-electric C$38.75 (rigs to 32 ft), 28 electrical C$43.75, 5 at C$47.50, one C$52.50; site 6 C$42.00 is 18 ft only. Electrical schedules admit rigs over 32 ft. 74 sites in the booking cache vs 81 on the park page (difference probably the provincial seasonal program, not shown as an icon).",
+  "PHONE (705) 366-2521 confirmed. WEBSITES: ontarioparks.ca page live; GoingToCamp deep link resourceLocationId -2147483535 matches the cache (walled, kept). OWNERSHIP provincial confirmed. No winter camping; no alerts."
+ ]
+}
