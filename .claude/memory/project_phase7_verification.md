@@ -169,3 +169,5 @@ Folders under `audit/` that this note cites were removed from the working tree o
 **ONTARIO PAUSED 2026-12-13 after p3-977 (AWH: "pause after the current batch").** p3-974..977 applied and committed (local only, not pushed; 7 drops: 12638 8366 8340 12663 8321 8332 12711). Do not build p3-978 until AWH resumes; recipe in kit/on/RESUME_ON.md "PAUSED" section. ~261 ON entries left.
 
 **ONTARIO RESUMED 2026-12-13 (AWH: "Push and deploy, then continue").** p3-974..977 pushed + deployed (91ec8371). Continuing at p3-978.
+
+**ONTARIO PAUSED 2026-12-13 after p3-986 (AWH: "Stop after the current batch, then save everything so a new session will know where to pick up, then push and deploy").** p3-974..986 applied, committed, pushed and deployed. 143 ON verified, 20 dropped in all (Stanley Park on AWH's ruling); ~162 ON left. Do NOT build p3-987 until AWH resumes. Resume recipe, Ontario rulings, open ON asks, January re-checks and split candidates: the "PAUSED ... after p3-986" section at the top of audit/verify/kit/on/RESUME_ON.md. After Ontario: leads/on_leads.txt (Hoople Island), then QC, AL, NB, MS, NS, PE, LA, NL, MB, ID, NV, WA, BC.
