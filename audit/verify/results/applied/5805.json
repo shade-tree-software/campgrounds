@@ -1,6 +1,6 @@
 {
  "id": 5805,
- "checked": "2026-11-21",
+ "checked": "2026-12-14",
  "sources": [
   "https://steelwheelcampground.com/ (read 2026-11-21): 'Open Year Round'; '12-acre retreat nestled just six miles south of historic Deadwood, SD, along US-385'; 'hot showers, clean restrooms, laundry facilities, and a dump station'; 'All RV camping spots offer 30/50 amp hookups'; 'Steel Wheel offers reliable WiFi'; 'Onsite Gas Station'; 'Easy Access to Trails ... ATV and OTV trails'",
   "https://steelwheelcampground.com/book-now/rv-and-campgrounds/ (read 2026-11-21): 'Standard Rate $50-70 night'; 'All bookings are subject to a one-night non refundable deposit'; 'No Generators Allowed'; 'Site Rates per night do not include tax'; 'Rally rates are in effect August 6th - August 17th. Reservations for the Sturgis Motorcycle Rally will be accepted starting on January 16th'; FAQ 'full hookup RV sites (30/50 amp), electric-only RV sites, camping cabins, and park model cabins'; 'UTV and Roxor rentals are available on-site through Mad Peak Rentals. Trail passes can be purchased at the Trading Post'",
@@ -8,36 +8,76 @@
   "Recreogo booking engine (recreogo.com/consumer/steelwheel-campground, linked from the operator's Book Now; listings API read in the headless browser 2026-11-21): 34 RV listings - sites 6-12, 15-16, 18-19, 21-23, 25-26, 28-33 'RV Full Hookup' (35-60 ft back-in, 30/50 amp, water, sewer) and 14, 17, 20, 24, 27, 34 'RV Pull-Thru Full' (60-70 ft) at $70 a night; 35-38 'RV Electric Only 50 AMP ONLY (50')' $60; 39-40 'SW Dry R.V. (45')' $50; Sturgis Rally rate $140-150; no seasonal rate tables; 'Two-night minimum stay during holidays and event weeks'; 'Military Discount: Use code Military10 to receive 10% off your rental'; tax 4.2% + 1.5%; policies: 'Steel Wheel includes access to 92 recreational acres located on the west side of the campground, featuring a private lake with a beach'; 'Shower house and laundry facilities are open 24 hours'",
   "audit/price_research/gateways.py 44.29933,-103.67822: 'none within 40 km; nearest: Mount Rushmore 50 km; Wind Cave NP 84 km'",
   "Esri World_Imagery 44.2995,-103.6805 hw 350 m, 2026-11-21: RV rows on the west side of US-385 beside the trading post; no water near the sites",
-  "Google Maps place panel via headless browser 2026-11-21: 'Steel Wheel Campground & Trading Post' 4.5 stars (360 reviews), 21399 US-385, Deadwood, +1 605-578-9767"
+  "Google Maps place panel via headless browser 2026-11-21: 'Steel Wheel Campground & Trading Post' 4.5 stars (360 reviews), 21399 US-385, Deadwood, +1 605-578-9767",
+  "Recreogo rate records read 2026-12-14 (listings 14249 / 14258, '1 Night Campsite Rental' 50.0 for 2027-06-08): 'Campsite 39 - SW Dry R.V. (45')' and 'Campsite 40 - SW Dry R.V. (45')', 'There are no services at this site. Large 10' x 50' level gravel pad'; two-night minimum only during holidays and event weeks. AWH ruling 2026-12-14: an unserviced site counts for the price gate - the $50 dry RV night is at the gate, so the p3-569 drop is reversed. Google 4.5 on 317 (allcampsandparks, phone matches)."
  ],
  "groups": {
   "hookups": {
-   "values": {"electric": 50, "water": true, "sewer": true},
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
    "source": "Recreogo listings ('full hookups (water, sewer, 30/50 AMP electric)') + steelwheelcampground.com",
    "method": "manual"
   },
   "sites": {
-   "values": {"count": 34, "pull_through": true, "max_rig_ft": 70},
+   "values": {
+    "count": 34,
+    "pull_through": true,
+    "max_rig_ft": 70
+   },
    "source": "Recreogo listings (34 RV sites, six pull-throughs up to 70 ft)",
    "method": "manual"
   },
   "facilities": {
-   "values": {"showers": true, "laundry": true, "camp_store": true, "dump": true, "wifi": true},
+   "values": {
+    "showers": true,
+    "laundry": true,
+    "camp_store": true,
+    "dump": true,
+    "wifi": true
+   },
    "source": "https://steelwheelcampground.com/ + /amenities/",
    "method": "manual"
   },
   "season": {
-   "values": {"year_round": true},
+   "values": {
+    "year_round": true
+   },
    "source": "https://steelwheelcampground.com/ ('Open Year Round')",
    "method": "manual"
   },
   "booking": {
-   "values": {"reservable": true, "platform": "operator", "url": "https://recreogo.com/consumer/steelwheel-campground/steelwheel-campground?type=Campsites", "note": "Two-night minimum on holidays and event weeks. Sturgis Rally bookings open January 16, are paid in full and are non-refundable."},
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://recreogo.com/consumer/steelwheel-campground/steelwheel-campground?type=Campsites",
+    "note": "Two-night minimum on holidays and event weeks. Sturgis Rally bookings open January 16, are paid in full and are non-refundable."
+   },
    "source": "https://steelwheelcampground.com/book-now/rv-and-campgrounds/ + Recreogo listings",
    "method": "manual"
   },
   "fees": {
-   "values": {"nightly_low": 50, "nightly_high": 70, "currency": "USD", "checked": "2026", "seasonal": [{"name": "Sturgis Rally", "opens": "08-06", "closes": "08-17", "nightly_low": 140, "nightly_high": 150}], "tax": {"percent": 5.7}, "note": "Dry sites $50, 50-amp electric-only $60, full hookup and pull-through $70, the same all year outside the Rally."},
+   "values": {
+    "nightly_low": 50,
+    "nightly_high": 70,
+    "currency": "USD",
+    "checked": "2026",
+    "seasonal": [
+     {
+      "name": "Sturgis Rally",
+      "opens": "08-06",
+      "closes": "08-17",
+      "nightly_low": 140,
+      "nightly_high": 150
+     }
+    ],
+    "tax": {
+     "percent": 5.7
+    },
+    "note": "Dry sites $50, 50-amp electric-only $60, full hookup and pull-through $70, the same all year outside the Rally."
+   },
    "source": "Recreogo listings API (rates read 2026-11-21) + https://steelwheelcampground.com/book-now/rv-and-campgrounds/",
    "method": "manual"
   }
