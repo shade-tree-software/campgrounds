@@ -17,4 +17,6 @@ operator prose only; Vanderbilt County Park 3963 (MI) turned out to have no view
 
 - cs-02 (2026-12-14): 6 kept coastal shore (San Clemente, Port San Luis, Harbor RV Fort Bragg, Woodland Park, Baraga, Lakeport North), 3 down to coastal inland (Gaviota, Reach Knolls, Cheboygan); Lamoine 4173 to coastal inland on AWH's ruling; pins Cheboygan ~2 km, Lakeport North ~450 m.
 
-NEXT: cs-03.
+- cs-03 (2026-12-14): 7 kept coastal shore (Gladstone Bay, Stafford, Caseville, Magnus, Little Girl's Point, L'Anse, Bay Ridge), 2 down to coastal inland (Lexington, St. James), Oak Beach down to not waterfront (M-25 between); pins Little Girl's Point and L'Anse. apply.py now holds --AWH entries.
+
+NEXT: cs-04.

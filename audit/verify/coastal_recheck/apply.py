@@ -26,6 +26,10 @@ for i in ids:
     e = by[i]
     assert r["proposed"] in VALUES, (i, r["proposed"])
     old = e.get("waterfront")
+    # An owner-audited value (--AWH) changes only on AWH's word (Lamoine 4173).
+    if ("--AWH" in (e.get("note") or "") + (e.get("waterfront_evidence") or "")
+            and r["proposed"] != old and "AWH 2026" not in r["evidence"]):
+        print(f"  HOLD {i} {e['name']}: --AWH entry, ask AWH first"); continue
     print(f"  {i} {e['state']} {e['name']}: {old} -> {r['proposed']} ({r['basis']}, {r['confidence']})")
     if r.get("note_line"):
         print(f"      NOTE LINE (hand edit): {r['note_line']}")

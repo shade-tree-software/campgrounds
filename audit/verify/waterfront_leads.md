@@ -2140,3 +2140,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8255 MacLeod (p3-989, ON, not kept): camping page 'many sites are located on a peninsula jutting out into the lake and they have their own shoreline' (map sites 42-62, 90-107; clearings ~10-30 m from the water at 49.6868,-86.8908) - lakefront lead, held because 52 of 120 sites are seasonal and which shore sites sell nightly is unknown.
 - 8334 Lobies (p3-989, ON, not kept): sites 1-15 ~10-15 m from the Saugeen (~55 m wide) behind a continuous bank tree line - riverview lead.
 - 12670 Lower Beverley Lake (p3-989, ON, not kept): nightly 15 A sites on the Bell Dr B row (02B-06B, 08B-11B, 16B) drawn along the shore on the schematic map, under canopy on imagery - lakeview lead.
+- 3950 Lexington Park (coastal re-check cs-03, MI, now coastal inland): campers report a lake view from site 40 - a site photo showing the lake would restore coastal shore.
+- 4018 St. James Township (coastal re-check cs-03, MI, now coastal inland): bluff-edge view proven only for RV sites 5 and 6 (up to 20 ft) - a photo of the lake from electric sites 13-18 would restore coastal shore.
