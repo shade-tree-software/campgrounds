@@ -2142,3 +2142,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12670 Lower Beverley Lake (p3-989, ON, not kept): nightly 15 A sites on the Bell Dr B row (02B-06B, 08B-11B, 16B) drawn along the shore on the schematic map, under canopy on imagery - lakeview lead.
 - 3950 Lexington Park (coastal re-check cs-03, MI, now coastal inland): campers report a lake view from site 40 - a site photo showing the lake would restore coastal shore.
 - 4018 St. James Township (coastal re-check cs-03, MI, now coastal inland): bluff-edge view proven only for RV sites 5 and 6 (up to 20 ft) - a photo of the lake from electric sites 13-18 would restore coastal shore.
+- 12675 NET Camping Resort (p3-990, ON, not kept): island W&E sites I-1 to I-11 (~43.0866,-79.3848) face a 30-acre pond 60-85 m east across open grass - lakeview/pond lead.
+- 8289 Pittock CA (p3-990, ON, lakeview kept): April 2026 map draws overnight rows Cedar Shore 301-335 (310-318 at the water's edge) and Trailside 401-417 along the reservoir; imagery shows a 20-60 m treed belt - lakefront lead. Stored evidence relied on the seasonal 'Lakeview' section.
+- 8197 Oastler Lake (p3-990, ON, now lakeview): Riverside 309 and 310 under canopy by the river - creekside lead.
+- 12681 Owen Sound KOA (p3-990, ON, not kept): sites 020 and 021 by the creek - two only.

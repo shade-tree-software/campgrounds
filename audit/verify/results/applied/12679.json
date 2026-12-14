@@ -1,0 +1,97 @@
+{
+ "id": 12679,
+ "checked": "2026-12-14",
+ "sources": [
+  "https://resortoasis.ca/en/our-accomodations/ (live): 'RV Sites (Serviced sites) from May 10th and closing date October 14th'; '(Minimum 2 night booking on weekends and minimum 3 night booking of long weekends)'; '30 AMP (3 SERVICES) Daily - $74 Weekly - $412 Monthly - $1260'; '50 AMP (3 SERVICES) Daily - $79 Weekly - $438 Monthly - $1400'; '*Prices include HST*'; 'Number of people permitted per lot; 2 adults and 4 children less than 16 years of age. *10$ extra per night, per person.'; '*Site services include; water, electricity (30 amps) and sewer.'",
+  "https://resortoasis.ca/en/ (home: 'full hook-up campground', 'Big Rig Friendly - Our spacious back-in sites', heated salt-water pool, canteen and bar, on-site laundry, petting zoo, jump pillow; 2052 Calypso St, Limoges; (613) 443-2023; Book Now -> secure.reservationcamping.ca); https://resortoasis.ca/en/pricing/ (mini-golf prices only)",
+  "https://secure.reservationcamping.ca/cgi-bin/reservation.cgi (Reservationcamping.ca engine, camping_id a79039bf9ea4d422fdf18adae7; plain POST search, Motorhome 23 ft, all services): 2027-06-08 1 night -> '101 available campsites found', 94 x '3 services /30 amp.' at '65.49$/night', 7 x '3 services /50 amp.' at '69.91$/night', lots 50-60 ft long; 2027-07-16 2 nights -> '87 available campsites found', same prices; read 2026-12-14",
+  "https://secure.reservationcamping.ca/plans/oasis.jpg (campsite map: lots 3-153 in 30 A (yellow) / 50 A (orange), tents T4 and 23-33 outlined, cabins C1-C7, washrooms/shower, laundry, 'Sewage pump', creek at the NE corner)",
+  "Google Maps panel (headless, 2026-12-14): 'Oasis RV Resort' 4.7, Campground, 'Temporarily closed' (off-season), 2052 Calypso St, Limoges; +1 613-443-2023; resortoasis.ca; point 45.32146,-75.23226 (count hidden)",
+  "RV Life Algolia (2026-12-14): 'Oasis RV Resort', Limoges - star_rating 4, cg_rating_count 12, cg_site_count 150, price_level 3, avg_rate 53",
+  "python3 audit/price_research/gateways.py 45.32358,-75.23347 -> Ottawa (metro, 38 km)",
+  "https://campinginontario.ca/campgrounds/oasis-rv-resort/ -> 404",
+  "Esri World_Imagery export 2026-12-14 at 45.3228,-75.2330 (300 m half-width): gravel back-in pad rows in a cleared block, mostly empty, no water beside them"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 65.49,
+    "nightly_high": 69.91,
+    "currency": "CAD",
+    "checked": "2027",
+    "extra_person": {
+     "included": 2,
+     "included_children": 4,
+     "amount": 10,
+     "per": "night"
+    },
+    "note": "Full-hookup 30 A C$65.49 and 50 A C$69.91 a night before HST (posted as C$74 / C$79 with HST), the same in June and July 2027; weekly C$412 / C$438 and monthly C$1,260 / C$1,400 with HST. Rates cover 2 adults and 4 children under 16; extra people C$10 a night each."
+   },
+   "source": "https://secure.reservationcamping.ca/cgi-bin/reservation.cgi (search 2027-06-08 and 2027-07-16: '65.49$/night' 30 A, '69.91$/night' 50 A) + https://resortoasis.ca/en/our-accomodations/ ('Daily - $74' / '$79', '*Prices include HST*', '2 adults and 4 children less than 16 years of age', '10$ extra per night, per person'), read 2026-12-14",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://resortoasis.ca/en/our-accomodations/ ('30 AMP (3 SERVICES)', '50 AMP (3 SERVICES)', 'Site services include; water, electricity (30 amps) and sewer') + engine site list ('3 services /50 amp.'), read 2026-12-14",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 151,
+    "pull_through": false
+   },
+   "source": "https://secure.reservationcamping.ca/plans/oasis.jpg (RV lots numbered 3-153, plus tent site T4 and cabins C1-C7) + https://resortoasis.ca/en/ ('Our spacious back-in sites'), read 2026-12-14",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "laundry": true,
+    "showers": true
+   },
+   "source": "https://secure.reservationcamping.ca/plans/oasis.jpg (legend 'WASHROOMS SHOWER', 'LAUNDRY / BUANDERIE') + https://resortoasis.ca/en/ ('on-site laundry'), read 2026-12-14",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-10",
+    "closes": "10-14",
+    "note": null
+   },
+   "source": "https://resortoasis.ca/en/our-accomodations/ ('RV Sites (Serviced sites) from May 10th and closing date October 14th'; no year given), read 2026-12-14",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://secure.reservationcamping.ca/cgi-bin/reservation.cgi?camping_id=a79039bf9ea4d422fdf18adae7&lang=2",
+    "min_stay": [
+     {
+      "nights": 2,
+      "applies": "weekend"
+     },
+     {
+      "nights": 3,
+      "applies": "holiday"
+     }
+    ]
+   },
+   "source": "https://resortoasis.ca/en/our-accomodations/ ('BOOK ONLINE!'; 'Minimum 2 night booking on weekends and minimum 3 night booking of long weekends') + Reservationcamping.ca engine answering 2027 searches, read 2026-12-14",
+   "method": "manual"
+  }
+ },
+ "note": "Modern full-hookup RV park on 50 acres beside the Calypso waterpark at Limoges, about 25 minutes east of Ottawa off Highway 417. Spacious gravel back-in lots, plus rustic and glamping cabins; mini golf, heated salt-water pool, petting zoo, jump pillow, canteen and bar with live music on weekends, dog park. --Claude",
+ "summary": "Operator home, accommodations and pricing pages, Reservationcamping.ca engine (June + July 2027 searches) and site map, Google, RV Life, gateways.py and imagery read. Price passes narrowly (C$65.49 before HST for 30 A full hookup; posted C$74 with HST) and Ottawa is a 38-km gateway anyway. Fees added; hookups electric 50 added; sites 151 back-in; facilities showers; season May 10 - Oct 14; booking online with weekend/holiday minimums. 101 of ~151 lots free on a June 2027 Tuesday - a transient park. Not waterfront, pin and phone fine. Note rewritten.",
+ "flags": [
+  "PRICE GATE passes (narrowly): cheapest RV night C$65.49 before HST (30 A full hookup, posted 'Daily - $74' including HST), the same on a June Tuesday and a July weekend 2027; 50 A C$69.91 (C$79 with HST). No unserviced RV lots. Ottawa (metro) is also 38 km - gateway rule passes regardless. Google 4.7 (count hidden; a review on the operator page complains of a rise in the tent/unserviced rate from C$35.40 to C$58); RV Life 4.0 / 12 reviews, $$$.",
+  "LONG-STAY passes: the engine showed 101 free lots of the ~151 on 2027-06-08 and 87 on a mid-July weekend; weekly/monthly rates are also posted but nothing discourages nightly guests; imagery shows the pad rows mostly empty (no decked seasonal trailers).",
+  "SEASON YEAR: the operator page gives 'from May 10th and closing date October 14th' without a year; the engine already sells 2027. Stored derived 05-15/10-15 -> 05-10/10-14.",
+  "PIN fine: stored 45.32358,-75.23347 sits in the pad rows (Google's point 45.32146,-75.23226 is the entrance on Calypso St, ~250 m S). PHONE (613) 443-2023 and WEBSITE https://resortoasis.ca/en/ confirmed. Waterfront 'not waterfront' kept (only a small creek at the playground corner).",
+  "LEAD (not vetted): Kittawa RV Resort (Kittawa Camping), Limoges, ~1.2 km W at about 45.3233,-75.2478 (RV Life: 407 sites, 4.0 / 13 reviews, $$$) - not in campgrounds.json; probably seasonal-heavy given its size."
+ ]
+}

@@ -1,0 +1,12 @@
+# ON_NOTES p3-990 (2026-12-14)
+- NET 12675: 2027 rates on /camping-rv-tent/ (now include 4 people); park map net-map-1.jpg '356 Fully serviced sites'; CampLife cache = 32 online RV sites; no OPCA listing (slug net-camping-resort 404).
+- Oasis 12679: rates on /en/our-accomodations/ (HST-included); engine secure.reservationcamping.ca answers a plain POST (date_arrivee=YYYY-MM-DD, nuitees, type_equip=7 motorhome, longueur, *_service=1, action=10, camping_id) with per-site prices BEFORE tax; map /plans/oasis.jpg.
+- Oastler 8197: map PDF /pdf/maps/oastlerlake/OastlerLake_CampgroundMap.pdf (Feb 2026); GTC cache: all non-electrical sites 18-ft only -> the peninsula (Lakeview/Point) lakefront sites don't fit 23 ft.
+- Poplar Grove 12680: OPCA slug ottawas-poplar-grove-campground-rv-park (35 FS / 140 RV / 5 tent); Google 3.9 (count hidden).
+- Owen Sound KOA 12681: koa_dump_12681.txt cache (2027-05-18) cheapest C$60; creekside lead sites 020/021 only; season unread.
+- Pine Point 8363: latest rate sheet 2024 (W/E C$52); amenities page 25 hookup + 4 tent + 46 seasonal; booking email/phone; really ~23 km S of Upsala.
+- Pittock 8289: thamesriver.on.ca fees page = Cloudflare challenge to curl -> Wayback 20260105234700 (2025 fees); campsite map PDF /_files/ugd/0174ee_6f73af5097ce4ddf809965c8c22b8c74.pdf (Apr 2026) gives seasonal vs overnight rows; upperthames.goingtocamp.com/api = Azure WAF 403. Campground ~1.8 km ENE of the stored gatehouse pin.
+- Primrose 12685: OPCA slug primrose-park (80 FS / 60 RV); /pricing has 2026 nightly (C$58 no-hookup, C$68 15 A + water, before HST).
+- Providence Bay 8328: rates on the home page; OPCA slug providence-bay-tent-trailer-park (80 FS / 100 RV / 40 tent); Campspot slug providence-bay-ca; gallery needs a headless render (no site photo shows the lake).
+- Pye's Landing 8364: overnight gallery tabs A-K + Tent = the overnight block; seasonal page lists North 1-73, Northland 110-205, South leased; 'sites for sale'. Booking RezExpert business_code=400348.
+- Redden's 12687: site map PNG on reddens.digitalmix-pruebas.com/uploads/sitemap_da824d8f154af6ab.png (bold numbers 140-142, 161-166 = overnight); seasonal page full + waitlist.

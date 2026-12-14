@@ -1,0 +1,97 @@
+{
+ "id": 12675,
+ "checked": "2026-12-14",
+ "sources": [
+  "https://netcampingresort.com/camping-rv-tent/ (2027 Camping - RV/Tent, live): 'Our Camping Fees now include 4 people! This can be 2 adults / 2 children or 4 adults'; Non-Serviced low season (May 1 - June 10, Sept 7 - Oct 7) '$50 / night', peak weekday $55, weekend $60, holiday $65; Electric/Water 'THESE SITES DO NOT HAVE SEWER/WE DO NOT HAVE A DUMP STATION' $55 / $60 / $65 / $70; Full Hook-up (Back in) 'Please call to book (not available on-line booking)' $60 / $65 / $70 / $75; Full Hook-up (Pull-Thru) $65 / $70 / $75 / $85; 'Each Additional Person $15 / night'; 'Children 2 Years and Under FREE'; '3 Night Minimum on all Holiday Weekends (Victoria Day, Canada Day, Civic Holiday, Labour Day & Thanksgiving)'; 'Low season excludes long weekends (Victoria Day & Thanksgiving)'; 'Applicable taxes not included'; Book Your Stay -> https://www.camplife.com/NET+Camping+Resort?newres=y; phone 1-866-490-4745, 2325 Victoria Ave, Fenwick",
+  "https://netcampingresort.com/seasonal-rates/ (2027 Seasonal Rates: Bronze $4675 / Silver $4975 / Gold $5275; 'Transfer of Ownership (See Rules) $2000'; 'Extended Season 2027 (Oct 13th-24th)'; 'Seasonal Licence of Occupation agreement')",
+  "https://netcampingresort.com/park-info/ (two pools, splash pad, store, washrooms, laundry; 'N.E.T. River ... connected to the Sixteen Mile Creek'); https://netcampingresort.com/park-map/ -> wp-content/uploads/2024/01/net-map-1.jpg (park map, 'aug2019' PDF): '356 Fully serviced sites (electric, water & sewer)'; 'Each serviced site includes 20, 30 or 50 amp service'; 'XXXL large sites and pull-thru sites'; '30 Acre Creek, Good for fishing'; pull-thru rows 212-220, 240-247, 347-356; island sites 1-1 to 1-11; tenting areas on Emil's Island and two 'Road to Tenting Area' spots; washroom/shower buildings",
+  "audit/price_research/camplife_tier_2026-10-14.jsonl (CampLife cg 522, read 2026-10-14): online site map = 21 'Pull Thru Full Hook Up' (212-220, 241-244, 347-354), 11 'Water & Electric' (I-1 to I-11), 5 'Deluxe Cabin'; amenities 30-Amp / 50-Amp / Sewer / Water; phone +1 905-892-3737",
+  "https://campinginontario.ca/campgrounds/net-camping-resort/ -> 404 (no OPCA listing under that slug)",
+  "Google Maps panel (headless, 2026-12-14): 'NET Camping Resort' 4.3, Campground, 2325 Victoria Ave, Fenwick; +1 905-892-3737; website netcampingresort.com; point 43.0850,-79.3846 (count hidden)",
+  "RV Life Algolia (2026-12-14): 'NET Camping Resort', Vineland - star_rating 4.5, cg_rating_count 23, cg_site_count 300, price_level 3, avg_rate 52",
+  "python3 audit/price_research/gateways.py 43.08343,-79.38706 -> Niagara Falls (attraction, 25 km)",
+  "Esri World_Imagery exports (2026-12-14) at 43.0840,-79.3860 (350 m half-width), 43.0865,-79.3840 and 43.0852,-79.3812 (160 m): stored pin inside the west loops; island pad row and the 202-220 rows read against the 30-acre pond"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 50,
+    "nightly_high": 75,
+    "currency": "CAD",
+    "checked": "2027",
+    "extra_person": {
+     "included": 4,
+     "amount": 15,
+     "per": "night",
+     "child": 0,
+     "child_max_age": 2
+    },
+    "note": "2027 rates for up to 4 people, before tax: non-serviced C$50-60, water and electric C$55-65, full-hookup back-in C$60-70 (booked by phone), full-hookup pull-through C$65-75, low season (May 1 - June 10, Sept 7 - Oct 7) to peak weekends; holiday weekends C$65-85 with a 3-night minimum."
+   },
+   "source": "https://netcampingresort.com/camping-rv-tent/ (2027 table: 'Low Season Rate $50 / night' non-serviced ... Full Hook-up (Pull-Thru) 'Weekend (Fri & Sat) $75 / night', 'Holiday Rate $85 / night'; 'Our Camping Fees now include 4 people'; 'Each Additional Person $15 / night'; 'Children 2 Years and Under FREE'), read 2026-12-14",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://netcampingresort.com/wp-content/uploads/2024/01/net-map-1.jpg (park map linked from /park-map/: '356 Fully serviced sites (electric, water & sewer)', 'Each serviced site includes 20, 30 or 50 amp service') + CampLife site types (Pull Thru Full Hook Up: 30-Amp, 50-Amp, Sewer, Water; camplife_tier_2026-10-14.jsonl); the Electric/Water class has no sewer (rates page), read 2026-12-14",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 356,
+    "pull_through": true
+   },
+   "source": "https://netcampingresort.com/wp-content/uploads/2024/01/net-map-1.jpg ('356 Fully serviced sites'; 'XXXL large sites and pull-thru sites'; pull-thru rows 212-220, 240-247, 347-356), read 2026-12-14; serviced sites only - the tent areas are uncounted; replaces the note-derived 407",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "dump": false,
+    "showers": true,
+    "laundry": true,
+    "camp_store": true
+   },
+   "source": "https://netcampingresort.com/camping-rv-tent/ ('WE DO NOT HAVE A DUMP STATION') + https://netcampingresort.com/park-info/ (convenience store, washrooms, 'Modern Laundry Facilities') + park map ('Washroom and Shower Building'), read 2026-12-14",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "10-11",
+    "note": "2027 overnight rate periods run May 1 to Oct 7, with Thanksgiving weekend (to Oct 11) at the holiday rate; seasonal sites may extend to Oct 24."
+   },
+   "source": "https://netcampingresort.com/camping-rv-tent/ ('LOW SEASON (MAY 1 - JUNE 10, SEPT. 7 - OCT. 7)'; 'Low season excludes long weekends (Victoria Day & Thanksgiving)'; holiday minimum incl. Thanksgiving) + /seasonal-rates/ ('Extended Season 2027 (Oct 13th-24th)'), read 2026-12-14",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://www.camplife.com/NET+Camping+Resort?newres=y",
+    "min_stay": [
+     {
+      "nights": 3,
+      "applies": "holiday"
+     }
+    ],
+    "note": "Online through CampLife for the pull-through and water-and-electric sites; full-hookup back-in sites are booked by phone."
+   },
+   "source": "https://netcampingresort.com/camping-rv-tent/ (Book Your Stay -> camplife.com/NET+Camping+Resort?newres=y; 'Full Hook-up (Back in) Please call to book (not available on-line booking)'; '3 Night Minimum on all Holiday Weekends'), read 2026-12-14",
+   "method": "manual"
+  }
+ },
+ "note": "Large family resort at 2325 Regional Road 24 (Victoria Ave) between Vineland and Fenwick in Niagara. Mostly seasonal: about 32 of its 356 serviced sites sell by the night online (21 full-hookup pull-throughs and 11 water-and-electric island sites, which have no sewer), plus tent sites and full-hookup back-ins booked by phone. Two pools, splash pad, sports courts and a 30-acre dammed creek pond for fishing and paddleboarding. --Claude",
+ "summary": "Operator rates (2027), seasonal, park-info and map pages, CampLife cache, Google, RV Life, gateways.py and imagery read. Price passes (C$50 non-serviced / C$55 water+electric low season, 4 people). Fees updated to 2027 (low 55 -> 50) with extra_person; hookups electric 50 added; sites 407 -> 356 serviced; facilities (no dump, showers, laundry, store); season May 1 - Oct 11 2027; booking CampLife + phone. Nightly share ~10% (AWH kept 2026-10-14). Waterfront upgrade lead not waterfront -> lakeview (island sites I-1..I-11). Pin, phone, website fine. Note rewritten.",
+ "flags": [
+  "PRICE GATE passes: cheapest RV night C$50 non-serviced / C$55 water and electric (low season May 1 - June 10 and Sept 7 - Oct 7, 2027, up to 4 people, before tax); summer peak C$75 (pull-through weekend), holiday C$85. Niagara Falls gateway also 25 km. Google 4.3 (count hidden); RV Life 4.5 / 23 reviews, $$$.",
+  "LONG-STAY BORDERLINE (keep with caveat; AWH already kept it 2026-10-14 #4): the park map counts 356 serviced sites; CampLife sells 32 RV sites online (21 pull-through FHU + 11 island W&E) plus 5 cabins; full-hookup back-ins are phone-only (count not posted) and tent areas (Emil's Island + two tenting areas) are uncounted. So the measured nightly share is ~9% of serviced sites before the phone back-ins and tents - right at the 1-in-10 line; spring imagery shows most rows filled with decked seasonal trailers. Seasonal licences sell at C$4,675-5,275 with a C$2,000 'Transfer of Ownership' fee when a trailer on a seasonal site is sold, and the site has a 'Trailers for Sale' page - trailer resale on licensed seasonal sites, not lot sales (test 5 passes). No wording discourages nightly guests. No OPCA listing (slug 404) to give an official split.",
+  "WATERFRONT UPGRADE LEAD (stored not waterfront -> recommend LAKEVIEW): the stored evidence ('ornamental ponds along north edge; camping rows 100m+ behind trees') misreads the site. The park's '30 Acre Creek' is a dammed creek pond ~150-250 m across (Esri, 43.0865,-79.3840). The island row of 11 gravel pads (map 1-1 to 1-11 = CampLife 'Water & Electric' I-1..I-11, sold by the night online) sits on an open meadow ~43.0866,-79.3848 with the main pond ~60-85 m east over open grass (in sight, too far for on-water) and the inner lagoon ~15-30 m west behind a continuous tree belt. The shore row 202-211 (Lakeview Lane) is within ~20-40 m of the water but looks like decked seasonal trailers, and the online pull-throughs 212-220 sit a row behind it. Lakeview on the island sites; no nightly on-water site can be named.",
+  "PIN fine: stored 43.08343,-79.38706 is inside the west loops (~230 m SW of Google's point 43.0850,-79.3846 at the pool area). PHONE 905-892-3737 (map, CampLife, Google) confirmed; toll-free 1-866-490-4745 also posted. WEBSITES confirmed (netcampingresort.com; CampLife). The operator's live booking link is https://www.camplife.com/NET+Camping+Resort?newres=y (written as booking.url).",
+  "Rate low: the stored C$55 low was the water-and-electric low-season rate (non-serviced sites did not count as the RV night then); under AWH 2026-12-14 the C$50 non-serviced low-season site counts. The 2027 table matches the stored 2026 figures and now states the rates cover 4 people."
+ ]
+}

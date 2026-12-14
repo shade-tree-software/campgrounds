@@ -1,0 +1,82 @@
+{
+ "id": 12685,
+ "checked": "2026-12-14",
+ "sources": [
+  "https://primrosepark.ca/pricing ('2026 Pricing'; Nightly Camping 'Includes : 2 Adults & Children under 13 years old. Additional person is $5.00 nightly.'; 'Campsite with no Hookups $58 ~Great for tenting'; 'Campsite with 15 Amp Hydro & Water $68 Additional $5.00 a night for 30 Amp service'; 'Campsite with 15 Amp Hydro, Water & Sewer $73 Additional $5.00 a night for 30 Amp service'; 'Add HST to all pricing'; weekly C$410 / C$440 and monthly C$1,225 / C$1,315; 'Seasonal Camping for 2026 ... $4,195.00', 'Pad Fee - $500 ... On all new trailers coming in as a seasonal'), read 2026-12-14",
+  "https://primrosepark.ca/ ('We have seasonal sites available'; 'We offer Daily & Seasonal camping. Email primrosepark@outlook.com or call 519-925-2848'; 'We will be open for Camping for the 2026 Season on May 1, 2026 until Oct 12, 2026'; 'We are available for weekly, monthly and seasonal camping. Bring your trailer or tent'), read 2026-12-14",
+  "https://campinginontario.ca/campgrounds/primrose-park/ (OPCA listing): 'Open May 1 - Oct 12'; '$58 - $78 Daily Rate'; 635687 Hwy 10, Mono; '80 x Full Season', '0 x Overnight Tenting Sites', '60 x Overnight RV Sites', '2 x Rental Units'; services '85 ELECTRICAL + WATER + SEWER', '25 ELECTRICAL + WATER', '30 NO SERVICES', '30 MAX AMPERAGE', '40ft RV MAX LENGTH'; 'There is a rustic convenience store, hot showers, clean bathrooms, planned events and a heated pool'",
+  "Google Maps panel (headless, 2026-12-14): 'Primrose Park' 4.5, Campground, 635687 ON-10, Mono; +1 519-925-2848; primrosepark.ca; point 44.0878,-80.1376 (count hidden)",
+  "RV Life Algolia (2026-12-14): 'Primrose Park', Shelburne - star_rating 4, cg_rating_count 5, cg_site_count 130, price_level 3, avg_rate 41",
+  "python3 audit/price_research/gateways.py 44.08816,-80.13712 -> none within 40 km (Toronto 77 km)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 58,
+    "nightly_high": 78,
+    "currency": "CAD",
+    "checked": "2026",
+    "extra_person": {
+     "included": 2,
+     "amount": 5,
+     "per": "night",
+     "child": 0,
+     "child_max_age": 12
+    },
+    "note": "2026, plus HST: no-hookup site C$58, 15 A + water C$68, 15 A + water + sewer C$73, C$5 more for 30 A. Weekly C$410-440 and monthly C$1,225-1,315 for the serviced sites."
+   },
+   "source": "https://primrosepark.ca/pricing ('Campsite with no Hookups $58'; '... Hydro, Water & Sewer $73'; 'Additional $5.00 a night for 30 Amp service'; 'Includes : 2 Adults & Children under 13 years old. Additional person is $5.00 nightly'), read 2026-12-14",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://primrosepark.ca/pricing ('15 Amp Hydro, Water & Sewer ... Additional $5.00 a night for 30 Amp service') + OPCA listing ('30 MAX AMPERAGE'), read 2026-12-14",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 140,
+    "max_rig_ft": 40
+   },
+   "source": "https://campinginontario.ca/campgrounds/primrose-park/ (80 Full Season + 60 Overnight RV; services 85 + 25 + 30 = 140; '40ft RV MAX LENGTH'), read 2026-12-14; replaces the note-derived 107",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "camp_store": true
+   },
+   "source": "https://campinginontario.ca/campgrounds/primrose-park/ ('a rustic convenience store, hot showers, clean bathrooms ... and a heated pool'), read 2026-12-14",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "10-12"
+   },
+   "source": "https://primrosepark.ca/ ('open for Camping for the 2026 Season on May 1, 2026 until Oct 12, 2026'), read 2026-12-14",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "phone"
+   },
+   "source": "https://primrosepark.ca/ ('Email primrosepark@outlook.com or call 519-925-2848'), read 2026-12-14",
+   "method": "manual"
+  }
+ },
+ "note": "Family-owned treed campground on Highway 10 just south of Highway 89 at Primrose (Mono, near Shelburne). Mostly seasonal: about 60 of its 140 sites are sold by the night. Heated pool and a rustic store. --Claude",
+ "summary": "Operator home and pricing pages, Camping In Ontario listing, Google, RV Life and gateways.py read. Price passes (C$58 no-hookup site / C$68 15 A + water, 2026, before HST). Fees updated (high 73 -> 78, extra_person); hookups electric 15 -> 30; sites 107 -> 140, max 40 ft; facilities +store; season May 1 - Oct 12 confirmed; booking phone/email. Mostly seasonal (60 of 140 nightly, 43%) - kept with the note line. Not waterfront, pin, phone, website fine. Note rewritten.",
+ "flags": [
+  "PRICE GATE passes: cheapest RV night C$58 (campsite with no hookups, 'Great for tenting', 2 adults + children under 13, before HST, 2026) under AWH's 2026-12-14 unserviced-site ruling; the cheapest serviced night is C$68 (15 A + water) - also under C$69 by a dollar. Full hookup C$73, 30 A C$78. No gateway (Toronto 77 km). Google 4.5 (count hidden); RV Life 4.0 / 5 reviews, $$$.",
+  "LONG-STAY (10-50% band, keep with caveat): Camping In Ontario lists 80 Full Season and 60 Overnight RV sites (43% nightly); the home page leads with 'We have seasonal sites available' and also offers weekly/monthly; a C$500 'Pad Fee' on new seasonal trailers and a 'Trailers for Sale' page (trailer resale on licensed seasonal lots - not lot sales, test 5 passes). Nightly rates posted and nothing discourages nightly guests. Note says 'Mostly seasonal'.",
+  "HOOKUPS: the stored derived electric 15 was the base service; 30 A is sold for C$5 more - electric 30.",
+  "PHONE 519-925-2848 and WEBSITE https://primrosepark.ca/ confirmed. PIN fine (stored 44.08816,-80.13712 is ~60 m from Google's point). Not waterfront kept."
+ ]
+}
