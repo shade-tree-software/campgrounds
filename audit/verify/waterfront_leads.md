@@ -2162,3 +2162,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8268 Fanshawe (p3-995, ON, not kept): sites 324, 326 and 402 - lakeview lead (shore rows seasonal).
 - 8259 Missinaibi Barclay Bay (p3-995, ON, not kept): sites 7-9 by the launch - lakefront lead.
 - 8243 Rushing River (p3-995, ON, now lakeview): 'Many of the sites are waterfront' - premium point-loop sites 64, 69, 73-77 under pines with granite shore 30-50 m off; a site photo showing an open apron would restore lakefront.
+- 10456 Bruceport (coastal re-check cs-11, WA, now coastal inland): a camper photo proves a bay view from bluff-edge site A11 only; reviews disagree on how many more - two more proven sites restore coastal shore.
+- 10391 Joemma Beach and 10477 Kayak Point (cs-11, WA, now coastal inland): camper reports of views from some bluff sites (Kayak Point 11, 13) - site photos would restore coastal shore.
