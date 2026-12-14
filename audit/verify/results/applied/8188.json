@@ -1,0 +1,57 @@
+{
+  "id": 8188,
+  "sources": [
+    "https://www.ontarioparks.ca/park/balsamlake ('2026 Operating Dates ... Balsam Lake May 8, 2026 to October 26, 2026'; facility icons 'Campsites (Car Camping) (506)', 'Campsites (Electrical) (213)', 'Campsites (RV Pullthrough) (62)', 'Campsites (Radio Free) (225)', 'Campsites (Walk In) (6)', 'Campsites (Total) (515)', 'Comfort Station(s) (4)', 'Showers', 'Laundromat (4)', 'Toilets (Vault Privies) (36)', 'Trailer Dump / Fill Stations (1)', 'Park Store (1)', 'Boat Launch(es) (1)', 'Docks (7)', 'Dog Beaches (1)', canoe/kayak/SUP rentals; Seasonal Campsite Rental 'Not available'; 'Alerts 0'; Phone 705-454-3324; 2238 County Road 48, Kirkfield), read 2026-12-13",
+    "https://www.ontarioparks.ca/park/balsamlake/camping ('Balsam Lake has a range of campsites with and without electricity for tents and RVs'; 'Eco (walk-in) sites, Cedar, Maple and Hawthorne campgrounds are now radio-free and generator free'; 'Six radio-free, Eco (walk-in) campsites'), read 2026-12-13",
+    "https://www.ontarioparks.ca/park/balsamlake/maps ('Gatehouse Latitude: 44.62555 Longitude: -78.85738') + https://www.ontarioparks.ca/pdf/maps/balsamlake/park_map.pdf (loops Poplar 900s, Cedar 700-800s, Maple 600s, Hawthorn 500s, Fir 400s, Ash 300s, Oak 200s, Elm 100s, Eco-Sites E1-E6, Group 1-3; hydro sites in yellow; Oak 200-211 run along the Lakeshore Legacy Trail at the south shore; one trailer waste disposal + fill station; water taps; comfort stations), read 2026-12-13",
+    "audit/state_park_fees/on_booking_fees_2026-10-12.json (Balsam Lake Provincial Park, resourceLocation -2147483638, cached 2026-10-12: non-electric 289 sites C$38.75 (equipment to 'Trailer or RV up to 32ft'); electric 'Electrical Service=15/30 Amps' 157 sites C$43.75, 45 sites C$47.50, 15 sites C$52.50 (to 'Trailer or RV over 32ft'); same 2026-07-14 / 07-18 / 2027-07-13; maps Ash & Fir, Cedar, Eco-Sites, Elm, Hawthorn, Maple, Oak & Fir, Poplar); reservations.ontarioparks.ca itself not requested (Azure WAF captcha per p3-974..985)",
+    "Esri World_Imagery exports (2026-12-13) at 44.6225,-78.8570 (500 m half-width) and 44.6185,-78.8525 (350 m): the stored pin sits at the park-office roundabout beside the Poplar and Cedar loops; along the south-east shore a park road/trail and a continuous tree belt ~30-50 m deep lie between the Oak/Elm loops and Balsam Lake"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {
+        "electric": 30
+      },
+      "source": "audit/state_park_fees/on_booking_fees_2026-10-12.json (every electric schedule 'Electrical Service=15/30 Amps'), cached 2026-10-12; park page 'Campsites (Electrical) (213)', read 2026-12-13",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 506,
+        "pull_through": true
+      },
+      "source": "https://www.ontarioparks.ca/park/balsamlake ('Campsites (Car Camping) (506)', 'Campsites (RV Pullthrough) (62)') = sum of the four GoingToCamp fee schedules (289+157+45+15, Eco-Sites included), read 2026-12-13",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "showers": true,
+        "flush_toilets": true,
+        "vault_toilets": true,
+        "laundry": true,
+        "dump": true,
+        "potable_water": true,
+        "camp_store": true
+      },
+      "source": "https://www.ontarioparks.ca/park/balsamlake facility icons ('Comfort Station(s) (4)', 'Showers', 'Laundromat (4)', 'Toilets (Vault Privies) (36)', 'Trailer Dump / Fill Stations (1)', 'Park Store (1)') + park_map.pdf 'Water Tap' symbols, read 2026-12-13",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true
+      },
+      "source": "https://www.ontarioparks.ca/park/balsamlake/camping ('Reservations are accepted five months in advance of your desired arrival date') + the GoingToCamp schedules (resourceLocation -2147483638), read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "Ontario Parks campground on Balsam Lake (Trent-Severn Waterway) near Kirkfield: the Poplar, Cedar, Maple, Hawthorn, Fir, Ash, Oak and Elm loops plus six walk-in Eco sites. Cedar, Maple, Hawthorn and the Eco sites are radio- and generator-free. Oak's sites 200-211 run along the Lakeshore Legacy Trail behind the treed shore. Sandy beach, dog beach, boat launch and docks; canoes, kayaks and paddleboards for rent. --Claude",
+  "summary": "Ontario Parks park/camping/maps pages, park map PDF, GoingToCamp fee cache and Esri imagery read. Fees confirmed (C$38.75 non-electric; electric C$43.75/47.50/52.50). Hookups 30 A; sites 506 + pull-through confirmed; facilities added; booking re-sourced. Manual season 05-08 to 10-26 matches 2026 dates. Not waterfront kept. Pin fine. Note rewritten (loop list was incomplete; booking/count text now in fields).",
+  "flags": [
+    "FEES confirmed, no change: GoingToCamp cache non-electric C$38.75 (289 sites, fee level B), electric C$43.75 (157) / C$47.50 (45) / C$52.50 (15), the same on 2026-07-14, 07-18 and 2027-07-13, before HST. Stored nightly 38.75 + electric surcharge 5 is right.",
+    "SITES: the park page counts 506 car-camping sites (515 with the group and walk-in sites) and 213 electrical; the GoingToCamp schedules carry 217 electric. Stored note said 'Cedar, Maple and Hawthorne drive-in campgrounds' only - the park has eight loops (Poplar, Cedar, Maple, Hawthorn, Fir, Ash, Oak, Elm).",
+    "SEASON (MANUAL, not overwritten): stored 05-08 to 10-26 matches '2026 Operating Dates: May 8, 2026 to October 26, 2026'. No winter camping; no Seasonal Campsite Rental program here.",
+    "WATERFRONT 'not waterfront' kept: on the park map the shore loop (Oak 200-211, Elm 100-128) sits behind the Lakeshore Legacy Trail; Esri shows a park road/trail plus a continuous tree belt ~30-50 m deep between those sites and Balsam Lake, and the beach is day use. Stored evidence stands.",
+    "PIN fine: stored 44.62450,-78.85550 is at the park-office roundabout, ~150 m from the Gatehouse point and next to the Poplar/Cedar loops (the loops spread ~1 km SW-S from there). PHONE 705-454-3324 and both WEBSITE lines confirmed. OWNERSHIP provincial."
+  ],
+  "checked": "2026-12-13"
+}

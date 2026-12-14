@@ -1,0 +1,95 @@
+{
+  "id": 12645,
+  "sources": [
+    "https://camphitherhills.com/campground-rates/ (rate table: '30 amp Water, Electric & Sewer | Daily $ 70 | Weekly $ 420 | Monthly $ 1,700 | *Seasonal $ 4,600'; '30/50 amp Back-In ... $ 75 / $ 450 / $ 1,800 / $ 4,600'; '30/50 amp Pull Thru ... $ 80 / $ 480 / N/A / N/A'; tent $45, tent with electric $50; 'Get 1 Free Day for Every 7 Days Booked'; 'Please note we are no longer a Good Sam Park'; 'The Park opens April 15th to October 31st for each Camping Season'; 'Rates are based on 2 adults plus 2 children under 12 years of age per campsite'; 'HST Tax extra'; '1 RV (camper) and 1 vehicle included in rate'; 'Seasonal sites can only be booked by phone or an email request'; 'Book your Reservation Online' -> https://app.pitchcamp.me/campground_availability_search?campground_name=camphithhill2603011553; (613) 822-0509), read 2026-12-13",
+    "https://camphitherhills.com/map/ (amenities: 'Big Rig Sites Back-in: 90 ft x 30 ft Pull Through: 100 ft x 30 ft', 'Dump Station', 'WiFi', 'Restrooms', 'Showers ($)', 'Laundry', 'Dog Park', 'Outdoor Heated Pool'; 2025 map https://camphitherhills.com/wp-content/uploads/2025/10/map-large-web-2025.png: RV sites 1-80 'All sites are serviced with: Electrical Water Sewer', 30 A / 50 A / 50-30 A symbols, two tent areas), read 2026-12-13",
+    "https://app.pitchcamp.me/campground_availability_search?campground_name=camphithhill2603011553 (PitchCamp, headless Chromium default UA, search Tue 2027-06-15 to Wed 06-16; the page's own search_available_lots_client response: '89 stays available' - 30 Amp Back-in C$70 x22 (max RV length 31-32 ft where given), 30-50 Amp Back-in C$75 x9, 30-50 Amp Pull Through C$80 x10, 50 Amp Back-in C$75 x3, tent with electric C$50 x25 (incl. numbered sites 76-80), tent without C$45 x20; all available_online), read 2026-12-13",
+    "Google Maps panel (headless, 2026-12-13): 'Camp Hither Hills' 3.8, Campground, 5227 Bank St, Ottawa; +1 613-822-0509; website camphitherhills.com; point 45.291145,-75.574864 (review count hidden)",
+    "RV Life (Algolia + https://campgrounds.rvlife.com/regions/ontario/ottawa/camp-hither-hills-7158, 2026-12-13): star_rating 4, cg_rating_count 74, cg_site_count 125, price_level 3",
+    "python3 audit/price_research/gateways.py 45.29150,-75.57400 -> 'Ottawa (metro, 17 km)'"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 70,
+        "nightly_high": 80,
+        "currency": "CAD",
+        "tax": {
+          "percent": 13,
+          "name": "HST"
+        },
+        "extra_person": {
+          "included": 2,
+          "included_children": 2
+        },
+        "checked": "2026",
+        "note": "Full-hookup sites by the night: 30 A back-in $70, 30/50 A back-in $75, 30/50 A pull-through $80, before HST (weekly $420-480, monthly $1,700-1,800); tent sites $45, $50 with electric. One free night for every seven booked. Rates cover 2 adults and 2 children under 12, one RV and one vehicle."
+      },
+      "source": "https://camphitherhills.com/campground-rates/ (rate table; 'HST Tax extra'; 'Rates are based on 2 adults plus 2 children under 12'; 'Get 1 Free Day for Every 7 Days Booked') + PitchCamp search 2027-06-15 (same C$70/75/80), read 2026-12-13",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 50,
+        "water": true,
+        "sewer": true
+      },
+      "source": "https://camphitherhills.com/campground-rates/ ('30/50 amp Back-In Water, Electric & Sewer') + 2025 map ('All sites are serviced with: Electrical Water Sewer'), read 2026-12-13",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "count": 120,
+        "pull_through": true
+      },
+      "source": "https://camphitherhills.com/wp-content/uploads/2025/10/map-large-web-2025.png (sites 1-80) + PitchCamp lots T1-T40 (tent areas); '30/50 amp Pull Thru', read 2026-12-13",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "showers": true,
+        "dump": true,
+        "laundry": true,
+        "wifi": true
+      },
+      "source": "https://camphitherhills.com/map/ ('Showers ($)', 'Dump Station', 'Laundry', 'WiFi'; Starlink Wi-Fi 'available throughout the park' on the map), read 2026-12-13",
+      "method": "manual"
+    },
+    "season": {
+      "values": {
+        "year_round": false,
+        "opens": "04-15",
+        "closes": "10-31"
+      },
+      "source": "https://camphitherhills.com/campground-rates/ ('The Park opens April 15th to October 31st for each Camping Season'), read 2026-12-13",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "operator",
+        "url": "https://app.pitchcamp.me/campground_availability_search?campground_name=camphithhill2603011553"
+      },
+      "source": "https://camphitherhills.com/campground-rates/ ('PitchCamp Campground Booking - Book your Reservation Online 24 hours / 365 Days of the Year'), read 2026-12-13",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {
+        "good_sam": false
+      },
+      "source": "https://camphitherhills.com/campground-rates/ and /map/ ('Please note we are no longer a Good Sam Park'), read 2026-12-13",
+      "method": "manual"
+    }
+  },
+  "note": "Full-hookup RV park on Bank Street in South Gloucester, about 20 minutes from downtown Ottawa: 30-amp back-ins on grass or patio, 30/50-amp back-ins and pull-throughs on patios, and two tent areas. Sites sell by the night, week, month or season; it fills during big events in downtown Ottawa. Outdoor heated pool, playground and dog park; showers cost extra. --Claude",
+  "summary": "Operator rates + amenities/map pages, live PitchCamp search (headless), Google, RV Life and gateways.py read. PRICE C$70 (30 A, before HST) - C$1 over the gate, kept on the Ottawa gateway (17 km). Nightly share high (89 of ~120 lots bookable online for June 2027). GOOGLE 3.8 (count hidden) - reviewer call. Fees 70-80 + tax, hookups, sites 120 + pull-through, facilities, season, booking (PitchCamp), good_sam false written. Note rewritten.",
+  "flags": [
+    "GOOGLE 3.8 (reviewer call): the Google panel shows 3.8 but hides the review count (limited view); if it carries 25+ reviews that is the automatic private-park drop. RV Life 4.0 from 74 ratings (not under 4.0). Same open question as Crystal Lake (p3-979).",
+    "PRICE GATE - C$70 is C$1 over, kept on the GATEWAY rule: cheapest RV night 30 A back-in full hookup C$70 before HST (operator table; PitchCamp quote for Tue 2027-06-15 also C$70; no cheaper shoulder rate). gateways.py: Ottawa 17 km. A dollar over is also a borderline keep under the River Place ruling.",
+    "LONG-STAY: passes - PitchCamp offered 89 lots online for Tue 2027-06-15 (44 RV sites + 45 tent lots) out of ~120; the RV sites missing from that list (about 36 of 80, e.g. 13, 21, 23-25, 28-38, 46-49, 67-70, 72-74) are presumably the seasonals ('Seasonal sites can only be booked by phone or an email request'). Weekly/monthly rates are posted; metered utilities on seasonal sites.",
+    "DISCOUNTS: stored good_sam true (Good Sam directory) is out of date - operator: 'Please note we are no longer a Good Sam Park' -> written false.",
+    "FIT: PitchCamp lists 30 A back-ins at 31-32 ft max RV length; 30/50 A back-ins 50 ft; pull-throughs 100 ft per the amenities page. Two 50 A lots (66, 75) list max RV length 14 ft - avoid them.",
+    "PHONE (613) 822-0509 and WEBSITE https://camphitherhills.com/ confirmed; email office@hitherhills.ca. PIN fine (stored 45.29150,-75.57400 vs Google 45.29115,-75.57486, ~80 m). OWNERSHIP private."
+  ],
+  "checked": "2026-12-13"
+}
