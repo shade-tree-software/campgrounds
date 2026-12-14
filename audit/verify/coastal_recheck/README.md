@@ -29,4 +29,6 @@ operator prose only; Vanderbilt County Park 3963 (MI) turned out to have no view
 
 cs-08 trimmed 2026-12-14: 8198 Sturgeon Bay, 8311 Thessalon Lakeside, 8328 Providence Bay and 12714 Victoria Park were already judged under the coastal rules in Ontario phase 7 batches p3-990..993 the same day.
 
-NEXT: cs-08.
+- cs-08 (2026-12-14, six after the trim): 3 kept coastal shore on operator photos (Brookside Beach, Niagara Shores, Sodus Point KOA), 3 down to coastal inland (Sheridan Bay, Perry Township, Rock Point); Rock Point re-pinned off the private trailer park next door.
+
+NEXT: cs-09.
