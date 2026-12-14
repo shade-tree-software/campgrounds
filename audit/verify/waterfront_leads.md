@@ -2155,3 +2155,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12921 Harbour Light (coastal re-check cs-05, NS, now coastal inland): operator 'Site overlooking the Water' photo, probably near the tent sites - same.
 - 8299 Saugeen Bluffs (p3-992, ON, not kept): river sites 001-012, 016-022, 034, 080, 081 tagged 'Near River' behind solid canopy - riverview lead.
 - 12698 Serpent River (p3-992, ON, not kept): rail line between loops and river; riverside 15 A sites K3A and W1 - two only.
+- 12973 Graves Island (coastal re-check cs-07, NS, now coastal inland): one unnumbered photo shows Mahone Bay through the trees; numbered site photos (three sites) would restore coastal shore.
