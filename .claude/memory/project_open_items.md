@@ -7,7 +7,7 @@ metadata:
 State at end of 2026-12-09 (everything committed, pushed and deployed, PA healthy; the three plans in sync with PA as of the 2026-12-08 Mill Creek swap — AWH edits plans on PA, so `./plan-pa.sh pull` before touching one here).
 
 **Paused / dated**
-- **Phase 7: Ontario PAUSED 2026-12-13 after p3-986** (AWH: stop, save, push, deploy). Resume at p3-987 from the top section of audit/verify/kit/on/RESUME_ON.md; ~162 ON left, then QC. Oregon finished 2026-12-12 (RESUME_OR.md). Phase 7 stays one thread; extra threads are fine for side questions. Open ON asks: Google counts for Crystal Lake 12651, Cedardale 8348, Camp Hither Hills 12645; optional calls Jerlin RV 8362, Deer Path 8366; Sleepy Hollow 12701 reversible price drop. Open OR call: Yellowjacket 10818, Emigrant Creek RD (541) 573-4300 (asks.md).
+- **Phase 7: Ontario PAUSED 2026-12-13 after p3-986** (AWH: stop, save, push, deploy). Resume at p3-987 from the top section of audit/verify/kit/on/RESUME_ON.md; ~162 ON left, then QC. Oregon finished 2026-12-12 (RESUME_OR.md). Phase 7 stays one thread; extra threads are fine for side questions. Open ON asks: optional calls Jerlin RV 8362, Deer Path 8366; Sleepy Hollow 12701 reversible price drop. Open OR call: Yellowjacket 10818, Emigrant Creek RD (541) 573-4300 (asks.md).
 - **2027-01-01:** also re-read 13191 Delintment Lake (Second Flat Fire, FSR 41 order to 2026-12-31).
 - **2027-01-01:** also re-read 10813 Mud Lake (Forest Order 06-16-01-26-03, Jul 21-Dec 31 2026, "The entire Mud Lake Campground"; with Anthony Lake 10666).
 - **Spring 2027:** re-read 10935 Wildcat (Ochoco; "Closed due to fire impacts" since ~2026-07, no date; drop at ~18 months, ~2028-01) and 10883 Willow Creek (Fremont-Winema) banner.
