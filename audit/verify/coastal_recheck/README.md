@@ -23,4 +23,6 @@ operator prose only; Vanderbilt County Park 3963 (MI) turned out to have no view
 
 - cs-05 (2026-12-14): 7 kept coastal shore (Elliston, Landfall, Celtic Rendezvous, Harbour View, Oceanside Port au Choix, Shoal Point, Inverness Beach Village), Ocean View Little Bay to bayfront, Dildo Run and Harbour Light down to coastal inland; pins Shoal Point, Harbour View, Landfall.
 
-NEXT: cs-06.
+- cs-06 (2026-12-14): 6 kept coastal shore (Hide Away, Mavillette, Meat Cove, Plage Saint-Pierre, Seafoam on three sites, Waves End), Norse Cove and Point Cross to bayfront, Hyclass to bayview (Havre Boucher harbour), Mountain Vista down to coastal inland (inclusion re-check: may be cottages only).
+
+NEXT: cs-07.
