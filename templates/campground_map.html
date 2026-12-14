@@ -4491,8 +4491,10 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
       // link's guest has only the plan, so gets neither link.
       + (PLAN_SHARE ? '' : `<a href="/plans/${encodeURIComponent(PLAN.slug)}">Plan page</a>`
           + ` · <a href="/campgrounds/map" class="cg-plan-close" title="Take this plan off the map">Close plan</a>`)
-      + `<div class="near">Near route: <button data-mi="0" class="on">All</button>`
-      + `<button data-mi="5">5 mi</button><button data-mi="10">10 mi</button><button data-mi="25">25 mi</button></div>`
+      // A plan link's guest gets every campground when the checkbox is on, no
+      // near-route chips (AWH 2026-12-14).
+      + (PLAN_SHARE ? '' : `<div class="near">Near route: <button data-mi="0" class="on">All</button>`
+      + `<button data-mi="5">5 mi</button><button data-mi="10">10 mi</button><button data-mi="25">25 mi</button></div>`)
       + `<div class="msg"></div></div>`;
     const KEY = 'cgmap.planBoxCollapsed';
     const tog = d.querySelector('.tog');
@@ -4528,7 +4530,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   // The chips filter campgrounds, so they show only while campgrounds do
   // (AWH 2026-12-08); the layer control's checkbox is what flips that.
   const near = boxEl.querySelector('.near');
-  const syncNear = () => { near.hidden = !campgroundsOn; };
+  const syncNear = () => { if (near) near.hidden = !campgroundsOn; };
   syncNear();
   map.on('overlayadd overlayremove', syncNear);
 
