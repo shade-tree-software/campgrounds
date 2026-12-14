@@ -4524,6 +4524,10 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   // this box over the legend; it goes below instead, the wider box at the bottom
   // and the narrower legend on it, growing upward when opened (AWH 2026-12-13).
   boxEl.parentNode.appendChild(boxEl);
+  // A plan link's page already names the plan in its title bar and has no links
+  // or chips to offer, so the box stays hidden there (AWH 2026-12-14); its status
+  // line still runs, and a failed road route says so in a toast instead.
+  if (PLAN_SHARE) boxEl.style.display = 'none';
   const msg = boxEl.querySelector('.msg');
   const chips = [...boxEl.querySelectorAll('.near button')];
   chips.forEach(b => b.disabled = true);
@@ -4639,6 +4643,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
       measure(pts);
       chips.forEach(b => b.disabled = false);
       msg.textContent = 'Road route unavailable: straight lines between stops.';
+      if (PLAN_SHARE && window.toast) window.toast('Road route unavailable: straight lines between stops.');
     });
 })();
 </script>
