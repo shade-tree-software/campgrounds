@@ -1,0 +1,45 @@
+{
+  "id": 8172,
+  "checked": "2026-12-14",
+  "sources": [
+    "https://www.ontarioparks.ca/park/longpoint (icons 'Campsites (Car Camping) (250)', 'Campsites (Electrical) (135)', 'Campsites (RV Pullthrough) (50)', 'Campsites (Radio Free) (79)', 'Comfort Station(s) (5)', 'Laundromat (1)', 'Park Store (1)', 'Showers', 'Toilets (Vault Privies) (22)', 'Trailer Dump / Fill Stations (1)', 'Boat Launch(es) (1)'; Operating Dates 'Long Point [Camping] May 8, 2026 to November 15, 2026'; Phone 519-586-2133; 'Over 1.5 km sandy beach on the warm waters of Lake Erie'), read 2026-12-14",
+    "https://www.ontarioparks.ca/park/longpoint/camping ('four campground areas in two sections of the park'; 'Firefly Campground offers large pull-through sites equipped with electrical service. Located on the bay side of the campground, they are a short five minute walk to the beach.'; 'The premium campsites, located in the dunes at the ends of the loops closest to the beach, offer a soft sandy base.'; 'Cottonwood Campground (Old Park) is a radio-free campground with a total of 81 campsites.'), read 2026-12-14",
+    "https://www.ontarioparks.ca/park/longpoint/alerts ('There are currently no park alerts for Long Point'), read 2026-12-14",
+    "https://www.ontarioparks.ca/park/longpoint/maps (Gatehouse point 42.5834,-80.3829 - falls in the marsh, not usable) + /pdf/maps/longpoint/park_map.pdf, new_park_campground.pdf, cottonwood_campground.pdf (2011 maps: New Park loops with premium dune sites at the loop ends by 'Campground Beach'; Cottonwood 'To New Park Campground/Park Office (2 km)', some non-reservable sites), read 2026-12-14",
+    "https://www.ontarioparks.ca/fees/camping/2026 (Fee Level A: Electrical - Regular $47.50, Non-Electrical $42.00; Level AA $52.50 / $46.50; before HST), read 2026-12-14",
+    "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp read 2026-10-12, Long Point resourceLocation -2147483593: 252 reservable sites - 147 'Electrical Service=15/30 Amps' at C$47.50/52.50, 105 non-electric at C$42/46.50; equipment up to 'Trailer or RV over 32ft' on electric sites, up to 25 ft on non-electric sites)",
+    "https://reservations.ontarioparks.ca - not requested (Azure WAF captcha per p3-974..988)",
+    "Esri World_Imagery exports (plain curl) around 42.58,-80.38..-80.42"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 250, "pull_through": true},
+      "source": "https://www.ontarioparks.ca/park/longpoint ('Campsites (Car Camping) (250)', 'Campsites (RV Pullthrough) (50)'), read 2026-12-14",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30},
+      "source": "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp, Long Point electric schedules 'Electrical Service=15/30 Amps') + https://www.ontarioparks.ca/park/longpoint ('Campsites (Electrical) (135)'), read 2026-12-14",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"laundry": true, "dump": true, "showers": true, "flush_toilets": true, "vault_toilets": true, "camp_store": true, "potable_water": true},
+      "source": "https://www.ontarioparks.ca/park/longpoint (icons 'Laundromat (1)', 'Trailer Dump / Fill Stations (1)', 'Showers', 'Comfort Station(s) (5)', 'Toilets (Vault Privies) (22)', 'Park Store (1)') + new_park_campground.pdf (water taps), read 2026-12-14",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true},
+      "source": "https://www.ontarioparks.ca/park/longpoint (Reserve Online) + GoingToCamp cache (252 reservable sites, read 2026-10-12), read 2026-12-14",
+      "method": "manual"
+    }
+  },
+  "note": "On the Lake Erie shore of the Long Point sand spit, in two sections about 2 km apart by road. New Park holds Firefly (electric pull-throughs on the bay side, a five-minute walk to the beach), Monarch's Rest and Turtle Dunes, whose premium sites sit in the dunes at the loop ends by the campground beach; Old Park is the radio-free Cottonwood campground (81 sites, premium sites at the loop ends close to the beach). Over 1.5 km of sandy beach; boat launch on the bay. --Claude",
+  "summary": "Ontario Parks park, camping, alerts and maps pages, 2011 campground maps, 2026 fee table, GoingToCamp cache and Esri imagery read. Sites 250 (50 pull-through), season May 8-Nov 15 2026, phone, fees (level A, C$42-46.50 non-electric, +5.50 electric) confirmed; electric 30 (15/30 A) and facilities added; booking confirmed manual. Coastal shore confirmed (premium sites in the dunes). Pin is at the park office/day-use, ~950 m from the New Park loops: re-pin proposed. Note rewritten.",
+  "flags": [
+    "PIN MOVE: stored 42.5812,-80.3912 sits at the park office building north of the Day Use lots (Esri + 2011 overview map), ~950 m west of the campground loops. Move to the New Park loops (Firefly / Monarch's Rest / Turtle Dunes, 169 of 250 sites) at 42.5790,-80.3800, Open-Meteo elevation 177 m (stored 175). Cottonwood (Old Park, 81 sites) is 'To New Park Campground/Park Office (2 km)' on its 2011 map, but I could not place its loops on Esri imagery (frames west of the office show the Long Point cottage strip) - so no split distance is measured; if the reviewer can place Cottonwood ~1 km+ off on its own road, it is a split candidate (81 sites, radio-free, non-electric per the 2011 map; the GTC cache lists 'Cottonwood (Old Park)' maps on the 15/30 A electric schedule too).",
+    "WATERFRONT: coastal shore CONFIRMED. OP camping page: 'The premium campsites, located in the dunes at the ends of the loops closest to the beach'; Esri at 42.5790,-80.3800 shows the Monarch's Rest/Turtle Dunes loop ends ~40-60 m from Lake Erie across open beach sand with the lake in plain sight. The stored evidence line holds.",
+    "ELECTRIC COUNT: park page 135 electrical; the GTC cache (2026-10-12) sells 147 on electric schedules (125 + 16 premium + 6). Fees confirmed against the 2026 table: level A C$47.50 electric / C$42.00 non-electric, premium (AA) C$52.50 / C$46.50, before HST - stored nightly_low 42, nightly_high 46.5 (non-electric), electric surcharge 5.50 all match. Non-electric sites list equipment only up to 25 ft (fits a 23-ft rig); electric sites up to and over 32 ft.",
+    "BOOKING: the 2011 Cottonwood map marks some sites 'Non-Electrical Campsite (Non-Reservable)' (diamond symbols) - possibly first-come sites; the current park page doesn't say. booking.fcfs left unset.",
+    "SEASON May 8 - Nov 15, 2026 (stored manual 05-08/11-15) confirmed; no alerts. Phone 519-586-2133 confirmed. Websites are Ontario Parks' own."
+  ]
+}
