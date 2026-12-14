@@ -1,0 +1,57 @@
+{
+  "id": 12666,
+  "checked": "2026-12-14",
+  "sources": [
+    "https://landsendpark.com/ (React app, rendered in headless Chromium with its default UA, 2026-12-14: 'We are the only private campground in Tobermory with access to Lake Huron! ... a small beach, dock space, and a boat launch.'; 'Spring / Fall Seasonal Sites'; 'Winter Trailer Storage ... $300'; 'Waterfront Cabin'; strictly enforced 11 PM quiet time)",
+    "https://landsendpark.com/#/rates (headless): '2026 Rates - All site rates cover 2 adults, 3 children under 18, and 1 vehicle.' Summer (June 12 - Sept. 6): Unserviced ('meant for small camping units') $54, Regular Serviced (15/30 Amp outlet and water tap: 'meant for small camping units') $66, Premium Serviced ('medium/large camping units') $77, Serviced 50 Amp $80, Cabin $112, Reservation Fee $8.85; extra Adult $10, Child $4, Car $8; 'We have a free dump station ... None of our sites have sewer hookup.' Value Season (May 1 - June 11 & Sept 7 - Oct 12): Unserviced $44, Regular Serviced $54, Premium Serviced $64, Serviced 50 Amp $67, extra Adult $8; Value Season Seasonal Sites Spring (April 30 - June 18) $1100, Fall $1000; rates 'before tax'",
+    "https://landsendpark.com/#/book (headless): 'Completion of this form does not guarantee a reservation; each application is reviewed by our staff ... send a confirmation email within 24 hours'; 'All non-holiday weekends in July and August have a 3 night minimum stay. Canada Day weekend (July 2 - 5) has a 4 night minimum stay. Civic Holiday weekend (July 30 - August 2) has a 5 night minimum stay. Labor Day weekend (Sept. 3 - 6) has a 3 night minimum stay.'; 'If your trailer is above 23', please select premium-serviced as your first choice, as most of our regular-serviced sites will not fit trailers above 23'. If your trailer is between 20 - 23 feet (and you don't require 50-Amp) please select a combo of both regular and premium-serviced'; check-in 1-10 PM, check-out 11 AM; deposit two nights + reservation fee $8.85 + tax",
+    "https://landsendpark.com/static/media/lep_map_newest2.3de381f315e4a930a3d2.png (park map, legend regular serviced / premium serviced / premium serviced 50 amp / unserviced / seasonal / camping cabin; Bay View Circle sites A (regular) and B-G (premium) south of Corey Crescent beside the Beach and Boat Docks on the water; main loops north of the road; scale bar 100 m)",
+    "https://campinginontario.ca/campgrounds/lands-end-park/ (operator-supplied: 'Open May 1 - Oct 12'; '$45 - $115 Daily Rate'; 59 Corey Cres, Tobermory; (519) 596-2523; '36 x Full Season', '29 x Overnight Tenting Sites', '50 x Overnight RV Sites', '9 x Rental Units'; '96 ELECTRICAL + WATER', '19 NO SERVICES', '50 MAX AMPERAGE', '40ft RV MAX LENGTH')",
+    "Google Maps panel (headless, 2026-12-14): 'Lands End Park' 4.3, Campground, 59 Corey Cr, Hay Bay Road, Tobermory; +1 519-596-2523; website landsendpark.com; point 45.239673,-81.682882 (count hidden)",
+    "RV Life Algolia (2026-12-14): 'Lands End Park', Tobermory - commercial, star_rating 4, cg_rating_count 28, cg_site_count 116, price_level 3, avg_rate 45",
+    "python3 audit/price_research/gateways.py 45.23838,-81.68217 -> 'Bruce Peninsula NP (national park, 2 km)'",
+    "Esri World_Imagery exports (plain curl): 400 m half-width at 45.2370,-81.6822; 300 m half-width at 45.2399,-81.6836"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 54, "nightly_high": 80, "currency": "CAD", "reservation_fee": 8.85, "extra_person": {"included": 2, "included_children": 3, "amount": 10, "per": "night", "child": 4, "child_max_age": 17}, "extra_vehicle": {"included": 1, "amount": 8, "per": "night"}, "tax": {"included": false, "name": "HST"}, "checked": "2026", "note": "2026, before tax. Value season (May 1 - June 11, Sept 7 - Oct 12): regular serviced C$54, premium serviced C$64, 50-amp C$67. Summer (June 12 - Sept 6): C$66 / C$77 / C$80. Unserviced sites (C$44 / C$54) are meant for small units. Extra adult C$8 in value season, C$10 in summer. Read 2026-12-14."},
+      "source": "https://landsendpark.com/#/rates ('2026 Rates', 'All site rates cover 2 adults, 3 children under 18, and 1 vehicle', 'Nightly Rate (before tax)'), read 2026-12-14 in headless Chromium",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": false},
+      "source": "https://landsendpark.com/#/rates ('Serviced 50 Amp (50 Amp outlet and water tap ...)'; 'None of our sites have sewer hookup.'), read 2026-12-14",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 124, "max_rig_ft": 40},
+      "source": "https://campinginontario.ca/campgrounds/lands-end-park/ (36 Full Season + 29 Overnight Tenting + 50 Overnight RV + 9 Rental Units = 124; '40ft RV MAX LENGTH'), read 2026-12-14",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "dump": true, "potable_water": true, "camp_store": true},
+      "source": "https://landsendpark.com/#/rates ('We have a free dump station') + park map (washroom/shower building, 'Drinking Water', 'Reception, Store & Boat Rentals'), read 2026-12-14",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-01", "closes": "10-12"},
+      "source": "https://landsendpark.com/#/rates ('Value Season (May 1 - June 11 & Sept 7 - Oct 12)') + Camping In Ontario listing ('Open May 1 - Oct 12'), read 2026-12-14",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://landsendpark.com/#/book", "min_stay": [{"nights": 3, "applies": "weekend"}, {"nights": 4, "applies": "holiday"}], "note": "Bookings are requests reviewed by staff, confirmed by email within 24 hours with a two-night deposit. The 3-night weekend minimum applies only in July and August; holiday weekends take 4 nights at Canada Day, 5 at the Civic Holiday and 3 at Labour Day. Check-in 1-10 pm, check-out 11 am."},
+      "source": "https://landsendpark.com/#/book ('Completion of this form does not guarantee a reservation; each application is reviewed by our staff'; minimum-stay wording), read 2026-12-14",
+      "method": "manual"
+    }
+  },
+  "note": "Quiet forested family campground on Hay Bay Road, 2.5 km from downtown Tobermory and beside Bruce Peninsula National Park, with its own small beach, docks and boat launch on Hay Bay (Lake Huron); Bay View Circle's sites sit across the road by the beach. Quiet time at 11 pm is strictly enforced, and groups of more than two adults must put out campfires then. Most regular serviced sites take units only up to about 23 ft; longer rigs need premium sites. Spring and fall seasonal sites, cabins and a waterfront cabin too. --Claude",
+  "summary": "Operator React site rendered headless (home, rates, book, map), Camping In Ontario listing, Google, RV Life, gateways.py and imagery read. Price gate passes (C$54 regular serviced, value season; Bruce Peninsula NP 2 km anyway). Nightly share 79/124 - not long-stay. Fees, hookups (50 A, water, no sewer), sites 124/40 ft, facilities, season May 1-Oct 12, booking (request form, summer weekend minimums) written manual. WATERFRONT UPGRADE LEAD not waterfront -> bayview (Bay View Circle A-G by the park beach on Hay Bay). Note rewritten.",
+  "flags": [
+    "PRICE GATE passes: cheapest real RV night C$54 (Regular Serviced, value season May 1 - June 11 / Sept 7 - Oct 12, 2026, before tax; the booking page says regular sites fit units of 20-23 ft in part); premium serviced C$64 value / C$77 summer; summer peak C$80 (50 A). Unserviced C$44 is 'meant for small camping units' (not counted). Gateway rule also passes (Bruce Peninsula NP 2 km). Google 4.3 (count hidden); RV Life 4.0 / 28 reviews, $$$.",
+    "LONG-STAY (passes): Camping In Ontario lists 36 Full Season, 50 Overnight RV, 29 Overnight Tenting, 9 rentals - 79 of 124 sites nightly (~64%); seasonal sites offered only for spring/fall on the operator site.",
+    "WATERFRONT UPGRADE LEAD (stored not waterfront -> recommend BAYVIEW): the stored evidence ('loops sit inland in dense forest; Hay Bay shore ~250-400m NW') measured the main loops only. The park map puts Bay View Circle - site A (regular serviced) and B-G (premium serviced), all nightly classes (seasonal sites are green; none here) - south of Corey Crescent right beside the park's Beach and Boat Docks. On Esri (300 m half-width at 45.2399,-81.6836) that circle sits ~20-40 m from the water of the head of Hay Bay, a ~120-150 m-wide island-studded arm of Lake Huron, with the campers' swim beach and a parking area between. The beach is the park's swim area (day use -> not an unused apron), so on-water bayfront isn't earned; the open lake is not in sight from the arm, so coastal shore is doubtful -> bayview for the Bay View Circle sites (the reviewer may call the arm Lake Huron and choose coastal shore instead). Proposed evidence: 'Lands End park map: Bay View Circle sites A-G (nightly regular/premium serviced) beside the park beach and docks on the head of Hay Bay (Lake Huron arm ~120-150 m wide); Esri 45.2399,-81.6836: ~20-40 m to the water across the swim beach/parking -> bayview'.",
+    "MINIMUM STAYS: 3 nights on July/August weekends; 4 (Canada Day), 5 (Civic Holiday), 3 (Labour Day) - time-of-year, not standing. Written as weekend 3 / holiday 4 with the details in booking.note.",
+    "BOOKING: request-form booking reviewed by staff (deposit by Moneris), not instant - platform operator.",
+    "PHONE (519) 596-2523 and WEBSITE https://landsendpark.com/ confirmed. OWNERSHIP private. PIN fine: stored 45.23838,-81.68217 is in the main loops ~155 m SE of Google's reception point 45.239673,-81.682882. Stored sites.count 115 (derived) -> 124 from the operator's own listing counts. discounts.good_sam false (directory-derived) left alone."
+  ]
+}

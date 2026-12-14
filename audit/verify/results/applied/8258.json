@@ -1,0 +1,50 @@
+{
+  "id": 8258,
+  "checked": "2026-12-14",
+  "sources": [
+    "https://www.ontarioparks.ca/park/ivanhoelake (facility icons: 'Campsites (Car Camping) (104)', 'Campsites (Electrical) (63)', 'Campsites (RV Pullthrough) (37)', 'Campsites (Seasonal Campsite Rental) (54)', 'Campsites (Group) (1)', 'Campsites (Total) (105)', 'Comfort Station(s) (2)', 'Showers', 'Laundromat (1)', 'Park Store (1)', 'Toilets (Vault Privies) (9)', 'Trailer Dump / Fill Stations (1)', 'Boat Launch(es) (1)', 'Dog Beaches (1)', 'Fish Cleaning Buildings (1)'; '2026 Operating Dates ... Ivanhoe Lake [Day Use] [Camping] May 15, 2026 to September 20, 2026'; General Information 'Phone: 705-864-0578', mailing address Chapleau, physical address 170 Ivanhoe Lake Road, Foleyet; 'Reserve Online')",
+    "https://www.ontarioparks.ca/park/ivanhoelake/camping ('Ivanhoe Lake offers four campgrounds: Red Pine, Le Rivage, White Birch Hill and La Baie; over half of the campsites have electrical services. Many campsites provide a spectacular view of the lake ... two comfort stations, laundry facilities, vault privies, water taps ... pet beach, fish cleaning station and two beautiful beaches'; 'Seasonal Campsite Program ... seasonal leasing of campsites')",
+    "https://www.ontarioparks.ca/park/ivanhoelake/alerts ('There are currently no park alerts for Ivanhoe Lake')",
+    "https://www.ontarioparks.ca/park/ivanhoelake/maps (points: Gatehouse 48.175915,-82.501216; Visitor Centre 48.152309,-82.513872) + https://www.ontarioparks.ca/pdf/maps/ivanhoelake/IvanhoeLake_CampgroundMap.pdf (2025 campground map: Red Pine 1-29 beside the beach with swimming-area, picnic and comfort-station symbols; Le Rivage 30-68 along the shore, even sites 34-58 on the lake side of its loop; White Birch Hill 69-83 with a 'no trailers' label on the road toward it; La Baie 84-108 on a bay; electrical sites in red)",
+    "https://www.ontarioparks.ca/fees/camping/2026 (Fee Level B Electrical $43.75 / Non-electrical $38.75; Level C Electrical $38.75 / Non-electrical $34.25; AA Electrical $52.50; before HST)",
+    "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp, read 2026-10-12; reservations.ontarioparks.ca not requested this batch - Azure WAF since 2026-12-13): Ivanhoe Lake -2147483606 nightly schedules 1 + 12 + 15 electric ('Electrical Service=15/30 Amps', Red Pine/Le Rivage) at 52.50 / 38.75 / 43.75, 13 non-electric (La Baie, Red Pine, White Birch Hill) at 34.25 and 11 non-electric (La Baie) at 38.75 = 52 nightly sites; equipment 'Trailer or RV up to 32ft' (some 'over 32ft')",
+    "Esri World_Imagery exports (plain curl): 400 m half-width at 48.1738,-82.5040 (Red Pine) and at 48.1695,-82.5025 (Le Rivage)"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 104, "pull_through": true},
+      "source": "https://www.ontarioparks.ca/park/ivanhoelake ('Campsites (Car Camping) (104)', 'Campsites (RV Pullthrough) (37)'), read 2026-12-14",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30},
+      "source": "https://www.ontarioparks.ca/park/ivanhoelake ('Campsites (Electrical) (63)') + GoingToCamp cache audit/state_park_fees/on_booking_fees_2026-10-12.json ('Electrical Service=15/30 Amps' on every electrical schedule), read 2026-12-14",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "vault_toilets": true, "laundry": true, "dump": true, "potable_water": true, "camp_store": true},
+      "source": "https://www.ontarioparks.ca/park/ivanhoelake (icons 'Showers', 'Toilets (Vault Privies) (9)', 'Laundromat (1)', 'Trailer Dump / Fill Stations (1)', 'Park Store (1)') + /camping ('water taps'), read 2026-12-14",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-15", "closes": "09-20", "note": null},
+      "source": "https://www.ontarioparks.ca/park/ivanhoelake ('2026 Operating Dates ... Ivanhoe Lake [Day Use] [Camping] May 15, 2026 to September 20, 2026'), read 2026-12-14",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true},
+      "source": "https://www.ontarioparks.ca/park/ivanhoelake ('Reserve Online'; GoingToCamp cache lists 52 nightly-bookable sites), read 2026-12-14",
+      "method": "manual"
+    }
+  },
+  "note": "Ontario Parks campground on Ivanhoe Lake between Chapleau and Timmins, in four campgrounds: Red Pine beside the main beach, Le Rivage strung along the shore, White Birch Hill and La Baie on a bay. About half of the sites (54) are leased to seasonal campers, leaving about 52 to book by the night. Many sites look out over the lake; there is a second beach with a playground, a pet beach and a fish-cleaning station. --Claude",
+  "summary": "Ontario Parks park page (icons, 2026 dates, phone), camping, alerts and maps pages, 2025 campground map PDF, 2026 fee levels, GoingToCamp cache and imagery read. Sites 104/pull-through confirmed (manual); electric 30 (15/30 A) added; facilities (+laundry, store, water) and season May 15-Sep 20 2026 written. Fees confirmed (levels C/B/AA). 54 of 104 sites seasonal. WATERFRONT DOWN LEAD lakefront -> lakeview. Phone conflict. Note rewritten.",
+  "flags": [
+    "WATERFRONT DOWN LEAD (stored lakefront -> recommend LAKEVIEW): the stored evidence ('west campground loop pads front an open unused sandy apron ... comfort station on the sand') describes Red Pine's lanes ending at the sand - but the campground map marks that sand as the park beach with swimming-area and picnic symbols, so it is the day-use swim beach (a buffer, not an unused apron). Le Rivage's lake-side sites (even 34-58) sit 20-45 m from the shore under continuous canopy on Esri imagery - no pad or open path can be seen, and GoingToCamp per-site waterfront attributes/photos were not readable (WAF; the cache has none). The park page says 'Many campsites provide a spectacular view of the lake'. Unconfirmed on-water -> lakeview. Proposed evidence: 'OP map: Red Pine lanes end at the designated swim beach (day use); Le Rivage lake-side sites 34-58 ~20-45 m from shore under continuous canopy (Esri 48.1695,-82.5025); OP: many sites with a lake view -> lakeview'. LEAD: La Baie (84-108, on a bay) has 11 non-electric sites priced a fee level above the rest (C$38.75 vs C$34.25 in the GTC cache) - possibly premium waterfront; re-check when GoingToCamp per-site attributes are readable.",
+    "SEASONAL SHARE (provincial - not a drop): 'Campsites (Seasonal Campsite Rental) (54)' of 104 car-camping sites; the GoingToCamp cache sells 52 by the night (28 electric). Written into the note.",
+    "PHONE: stored 705-899-2644 is not on the park page; the park page's General Information gives 'Phone: 705-864-0578' (with the Chapleau mailing address). Recommend 705-864-0578 (the number Ontario Parks publishes for the park).",
+    "SEASON: 2026 camping May 15 - September 20 (stored derived approximate 'late September' close replaced). 2027 dates not yet posted.",
+    "FEES confirmed against the 2026 fee table (C level non-electric C$34.25 base; electric C$38.75 / 43.75 / 52.50; La Baie non-electric C$38.75). Not rewritten. TRAILERS: the map labels 'no trailers' on the road toward White Birch Hill, while the GTC cache offers White Birch Hill non-electric sites to trailers up to 32 ft - a site-level conflict; Red Pine/Le Rivage/La Baie take 23-ft rigs regardless.",
+    "PIN fine: stored 48.17350,-82.50350 is in Red Pine by the beach, ~250 m SW of the gatehouse point. Website links (ontarioparks.ca park page + GoingToCamp deep link) are Ontario Parks'. No alerts."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": 8237,
+  "checked": "2026-12-14",
+  "sources": [
+    "https://www.ontarioparks.ca/park/kapkigiwan (facility icons: 'Campsites (Car Camping) (32)', 'Campsites (Electrical) (32)', 'Campsites (RV Pullthrough) (32)', 'Campsites (Total) (32)', 'Comfort Station(s) (1)', 'Showers', 'Park Store (1)', 'Toilets (Vault Privies) (12)', 'Trailer Dump / Fill Stations (1)'; '2026 Operating Dates ... Kap-Kig-Iwan [Day Use] [Camping] May 15, 2026 to October 12, 2026'; General Information 'Phone: 705-544-2050 (May - October) 705-235-1384 (October - April)'; 'Reserve Online')",
+    "https://www.ontarioparks.ca/park/kapkigiwan/camping ('Pine Grove Campground: Enjoy the convenience of electrical, pull-through campsites'; 'Aspen Crescent Campground: ... non-electrical sites that offer a rustic setting. While these sites do not have direct access to water or bathroom facilities, you'll find them nearby at Pine Grove or the centrally located Comfort Station.')",
+    "https://www.ontarioparks.ca/park/kapkigiwan/alerts ('There are currently no park alerts for Kap-Kig-Iwan')",
+    "https://www.ontarioparks.ca/park/kapkigiwan/maps (Gatehouse 47.80119080100,-79.87924004720) + https://www.ontarioparks.ca/pdf/maps/kapkigiwan/KapKigIwan_CampgroundMap.pdf (2026 map: Pine Grove electrical sites 1-32 by the gatehouse/office, with comfort station, trailer sanitation and filling stations; Aspen Crescent regular sites 33-59 ~650 m south-east; Englehart River below with Hell's Gate and High Falls trails)",
+    "https://www.ontarioparks.ca/fees/camping/2026 (Fee Level C: Electrical $38.75, Non-electrical $34.25, before HST)",
+    "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp, read 2026-10-12): Kap-Kig-Iwan -2147483604 - Pine Grove 28 sites 'Electrical Service=15/30 Amps' at 38.75, equipment up to 'Trailer or RV up to 32ft'; Aspen Crescent 25 non-electric at 34.25, equipment '2 Tents' / 'Single Tent' only"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 32, "pull_through": true},
+      "source": "https://www.ontarioparks.ca/park/kapkigiwan ('Campsites (Car Camping) (32)', 'Campsites (RV Pullthrough) (32)', 'Campsites (Total) (32)'), read 2026-12-14",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30},
+      "source": "https://www.ontarioparks.ca/park/kapkigiwan ('Campsites (Electrical) (32)') + GoingToCamp cache audit/state_park_fees/on_booking_fees_2026-10-12.json (Pine Grove 'Electrical Service=15/30 Amps'), read 2026-12-14",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "vault_toilets": true, "dump": true, "potable_water": true, "camp_store": true},
+      "source": "https://www.ontarioparks.ca/park/kapkigiwan (icons 'Showers', 'Toilets (Vault Privies) (12)', 'Trailer Dump / Fill Stations (1)', 'Park Store (1)') + 2026 campground map (water taps, trailer filling station), read 2026-12-14",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true},
+      "source": "https://www.ontarioparks.ca/park/kapkigiwan ('Reserve Online'), read 2026-12-14",
+      "method": "manual"
+    }
+  },
+  "note": "Ontario Parks campground just south of Englehart, above the Englehart River's falls and rapids (Hell's Gate, High Falls), which are reached by trail. Pine Grove holds the electrical pull-through sites; the non-electrical sites at Aspen Crescent are for tents, with water and washrooms at Pine Grove or the comfort station. --Claude",
+  "summary": "Ontario Parks park page (icons, 2026 dates, phones), camping, alerts and maps pages, 2026 campground map, 2026 fee table and GoingToCamp cache read. Sites corrected 43 -> 32 (all electrical pull-through; Aspen Crescent's ~25 non-electric sites are tent-only); electric 30 (15/30 A) added; facilities (+dump, store, water, vault) and booking written manual. Season (manual, May 15-Oct 12) and fee C$38.75 confirmed. Phone conflict. Not waterfront stays. Note rewritten.",
+  "flags": [
+    "SITES: stored 43 ('32 electric pull-through + 11 non-electric') is wrong - the park page now counts 32 car-camping sites, all electrical pull-throughs (Pine Grove). Aspen Crescent's non-electric sites (33-59 on the map, 25 in the GTC cache) are booked for tents only ('2 Tents' / 'Single Tent'), so they don't count for a rig.",
+    "PHONE: stored 705-544-8737 is not on the park page; Ontario Parks publishes '705-544-2050 (May - October)' and '705-235-1384 (October - April)'. Recommend 705-544-2050.",
+    "FEES confirmed: C$38.75 electrical (level C) is the only class a rig can book (the C$34.25 non-electric sites are tent-only); stored fees unchanged. SEASON (manual, May 15 - Oct 12) matches the 2026 dates.",
+    "WATERFRONT: not waterfront KEPT - Pine Grove sits on the upland by the gatehouse; the Englehart River runs in a gorge reached only by trail (2026 map). PIN fine: stored 47.80149,-79.87877 is at the gatehouse/office (47.80119,-79.87924); Pine Grove's loops are ~200 m west. No alerts."
+  ]
+}

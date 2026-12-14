@@ -2133,3 +2133,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8210 Fitzroy (p3-987, ON, not kept): Ontario Parks 'Waterfront campsites are available on the Carp and Ottawa Rivers'; Pine Grove 2-8 and Two Rivers 283-300 are 20-40 m from a Carp channel 25-45 m wide, no open apron on imagery - riverfront/creekside lead.
 - 8304 Durham CA (p3-987, ON, not kept): Riverview loop 299-360 beside the Saugeen (22-35 m wide) under canopy; Campspot tags them 'Near River' - creekside lead.
 - 12756 Oceanside RV Resort (coastal re-check cs-01, BC, now coastal inland): outer pads of the north loop may see Cordova Channel across the lagoon tip and a low spit (200-350 m, no canopy on imagery) - coastal shore only if 3+ are nightly sites and a photo confirms open water.
+- 8258 Ivanhoe Lake (p3-988, ON, now lakeview): La Baie's 11 non-electric sites are priced one fee level up (C$38.75) - possibly premium waterfront; lakefront lead.
+- 8230 Killarney George Lake (p3-988, ON, not kept): Blue Heron Circle 91-99 - lakeview lead at most.
+- 12665 Jordan Valley (p3-988, ON, not kept): Twenty Mile Creek - creekside lead, no site placed.
+- 8286 Guelph Lake (p3-988, ON, lakeview kept): the shore rows (Driftwood 121-137, Meadowvale 182-188) sell only as seasonal 'Premium Unserviced (waterfront)' - no nightly waterfront class.

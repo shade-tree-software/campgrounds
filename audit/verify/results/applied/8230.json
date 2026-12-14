@@ -1,0 +1,42 @@
+{
+  "id": 8230,
+  "checked": "2026-12-14",
+  "sources": [
+    "https://www.ontarioparks.ca/park/killarney (facility icons: 'Campsites (Car Camping) (153)', 'Campsites (RV Pullthrough) (9)', 'Campsites (Walk In) (7)', 'Campsites (Radio Free) (24)', 'Campsites (Backcountry) (214)', 'Comfort Station(s) (1)', 'Showers', 'Park Store (1)', 'Toilets (Vault Privies) (13)', 'Trailer Dump / Fill Stations (1)', 'Camping - Winter'; no electrical-campsite icon; '2026 Operating Dates ... Killarney [Day Use] [Camping] [Roofed Accommodation] [Backcountry Camping] [Winter Operating Dates] January 1, 2026 to December 31, 2026'; 'Phone: 705-287-2900'; 960 Highway 637)",
+    "https://www.ontarioparks.ca/park/killarney/camping ('George Lake Campground is open for camping all year. The main gates are closed during the snowy season and the campground and yurts become \"walk in\" from approximately the end of November to the beginning of May. Guests get toboggans to carry their gear.'; 'Campground \"D\" – sites #82 to #113 including the East Beach are radio-free.'; 'The comfort station is closed from Thanksgiving until Victoria Day weekend. Potable water, sinks and flush toilets are available in the heated bathrooms that are attached to the main park office.')",
+    "https://www.ontarioparks.ca/park/killarney/maps (Gatehouse - George Lake Campground 46.012567,-81.401889) + https://www.ontarioparks.ca/pdf/maps/killarney/george_lake_campground.pdf (2026 map: loops Trout Creek 7-29, Lynx Circle, Skunk Hollow, Squirrel Lodge, Woodchuck, Bear Alley, Raccoon, Rabbit's Path, Bobcat, Spruce Grouse Blvd., Trailer Court 141-151, Groundhog, Mallard Dr., Chickadee, Red Deer Ridge, Blue Heron Circle 91-99; legend 'comfort station with showers & laundry facilities', pull-through sites, water taps; 'Trailer Dumping Station (1 km)' on Highway 637; Main Beach and Second Beach)",
+    "https://www.ontarioparks.ca/fees/camping/2026 (Fee Level A Non-electrical Regular $42.00, before HST)",
+    "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp, read 2026-10-12): Killarney -2147483601 - one schedule of 151 sites in 'George Lake A', 'George Lake B & C', 'George Lake D', all 'Service Type=Non-Electric', equipment up to 'Trailer or RV up to 32ft', C$42.00 every date read"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 153, "pull_through": true},
+      "source": "https://www.ontarioparks.ca/park/killarney ('Campsites (Car Camping) (153)', 'Campsites (RV Pullthrough) (9)'), read 2026-12-14",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 0},
+      "source": "https://www.ontarioparks.ca/park/killarney (no electrical-campsite facility) + GoingToCamp cache (all 151 George Lake sites 'Service Type=Non-Electric'), read 2026-12-14",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "flush_toilets": true, "vault_toilets": true, "potable_water": true, "dump": true, "camp_store": true},
+      "source": "https://www.ontarioparks.ca/park/killarney (icons 'Showers', 'Toilets (Vault Privies) (13)', 'Trailer Dump / Fill Stations (1)', 'Park Store (1)') + /camping (heated bathrooms with flush toilets and potable water at the park office) + george_lake_campground.pdf ('comfort station with showers & laundry facilities'; 'Trailer Dumping Station (1 km)'), read 2026-12-14",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true},
+      "source": "https://www.ontarioparks.ca/park/killarney (Reserve Online; GoingToCamp cache sells 151 George Lake sites), read 2026-12-14",
+      "method": "manual"
+    }
+  },
+  "note": "Killarney's only drive-in campground, among rock ridges on George Lake off Highway 637; the rest of the park is backcountry. Campground D (sites 82-113, with East Beach) is radio-free. From about the end of November to early May the gates are closed and the campground is walk-in only, so a rig can't reach the sites then; the comfort station with showers closes from Thanksgiving to Victoria Day, leaving the heated washrooms at the park office. The trailer dump station is 1 km out on Highway 637. --Claude",
+  "summary": "Ontario Parks park page (icons, 2026 dates, phone), camping, maps pages, 2026 George Lake campground map, 2026 fee table and GoingToCamp cache read. Sites 126 -> 153 (9 pull-through); electric 0 (all non-electrical) added; facilities (showers/laundry, flush, vault, water, dump, store) and booking written manual. Fee C$42 and phone confirmed. Stored manual year_round conflicts with walk-in-only winter - flagged, not overwritten. Not waterfront stays. Note rewritten.",
+  "flags": [
+    "SEASON CONFLICT (stored season is MANUAL - not overwritten): stored year_round true. The camping page says George Lake is 'open for camping all year' BUT 'The main gates are closed during the snowy season and the campground and yurts become \"walk in\" from approximately the end of November to the beginning of May' - no drive-in camping for a rig then. Suggest the reviewer change season to opens ~05-01, closes ~11-30 with note 'Drive-in from about early May to the end of November; walk-in winter camping (toboggans) the rest of the year; comfort station closed Thanksgiving to Victoria Day.' Written into the note meanwhile.",
+    "SITES: stored 126 car sites -> 153 per the park page (GoingToCamp cache sells 151; 7 walk-in and 6 yurts besides). All non-electrical (hookups.electric 0); GTC equipment allows trailers/RVs up to 32 ft, so a 23-ft rig fits.",
+    "FEES confirmed: C$42.00 non-electrical (fee level A), before HST; stored fees unchanged.",
+    "WATERFRONT: not waterfront KEPT. On the 2026 map most loops sit back in the woods from George Lake behind Main Beach / Second Beach (day-use beaches); Blue Heron Circle (91-99) and the D loop near East Beach approach the north-east arm, but under Shield canopy with no per-site waterfront attributes readable (GTC walled) no site can be shown on the water - lakeview lead for Blue Heron Circle at most.",
+    "PHONE 705-287-2900 confirmed. PIN fine: stored 46.0136,-81.4033 is ~150 m north-west of the George Lake gatehouse point (46.012567,-81.401889), inside the campground. Websites are Ontario Parks'."
+  ]
+}

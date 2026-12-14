@@ -1,0 +1,52 @@
+{
+  "id": 12665,
+  "checked": "2026-12-14",
+  "sources": [
+    "https://jordanvalleyresort.com/ ('Looking for a Overnight Campsite? Book Here!' -> https://app.fireflyreservations.com/reserve/property/jordanValleyResort; 'Nestled in the heart of Niagara's Twenty Valley wine region amidst a lush Carolinian forest ... Our park has both sunny sites along the Twenty Mile Creek, and tree-lined forest sites'; 'Seasonal Sites/Reservation: (905)562-6562'; 'Seasonal RV Sites ... Season operates from April 1st – October 30th.'; 'Transient Sites/Camping ... Book Now'; 'Cottage Rentals'; amenities Swimming Pool, Laundry, Canoe Launch, Dog Park, Playground, Volleyball Court, Hi-Speed Wifi; Google widget 'Rated 4.5 out of 5' 'Based on 285'; menu 'Trailer Sales' -> https://www.phresorts.ca/properties)",
+    "https://jordanvalleyresort.com/seasonal-sites/ ('Looking For A Seasonal Site For Your Trailer? ... Season operates from April 1st – October 30th (7-months).'; 'Sites are limited'; camp@jordanvalleyresort.com)",
+    "https://app.fireflyreservations.com/reserve/property/jordanValleyResort (Firefly property page, plain curl: unit types 'Lodging (Cottage/RV Rental/Ready Tent)', 'RV Site', 'Tent Site'; classes 'RV serviced sites', 'Tent Sites', 'Cottage Sites', 'READY CAMP RV', 'READY CAMP TENT'; amenity filters '30 amp', 'Coin Laundry', 'Dump Station', 'Fenced Dog Area', 'Fits RVs up to 20ft', 'Fits RVs up to 28 ft', 'Fits RVs up to 40 ft', 'Flushing Toilets', 'Pool', 'Pull-Through', 'Sewer Hookup', 'Showers', 'Water hookup', 'Wifi ($)'; max-search-date 09-10-2027)",
+    "Firefly visitor search (headless Chromium, default UA, under the lock, 2026-12-14, RV Site 2027-05-12/13): /Reserve/SearchForAvailableUnits answered '{\"Success\":false,\"Message\":\"Error searching availability...\",\"ErrorCode\":\"Recaptcha\"}' - not retried; no rate read",
+    "https://www.phresorts.ca/properties ('PARK HILL RESORTS INC. - RV Park & Resort Management -'; 'RVs for Sale' list of trailers/park models on numbered sites at other resorts; none at Jordan Valley on 2026-12-14)",
+    "RV Life Algolia (2026-12-14): 'Jordan Valley Resort', Vineland - commercial, star_rating 3.5, cg_rating_count 17, cg_site_count 116, price_level 3, avg_rate 50",
+    "python3 audit/price_research/gateways.py 43.14972,-79.37514 -> 'Niagara Falls (attraction, 24 km)'",
+    "https://campinginontario.ca/campgrounds/jordan-valley-resort/ and /jordan-valley-campground/ - 404; site search found no listing",
+    "Esri World_Imagery export (plain curl): 400 m half-width at 43.1505,-79.3752 (older capture)"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {"electric": 30, "water": true, "sewer": true},
+      "source": "https://app.fireflyreservations.com/reserve/property/jordanValleyResort (amenity filters '30 amp', 'Water hookup', 'Sewer Hookup' on its RV serviced sites), read 2026-12-14",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"max_rig_ft": 40, "pull_through": true},
+      "source": "https://app.fireflyreservations.com/reserve/property/jordanValleyResort (amenity filters 'Fits RVs up to 40 ft', 'Pull-Through'), read 2026-12-14",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true, "dump": true, "wifi": true},
+      "source": "https://app.fireflyreservations.com/reserve/property/jordanValleyResort ('Showers', 'Flushing Toilets', 'Coin Laundry', 'Dump Station', 'Wifi ($)') + https://jordanvalleyresort.com/ (Laundry, Hi-Speed Wifi), read 2026-12-14",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "04-01", "closes": "10-30", "note": "The operator posts the April 1 - October 30 season for its seasonal sites; transient dates are not stated separately."},
+      "source": "https://jordanvalleyresort.com/seasonal-sites/ ('Season operates from April 1st – October 30th (7-months).'), read 2026-12-14",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://app.fireflyreservations.com/reserve/property/jordanValleyResort", "note": "Overnight RV and tent sites book online (Firefly); seasonal sites by inquiry."},
+      "source": "https://jordanvalleyresort.com/ ('Looking for a Overnight Campsite? Book Here!' -> Firefly) + seasonal-sites page (inquiry form), read 2026-12-14",
+      "method": "manual"
+    }
+  },
+  "note": "Niagara wine-country campground in Carolinian forest at Jordan/Vineland, with sunny sites along Twenty Mile Creek and shaded forest sites; seasonal and overnight sites, plus cottage, tiny-home and ready-camp rentals. Pool, fenced dog park and a canoe/kayak launch. Trailers on seasonal sites are resold through Park Hill Resorts. --Claude",
+  "summary": "Operator home + seasonal pages, Firefly property page (amenities; visitor search refused with a reCAPTCHA error), Park Hill Resorts sales page, RV Life, gateways.py and imagery read. Hookups 30/water/sewer, 40 ft + pull-through, facilities (+flush, dump, wifi), season Apr 1-Oct 30 (seasonal-site season) and booking (Firefly URL) written manual. No posted nightly rate; price gate passes on the Niagara Falls gateway (24 km). Not waterfront stays (creekside lead). Note rewritten.",
+  "flags": [
+    "PRICE GATE passes on the gateway rule: no nightly rate is posted on the operator site and the Firefly search refused (reCAPTCHA error, not retried); RV Life gives $$$ (price_level 3, avg_rate C$50). Even if over C$69, gateways.py finds Niagara Falls 24 km away. Price indicator: active Firefly booking engine + RV Life tier.",
+    "PRESENCE passes: working website with phone (905) 562-6562; the site's own Google widget shows 'Rated 4.5 out of 5' 'Based on 285' (Google reviews). RV Life 3.5 from 17 reviews (under 25, so not the <4.0 drop test).",
+    "LONG-STAY (not a drop): the home page leads with overnight camping ('Looking for a Overnight Campsite? Book Here!') and Firefly sells RV serviced and tent sites by the night; seasonal sites are 'limited'. The stored 75 overnight / 38 seasonal split came from an operator listing that no longer resolves (no Camping In Ontario listing found) - unverified, but nothing contradicts a transient-majority park. 'Trailer Sales' links to Park Hill Resorts Inc. ('RV Park & Resort Management'), which resells RVs/park models on seasonal sites at its resorts (none at Jordan Valley today) - trailer resale, not lot sales (test 5 not failed).",
+    "WATERFRONT LEAD (no change, stays not waterfront): the operator says 'sunny sites along the Twenty Mile Creek' (creek ~10-20 m wide - creekside size), but Firefly has no creekside class, no site map is published, and the Esri capture (old) shows the trailer loops on the bench 150-250 m west of the creek through woods, with an open meadow by the creek near the Jordan Rd bridge that may now hold sites. No nightly creek sites can be named -> stays not waterfront; creekside re-audit lead if a site map appears.",
+    "FIT: Firefly filters include 'Fits RVs up to 20ft' sites alongside 28 ft and 40 ft - a 23-ft rig books the larger classes; price whichever class allows a Motorhome Class C when the engine is readable.",
+    "PHONE (905) 562-6562 and WEBSITE https://jordanvalleyresort.com/ confirmed. OWNERSHIP private confirmed. PIN fine: stored 43.14972,-79.37514 sits beside the trailer loops on the bench (RV Life's point 43.15195,-79.37526 is at the entrance road, ~250 m north). Stored sites.count 113 (from the old listing) left as is; RV Life says 116 - neither confirmable on an operator page."
+  ]
+}
