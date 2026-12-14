@@ -1,0 +1,41 @@
+{
+  "id": 8181,
+  "checked": "2026-12-14",
+  "sources": [
+    "https://www.ontarioparks.ca/park/saublefalls (2026 Operating Dates: Day Use + Camping 'April 24, 2026 to November 1, 2026'; icons 'Campsites (Car Camping) (152)', 'Campsites (Electrical) (79)', 'Campsites (RV Pullthrough) (8)', 'Campsites (Radio Free) (99)', 'Comfort Station(s) (3)', Showers, 'Laundromat (2)', 'Toilets (Vault Privies) (6)', 'Trailer Dump / Fill Stations (1)', 'Park Store (1)'; 'Alerts 0'; 'Phone: 519-422-1952')",
+    "https://www.ontarioparks.ca/park/saublefalls/camping ('Sauble Falls is a smaller park with a range of campsites including some with electrical service in two campgrounds. All sites are convenient to the showers and comfort stations.'; 'West Campground is radio-free.')",
+    "https://www.ontarioparks.ca/park/saublefalls/maps ('Gatehouse Latitude: 44.6734319 Longitude: -81.2570725') + /pdf/maps/saublefalls/campground_map.pdf (published 2025-09-25, 300 m scale bar: West Campground 'Radio/Generator Free (1-98)' with its north row 3-27 along a 'Steep Hill' and fence above the Sauble River; East Campground (99-152) inside a river bend, its north and east rows ~40-60 m from the water; comfort stations 'Accessible Washrooms, Showers, Laundry'; trailer dumping and fill stations; water taps)",
+    "reservations.ontarioparks.ca not requested (Azure WAF captcha per p3-974..990); audit/state_park_fees/on_booking_fees_2026-10-12.json (Sauble Falls -2147483547, read 2026-10-12): electrical (all 'Electrical Service=15/30 Amps') 74 at 47.50 + 5 at 52.50; non-electrical 72 at 42.00; electrical schedules allow 'Trailer or RV over 32ft' (one West site only up to 25 ft), non-electrical up to 32 ft; same in 2027; 151 bookable",
+    "Esri World_Imagery export (plain curl), 380 m half-width at 44.6755,-81.2550, with 2x crops of each campground (a 170 m export returned HTTP 500)"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {"electric": 30},
+      "source": "audit/state_park_fees/on_booking_fees_2026-10-12.json (every electrical schedule 'Electrical Service=15/30 Amps'); park page 'Campsites (Electrical) (79)', read 2026-12-14",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 152, "pull_through": true},
+      "source": "https://www.ontarioparks.ca/park/saublefalls icons 'Campsites (Car Camping) (152)', 'Campsites (RV Pullthrough) (8)', read 2026-12-14",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "showers": true, "laundry": true, "vault_toilets": true, "potable_water": true, "dump": true, "camp_store": true},
+      "source": "campground_map.pdf legend 'Comfort Station - Accessible Washrooms, Showers, Laundry', water taps, trailer dumping + fill stations; park page icons (Vault Privies 6, Park Store 1), read 2026-12-14",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true},
+      "source": "GTC cache 2026-10-12: 151 Sauble Falls campsites bookable on reservations.ontarioparks.ca; camping page 'Reservations can be made online or by phone', read 2026-12-14",
+      "method": "manual"
+    }
+  },
+  "note": "Ontario Parks park on the Sauble River just above Sauble Falls, a few km inland from Sauble Beach. Two wooded campgrounds sit either side of Sauble Falls Parkway: West, radio- and generator-free, with its north row behind a fence at the top of a steep slope above the river, and East inside a bend of the river. Non-electrical sites take rigs up to 32 ft. --Claude",
+  "summary": "Park page (icons, dates, phone), camping page, maps page + campground map PDF, GTC fee cache and imagery read. Season Apr 24-Nov 1 2026 confirmed (manual, unchanged). Fees 42.00 / 47.50 / 52.50 confirmed. Sites 152 + pull-throughs confirmed (now manual); hookups electric 30 added; facilities added; reservable confirmed. Riverfront not supported: downgrade to not waterfront recommended. Pin fine. Note rewritten.",
+  "flags": [
+    "WATERFRONT DOWNGRADE recommended: riverfront -> not waterfront (unsure = down). The 2025 campground map draws West Campground's north row (3-27) behind a fence along a 'Steep Hill' above the Sauble River, and East Campground's north (99-110) and east (133-139) rows ~40-60 m back from the river (map scale bar). No site is on the bank. Imagery: both campgrounds under continuous canopy, a tree strip along every bank. The stored evidence ('sites ~1-10 ... line the Sauble (Rankin) River bank') is not borne out - the map's riverside rows are 3-27, on a fenced bluff. The river is ~50-80 m wide here (not a creek). Riverview lead for West 3-27 (bluff top, could look down on the river in leaf-off) - no site photo could be read (booking site walled). COASTAL: Lake Huron at Sauble Beach is ~2 km west - no coastal claim.",
+    "SPLIT: West (1-98) and East (99-152) have separate entrances off Sauble Falls Parkway, centroids ~0.5 km apart - no split (under ~1 km).",
+    "PIN fine: stored 44.67631,-81.25299 is inside East Campground's loop (gatehouse 44.67343,-81.25707 at the West entrance, ~400 m SW). No move.",
+    "FEES confirmed (stored 42.00 non-electrical; electrical 47.50/52.50 via the 5.5 surcharge). PHONE 519-422-1952 confirmed. WEBSITES live (ontarioparks.ca page; GoingToCamp deep link resourceLocationId -2147483547 matches the cache, walled - kept). OWNERSHIP provincial confirmed. No seasonal-campsite program listed for this park."
+  ]
+}

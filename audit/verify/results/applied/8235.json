@@ -1,0 +1,44 @@
+{
+  "id": 8235,
+  "checked": "2026-12-14",
+  "sources": [
+    "https://www.ontarioparks.ca/park/restoule (2026 Operating Dates: Restoule Day Use + Camping 'May 8, 2026 to October 13, 2026'; icons 'Campsites (Car Camping) (264)', 'Campsites (Electrical) (97)', 'Campsites (RV Pullthrough) (13)', 'Campsites (Seasonal Campsite Rental) (20)', 'Campsites (Walk In) (10)', 'Campsites (Group) (3)', 'Campsites (Backcountry) (11)', 'Comfort Station(s) (2)', Showers, 'Laundromat (2)', 'Toilets (Vault Privies) (15)', 'Toilets (Interior Earth Pit) (11)', 'Trailer Dump / Fill Stations (1)', 'Park Store (1)'; 'Alerts 0'; 'Phone: 705-729-2010')",
+    "https://www.ontarioparks.ca/park/restoule/camping ('Putts Point and Bells Point Campgrounds feature private campsites without electricity. Flush and vault toilets, laundry facilities and showers are available in Putts Campgrounds.'; 'Kettle Point Campground contains the parks 97 electrical campsites. The campground also offers flush and vault toilets, laundry facilities and showers.'; seasonal leasing: 'The park offers non-electrical campsites only. Non-electrical campsites are available in the Putts Point Campground. These sites are close to the parks newest comfort station, 2 main beaches, dog beach, docks, and boat launch.')",
+    "https://www.ontarioparks.ca/park/restoule/alerts (no campground alerts, 2026-12-14)",
+    "https://www.ontarioparks.ca/park/restoule/maps ('Gatehouse Latitude: 46.065506 Longitude: -79.765654') + /pdf/maps/restoule/Restoule_CampgroundMap.pdf (2025, scale bar: Kettle Point 401-499 electrical, Putts Point 201-309, Bells Point 1-15, 54-67 and 'Radio/Generator Free Area 16-53, 151-160', walk-ins 151-160 at the east tip by the boat launch; swim beach at Putts Point; water taps; trailer sanitation station by the park office)",
+    "reservations.ontarioparks.ca not requested (Azure WAF captcha per p3-974..990); audit/state_park_fees/on_booking_fees_2026-10-12.json (Restoule -2147483557, read 2026-10-12): non-electrical 152 at 38.75 + 19 at 42.00 (Bells/Putts, RVs over 32 ft allowed) + 1 tent-only at 46.50; electrical (Kettle Point, all 'Electrical Service=15/30 Amps') 12 at 38.75, 68 at 43.75, 7 at 47.50, 10 at 52.50; same in 2027; 269 bookable",
+    "Esri World_Imagery exports (plain curl): 650 m half-width at 46.0560,-79.7610; 1300 m at 46.0600,-79.7680; 350 m at 46.0582,-79.7615",
+    "https://api.open-meteo.com/v1/elevation?latitude=46.0585&longitude=-79.7605 -> 233.0"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 264, "pull_through": true},
+      "source": "https://www.ontarioparks.ca/park/restoule icons 'Campsites (Car Camping) (264)', 'Campsites (RV Pullthrough) (13)', read 2026-12-14",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30},
+      "source": "audit/state_park_fees/on_booking_fees_2026-10-12.json (every Kettle Point electrical schedule 'Electrical Service=15/30 Amps'); camping page 'Kettle Point Campground contains the parks 97 electrical campsites', read 2026-12-14",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "vault_toilets": true, "showers": true, "laundry": true, "potable_water": true, "dump": true, "camp_store": true},
+      "source": "https://www.ontarioparks.ca/park/restoule/camping ('flush and vault toilets, laundry facilities and showers') + park page icons (Trailer Dump / Fill Stations 1, Park Store 1) + campground map water taps, read 2026-12-14",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true},
+      "source": "GTC cache 2026-10-12: 269 Restoule campsites bookable on reservations.ontarioparks.ca; park page 'Reserve Online', read 2026-12-14",
+      "method": "manual"
+    }
+  },
+  "note": "Ontario Parks park on the north shore of Restoule Lake, with three campgrounds in hardwood forest off one park road: Kettle Point holds all the electrical sites; Putts Point and Bells Point are non-electrical, Putts beside the two main beaches, docks and boat launch, and part of Bells Point is a radio- and generator-free area. 20 Putts Point sites are in the seasonal campsite program. --Claude",
+  "summary": "Park page (icons, dates, phone), camping page, alerts, maps page + campground map PDF, GTC fee cache and imagery read. Season May 8-Oct 13 2026 confirmed (manual, unchanged). Fees 38.75/42.00 non-electrical (electrical 38.75-52.50) confirmed. Sites 264 + pull-throughs confirmed; hookups electric 30 added; facilities expanded; reservable confirmed. Lakeview cannot be shown under canopy - downgrade to not waterfront recommended. Pin is in the lake - move proposed. Note rewritten.",
+  "flags": [
+    "WATERFRONT DOWNGRADE recommended: lakeview -> not waterfront (unsure = down). The campground map draws Putts Point sites 233-239 and 248-254 and Bells Point 30-41 within ~30-60 m of the Restoule Lake shore, but the stored evidence itself says they are 'separated from water by day-use swim beaches/boat launches', and on Esri imagery the whole campground is under unbroken hardwood canopy to the shoreline (no pad visible anywhere; the open ground at the shore is the Putts Point swim beach ~46.0570,-79.7601, day use). No GTC per-site waterfront tag or site photo could be read (booking site walled), so no named site can be shown with a view. Lakeview re-audit lead for 248-254 and 233-239 if site photos become readable.",
+    "PIN MOVE (~320 m): stored 46.0565,-79.7635 is IN Restoule Lake ~50 m off the shore west of the Putts Point beach. Put it on the Putts Point loops (the middle of the three campgrounds) at ~46.0585,-79.7605 (Open-Meteo 233 m; stored 211, the lake surface). Approximate under canopy (+/-150 m), placed by scaling the campground map from the Putts Point swim beach. Kettle Point centres ~46.0586,-79.7628 and Bells Point ~46.0592,-79.7550.",
+    "SPLIT: three campgrounds off one park road, centroids ~180-400 m apart - no split.",
+    "SEASONAL: 20 non-electrical Putts Point sites in the provincial seasonal program (park page icon). Provincial - no long-stay test.",
+    "FEES confirmed (stored 38.75-42.00 non-electrical; electrical 38.75/43.75/47.50/52.50); the 46.50 schedule is one tent-only site. Every RV schedule allows rigs over 32 ft. PHONE 705-729-2010 confirmed. WEBSITES live (ontarioparks.ca page; GoingToCamp deep link resourceLocationId -2147483557 matches the cache, walled - kept). OWNERSHIP provincial confirmed. No winter camping."
+  ]
+}

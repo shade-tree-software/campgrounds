@@ -1,0 +1,54 @@
+{
+  "id": 12694,
+  "checked": "2026-12-14",
+  "sources": [
+    "https://www.rollinghillsottawa.com/ ('Ottawa's premier adults-only (21+) RV Park'; 'big-rig friendly RV sites, all with 30 & 50 amp power, water and sewer hook-ups'; 'Now Open For Year-Round Camping : Rolling Hills has fully winterized water pipes and with 50A+sewer at every site'; 'We currently have seasonal sites available for the 2026 season'; 'free Starlink-backed high-speed Wi-Fi to all overnight/short-term guests'; 'We do not allow tent, cargo trailer or car camping. All RVs must be self contained and manufactured.'; 'Free washrooms with four unisex showers'; park store; paid laundromat; heated outdoor pool; 'Reservation Software by ResNexus'; 613-833-2974)",
+    "https://www.rollinghillsottawa.com/Frequently-Asked-Questions.html ('We are open year-round!'; 'Outside of our overnight section (The Loop) we offer seasonal stays'; 'All sites have 30/50A power plus water and sewer connections'; 'Our largest pull-thru sites are over 60 feet in length and our premium back-in sites are up to 80 feet long'; 'one day free if they book for 7 days or 20% off if they book for a month'; 'We are not on the water, but you can see the Ottawa River from the campground'; 'Our winterized sites are 131 through 154'; 'No one under 21 years may visit or stay with any short-term guest')",
+    "https://www.rollinghillsottawa.com/Seasonal-Rates-2026.html (winter 2026-27 C$5,400 + hydro; monthly C$1,300 Nov-Apr, from C$800 May-Jun/Sep-Oct, C$950 Jul/Aug; summer 2027 seasons C$3,570-4,665; before HST; no nightly rate)",
+    "https://www.rollinghillsottawa.com/Policies.html ('adults-only (21+)'; 'All motorhome towed vehicles and trailers must disconnect and reconnect in the main parking lot'; 'Maximum of 6 guests per site'; 'No tents, tent trailers, cargo trailers or car/van camping is permitted. No non-commercial RVs. All RVs must be self-contained'; rigs must meet 'minimum quality standards'; check-in 1 pm / out 11 am)",
+    "https://resnexus.com/resnexus/reservations/book/43C53BA7-1F2D-4D2C-87CB-D4CBA1D45336 - ResNexus booking engine, NOT opened (Incapsula; never automated per batch rules)",
+    "Google Maps panel (headless, default UA, 2026-12-14): 'Rolling Hills RV Park Ottawa / 4.5 / Campground', +1 613-833-2974, https://www.rollinghillsottawa.com/, 1566 Canaan Rd; review count hidden",
+    "trip_data/rvlife_ON.json (RV Life 'Rolling Hills Campground', fetched 2026-10-07): 4 stars, 34 reviews, $$$ tier, avg rate 48, 90 sites",
+    "audit/price_research/gateways.py 45.51936,-75.33354 -> Ottawa (metro, 30 km); no Camping In Ontario listing (slug rolling-hills-rv-park 404; site search empty)",
+    "Esri World_Imagery export (plain curl): 280 m half-width at 45.5194,-75.3330"
+  ],
+  "groups": {
+    "season": {
+      "values": {"year_round": true, "opens": null, "closes": null,
+                 "note": "Year-round on the winterized sites 131-154 (November 1 - April 30); the pool runs late May to October 31."},
+      "source": "https://www.rollinghillsottawa.com/Frequently-Asked-Questions.html ('We are open year-round!'; 'Our winterized sites are 131 through 154') + home page 'Now Open For Year-Round Camping', read 2026-12-14",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.rollinghillsottawa.com/Frequently-Asked-Questions.html ('All sites have 30/50A power plus water and sewer connections'), read 2026-12-14",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"max_rig_ft": 80, "pull_through": true},
+      "source": "https://www.rollinghillsottawa.com/Frequently-Asked-Questions.html ('largest pull-thru sites are over 60 feet in length and our premium back-in sites are up to 80 feet long'), read 2026-12-14",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": true, "camp_store": true},
+      "source": "https://www.rollinghillsottawa.com/ (washrooms with four unisex showers and bathroom stalls, park store, paid laundromat, Starlink Wi-Fi for overnight guests) + FAQ, read 2026-12-14",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://resnexus.com/resnexus/reservations/book/43C53BA7-1F2D-4D2C-87CB-D4CBA1D45336"},
+      "source": "https://www.rollinghillsottawa.com/ ('Check Availability' -> ResNexus booking engine; 'Reservation Software by ResNexus') + FAQ ('Online 24 hours a day'), read 2026-12-14",
+      "method": "manual"
+    }
+  },
+  "note": "ADULTS ONLY: the site holder must be 21+, and no one under 21 may stay with a short-term guest.\nRV park at 1566 Canaan Rd in Cumberland, ~30 min east of downtown Ottawa, among farm fields with a distant view of the Ottawa River. Mostly seasonal: overnight guests use a separate section (The Loop) of roughly a third of the ~90 sites (imagery estimate); the rest are seasonal and monthly sites. Tents, tent trailers and van camping are not allowed, rigs must meet the park's appearance standards, and a motorhome's towed car is unhooked in the main lot. Stays of 7 nights get one night free. --Claude",
+  "summary": "Operator home, FAQ, seasonal rates and policies pages, Google panel, RV Life cache, gateways and imagery read (ResNexus not opened). Season changed May 1-Oct 31 -> year-round (winterized sites 131-154); hookups 50/water/sewer, sites (80 ft, pull-throughs), facilities and booking (ResNexus) confirmed as manual. No nightly rate posted; price gate passes on the Ottawa gateway (30 km). Adults-only and mostly-seasonal lines lead the note. Not waterfront confirmed.",
+  "flags": [
+    "PRICE: no nightly rate on the operator's pages (only seasonal/monthly); the price indicator is the live ResNexus engine (not opened, per batch rule) plus RV Life $$$ (avg 48). The stored note's 'peak-July full-hookup pull-thru quoted ~$116' had no source I could read; dropped from the note. Price gate passes anyway: gateways.py -> Ottawa (metro, 30 km). Google 4.5 (count hidden); RV Life 4 stars / 34 reviews.",
+    "LONG-STAY (borderline keep with caveat): the FAQ says 'Outside of our overnight section (The Loop) we offer seasonal stays'; seasonal (C$3,570-4,665 summer 2027, C$5,400 winter) and monthly (from C$800) rates are posted, and 'We currently have seasonal sites available for the 2026 season'. Imagery: the pull-through Loop on the east side holds roughly 30 sites; ~55-60 trailers with decks fill the west and north rows. RV Life counts 90 sites -> about a third nightly (imagery estimate, unmeasured). Passes test 2 (booking engine sells nights) and test 4 (>10%); no 'seasonal preferred' or 'call for availability' wording; the 7-night and month discounts are ordinary. Note carries 'Mostly seasonal'.",
+    "AGE RULE (note line, not a drop): 'adults-only (21+) park' - leads the note as ADULTS ONLY.",
+    "RIG RULES (no drop): 'No tents, tent trailers, cargo trailers or car/van camping is permitted. No non-commercial RVs. All RVs must be self-contained (include a bath, toilet and kitchen facilities)' and a visual-quality standard at arrival. A 23-ft Class C motorhome with bath and kitchen qualifies; the 'van camping' ban is aimed at camper vans.",
+    "SEASON changed (derived May 1-Oct 31 -> year_round true): FAQ 'We are open year-round!'; winter runs on the 24 winterized sites 131-154 (Nov 1-Apr 30).",
+    "WATERFRONT confirmed not waterfront: FAQ 'We are not on the water, but you can see the Ottawa River from the campground' - the river is ~1.5-2 km north across fields; not a waterfront value.",
+    "PIN fine: stored 45.51936,-75.33354 is at the office/pool core of the park (Google 45.5198,-75.3329). PHONE 613-833-2974 and WEBSITE https://www.rollinghillsottawa.com/ confirmed (operator's own; ResNexus link kept as booking.url). Name on Google 'Rolling Hills RV Park Ottawa'. OWNERSHIP private confirmed."
+  ]
+}

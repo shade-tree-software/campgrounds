@@ -1,0 +1,42 @@
+{
+  "id": 8234,
+  "checked": "2026-12-14",
+  "sources": [
+    "https://www.ontarioparks.ca/park/samueldechamplain (2026 Operating Dates: Day Use + Camping 'May 8, 2026 to October 13, 2026'; icons 'Campsites (Car Camping) (208)', 'Campsites (Electrical) (105)', 'Campsites (RV Pullthrough) (21)', 'Campsites (Group) (1)', 'Comfort Station(s) (2)', Showers, 'Laundromat (2)', 'Toilets (Vault Privies) (4)', 'Trailer Dump / Fill Stations (1)', 'Park Store (1)', 'Boat Launch(es) (3)'; 'Alerts 0'; 'Phone: (705) 744-2276')",
+    "https://www.ontarioparks.ca/park/samueldechamplain/camping ('Babawasse Campground is comprised of 74 campsites. A small comfort station provides flush toilets, showers and laundry facilities'; Neiashi group site on the Amable du Fond River)",
+    "https://www.ontarioparks.ca/park/samueldechamplain/maps ('Gatehouse Latitude: 46.29000 Longitude: -78.86000', rounded) + /pdf/maps/samueldechamplain/park_map.pdf (Babawasse Campground #1-74 east of the Amable du Fond River with pull-through electrical sites 23-36; Jingwakoki Campground #75-216 west of the river on the north shore of Moore Lake, pull-through non-electrical 76-86; beach, boat launch, trailer sanitation and filling stations; overview scale bar)",
+    "reservations.ontarioparks.ca not requested (Azure WAF captcha per p3-974..990); audit/state_park_fees/on_booking_fees_2026-10-12.json (Samuel de Champlain -2147483551, read 2026-10-12): electrical (all 'Electrical Service=15/30 Amps') 92 at 43.75, 11 at 47.50, 1 at 52.50; non-electrical 96 at 38.75 and 7 at 42.00; every schedule allows 'Trailer or RV over 32ft'; same in 2027; 207 bookable",
+    "Esri World_Imagery exports (plain curl): 650 m half-width at 46.2910,-78.8660; 550 m at 46.2925,-78.8770; 200 m at 46.2928,-78.8768",
+    "https://api.open-meteo.com/v1/elevation?latitude=46.2935&longitude=-78.8770 -> 183.0"
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 208, "pull_through": true},
+      "source": "https://www.ontarioparks.ca/park/samueldechamplain icons 'Campsites (Car Camping) (208)', 'Campsites (RV Pullthrough) (21)', read 2026-12-14",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30},
+      "source": "audit/state_park_fees/on_booking_fees_2026-10-12.json (every electrical schedule 'Electrical Service=15/30 Amps'); park page 'Campsites (Electrical) (105)', read 2026-12-14",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "showers": true, "laundry": true, "vault_toilets": true, "potable_water": true, "dump": true, "camp_store": true},
+      "source": "https://www.ontarioparks.ca/park/samueldechamplain/camping ('flush toilets, showers and laundry facilities') + park page icons (Vault Privies 4, Trailer Dump / Fill Stations 1, Park Store 1) + park map trailer filling station, read 2026-12-14",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true},
+      "source": "GTC cache 2026-10-12: 207 Samuel de Champlain campsites bookable on reservations.ontarioparks.ca; camping page 'Reservations can be made online or by phone', read 2026-12-14",
+      "method": "manual"
+    }
+  },
+  "note": "Ontario Parks park in the Mattawa River valley west of Mattawa, with two campgrounds on either side of the Amable du Fond River where it enters Moore Lake: Jingwakoki (sites 75-216, mostly non-electrical) on the lake's north shore by the beach and boat launch, and Babawasse (1-74, mostly electrical) east of the river. Both sit in dense pine forest. --Claude",
+  "summary": "Park page (icons, dates, phone), camping page, maps page + park map PDF, GTC fee cache and imagery read. Season May 8-Oct 13 2026 confirmed (manual, unchanged). Fees 38.75/42.00 non-electrical, 43.75-52.50 electrical confirmed. Sites 208 + pull-throughs confirmed; hookups electric 30 added; facilities expanded; reservable confirmed. Lakeview cannot be shown under canopy - downgrade to not waterfront recommended. Pin ~670 m east of the loops - move proposed. Note rewritten.",
+  "flags": [
+    "WATERFRONT DOWNGRADE recommended: lakeview -> not waterfront (unsure = down). The park map puts Jingwakoki's south rows (79-82, 115-120) near the Moore Lake shore by the beach and Babawasse's west rows (1-14) along the Amable du Fond River (~40-60 m wide at the campground, so a river, not a creek). On Esri imagery both campgrounds are under unbroken pine canopy; only one open gravel spot reaches the Moore Lake shore (~46.2914,-78.8765, likely the beach/boat-launch lot by sites 166-169), and the Babawasse loops sit ~30-60 m back from the river bank behind trees. No GTC per-site waterfront tag or site photo could be read (booking site walled), so no named site can be shown with a view; the stored evidence ('RV sites overlook water') names none. Lakeview/riverview re-audit lead for Jingwakoki 79-82/115-120 and Babawasse 1-14.",
+    "PIN MOVE (~670 m): stored 46.2905,-78.8695 is in forest by a park road ~670 m ESE of the campgrounds. Put it at ~46.2935,-78.8770 (Jingwakoki's east side by the river, between the two campgrounds; Open-Meteo 183 m, stored 180). Babawasse centres ~46.2930,-78.8727 and Jingwakoki ~46.2941,-78.8794 (under canopy, +/-150 m).",
+    "SPLIT: Jingwakoki and Babawasse are separate named campgrounds on either side of the river, centroids ~0.5 km apart and reached from one park road - no split (under ~1 km).",
+    "FEES confirmed (stored 38.75-42.00 non-electrical; electrical 43.75/47.50/52.50). Every schedule allows RVs over 32 ft. PHONE (705) 744-2276 confirmed. WEBSITES live (ontarioparks.ca page; GoingToCamp deep link resourceLocationId -2147483551 matches the cache, walled - kept). OWNERSHIP provincial confirmed. No winter camping."
+  ]
+}

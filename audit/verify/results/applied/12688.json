@@ -1,0 +1,56 @@
+{
+  "id": 12688,
+  "checked": "2026-12-14",
+  "sources": [
+    "audit/price_research/hightier_2026-10-19/koa_dump_12688.txt (koa.com reservation form for Renfrew / Ottawa West KOA Journey, 2027-05-18 to 05-19, 2 adults, 23-ft motorhome, read 2026-10-19): 'Back In, 30 Amps, Water/Electric $68.00 avg/night'; 'Back In, 30 Amps, Full Hookups ... $70.00'; 'Back In, 30 Amps, Full Hookups ... Gorgeous view of Yuill Lake ... Gorgeous sites to site at the fire and overlook the lake ... $71.00'; 'Back In, 50/30 Amps, Full Hookups $74.00'; pull-through types 'Your equipment is under the 35 ft / 36 ft / 32 ft minimum length for this site'; 'Up to 6 people'; 'Save 10% at check out with KOA Rewards'; '2826 Johnston Road Renfrew, ON K7V 3Z8 1-613-432-6280'",
+    "https://web.archive.org/web/20250801223020/https://koa.com/campgrounds/renfrew/ (Wayback capture 2025-08-01; koa.com itself is Cloudflare-walled per p3-977 and was not requested): 'Open May 1 to October 15', 'Info: 1-613-432-6280', 'spring-fed lake and its 150 acres', 'Max pull thru: 150 feet', KOA Journey",
+    "https://web.archive.org/web/20250214150415/https://koa.com/campgrounds/renfrew/map/ -> site map image https://koa.com/content/campgrounds/renfrew/sitemap/55235sitemapd5253087-9159-4d01-9cd1-1e5eef2c1568.jpg (plain curl 200): sites 1A-27 around the loop with 21-27 on Lakeside Rd by the beach, 28-66 shaded yellow (no legend entry), pull-throughs 67-73 and 109-118, 74-86 and 88-92/88A-92A/98-108 RV, tents 87/93, Kabins 94-97; Yuills Lake ~110 ft deep, spring fed",
+    "Google Maps panel (headless, default UA, 2026-12-14): 'Renfrew / Ottawa West KOA Journey / 4.3 / Campground', +1 613-432-6280, 2826 Johnston Rd, 45.5316,-76.6814; review count hidden for Canadian panels",
+    "trip_data/rvlife_ON.json (RV Life, fetched 2026-10-07): 4 stars, 41 reviews, $$$ tier, avg rate 50, 81 sites",
+    "audit/price_research/gateways.py 45.53178,-76.68180 -> none within 40 km (Ottawa 78 km)",
+    "Esri World_Imagery exports (plain curl): 350 m half-width at 45.5310,-76.6830; 130 m at 45.5327,-76.6812"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 68, "nightly_high": 74, "currency": "CAD", "checked": "2026",
+                 "note": "Back-in sites by type on KOA's booking form for a mid-May 2027 weeknight (C$68 water/electric 30 A to C$74 full-hookup 50 A), before tax; summer rates were not read. The pull-through types are for rigs 32-36 ft and longer."},
+      "source": "audit/price_research/hightier_2026-10-19/koa_dump_12688.txt (koa.com booking form, 2027-05-18 1 night, 2 adults, 23-ft motorhome, read 2026-10-19)",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {"koa_value_kard": true},
+      "source": "audit/price_research/hightier_2026-10-19/koa_dump_12688.txt ('Save 10% at check out with KOA Rewards' on every site type, read 2026-10-19)",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "05-01", "closes": "10-15"},
+      "source": "https://web.archive.org/web/20250801223020/https://koa.com/campgrounds/renfrew/ ('Open May 1 to October 15'; 2026/2027 dates not read - koa.com walled)",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "audit/price_research/hightier_2026-10-19/koa_dump_12688.txt ('Back In, 50/30 Amps, Full Hookups' bookable by a 23-ft motorhome; 'Pull Thru, 50 Amps, Full Hookups ... water, sewer and electric')",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"max_rig_ft": 150, "pull_through": true},
+      "source": "https://web.archive.org/web/20250801223020/https://koa.com/campgrounds/renfrew/ ('Max pull thru: 150 feet') + booking-form pull-through types",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator"},
+      "source": "audit/price_research/hightier_2026-10-19/koa_dump_12688.txt (koa.com reservation form selling one night)",
+      "method": "manual"
+    }
+  },
+  "note": "KOA Journey at 2826 Johnston Rd, 5 km west of Renfrew off Hwy 17 via Storyland Road. 150-acre property around spring-fed Yuill Lake with a sandy beach, boat rentals, splash pad, driving range and mini putt. A 23-ft rig books a back-in site (the pull-through types set 32-36 ft minimums); one back-in full-hookup type is sold as overlooking the lake. --Claude",
+  "summary": "KOA booking-form cache (2027-05-18), Wayback koa.com pages (2025), live site-map image, Google panel, RV Life cache, gateways and imagery read. Price C$68 cheapest back-in 30 A water/electric (passes C$69 by C$1); fees range 68-74 confirmed; KOA Rewards 10% added; season May 1-Oct 15, hookups 50/water/sewer, pull-throughs, booking confirmed as manual. Lakeview kept (operator site type 'Gorgeous view of Yuill Lake'). Phone should be the park's 613-432-6280. Note rewritten.",
+  "flags": [
+    "PRICE GATE (private, no gateway: Ottawa 78 km): cheapest real RV night C$68.00 (Back In, 30 Amps, Water/Electric, Tue 2027-05-18, 2 adults, before tax) - under C$69 by C$1. Summer peak not read (koa.com walled; only the May cache). KOA Rewards (paid membership) takes 10% at checkout, which would keep a summer rate up to ~C$76 under the gate. Google 4.3 (count hidden); RV Life 4 stars / 41 reviews. Narrow pass with Google under 4.5 = reviewer call per the Canada rules; reads as a keep (KOA Journey, transient-oriented).",
+    "LONG-STAY: passes. The 2025 site map shows ~118 numbered sites: 39 interior sites (28-66) shaded yellow with no legend entry (possibly seasonal), ~79 other RV sites plus tents and Kabins; even if every yellow site is seasonal, about two-thirds are nightly. No seasonal-only or 'call for availability' wording read. Not on Camping In Ontario (slug renfrew-ottawa-west-koa 404; site search found no listing).",
+    "WATERFRONT confirmed lakeview (no change): Yuill Lake is ~7 ha (spring fed, ~110 ft deep per the map), well over pond size. The booking form sells a back-in 30 A full-hookup type described as 'Gorgeous view of Yuill Lake ... overlook the lake' that a 23-ft motorhome can book. The map puts sites 21-27 and 74-76 along Lakeside Rd by the beach; on imagery the shore-row units at ~45.5323,-76.6811 sit ~20-40 m from the water behind scattered trees and the swim beach (day use). Not on-water: the beach is a buffer and no site is shown on an open apron. Lakefront re-audit lead only for 21-25 if site photos show an open path.",
+    "PHONE: stored 800-562-3980 (KOA central reservations line) -> 613-432-6280 (KOA page 'Info: 1-613-432-6280', booking form and Google panel). WEBSITE https://koa.com/campgrounds/renfrew/ is the operator's own page - keep (Cloudflare-walled to bots, not dead).",
+    "PIN fine: stored 45.53178,-76.68180 sits in the eastern loop by the lake, ~30 m from Google's 45.53164,-76.68144.",
+    "OWNERSHIP private confirmed (KOA franchise, family-hosted)."
+  ]
+}

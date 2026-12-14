@@ -2147,3 +2147,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8197 Oastler Lake (p3-990, ON, now lakeview): Riverside 309 and 310 under canopy by the river - creekside lead.
 - 12681 Owen Sound KOA (p3-990, ON, not kept): sites 020 and 021 by the creek - two only.
 - 13012 Lomond (coastal re-check cs-04, NL, now coastal inland): drive-up loops 170-270 m from Bonne Bay in continuous forest; a Parks Canada photo of the water from the east loop (sites 22-27) would restore coastal shore.
+- 8257 René Brunelle (p3-991, ON, not kept): East Bay sites 39-57 and Owl's Nest 79-88 sit 20-45 m from Remi Lake under canopy - lakeview lead.
+- 8244 Sandbar Lake (p3-991, ON, not kept): park page 'some offering a tantalizing glimpse of the lake' names no sites; lake-side row 2-23, 25-45 likely lakeview if site photos confirm.
+- 8234 Samuel de Champlain (p3-991, ON, now not waterfront): Jingwakoki 79-82, 115-120 and Babawasse 1-14 - lakeview lead.
+- 8181 Sauble Falls (p3-991, ON, now not waterfront): West 3-27 above the river behind a fence - riverview lead.
