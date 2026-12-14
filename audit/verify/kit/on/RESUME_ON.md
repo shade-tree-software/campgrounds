@@ -6,7 +6,7 @@ Kit (built 2026-12-13 from kit/or/): on_head.txt (province brief), mkpara_on.py 
 
 Per batch: same recipe as kit/or/RESUME_OR.md with kit/on paths: `SCRATCH=$S audit/verify/kit/on/build_batch.sh p3-NNN` (fix the "(12 entries)" count in $S/p3-NNN_prompt.txt), ONE general-purpose agent: "Read and follow $S/p3-NNN_agent.txt exactly." + extra_rules.txt + batch sentences. Apply: drops -> criteria_drops.py `# Ontario phase 7` block + --apply + mv results to applied/; `python3 -I audit/verify/apply.py --apply <kept>`; post script via kit/post_head.py; append waterfront_leads.md / criteria_followups.md / leads/on_leads.txt; then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/on/commit_batch.sh p3-NNN "<resume line>" "<commit subject>"`.
 
-NEXT: p3-993.
+NEXT: p3-994.
 
 ## (RESUMED 2026-12-14 at p3-987 - AWH: "push and deploy, then continue with phase 7"; price gate now counts unserviced RV sites)
 ## PAUSED 2026-12-13 after p3-986 (AWH: "Stop after the current batch, then save everything so a new session will know where to pick up, then push and deploy")
@@ -39,3 +39,4 @@ Resume at p3-978: `SCRATCH=$S audit/verify/kit/on/build_batch.sh p3-978`, then w
 - p3-990 (2026-12-14): p3-990 (2026-12-14): 11 of 11; drop 8364 Pye's Landing (sells sites, ~6.6% nightly) and 12687 Redden's (~5% nightly); Oastler lakefront->lakeview, Providence Bay coastal shore->not; Pittock re-pinned ~1.8 km; Poplar Grove Google ask; lead Kittawa RV Resort.
 - p3-991 (2026-12-14): p3-991 (2026-12-14): 11 of 11; drop 8347 Riverland Lodge (Facebook only, no rate); Restoule, Samuel de Champlain, Sauble Falls down to not waterfront, Rideau Acres riverfront->lakeview; four Ontario Parks re-pinned.
 - p3-992 (2026-12-14): p3-992 (2026-12-14): 11 of 11; drop 12702 Smith's, 15110 Sunset Shores (under 1 in 10 nightly), 12706 St. Clair Shores, 8371 Swan Lake (no presence); Smugglers Cove and South Side Landing to coastal shore, Sid Turcotte riverview; South Side Landing Google ask.
+- p3-993 (2026-12-14): p3-993 (2026-12-14): 11 of 11, no drops; Tiny Village riverfront->not, Upper Canada pond->not; Thessalon and Victoria Park coastal shore confirmed; three pins moved.

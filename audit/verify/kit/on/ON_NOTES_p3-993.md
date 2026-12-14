@@ -1,0 +1,13 @@
+# ON notes p3-993 (2026-12-14)
+- Helpers rebuilt in w/: satu.py (Esri export URL EPSG:3857, no UA), cross.py (crosshair + 100 m bar + marks), gm2.py (gm.py minus UA + SNIP), rvl.py (RV Life Algolia aroundLatLng), wr.py (result writer from r/<id>.py), h2t.py.
+- 15360 Red Gut Bay: Wix site; contact page slug is /videos ('Contact Us' title), directions /copy-of-accomodations. Rates page 2027 campground rates $50/day, also month/season. Pin in water at dock.
+- 8360 Willows: willowscampground.ca DNS dead -> willowscampground.net (Wix, pages /camping-rates /seasonal-rates /amenities /about /contact-us). No OPCA listing.
+- 8311 Thessalon: booking moved to simplerezsolutions.com (SimpleRez) - room types only, no site list; camp.zone was unclaimed directory (404 now). Imagery ~115 lots vs stored 33.
+- 12708 Tiny Village OR: OPCA slug tiny-village-ottawa-river (84 FS/7 RV/10 tent); map OttawaRiver-Map-V7.0-Digital.jpg legend nightly vs seasonal. RV booking ResNexus (not opened).
+- 8318 Trowbridge: thunderbay.ca moved to /recreation/parks-campgrounds-and-conservation-areas/city-campgrounds/...; rates on city-campgrounds page; thunderbay.goingtocamp.com Azure WAF; 2021 map PDF 404. Pin was day-use lot (~480 m).
+- 8343 Upper Canada: operator WP site HTTP 500 critical error; Campspot 403 curl, headless OK (park 671; park record has resortClosedDates + mapUrl SVG at park-maps.campspot.com -> render via data: URL, w/svgpng.py). 2027 not loaded.
+- 8283 Valens: HCA 2026 full fee schedule PDF wp-content/uploads/2026/04/2026-Fee-Schedule_FULL_FINALApr26.pdf (Valens pp.24-26); brochure 2025 site map; phone 905-525-2183.
+- 12714 Cobourg: page moved to experiencecobourg.ca; booking ActiveNet anc.ca.apm.activecommunities.com/cobourgcommunitycentre (headless search lists facility types + every online site with lot size; searchoptions JSON lists all facilities).
+- 8212 Voyageur: park page icons + fee cache audit/state_park_fees/on_booking_fees_2026-10-12.json (NOT audit/price_research); park_map.pdf.
+- 8359 Wabigoon: operator pages /rates /hookups-sites-amenities /location-%26-contact-info; fees stored HST-inclusive before.
+- 8349 Wawa: operator Squarespace pages /rates /reservations /map (map image on squarespace-cdn); booking reserve.campgroundreservations.com gs id 200011554.
