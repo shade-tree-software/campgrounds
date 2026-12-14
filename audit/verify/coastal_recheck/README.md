@@ -33,4 +33,6 @@ cs-08 trimmed 2026-12-14: 8198 Sturgeon Bay, 8311 Thessalon Lakeside, 8328 Provi
 
 - cs-09 (2026-12-14): 5 kept coastal shore (Virginia's Beach, Panmure Island, Red Point, Rocher Panet, Soleil Couchant), Cape Croker to bayfront (Dibew beach sites), Chippewa Park to bayview (backwater), Argyle Shore down to coastal inland, St. Peter's Park down to not waterfront; Lampe 660 HELD for AWH (asks.md).
 
-NEXT: cs-10.
+- cs-10 (2026-12-14): 6 kept coastal shore (Rivière-Ouelle, Phare à Percé, Nature Océan, Côte Surprise, Griffon, des Étoiles), Levesque to bayfront (low point, not a bluff), Parc de la Rive and Domaine Ensoleillé down to coastal inland (the only water-side sites are open-beach sand / under 21 ft), Fishermen's Memorial to bayview (Point Judith Pond).
+
+NEXT: cs-11.
