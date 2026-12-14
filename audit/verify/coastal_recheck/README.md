@@ -31,10 +31,10 @@ cs-08 trimmed 2026-12-14: 8198 Sturgeon Bay, 8311 Thessalon Lakeside, 8328 Provi
 
 - cs-08 (2026-12-14, six after the trim): 3 kept coastal shore on operator photos (Brookside Beach, Niagara Shores, Sodus Point KOA), 3 down to coastal inland (Sheridan Bay, Perry Township, Rock Point); Rock Point re-pinned off the private trailer park next door.
 
-- cs-09 (2026-12-14): 5 kept coastal shore (Virginia's Beach, Panmure Island, Red Point, Rocher Panet, Soleil Couchant), Cape Croker to bayfront (Dibew beach sites), Chippewa Park to bayview (backwater), Argyle Shore down to coastal inland, St. Peter's Park down to not waterfront; Lampe 660 HELD for AWH (asks.md).
+- cs-09 (2026-12-14): 5 kept coastal shore (Virginia's Beach, Panmure Island, Red Point, Rocher Panet, Soleil Couchant), Cape Croker to bayfront (Dibew beach sites), Chippewa Park to bayview (backwater), Argyle Shore down to coastal inland, St. Peter's Park down to not waterfront; Lampe 660 kept coastal shore on AWH (northern-edge sites see Presque Isle Bay).
 
 - cs-10 (2026-12-14): 6 kept coastal shore (Rivière-Ouelle, Phare à Percé, Nature Océan, Côte Surprise, Griffon, des Étoiles), Levesque to bayfront (low point, not a bluff), Parc de la Rive and Domaine Ensoleillé down to coastal inland (the only water-side sites are open-beach sand / under 21 ft), Fishermen's Memorial to bayview (Point Judith Pond).
 
-- cs-11 (2026-12-14): 5 kept coastal shore (Cape Charles KOA, Salt Creek, Summertide, Swinomish casino RV park; San Juan County Park proposed but sent down), 5 down: Joemma Beach, Bay View, Bruceport, Kayak Point, San Juan County Park to coastal inland, Cap Sante Marina to bayview; Kayak Point re-pinned.
+- cs-11 (2026-12-14): 4 kept coastal shore (Cape Charles KOA, Salt Creek, Summertide, Swinomish casino RV park), 6 down: Joemma Beach, Bay View, Bruceport, Kayak Point, San Juan County Park to coastal inland, Cap Sante Marina to bayview; Kayak Point re-pinned.
 
 NEXT: cs-12.
