@@ -4278,6 +4278,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
     padding: .45rem .6rem; font-size: .85rem; max-width: 300px; line-height: 1.35; }
   .cg-plan-box .t { font-weight: 700; color: var(--navy, #002868); display: flex; align-items: center;
     gap: .35rem; cursor: pointer; user-select: none; }
+  .cg-plan-box .t.fixed { cursor: default; user-select: auto; }
   .cg-plan-box .t .tog { border: none; background: none; padding: 0 .1rem; font-size: .9rem; line-height: 1;
     color: inherit; cursor: pointer; transition: transform .15s; }
   .cg-plan-box.collapsed .t .tog { transform: rotate(-90deg); }
@@ -4481,7 +4482,11 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
     const d = L.DomUtil.create('div', 'cg-plan-box');
     // The title row collapses the box to itself (AWH 2026-12-13: on a phone it
     // covered a lot of map); the choice is remembered on this device.
-    d.innerHTML = `<div class="t" title="Show or hide the plan's details"><button type="button" class="tog" aria-label="Collapse">▾</button>🧭 ${escapeHtml(PLAN.title)}</div><div class="body">`
+    // A plan link's guest has no links in the box and the near-route chips only
+    // once they turn campgrounds on, so there is nothing to fold: no toggle
+    // (AWH 2026-12-14).
+    d.innerHTML = (PLAN_SHARE ? `<div class="t fixed">🧭 ${escapeHtml(PLAN.title)}</div><div class="body">`
+      : `<div class="t" title="Show or hide the plan's details"><button type="button" class="tog" aria-label="Collapse">▾</button>🧭 ${escapeHtml(PLAN.title)}</div><div class="body">`)
       // "Close plan" is the same map without the plan (AWH 2026-12-13); a plan
       // link's guest has only the plan, so gets neither link.
       + (PLAN_SHARE ? '' : `<a href="/plans/${encodeURIComponent(PLAN.slug)}">Plan page</a>`
@@ -4491,6 +4496,11 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
       + `<div class="msg"></div></div>`;
     const KEY = 'cgmap.planBoxCollapsed';
     const tog = d.querySelector('.tog');
+    if (!tog) {
+      L.DomEvent.disableClickPropagation(d);
+      L.DomEvent.disableScrollPropagation(d);
+      return d;
+    }
     const setCollapsed = (c) => {
       d.classList.toggle('collapsed', c);
       tog.setAttribute('aria-expanded', String(!c));
