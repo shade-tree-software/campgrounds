@@ -2128,3 +2128,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8189 Lake of Two Rivers (p3-985, ON, not kept): stored evidence is wrong (Hwy 60 runs north of the campground, not between it and the lake). Sites 13-16 and 53-55 ~60-65 m from the water behind a ~40 m open beach (~45.5795,-78.4995), under canopy - lakeview lead; rewrite the evidence when decided.
 - 8315 Anicinabe (p3-985, ON, not kept): operator sells '30A ... Lakeview' sites; map puts 01-07 on open lawn 20-60 m above Golf Course Bay (~49.7510,-94.4815) - re-check Campspot after 2027 short stays open Feb 6.
 - 8208 UCMBS (p3-985, ON, riverview kept): SLPC 'Premium Waterfront' Morrison 101-115/211-216, Nairne 22-25/69 - riverfront lead, imagery inconclusive.
+- 8227 Fairbank (p3-987, ON, lakeview kept): sites 22-25 and 30-41 sit 20-50 m from the lake behind thin trees - lakefront re-audit lead.
+- 8209 Charleston Lake (p3-987, ON, not kept): Bayside 236-266 and Shady Ridge 321-341 are 40-100 m from the water under canopy - lakeview lead.
+- 8210 Fitzroy (p3-987, ON, not kept): Ontario Parks 'Waterfront campsites are available on the Carp and Ottawa Rivers'; Pine Grove 2-8 and Two Rivers 283-300 are 20-40 m from a Carp channel 25-45 m wide, no open apron on imagery - riverfront/creekside lead.
+- 8304 Durham CA (p3-987, ON, not kept): Riverview loop 299-360 beside the Saugeen (22-35 m wide) under canopy; Campspot tags them 'Near River' - creekside lead.

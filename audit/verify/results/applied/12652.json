@@ -1,0 +1,50 @@
+{
+  "id": 12652,
+  "checked": "2026-12-14",
+  "sources": [
+    "https://davylake.ca/pages/rates (live 2026-12-14, banner 'Thank you for a great 2026 season, see you in the spring of 2027'; Campsites Per Night / Per Week: 'Unserviced $38-$45 / $230-$270', 'Electrical $40-$45', 'Electrical & City Water $45-$50', 'Electrical & City Water Lakeview Pull Thru/Premium $50-$55', 'Full Service ( Electrical, City Water and Sewer ) $53-$58', 'Full Serviced Pull Thru/Premium $57-$62', 'Full Service Premium 50 amp ( Electrical, City Water and Sewer ) $60-$67'; '*All sites and rentals include 2 adults, additional adults are subject to additional fees, children are free of charge. Sites can hold 2 tents or 1 RV and 1 tent. Check in time is 4 pm')",
+    "https://davylake.ca/pages/amenities ('Internet Access, Campers Convenience Store & Cafe, Laundromat, 2 Indoor Comfort Stations, Outdoor Sink for Tenters and Cyclists, Dump Station'; 'Swimming with Sand Beach and Dock'; '70+ Acres of Hiking Trails'; 'Easily Accessible ATV/Offroad Trails'; Rental Cabins, Rental Trailers)",
+    "https://davylake.ca/ ('reopened Davy Lake R&RV Campground and Resort in 2005'; 'make reservations ... thanks to Good Sam Booking'); booking link https://reserve.campgroundreservations.com/search_sites?gs_campground_id=260001121 (JavaScript app - site list not readable by curl)",
+    "https://davylake.ca/pages/booking-policy ('Short term stays pay the balance of your stay upon arrival. Long term stays of more than 29 days but less than a full season ...'; 'Seasonal stays require a 10% deposit')",
+    "https://davylake.ca/pages/contact-us ('Local: (807) 934-0914', 'Toll Free: 1-877-374-3113'); /pages/map has no map image",
+    "Google Maps panel (headless, 2026-12-14): 'Davy Lake Campground and Resort' 4.4 (listed as '3-star hotel'), 400 Davey Lake Rd, Ignace; +1 807-934-0914; website davylake.ca; point 49.4100223,-91.6524925 (count hidden). RV Life Algolia: 4.0 / 57 reviews, price_level 3, avg_rate 44, 65 sites",
+    "python3 audit/price_research/gateways.py 49.40875,-91.65320 -> none within 40 km (Voyageurs NP 139 km)",
+    "Esri World_Imagery export (plain curl): 300 m half-width at 49.4093,-91.6528"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 38, "nightly_high": 67, "currency": "CAD", "extra_person": {"included": 2, "child": 0}, "checked": "2026", "note": "Posted per-night ranges: unserviced C$38-45, electric C$40-45, electric and water C$45-50, lakeview pull-through premium C$50-55, full service C$53-58, full-service pull-through premium C$57-62, full-service 50 amp premium C$60-67. Weekly rates are about six nights' worth. Rates cover 2 adults; extra adults pay a fee the page does not give, and children are free. Read 2026-12-14."},
+      "source": "https://davylake.ca/pages/rates (live 2026-12-14, after the 2026 season), read 2026-12-14",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://davylake.ca/pages/rates ('Full Service Premium 50 amp ( Electrical, City Water and Sewer )'), read 2026-12-14",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"pull_through": true},
+      "source": "https://davylake.ca/pages/rates ('Lakeview Pull Thru/Premium', 'Full Serviced Pull Thru/Premium'), read 2026-12-14",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"laundry": true, "dump": true, "camp_store": true, "wifi": true, "showers": true},
+      "source": "https://davylake.ca/pages/amenities ('Internet Access, Campers Convenience Store & Cafe, Laundromat, 2 Indoor Comfort Stations ... Dump Station') + rates page cabin line 'Campground facilities for bathrooms and showers', read 2026-12-14",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://reserve.campgroundreservations.com/search_sites?gs_campground_id=260001121"},
+      "source": "https://davylake.ca/ ('make reservations in minutes ... thanks to Good Sam Booking', linking reserve.campgroundreservations.com gs_campground_id=260001121), read 2026-12-14",
+      "method": "manual"
+    }
+  },
+  "note": "Family-run campground on Davy Lake in Ignace, just off Highway 17, selling nightly, weekly, monthly and seasonal stays. Grassy back-in and pull-through sites; the lakeview premium pull-throughs face the lake across a thin line of trees. Sand beach with a swim dock (no gas motors on the lake), 70+ acres of trails, and ATV/off-road trails within easy reach; it also rents cabins and trailers. --Claude",
+  "summary": "Operator rates, amenities, home, booking policy and contact pages, Google, RV Life, gateways and imagery read (Good Sam Booking engine is JS-only). Price gate passes (cheapest C$38 unserviced / C$40 electric). Fees high 55 -> 67 (50 A premium) + extra_person; hookups 50/water/sewer, pull-through, facilities, booking (Good Sam Booking URL) confirmed manual. Lakeview confirmed. Pin fine. Note rewritten.",
+  "flags": [
+    "PRICE GATE passes: cheapest night C$38 unserviced (a site may hold '1 RV and 1 tent'); cheapest electric C$40, 2 adults, posted 2026 ranges; summer top C$67 (50 A premium). No gateway within 40 km. Google 4.4 (count hidden; Google lists it as a '3-star hotel'); RV Life 4.0 / 57, price_level 3.",
+    "LONG-STAY: nightly stays are clearly the main trade (posted nightly/weekly rates for every class, online booking); the booking policy also mentions 29+-day and seasonal stays, but no seasonal rate is posted. Passes all five tests.",
+    "WATERFRONT: lakeview confirmed. On imagery the campground's grassy loop runs south along the east shore of a Davy Lake bay (~49.4080-49.4092, -91.6533); the west-side sites sit ~25-50 m from the water behind a thin tree line - no open apron, so a view rather than lakefront; the operator sells 'Electrical & City Water Lakeview Pull Thru/Premium' sites. The beach and dock are in the campground's north-west corner (day use for guests).",
+    "ATV: amenities list 'Easily Accessible ATV/Offroad Trails' - a general campground with trail access nearby, not an OHV base; mentioned in the note.",
+    "SEASON: no dates on any operator page (stored mid-May - end of September, derived, left as is). PHONE (807) 934-0914 confirmed (toll-free 1-877-374-3113 is in the Good Sam directory). WEBSITE https://davylake.ca/ confirmed. PIN fine: stored 49.40875,-91.65320 is on the campground's grassy loop (~140 m south of Google's road-side point). OWNERSHIP private confirmed. discounts.good_sam true (directory) left alone."
+  ]
+}

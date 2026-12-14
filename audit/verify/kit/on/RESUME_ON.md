@@ -6,8 +6,9 @@ Kit (built 2026-12-13 from kit/or/): on_head.txt (province brief), mkpara_on.py 
 
 Per batch: same recipe as kit/or/RESUME_OR.md with kit/on paths: `SCRATCH=$S audit/verify/kit/on/build_batch.sh p3-NNN` (fix the "(12 entries)" count in $S/p3-NNN_prompt.txt), ONE general-purpose agent: "Read and follow $S/p3-NNN_agent.txt exactly." + extra_rules.txt + batch sentences. Apply: drops -> criteria_drops.py `# Ontario phase 7` block + --apply + mv results to applied/; `python3 -I audit/verify/apply.py --apply <kept>`; post script via kit/post_head.py; append waterfront_leads.md / criteria_followups.md / leads/on_leads.txt; then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/on/commit_batch.sh p3-NNN "<resume line>" "<commit subject>"`.
 
-NEXT: p3-987.
+NEXT: p3-988.
 
+## (RESUMED 2026-12-14 at p3-987 - AWH: "push and deploy, then continue with phase 7"; price gate now counts unserviced RV sites)
 ## PAUSED 2026-12-13 after p3-986 (AWH: "Stop after the current batch, then save everything so a new session will know where to pick up, then push and deploy")
 State: p3-974..986 applied, committed, pushed and deployed. 143 ON entries verified, 19 dropped in batches + Stanley Park 8333 on AWH's ruling; ~162 ON left in the queue (queue.py --report). Do NOT build p3-987 until AWH says to resume.
 To resume: `S=<session scratchpad>/on`; `SCRATCH=$S timeout 600 audit/verify/kit/on/build_batch.sh p3-987`; write $S/p3-987_launch.txt = "Read and follow $S/p3-987_agent.txt exactly." + kit/on/launch_extra.txt + one or two batch-specific sentences (name the Great Lakes parks for the coastal rules, the no-rate private parks needing price + presence, any stored rate over C$69 and which gateway to test, SLPC entries = policy_ref none, KOA = use the koa_backlog caches); launch ONE general-purpose agent: "Read $S/p3-987_launch.txt and follow it exactly." Apply as in the recipe above. After Ontario: Ontario leads (leads/on_leads.txt: 1 so far, Hoople Island SLPC), then QC.
@@ -32,3 +33,4 @@ Resume at p3-978: `SCRATCH=$S audit/verify/kit/on/build_batch.sh p3-978`, then w
 - p3-984 (2026-12-13): 11 of 11; drop 12701 Sleepy Hollow (C$75, no exception); Rocher Rouge coastal shore->coastal inland, Sandbanks lakefront->coastal shore, Selkirk not->coastal inland, Sharbot lakefront->lakeview; pins Rondeau, Sleeping Giant; Sandbanks split candidate.
 - p3-985 (2026-12-13): 11 of 11; drop 12705 Spring Valley and 12713 Veilleux (strict 1-in-10); Sutton Bay lakefront->lakeview; Tobermory + Windmill Point kept on gateways; 2 phones; Waterford/Windmill/Two Rivers/Anicinabe leads.
 - p3-986 (2026-12-13): 11 of 11; drop 8369 Birchwood (permanently closed) and 8336 Bluewater Trailer Park (3 transient, lease ends 2027); Bayfort not->coastal inland, Cedardale coastal shore->coastal inland; pin Bass Lake; Cedardale + Hither Hills Google asks.
+- p3-987 (2026-12-14): p3-987 (2026-12-14): 11 of 11; drop 12649 Country View (no price/presence) and 8341 Duins Pineridge (~9.3% nightly); Champlain lakeview->not; Durham booking to Campspot; Fitzroy lower Two Rivers flood closure to June 2027.
