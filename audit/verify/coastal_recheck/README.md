@@ -37,4 +37,6 @@ cs-08 trimmed 2026-12-14: 8198 Sturgeon Bay, 8311 Thessalon Lakeside, 8328 Provi
 
 - cs-11 (2026-12-14): 4 kept coastal shore (Cape Charles KOA, Salt Creek, Summertide, Swinomish casino RV park), 6 down: Joemma Beach, Bay View, Bruceport, Kayak Point, San Juan County Park to coastal inland, Cap Sante Marina to bayview; Kayak Point re-pinned.
 
-NEXT: cs-12.
+- cs-12 (2026-12-14): 4 kept coastal shore (North and South Nicolet Bay, Herbster, Memorial Park Washburn), North Bay Shore down to coastal inland; Memorial Park website moved.
+
+COMPLETE 2026-12-14: all 12 batches done (111 entries after the cs-08 trim). Owner-rated entries were held and asked (Lamoine -> coastal inland, Evangola kept, Lampe -> bayview).
