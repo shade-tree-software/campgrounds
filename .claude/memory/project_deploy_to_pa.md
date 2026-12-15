@@ -37,7 +37,7 @@ DOWN** (`git diff` over an interactive login, apply here, push) — never `git c
 PA, which is the destructive move that looks like the quickest fix.
 
 Health check polls `/login` (login-exempt, so 200 proves Flask booted *and* rendered) for
-~36s after the reload. **No auto-rollback on failure** — `git reset --hard` would also
+up to ~5 min after the reload (see below). **No auto-rollback on failure** — `git reset --hard` would also
 destroy uncommitted live campground edits, a worse cure than the disease; it prints the
 rollback command instead.
 
