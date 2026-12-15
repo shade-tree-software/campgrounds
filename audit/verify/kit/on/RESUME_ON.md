@@ -8,7 +8,7 @@ Per batch: same recipe as kit/or/RESUME_OR.md with kit/on paths: `SCRATCH=$S aud
 
 NEXT: p3-1002.
 
-## RESUMED 2026-12-15 at p3-996 (AWH: "Continue with phase 7"); 63 ON left in the queue. p3-1000 committed. IF A NEW SESSION FINDS p3-1001 NOT COMMITTED: delete any uncommitted audit/verify/results/<its ids>.json (8246 15171 15099 8280 8232 8266 8298 15106) and rerun it.
+## RESUMED 2026-12-15 at p3-996 (AWH: "Continue with phase 7"); 63 ON left in the queue. ONTARIO QUEUE DONE (p3-996..1001 committed). Leads: 1 hoople-island-slpc running, then 2 kittawa-rv-resort (leads/on_leads.txt). IF A NEW SESSION FINDS a lead NOT COMMITTED: delete its uncommitted audit/verify/leads/results/<slug>.json and rerun it (SCRATCH=$S audit/verify/kit/on/lead_build.sh N SLUG, one agent, then lead_apply.sh).
 ## PAUSED 2026-12-14 after p3-995 (AWH: "pause the phase 7 work, finish the coastal work, then push and deploy"). Resume at p3-996.
 ## (RESUMED 2026-12-14 at p3-987 - AWH: "push and deploy, then continue with phase 7"; price gate now counts unserviced RV sites)
 ## PAUSED 2026-12-13 after p3-986 (AWH: "Stop after the current batch, then save everything so a new session will know where to pick up, then push and deploy")
@@ -50,3 +50,4 @@ Resume at p3-978: `SCRATCH=$S audit/verify/kit/on/build_batch.sh p3-978`, then w
 - p3-999 (2026-12-15): 11 of 11; drop 8221 Crowe Bridge (day use only); Green Acres bayfront->lakefront, Haldimand not->coastal inland, Denny's Dam riverfront->riverview, Happy Holiday lakeview->not; Chippewa Park re-pinned 340 m onto the RV loops; Desert Lake kept 12.9% nightly (tents count); 4 websites, 2 phones.
 - p3-1000 (2026-12-15): 11 of 11; drop 15102 Pine Ridge (operator map ~7% nightly); Saugeen Cedars kept (nightly count unmeasured, call); Ray's Cottages renamed '& Campground' (inclusion passes); no waterfront changes, 4 lakefront/riverfront leads; 3 websites to https.
 - p3-1001 (2026-12-15): 8 of 8 (the LAST Ontario queue batch); drop 15106 West Pines (operator map 9 of 99 nightly); Wesley Acres kept (guest campground separate from its lot-lease park - open to AWH); Springwater sewer false; 2 phones, 3 websites; 4 waterfront leads. ONTARIO QUEUE DONE - next the two Ontario leads.
+- ON lead 1 (2026-12-15): hoople-island-slpc ADD 15953 Hoople Island Campground - St. Lawrence Parks (own 2026 map, 9 premium waterfront sites, own season row; registers at McLaren 12669; riverview - shore band 20-26 m of trees; fit caveat, call). New lead 3 macdonell-slpc. Next id 15954.
