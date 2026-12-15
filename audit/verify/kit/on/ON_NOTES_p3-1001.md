@@ -1,0 +1,12 @@
+# ON_NOTES p3-1001 (2026-12-15)
+- Helpers in w/: satu.py (Esri export URL EPSG:3857, no UA), cross.py (crosshair + 100 m bar + marks), gm2.py (gm.py minus UA + SNIP), opicons.py, h2t.py, dist.py.
+- reservations.ontarioparks.ca/api/resourceLocation: one curl 403 Azure WAF (2026-12-15), not retried.
+- 8246 Sioux Narrows: done. /maps only Gatehouse point (on Hwy 71, 890 m NE). No PDF map. GTC cache 27 non-elec + 5 elec bookable; 12 seasonal program.
+- 15171 South Bay: done. Campspot park 3130 headless; OPCA slug south-bay-park (103 FS/5 tent/13 RV); SVG map unnumbered.
+- 15099 Spanish River: done. Weebly site; phone on site 705-626-8183; no OPCA; water = Spanish River north delta arm ~150-200 m.
+- 8280 Springwater: done. catfishcreek.ca Cloudflare (curl+headless); Wayback 2026-10/11 page captures; wp-content PDFs fetch directly (2026 fee schedule, visitors guide, east map).
+- 8232 Wakami: done. Campground map PDF /pdf/maps/wakamilake/wakami_lake_campground_map.pdf; 4 campgrounds on one road; no showers.
+- 8266 Warsaw Caves: done. otonabeeconservation.com page plain curl (2026 fees, season, gatehouse phone).
+- 8298 Wesley Acres: done. SnapPages site; guest map + trailer park map PNGs (_2500 suffix = full size); 38 guest sites beside leasehold trailer park.
+- 15106 West Pines: done. Squarespace site (/accommodations lists 9 overnight sites; /s/West-Pines-Park-Resort-Map.pdf orange = overnight); OPCA slug west-pines-park-resort (90/10/10). Drop candidate 9.1%.
+- apply.py dry run: 8 ready, 8 note rewrites, 0 "!!". No permission refusals. No browser left running.

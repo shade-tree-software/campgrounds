@@ -2176,3 +2176,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 15166 Nature's Inn Dryden (p3-1000, ON, lakeview): "Lakeside" class (C$48); east row ~25-35 m from Wabigoon Lake across open grass; no site numbers.
 - 8263 Pakwash PP (p3-1000, ON, lakeview): west-edge pads of the open loop ~20-30 m from the water on imagery; the unscaled map can't tie site numbers to them.
 - 15115 Saugeen Cedars (p3-1000, ON, not waterfront): the stored evidence was wrong - the Saugeen (~18-35 m wide, on the river/creek line) runs through the middle of the park; nightly 'Riverfront Back-In Sites' are sold but unnumbered; bank sites per the map 1-6, 116-120, 201-215, 304-327, 406-412. Riverfront/creekside once 3+ nightly bank sites are named.
+- 8232 Wakami Lake PP (p3-1001, ON, lakeview): Maple Ridge sites 23-37 with pads ~10-30 m from the water - an open apron at 3+ of them earns lakefront.
+- 8298 Wesley Acres (p3-1001, ON, lakeview): guest Lakeside sites D1-D8 on the West Lake shore (inland lake); tree fringe, no rigs on imagery - unmeasured.
+- 15099 Spanish River Resort (p3-1001, ON, riverview): the water is the Spanish River's north delta arm (~150-200 m wide), not the North Channel; riverfront lead, no site map.
+- 8246 Sioux Narrows PP (p3-1001, ON, not waterfront): lakeview lead (unmeasured).

@@ -1,0 +1,56 @@
+{
+ "id": 8246,
+ "checked": "2026-12-15",
+ "sources": [
+  "https://www.ontarioparks.ca/park/siouxnarrows ('2026 Operating Dates ... Sioux Narrows May 15, 2026 to October 13, 2026'; 'Phone: May to October: 807-226-5223 November to April: 807-548-4351'; active facility icons 'Campsites (Car Camping) (54)', 'Campsites (Electrical) (17)', 'Campsites (RV Pullthrough) (5)', 'Campsites (Seasonal Campsite Rental) (12)', 'Campsites (Walk In) (4)', 'Campsites (Group) (2)', 'Campsites (Total) (60)', 'Comfort Station(s) (2)', 'Showers', 'Toilets (Vault Privies) (11)', 'Trailer Dump / Fill Stations (1)', 'Boat Launch(es) (1)', 'Docks (2)', 'Fish Cleaning Buildings (1)'; 'Laundromat Not available', 'Park Store Not available'; Alerts 0), read 2026-12-15",
+  "https://www.ontarioparks.ca/park/siouxnarrows/camping ('situated along the shoreline of Lake of the Woods ... bedrock outcrops and towering White Pine make each campsite unique. This is a small park with just over fifty car campsites, one-third of which have electrical service'; 'eight walk-in campsites ... a unique waterfront location. Your campsite will be a 20 to 50 m walk from where your car is parked'; two group campsites), read 2026-12-15",
+  "https://www.ontarioparks.ca/park/siouxnarrows/maps (only a 'Gatehouse' point 49.429325,-94.047582, on Highway 71 ~890 m NE of the campground; no campground map PDF), read 2026-12-15",
+  "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp, Sioux Narrows Provincial Park resourceLocationId -2147483540, read 2026-10-12: map 'Sioux Narrows Campground'; 27 'Service Type=Non-Electric' sites C$34.25 and 5 'Electrical Service=15/30 Amps' sites C$38.75 on 2026-07-14/18 and 2027-07-13; equipment up to 'Trailer or RV up to 32ft (9.7m)'); reservations.ontarioparks.ca/api/resourceLocation answered HTTP 403 'Azure WAF' to one curl 2026-12-15 (not retried)",
+  "Ontario Parks fee table (www.ontarioparks.ca/fees/camping/2026, as read in p3-989): level C C$34.25 non-electrical / C$38.75 electrical before HST - matches the stored fees",
+  "Esri World_Imagery exports (EPSG:3857) at 49.4262,-94.0513 (700 m half-width) and 49.4228,-94.0560 (300 m): the campground loops lie on the Lake of the Woods shore south of Hwy 71, entered by the park road from the gatehouse; the west shore road's sites sit ~30-60 m from the water among pine and bedrock, with a beach and dock at the south-east end; the stored pin 49.4230,-94.0550 is inside the loops"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {
+    "electric": 30
+   },
+   "source": "audit/state_park_fees/on_booking_fees_2026-10-12.json (Sioux Narrows: 5 bookable sites 'Electrical Service=15/30 Amps, Service Type=Electric'), read from reservations.ontarioparks.ca 2026-10-12",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 54,
+    "pull_through": true
+   },
+   "source": "https://www.ontarioparks.ca/park/siouxnarrows (icons 'Campsites (Car Camping) (54)', 'Campsites (RV Pullthrough) (5)'), read 2026-12-15",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "vault_toilets": true,
+    "dump": true,
+    "laundry": false,
+    "camp_store": false
+   },
+   "source": "https://www.ontarioparks.ca/park/siouxnarrows (icons 'Showers', 'Comfort Station(s) (2)', 'Toilets (Vault Privies) (11)', 'Trailer Dump / Fill Stations (1)'; 'Laundromat Not available'; 'Park Store Not available'), read 2026-12-15",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true
+   },
+   "source": "https://www.ontarioparks.ca/park/siouxnarrows ('Reserve by Phone'; reservable car camping) + GoingToCamp fee schedules for the park in on_booking_fees_2026-10-12.json (32 bookable sites), read 2026-12-15",
+   "method": "manual"
+  }
+ },
+ "note": "Ontario Parks campground on the Lake of the Woods shore at Sioux Narrows, off Highway 71, among bedrock outcrops and tall white pine. About a third of the car sites are electrical, and some go to the seasonal campsite program. Eight walk-in waterfront tent sites lie 20-50 m from their parking; two group sites, one on its own point with a dock. --Claude",
+ "summary": "OP park + camping + maps pages, GTC fee cache (live API walled) and imagery read. 2026 May 15-Oct 13 (stored manual season matches). Fees C$34.25 / C$38.75 elec (level C) confirmed. Electric 30 (15/30 A); 54 car sites, 5 pull-through; showers/vault/dump, no laundry or store; reservable. Not waterfront kept; pin fine.",
+ "flags": [
+  "WATERFRONT: not waterfront kept, with a lakeview lead. Imagery shows the sites on the west shore road ~30-60 m from Lake of the Woods among pine and bedrock outcrops; no campground map or GoingToCamp waterfront attribute could be read, and the park's camping page calls only the walk-in TENT sites 'waterfront' (20-50 m walk from parking). Stored evidence ('pads ~50-150 m back') is broadly right; a lakeview call would need site photos (reviewer).",
+  "COUNTS: icons give 54 car sites, 17 electrical, 12 seasonal-program, 4 walk-in (the camping page says eight walk-ins); the GoingToCamp cache lists 32 bookable sites (27 non-electrical + 5 electrical) - the rest are seasonal-program sites. Every schedule admits 'Trailer or RV up to 32ft', so a 23-ft rig fits the bookable sites.",
+  "SEASON: stored manual 05-15/10-13 matches the 2026 operating dates - left untouched. FEES: stored level-C fees match the 2026 table and cache - no change.",
+  "PHONE 807-226-5223 confirmed (May-October); the park page gives 807-548-4351 for November-April. WEBSITE lines confirmed; the GoingToCamp deep link (resourceLocationId -2147483540 matches the cache) could not be opened (Azure WAF).",
+  "PIN 49.4230,-94.0550 sits in the campground loops - fine. The OP /maps 'Gatehouse' point (49.429325,-94.047582) is on Highway 71 ~890 m NE and should not be used."
+ ]
+}
