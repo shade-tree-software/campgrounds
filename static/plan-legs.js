@@ -151,4 +151,53 @@
     try { sessionStorage.setItem(key, JSON.stringify(out)); } catch (e) { /* full */ }
     return out;
   };
+
+  // The permanent date labels beside a plan's nights, kept from piling up
+  // (AWH 2026-12-15: on a phone a whole trip's labels jumbled into one heap).
+  // After every zoom/pan each label is measured where it would be drawn, right
+  // of its marker and failing that left of it, and shown only if it clears the
+  // labels already shown and every other night's marker; the earlier night
+  // wins. Zooming in pulls the stops apart, so the hidden ones come back; a big
+  // screen with room for all of them hides none.
+  //
+  //   planDeclutterLabels(map, items) -> undo()
+  //
+  // items[k] = {label: L.marker with a permanent tooltip, stop: the night's
+  // L.marker}, in day order. undo() drops the listeners (the map's Close plan).
+  window.planDeclutterLabels = function (map, items) {
+    const PAD = 2;
+    const hits = (a, b) => a.left < b.right + PAD && b.left < a.right + PAD
+      && a.top < b.bottom + PAD && b.top < a.bottom + PAD;
+    // Leaflet 1.9 re-reads direction and offset when it places the tooltip.
+    function side(tip, dir) {
+      if (tip.options.direction === dir) return;
+      tip.options.direction = dir;
+      tip.options.offset = [dir === 'left' ? -12 : 12, 0];
+      if (tip._map) tip._updatePosition();
+    }
+    function run() {
+      const stops = items.map(it => {
+        const el = it.stop && it.stop.getElement && it.stop.getElement();
+        return el ? el.getBoundingClientRect() : null;
+      });
+      const shown = [];
+      const clear = (r, k) => !shown.some(o => hits(r, o)) && !stops.some((o, j) => j !== k && o && hits(r, o));
+      items.forEach((it, k) => {
+        const tip = it.label && it.label.getTooltip && it.label.getTooltip();
+        const el = tip && tip.getElement && tip.getElement();
+        if (!el) return;
+        for (const dir of ['right', 'left']) {
+          side(tip, dir);
+          const r = el.getBoundingClientRect();
+          if (clear(r, k)) { el.style.visibility = ''; shown.push(r); return; }
+        }
+        side(tip, 'right');
+        el.style.visibility = 'hidden';
+      });
+    }
+    map.on('zoomend moveend resize', run);
+    // Tooltips open once their marker is on the map; measure after that.
+    setTimeout(run, 0);
+    return () => map.off('zoomend moveend resize', run);
+  };
 })();

@@ -4320,6 +4320,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
   map.getPane('planPane').style.zIndex = 390;   // under the campground dots' popups, over tiles
   const layer = L.layerGroup().addTo(map);
   const stopIds = new Set(PLAN.stops.map(s => s.id).filter(id => id != null));
+  const dateLabels = [];
 
   PLAN.stops.forEach(s => {
     // Same colours as the plan page: red for a problem, a gold ring for a
@@ -4341,10 +4342,13 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
     // campground's popup; the date label beside the marker stays on every device.
     if (PLAN_CAN_HOVER) stopMarker.bindTooltip(`Day ${s.day}: ${escapeHtml(s.name || '')}${nights}${s.reserved ? ' · Reserved' : ''}`);
     const label = planDateLabel(s.date, s.nights);
-    if (label) L.marker(s.location, { icon: L.divIcon({ className: '', iconSize: [0, 0] }), interactive: false, keyboard: false })
+    const labelMarker = label ? L.marker(s.location, { icon: L.divIcon({ className: '', iconSize: [0, 0] }), interactive: false, keyboard: false })
       .bindTooltip(label, { permanent: true, direction: 'right', offset: [12, 0], className: 'plan-date-label' })
-      .addTo(layer);
+      .addTo(layer) : null;
+    dateLabels.push({ label: labelMarker, stop: stopMarker });
   });
+  // Labels that would pile up (a whole trip on a phone) wait for a zoom that makes room.
+  const undoDeclutter = window.planDeclutterLabels(map, dateLabels);
   // The plan's own stops (museums, viewpoints) and outing loops (AWH 2026-12-08):
   // gold stars, each with a popup, and each outing drawn from the campground and back.
   const starIcon = L.divIcon({ className: '', iconSize: [20, 20], iconAnchor: [10, 10],
@@ -4549,6 +4553,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
     map.closePopup();
     layer.remove();
     box.remove();
+    undoDeclutter();
     map.off('overlayadd overlayremove', syncNear);
     window.cgPlanNear = null;
     window.cgPlanPopupExtra = null;

@@ -411,6 +411,7 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
   const status = document.getElementById('plan-map-status');
 
   const bounds = [];
+  const dateLabels = [];
   if (HOME) {
     const homeIcon = L.divIcon({
       className: '',
@@ -436,11 +437,14 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     const name = card ? card.querySelector('.day-name').textContent.trim() : '';
     // The date sits beside each stop all the time (AWH 2026-12-07), on its own
     // non-interactive marker so the stop's hover tooltip keeps working.
+    // Labels that would pile up are hidden until a zoom makes room (planDeclutterLabels).
     const label = planDateLabel(DATES[i], NIGHTS[i]);
-    if (label) L.marker(pt, { icon: L.divIcon({ className: '', iconSize: [0, 0] }), interactive: false, keyboard: false })
+    const labelMarker = label ? L.marker(pt, { icon: L.divIcon({ className: '', iconSize: [0, 0] }), interactive: false, keyboard: false })
       .bindTooltip(label, { permanent: true, direction: 'right', offset: [12, 0], className: 'plan-date-label' })
-      .addTo(map);
-    L.marker(pt, { icon, zIndexOffset: 800 }).addTo(map)
+      .addTo(map) : null;
+    const stopMarker = L.marker(pt, { icon, zIndexOffset: 800 });
+    dateLabels.push({ label: labelMarker, stop: stopMarker });
+    stopMarker.addTo(map)
       .bindTooltip(`Day ${DAYS[i]}: ${name.replace(/[<>&]/g, '')}${RESERVED[i] ? ' · Reserved' : ''}`)
       .on('click', () => {
         if (!card) return;
@@ -448,6 +452,7 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
         card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
       });
   });
+  window.planDeclutterLabels(map, dateLabels);
   // A day trip's places frame the map too (a plan with no nights has nothing else).
   VIAS.concat([END_VIAS]).forEach(v => v.forEach(pt => bounds.push(pt)));
   if (bounds.length > 1) map.fitBounds(bounds, { padding: [24, 24] });
