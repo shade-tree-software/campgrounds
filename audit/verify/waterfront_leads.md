@@ -2180,3 +2180,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 8298 Wesley Acres (p3-1001, ON, lakeview): guest Lakeside sites D1-D8 on the West Lake shore (inland lake); tree fringe, no rigs on imagery - unmeasured.
 - 15099 Spanish River Resort (p3-1001, ON, riverview): the water is the Spanish River's north delta arm (~150-200 m wide), not the North Channel; riverfront lead, no site map.
 - 8246 Sioux Narrows PP (p3-1001, ON, not waterfront): lakeview lead (unmeasured).
+- (new) Crysler Park Campground - St. Lawrence Parks (ON lead 4, 2026-12-15, riverview): nightly premium-waterfront sites 14 and 15 sit on open lawn 23-40 m above a small beach with no tree band - one more nightly shore site (SLPC renumbers for 2027) earns riverfront.
