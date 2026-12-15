@@ -1,6 +1,6 @@
 ---
 name: project-phase7-verification
-description: state-by-state; AR COMPLETE 2026-12-07; OR QUEUE DONE 2026-12-12 (p3-973), OR leads 1-13 under way via kit/or/RESUME_OR.md; next state by queue ranking = ON
+description: state-by-state; ON COMPLETE 2026-12-15, phase 7 PAUSED; next QC (kit/qc not built - recipe in kit/on/RESUME_ON.md)
 metadata:
   node_type: memory
   type: project
@@ -173,3 +173,5 @@ Folders under `audit/` that this note cites were removed from the working tree o
 **ONTARIO PAUSED 2026-12-13 after p3-986 (AWH: "Stop after the current batch, then save everything so a new session will know where to pick up, then push and deploy").** p3-974..986 applied, committed, pushed and deployed. 143 ON verified, 20 dropped in all (Stanley Park on AWH's ruling); ~162 ON left. Do NOT build p3-987 until AWH resumes. Resume recipe, Ontario rulings, open ON asks, January re-checks and split candidates: the "PAUSED ... after p3-986" section at the top of audit/verify/kit/on/RESUME_ON.md. After Ontario: leads/on_leads.txt (Hoople Island), then QC, AL, NB, MS, NS, PE, LA, NL, MB, ID, NV, WA, BC.
 
 **ONTARIO RESUMED 2026-12-14 at p3-987, PAUSED again after p3-995 (AWH: "pause the phase 7 work, finish the coastal work, then push and deploy").** p3-987..995 applied and committed, alternating with the coastal re-check ([[project_coastal_recheck]]). Price gate now counts unserviced RV sites (AWH 2026-12-14). Resume at p3-996 per kit/on/RESUME_ON.md; one agent at a time.
+
+**ONTARIO COMPLETE 2026-12-15; PHASE 7 PAUSED (AWH: "pause after Ontario is finished, save everything so we can continue in a new session, then push and deploy").** p3-996..1001 + ON leads 1-5 (adds 15953 Hoople Island, 15954 Macdonell Island, 15955 Crysler Park, 15956 Brown's Bay - all ten St. Lawrence Parks campgrounds now in the DB; Kittawa skipped). Next id 15957. Do NOT start Quebec until AWH resumes. Next: QC (244 queued) - kit/qc/ not built yet; the build recipe, open items and optional calls are in the 'ONTARIO COMPLETE' section of audit/verify/kit/on/RESUME_ON.md. Rulings this session: operator site map beats the Camping In Ontario directory count for the 1-in-10 test (AWH, Castleton Hills 15114, 2026-12-15); a guest campground with its own map/rates/booking is counted apart from a lot-lease park on the same property (my call, Wesley Acres 8298, open to AWH).

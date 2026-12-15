@@ -1,13 +1,14 @@
 ---
 name: project-open-items
-description: Where things stood at the end of the 2026-12-09 session - what's paused, what AWH still owes an answer on, what's unverified, dated follow-ups
+description: Where things stood (updated 2026-12-15, Ontario complete, phase 7 paused) - what's paused, what AWH still owes an answer on, what's unverified, dated follow-ups
 metadata:
   type: project
 ---
-State updated 2026-12-14 (pushed + deployed 4684bdac). Earlier state at end of 2026-12-09 (everything committed, pushed and deployed, PA healthy; the three plans in sync with PA as of the 2026-12-08 Mill Creek swap — AWH edits plans on PA, so `./plan-pa.sh pull` before touching one here).
+State updated 2026-12-15 (Ontario complete; pushed + deployed at the pause). Before that 2026-12-14 (pushed + deployed 4684bdac). Earlier state at end of 2026-12-09 (everything committed, pushed and deployed, PA healthy; the three plans in sync with PA as of the 2026-12-08 Mill Creek swap — AWH edits plans on PA, so `./plan-pa.sh pull` before touching one here).
 
 **Paused / dated**
-- **Phase 7: Ontario PAUSED 2026-12-14 after p3-995** (AWH: pause to finish the coastal re-check, then push + deploy - done, 4684bdac). Resume at p3-996 from audit/verify/kit/on/RESUME_ON.md (~108 ON left, then ON leads incl. Kittawa RV Resort on_leads.txt 2, then QC). One agent at a time. Coastal shore re-check COMPLETE 2026-12-14 ([[project_coastal_recheck]]).
+- **Phase 7: ONTARIO COMPLETE 2026-12-15, phase 7 PAUSED (AWH).** Next QC (244); build kit/qc from kit/on per the 'ONTARIO COMPLETE' section of audit/verify/kit/on/RESUME_ON.md, which also lists this session's open calls for AWH (Wesley Acres keep, Kittawa skip, Hoople/Macdonell as own entries) and optional phone calls. Next id 15957. ELERCA merger 2027-02-01: re-check GRCA/LPRCA/Kettle Creek/Catfish Creek links in February.
+- (superseded) **Phase 7: Ontario PAUSED 2026-12-14 after p3-995** (AWH: pause to finish the coastal re-check, then push + deploy - done, 4684bdac). Resume at p3-996 from audit/verify/kit/on/RESUME_ON.md (~108 ON left, then ON leads incl. Kittawa RV Resort on_leads.txt 2, then QC). One agent at a time. Coastal shore re-check COMPLETE 2026-12-14 ([[project_coastal_recheck]]).
 - **Follow-ups logged 2026-12-14 (criteria_followups.md):** inclusion checks 12939 Mountain Vista Seaside NS (may be cottages only), 10556 Summertide WA (RV sites still sold?), 13361 Sheridan Bay NY (seasonal-only?), 12921 Harbour Light NS (seasonal); status 13061 Shoal Point + 13031 Celtic Rendezvous NL (dead websites); split candidates 8180 MacGregor Point, 8172 Long Point Cottonwood, 8193 Earl Rowe; 8180 MacGregor Point season (winter is seasonal-only); 12937 Meat Cove booking (now FCFS by phone).
 - **2026-12-14:** two family entries added on PA (ids 15951-15952, in the gitignored family file); local family file copied from PA. Next free id 15953.
 - **2027-01-01:** also re-read 13191 Delintment Lake (Second Flat Fire, FSR 41 order to 2026-12-31).
