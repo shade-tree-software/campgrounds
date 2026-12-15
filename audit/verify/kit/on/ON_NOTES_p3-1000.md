@@ -1,0 +1,13 @@
+# ON_NOTES p3-1000 (2026-12-15)
+- Helpers in w/: satu.py (Esri export URL EPSG:3857, no UA), cross.py (crosshair + 100 m bar + marks), gm2.py (gm.py minus UA + SNIP), h2t.py.
+- reservations.ontarioparks.ca/api/resourceLocation: one curl 403 Azure WAF (2026-12-15), not retried. Wayback CDX 'Temporarily Offline' 2026-12-15.
+- 8279 Lake Whittaker (KCCA): park page leads 'closed for the 2026 season' = end of season; fees page plain curl; 2025 map PDF (north left); RA 403. 190 sites, seasonal split unpublished.
+- 15165 Lakefield (Selwyn): rates + rules + site map PDF (rotated 180); Let's Camp camp+sites API (X-Tenant-Type: camp) = 43 online of 220 -> 19.5%. Transient rows on the marsh side behind Marsh Lane.
+- 15120 Manitoulin Resort: on LAKE MANITOU (inland), not Lake Huron. OPCA slug manitoulin-resort-ltd: 80 FS / 30 RV. C$65 30 A (non-electric = tent sites).
+- 8260 Nagagamisis / 8248 Ojibway / 8263 Pakwash: OP pages + opicons.py + opcache.py (w/). Pakwash: two park phones (807-222-3346 camping page, 807-727-1329 general info).
+- 15166 Nature's Inn: 'Lakeside' class C$48 + imagery east row ~25-35 m across grass -> lakefront lead; rate card to 5 months.
+- 15100 Panorama Camp: panoramacamp.com now its own site (*.html 308 -> extensionless); camp map inline base64 PNG; OPCA slug panorama-camp (32 FS / 15 RV / 2 tent).
+- 15102 Pine Ridge: 2026 map PNG legend Seasonal/Transient/Pull-Thru -> 7 nightly of ~104 -> drop candidate. No OPCA. Campspot in residue_6.json.
+- 15125 Ray's: live site Cloudflare challenge (curl + headless). web.archive.org/web/2026id_/<url> works (rates capture gzip - decompress). Water = West Lake, not Bay of Quinte.
+- 15115 Saugeen Cedars: Firefly portal (reCAPTCHA on search); no OPCA. River runs through the park; stored evidence wrong.
+- w/pgt.py (headless page text) and w/ff.py (Firefly) added.

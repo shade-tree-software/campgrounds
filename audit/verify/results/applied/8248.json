@@ -1,0 +1,57 @@
+{
+ "id": 8248,
+ "checked": "2026-12-15",
+ "sources": [
+  "https://www.ontarioparks.ca/park/ojibway (2026 Operating Dates 'Ojibway May 15, 2026 to September 13, 2026' (usage Day Use + Camping); 'Phone: (807)737-2033 summer (807)223-7535 winter'; 'Physical Address: 4484 Highway 72 Sioux Lookout'; 'Tranquil and wild, this retreat on Little Vermilion Lake offers a sandy beach and good swimming'; 'A small, quiet park. Reservations can be made online or by phone'; active icons Campsites (Car Camping) (46), Campsites (Electrical) (26), Campsites (RV Pullthrough) (12), Campsites (Seasonal Campsite Rental) (21), Campsites (Group) (1), Comfort Station(s) (1), Laundromat (1), Showers, Toilets (Vault Privies) (12), Trailer Dump / Fill Stations (1), Boat Launch(es) (2), Docks (5), Fish Cleaning Buildings (1); Alerts 0), read 2026-12-15",
+  "https://www.ontarioparks.ca/park/ojibway/camping ('Ojibway is a small campground offering fewer than 50 campsites, half of which have electricity. Campsites can accommodate equipment ranging from tents only to large trailers. Seasonal leased campsites are also available. Amenities such as water taps, comfort stations and laundry facilities are close by.'), read 2026-12-15",
+  "https://www.ontarioparks.ca/park/ojibway/maps ('Gatehouse' point 49.973826,-92.138543 - on Highway 72 at the park road, ~2.3 km south of the campground) + /pdf/maps/ojibway/park_map.pdf (2018 scanned map, no scale bar: campground loops 1-16 by the beach and boat launch, sites 17-45 along the shore road of Little Vermilion Lake, comfort station, dumping station, washrooms), read 2026-12-15",
+  "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp, Ojibway Provincial Park resourceLocationId -2147483573, read 2026-10-12: maps 'Campground A', 'Campground B'; 11 sites 'Electrical Service=15/30 Amps' C$38.75, equipment up to 'Trailer or RV over 32ft'; 13 non-electric C$34.25, equipment up to 32 ft; same fees 2026-07-14/18 and 2027-07-13); reservations.ontarioparks.ca walled (Azure WAF 403, one curl 2026-12-15)",
+  "Ontario Parks fee table (www.ontarioparks.ca/fees/camping/2026, as read in p3-989): level C 38.75 electrical / 34.25 non-electrical, before HST - matches the stored fees",
+  "Esri World_Imagery exports (EPSG:3857) at 49.984,-92.138 (1500 m) and 49.9955,-92.1340 (300 m): the park road runs north from Highway 72 to the south shore of Little Vermilion Lake; boat launch/docks and a small clearing at the lake's west bay (~49.997,-92.139); the camping loops are under continuous canopy along the shore; the stored pin 49.9945,-92.1372 is in forest ~150-250 m south of the shore road"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {
+    "electric": 30
+   },
+   "source": "audit/state_park_fees/on_booking_fees_2026-10-12.json (Ojibway: 11 sites 'Electrical Service=15/30 Amps, Service Type=Electric'), read from reservations.ontarioparks.ca 2026-10-12",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 46,
+    "pull_through": true
+   },
+   "source": "https://www.ontarioparks.ca/park/ojibway (icons 'Campsites (Car Camping) (46)', 'Campsites (RV Pullthrough) (12)'), read 2026-12-15",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "vault_toilets": true,
+    "laundry": true,
+    "dump": true,
+    "potable_water": true
+   },
+   "source": "https://www.ontarioparks.ca/park/ojibway (icons Showers, 'Toilets (Vault Privies) (12)', 'Laundromat (1)', 'Trailer Dump / Fill Stations (1)') + /camping ('water taps, comfort stations and laundry facilities'), read 2026-12-15",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true
+   },
+   "source": "https://www.ontarioparks.ca/park/ojibway ('Reservations can be made online or by phone') + GoingToCamp fee schedules in on_booking_fees_2026-10-12.json (24 bookable sites), read 2026-12-15",
+   "method": "manual"
+  }
+ },
+ "note": "Small Ontario Parks campground on Little Vermilion Lake off Highway 72 near Sioux Lookout, with a sandy beach, boat launches and docks, a fish-cleaning hut and hiking trails. Some sites are leased through the seasonal campsite program. --Claude",
+ "summary": "OP park page (2026 May 15-Sep 13 = stored manual season), camping and maps pages, 2018 park map, fee-schedule cache (GTC walled) and imagery read. Fees C$34.25/38.75 (level C) confirmed; electric 30 (15/30 A); 46 car sites (26 elec, 12 pull-through, 21 seasonal-program); showers/vault/laundry/dump/water; reservable. Not waterfront kept. Phone: winter line added in flags.",
+ "flags": [
+  "SEASONAL: 21 of the 46 car sites are 'Seasonal Campsite Rental' (Ontario Parks' program); the GoingToCamp cache lists 24 nightly-bookable sites (11 electric, 13 non-electric) - a provincial park, no long-stay test.",
+  "WATERFRONT: not waterfront kept (default). The 2018 scanned map shows sites 17-45 along the shore road of Little Vermilion Lake, but it has no scale and the loops are under continuous canopy on imagery; no GoingToCamp waterfront attribute could be read. No lead.",
+  "PHONE: stored 807-737-2033 is the summer line; the park page adds '(807)223-7535 winter'. Keep the stored one; note the winter number.",
+  "SEASON: stored manual 05-15/09-13 matches the 2026 operating dates - untouched. FEES: stored level-C fees match the cache and the 2026 table - no change. Every bookable schedule admits a trailer/RV up to 32 ft.",
+  "PIN 49.9945,-92.1372 sits in forest ~150-250 m south of the shore road; the loops cannot be placed under the canopy and the map is unscaled - left. The OP /maps 'Gatehouse' point (49.973826,-92.138543) is on Highway 72 ~2.3 km south and must not be used.",
+  "WEBSITE ontarioparks.ca line confirmed; the GoingToCamp deep link (resourceLocationId -2147483573 matches the cache) could not be opened (Azure WAF)."
+ ]
+}
