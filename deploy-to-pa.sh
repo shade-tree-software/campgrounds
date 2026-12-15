@@ -136,10 +136,13 @@ fi
 # then echoes the resulting commit.
 echo "== deploying =="
 if [ "$RELOAD" -eq 1 ]; then
-  pa_ssh deploy
+  deploy_out="$(pa_ssh deploy)"
 else
-  pa_ssh deploy-no-reload
+  deploy_out="$(pa_ssh deploy-no-reload)"
 fi
+echo "$deploy_out"
+# The wrapper's last line is `git log --oneline -1`: the commit now on disk.
+new_head="$(tail -n 1 <<<"$deploy_out" | cut -d' ' -f1)"
 
 if [ "$RELOAD" -eq 1 ]; then
   # ── Health check ────────────────────────────────────────────────────────────
@@ -152,13 +155,34 @@ if [ "$RELOAD" -eq 1 ]; then
   # any uncommitted live campground edits (see the guard above). A loud failure
   # and a human decision is the safer cure.
   echo "== health check =="
+  # A 200 alone proved nothing (AWH 2026-12-15): PA restarts the worker some
+  # time after the touch — minutes, once — and the OLD worker answers /login
+  # 200 the whole while. So wait until the app's X-EKKO-Commit header (the
+  # commit the running worker was loaded from) names the commit just pulled.
+  # A reload with nothing pulled can't be told apart this way; it matches at once.
   ok=0
-  for _ in $(seq 1 12); do
+  last=""
+  for _ in $(seq 1 100); do          # ~5 minutes
     sleep 3
-    code="$(curl -s -o /dev/null -m 15 -w '%{http_code}' "$HEALTH_URL" || echo 000)"
-    if [ "$code" = "200" ]; then echo "healthy: HTTP $code"; ok=1; break; fi
-    echo "  waiting… (HTTP $code)"
+    hdrs="$(curl -s -o /dev/null -D - -m 15 "$HEALTH_URL" || true)"
+    code="$(awk 'toupper($1) ~ /^HTTP\// {c=$2} END {print c+0}' <<<"$hdrs")"
+    running="$(awk 'tolower($1) == "x-ekko-commit:" {print $2}' <<<"$hdrs" | tr -d '\r')"
+    if [ "$code" = "200" ] && [ -n "$new_head" ] && [[ "$running" == "$new_head"* ]]; then
+      echo "healthy: HTTP 200, serving ${running:0:8}"
+      ok=1; break
+    fi
+    if [ "$code" = "200" ]; then now="old worker still serving (${running:0:8}${running:+, }want $new_head)"
+    else now="HTTP $code"; fi
+    [ "$now" != "$last" ] && echo "  waiting… $now"
+    last="$now"
   done
+  if [ "$ok" -eq 0 ] && [ "$code" = "200" ]; then
+    echo "" >&2
+    echo "FAILED: the site is up but still serving ${running:-an unknown commit}, not $new_head," >&2
+    echo "        ~5 minutes after the reload. The new code is on disk but not running." >&2
+    echo "        Press Reload on the PA Web tab, or run this script again." >&2
+    exit 1
+  fi
   if [ "$ok" -eq 0 ]; then
     echo "" >&2
     echo "FAILED: $HEALTH_URL did not return 200 after the reload." >&2

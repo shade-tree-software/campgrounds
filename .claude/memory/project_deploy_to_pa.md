@@ -41,10 +41,7 @@ Health check polls `/login` (login-exempt, so 200 proves Flask booted *and* rend
 destroy uncommitted live campground edits, a worse cure than the disease; it prints the
 rollback command instead.
 
-**A passing health check does not prove the new code is live** (2026-12-15): the old worker
-kept answering `/login` 200 for several minutes after the reload, and a second deploy didn't
-hurry it. When the change shows on a page, poll for a string the change adds (e.g. `until
-curl -s .../login | grep -q '<new text>'`) before telling AWH it's live.
+**Since 2026-12-15 the health check waits for the new commit**, not just a 200: the old worker kept answering `/login` 200 for minutes after a reload (and a second deploy didn't hurry it), so the app sends `X-EKKO-Commit` and the script polls ~5 min for it to name the pulled commit. A `healthy` line now means the new code is serving.
 
 Also warns when local commits aren't pushed: the deploy pulls from GitHub, so unpushed work
 silently won't ship.

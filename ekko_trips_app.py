@@ -51,6 +51,48 @@ app.url_map.strict_slashes = False
 app.jinja_env.policies['json.dumps_kwargs'] = {'sort_keys': False}
 
 
+def _read_running_commit():
+    """The commit this worker's code was loaded from, read once at import.
+
+    deploy-to-pa.sh waits for it (AWH 2026-12-15): PythonAnywhere restarts the
+    worker some time after the WSGI file is touched, and the old worker keeps
+    answering 200 meanwhile, so a plain status check reported "healthy" minutes
+    before the new code served. Read once, so it names what was LOADED, not
+    what a later pull put on disk. Plain file reads (no git subprocess); a
+    checkout without .git (the offline USB build) has none and sends no header.
+    """
+    git = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.git')
+    try:
+        with open(os.path.join(git, 'HEAD')) as f:
+            head = f.read().strip()
+        if not head.startswith('ref: '):
+            return head                       # detached HEAD holds the hash itself
+        ref = head[5:]
+        try:
+            with open(os.path.join(git, ref)) as f:
+                return f.read().strip()
+        except FileNotFoundError:             # a ref git has packed
+            with open(os.path.join(git, 'packed-refs')) as f:
+                for line in f:
+                    parts = line.split()
+                    if len(parts) == 2 and parts[1] == ref:
+                        return parts[0]
+    except OSError:
+        pass
+    return ''
+
+
+_RUNNING_COMMIT = _read_running_commit()
+
+
+@app.after_request
+def _stamp_commit(resp):
+    """X-EKKO-Commit on every response: what deploy-to-pa.sh's health check waits for."""
+    if _RUNNING_COMMIT:
+        resp.headers['X-EKKO-Commit'] = _RUNNING_COMMIT
+    return resp
+
+
 @app.after_request
 def _revalidate_html(resp):
     """Force revalidation of HTML pages.
