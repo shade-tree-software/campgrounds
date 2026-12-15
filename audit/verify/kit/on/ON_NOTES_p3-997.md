@@ -1,0 +1,16 @@
+# ON_NOTES p3-997 (2026-12-15)
+- reservations.ontarioparks.ca/api/resourceLocation: one curl 403 Azure WAF (same as before). Not retried.
+- Helpers in w/: satu.py (Esri export URL EPSG:3857, no UA), cross.py (crosshair + 100 m bar + marks), gm2.py (gm.py minus UA + SNIP), opicons.py, h2t.py, dist.py.
+- 8219 Silver Lake: done. Non-elec all 18 ft cap (cache); 28 elec fit.
+- 8309 St. Lawrence Park: Let s Camp camp + sites API plain curl (X-Tenant-Type: camp); map is SVG -> w/svgpng.py (headless, data: URL img). Stored pin on an island; RV sites 44.5774,-75.7020.
+- 8291 Norfolk: LPRCA conservation-areas page (phone 519-428-1460), 2026 fee schedule PDF, NCA-Map-2026.pdf. coastal inland kept.
+- 8306 Tottenham: newtecumseth.ca/live-here/facilities/tottenham-conservation-area/ (fees, rules), daily-site map PNG (~21 daily). PerfectMind BookMe4 302 off-season.
+- 8308 Victoria Park (Smiths Falls): no town page ever names camping (Wayback CDX), RV Life closed:1, Google only visitor centre/marina -> DROP candidate.
+- rvl.py rebuilt in w/ (RV Life Algolia aroundLatLng).
+- 8314 Whitewater: city page + fees page; lakeview -> not waterfront lead.
+- 8278 Warwick: scrca.on.ca 403 Cloudflare; Wayback 2025-08-03 page; 2026 fees PDF Schedule 2 (peak/off-peak); 2015 map PDF direct.
+- 15169 Aintree: aintreepark.com TLS chain error to curl; headless Chromium renders it (sites.html has 2026 rates incl tax). OPCA slug aintree-trailer-park: 149 FS/5 tent/16 RV.
+- 8222 Achray: OP /achray, /camping, /alerts + FoA page/map. Lakefront -> lakeview lead (canopy, map not to scale). Fees 40.75/45 no level.
+- 8239 Brent: lakefront kept on OP wording (direct waterfront access). Fee 37.50 no level.
+- 15124 Antlers: Wix site plain curl OK; campground-map image only via headless (LODGEMAP_edited.jpg); 45 seasonal = ~45 trailer numbers on map -> test-4 reviewer call. No OPCA, no RV Life.
+- apply.py dry run: 11 ready, 10 note rewrites, 0 "!!". No permission refusals. No browser left running.

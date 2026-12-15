@@ -1,0 +1,41 @@
+{
+ "id": 8219,
+ "checked": "2026-12-15",
+ "sources": [
+  "https://www.ontarioparks.ca/park/silverlake (facility icons: 'Campsites (Car Camping) (146)', 'Campsites (Electrical) (27)', 'Campsites (RV Pullthrough) (17)', 'Campsites (Total) (146)', 'Comfort Station(s) (1)', 'Showers', 'Toilets (Vault Privies) (4)', 'Trailer Dump / Fill Stations (1)', 'Park Store (1)', 'Boat Launch(es) (1)'; 'Campsites (Seasonal Campsite Rental)' and 'Laundromat' listed Not available; 2026 Operating Dates [Day Use][Camping] 'May 8, 2026 to October 13, 2026'; 'Alerts 0'; 'Phone: 613-268-2000'), read 2026-12-15",
+  "https://www.ontarioparks.ca/park/silverlake/camping ('Silver Lake has over 100 treed campsites; some sites have electrical service and one is barrier-free. Large trailers can be accommodated in the Wesley Campground. A barrier-free comfort station with showers and drinking water'; 'A few sites do not have vehicle access however a designated parking area is just a short walk away'), read 2026-12-15",
+  "https://www.ontarioparks.ca/park/silverlake/maps (Park Office 44.82982,-76.57669) + https://www.ontarioparks.ca/pdf/maps/silverlake/park_map.pdf (legend '108 Regular Campsite', '28 Electrical Campsite'; Algonquin, Dawson and Wesley campgrounds between Highway 7 and Silver Lake; electrical sites in the Dawson and Wesley interiors; 'Perth 26km'), read 2026-12-15",
+  "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp cache, resourceLocation -2147483541, read 2026-10-12): 28 electrical sites C$43.75 (Dawson, Wesley; 27 'Electrical Service=15/30 Amps' + 1 '15/30/50 Amps'; equipment to 'Trailer or RV up to 32ft'); 101 non-electrical C$38.75 + 10 at C$42.00 + 2 at C$46.50 (Algonquin, Dawson, Wesley), every one capped at 'Trailer or RV up to 18ft (5.5m)'. reservations.ontarioparks.ca/api/resourceLocation answered 403 Azure WAF captcha to one curl 2026-12-15 (not retried).",
+  "https://www.ontarioparks.ca/fees/camping/2026 (Fee Level B 'Electrical - Regular $43.75', 'Non-electrical - Regular $38.75', before HST), read 2026-12-15",
+  "Esri World_Imagery export 400 m half-width at the stored pin 44.8308,-76.5770 (pin among the campground loops by the day-use area; loops in continuous forest between Highway 7 and the lake)"
+ ],
+ "groups": {
+  "sites": {
+   "values": {"count": 146, "pull_through": true},
+   "source": "https://www.ontarioparks.ca/park/silverlake ('Campsites (Car Camping) (146)', 'Campsites (RV Pullthrough) (17)'), read 2026-12-15",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50},
+   "source": "audit/state_park_fees/on_booking_fees_2026-10-12.json (Silver Lake electrical sites: 27 'Electrical Service=15/30 Amps', 1 'Electrical Service=15/30/50 Amps'; GoingToCamp read 2026-10-12) + park page 'Campsites (Electrical) (27)', read 2026-12-15",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "vault_toilets": true, "dump": true, "camp_store": true},
+   "source": "https://www.ontarioparks.ca/park/silverlake (Comfort Station(s) (1), Showers, Toilets (Vault Privies) (4), Trailer Dump / Fill Stations (1), Park Store (1)), read 2026-12-15",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true},
+   "source": "https://www.ontarioparks.ca/park/silverlake (Reserve Online / Reserve by Phone links for the park), read 2026-12-15",
+   "method": "manual"
+  }
+ },
+ "note": "Provincial park on Silver Lake off Highway 7 west of Perth, with the Algonquin, Dawson and Wesley campgrounds in forest between the highway and the lake. Only the 28 electrical sites (Dawson and Wesley) take a rig over 18 ft; the park says large trailers fit in the Wesley Campground. A few sites are walk-in from a nearby parking area. --Claude",
+ "summary": "Park page (icons, 2026 dates May 8-Oct 13 = stored manual season, phone 613-268-2000 = stored, 0 alerts), camping page, maps page + park_map.pdf, GoingToCamp fee cache and imagery read. Confirmed 146 car sites / 17 pull-throughs, showers, vault privies, dump, store; electric 50 (one 15/30/50 site, the rest 15/30). Stored fees C$43.75 (fee level B electrical; the only sites a 23-ft rig fits) confirmed. Pin fine; not waterfront kept (the shore sites are non-electrical 18-ft sites). Note cleaned of counts/facilities/booking.",
+ "flags": [
+  "FIT: only the 28 electrical sites (Dawson/Wesley; GoingToCamp equipment up to 25/32 ft) take a 23-ft rig; all 113 non-electrical sites in the booking cache are 'Trailer or RV up to 18ft'. The park page icon says 27 electrical, the map legend and the booking cache 28.",
+  "WATERFRONT: not waterfront kept. Map: the lakeside sites at the west end of Dawson/Algonquin are non-electrical (18-ft cap), so no rig-fitting site is on the water; no change proposed.",
+  "reservations.ontarioparks.ca answered 403 Azure WAF captcha to one curl (2026-12-15); per-site attributes (waterfront, exact lengths) stayed unread; the 2026-10-12 repo cache was used."
+ ]
+}
