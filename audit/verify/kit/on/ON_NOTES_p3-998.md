@@ -1,0 +1,13 @@
+# ON_NOTES p3-998 (2026-12-15)
+- Helpers in w/: satu.py (Esri export URL EPSG:3857, no UA), cross.py (crosshair + 100 m bar + marks), gm2.py (gm.py minus UA + SNIP), pwtext.py / pwjson.py / pweval.py (headless default UA), wr.py, dist.py, opca.py.
+- 15113 Auburn: experiencecamping.ca pages plain curl; 2025 map JPG legend seasonal/transient/unserviced; OPCA slug auburn-riverside-retreat (135 FS / 94 RV / 5 tent). CampLife 933 page renders headless but /api/reservation/session 403 from page context (AWS WAF) - unread. Serviced C$76 -> price-gate drop candidate unless unserviced C$68 takes RVs. Pin on village bridge (~524 m).
+- 15112 Backus: LPRCA conservation-areas page (144 sites), fee PDF (authority-wide), BHCA-Map-Base-2026.pdf (no sewer class). Pin = gatehouse ~490 m S.
+- 15116 Pinecone: water is Round Lake (not river). 2020 map: 6 pale unlegended sites (T/TT) of 60. No OPCA listing. Weekly-only Jul-mid-Aug.
+- 8310 Booster: marmoraandlake.ca/booster-park (2026 bylaw fees); Campspot park 5096 via headless (gator-core/v2/parks/slug/boosterpark); map SVG park-maps.campspot.com -> w/svgpng.py: 16 online sites.
+- 8302 Brucedale: SVCA page + 2026_svcafeeschedule.pdf (Schedule B HST incl) + brucedale-campground-map.pdf (unserviced 9/17/33/34/41; in-season phone 519-389-4516). Booking by phone only.
+- 8168 C.M. Wilson: LTVCA URL moved (/c-m-wilson-conservation-area-camping/); /2026-fee-schedule/ serves a PDF directly; Let's Camp slug cm-wilson (38 online: 11 RV, 25 tent). cmwilson.camp.zone 404.
+- 8247 Caliper: OP park page icons (83 car, 27 elec, 19 pull-through, 18 seasonal-program); /maps has only a Gatehouse point on Hwy 71 (~1 km N). No campground PDF. GoingToCamp cache: 21 elec 38.75 / 50 non-elec 34.25. Imagery: shore road + beach strip between rows and water -> lakeview lead.
+- 15121 Cameron's Point: weavingbaskets.ca = owner (Weaving Baskets Group, Cornwall), not a content farm; cameronspoint.ca dead (TLS / CF 1001). Campspot park id 2561 slug camerons-point-family-campground (marketplace page only; booking API 400 GATOR-41 from page fetch). Map PNG has no seasonal/transient legend.
+- 15118 Cape Croker: capecrokerpark.com -> .ca; /camping has 2027 fee schedule; maps at /assets/Map_*_2024.jpg; Campspot slug capecrokerpark (park 1039) captured via pwjson on /book/<slug>. Dibew shore row on-water.
+- 15114 Castleton Hills: operator map /wp-content/uploads/2026/04/map.jpg shows only 6 navy overnight sites; OPCA says 10 of 80.
+- 8281 Cathcart: PerfectMind widget lists 49 facilities without login (click '=Cathcart' then '=Choose' via w/pwclicks.py); prices only in dated search. No camping rate published anywhere.

@@ -6,9 +6,9 @@ Kit (built 2026-12-13 from kit/or/): on_head.txt (province brief), mkpara_on.py 
 
 Per batch: same recipe as kit/or/RESUME_OR.md with kit/on paths: `SCRATCH=$S audit/verify/kit/on/build_batch.sh p3-NNN` (fix the "(12 entries)" count in $S/p3-NNN_prompt.txt), ONE general-purpose agent: "Read and follow $S/p3-NNN_agent.txt exactly." + extra_rules.txt + batch sentences. Apply: drops -> criteria_drops.py `# Ontario phase 7` block + --apply + mv results to applied/; `python3 -I audit/verify/apply.py --apply <kept>`; post script via kit/post_head.py; append waterfront_leads.md / criteria_followups.md / leads/on_leads.txt; then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/on/commit_batch.sh p3-NNN "<resume line>" "<commit subject>"`.
 
-NEXT: p3-998.
+NEXT: p3-999.
 
-## RESUMED 2026-12-15 at p3-996 (AWH: "Continue with phase 7"); 63 ON left in the queue. p3-996 committed. IF A NEW SESSION FINDS p3-997 NOT COMMITTED: delete any uncommitted audit/verify/results/<its ids>.json (8219 8309 8291 8306 8308 8314 8278 15169 8222 8239 15124) and rerun it.
+## RESUMED 2026-12-15 at p3-996 (AWH: "Continue with phase 7"); 63 ON left in the queue. p3-997 committed. IF A NEW SESSION FINDS p3-998 NOT COMMITTED: delete any uncommitted audit/verify/results/<its ids>.json (15113 15112 15116 8310 8302 8168 8247 15121 15118 15114 8281) and rerun it.
 ## PAUSED 2026-12-14 after p3-995 (AWH: "pause the phase 7 work, finish the coastal work, then push and deploy"). Resume at p3-996.
 ## (RESUMED 2026-12-14 at p3-987 - AWH: "push and deploy, then continue with phase 7"; price gate now counts unserviced RV sites)
 ## PAUSED 2026-12-13 after p3-986 (AWH: "Stop after the current batch, then save everything so a new session will know where to pick up, then push and deploy")
@@ -46,3 +46,4 @@ Resume at p3-978: `SCRATCH=$S audit/verify/kit/on/build_batch.sh p3-978`, then w
 - p3-995 (2026-12-14): p3-995 (2026-12-14): 11 of 11; drop 8273 Holiday Beach (seasonal only); Long Beach 18-ft class ASK; McRae Point not, Poplar Lodge and Rushing River to lakeview, Long Beach coastal inland; Ferris re-pinned; split candidate Earl Rowe.
 - p3-996 (2026-12-15): 11 of 11, no drops; Lion's Head bayfront->lakefront (Georgian Bay on-water); pins White Lake 2.8 km (was the gatehouse road), Byng Island 520 m (was the pool); Deer Creek + Point Park phones/websites; GRCA/LPRCA merge into ELERCA 2027-02-01; White Lake + Deer Creek lakefront leads.
 - p3-997 (2026-12-15): 11 of 11; drop 8308 Victoria Park Smiths Falls (no camping named anywhere) and 15124 Antler's Kingfisher (45 seasonal of ~47); Aintree kept borderline 12.4% nightly; Whitewater lakeview->not, Achray lakefront->lakeview; St. Lawrence Park re-pinned 358 m off an island; 3 phones.
+- p3-998 (2026-12-15): 11 of 11; drop 15113 Auburn Riverside (C$76, no gateway); Castleton Hills 1-in-10 ASK (map 8% vs OPCA 12.5%, kept); Cape Croker bayfront->lakefront + re-pinned 416 m onto Dibew; Pinecone riverview->lakeview (Round Lake), Caliper lakefront->lakeview; Backus + C.M. Wilson pins; 5 websites.

@@ -1,0 +1,55 @@
+{
+ "id": 8247,
+ "checked": "2026-12-15",
+ "sources": [
+  "https://www.ontarioparks.ca/park/caliperlake (2026 Operating Dates 'Caliper Lake May 15, 2026 to October 13, 2026'; 'Phone: May to October: 807-484-2181 November to April: 807-548-4351'; 'Physical Address: 150 Caliper Lake Park Road, Nestor Falls'; 'Campground features an impressive stand of old growth red and white pine trees', 'Large beach and buoyed swimming area'; facility icons Campsites (Car Camping) (83), Campsites (Electrical) (27), Campsites (RV Pullthrough) (19), Campsites (Seasonal Campsite Rental) (18), Campsites (Walk In) (6), Campsites (Group) (1), Campsites (Total) (84), Showers, Comfort Station(s) (2), Toilets (Vault Privies) (14), Trailer Dump / Fill Stations (1), Boat Launch(es) (2), Docks (2)), read 2026-12-15",
+  "https://www.ontarioparks.ca/park/caliperlake/camping ('Almost 100 picturesque campsites await you at Caliper Lake. One-quarter of the sites have electrical hook-up and a dump and fill station is located in the park. A modern comfort station with showers and flush toilets is centrally located in the campground.'; 'Caliper Lake has eight waterfront campsites where you park along the main road and then take a short path (20m-50m) to your campsite.'; group site 'directly overlooking the lake'), read 2026-12-15",
+  "https://www.ontarioparks.ca/park/caliperlake/maps (only a 'Gatehouse' point 49.068974,-93.904116, on Highway 71 ~1 km north of the campground; no campground map PDF), read 2026-12-15",
+  "audit/state_park_fees/on_booking_fees_2026-10-12.json (GoingToCamp fee schedules for Caliper Lake Provincial Park, resourceLocationId -2147483628, read 2026-10-12: 21 sites 'Electrical Service=15/30 Amps' at C$38.75, equipment up to 32 ft; 50 'Non-Electric' sites at C$34.25, equipment incl. 'Trailer or RV over 32ft'; same fees 2026-07-14/18 and 2027-07-13); reservations.ontarioparks.ca not requested (Azure WAF captcha in every earlier Ontario batch)",
+  "Ontario Parks fee table (www.ontarioparks.ca/fees/camping/2026, as read in p3-989): level C 38.75 electrical / 34.25 non-electrical, before HST - matches the stored fees",
+  "Esri World_Imagery exports (EPSG:3857) at 49.0648,-93.9010 (800 m), 49.0560,-93.8960 (1500 m) and 49.0598,-93.8968 (300 m, cropped): the stored pin is on the campground, a point on the east shore of Caliper Lake west of Highway 71 - an open area of trailers around a central field, with a shore road running along a gravel/sand beach strip 15-25 m wide to the water, docks at both ends, and dense conifers to the east"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {
+    "electric": 30
+   },
+   "source": "audit/state_park_fees/on_booking_fees_2026-10-12.json (Caliper Lake: 21 sites 'Electrical Service=15/30 Amps, Service Type=Electric'), read from reservations.ontarioparks.ca 2026-10-12",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 83,
+    "pull_through": true
+   },
+   "source": "https://www.ontarioparks.ca/park/caliperlake (icons 'Campsites (Car Camping) (83)', 'Campsites (RV Pullthrough) (19)'), read 2026-12-15",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "vault_toilets": true,
+    "dump": true
+   },
+   "source": "https://www.ontarioparks.ca/park/caliperlake/camping ('a dump and fill station is located in the park. A modern comfort station with showers and flush toilets') + park page icons ('Toilets (Vault Privies) (14)', 'Trailer Dump / Fill Stations (1)'), read 2026-12-15",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true
+   },
+   "source": "https://www.ontarioparks.ca/park/caliperlake (reservable car camping; 'Reserve by Phone'; group site 'Reservations ... can be made online or by phone') + GoingToCamp fee schedules for the park in on_booking_fees_2026-10-12.json, read 2026-12-15",
+   "method": "manual"
+  }
+ },
+ "note": "Ontario Parks campground on the east shore of Caliper Lake off Highway 71 south of Nestor Falls, in a stand of old-growth red and white pine, with a large beach and buoyed swimming area. Walk-in waterfront tent sites lie a short path from the main road. Some sites go to the seasonal campsite program. --Claude",
+ "summary": "OP park page (2026 dates May 15-Oct 13 = stored manual season), camping page, maps page, fee-schedule cache and imagery read. Fees C$34.25/38.75 (level C) confirmed; electric 30 (15/30 A); 83 car sites, 19 pull-through; showers/flush/vault/dump; reservable. Lakefront -> lakeview lead (shore road + beach between the rows and the water; no map). Off-season phone added in flags.",
+ "flags": [
+  "WATERFRONT: lakefront -> lakeview recommended (default down, reviewer). Imagery puts the campground on a point on the east shore of Caliper Lake; the trailer rows along the south-west side sit inland of the campground's own shore road, with a gravel/sand beach strip 15-25 m wide (the park's 'Large beach and buoyed swimming area' - day use) between road and water, so they see the lake across ~25-45 m of open road and beach but are not on-water. Two or three units at the north-west tip sit ~20-25 m from the water among trees with no road between, but no site numbers, map or GoingToCamp waterfront attribute could be read (no campground map is published; reservations.ontarioparks.ca is walled), and the park's own camping page calls only the walk-in TENT sites 'waterfront'. The old evidence ('pads at the waterline') did not separate the road and beach.",
+  "PHONE: stored 807-484-2181 is the May-October line; the park page adds 'November to April: 807-548-4351' - keep the stored one and note the off-season number.",
+  "COUNTS: icons give Electrical (27) and Walk In (6), while the camping page says 'eight waterfront campsites' walk-in; the GoingToCamp cache lists 21 bookable electrical + 50 non-electrical (71 of 83; the rest are among the 18 seasonal-program sites). Equipment in the cache admits a 23-ft rig on every schedule (electrical up to 32 ft; non-electrical over 32 ft).",
+  "SEASON: stored manual 05-15/10-13 matches the 2026 operating dates - left untouched. FEES: stored level-C fees match the 2026 table - no change.",
+  "PIN 49.0603,-93.8977 is on the campground - fine. The OP /maps 'Gatehouse' point (49.068974,-93.904116) is on Highway 71 ~1 km north and should not be used."
+ ]
+}
