@@ -14,8 +14,11 @@
 <meta name="apple-mobile-web-app-title" content="{{ 'Campgrounds' if is_campgrounds_only else 'EKKO' }}">
 {# Served by Flask, not from /static, so a share guest's start_url is their own
    magic link — an installed icon pointing at "/" opens on a login form they
-   can't pass. See web_manifest(). #}
-<link rel="manifest" href="/manifest.json">
+   can't pass. See web_manifest(). use-credentials is load-bearing: without it
+   browsers fetch the manifest WITHOUT cookies, the login gate answers with a
+   redirect to /login, and Chrome on Android can't install the app (its "Add to
+   Home screen" degrades to a plain browser bookmark). #}
+<link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
 <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
 {# A "Campgrounds only" viewer (AWH 2026-11-07) sees nothing of the family: a
