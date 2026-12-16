@@ -1,0 +1,60 @@
+{
+ "id": 12576,
+ "checked": "2026-12-16",
+ "sources": [
+  "sepaq.com: not fetched live (Sépaq answers curl and headless browsers with a 403 security challenge, per p3-1002/1004); Wayback captures used instead",
+  "https://web.archive.org/web/20251008071056/https://www.sepaq.com/ct/sim/information.dot (2025-10-08 capture: 'Le Centre touristique du Lac-Simon est ouvert aux périodes suivantes : 16 mai au 13 octobre 2025 / 19 décembre 2025 au 8 mars 2026'; 'Même s'il ne s'agit pas d'un parc national'; 'Le village de Duhamel se trouve à 2 km du camping'; 'Camping : numéro d'enregistrement 201121'; dépanneur; 'communiquez avec nous au 819 428-7931')",
+  "https://web.archive.org/web/20260307222207/https://www.sepaq.com/ct/sim/ (2026-03-07 capture: 'communiquez avec nous au 819 428-7931'; day visitors pay, campers and annual-pass holders don't)",
+  "https://www.sepaq.com/sites/default/files/documents/sim_carte_camping.pdf (live plain curl, dated 2025-03-10: loops A-K, Du Cerf and an Espace VR; legend 'Camping aménagé 2 services / 3 services / sans services', 'Espace VR', 'Vidange de véhicule récréatif', 'Bloc sanitaire', 'Dépanneur'; a block of sites 320-399 north of the road is labelled 'Camping saisonnier'; the lakeside numbers 1-29 near the beach pavilion are chalets)",
+  "audit/state_park_fees/qc_sites_2026-10-12.json + qc_site_details_2026-10-12.json (Sépaq booking engine, every Lac-Simon loop, read 2026-10-12): 306 campsites + 40 ready-to-camp units: 78 three-service (loops A-D), 148 two-service (A, D-J, Du Cerf), 80 semi-serviced (E, K, Espace VR); site details '30 amps' on every serviced site read; eligible equipment varies by site ('Recreation vehicle under 9 meters (30 feet)', 'under 8 meters (25 feet)', 'under 6 meters (20 feet)' or 'All types of recreational vehicles'); the Espace VR and most loop K pads take only a camping van or tents",
+  "Esri World_Imagery export (EPSG:3857) at 46.0079,-75.0932 (450 m) and 46.0054,-75.0884 (300 m): the stored pin sits among the trailers of the seasonal block north of the beach road; the nightly loops A-K lie under continuous pine canopy east of the main road, ~150-300 m back from the Lac Simon beach"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": true,
+    "sewer": true
+   },
+   "source": "audit/state_park_fees/qc_sites_2026-10-12.json + qc_site_details_2026-10-12.json (Sépaq booking engine, every Lac-Simon loop, read 2026-10-12) ('30 amps'; 'Campsite furnished with 3 services (water, electricity, sewer hookup)')",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 306
+   },
+   "source": "audit/state_park_fees/qc_sites_2026-10-12.json + qc_site_details_2026-10-12.json (Sépaq booking engine, every Lac-Simon loop, read 2026-10-12) (306 bookable campsites besides 40 ready-to-camp units; the seasonal block 320-399 is not on the engine)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "dump": true,
+    "camp_store": true
+   },
+   "source": "https://www.sepaq.com/sites/default/files/documents/sim_carte_camping.pdf ('Vidange de véhicule récréatif', 'Dépanneur') + https://web.archive.org/web/20251008071056/https://www.sepaq.com/ct/sim/information.dot",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-16",
+    "closes": "10-13",
+    "note": "2025 dates (no 2026 capture of the information page): May 16 to October 13. The centre also opens in winter for chalets and trails."
+   },
+   "source": "https://web.archive.org/web/20251008071056/https://www.sepaq.com/ct/sim/information.dot",
+   "method": "manual"
+  }
+ },
+ "note": "Sépaq-run centre (not a parc national, so no park entry fee for campers) on the Lac Simon beach at Duhamel, 2 km from the village. The campsites sit in pine woods back from the beach; a separate block north of the beach road is seasonal-only. Site lengths vary: many serviced sites take RVs up to 25-30 ft, while the Espace VR and most of loop K take only camping vans and tents. Supervised beach, boat rentals and a marina. --Claude",
+ "summary": "Sépaq-run confirmed (not a parc national). Wayback info page (2025 season May 16-Oct 13) + live camping map PDF + repo Sépaq engine cache. Hookups 30 A full added; 306 campsites (+40 ready-to-camp); dump + dépanneur; stored 2027 fees (C$52.90 two-service base) left - correct for a 23-ft rig. Not waterfront kept. Pin ~350 m off (seasonal block) -> move. Phone 819-428-7931.",
+ "flags": [
+  "PIN: stored 46.00790,-75.09320 sits in the seasonal-only block (sites 320-399, 'Camping saisonnier' on the map) north of the beach road. Move to the nightly loops A-K: about 46.0056,-75.0899 (Open-Meteo elevation 235 m; stored 219). The loops are under continuous canopy, so this point is georeferenced from the camping map against the beach pavilion and the Petite-Nation marsh on imagery (±100 m).",
+  "PHONE: stored 1-800-665-6527 is Sépaq's central reservation line -> the centre's own number 819-428-7931 ('communiquez avec nous au 819 428-7931', Wayback 2026-03-07 and 2025-10-08).",
+  "WEBSITE: stored https://www.sepaq.com/ct/sim/index.dot?language_id=1 still the centre's page (canonical https://www.sepaq.com/ct/sim/); add the reservation deep link https://www.sepaq.com/en/reservation/camping/centre-touristique-du-lac-simon.",
+  "FEES: stored C$52.90-64.65 (2027, cache) kept: the cheaper C$40.15 semi-serviced sites (loop E 119A/119B 'Recreation vehicle under 6 meters (20 feet)', loop K mostly 'Camping van' only, Espace VR 'Camping van' only) don't take a 23-ft motorhome, so the two-service loops E-J are the base. Not every two-service site fits either (G-148 'under 6 meters (20 feet)'); E-98 and F-120 take RVs under 30 ft.",
+  "OWNERSHIP: provincial confirmed - a Sépaq établissement touristique ('Même s'il ne s'agit pas d'un parc national'); no access fee applies to campers.",
+  "WATERFRONT: not waterfront kept - the nightly loops are under unbroken pine canopy ~150-300 m from the Lac Simon beach with the beach road and day-use area between; the lakeside numbers 1-29 on the map are chalets, not campsites.",
+  "SEASONAL BLOCK: the map labels sites 320-399 'Camping saisonnier' (not sold on the engine). The note says so; it does not affect inclusion (Sépaq, provincial).",
+  "SEASON: 2025 dates written (May 16 - Oct 13); 2026 dates unread (no 2026 capture of information.dot)."
+ ]
+}

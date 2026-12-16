@@ -1,0 +1,78 @@
+{
+ "id": 15489,
+ "checked": "2026-12-16",
+ "sources": [
+  "koa.com: not fetched live - the site answers a default-UA headless browser with Cloudflare's 'Just a moment...' (seen 2026-12-16 on the Montreal South KOA in this batch); the operator's engine was read from the repo capture and the campground page from Wayback",
+  "audit/koa_backlog_2026-10-19/quotes.jsonl + dumps/quebec-city_05.txt (koa.com/campgrounds/quebec-city/reserve/, RV, 2 adults, 23-ft motorhome, one night from 2027-05-18, read 2026-10-19): 'Your search returned 7 out of 8 site types'; 'Back In, 30 Amps, Water/Electric' $52.90 avg/night ('Backin 2 services with Water and Electricity 30 amps', 'Only 3 sites left!'); pull-through 30 A full hookups $64.83, with patio $69.14, Patio Gold $85.60; pull-through 50 A full hookups $76.00, patio $88.97, KOA Patio $100.72; 'Back In, 20 Amps, Water/Electric' refused ('over the 20 ft maximum length'); every type 'Save 10% at check out with KOA Rewards'; 684 Chemin Olivier, St Nicolas, QC G7A 2N6, 1-418-831-1813",
+  "https://web.archive.org/web/20261019195457/https://koa.com/campgrounds/quebec-city/ (2026-10-19 capture: 'Open April 23 to October 19'; '50 Max Amp', '75' Max Length', Wi-Fi, 'Pool (6/22 - 8/25)', Hot Tub/Sauna, Propane ($), Kamping Kitchen, Tour Shuttle ($); 'numerous Pull-Thru and Back-In RV Sites, with options for full hookups'; 'Reserve: 1-418-831-1813'; autoroute 20 exit 311; Camping Québec registration 198660)",
+  "Google Maps panel (headless, 2026-12-16): 'Quebec City KOA Holiday' 4.3 stars (count hidden)",
+  "Esri World_Imagery export (EPSG:3857) at 46.70179,-71.30333 (300 m): the stored pin is in the wooded strip just north-east of the RV rows (~60-100 m from the nearest pads); the campground is a long rectangle of grass pads between an industrial park and the woods, an RV dealer's lot beyond"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 52.9,
+    "nightly_high": 100.72,
+    "currency": "CAD",
+    "tax": {
+     "included": false
+    },
+    "checked": "2027",
+    "note": "KOA's own booking engine for a 23-ft motorhome, one night in May 2027, before tax: 30 A water and electric back-in C$52.90, 30 A full-hookup pull-through C$64.83, 50 A full-hookup pull-through C$76, patio sites C$69.14-100.72. KOA Rewards members save 10%. Read 2026-10-19."
+   },
+   "source": "audit/koa_backlog_2026-10-19/quotes.jsonl + dumps/quebec-city_05.txt (koa.com/campgrounds/quebec-city/reserve/, RV, 2 adults, 23-ft motorhome, one night from 2027-05-18, read 2026-10-19)",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {
+    "koa_value_kard": true,
+    "note": "KOA Rewards members save 10% at checkout."
+   },
+   "source": "audit/koa_backlog_2026-10-19/quotes.jsonl + dumps/quebec-city_05.txt (koa.com/campgrounds/quebec-city/reserve/, RV, 2 adults, 23-ft motorhome, one night from 2027-05-18, read 2026-10-19) ('Save 10% at check out with KOA Rewards')",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://web.archive.org/web/20261019195457/https://koa.com/campgrounds/quebec-city/ ('50 Max Amp') + audit/koa_backlog_2026-10-19/quotes.jsonl + dumps/quebec-city_05.txt (koa.com/campgrounds/quebec-city/reserve/, RV, 2 adults, 23-ft motorhome, one night from 2027-05-18, read 2026-10-19) ('Full Hookups' types)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "pull_through": true,
+    "max_rig_ft": 75
+   },
+   "source": "https://web.archive.org/web/20261019195457/https://koa.com/campgrounds/quebec-city/ ('Pull-Thru RV Sites', '75' Max Length')",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "04-23",
+    "closes": "10-19",
+    "note": "KOA's page: open April 23 to October 19."
+   },
+   "source": "https://web.archive.org/web/20261019195457/https://koa.com/campgrounds/quebec-city/",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "wifi": true
+   },
+   "source": "https://web.archive.org/web/20261019195457/https://koa.com/campgrounds/quebec-city/ ('Wi-Fi')",
+   "method": "manual"
+  }
+ },
+ "note": "KOA Holiday in Saint-Nicolas (Lévis), off autoroute 20 at exit 311 on the south shore across from Quebec City, beside an industrial park. Heated pool in summer, hot tub, and a paid tour shuttle into the city. --Claude",
+ "summary": "Private KOA Holiday. Repo capture of KOA's own engine (2027-05-18) + Wayback campground page 2026-10-19. Cheapest 23-ft night C$52.90 (30 A W/E back-in) - passes the C$69 gate outright; high C$100.72. 50 A full hookups, pull-throughs, 75 ft max, open Apr 23-Oct 19, KOA Rewards 10%. Google 4.3. Note rewritten (no longer repeats fields). Not waterfront kept.",
+ "flags": [
+  "PRICE GATE: passes - cheapest C$52.90 before tax (Back In, 30 Amps, Water/Electric; May 18, 2027), under C$69 without the gateway (gateways.py: Quebec City, 14 km) or KOA Rewards.",
+  "GOOGLE: 4.3 stars (count hidden in the limited view) - above 4.0.",
+  "PIN 46.70179,-71.30333 sits in the wooded strip ~60-100 m north-east of the nearest RV pads (campground centre about 46.7015,-71.3042) - under 250 m.",
+  "PHONE 418-831-1813 and WEBSITE koa.com/campgrounds/quebec-city/ confirmed.",
+  "NOTE: rewritten - the old note repeated the address and hookup/pull-through fields."
+ ]
+}

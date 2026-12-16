@@ -1,0 +1,80 @@
+{
+ "id": 15527,
+ "checked": "2026-12-16",
+ "sources": [
+  "koa.com: not fetched live - the reserve page answers a default-UA headless browser with Cloudflare's 'Just a moment...' (2026-12-16, both dates tried); the operator's own engine was read from the repo capture instead",
+  "audit/koa_backlog_2026-10-19/quotes_retry.jsonl + dumps/montreal-south_11.txt (koa.com/campgrounds/montreal-south/reserve/, RV, 2 adults, 23-ft motorhome, one night from 2026-11-10, read 2026-10-19): 'Your search returned 8 out of 9 site types'; 'Pull Thru, 20 Amps, Water/Electric' $72.00 avg/night ('Shaded level grass covered sites accommodates all types and sizes of Recreational Vehicles'); 30 A W/E $81; 30 A W/E patio $84; 30 A full hookups $88; 50 A full hookups $94; 50/30 A FHU patio $100; 50 A FHU patio $135; back-in 50/30 A FHU patio $130 (42 ft minimum); every type 'Save 10% at check out with KOA Rewards'. The May and June 2027 tries in quotes.jsonl returned no types ('the latest date you can make a reservation for is 12/31/2026')",
+  "https://web.archive.org/web/20260331185428/https://koa.com/campgrounds/montreal-south/ (2026-03-31 capture: 'Open May 1 to October 15'; '140 spacious, long Pull-Thru RV Sites'; '50 Max Amp', '90' Max Length', 'Pool (6/22 - 9/6)', Wi-Fi, Kamping Kitchen, tent sites; office 9 AM-5 PM; 130 montee Monette)",
+  "audit/price_research/gateways.py 45.34712,-73.48946 -> 'Montreal (metro, 18 km)'",
+  "Google Maps panel (headless, 2026-12-16): 'Montreal South KOA Journey' 4.4 stars (count hidden), +1 450-659-8626, 130 Mnt Monette, Saint-Philippe",
+  "Esri World_Imagery export (EPSG:3857) at 45.34712,-73.48946 (250 m): the stored pin is on the central lane among the pull-through rows; trailers parked along the north-east row by the field"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 72.0,
+    "nightly_high": 135.0,
+    "currency": "CAD",
+    "tax": {
+     "included": false
+    },
+    "checked": "2026",
+    "note": "KOA's own booking engine for a 23-ft motorhome, one night in November 2026, before tax: 20 A water and electric pull-through C$72, 30 A water and electric C$81, 30 A full hookups C$88, 50 A full hookups C$94, patio sites C$84-135. KOA Rewards members save 10%. Read 2026-10-19; 2027 nights were not yet open."
+   },
+   "source": "audit/koa_backlog_2026-10-19/quotes_retry.jsonl + dumps/montreal-south_11.txt (koa.com/campgrounds/montreal-south/reserve/, RV, 2 adults, 23-ft motorhome, one night from 2026-11-10, read 2026-10-19)",
+   "method": "manual"
+  },
+  "discounts": {
+   "values": {
+    "koa_value_kard": true,
+    "note": "KOA Rewards members save 10% at checkout."
+   },
+   "source": "audit/koa_backlog_2026-10-19/quotes_retry.jsonl + dumps/montreal-south_11.txt (koa.com/campgrounds/montreal-south/reserve/, RV, 2 adults, 23-ft motorhome, one night from 2026-11-10, read 2026-10-19) ('Save 10% at check out with KOA Rewards')",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://web.archive.org/web/20260331185428/https://koa.com/campgrounds/montreal-south/ ('50 Max Amp') + audit/koa_backlog_2026-10-19/quotes_retry.jsonl + dumps/montreal-south_11.txt (koa.com/campgrounds/montreal-south/reserve/, RV, 2 adults, 23-ft motorhome, one night from 2026-11-10, read 2026-10-19) ('Full Hookups' types)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 140,
+    "pull_through": true,
+    "max_rig_ft": 90
+   },
+   "source": "https://web.archive.org/web/20260331185428/https://koa.com/campgrounds/montreal-south/ ('140 spacious, long Pull-Thru RV Sites', '90' Max Length')",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "10-15",
+    "note": "KOA's page: open May 1 to October 15. KOA's engine was still selling a November 10, 2026 night in October."
+   },
+   "source": "https://web.archive.org/web/20260331185428/https://koa.com/campgrounds/montreal-south/",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "wifi": true
+   },
+   "source": "https://web.archive.org/web/20260331185428/https://koa.com/campgrounds/montreal-south/ ('Wi-Fi')",
+   "method": "manual"
+  }
+ },
+ "note": "KOA Journey at 130 Montée Monette, Saint-Philippe, in a rural spot south of Montreal near Highway 30; the subway is a short drive away. --Claude",
+ "summary": "Private KOA Journey at Saint-Philippe. koa.com Cloudflare-walled to the default headless browser; repo engine capture (Nov 2026: C$72-135) + Wayback 2026-03 page (May 1-Oct 15, 140 pull-throughs, 50 A, 90 ft). Cheapest RV night C$72 is over C$69, but KOA Rewards 10% (C$64.80) and the Montreal gateway (18 km) both lift the gate. Google 4.4. Pin on the sites.",
+ "flags": [
+  "PRICE GATE: cheapest RV night C$72 before tax (20 A water/electric pull-through, one night 2026-11-10, KOA engine read 2026-10-19 - the newest read; a fresh quote was refused by Cloudflare 2026-12-16). Over C$69, but passes two ways: gateways.py 'Montreal (metro, 18 km)', and the operator-posted KOA Rewards 10% ('Save 10% at check out with KOA Rewards') brings it to C$64.80. Keep. No cheaper summer night is likely; 2027 nights were not open at the October read.",
+  "GOOGLE: 4.4 stars (count hidden); RV Life stored 4.5/$$$ (128 reviews per the stored evidence).",
+  "LONG-STAY: a KOA Journey built for overnight travellers ('140 spacious, long Pull-Thru RV Sites', after-hours check-in); imagery shows trailers parked along the north-east row, possibly longer stays, but the engine sells every type nightly - passes.",
+  "SEASON CONFLICT: KOA's page says 'Open May 1 to October 15' but the engine quoted 2026-11-10 in October; written May 1-Oct 15 with the conflict in the season note.",
+  "WEBSITE https://koa.com/campgrounds/montreal-south/ and PHONE 450-659-8626 confirmed (engine footer 1-450-659-8626; Google). PIN on the pull-through rows - OK."
+ ]
+}
