@@ -1,0 +1,13 @@
+# QC_NOTES p3-1006 (2026-12-16)
+- Helpers in w/: h2t.py, satu.py (Esri export URL, no UA), cross.py (crosshair + 100 m bar + numbered marks), px.py, dist.py, gm2.py (gm.py minus UA + SNIP), pgt.py (headless page text + html), wr.py (writes results from r/<id>.py dict R).
+## 12587 Lac Lafontaine (done): laclafontaine.com home (155 seasonal, from-prices) + seasonal tariff PDF (2026 season Apr 24-Oct 25); RMS 20165/137 Rates page headless (2027 May C$40 15 A ... July C$75). Parkbridge URLs 404 (site moved to parkbridge.com/en/rv-resort-and-lodging/, park not listed). Google 4.0.
+## 12594 Le Marquis (done): tarifs page (2026, taxes en sus), plan PDF wp-content/uploads/2026/02/Plan-camping-Le-Marquis.pdf (legend colours nightly by type; 38/166), reservationpleinair slug le-marquis (list view headless). Riverfront confirmed (shore row 1B-8B).
+## 12619 Témiscouata (done): town VPlus JS site - publication pages via headless (cards open /publication/<slug>); TARIF 2026 PNG; plan carte_secteurplage_2026.jpg; site-info PDF; reservationpleinair slug temiscouata.
+## 12601 Melbourne (done): /en/camping/ counters in data-to-value (236/146/9/81); Rates 2026 JPG _page-0001; FAQ min stays; RéservPro widget.
+## 12545 Havre-Saint-Pierre (done): tourismehsp.com listing (rates, counts, 74% voyageurs), Carte-des-emplacements.pdf (2022 aerial with Îlots A-E), Anemone A0F7E204 (2027 opens Feb). coastal inland -> coastal shore rec.
+## 12561 Parc et Mer (done): parcetmer.com home counters + /services/ (2026 tax-incl rates), plan 2024 JPG (no seasonal class); reservationpleinair mont-louis (2027 opens Jan 1). Bayfront confirmed.
+## 12477 Petit-Gaspé (done): avant-front (2026-11 counts), info page, fees, Wayback heures-hours 20260815 season, 2024 map PDF; coastal inland kept; water true.
+## 12568 Beaubassin (done): villebonaventure Cloudflare (plain + headless) -> Wayback 2025-08 captures; reservationcamping engine live; map JPG via Wayback 2024. bayfront -> coastal shore rec (seaside sites ~90 m from water).
+## 12592 Kirkland (done): /fr/tarifs (2025), reservation phone only, plancamping2019.pdf legend count 49 nightly/6 rentals/116 seasonal of 171; beach sites D/G ~38-40 m across used swim beach -> lakeview kept, lakefront lead.
+## 12608 Pointe-aux-Oies (done): /en/rates (2026), /en/reservation (season, Anemone 5196E535), services, plan-2026 JPG (~75 seasonal); riverview -> coastal shore rec (estuary), bayfront lead at north tip.
+## 12508 Le Bleuvet (done): Sépaq 403 -> Wayback + repo cache qc_sites_2026-10-12 (47 sites, RV eligible); not waterfront kept, fjord judgement flagged; phone -> 418-236-1162.
