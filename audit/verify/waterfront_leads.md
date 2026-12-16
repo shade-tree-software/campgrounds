@@ -2195,3 +2195,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12608 Pointe-aux-Oies (QC, p3-1006, coastal shore): north-tip pads ~30 m from the estuary bank over open grass - bayfront if nightly 506/507 (or others) reach that edge.
 - 12592 Plage Kirkland (QC, p3-1006, lakeview): nightly full-hookup beach sites D1-D5, G1-G5 ~38-40 m from Missisquoi Bay with the campground's swim beach between - lakefront if the beach is judged no buffer.
 - 12508 Le Bleuvet (QC, p3-1006, not waterfront): southern spurs 25-55 m from the Baie Sainte-Marguerite tidal flats through forest (~48.2652,-69.9480) - coastal inland IF the Saguenay fjord takes the coastal rules (see asks.md).
+- 12595 Camping Stoneham (QC, p3-1007, not waterfront): nightly '+riviere' sites on the Riviere Huron and Riviere Noire (5-10 m wide, under canopy) - creekside if the banks open.
+- 12625 Maison Verte du Parc Gaspesien (QC, p3-1007, not waterfront): plan sites 69B-76B against the Petite riviere du Loup (5-10 m, ~48.0425,-66.6975) - creekside if imagery/photos confirm an easy walk down.
+- 12609 Camping des Aulnaies (QC, p3-1007, not waterfront): rows 450 m+ from the estuary across Route 132 under canopy; only the restaurant terrace claims a view - coastal shore only with a view from RV sites.
