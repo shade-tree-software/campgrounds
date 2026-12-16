@@ -1,0 +1,64 @@
+{
+ "id": 12494,
+ "checked": "2026-12-16",
+ "sources": [
+  "https://www.sepaq.com/pq/mor/: live sepaq.com answers HTTP 403 (Sépaq security challenge) to plain curl (2026-12-16); the newest Wayback capture (2026-12-07) is also a 403 - read the 2026-06-20 capture instead",
+  "https://web.archive.org/web/20260620065233/https://www.sepaq.com/pq/mor/ (park page, capture 2026-06-20: 'Secteur du Lac-Fraser: Ce secteur offre 148 emplacements de camping aménagés avec ou sans services pouvant accueillir les tentes et les véhicules récréatifs, dans une forêt de feuillus, dont 50 emplacements avec électricité ... La plage du lac Fraser est accessible à pied ou à vélo (prévoir entre 20 et 45 minutes de votre emplacement de camping) ou en voiture'; camping 'Période : de la mi-mai à la mi-octobre (selon le secteur, sous réserve de modification sans préavis)'; 'stations de vidange à roulotte situées dans les secteurs du Lac-Stukely et du Lac-Fraser'; 'Huit emplacements de prêt-à-camper sont aussi disponibles dans la boucle Le Jaseur'; park phone '819 843-9855')",
+  "audit/state_park_fees/qc_sites_2026-10-12.json (Sépaq booking site list view, every Lac-Fraser campsite priced for 2027-06-08 / 2027-07-13 / 2027-07-17 / 2027-09-07, read 2026-10-12: electric Branchu 100-124 and Colvert 125-149 (49 listed) C$46.40 / 56.75 / 60.70 / 46.40; semi-serviced Bernache, Huard, Morillon C$36.75 / 44.95 / 48.10 and Sarcelle, Bec-Scie C$40.15 / 49.10 / 52.55 (99 sites); 8 traditional ready-to-camp in Le Jaseur) + audit/state_park_fees/qc_site_details_2026-10-12.json (Branchu 100, Colvert 125: '30 amps', 'Recreation vehicle under 8 meters (25 feet)', 'Maximum 1 car on the site'; every semi-serviced site read (Bernache 1/6/12/23, Sarcelle 43/48/64, Bec-Scie 80/94/99, Huard 72/79, Morillon 24/28/42): 'Recreation vehicle under 6 meters (20 feet)' at most, others 'Camping van' / 'Trailer under 4.5 meters (15 feet)' only)",
+  "Esri World_Imagery export (EPSG:3857) at the stored pin 45.37935,-72.17130 (600 m half-width): the pin is on the campground road among the loops; the Lac Fraser shore lies ~70-120 m north and west of the northern loop tips behind a continuous belt of conifers; no site sits on the open shore"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": false,
+    "sewer": false
+   },
+   "source": "audit/state_park_fees/qc_site_details_2026-10-12.json (Branchu 100, Colvert 125: 'Campsite furnished with 1 service (electricity)', '30 amps'; water only at 'Drinking water points near the site')",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 148,
+    "max_rig_ft": 25
+   },
+   "source": "https://web.archive.org/web/20260620065233/https://www.sepaq.com/pq/mor/ ('148 emplacements ... dont 50 emplacements avec électricité') + qc_site_details_2026-10-12.json (electric sites 'Recreation vehicle under 8 meters (25 feet)'; semi-serviced sites 20 ft at most)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "dump": true
+   },
+   "source": "https://web.archive.org/web/20260620065233/https://www.sepaq.com/pq/mor/ ('stations de vidange à roulotte situées dans les secteurs du Lac-Stukely et du Lac-Fraser')",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-15",
+    "closes": "10-15",
+    "note": "Approximate: Sépaq gives camping as mid-May to mid-October, by sector."
+   },
+   "source": "https://web.archive.org/web/20260620065233/https://www.sepaq.com/pq/mor/ (camping: 'Période : de la mi-mai à la mi-octobre (selon le secteur, sous réserve de modification sans préavis)')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true
+   },
+   "source": "Sépaq booking site sells every Lac-Fraser campsite by the night (2027 nights priced in audit/state_park_fees/qc_sites_2026-10-12.json, read 2026-10-12)",
+   "method": "manual"
+  }
+ },
+ "note": "Sépaq campground in a hardwood forest beside Lac Fraser in Parc national du Mont-Orford; the lake is screened from the sites by a belt of conifers and the beach is a 20-45 minute walk or a short drive. Only the electric sites (Le Branchu and Le Colvert loops) take a motorhome over 20 ft, and those cap it at 25 ft; the semi-serviced loops are for tents, vans and rigs up to 20 ft. Eight traditional ready-to-camp units in Le Jaseur. Hiking trails are in the Lac-Stukely sector, about 15 minutes by car. --Claude",
+ "summary": "Sépaq live site behind a security challenge; read via Wayback park page (2026-06) and the 2026-10-12 engine cache. Fees confirmed (base C$46.40 electric = only type taking a rig over 20 ft; access fee named). Electric 30 A added; count 149 -> 148 (page); max_rig 25 ft; dump confirmed; season approx 05-15..10-15 confirmed. Not waterfront confirmed (lake 70-120 m behind a conifer belt). Pin fine. Phone -> 819-843-9855.",
+ "flags": [
+  "FIT (tight): only the 49-50 electric sites (Branchu 100-124, Colvert 125-149) admit a recreation vehicle over 20 ft, capped at 'Recreation vehicle under 8 meters (25 feet)'. Every semi-serviced site read allows 20 ft at most. A 23-ft motorhome fits, with 2 ft to spare.",
+  "WATERFRONT: not waterfront confirmed. Imagery shows Lac Fraser 70-120 m north and west of the northern loop tips behind a continuous conifer belt; the park page sends campers 20-45 minutes on foot to the Lac Fraser beach. No named site on the open shore.",
+  "COUNT: stored 149 -> 148 per the park page ('148 emplacements ... dont 50 emplacements avec électricité'); the booking site lists 148 campsites (Colvert 134 absent) plus 8 ready-to-camp.",
+  "PHONE: stored 1 800 665-6527 is Sépaq's central reservation line; the park page gives 819 843-9855. Suggest 819-843-9855.",
+  "WEBSITE: stored links fine (park page + the lac-fraser booking deep link); suggest dropping 'index.dot?language_id=1' -> https://www.sepaq.com/pq/mor/.",
+  "LAUNDRY: stored facilities.laundry true (note prose) not confirmed on the park page read; left as is.",
+  "UNREAD: live sepaq.com (security challenge); no Lac-Fraser camping map PDF linked from the 2026-06 capture."
+ ]
+}

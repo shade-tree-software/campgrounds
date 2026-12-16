@@ -1,0 +1,56 @@
+{
+ "id": 12493,
+ "checked": "2026-12-16",
+ "sources": [
+  "https://www.sepaq.com/pq/yam/: live sepaq.com answers HTTP 403 (Sépaq security challenge) to plain curl (2026-12-16) - read through Wayback instead",
+  "https://web.archive.org/web/20260917142209/https://www.sepaq.com/pq/yam/ (park page, capture 2026-09-17: 'Un camping de 118 emplacements est situé à proximité de toutes les activités et les services du parc ... emplacements aménagés sans services et avec deux services (eau et électricité), ainsi que quelques emplacements de camping rustique pour vélo'; camping 'Période : du début mai à la mi-octobre (selon le secteur, sous réserve de modification sans préavis)'; banner 'Avis d'eau non potable (camping) et fermeture temporaire du sentier de La Pinède'; '32 unités de prêt-à-camper Étoile ... 11 ... Les Parulines, 7 ... Les Roselins et 14 ... Les Mésanges'; park phone '450 776-7182')",
+  "https://www.sepaq.com/sites/default/files/documents/yam_carte_camping.pdf (Sépaq camping map, 2026-05-01, plain curl: loops Les Grives, Les Bruants, Les Chouettes (2 services), Les Sittelles, Les Parulines (sans services), Les Mésanges (Étoile) and the walk-in Les Roselins at the north; the Le Grand-Tour bike path and the Roselins lie between the drive-in loops and the Réservoir Choinière; beach, Centre de découverte and Pavillon de la plage east of the campground)",
+  "audit/state_park_fees/qc_sites_2026-10-12.json (Sépaq booking site list view, every Yamaska campsite priced for 2027-06-08 / 2027-07-13 / 2027-07-17 / 2027-09-07, read 2026-10-12: 2-service Grives 1-20, Bruants 21-44, Chouettes 46-82, Sittelles 83-84 at C$60.05 / 73.35 / 78.50 / 60.05; semi-serviced drive-in Sittelles 85-104 and Parulines 111-133 at C$45.60 / 55.75 / 59.65 / 45.60; Roselins 136-146 walk-in semi-serviced C$40.15; 32 Étoile) + audit/state_park_fees/qc_site_details_2026-10-12.json (Grive 1, Bruant 21: '15 amps', '30 amps', 'Drinking water on the site', 'Recreation vehicle under 12 meters (40 feet)'; Chouette 45/46: 'All types of recreational vehicles'; Paruline 111/133, Sittelle 85: semi-serviced, 'Recreation vehicle under 12 meters (40 feet)'; Roselin 136-146: 'Inaccessible by vehicle', 'Accessible via footpath: 100 m to 300 m', tents only)",
+  "Esri World_Imagery export (EPSG:3857) at the stored pin 45.42630,-72.62290 (500 m half-width): the pin is on the campground road among the southern loops (Grives/Bruants); the Réservoir Choinière dam and shore are ~500 m east"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": true,
+    "sewer": false
+   },
+   "source": "audit/state_park_fees/qc_site_details_2026-10-12.json (Grive 1, Bruant 21, Chouette 45: '15 amps', '30 amps', 'Drinking water on the site'); park page ('deux services (eau et électricité)')",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 118
+   },
+   "source": "https://web.archive.org/web/20260917142209/https://www.sepaq.com/pq/yam/ ('Un camping de 118 emplacements'); the booking site lists 84 two-service and 43 semi-serviced drive-in sites (some unpriced) plus 11 walk-in tent sites (qc_sites_2026-10-12.json)",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "10-15",
+    "note": "Approximate: Sépaq gives the campground as early May to mid-October, by sector."
+   },
+   "source": "https://web.archive.org/web/20260917142209/https://www.sepaq.com/pq/yam/ ('Période : du début mai à la mi-octobre (selon le secteur, sous réserve de modification sans préavis)')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true
+   },
+   "source": "Sépaq booking site sells the Yamaska campsites by the night (2027 nights priced in audit/state_park_fees/qc_sites_2026-10-12.json, read 2026-10-12)",
+   "method": "manual"
+  }
+ },
+ "note": "Sépaq campground in the woods west of the Réservoir Choinière, near the beach, the bike paths and the Centre de découverte: water-and-electric sites in Les Grives, Les Bruants and Les Chouettes, semi-serviced sites in Les Sittelles and Les Parulines, walk-in tent sites in Les Roselins and Étoile ready-to-camp units. A non-potable water advisory covered the camping sector in September 2026 (potable fill station at the beach pavilion). --Claude",
+ "summary": "Sépaq live site behind a security challenge; read via Wayback park page (2026-09), live 2026 camping map PDF and the 2026-10-12 engine cache. Fees confirmed (base C$45.60 semi-serviced drive-in, RV <40 ft; access fee named). Electric 30 A added; count 118 confirmed (park page); season confirmed approximate 05-01..10-15. Not waterfront confirmed (drive-in loops ~120 m+ from the reservoir, path and walk-in loop between). Pin fine. Phone -> 450-776-7182.",
+ "flags": [
+  "WATERFRONT: not waterfront confirmed. On the Sépaq map the drive-in loops sit west and south of the Réservoir Choinière shore; the nearest RV sites (Parulines/Sittelles, north) are roughly 120-150 m from the north shore, with the walk-in Roselins tent loop and the Le Grand-Tour bike path between. Only the walk-in Roselins (tents only) approach the water.",
+  "WATER ADVISORY: the park page (Wayback 2026-09-17) carries 'Avis d'eau non potable (camping)'; details page not read. Stored facilities.potable_water false (note prose) left as is - it reflects the advisory, not a permanent state; recheck when the advisory lifts.",
+  "COUNT: park page says 118 campsites; the booking site lists 84 two-service + 43 semi-serviced drive-in (several unpriced) + 11 walk-in. Kept 118 from the park page.",
+  "PHONE: stored 1 800 665-6527 is Sépaq's central reservation line; the park page gives 450 776-7182. Suggest 450-776-7182.",
+  "WEBSITE: suggest https://www.sepaq.com/pq/yam/ with the stored park-level booking link.",
+  "UNREAD: live sepaq.com (security challenge); the water-advisory details page."
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "id": 12499,
+ "checked": "2026-12-16",
+ "sources": [
+  "https://www.sepaq.com/pq/fro/: live sepaq.com answered HTTP 403 (Sépaq security challenge) to plain curl, 2026-12-16 - not solved; read through Wayback instead",
+  "https://web.archive.org/web/20260811020750/https://www.sepaq.com/pq/fro/ (park page, capture 2026-08-11: 'Secteur Saint-Daniel: Trois boucles de camping totalisant 87 emplacements boisés'; 'Camping Rivière-aux-Bluets (emplacements aménagés 2 services - eau et électricité; chiens admis) Abri pour les campeurs, station de vidange et accès au sentier pédestre et cyclable Le Littoral. Cette boucle de camping est située à 9 km du camping de l'aire d'activités de plage tout près du Centre de services de Saint-Daniel'; camping 'Période : de la mi-mai à la fin octobre (selon le secteur, sous réserve de modification sans préavis)'; 'Information : 418 486-2300, poste 6069 (secteur Saint-Daniel)')",
+  "https://www.sepaq.com/sites/default/files/documents/fro_carte_camping_st-daniel.pdf (Sépaq camping map, Secteur Saint-Daniel, dated 2026-02-19, plain curl: 'Camping aménagé Rivières-aux-Bluets' sites 113-130 and 131-141, 143 grey = 'Camping aménagé 2 services', 142 and 144-152 orange = 'Prêt-à-camper', A/B purple unserviced; washrooms, showers, dishwashing sink, camper shelter and RV dump ('Vidange de véhicules récréatifs') in the middle of the loop; lake only at the south-west corner of the inset, beyond the ready-to-camp units)",
+  "audit/state_park_fees/qc_sites_2026-10-12.json (Sépaq booking site list view, every Rivière-aux-Bluets campsite priced for 2027-06-08 / 2027-07-13 / 2027-07-17 / 2027-09-07, read 2026-10-12: loop D 113-130 and loop F 131-141, 143 = 30 'Campsite furnished with 2 services (water, electricity)' at C$52.90 / 64.65 / 69.15 / 52.90; F 142, 144-152 = 10 Étoile ready-to-camp) + audit/state_park_fees/qc_site_details_2026-10-12.json (site 113: 'Recreation vehicle under 6 meters (20 feet)', lot 7.6 m; sites 130 and 131: 'Recreation vehicle under 9 meters (30 feet)'; all '30 amps', 'Drinking water points near the site', 'Gravel road 9 km')",
+  "Esri World_Imagery exports (EPSG:3857) at the stored pin 45.93542,-71.15351 (400 m half-width) and at 45.9315,-71.1568 (300 m): the pin is on the park road at the fork between the Baie-des-Sables loops (north, west of the road) and the Rivière-aux-Bluets loop (south-west), ~360 m from the Rivière-aux-Bluets loop, whose centre (parking and two service buildings) is at about 45.9327,-71.1558; the Grand lac Saint-François shore is ~90-150 m west of the nearest 2-service sites under continuous forest",
+  "https://api.open-meteo.com/v1/elevation?latitude=45.9327&longitude=-71.1558 (298 m)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": true,
+    "sewer": false
+   },
+   "source": "audit/state_park_fees/qc_site_details_2026-10-12.json (Rivière-aux-Bluets sites 113, 130, 131: '30 amps'; type 'Campsite furnished with 2 services (water, electricity)') + park page (Wayback 2026-08-11: 'emplacements aménagés 2 services - eau et électricité')",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 30,
+    "max_rig_ft": 30
+   },
+   "source": "https://www.sepaq.com/sites/default/files/documents/fro_carte_camping_st-daniel.pdf (2-service sites 113-141, 143) + audit/state_park_fees/qc_sites_2026-10-12.json (30 two-service campsites, 10 Étoile ready-to-camp) + qc_site_details_2026-10-12.json (sites 130, 131 'Recreation vehicle under 9 meters (30 feet)'; site 113 under 6 m)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "dump": true,
+    "showers": true,
+    "flush_toilets": true
+   },
+   "source": "https://www.sepaq.com/sites/default/files/documents/fro_carte_camping_st-daniel.pdf (Rivière-aux-Bluets inset: toilet, shower and 'Vidange de véhicules récréatifs' icons at the central building) + park page ('station de vidange')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true
+   },
+   "source": "Sépaq booking site sells every Rivière-aux-Bluets campsite by the night (2027 nights priced in audit/state_park_fees/qc_sites_2026-10-12.json, read 2026-10-12)",
+   "method": "manual"
+  }
+ },
+ "note": "Sépaq loop at the south end of the Saint-Daniel sector of Parc national de Frontenac, on the Grand lac Saint-François, about 9 km by gravel road from the Saint-Daniel service centre and beach. Wooded water-and-electric sites with a camper shelter and the sector's RV dump; the lake is about 100 m west through the forest. Some sites cap a recreation vehicle at 20 ft (site 113), others at 30 ft (130, 131): check the site listing before booking a 23-ft rig. Dogs allowed. Ten Étoile ready-to-camp units. --Claude",
+ "summary": "Sépaq live site behind a security challenge; read via Wayback park page (2026-08), the live 2026 camping map PDF and the 2026-10-12 engine cache. Fees confirmed (2-service only, C$52.90-64.65 + C$10.30 access fee named). Hookups 30 A water, no sewer; 30 two-service sites + 10 Étoile, max 30 ft (some 20 ft); showers/toilets/dump. Not waterfront confirmed. PIN ~360 m off -> 45.9327,-71.1558. Season only 'mid-May to end of October' - left unset.",
+ "flags": [
+  "PIN: stored 45.93542,-71.15351 sits on the park road at the fork between Baie-des-Sables and Rivière-aux-Bluets, ~360 m from this loop. Move to the Rivière-aux-Bluets loop centre (parking and service buildings) 45.9327,-71.1558, Open-Meteo elevation 298 m (stored 304).",
+  "FIT: per-site limits vary - site 113 'Recreation vehicle under 6 meters (20 feet)', sites 130 and 131 'under 9 meters (30 feet)'; the other 27 sites' limits were not read (sepaq.com challenge; Wayback prefix queries 'Temporarily Offline'). At least some sites take a 23-ft motorhome; the note tells campers to check.",
+  "WATERFRONT: not waterfront confirmed. Nearest 2-service sites (west side of loop F, 136-140) are ~90-150 m from the Grand lac Saint-François shore under continuous forest; the map places only the ready-to-camp units toward the water. The Rivière aux Bluets is east, beyond Le Sous-Bois.",
+  "SEASON: the park page gives camping only as 'de la mi-mai à la fin octobre (selon le secteur)'; no campground dates read - season left unset.",
+  "PHONE: 418-486-2300 confirmed (park page: 'Information : 418 486-2300, poste 6069 (secteur Saint-Daniel)').",
+  "WEBSITE: stored links fine (park page + park-level booking link). The booking site splits this campground into two loop pages, /en/reservation/camping/parc-national-de-frontenac/saint-daniel/riviere-aux-bluets-d and .../riviere-aux-bluets-f (leaf paths from the 2026-10-12 cache), so the park-level link is the better single deep link.",
+  "UNREAD: live sepaq.com (security challenge); per-site pages for 27 of the 30 sites."
+ ]
+}

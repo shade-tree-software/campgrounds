@@ -2187,3 +2187,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12478 Camping Des-Rosiers (QC, p3-1002, coastal inland): Parks Canada says 'most' sites have no sea view - coastal shore if sites with a Gulf view can be named.
 - 12626 Camping Riviere Matane (QC, p3-1003, not waterfront): east loop road ~40 m from the Matane River behind a 15-25 m bank strip (~48.8180,-67.5403) - riverview if nightly sites there see the river.
 - 12553 Camping St-Joseph-de-Beauce (QC, p3-1003, not waterfront): SE corner (~46.3068,-70.9053) near a 10-25 m channel behind a tree band - creekside if nightly sites reach it.
+- 12630 Camping Baie de Gaspe (QC, p3-1004, not waterfront): rows on an open slope 20-50 m above Route 132 with Gaspe Bay 250-450 m away (rows centre 48.8294,-64.3017) - coastal shore if a campsite photo or site-level look confirms the bay is in sight.
+- 12612 Boise du Domaine (QC, p3-1004, not waterfront): beach row (plan ~218-231) 35-45 m from the resort's ~4 ha swimming lake over open sand - pond/lakefront if 3+ of those are nightly.
+- 12492 Jacques-Cartier (QC, p3-1004, not waterfront): Les Alluvions west row (1-14) ~40-80 m from the Jacques-Cartier River on the Sepaq map; imagery predates the campground.

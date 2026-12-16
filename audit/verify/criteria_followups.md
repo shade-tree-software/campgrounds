@@ -3485,3 +3485,7 @@ me drop and report); each needs the research named before a verdict.
 - 12603 Camping Un Air d'Ete (QC, p3-1003): borderline nightly share ~10.4% (36 of ~347 by a hand count of the engine map) - kept with the Mostly seasonal line under the borderline-keep default.
 - 12606 Camping au Sous-Bois du Campeur (QC, p3-1003): stored season 05-08..09-27 has no current source; the engine shows nightly sites closed until 2027-06-22.
 - 12552 Camping du Chenal-du-Moine (QC, p3-1003): stored site count 135 wrong (map ~190, engine numbers to 352, RV Life 400) - left unchanged.
+- 12494 Mont-Orford Lac-Fraser (QC, p3-1004): tight fit - only electric sites 49-50 take an RV over 20 ft, capped at 25 ft. Kept (one fitting site rule) with the fit in the note.
+- 12499 Frontenac Riviere-aux-Bluets (QC, p3-1004): fit varies by site (113 under 20 ft, 130-131 under 30 ft, 27 sites unread behind the Sepaq wall).
+- 12630 Camping Baie de Gaspe (QC, p3-1004): no published rate and 2027 engine not open; passes the gate by gateway (Forillon 8 km). Re-read the rate when booking opens.
+- 12627 Camping du Phare a Perce (QC, p3-1004): verifier saw a large campground NW across Route 132 - probably 12629 Cote Surprise (0.67 km) or 12628 Nature Ocean (0.23 km), both in the DB; no lead logged.

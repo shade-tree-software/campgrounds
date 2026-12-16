@@ -1,0 +1,68 @@
+{
+ "id": 12492,
+ "checked": "2026-12-16",
+ "sources": [
+  "https://www.sepaq.com/pq/jac/: live sepaq.com answers HTTP 403 (Sépaq security challenge) to plain curl (2026-12-16, tried on the Frontenac page) - read through Wayback instead",
+  "https://web.archive.org/web/20260106055911/https://www.sepaq.com/pq/jac/ (park page, capture 2026-01-06: 'Admirez les étoiles sous la tente dans l'un de nos 190 emplacements de camping aménagés avec électricité ou rustiques ... tous les emplacements rustiques sont accessibles à pied (entre 100 m et 2,5 km) ou en canot. Les campings aménagés Alluvions, Bétulaie et L'Escarpement sont, quant à eux, accessibles en voiture'; 'Camping L'Escarpement: 13 emplacements aménagés avec 2 services, 24 sans services et 7 rustiques'; 'Campings Alluvions et Bétulaie: Emplacements aménagés avec électricité pouvant accueillir les tentes et les véhicules récréatifs'; camping 'Période : de la mi-mai à la mi-octobre (selon le secteur, sous réserve de modification sans préavis)'; park phone '418 848-3169')",
+  "https://www.sepaq.com/sites/default/files/documents/jac_carte_camping.pdf (Sépaq camping map, 2026-05-07, plain curl: Camping Les Alluvions km 10, Camping L'Escarpement km 10, Camping La Bétulaie km 10; Alluvions' west row (sites 1-14) faces the Rivière Jacques-Cartier; L'Escarpement A = 2 services, B = sans services, C 48-54 rustic walk-in; Étoile units marked *)",
+  "https://imagescloud.s3.amazonaws.com/documents/cartes-generales/jac_carte_generale.pdf (Sépaq general map, 'Secteur Centre' inset with 1 km scale bar: La Bétulaie and L'Escarpement just north of the Centre de découverte et de services (km 10), Les Alluvions just south of it beside Le Belleau, the Espace VR south-east of the centre - all within about 0.7 km of one another on the park road)",
+  "audit/state_park_fees/qc_sites_2026-10-12.json (Sépaq booking site list view, every campsite priced for 2027-06-08 / 2027-07-13 / 2027-07-17 / 2027-09-07, read 2026-10-12): De La Vallée - Espace VR 4 semi-serviced C$28.40 / 34.75 / 37.15 / 28.40; Des Alluvions 51 electric C$46.40 / 56.75 / 60.70 / 46.40 (4 unpriced) + 7 Étoile; La Bétulaie 31 electric C$46.40-60.70; L'Escarpement A 13 two-service C$52.90 / 64.65 / 69.15, B 24 semi-serviced C$40.15 / 49.10 / 52.55, C 7 rustic walk-in, 10 Étoile + audit/state_park_fees/qc_site_details_2026-10-12.json (Espace VR 1: 'All types of trailers', 'All types of recreational vehicles', 'No showers', 'No water pit', 'Closest water outlets points : 0,2 km in high season', 'Closest dumping station : 0,2 km in high season', lot 26 m, 'Asphalt surface'; Alluvions 1 and Bétulaie 1: '15 amps', '30 amps', 'Recreation vehicle under 9 meters (30 feet)'; Escarpement A 01: '30 amps', 'Drinking water on the site', 'All types of recreational vehicles'; B 24: 'All types of recreational vehicles')",
+  "Esri World_Imagery exports (EPSG:3857) at the stored pin 47.1790,-71.3668 (600 m half-width), 47.1700,-71.3700 and 47.1880,-71.3720 (1 km): the pin sits on L'Escarpement's B/C loops north-east of the Centre de découverte parking (47.1748,-71.3693); the imagery predates Les Alluvions and La Bétulaie (only cleared spurs where the Sépaq map puts them)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": true,
+    "sewer": false
+   },
+   "source": "audit/state_park_fees/qc_site_details_2026-10-12.json (Alluvions 1 / Bétulaie 1 '15 amps', '30 amps'; L'Escarpement A 01 '30 amps', 'Drinking water on the site'); no 3-service type in the Vallée campgrounds",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 123
+   },
+   "source": "audit/state_park_fees/qc_sites_2026-10-12.json (drive-in campsites: Espace VR 4 + Alluvions 51 + Bétulaie 31 + L'Escarpement A 13 and B 24 = 123; plus 7 walk-in rustic sites at L'Escarpement C and 17 Étoile ready-to-camp) + park page ('13 emplacements aménagés avec 2 services, 24 sans services et 7 rustiques')",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "dump": true
+   },
+   "source": "https://www.sepaq.com/sites/default/files/documents/jac_carte_camping.pdf (bloc sanitaire and shower icons in the Alluvions, Bétulaie and L'Escarpement loops) + qc_site_details_2026-10-12.json (Espace VR: 'Closest dumping station : 0,2 km in high season')",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-15",
+    "closes": "10-15",
+    "note": "Approximate: Sépaq gives the campgrounds as mid-May to mid-October, by sector; walk-in rustic camping continues outside that season."
+   },
+   "source": "https://web.archive.org/web/20260106055911/https://www.sepaq.com/pq/jac/ ('Période : de la mi-mai à la mi-octobre (selon le secteur, sous réserve de modification sans préavis)'; 'Le reste de l'année, le camping rustique est toujours offert')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true
+   },
+   "source": "Sépaq booking site sells every Vallée campsite by the night (2027 nights priced in audit/state_park_fees/qc_sites_2026-10-12.json, read 2026-10-12)",
+   "method": "manual"
+  }
+ },
+ "note": "Sépaq drive-in campgrounds at km 10 of the Jacques-Cartier valley road, around the Centre de découverte et de services: L'Escarpement (2-service, semi-serviced and walk-in rustic sites), Les Alluvions and La Bétulaie (electric sites near the Rivière Jacques-Cartier), and the four-site Espace VR, an open asphalt RV area with no water or showers at the site (water and dump about 200 m away in high season). The park's other campgrounds are walk-in or canoe-in rustic sites. --Claude",
+ "summary": "Sépaq live site behind a security challenge; read via Wayback park page (2026-01), live 2026 camping and general map PDFs and the 2026-10-12 engine cache. Fees confirmed (base C$28.40 Espace VR, all RVs; access fee named). Electric 30 A added; 123 drive-in sites; showers/toilets/dump; season May 1-Oct 31 -> approximate May 15-Oct 15. Not waterfront kept (Alluvions river row a lead). Pin on L'Escarpement, fine. Phone -> 418-848-3169.",
+ "flags": [
+  "SCOPE / NAME: Sépaq has no 'Camping de la Vallée'. The entry covers the Vallée sector's drive-in campgrounds - L'Escarpement (13 two-service, 24 semi-serviced, 7 walk-in rustic, 10 Étoile), Les Alluvions (51 electric + 7 Étoile), La Bétulaie (31 electric) and the Espace VR 'De La Vallée' (4 asphalt RV sites). Suggest the name 'Parc national de la Jacques-Cartier — Campings L'Escarpement, Alluvions et Bétulaie' or similar.",
+  "SPLIT (reviewer call, likely no split): Sépaq names three campgrounds plus the Espace VR, but on the general map's Secteur Centre inset (1 km scale) all four sit within about 0.7 km of one another around the Centre de découverte at km 10, on the same park road: La Bétulaie and L'Escarpement just north of the centre (L'Escarpement at the stored pin 47.1790,-71.3668), Les Alluvions ~250-400 m south beside Le Belleau, the Espace VR ~300 m south-east. Esri imagery predates Alluvions and Bétulaie, so their centroids are map estimates only.",
+  "WATERFRONT LEAD (no change): Les Alluvions' west row (sites 1-14) faces the Rivière Jacques-Cartier on the Sépaq map, roughly 40-80 m away by the map's 100 m bar; the river is well over 30 m wide here. Esri imagery predates the campground, so openness to the water can't be checked - unsure stays down (not waterfront). A Sépaq site-photo or 'bord de l'eau' attribute read would settle it.",
+  "FEES BASE: the C$28.40 base is the Espace VR (semi-serviced asphalt pad, 'All types of recreational vehicles', no water or showers on site) - a real RV night, kept. The cheapest serviced night is C$46.40 (electric, Alluvions/Bétulaie).",
+  "SEASON: stored 05-01..10-31 (note prose) is contradicted by the park page's 'de la mi-mai à la mi-octobre (selon le secteur)'; written as approximate 05-15..10-15.",
+  "PHONE: stored 1 800 665-6527 is Sépaq's central reservation line; the park page gives 418 848-3169. Suggest 418-848-3169.",
+  "WEBSITE: suggest https://www.sepaq.com/pq/jac/ (park page) with the stored park-level booking link; drop 'index.dot?language_id=1' if the live site no longer uses it.",
+  "UNREAD: live sepaq.com (security challenge); per-site 'bord de l'eau' attributes for Alluvions."
+ ]
+}
