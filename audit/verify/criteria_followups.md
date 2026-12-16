@@ -3494,3 +3494,6 @@ me drop and report); each needs the research named before a verdict.
 - 12591 Domaine des Cantons (QC, p3-1008): ~150 modular-home lots share the property (FAQ 'il est possible d'habiter dans votre maison construite sur nos terrains'); the campground (64% nightly, C$65.95) was judged on its own - same open call as Wesley Acres 8298 (ON). Overrule = drop.
 - 15527 Montreal South KOA (QC, p3-1008): cheapest night C$72 passes by the Montreal gateway (18 km) and KOA Rewards 10% (C$64.80).
 - 12588 Parc de Motorises Godefroy (QC, p3-1008): motorhomes only (municipal by-law); passes at C$68 - narrow.
+- 12598 Camping Domaine du Reve (QC, p3-1009): ~95 'Maisons modulaires' lots beside the campground (~30% nightly) - same open call as Domaine des Cantons 12591 / Wesley Acres 8298; seasonal trailers are resale, not lot sales.
+- 12610 Mont-Sainte-Anne (QC, p3-1009): ownership private -> provincial (Sepaq now runs 'Parc du Mont-Sainte-Anne - Camping'); rates and season unread (Sepaq wall, no Wayback). Not a parc national: no access fee.
+- 12570 Camping du Cap Rouge (QC, p3-1009): operator posts Good Sam / Passport America discounts (low season only) - contradicts the directory-derived good_sam false.

@@ -2198,3 +2198,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12595 Camping Stoneham (QC, p3-1007, not waterfront): nightly '+riviere' sites on the Riviere Huron and Riviere Noire (5-10 m wide, under canopy) - creekside if the banks open.
 - 12625 Maison Verte du Parc Gaspesien (QC, p3-1007, not waterfront): plan sites 69B-76B against the Petite riviere du Loup (5-10 m, ~48.0425,-66.6975) - creekside if imagery/photos confirm an easy walk down.
 - 12609 Camping des Aulnaies (QC, p3-1007, not waterfront): rows 450 m+ from the estuary across Route 132 under canopy; only the restaurant terrace claims a view - coastal shore only with a view from RV sites.
+- 12562 Capitaine Homard (QC, p3-1009, coastal shore): shore-row nightly 2-15 are 10-15 m from the beach head; bayfront if the boulder line/stair is judged no barrier.
+- 12570 Camping du Cap Rouge (QC, p3-1009, not waterfront): operator sells a '2 services - bord de mer' rate and calls RV spaces 'vue sur mer'; RV sites 33-36 at the north tip (~48.6636,-64.2226) 15-30 m from the bank crest over open grass - coastal shore once the operator (or a photo) ties the rate to named sites.
+- 12633 Camping Baie de Perce (QC, p3-1009, not waterfront): loops 250-450 m above Baie de Perce with the village between; coastal shore only with a confirmed view from RV sites.
