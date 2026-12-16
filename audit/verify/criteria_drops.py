@@ -1207,6 +1207,8 @@ DROPS = {
     10996: ("2026-12-13", "AWH 2026-12-13: a closure order renewed every year counts as indefinite (18-month rule) - drop", "North Waldo Campground (Waldo Lake, Willamette NF): same Cedar Creek Fire orders as Islet 10895 since 2022 (latest #06-18-10-26-04 to 2026-12-31); rec.gov has sold no season since 2022. AWH: 'Drop ... waldo'. No stays."),
     8333: ("2026-12-13", "AWH 2026-12-13: drop - long-stay test 4 (~9.5% nightly, under 1 in 10)", "p3-977: Stanley Park (Lake Mindemoya, Manitoulin) - Camping in Ontario '220 Full Season', '9 Overnight Tenting Sites', '14 Overnight RV Sites' (23 of 243); 15 transient sites, phone only, 'Please check with us for availability'. Kept borderline at p3-977; AWH: 'drop stanley park'. No stays."),
     # Quebec phase 7
+    12586: ("2026-12-16", "permanently closed (private)", "p3-1005, read 2026-12-16: Camping Bernieres (Levis QC) - Google 'Permanently closed' (3.8); campingbernieres.com answers 'Error code: 522' and every Wayback capture since 2024-04-19 is a parked '/lander' page or the nginx default; imagery at 46.6868,-71.3285 shows a dirt yard among trucking yards. No stays."),
+    12585: ("2026-12-16", "long-stay test 5: sells its lots; also over the C$69 price gate with no gateway within 40 km (private)", "p3-1005, read 2026-12-16: Camping Cap a la Roche (Deschaillons QC) - operator: 'Camping Cap a la Roche becomes Sollis Deschaillons ! You now have the opportunity to own a parcel of land...', all 96 lots for sale at C$55,000-278,000, nightly rentals are those same lots (2-night minimum on 1-70 and 83-85, 30 nights on the rest); cheapest 2027 night C$70 in May, C$105 July/September (RMS). No stays."),
 }
 
 if __name__ == "__main__":

@@ -2190,3 +2190,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12630 Camping Baie de Gaspe (QC, p3-1004, not waterfront): rows on an open slope 20-50 m above Route 132 with Gaspe Bay 250-450 m away (rows centre 48.8294,-64.3017) - coastal shore if a campsite photo or site-level look confirms the bay is in sight.
 - 12612 Boise du Domaine (QC, p3-1004, not waterfront): beach row (plan ~218-231) 35-45 m from the resort's ~4 ha swimming lake over open sand - pond/lakefront if 3+ of those are nightly.
 - 12492 Jacques-Cartier (QC, p3-1004, not waterfront): Les Alluvions west row (1-14) ~40-80 m from the Jacques-Cartier River on the Sepaq map; imagery predates the campground.
+- 12584 Domaine du Lac Louise (QC, p3-1005, lakeview): lake-side ends 8R/23R/37R/49R/60R/65R ~19 m from the water across an open camp lane, and beach row 165-168/179-184 - lakefront if 3+ are nightly and the lane is judged no barrier.
