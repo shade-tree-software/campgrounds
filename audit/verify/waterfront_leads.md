@@ -2185,3 +2185,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12613 Camping Dam-en-Terre (QC, p3-1002, riverview): eastern A row 20-30 m from the top of a riprap bank on the Grande Decharge; riverfront if those sites are nightly (Reservit unread).
 - 12599 Camping Lac Saint-Michel (QC, p3-1002, not waterfront): 'Riverside' class C$76 on nightly sites 1-13, 9a-9c, 201-204 with lookouts; pad heads ~49 m through a treed bank - riverview at most if the bank opens.
 - 12478 Camping Des-Rosiers (QC, p3-1002, coastal inland): Parks Canada says 'most' sites have no sea view - coastal shore if sites with a Gulf view can be named.
+- 12626 Camping Riviere Matane (QC, p3-1003, not waterfront): east loop road ~40 m from the Matane River behind a 15-25 m bank strip (~48.8180,-67.5403) - riverview if nightly sites there see the river.
+- 12553 Camping St-Joseph-de-Beauce (QC, p3-1003, not waterfront): SE corner (~46.3068,-70.9053) near a 10-25 m channel behind a tree band - creekside if nightly sites reach it.
