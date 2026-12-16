@@ -2181,3 +2181,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 15099 Spanish River Resort (p3-1001, ON, riverview): the water is the Spanish River's north delta arm (~150-200 m wide), not the North Channel; riverfront lead, no site map.
 - 8246 Sioux Narrows PP (p3-1001, ON, not waterfront): lakeview lead (unmeasured).
 - (new) Crysler Park Campground - St. Lawrence Parks (ON lead 4, 2026-12-15, riverview): nightly premium-waterfront sites 14 and 15 sit on open lawn 23-40 m above a small beach with no tree band - one more nightly shore site (SLPC renumbers for 2027) earns riverfront.
+- 12622 Camping Paradis Marin (QC, p3-1002, coastal shore): camp units on the open granite apron 15-40 m from the estuary; bayfront if 3+ serviced NIGHTLY sites a motorhome may book can be tied to plan sites 40-63 or 74-79.
+- 12613 Camping Dam-en-Terre (QC, p3-1002, riverview): eastern A row 20-30 m from the top of a riprap bank on the Grande Decharge; riverfront if those sites are nightly (Reservit unread).
+- 12599 Camping Lac Saint-Michel (QC, p3-1002, not waterfront): 'Riverside' class C$76 on nightly sites 1-13, 9a-9c, 201-204 with lookouts; pad heads ~49 m through a treed bank - riverview at most if the bank opens.
+- 12478 Camping Des-Rosiers (QC, p3-1002, coastal inland): Parks Canada says 'most' sites have no sea view - coastal shore if sites with a Gulf view can be named.
