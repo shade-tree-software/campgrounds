@@ -1,6 +1,6 @@
 ---
 name: project-phase7-verification
-description: state-by-state; ON COMPLETE 2026-12-15, phase 7 PAUSED; next QC (kit/qc not built - recipe in kit/on/RESUME_ON.md)
+description: state-by-state; ON COMPLETE 2026-12-15; QC PAUSED 2026-12-16 after p3-1009 (AWH); resume via kit/qc/RESUME_QC.md
 metadata:
   node_type: memory
   type: project
@@ -175,3 +175,7 @@ Folders under `audit/` that this note cites were removed from the working tree o
 **ONTARIO RESUMED 2026-12-14 at p3-987, PAUSED again after p3-995 (AWH: "pause the phase 7 work, finish the coastal work, then push and deploy").** p3-987..995 applied and committed, alternating with the coastal re-check ([[project_coastal_recheck]]). Price gate now counts unserviced RV sites (AWH 2026-12-14). Resume at p3-996 per kit/on/RESUME_ON.md; one agent at a time.
 
 **ONTARIO COMPLETE 2026-12-15; PHASE 7 PAUSED (AWH: "pause after Ontario is finished, save everything so we can continue in a new session, then push and deploy").** p3-996..1001 + ON leads 1-5 (adds 15953 Hoople Island, 15954 Macdonell Island, 15955 Crysler Park, 15956 Brown's Bay - all ten St. Lawrence Parks campgrounds now in the DB; Kittawa skipped). Next id 15957. Do NOT start Quebec until AWH resumes. Next: QC (244 queued) - kit/qc/ not built yet; the build recipe, open items and optional calls are in the 'ONTARIO COMPLETE' section of audit/verify/kit/on/RESUME_ON.md. Rulings this session: operator site map beats the Camping In Ontario directory count for the 1-in-10 test (AWH, Castleton Hills 15114, 2026-12-15); a guest campground with its own map/rates/booking is counted apart from a lot-lease park on the same property (my call, Wesley Acres 8298, open to AWH).
+
+**QUEBEC STARTED 2026-12-16 (AWH: "Continue with phase 7").** kit/qc/ built from kit/on/ (qc_head.txt: Sépaq = provincial incl. réserves fauniques, Parks Canada = federal, towns/parcs régionaux/ZECs = local; French vocabulary; tax-included prices / 1.14975; St. Lawrence estuary/Gulf from Quebec City down = coastal rules, on-water bayfront; Saguenay fjord a judgement call). Resume from audit/verify/kit/qc/RESUME_QC.md (NEXT line + batch log). First batch p3-1002.
+
+**QUEBEC PAUSED 2026-12-16 after p3-1009 (AWH: "stop the phase 7 work after the current batch").** 8 batches (p3-1002..1009), 2 drops; pushed + deployed. Next p3-1010; open asks (fjord, 3 Google counts) and leads 1-5 in RESUME_QC.md's PAUSED section. Don't resume until AWH says so.
