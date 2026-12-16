@@ -3489,3 +3489,5 @@ me drop and report); each needs the research named before a verdict.
 - 12499 Frontenac Riviere-aux-Bluets (QC, p3-1004): fit varies by site (113 under 20 ft, 130-131 under 30 ft, 27 sites unread behind the Sepaq wall).
 - 12630 Camping Baie de Gaspe (QC, p3-1004): no published rate and 2027 engine not open; passes the gate by gateway (Forillon 8 km). Re-read the rate when booking opens.
 - 12627 Camping du Phare a Perce (QC, p3-1004): verifier saw a large campground NW across Route 132 - probably 12629 Cote Surprise (0.67 km) or 12628 Nature Ocean (0.23 km), both in the DB; no lead logged.
+- 12561 Parc et Mer Mont-Louis (QC, p3-1006): calls itself a non-profit; if the town owns the land/campground it is `local` under the Quebec rule - kept private.
+- 12619 Marina Temiscouata (QC, p3-1006): lakefront kept on nightly 2-service sites 56-61 (25-40 m over sand) with tent pads 61-A/B/C in front - judgement; sites C, D-E-F, G, 115 not on the posted plan.

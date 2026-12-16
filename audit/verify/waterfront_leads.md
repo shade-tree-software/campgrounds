@@ -2191,3 +2191,7 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12612 Boise du Domaine (QC, p3-1004, not waterfront): beach row (plan ~218-231) 35-45 m from the resort's ~4 ha swimming lake over open sand - pond/lakefront if 3+ of those are nightly.
 - 12492 Jacques-Cartier (QC, p3-1004, not waterfront): Les Alluvions west row (1-14) ~40-80 m from the Jacques-Cartier River on the Sepaq map; imagery predates the campground.
 - 12584 Domaine du Lac Louise (QC, p3-1005, lakeview): lake-side ends 8R/23R/37R/49R/60R/65R ~19 m from the water across an open camp lane, and beach row 165-168/179-184 - lakefront if 3+ are nightly and the lane is judged no barrier.
+- 12545 Havre-Saint-Pierre (QC, p3-1006, coastal shore): E pads ~35-50 m from the Gulf over open dune and beach - bayfront if 3+ are nightly.
+- 12608 Pointe-aux-Oies (QC, p3-1006, coastal shore): north-tip pads ~30 m from the estuary bank over open grass - bayfront if nightly 506/507 (or others) reach that edge.
+- 12592 Plage Kirkland (QC, p3-1006, lakeview): nightly full-hookup beach sites D1-D5, G1-G5 ~38-40 m from Missisquoi Bay with the campground's swim beach between - lakefront if the beach is judged no buffer.
+- 12508 Le Bleuvet (QC, p3-1006, not waterfront): southern spurs 25-55 m from the Baie Sainte-Marguerite tidal flats through forest (~48.2652,-69.9480) - coastal inland IF the Saguenay fjord takes the coastal rules (see asks.md).
