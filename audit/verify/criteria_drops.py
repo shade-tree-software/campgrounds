@@ -1206,6 +1206,7 @@ DROPS = {
     10895: ("2026-12-13", "AWH 2026-12-13: a closure order renewed every year counts as indefinite (18-month rule) - drop", "Islet Campground (Waldo Lake, Willamette NF): closed under successive Cedar Creek Fire closure orders since the 2022 fire (latest #06-18-10-26-04 to 2026-12-31); rec.gov has sold no season since 2022. AWH: 'Drop ... waldo'. No stays."),
     10996: ("2026-12-13", "AWH 2026-12-13: a closure order renewed every year counts as indefinite (18-month rule) - drop", "North Waldo Campground (Waldo Lake, Willamette NF): same Cedar Creek Fire orders as Islet 10895 since 2022 (latest #06-18-10-26-04 to 2026-12-31); rec.gov has sold no season since 2022. AWH: 'Drop ... waldo'. No stays."),
     8333: ("2026-12-13", "AWH 2026-12-13: drop - long-stay test 4 (~9.5% nightly, under 1 in 10)", "p3-977: Stanley Park (Lake Mindemoya, Manitoulin) - Camping in Ontario '220 Full Season', '9 Overnight Tenting Sites', '14 Overnight RV Sites' (23 of 243); 15 transient sites, phone only, 'Please check with us for availability'. Kept borderline at p3-977; AWH: 'drop stanley park'. No stays."),
+    # Quebec phase 7
 }
 
 if __name__ == "__main__":
