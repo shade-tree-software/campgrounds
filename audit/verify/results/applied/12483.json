@@ -1,0 +1,58 @@
+{
+ "id": 12483,
+ "checked": "2026-12-17",
+ "sources": [
+  "sepaq.com live pages and the park's camping guide not readable (403 security challenge to curl; the Wayback copies of the 'Guide du camping - Secteur Pimbina-Saint-Donat' PDF and the Pimbina dog map are truncated at 1 MiB and will not open; no mot_carte_camping PDF on the live documents path - 404)",
+  "audit/state_park_fees/qc_sites_2026-10-12.json + qc_site_details_2026-10-12.json (Sépaq booking site, every campsite of parc-national-du-mont-tremblant/lac-des-sables, read 2026-10-12): 79 'Semi-serviced campsite' (Lac-des-Sables 1-89) at C$36.75/44.95/48.10/36.75 (2027-06-08/07-13/07-17/09-07) and 6 Étoile; no serviced type; site 1: 'Recreation vehicle under 9 meters (30 feet)', lot with parking 21 m (69 ft)",
+  "https://web.archive.org/web/20250117104002/https://www1.sepaq.com/en/reservation/camping/parc-national-du-mont-tremblant/lac-des-sables/lac-des-sables-50 (2025-01-17: 'Lac-des-Sables 50 - Semi-serviced campsite'; Eligible Equipment 'All types of trailers', 'All types of recreational vehicles'; lot with parking 24.5 m (80 ft); 'Domestic animals are prohibited on the site'; 'Offers more privacy')",
+  "https://web.archive.org/web/20251008091924/https://www.sepaq.com/pq/mot/information.dot (2025-10-08 capture: 'Secteur Pimbina-Saint-Donat', 'Accueil Pimbina-Saint-Donat : N46.40016 W-74.26980'; 'Accueil du Lac-des-Sables : dépanneur'; 'Téléphone : 819 688-2281'; 'Campings : numéros d'enregistrement ... 199883 (Pimbina-Saint-Donat)')",
+  "Esri World_Imagery export (EPSG:3857) at the stored pin 46.43120,-74.40620, 450 m half-width, and World_Topo_Map at 1500 m (labels 'Lac des Sables', 'Route 2'): four wooded loops north of the lake, the nearest sites ~400 m from the north shore; the lake end holds the beach, a parking lot and a building; the stored pin is on the access road between them, ~255 m south of the loops' centre 46.4334,-74.4071",
+  "https://api.open-meteo.com/v1/elevation?latitude=46.43340&longitude=-74.40714 (517 m)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {
+    "electric": 0,
+    "water": false,
+    "sewer": false
+   },
+   "source": "audit/state_park_fees/qc_sites_2026-10-12.json + qc_site_details_2026-10-12.json (Sépaq booking site, every campsite of parc-national-du-mont-tremblant/lac-des-sables, read 2026-10-12) (every one of the 79 campsites is typed 'Semi-serviced campsite': washrooms in the sector and drinking-water points, no electricity or water on the site)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 79
+   },
+   "source": "audit/state_park_fees/qc_sites_2026-10-12.json + qc_site_details_2026-10-12.json (Sépaq booking site, every campsite of parc-national-du-mont-tremblant/lac-des-sables, read 2026-10-12) (79 semi-serviced campsites; plus 6 Étoile ready-to-camp)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "camp_store": true,
+    "potable_water": true
+   },
+   "source": "https://web.archive.org/web/20251008091924/https://www.sepaq.com/pq/mot/information.dot ('Accueil du Lac-des-Sables : dépanneur') + audit/state_park_fees/qc_sites_2026-10-12.json + qc_site_details_2026-10-12.json (Sépaq booking site, every campsite of parc-national-du-mont-tremblant/lac-des-sables, read 2026-10-12) ('Drinking water points near the site')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true
+   },
+   "source": "audit/state_park_fees/qc_sites_2026-10-12.json + qc_site_details_2026-10-12.json (Sépaq booking site, every campsite of parc-national-du-mont-tremblant/lac-des-sables, read 2026-10-12) (every campsite sold by the night on the Sépaq booking site)",
+   "method": "manual"
+  }
+ },
+ "note": "Sépaq campground in the Pimbina–Saint-Donat sector of Parc national du Mont-Tremblant: wooded loops of unserviced sites north of Lac des Sables, with a sand beach on the lake a short walk south. Most sites take any size of RV. Pets are not allowed on the sites. --Claude",
+ "summary": "Sépaq engine cache (2026-10-12) + Wayback site page (2025-01) and info page (2025-10) + imagery. 79 unserviced campsites + 6 Étoile; no hookups (electric 0 written). Takes RVs (site 50 'All types', site 1 under 30 ft). Stored 2027 fees confirmed. Not waterfront confirmed (loops ~400 m from the lake). Pin 255 m off -> loops. Phone added. Camping guide unread.",
+ "flags": [
+  "WATERFRONT: not waterfront confirmed. The campground is named for the lake, but every loop lies in the woods ~400 m north of Lac des Sables (imagery + topo); the shore holds only the beach, parking and a building. No named shore site.",
+  "FIT: site 50 'All types of recreational vehicles' (80-ft lot with parking); site 1 'Recreation vehicle under 9 meters (30 feet)' - a 23-ft motorhome fits; one service class only, so the stored C$36.75 base stands.",
+  "HOOKUPS: none - every campsite is semi-serviced; electric 0, water and sewer false written.",
+  "PIN: stored 46.43120,-74.40620 is on the access road between the beach lot and the loops. Move to the loops' centre 46.4334,-74.4071 (255 m; Open-Meteo elevation 517 m, stored 515).",
+  "PHONE: stored blank -> 819-688-2281 (park information line, Wayback info page; Pimbina-Saint-Donat desk is an extension). apply.py does not write phones.",
+  "PETS: 'Domestic animals are prohibited on the site' (site 50 page) - note line.",
+  "SEASON: unset - the engine's 'April 25 to November 1, 2025' is a booking window; the info page gives desk hours only.",
+  "UNREAD: the park's camping guide for the Pimbina-Saint-Donat sector (live 403, Wayback copy truncated) - dump, showers and loop names unconfirmed.",
+  "WEBSITE: stored park page + park booking link fine; campground deep link https://www.sepaq.com/en/reservation/camping/parc-national-du-mont-tremblant/lac-des-sables."
+ ]
+}

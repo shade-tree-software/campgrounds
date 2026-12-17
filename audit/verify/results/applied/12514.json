@@ -1,0 +1,59 @@
+{
+ "id": 12514,
+ "checked": "2026-12-17",
+ "sources": [
+  "sepaq.com live pages not requested (403 security challenge to curl and headless, p3-1002..1011); Wayback + live map PDF used",
+  "https://www.sepaq.com/sites/default/files/documents/gas_carte_camping.pdf (live plain curl, 2026 map of the park's campgrounds: 'Camping du Mont-Albert' panel - unserviced sites (purple) 1-15, 17-19, 24, 31-53, 58, 60-62, 65-67, 77, 79; '1 service (eau)' (grey) 20-30, 63, 64, 68-71, 80-82; '1 service (électricité)' (yellow) 16, 54-57, 59; Étoile ready-to-camp 72-76, 78, 111-117; washroom buildings, drinking-water points, 'Vidange de véhicule récréatif' at the entrance loop beside the chalets; Route 299 along the south-west side; scale bar 100 m)",
+  "audit/state_park_fees/qc_sites_2026-10-12.json + qc_site_details_2026-10-12.json (Sépaq booking site, every campsite of parc-national-de-la-gaspesie/camping-mont-albert, read 2026-10-12): 51 'Semi-serviced campsite' C$45.60/55.75/59.65/45.60 (2027-06-08/07-13/07-17/09-07), 19 'Campsite furnished with 1 service (water)' C$47.85/58.50/62.60/47.85, 6 'Campsite furnished with 1 service (electricity)' C$52.70/64.40/68.90/52.70, 13 Étoile; details: semi-serviced site 1 'Camping van', 'Trailer under 12 meters (40 feet)' but no recreation vehicle; water site 20 'Recreation vehicle under 9 meters (30 feet)'; electric site 16 'Recreation vehicle under 8 meters (25 feet)', '15 amps'",
+  "https://web.archive.org/web/20250321104109/https://www.sepaq.com/en/reservation/camping/parc-national-de-la-gaspesie/camping-mont-albert/mont-albert-45 (Wayback 2025-03-21, site page: 'Mont-Albert 45 - Semi-serviced campsite'; Eligible Equipment 'Recreation vehicle under 12 meters (40 feet)'; lot with parking 18 m (59 ft); 'Domestic animals are prohibited on the site'; 'Tourist accommodation Registration number : 198531')",
+  "https://web.archive.org/web/20251029220733/https://www.sepaq.com/pq/gas/information.dot (2025-10-29 capture, gzipped: 'Laverie disponible au camping du Mont-Albert'; 'Téléphone : 418 763-7494'; 'Campings : numéro d'enregistrement 198531'; no campground opening dates)",
+  "Esri World_Imagery exports (EPSG:3857) at 48.93460,-66.11450 (300 m) and 48.93750,-66.11700 (450 m): the stored pin is at the entrance off Route 299 beside the chalet loop; the camping loops lie ~290 m north-west, centre ~48.9371,-66.1158, under mixed forest; the Rivière Sainte-Anne is beyond Route 299 to the west",
+  "https://api.open-meteo.com/v1/elevation?latitude=48.93709&longitude=-66.11577 (250 m)"
+ ],
+ "groups": {
+  "hookups": {
+   "values": {
+    "electric": 15,
+    "water": true,
+    "sewer": false
+   },
+   "source": "audit/state_park_fees/qc_sites_2026-10-12.json + qc_site_details_2026-10-12.json (Sépaq booking site, every campsite of parc-national-de-la-gaspesie/camping-mont-albert, read 2026-10-12) (site 16: '15 amps'; types '1 service (electricity)' and '1 service (water)' - no 2- or 3-service sites)",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "count": 76
+   },
+   "source": "audit/state_park_fees/qc_sites_2026-10-12.json + qc_site_details_2026-10-12.json (Sépaq booking site, every campsite of parc-national-de-la-gaspesie/camping-mont-albert, read 2026-10-12) (76 campsites: 51 semi-serviced, 19 water, 6 electric; plus 13 Étoile ready-to-camp) + https://www.sepaq.com/sites/default/files/documents/gas_carte_camping.pdf",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "dump": true,
+    "laundry": true,
+    "potable_water": true
+   },
+   "source": "https://www.sepaq.com/sites/default/files/documents/gas_carte_camping.pdf ('Vidange de véhicule récréatif' and drinking-water icons) + https://web.archive.org/web/20251029220733/https://www.sepaq.com/pq/gas/information.dot ('Laverie disponible au camping du Mont-Albert')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true
+   },
+   "source": "audit/state_park_fees/qc_sites_2026-10-12.json + qc_site_details_2026-10-12.json (Sépaq booking site, every campsite of parc-national-de-la-gaspesie/camping-mont-albert, read 2026-10-12) (every campsite sold by the night on the Sépaq booking site)",
+   "method": "manual"
+  }
+ },
+ "note": "Sépaq's main serviced campground in Parc national de la Gaspésie, in the woods off Route 299 near the Gîte du Mont-Albert and the discovery centre. No site has two services: there are unserviced sites, water-only sites and a few 15-amp electric sites. Rig limits vary by site (some semi-serviced sites take trailers but no motorhome, others take RVs to 40 ft; water sites to 30 ft, electric sites to 25 ft): check the site listing before booking a 23-ft rig. Pets are not allowed on the sites. --Claude",
+ "summary": "Live 2026 park camping map + Sépaq engine cache (2026-10-12) + Wayback site page (2025-03) and info page (2025-10). 76 campsites (51 semi-serviced, 19 water, 6 electric 15 A) + 13 Étoile - stored 28 and '14 two-service' were wrong. Electric 15 A, dump at entrance, laundry. Stored 2027 fees (C$45.60-55.75 semi-serviced; access fee named) kept: semi-serviced site 45 takes RVs to 40 ft. Not waterfront confirmed. Pin ~290 m off (entrance) -> loops.",
+ "flags": [
+  "SITES: stored count 28 and the note's '14 semi-serviced + 14 two-service' are wrong: the engine sells 76 campsites (51 semi-serviced, 19 one-service water, 6 one-service electricity) plus 13 Étoile; there are no 2-service sites at Mont-Albert.",
+  "FIT: varies by site. Semi-serviced 45 takes 'Recreation vehicle under 12 meters (40 feet)', but semi-serviced 1 lists only camping van, tent trailer and trailer under 40 ft (no motorhome); water site 20 RV under 30 ft; electric 16 RV under 25 ft. Stored C$45.60 semi-serviced base kept (site 45 proves a 23-ft motorhome can book that class); the note tells campers to check the site listing.",
+  "PIN: stored 48.93460,-66.11450 is the entrance off Route 299 (by the chalet loop). Move to the camping loops' centre 48.9371,-66.1158 (292 m; Open-Meteo elevation 250 m, stored 252).",
+  "WATERFRONT: not waterfront confirmed - forest loops; the Rivière Sainte-Anne is west across Route 299.",
+  "PETS: the site page says 'Domestic animals are prohibited on the site' (the map shows no 'chiens autorisés' green line here, unlike the Espace VR and Camping de la Rivière) - note line.",
+  "SEASON: unset. The 2025 site page shows the site's booking periods 'April 25 to November 1, 2025' / 'April 24 to November 26, 2026', which look like engine selling windows rather than a stated campground season; the info page gives no camping dates.",
+  "PHONE: 418-763-7494 confirmed (info page). WEBSITE: stored park page + park-level booking link fine; campground deep link https://www.sepaq.com/en/reservation/camping/parc-national-de-la-gaspesie/camping-mont-albert.",
+  "LEAD (from p3-1008, repeated): the same map shows the Espace VR 'La Vallée' (RV pads 1-8, dogs allowed, dump) and Camping du Mont-Jacques-Cartier, neither in the database."
+ ]
+}

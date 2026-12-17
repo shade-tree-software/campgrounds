@@ -3504,3 +3504,8 @@ me drop and report); each needs the research named before a verdict.
 - 12605 Camping du Lac Mineur (QC, p3-1011): long-stay share unmeasured (dense block of seasonal-looking sites; Anemone engine counts unread); max_rig_ft 32 cleared (note prose only).
 - 12579 Domaine Lausanne (QC, p3-1011): the operator's 'Reservez tot' button points at a dead reservationcamping.ca id; the live engine is reservationpleinair (id lausanne). Google ask logged.
 - 12620 Ranch du Fjord (QC, p3-1011): stored sewer false was wrong (12 three-service sites); 2026/2027 rates not posted (2025 page used); 2-night standing minimum (one night by email request).
+- 12481 Papineau-Labelle Lac Echo (QC, p3-1012): only three site pages take a 23-ft motorhome (A14 and A33 RV under 25 ft, A15 RV under 30 ft on a 2023 page); A14/A15 say 'Seasonal campsite' but are priced by the night for 2027. Kept (one fitting site keeps, AWH 2026-11-30); ~17 site pages unread.
+- 12480 Lac de la Vieille (QC, p3-1012): pin move to ~46.7844,-76.2168 (364 m) held - estimated from a rotated map; winter imagery doesn't show the loops.
+- 12571 / 12555 James Bay Highway rustic sites (QC, p3-1012): no operator named (SDBJ maintains the road; Wikipedia credits the regional government); stored local kept, provincial possible. Fees C$0 with 'a voluntary contribution is suggested'.
+- 12504 Pointe-Taillon Camp-de-Touage (QC, p3-1012): stored electric surcharge C$29.90 is a cross-type gap (unserviced vs 2-service), not an add-on; sites 80 not 101.
+- Sepaq entries in p3-1012 (12500, 12514, 12504, 12483, 12482, 12480, 12481): season dates not written (only booking windows/desk hours found); Mont-Tremblant guides unreadable (403, Wayback cut at 1 MiB).

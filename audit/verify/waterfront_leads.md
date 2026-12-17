@@ -2205,3 +2205,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12560 Camping Nature Parc (QC, p3-1010): dropped (no presence); estuary 170-200 m north across Route 132 and houses - moot.
 - 12524 Brownsburg-Chatham municipal (QC, p3-1011, riverview): town sells 'Bord de l'eau (riviere)' day rates (C$68-72); shore rows D1-D27, G1-G13, K3-K17, N16-N24, O odd 015-031, Q1-Q8 on the Ottawa River - riverfront once the Kampwise engine (opens 2027-01-13) shows which shore rows are nightly.
 - 12605 Camping du Lac Mineur (QC, p3-1011, not waterfront): weak lead - an ~2 ha lower basin with sites 1-11 and 19-25 on it; nightly status unread (Anemone engine).
+- 12555 James Bay Highway - Waswanipi River (QC, p3-1012, not waterfront): loop 30-40 m behind a tree band from the river - riverview with a confirmed view.
+- 12582 Longueuil Halte VR (QC, p3-1012, riverview): operator sells a 'waterfront' class (sections 08-32) but a 25-35 m tree belt stands between it and the St. Lawrence - riverfront only if the belt is judged no barrier.
+- 12480 La Verendrye Lac de la Vieille (QC, p3-1012, lakeview): site 47 (RV to 40 ft) has the lake 10-20 m past pines - a single lakefront site, a lead only.
