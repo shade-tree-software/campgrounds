@@ -3527,3 +3527,8 @@ me drop and report); each needs the research named before a verdict.
 - 15032 Camping La Seigneurie (QC, p3-1016): new owners since 2025 ('Centre de plein air & Camping La Seigneurie'); also a 100-night C$25 workers' rate; 62% nightly.
 - 15027 Camping Lac Joly (QC, p3-1016): ~14.6% nightly (30 of 206) - closest call of the batch; location of newer sites 830-837 unknown.
 - 15356 Camping Lac Morin (QC, p3-1016): open year-round with winter camping; winter water/sewer unstated.
+- 15133 Camping Lac et Foret (QC, p3-1017): RevervPro engine says 'Minimum 5 nuits' for every RV type on four 2027 dates (May 25, Jun 8, Jul 13, Sep 14) while the policy page says 2 nights on weekends, 3 on holidays - a standing 5-night minimum would be a drop; likely a pre-season engine setting. Re-check after booking opens, or call.
+- 15134 Camping Lac-des-Plaines (QC, p3-1017): 'TERRAIN AVEC EQUIPEMENT A VENDRE SUR LE CAMPING' = seasonal trailers resold in place (as Domaine du Reve), not lot sales; 30 A C$69 at the line, cheapest C$65 unserviced; 2027 rates not posted.
+- 12475 Mistagance (QC, p3-1017): site lengths unread (only on reservation.pc.gc.ca); 26 electric sites in loop A.
+- 12540 Camping Municipal l'Oasis (QC, p3-1017): nightly share unpublished (~37% if the plan's drawn units are seasonals); old note's 'on Lac Clair' and boat ramp dropped.
+- 15146 Camping Larochelle (QC, p3-1017): RevervPro module 'temporairement indisponible' (502) - engine rates and minimums unread; Bonjour Quebec 2027 maximum C$72 vs posted C$40-60 (March 2025).

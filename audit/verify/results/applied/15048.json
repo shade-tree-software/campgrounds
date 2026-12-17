@@ -1,0 +1,94 @@
+{
+ "id": 15048,
+ "checked": "2026-12-17",
+ "sources": [
+  "https://campinglacdurepos.ca/fr (new React site, headless render 2026-12-17): 'SAISON Mai → Octobre', 'TÉLÉPHONE 450 467-3671'; booking buttons lead to campin.ca (camping-lac-du-repos, search_options C/L)",
+  "https://campinglacdurepos.ca/fr/pricing (headless): still headed 'Tarifs 2024' - 'Voyageur 3 services 30 A' low season 50 $ / high 60 $, '3 services 50 A' 52,50 $ / 65 $; 'Tarif pour 2 adultes et enfants mineurs d'une même famille. Les taxes ne sont pas incluses'; 'Personnes ou véhicules supplémentaires en sus'",
+  "https://campinglacdurepos.ca/fr/policies (headless): 'Séjour minimum de 2 nuits requis. 3 nuits lors des longues fins de semaine : Fête nationale ..., Fête du Canada, Fête du Travail'; 'Nous conservons toujours quelques sites pour les réservations téléphoniques'; 'Exception vélo-camping : possibilité d'obtenir un site pour une seule nuit'; 'Sites au mois (1 mois ou plus)'",
+  "https://campinglacdurepos.ca/assets/plan-DGEAV72o.png (operator plan, legend): orange 'Voyageur 3 serv. 30 amp. / 50 amp.' = 311-320, 321-324, 301-309, 263, 265-289 (less chalets 266/268), 38 -> ~47 nightly; green/purple 'Saisonnier' = the rest of ~320 lots; pool, restaurant, 2 'Bloc sanitaire (toilettes, douches, laveuses et sécheuses)'",
+  "campin.ca search (camping_id 95, Motorisé 23 ft, plain curl 2026-12-17): 'Ouvert du 2027-05-01 au 2027-10-31' (2026: 04-17 to 10-31); '32 emplacements trouvés' for 2027-05-18/20 at 55,00 $ / nuit (3S/30A, 26-40 ft); 2027-07-13/15: 68,00 $ (3S/30A), 70,00 $ (302-304, 45 ft 3S/50A); 'frais de service de 4.20 $'; 5715 rang de la Rivière Nord, Saint-Jean-Baptiste; CITQ 199544",
+  "Google Maps panel (headless 2026-12-17): 'Camping Lac du Repos' 4.0, Campground, +1 450-467-3671, 5715 Rang de la Rivière N (count hidden; 353 at the October add)",
+  "Esri World_Imagery export 300 m half-width at the pin: pin on the office by the road; trailer loops to the south; a ~10 m treed creek along the south edge"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 55,
+    "nightly_high": 70,
+    "currency": "CAD",
+    "reservation_fee": 4.2,
+    "tax": {
+     "included": false
+    },
+    "checked": "2027",
+    "note": "2027 on campin.ca, before tax, 2 adults and their minor children: full hookups 30 A C$55 in May, C$68 in July; 50 A C$70 in July. C$4.20 service fee per booking; extra people and vehicles cost more."
+   },
+   "source": "campin.ca search (camping_id 95) 2027-05-18 and 2027-07-13 + https://campinglacdurepos.ca/fr/pricing",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 50,
+    "water": true,
+    "sewer": true
+   },
+   "source": "campin.ca site labels (3S/30A, 3S/50A) + operator plan legend",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "max_rig_ft": 45
+   },
+   "source": "campin.ca site labels (302-304: 45pi/3S/50A)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "showers": true,
+    "flush_toilets": true,
+    "laundry": true
+   },
+   "source": "https://campinglacdurepos.ca/assets/plan-DGEAV72o.png legend ('Bloc sanitaire (toilettes, douches, laveuses et sécheuses)')",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-01",
+    "closes": "10-31"
+   },
+   "source": "campin.ca listing ('Ouvert du 2027-05-01 au 2027-10-31'; 2026 opened 04-17) + operator home 'Mai → Octobre'",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://campin.ca/fr/search/campings/camping-lac-du-repos?search_options=C",
+    "min_stay": [
+     {
+      "nights": 2,
+      "applies": "always"
+     },
+     {
+      "nights": 3,
+      "applies": "holiday"
+     }
+    ],
+    "note": "A few sites are kept for phone bookings; bicycle campers can get a single unreserved night."
+   },
+   "source": "https://campinglacdurepos.ca/fr/policies + campin.ca",
+   "method": "manual"
+  }
+ },
+ "note": "Family campground on Rang de la Rivière Nord at Saint-Jean-Baptiste, between Rougemont and Mont-Saint-Hilaire, with a pool, splash pad and restaurant. Mostly seasonal: about 47 of its roughly 320 sites are sold by the night. --Claude",
+ "summary": "New React operator site + plan + policies, campin.ca engine (2027 quotes), Google. Fees 50-65 (2024 page) -> 55-70 (2027 engine, before tax) + C$4.20 fee; hookups 50 A full; max rig 45; season 05-01/10-31 (2027); booking campin.ca with the 2/3-night minimums kept. Mostly-seasonal line added (~47 nightly of ~320). Not waterfront kept.",
+ "flags": [
+  "LONG-STAY: operator plan legend colours only ~47 lots 'Voyageur' (311-324, 301-309, 263, 265-289 less two chalets, 38) of ~320; the rest 'Saisonnier'. ~15% nightly -> 10-50% band, kept with the 'Mostly seasonal' line. campin.ca offered 32 sites to a 23-ft motorhome for 2027-05-18/20. No lot-sale or seasonal-only wording; monthly sites also sold. Google 4.0 (count hidden; 353 in October) - not under 4.0.",
+  "PRICE: cheapest motorhome night 2027 C$55 (May), July C$68 (30 A) / C$70 (50 A), before tax + C$4.20 service fee - passes C$69 on the 30 A sites in every season.",
+  "STANDING MINIMUM: 2 nights on every reservation (3 on three long weekends) kept as before (AWH rule 2026-10-10); single nights only for bicycle campers.",
+  "WEBSITE: operator rates page still shows 'Tarifs 2024'; the engine's 2027 prices were written. Website https://campinglacdurepos.ca/ OK (same operator, new site). Booking engine is campin.ca, not stored before.",
+  "PHONE: 450-467-3671 confirmed.",
+  "WATERFRONT: not waterfront kept - no lake on the property; a ~10 m treed creek runs along the south edge behind seasonal rows."
+ ]
+}

@@ -2213,3 +2213,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 15041 Camping Guilmette (QC, p3-1015, not waterfront): Beaumont, downstream of Quebec City; nightly sites 004-010 are 220-245 m over the park's own ground to the operator's 'Acces au fleuve' stairs, but the stair drops ~35 m down a cliff - coastal inland only if that counts as an easy walk (no view from nightly sites).
 - 15025 Camping Gaulois (QC, p3-1015, not waterfront): sites 420-442 back onto a cedar line on the Chaudiere bluff, 20-30 m from the water seen only between trunks - riverview with a clearer view.
 - 15047 Camping Coop Familiale du Prevert (QC, p3-1015, not waterfront): nightly sites 600-603 are 20-40 m from the lake with the park's own shore road between - lakeview lead.
+- 12543 Camping Manic 2 (QC, p3-1017, lakefront): check whether Lac du Phoque follows the Manic-2 headpond's level (drawdown -> lakeview).
