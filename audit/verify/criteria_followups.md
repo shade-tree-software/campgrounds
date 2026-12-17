@@ -3522,3 +3522,8 @@ me drop and report); each needs the research named before a verdict.
 - 15041 Camping Guilmette (QC, p3-1015): ~13% nightly (19 motorhome units of 220) - near the line; 2-night minimum always.
 - 15033 Camping Gemeaux (QC, p3-1015): operator site stale (c 2012, plan 'SAISON 2013'); 40% nightly on dated sources; stale C$26 low cleared, high C$40 (Bonjour Quebec 2027 maximum).
 - 15155 Domaine Ensoleille 2000 (QC, p3-1015): no rate posted (Reservit engine HTTP 500, live Bonjour Quebec 404; 2026 maximum C$54.95 from Wayback); motorhomes only on the C/D rows (~60 sites).
+- 15164 Camping La Gervaisie (QC, p3-1016): cheapest motorhome night C$65.25 - close to the gate.
+- 15147 Camping La Pinede (QC, p3-1016): C$60 weeknight passes; weekend and 3-service nights C$70-75; booking is a request form (set to phone).
+- 15032 Camping La Seigneurie (QC, p3-1016): new owners since 2025 ('Centre de plein air & Camping La Seigneurie'); also a 100-night C$25 workers' rate; 62% nightly.
+- 15027 Camping Lac Joly (QC, p3-1016): ~14.6% nightly (30 of 206) - closest call of the batch; location of newer sites 830-837 unknown.
+- 15356 Camping Lac Morin (QC, p3-1016): open year-round with winter camping; winter water/sewer unstated.
