@@ -1,0 +1,99 @@
+{
+ "id": 15038,
+ "checked": "2026-12-17",
+ "sources": [
+  "https://www.campingauvieuxfoyer.com/planettrarifs ('TARIFS 2027'; '*frais de réservation de 5$ applicable à chaque réservation'; 'VOYAGEUR Tarif par jour 3 services 70.00$ + tx'; 'VOYAGEUR Tarif pour 7 jours 3 services 440.00$ + tx'; 'Un dépôt de 50% non-remboursable est exigé lors de la réservation'; read 2026-12-17)",
+  "https://www.campingauvieuxfoyer.com/informations ('Section saisonniers : Terrains disponibles pour saison 2026 (à partir de 2365 .00$+tx)'; 'Saison 2026 débutant le 2 mai et se terminant le 25 octobre 2026'; 'Section campeur voyageur : Terrain avec 3 services 65$+tx saison 2026'; 'Emplacement à entrée direct (pull thru)'; 'Bloc sanitaire et buanderie'; 'Piscine chauffée'; propane, O'VF Resto)",
+  "https://www.campingauvieuxfoyer.com/ (home banner 'Terrain saisonnier disponible appelez-nous'; 'Plusieurs sites ... pour saisonniers ou voyageurs'; EV charging station)",
+  "https://www.campingauvieuxfoyer.com/_files/ugd/ab0342_6526661278024474bb759e8f90f17032.pdf (site plan, modified 2026-03-03; legend 'Terrains Saisonniers' pale / 'Terrains Visiteurs' yellow: 15 visitor sites - 56, 57, 106, 106A, 107, 107A, 109, 110, 214, 229, P02, P03, P04, T01, T02 - of ~150 numbered sites)",
+  "https://reservationquebec.net/reservation-en-ligne/camping-au-vieux-foyer/terrain-3-services-30-amperes/ (RéservPro: 'PULL THRU (entrée/sortie directe) pour roulotte et motorisé'; 'électricité avec une prise 30 ampères, à de l'eau et à un branchement au système d'égout'; 'Nombre d'adultes inclus 2', 'Nombre d'enfants inclus 4', 'Prix / adulte supp. 10 $', 'Prix / enfant supp. 6 $')",
+  "RéservPro portal search (headless, default UA, 2026-12-17) for 2027-06-15 and 2027-09-14, 1 night: 'Terrain 3 services 30 ampères' Prix 70, Frais 5, NbrDispo 4, 'Disponible · 2 nuits minimum'; 'Terrain Double 2 x 3 services' Prix 140, NbrDispo 2",
+  "Google Maps panel (headless, 2026-12-17): 'Camping Au Vieux Foyer' 4.5, +1 450-772-5177, 105 Chem. de Saint-Dominique (count hidden)",
+  "python3 audit/price_research/gateways.py 45.5395,-72.8511 -> none within 40 km (Montreal 56 km)",
+  "Esri World_Imagery export at 45.5395,-72.8511 (250 m): pin at the entrance on Chemin Saint-Dominique; loops spread ~250 m south (centroid ~140 m)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 70,
+    "nightly_high": 70,
+    "currency": "CAD",
+    "tax": {
+     "included": false
+    },
+    "reservation_fee": 5,
+    "extra_person": {
+     "included": 2,
+     "included_children": 4,
+     "amount": 10,
+     "per": "night",
+     "child": 6
+    },
+    "checked": "2027",
+    "note": "2027, plus tax: 3-service traveller site C$70 a night (C$65 in 2026), C$440 for 7 nights. Rate covers 2 adults and 4 children; a 50% deposit is non-refundable."
+   },
+   "source": "https://www.campingauvieuxfoyer.com/planettrarifs ('TARIFS 2027 ... 3 services 70.00$ + tx') + RéservPro quote 2027-06-15 / 2027-09-14 (Prix 70, Frais 5)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {
+    "electric": 30,
+    "water": true,
+    "sewer": true
+   },
+   "source": "https://reservationquebec.net/reservation-en-ligne/camping-au-vieux-foyer/terrain-3-services-30-amperes/ ('prise 30 ampères, à de l'eau et à un branchement au système d'égout')",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {
+    "pull_through": true
+   },
+   "source": "https://reservationquebec.net/reservation-en-ligne/camping-au-vieux-foyer/terrain-3-services-30-amperes/ ('PULL THRU (entrée/sortie directe) pour roulotte et motorisé')",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {
+    "laundry": true,
+    "showers": true,
+    "flush_toilets": true
+   },
+   "source": "https://www.campingauvieuxfoyer.com/informations ('Bloc sanitaire et buanderie'; 'Situé près des services (toilettes, douche)')",
+   "method": "manual"
+  },
+  "season": {
+   "values": {
+    "year_round": false,
+    "opens": "05-02",
+    "closes": "10-25",
+    "note": "2026 dates; 2027 not yet posted."
+   },
+   "source": "https://www.campingauvieuxfoyer.com/informations ('Saison 2026 débutant le 2 mai et se terminant le 25 octobre 2026')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://reservationquebec.net/reservation-en-ligne/camping/camping-au-vieux-foyer.html",
+    "min_stay": [
+     {
+      "nights": 2,
+      "applies": "always"
+     }
+    ],
+    "note": "Online through RéservPro, where single traveller sites need 2 nights (a double site does not), or by phone."
+   },
+   "source": "RéservPro search 2027-06-15 and 2027-09-14 ('Disponible · 2 nuits minimum' on 'Terrain 3 services 30 ampères')",
+   "method": "manual"
+  }
+ },
+ "note": "Family campground at Saint-Pie with a heated pool, restaurant, community hall and a busy activity program; pull-through traveller sites. Mostly seasonal: only about 15 of its ~150 sites are sold by the night, and the nightly rate sits a dollar over the usual private price line. --Claude",
+ "summary": "Operator home, 2027 tarifs, informations, site plan (2026-03) and RéservPro (two headless quotes) read; Google; gateways; imagery. Fees 65 -> 70 (2027 pre-tax) + extra-person + reservation fee, hookups 30 A full, pull-through, facilities, season May 2-Oct 25 (2026), booking RéservPro with 2-night online minimum written. BORDERLINE on two gates: C$70 (over C$69 by C$1) and ~10% nightly on the operator plan.",
+ "flags": [
+  "BORDERLINE PRICE: the only RV night is the 3-service traveller site at C$70 + tax (2027 table and RéservPro quotes on 2027-06-15 and 2027-09-14; no low-season rate). Over the C$69 gate by C$1; 2026 was C$65. No gateway within 40 km (Montreal 56 km). By the River Place precedent (C$70.79) a borderline keep; the 7-night package is C$62.86/night.",
+  "BORDERLINE NIGHTLY SHARE ~10%: the operator plan (2026-03) marks 15 'Terrains Visiteurs' (56, 57, 106, 106A, 107, 107A, 109, 110, 214, 229, P02-P04, T01, T02) among ~150 sites; RéservPro sells only 4 single + 2 double 3-service sites online. The home page leads with 'Terrain saisonnier disponible appelez-nous'. Right at the strict 1-in-10 line (Un Air d'Été 10.4% was kept). Together with the price this is a reviewer call; written as a keep with the caveat in the note.",
+  "MIN STAY: every online single traveller site needs 2 nights (RéservPro 'Disponible · 2 nuits minimum' on both test dates); under the 3-night standing line.",
+  "GOOGLE: 4.5 (count hidden; stored evidence 128).",
+  "Phone 450-772-5177 and website http://www.campingauvieuxfoyer.com/ (now https) confirmed. Not waterfront kept; pin at the entrance ~140 m from the loop centroid - fine."
+ ]
+}

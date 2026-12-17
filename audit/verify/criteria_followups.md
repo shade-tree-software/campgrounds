@@ -3513,3 +3513,7 @@ me drop and report); each needs the research named before a verdict.
 - 15023 Camping Ange-Gardien (QC, p3-1013): seasonal sites are 'reserves aux saisonniers et travailleurs' - a section inside a park that still sells ~35 nightly RV units, so kept with the mostly-seasonal line; year_round true (Cloudbeds sells winter 30 A sites up to 30 ft).
 - 12542 Godbout municipal (QC, p3-1013): the town charges C$10 for showers; Bonjour Quebec says free.
 - 12530 Centre de plein air de Beauport (QC, p3-1013): low rate written at the 2-service C$51.31 (unserviced fit not posted); 3.5% lodging tax on top.
+- 15038 Camping Au Vieux Foyer (QC, p3-1014): kept, double borderline - C$70 before tax (2027; Montreal 56 km, no gateway), a dollar over the gate (River Place precedent), and the plan's 15 'Terrains Visiteurs' of ~150 sites is ~10% nightly, right on the line; 2-night online minimum. A firm site count over 150 would make it a drop.
+- 15043 Camping Aventure Sentinelle (QC, p3-1014): rates up since October (C$67.95-79.95); cheapest 23-ft night C$67.95 low season - passes by C$1.
+- 15014 Baie-des-Sables (QC, p3-1014): may be owned by the Ville de Lac-Megantic (town-domain contact) - ownership local possible; stored private kept.
+- 12520 Baie Penicouane (QC, p3-1014): run by the Cree Corporation Nibiischii for Sepaq (provincial kept); road length/surface unposted (last km gravel 6-8 m wide); Bonjour Quebec 24 sites vs stored 27.

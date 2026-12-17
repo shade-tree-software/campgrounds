@@ -2208,3 +2208,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12555 James Bay Highway - Waswanipi River (QC, p3-1012, not waterfront): loop 30-40 m behind a tree band from the river - riverview with a confirmed view.
 - 12582 Longueuil Halte VR (QC, p3-1012, riverview): operator sells a 'waterfront' class (sections 08-32) but a 25-35 m tree belt stands between it and the St. Lawrence - riverfront only if the belt is judged no barrier.
 - 12480 La Verendrye Lac de la Vieille (QC, p3-1012, lakeview): site 47 (RV to 40 ft) has the lake 10-20 m past pines - a single lakefront site, a lead only.
+- 12539 Camp d'Accueil Lac Ha! Ha! (QC, p3-1014, lakeview): 2020 plan has shore sites 4-28 (even to 14, then 16-28) and 30-34; lakefront once nightly shore sites are named (phone 418-676-2282 ext. 3401).
+- 12520 Baie Penicouane (QC, p3-1014, not waterfront): campground under cloud on every image - unchecked.
