@@ -1,0 +1,66 @@
+{
+ "id": 15046,
+ "checked": "2026-12-17",
+ "sources": [
+  "https://www.campingbelage.com/prix (React site; plain curl returns an empty shell, read in headless Chromium 2026-12-17: 'Nigth RV: 50.00 to 77.00$'; 'Seasonal Price (From april 15 to october 31) Season : 3450.00 to 4100.00$'; © 2026)",
+  "https://www.campingbelage.com/ (headless: 'Welcome to the closest campground to Montreal'; 'Campground in an urban setting. 10 minutes from the Mercier Bridge, 2 minutes from Highway 30'; 'Public transport to Montreal passing in front of the campground'; 'For people who seek tranquility and proximity to all services'; no age rule anywhere on the site)",
+  "https://www.campingbelage.com/information (headless: 'Electricity choice of 15,20,30 and 50 amps'; 'Unlimited 5G Wifi available on each site $'; 'Open 6.5 months a year'; 'Sites for RV'; 'Douches gratuites'; 'Buanderie $'; 'Station de vidange $'; 'Monthly room rental *'; billiards, playground, library)",
+  "https://www.campingbelage.com/plan (headless; plan PNG /static/media/plancapturefromsvg.pngBON.5ceb165e.png: ~50 numbered sites 2-44 + A-F letters, pool, playground; no seasonal/nightly legend) and /contact ('475 Boul Saint-Jean-Baptiste Mercier', (450) 691-0306)",
+  "https://www.bonjourquebec.com/fr-ca/repertoire/hebergement/camping-domaine-du-bel-age/029w (reg. 200841; '20 avr. - 31 oct. 2027'; 'Prix maximum par nuitée pour emplacement de camping 74 $'; 'Site à camper : 49 unités'; 'Électricité - 30 ampères', '50 ampères'; Buanderie, Douches gratuites, Station de vidange, Toilettes)",
+  "https://www.campendium.com/camping-le-domaine-du-bel-age (aggregator, corroboration only: camper reviews of single-night stays - 'stop for a night with full hookup', 'Most of the sites are occupied by seasonal campers', 'a playground for the kids', 'Called ahead same day and reserved a site'; last nightly rate reported $55)",
+  "Google Maps panel (headless, 2026-12-17): Camping Le Domaine du Bel-Âge 4.3 (count hidden; 100 at the October add), +1 450-691-0306",
+  "audit/price_research/gateways.py 45.3276,-73.7353 -> Montreal (metro, 23 km)",
+  "Esri World_Imagery export (300 m frame, 2026-12-17): pin on the office at Boulevard Saint-Jean-Baptiste; ~50 pads west of it, nearly every one holding a trailer with a deck or shed"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 50,
+    "nightly_high": 77,
+    "currency": "CAD",
+    "checked": "2026",
+    "note": "C$50-77 a night for an RV site (tax not stated); the official 2027 maximum is C$74. Wifi, laundry and the dump station cost extra."
+   },
+   "source": "https://www.campingbelage.com/prix (headless, 2026-12-17) + Bonjour Québec 029w",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50},
+   "source": "https://www.campingbelage.com/information ('Electricity choice of 15,20,30 and 50 amps')",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 49},
+   "source": "https://www.bonjourquebec.com/fr-ca/repertoire/hebergement/camping-domaine-du-bel-age/029w ('Site à camper : 49 unités')",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "dump": true, "laundry": true, "wifi": true},
+   "source": "https://www.campingbelage.com/information + Bonjour Québec 029w",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "04-20", "closes": "10-31"},
+   "source": "https://www.bonjourquebec.com/fr-ca/repertoire/hebergement/camping-domaine-du-bel-age/029w ('20 avr. - 31 oct. 2027'; the operator's seasonal contract runs April 15 - October 31)",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "phone",
+    "note": "No online booking; reserve by phone, and arrive before the office closes."
+   },
+   "source": "https://www.campingbelage.com/contact (phone and contact form only) + camper reports on Campendium ('Called ahead same day and reserved a site')",
+   "method": "manual"
+  }
+ },
+ "note": "Small in-town campground on Boulevard Saint-Jean-Baptiste at Mercier, about 10 minutes from the Mercier Bridge, with a pool and playground; public transit to Montreal stops in front. Mostly seasonal: most of its 49 sites hold seasonal trailers and only a few are sold by the night, so call ahead. --Claude",
+ "summary": "Operator React site (headless: prices, services, plan, contact), Bonjour Québec 029w, Campendium reviews (corroboration), Google, gateways and imagery read. Fees 50-77 confirmed (2026); hookups 50 A; count 49; facilities; season Apr 20-Oct 31 2027; booking phone. No age rule found; sells nights to the public; no lot sales. Nightly share unmeasured (mostly seasonal).",
+ "flags": [
+  "AGE RULE (asked): none. The operator's pages carry no age wording ('For people who seek tranquility'), and campers report 'a family atmosphere' and 'a playground for the kids'. 'Bel-Âge' is only the name. No AGE-RESTRICTED line.",
+  "SELLS NIGHTS: yes - operator posts 'Nigth RV: 50.00 to 77.00$' beside 'Seasonal Price ... 3450.00 to 4100.00$' (April 15 - October 31); Bonjour Québec lists a C$74 nightly maximum; dated camper reports of single-night stays (site 33 FHU). No lot sales or leases found on any page read; 'Monthly room rental *' appears in the services list (unexplained).",
+  "NIGHTLY SHARE unmeasured - reviewer call (borderline long-stay, keep with caveat): the plan has no seasonal legend and there is no booking engine; imagery shows nearly every one of ~50 pads holding a trailer with a deck/shed, and a camper writes 'Most of the sites are occupied by seasonal campers'. Kept with a 'Mostly seasonal ... call ahead' note line; Google 4.3 (count hidden; 100 in October).",
+  "PRICE: C$50 cheapest RV night (2026, tax not stated); also Montreal gateway at 23 km. Passes.",
+  "PIN fine (office at the road, ~60-100 m from the pads). Not waterfront kept. Phone 450-691-0306 and website confirmed (site is a JavaScript app - plain curl sees an empty shell)."
+ ]
+}

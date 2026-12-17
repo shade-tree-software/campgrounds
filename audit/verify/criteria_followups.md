@@ -3517,3 +3517,8 @@ me drop and report); each needs the research named before a verdict.
 - 15043 Camping Aventure Sentinelle (QC, p3-1014): rates up since October (C$67.95-79.95); cheapest 23-ft night C$67.95 low season - passes by C$1.
 - 15014 Baie-des-Sables (QC, p3-1014): may be owned by the Ville de Lac-Megantic (town-domain contact) - ownership local possible; stored private kept.
 - 12520 Baie Penicouane (QC, p3-1014): run by the Cree Corporation Nibiischii for Sepaq (provincial kept); road length/surface unposted (last km gravel 6-8 m wide); Bonjour Quebec 24 sites vs stored 27.
+- 15046 Camping Domaine du Bel-Age (QC, p3-1015): no age rule (despite the name); sells RV nights C$50-77 (Montreal gateway 23 km), but nightly share unmeasured and imagery shows nearly every pad holding a trailer with a deck or shed; 'Monthly room rental' line unexplained. Kept with a 'Mostly seasonal ... call ahead' caveat - a call (how many sites for nightly visitors?) would settle it.
+- 15015 Camping Champs Boises (QC, p3-1015): single nights and Saturday arrivals by phone only (soft); unconfirmed directory snippet of a 50-site retiree section with 'possibility of purchase' - lot-sale lead, nothing on the operator's pages. ~14% nightly.
+- 15041 Camping Guilmette (QC, p3-1015): ~13% nightly (19 motorhome units of 220) - near the line; 2-night minimum always.
+- 15033 Camping Gemeaux (QC, p3-1015): operator site stale (c 2012, plan 'SAISON 2013'); 40% nightly on dated sources; stale C$26 low cleared, high C$40 (Bonjour Quebec 2027 maximum).
+- 15155 Domaine Ensoleille 2000 (QC, p3-1015): no rate posted (Reservit engine HTTP 500, live Bonjour Quebec 404; 2026 maximum C$54.95 from Wayback); motorhomes only on the C/D rows (~60 sites).

@@ -1,0 +1,71 @@
+{
+ "id": 15015,
+ "checked": "2026-12-17",
+ "sources": [
+  "http://www.campingchampsboises.net/tarifs.html (plain curl 403 Apache; read in headless Chromium, default UA, 2026-12-17: 'Tarifs pour 2 adultes et 4 enfants'; Nuit / Semaine / Mois: 'Sans services 50.00$ 350.00$', '(2) services 55.00$ 385.00$ 1320.00$', '(3) services 60.00$ 420.00$ 1440.00$' '(Taxes en sus)'; '10% sur tout séjour de (3) nuits et plus ... entre: le 25 mai et le 19 juin ou après le 8 septembre 2026'; seasonal 2956,80$-3081,80$ 3 services 30/50 A 'Du 1er mai au 31 octobre' 4636,80$ 50 A; visitors per person 10.00$ day / 5.00$ night, child 14 and under 5.00$/3.00$, 4 and under free)",
+  "http://www.campingchampsboises.net/reservations.html (headless: 'La location d'un terrain de camping est pour une famille de 2 adultes et 4 enfants âgés de moins de 18 ans. Toute personne supplémentaire ... sera chargée selon les frais applicables'; 'des frais de 4$ s'appliqueront'; 'Les fins de semaine sont prévues du vendredi au dimanche pour un minimum de 2 nuits. Celles incluant un férié seront de (3) nuits minimums.'; 'Si vous souhaitez arriver le samedi ou effectuer une réservation d'une seule nuit, contactez-nous afin de vérifier si un site est disponible'; 'Pour un séjour d'un mois et plus...'; engine link reservationpleinair.ca/champs-boises)",
+  "http://www.campingchampsboises.net/plan.html (headless: services list incl. eau potable, buanderie, douche, toilette, dépannage, piscine chauffée, plage, lac artificiel, 'Emplacement avec 30 ampères'; 'Véhicules récréatifs de plus de 35 pieds acceptés'; 'Âge limite admise pour les roulottes de saisonniers : Moins de 10 ans'; seasonal rules (cabanon, plantation, sites '#300 et 400' near the lake); map image is a 250x300 thumbnail, unreadable)",
+  "http://www.campingchampsboises.net/ (headless: 'Quelques terrains sont disponibles pour la prochaine saison'; 'Location de terrain avec ou sans services - Semaine - Fin de semaine - À la journée')",
+  "https://reservationpleinair.ca/champs-boises/fr/choix-unite/CP/liste (headless; visitor's own api/champs-boises/unite/unites JSON, 2026-12-17): 45 units online - 36 three-service 30 A sites open to motorhomes (000-004, 009-015, 400A-400E, 401, 403, 405, E-T; gear 27-45 ft; A-T 'entrée et sortie' pull-through), 4 two-service 15 A sites 005-008 for tent/tent-trailer/truck camper to 24 ft, 424 (15 ft) and A-D (30 ft, no motorhome); closed 2026-09-29 to 2027-05-15; booking window config 400 days",
+  "https://www.bonjourquebec.com/fr-ca/repertoire/hebergement/camping-champs-boises/02ms (reg. 215913; '14 mai - 26 sept. 2027'; 'Prix maximum par nuitée pour emplacement de camping 60 $'; 'Site à camper : 314 unités'; 'Électricité - 30 ampères', 'Électricité - 50 ampères'; Buanderie, Dépanneur, Douches payantes, Toilettes, Plan d'eau, Plage (baignade), piscine extérieure chauffée; photo caption 'Terrains 000 à 004 (voyageurs)')",
+  "Google Maps panel (headless, 2026-12-17): Camping Champs Boises 4.3 (count hidden; 162 at the October add), +1 450-834-5688, 2840 Champs-Boisés, Sainte-Julienne",
+  "Esri World_Imagery export (2026-12-17): stored pin = entrance/gravel lot at the north end; ~300 dense rows of trailers run ~550 m south to a ~1 ha swimming pond"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 60,
+    "nightly_high": 60,
+    "currency": "CAD",
+    "checked": "2026",
+    "reservation_fee": 4,
+    "tax": {"included": false},
+    "note": "Plus tax: C$60 a night for a full-hookup site, the only class a motorhome can book online; unserviced sites are C$50 (phone only, equipment not stated) and the C$55 2-service sites take tents, tent trailers and truck campers up to 24 ft. A site covers 2 adults and 4 children under 18; anyone else pays the visitor rate. 10% off stays of 3+ nights before mid-June and after early September (2026 dates)."
+   },
+   "source": "http://www.campingchampsboises.net/tarifs.html + /reservations.html (headless, 2026-12-17) + reservationpleinair.ca unit list",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "https://www.bonjourquebec.com/fr-ca/repertoire/hebergement/camping-champs-boises/02ms ('Électricité - 50 ampères') + tarifs.html ('3 services 50 AMP') + engine ('eau, égouts, électricité 30 amp')",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 314, "pull_through": true},
+   "source": "https://www.bonjourquebec.com/fr-ca/repertoire/hebergement/camping-champs-boises/02ms ('Site à camper : 314 unités') + reservationpleinair.ca (E-T entrée et sortie)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "potable_water": true, "laundry": true, "camp_store": true},
+   "source": "http://www.campingchampsboises.net/plan.html + Bonjour Québec 02ms",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-14", "closes": "09-26"},
+   "source": "https://www.bonjourquebec.com/fr-ca/repertoire/hebergement/camping-champs-boises/02ms ('14 mai - 26 sept. 2027')",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://reservationpleinair.ca/champs-boises/fr/reservation",
+    "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+    "note": "Online through Réservation Plein Air or by phone; the whole stay is charged at booking. One-night stays and Saturday arrivals are by phone only, if a site is free."
+   },
+   "source": "http://www.campingchampsboises.net/reservations.html (headless, 2026-12-17)",
+   "method": "manual"
+  }
+ },
+ "note": "Family campground at Sainte-Julienne (Lanaudière) with a small swimming pond and beach, a heated pool and weekend activities. Mostly seasonal: about 45 of its 314 sites are sold by the night. --Claude",
+ "summary": "Operator pages (curl 403 -> headless), Réservation Plein Air unit list, Bonjour Québec 02ms, Google and imagery read. Fees 50-60 -> 60 (+tax; motorhome online only on 3-service), reservation fee 4 kept; hookups 50 A/water/sewer; count 314, pull-through; facilities; season May 14-Sep 26 2027; booking platform/url/min stays. Nightly ~14%. Pin 342 m off.",
+ "flags": [
+  "NIGHTLY SHARE ~14%: 45 units sold online of 314 (Bonjour Québec); 36 of them take a motorhome. Operator rules page is written for seasonal campers (sheds, plantings, trailer age < 10 years for seasonals); seasonal contracts run May 1 - Oct 31. Kept with the 'Mostly seasonal' line. Google 4.3 (count hidden; 162 in October).",
+  "SINGLE NIGHTS BY CALL (reviewer): 'Si vous souhaitez arriver le samedi ou effectuer une réservation d'une seule nuit, contactez-nous afin de vérifier si un site est disponible' - 2+ night stays book online freely, so read as a soft one-night restriction, not the 'call to see if we have room' drop pattern. Weekend 2-night / holiday 3-night minimums recorded.",
+  "LOT SALES LEAD (unconfirmed): a search-snippet of a directory (circulaire-en-ligne.ca, 403 to curl, unread) mentions a new 50-site 50 A section for retirees/snowbirds, 6 months, 'possibility of purchase'. The operator's own pages read show only a 6-month seasonal rate (C$4,636.80, May 1 - Oct 31, 50 A) and no lot-sale wording. Reviewer may want to check.",
+  "PRICE: cheapest motorhome-bookable night C$60 + tax (3-service, 2026 table; BQ 2027 max C$60). Passes C$69.",
+  "PIN MOVE 342 m: stored 45.9912,-73.7357 is the entrance gravel lot at the north end (Google's point). Campground centre ~45.98813,-73.73594 (Open-Meteo elevation 155 m; stored 151).",
+  "Not waterfront kept: the 'lac' is a ~1 ha artificial swimming pond (under 5 acres = pond, no pond-view) with a beach at the south end.",
+  "Website http://www.campingchampsboises.net/ answers plain curl with an Apache 403 but loads in a browser - keep it; add the engine https://reservationpleinair.ca/champs-boises/fr/reservation. Phone 450-834-5688 confirmed."
+ ]
+}

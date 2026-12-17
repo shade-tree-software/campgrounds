@@ -2210,3 +2210,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12480 La Verendrye Lac de la Vieille (QC, p3-1012, lakeview): site 47 (RV to 40 ft) has the lake 10-20 m past pines - a single lakefront site, a lead only.
 - 12539 Camp d'Accueil Lac Ha! Ha! (QC, p3-1014, lakeview): 2020 plan has shore sites 4-28 (even to 14, then 16-28) and 30-34; lakefront once nightly shore sites are named (phone 418-676-2282 ext. 3401).
 - 12520 Baie Penicouane (QC, p3-1014, not waterfront): campground under cloud on every image - unchecked.
+- 15041 Camping Guilmette (QC, p3-1015, not waterfront): Beaumont, downstream of Quebec City; nightly sites 004-010 are 220-245 m over the park's own ground to the operator's 'Acces au fleuve' stairs, but the stair drops ~35 m down a cliff - coastal inland only if that counts as an easy walk (no view from nightly sites).
+- 15025 Camping Gaulois (QC, p3-1015, not waterfront): sites 420-442 back onto a cedar line on the Chaudiere bluff, 20-30 m from the water seen only between trunks - riverview with a clearer view.
+- 15047 Camping Coop Familiale du Prevert (QC, p3-1015, not waterfront): nightly sites 600-603 are 20-40 m from the lake with the park's own shore road between - lakeview lead.
