@@ -3540,3 +3540,7 @@ me drop and report); each needs the research named before a verdict.
 - 12535 Camping Saint-Felicien (QC, p3-1019): municipal ownership only from directories - unconfirmed; the water is the Riviere aux Saumons (note corrected).
 - 15161 Camping Union Parc de la Chaudiere (QC, p3-1019): operator page says 2-service sites carry 15 A, the rate table '30 amp'.
 - 15026 Camping St-Louis (QC, p3-1019): nightly share unmeasured (Anemone search would not submit; map has no seasonal class).
+- 15159 Camping au Soleil St-Come (QC, p3-1020): borderline ATV - 'Partez directement de votre terrain en VTT ... Stationnez votre VTT sur votre emplacement'; kept with a caveat (AWH 2026-12-07). Nightly share unmeasurable now (no traveller legend; engine offers only chalets for 2027); October count ~12% - re-measure in spring. Google names it 'Camping Summum Inc'.
+- 15127 Camping au Soleil St-Paulin (QC, p3-1020): nightly share unmeasurable now (2027 not on sale); October ~28%. Pin moved off a field.
+- 15016 Camping Vauvert sur le Lac-Saint-Jean (QC, p3-1020): ownership lead - the operator's only e-mail is a Tourisme Dolbeau-Mistassini address and a 2024 ministry list (snippet) names 'Ville de Dolbeau-Mistassini et S.I.A.L' as registration holder - local possible.
+- 12476 Wapizagonke (QC, p3-1020): no electric sites (stored note's electric/water and C$42 top fee were wrong); park admission C$10/adult/day.
