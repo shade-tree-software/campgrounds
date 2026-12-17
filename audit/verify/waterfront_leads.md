@@ -2214,3 +2214,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 15025 Camping Gaulois (QC, p3-1015, not waterfront): sites 420-442 back onto a cedar line on the Chaudiere bluff, 20-30 m from the water seen only between trunks - riverview with a clearer view.
 - 15047 Camping Coop Familiale du Prevert (QC, p3-1015, not waterfront): nightly sites 600-603 are 20-40 m from the lake with the park's own shore road between - lakeview lead.
 - 12543 Camping Manic 2 (QC, p3-1017, lakefront): check whether Lac du Phoque follows the Manic-2 headpond's level (drawdown -> lakeview).
+- 15035 Camping Plage Bernard (QC, p3-1018, riverview): V10-V14 (and V1-V9) 20-30 m from the L'Assomption (40-60 m wide) over a sandy bank with a summer tree fringe - riverfront if the fringe is open.
+- 15011 Camping Orleans (QC, p3-1018, coastal shore): shore rows 1-26 15-30 m from the rock ledge across a shore track - bayfront if the track is judged no barrier.

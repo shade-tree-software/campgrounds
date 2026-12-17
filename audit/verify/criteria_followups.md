@@ -3532,3 +3532,7 @@ me drop and report); each needs the research named before a verdict.
 - 12475 Mistagance (QC, p3-1017): site lengths unread (only on reservation.pc.gc.ca); 26 electric sites in loop A.
 - 12540 Camping Municipal l'Oasis (QC, p3-1017): nightly share unpublished (~37% if the plan's drawn units are seasonals); old note's 'on Lac Clair' and boat ramp dropped.
 - 15146 Camping Larochelle (QC, p3-1017): RevervPro module 'temporairement indisponible' (502) - engine rates and minimums unread; Bonjour Quebec 2027 maximum C$72 vs posted C$40-60 (March 2025).
+- 15042 Camping Parc Bromont (QC, p3-1018): verifier raised lot sales (co-ownership from C$99,000-130,000; rental sites belong to co-owners) - kept on AWH's 2026-10-11 decision (note line: co-owned rental sites, 12-year RV age rule). Nightly share unmeasured (phone/form booking).
+- 15136 Camping Plage des Sables (QC, p3-1018): summer motorhome nights C$74 (over the gate, no gateway); passes on September C$55.50 (Anemone quote 2027-09-14) - the any-season rule.
+- 15012 Remous de la Chaudiere (QC, p3-1018): nightly share unmeasured ('Terrains saisonniers - complets'; engine behind a terms checkbox) - reads as mostly nightly (61 RV sites, seven nightly classes).
+- 15044 Parc de la Rive (QC, p3-1018): the stored per-person entry fee was for visitors only - fixed.
