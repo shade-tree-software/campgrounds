@@ -3509,3 +3509,7 @@ me drop and report); each needs the research named before a verdict.
 - 12571 / 12555 James Bay Highway rustic sites (QC, p3-1012): no operator named (SDBJ maintains the road; Wikipedia credits the regional government); stored local kept, provincial possible. Fees C$0 with 'a voluntary contribution is suggested'.
 - 12504 Pointe-Taillon Camp-de-Touage (QC, p3-1012): stored electric surcharge C$29.90 is a cross-type gap (unserviced vs 2-service), not an add-on; sites 80 not 101.
 - Sepaq entries in p3-1012 (12500, 12514, 12504, 12483, 12482, 12480, 12481): season dates not written (only booking windows/desk hours found); Mont-Tremblant guides unreadable (403, Wayback cut at 1 MiB).
+- 12533 Camping Jonquiere (QC, p3-1013): run by a non-profit on public land - kept local (Quebec rule). Google 3.4 (count hidden) would be a drop only if re-read as private. Nightly share unmeasured (seasonal and 'estival' products sold, no count).
+- 15023 Camping Ange-Gardien (QC, p3-1013): seasonal sites are 'reserves aux saisonniers et travailleurs' - a section inside a park that still sells ~35 nightly RV units, so kept with the mostly-seasonal line; year_round true (Cloudbeds sells winter 30 A sites up to 30 ft).
+- 12542 Godbout municipal (QC, p3-1013): the town charges C$10 for showers; Bonjour Quebec says free.
+- 12530 Centre de plein air de Beauport (QC, p3-1013): low rate written at the 2-service C$51.31 (unserviced fit not posted); 3.5% lodging tax on top.
