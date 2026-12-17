@@ -3548,3 +3548,8 @@ me drop and report); each needs the research named before a verdict.
 - 15129 Camping la Descente des Femmes (QC, p3-1021): operator site still says 'la saison 2024 est terminee'; kept on Google (open, ~180 reviews) and Bonjour Quebec's 2026 maximum. Re-check in spring.
 - 15163 Camping des Chutes Hunter (QC, p3-1021): new owners since 2024; ~16% nightly.
 - 15137 Camping du Parc (QC, p3-1021): 'Bord du lac' sites face a ~0.35 ha swimming pond; 5-weeknight minimum in the construction holiday (AWH kept 2026-10-10).
+- 12518 Gaspesie Lac-Cascapedia (QC, p3-1022): Sepaq lists 'Slopped road 10 % for 4 km' on the way in - near EKKO's grade limit (Spade Road 10% over 1.2 km); kept with the caveat (agency still takes RVs to 40 ft). Posted 2026 season Apr 24 - Nov 26 looks late (written as posted).
+- 12525 Mill Dam Park (QC, p3-1022): MRC de Pontiac calls it a 'Free RV Rest Stop' with 3 parking spaces (suggested C$20/night; town policy C$20/day) - borderline campground vs roadside stop, kept like Pointe-Scott; stored hookups.water true unsupported (only 'possibility of a campsite with electricity').
+- 12498 Mont-Tremblant Grand-Pin (QC, p3-1022): passes thinly - of 12 sites read only 1, 2, 15 (and 50, 2018) take an RV under 25 ft; 47 site pages unread.
+- 15142 Domaine de l'Ange-Gardien (QC, p3-1022): online booking off ('pas disponible pour le moment') - booking set to phone; nightly share unmeasured now (October: 27 free on a July night).
+- 15359 Domaine du Lac Libby (QC, p3-1022): 2-night minimum still in the engine (AWH restoration stands); trailers for sale on the premises (sales tie, not lot sales).
