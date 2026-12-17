@@ -10,7 +10,7 @@ Next id 15957.
 
 UNREAD, retry at the end of Quebec (queue.py skips ids already in a batch file): 12597 Camping au Plateau 5 Etoiles (Cloudflare to curl+headless, no Wayback; p3-1003).
 
-NEXT: p3-1010.
+NEXT: p3-1011.
 - p3-1002 (2026-12-16): 11 verified, no drops. Hatley lakefront and Plage Champlain lakeview -> not waterfront (shore rows seasonal); Paradis Marin bayfront -> coastal shore; Dam-en-Terre lakeview -> riverview (Grande Decharge); Baie-Eternite not waterfront (fjord flats 1.7 km, no view - no ruling needed); first fees for Hatley and Lac Saint-Michel; 3 phones, 4 websites (Cabano's old domain was spam).
 - p3-1003 (2026-12-16): 10 verified, no drops; 12597 Plateau 5 Etoiles UNREAD (Cloudflare, no Wayback) - left queued. Saint-Andre-Avellin riverfront -> riverview; Carleton-sur-Mer bayfront confirmed; Un Air d'Ete kept at ~10.4% nightly (borderline); Chenal-du-Moine C$69 exactly (passes); 2 phones, 3 websites.
 - p3-1004 (2026-12-16): 11 verified, no drops. Bas-Saint-Laurent passes at C$57 (stored C$71 was July); Mont-Orford Lac-Stukely hookups fixed (50 A full, 273 sites); Jacques-Cartier renamed for its three campgrounds; 3 pins moved (12499, 12612, 15363); 5 phones, 9 websites; 3 waterfront leads.
@@ -20,5 +20,8 @@ NEXT: p3-1010.
 - p3-1008 (2026-12-16): 11 verified, no drops. Oka coastal shore -> not waterfront (ordinary lake, 85 m back); Gaspesie Riviere riverview -> not waterfront; Bic not waterfront -> coastal shore (sites 3-17); Rocher Panet coastal shore confirmed; both KOAs pass (Montreal South by gateway); 2 pins, 4 phones, 3 websites; split leads 2-3 (Plaisance Fer-a-Cheval, Bic Rioux/Tombolo) and lead 4 (Gaspesie Espace VR / Mont-Jacques-Cartier).
 - p3-1009 (2026-12-16): 11 verified, no drops; 3 kept pending a Google-count ask (12621 3.8, 12557 3.9, 12633 3.5 if co-op = private). Capitaine Homard riverview -> coastal shore; Au Bord de la Riviere riverfront confirmed; Mont-Sainte-Anne private -> provincial (Sepaq); 2 pins (Domaine du Reve, Le Cran); 4 phones, 6 websites; lead 5 Camping Patterson. PAUSED here (AWH 2026-12-16: stop after this batch).
 
+## RESUMED 2026-12-17 (AWH: "continue with phase 7"); p3-1010 launched. The Saguenay and Google-count asks were resolved 2026-12-16 (drops 12621, 12557, 12633; Saguenay = river).
+
 ## PAUSED 2026-12-16 after p3-1009 (AWH: "stop the phase 7 work after the current batch")
 Done p3-1002..1009 (87 entries: 85 verified, 2 dropped (12586, 12585); 12597 unread). Do NOT resume until AWH says to. Resume at the NEXT line above with build_batch.sh. Open for AWH (asks.md): the Saguenay fjord question (12508 Le Bleuvet, 12559 l'Anse); three Google-count asks (12621, 12557, 12633). Open calls (criteria_followups.md): modular-home neighbours judged apart (12591, 12598, as ON's Wesley Acres). Leads in leads/qc_leads.txt (1 Sollis Nomade - not open; 2-3 splits Plaisance Fer-a-Cheval and Bic Rioux/Tombolo; 4 Gaspesie Espace VR / Mont-Jacques-Cartier; 5 Camping Patterson) are vetted after the queue; 12597 retried at the end.
+- p3-1010 (2026-12-17): 11 verified, 3 drops: 12560 Nature Parc (no website or Google listing), 12550 Plage La Liberte (~9% nightly on the operator plan), 12575 Trans-Canadien (~6% nightly, 7-night minimum, C$75). Au bord de la mer riverfront -> bayfront; Sainte-Agathe riverfront -> not waterfront (Riviere du Nord creekside width, shore rows seasonal); Rimouski/Motel de l'Anse and Tadoussac not waterfront -> coastal shore (sold view sites); Tete d'Indien bayfront confirmed; Google ask 12623 (3.7, count hidden); 3 phones, 1 website.

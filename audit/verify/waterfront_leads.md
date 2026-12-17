@@ -2201,3 +2201,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12562 Capitaine Homard (QC, p3-1009, coastal shore): shore-row nightly 2-15 are 10-15 m from the beach head; bayfront if the boulder line/stair is judged no barrier.
 - 12570 Camping du Cap Rouge (QC, p3-1009, not waterfront): operator sells a '2 services - bord de mer' rate and calls RV spaces 'vue sur mer'; RV sites 33-36 at the north tip (~48.6636,-64.2226) 15-30 m from the bank crest over open grass - coastal shore once the operator (or a photo) ties the rate to named sites.
 - 12633 Camping Baie de Perce (QC, p3-1009, not waterfront): loops 250-450 m above Baie de Perce with the village between; coastal shore only with a confirmed view from RV sites.
+- 12578 Camping Sainte-Agathe-des-Monts (QC, p3-1010, not waterfront): Riviere du Nord ~10-20 m wide; nightly 52 and 53 (plus unlegended 56) on the bank under trees - creekside with one more clear nightly site.
+- 12560 Camping Nature Parc (QC, p3-1010): dropped (no presence); estuary 170-200 m north across Route 132 and houses - moot.

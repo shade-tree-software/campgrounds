@@ -1,0 +1,61 @@
+{
+ "id": 12575,
+ "checked": "2026-12-17",
+ "sources": [
+  "https://www.campingtranscanadien.com/ (plain curl 2026-12-17 = HTTP 503 'Vérification de votre navigateur ... La protection anti-attaque' bot check; read in headless Chromium, default UA, under the lock): 'camping familial situé dans la ville de Rigaud ... situé en bordure de la rivière des Outaouais'; 'Nous avons aussi quelques terrains qui vous offrent 50 ampères'; 'ENR. 199684', '960, Chemin de la Baie Rigaud', '(514) 990-6647'; booking link https://www.reservationpleinair.ca/transcanadien/fr/reservation",
+  "https://www.campingtranscanadien.com/tarifs-2024/ (headless 2026-12-17; page title 'Tarifs 2026'): 'Tarifs vacanciers (Dépôt non remboursable) ... Journée 3 services dépannage en roche 55$ 330$ 1210$ / Journée 3 services régulier 75$ 450$ 1650$ / Camping sauvage (bord de l'eau) 35$/personne / Camping sauvage 55$ tarif familial'; 'Tarifs saisonniers (4 mois) 22 mai au 20 septembre 2026' (site lists 120-142, 240-271, 351-369, A, B, 1-7, H-sites, 34-85, 101-139, 9-35, 62-72, 74-99, 350-378 ...) C$2,750-5,445; 'Tarifs saisonniers (6 mois) 8 mai au 25 octobre 2026' sites 401-544, 546-554, 600-639 C$4,775-5,525; 'Roulotte maximum 10 ans' / '15 ans'; no tax statement",
+  "https://www.campingtranscanadien.com/wp-content/uploads/2023/05/Plan-campingTC_2022-05-18-big.png (site plan 2022): river rows 74-99 and the 'Wilderness campground' by the Rivière des Outaouais; visitor sites 66, 200-218 and 350-378 inland; ~300+ numbered sites",
+  "reservationpleinair.ca/transcanadien list view (headless, default UA, 2026-12-17; the visitor's own api/transcanadien/unite/search responses for 2027-06-15 and 2027-09-14, 2 adults): 19 units online, all 'Terrain Visiteur (3 Services)' (66, 206-216, 218, 358-368), equipment incl. 'motorisé', dimensions 0-35/38/40 ft, 30 A or 30/50 A; every unit 'Le séjour doit être un minimum de 7 jours' on both dates; PrixBase 75.00; unavailable 2026-10-17 -> 2027-05-20 and from 2027-10-17; page footer 'Même si aucun terrain n'apparaît disponible, téléphonez-nous !'",
+  "audit/price_research/gateways.py 45.5115,-74.3515 -> 'none within 40 km; nearest: Montreal 61 km'",
+  "Google Maps panel (headless 2026-12-17): 'Camping Trans-Canadien' 4.2, 960 Chem. de la Baie, Rigaud, +1 514-990-6647; count hidden"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 55,
+    "nightly_high": 75,
+    "currency": "CAD",
+    "checked": "2026",
+    "note": "2026 visitor rates (tax treatment not stated): 3-service 'dépannage en roche' (overflow on gravel) C$55, regular 3-service C$75 (the online engine sells only the C$75 sites, 2027); week C$330/450, month C$1,210/1,650. Non-refundable deposit."
+   },
+   "source": "https://www.campingtranscanadien.com/tarifs-2024/ ('Tarifs 2026') + reservationpleinair.ca/transcanadien (PrixBase 75.00, 2027)",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://www.reservationpleinair.ca/transcanadien/fr/reservation",
+    "min_stay": [{"nights": 7, "applies": "always"}],
+    "note": "The online engine requires 7 nights on every visitor site (2027); the rate table also lists a day rate, so a shorter stay may be possible by phone."
+   },
+   "source": "reservationpleinair.ca/transcanadien ('Le séjour doit être un minimum de 7 jours', 2027-06-15 and 2027-09-14)",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "reservationpleinair.ca/transcanadien unit descriptions ('eau, égouts, électricité 30 amp, électricité 50 amp')",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"max_rig_ft": 40},
+   "source": "reservationpleinair.ca/transcanadien unit descriptions ('Dimensions d'équipement: 0-40 pi' the longest; others 0-35 / 0-38)",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-20", "closes": "10-17", "note": "Visitor sites book from May 20 to October 17 (2027 engine); seasonal campers stay May 8 - October 25 (2026)."},
+   "source": "reservationpleinair.ca/transcanadien unit closures ('2026-10-17' to '2027-05-20', from '2027-10-17') + tarifs page ('8 mai au 25 octobre 2026')",
+   "method": "manual"
+  }
+ },
+ "note": "Mostly seasonal family park at Rigaud on the Ottawa River (Lac des Deux-Montagnes); the river rows are seasonal and the visitor sites sit inland. A rental shop on site offers boats, kayaks and ATVs. --Claude",
+ "summary": "Bot-checked operator site read headless (2026 rates C$55 overflow / C$75 regular, seasonal lists), 2022 plan, reservationpleinair engine (19 visitor units online, all 7-night minimum, C$75), gateways.py (none; Montreal 61 km), Google 4.2. DROP CANDIDATE on three counts: under 1 in 10 nightly (~19-20 of ~300), C$75 over the gate unless the C$55 rock-overflow site counts, online 7-night minimum. Phone -> 514-990-6647.",
+ "flags": [
+  "DROP CANDIDATE (long-stay test 4): the engine lists only 19 visitor units (66, 206-216, 218, 358-368) against ~300 sites whose numbers the 2026 rate page assigns to 4- and 6-month seasonal campers - about 6-7% nightly. A few 'dépannage en roche' (gravel overflow) sites and a tent 'camping sauvage' area are also priced, count unknown; even counting them it looks under 1 in 10. No overnight-stop marketing.",
+  "DROP CANDIDATE (standing minimum): every visitor unit online says 'Le séjour doit être un minimum de 7 jours' on both a June and a September 2027 weeknight. The rate table still prices a 'Journée' (day) and the engine says to phone if nothing shows, so a one-night stay by phone is not ruled out - reviewer.",
+  "PRICE GATE: borderline - the regular visitor site is C$75 (rate page 2026 and engine PrixBase 2027; tax treatment not stated - C$65.23 if tax-included), over C$69 with no gateway within 40 km (gateways.py: Montreal 61 km). It passes only if the C$55 'Journée 3 services dépannage en roche' (gravel overflow, not sold online) counts as a real RV night. Google 4.2 (count hidden).",
+  "PHONE: stored 450-451-4515 -> 514-990-6647 (operator site footer 'Réservez avec nous 514 990-6647', contact '(514) 990-6647', Google). WEBSITE https://www.campingtranscanadien.com confirmed (operator; behind an anti-bot browser check for curl).",
+  "WATERFRONT: not waterfront kept - the plan's river rows (74-99) are seasonal and the wilderness tent area is not an RV site; the visitor sites (66, 206-218, 358-368) are inland. Pin 45.5115,-74.3515 matches Google's (45.5118,-74.3533, ~140 m) - fine.",
+  "SITES: max_rig_ft 55 (from a Campendium-derived note) -> 40 (engine dimensions 0-40 ft); count 300 left (seasonal lists support ~300). Seasonal trailers must be 10 (or 15) years old or newer - seasonal rule only."
+ ]
+}

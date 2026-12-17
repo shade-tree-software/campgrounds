@@ -3497,3 +3497,6 @@ me drop and report); each needs the research named before a verdict.
 - 12598 Camping Domaine du Reve (QC, p3-1009): ~95 'Maisons modulaires' lots beside the campground (~30% nightly) - same open call as Domaine des Cantons 12591 / Wesley Acres 8298; seasonal trailers are resale, not lot sales.
 - 12610 Mont-Sainte-Anne (QC, p3-1009): ownership private -> provincial (Sepaq now runs 'Parc du Mont-Sainte-Anne - Camping'); rates and season unread (Sepaq wall, no Wayback). Not a parc national: no access fee.
 - 12570 Camping du Cap Rouge (QC, p3-1009): operator posts Good Sam / Passport America discounts (low season only) - contradicts the directory-derived good_sam false.
+- 12565 Camping aux Pignons Verts (QC, p3-1010): 'Accedez aux sentiers a partir du camping' - ATV trail access, not an off-road park; borderline keep with a caveat (AWH 2026-12-07). 15 A and unserviced sites take rigs up to 21 ft only; season dates only for 2025.
+- 12623 Camping Union - Annie (QC, p3-1010): Google 3.7 on its own listing, count hidden - ask logged (asks.md). The 4.1 is the sister lodge Domaine Annie-Sur-Mer across Route 132.
+- 12575 Camping Trans-Canadien (QC, p3-1010): dropped; a phone booking of one night is not ruled out (rate table prices a 'Journee') - a call (514-990-6647) showing one-night stays on most sites would reopen it only if the nightly share also passes.
