@@ -3536,3 +3536,7 @@ me drop and report); each needs the research named before a verdict.
 - 15136 Camping Plage des Sables (QC, p3-1018): summer motorhome nights C$74 (over the gate, no gateway); passes on September C$55.50 (Anemone quote 2027-09-14) - the any-season rule.
 - 15012 Remous de la Chaudiere (QC, p3-1018): nightly share unmeasured ('Terrains saisonniers - complets'; engine behind a terms checkbox) - reads as mostly nightly (61 RV sites, seven nightly classes).
 - 15044 Parc de la Rive (QC, p3-1018): the stored per-person entry fee was for visitors only - fixed.
+- 12526 Camping Sainte-Veronique (QC, p3-1019): run by the Ville de Riviere-Rouge; Bonjour Quebec 'Ouvert toute l'annee' with winter camping vs operator 2026 dates May 9 - Sep 28 (written); quad trails reachable from the campground (town campground, kept); nightly share unmeasured (Kampwise needs a dated search).
+- 12535 Camping Saint-Felicien (QC, p3-1019): municipal ownership only from directories - unconfirmed; the water is the Riviere aux Saumons (note corrected).
+- 15161 Camping Union Parc de la Chaudiere (QC, p3-1019): operator page says 2-service sites carry 15 A, the rate table '30 amp'.
+- 15026 Camping St-Louis (QC, p3-1019): nightly share unmeasured (Anemone search would not submit; map has no seasonal class).

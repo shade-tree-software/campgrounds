@@ -1,0 +1,50 @@
+{
+ "id": 15143,
+ "checked": "2026-12-17",
+ "sources": [
+  "https://campingsoleil.com/tarifs/ (plain curl 2026-12-17; WordPress dateModified 2026-03-04): 'Tarifs voyageurs - Avec 3 services (eau, électricité, égout) ... Tarifs régulier: nuit: 70$ semaine: 420$ mois: 1470$'; 'Avec 2 services (eau, électricité) ... nuit: 62$ semaine: 372$ mois: 1302$'; 'Avec une réservation à la semaine vous avez 1 nuitée gratuite'; seasonal section with a 'FORFAIT ÉLECTRIQUE OBLIGATOIRE' for seasonals",
+  "https://www.reservationpleinair.ca/soleil/fr/choix-unite/CP/liste (headless default UA 2026-12-17; the visitor's own api/soleil/unite/unites JSON): 74 units online - '2 Services' (water + 15 A) 28 units, '2 Services 30 AMP' 19, '3 services' (water, sewer, 30 A) 27; equipment lengths per unit, e.g. T05 'Dimensions d'équipement: 0-24 pi; Équipement(s): caravane à portée, caravane à sellette, motorisé, roulotte ...', D02-D20 and N09-N13 25-45 ft; every unit unavailable 2026-09-19 to 2027-05-07 and from 2027-09-19",
+  "https://www.reservationpleinair.ca/api/soleil/Unite/<id>/PrixBase (the engine's own price call, plain GET 2026-12-17): T05 (2 services 15 A, 0-24 ft) 2027-07-07 = 65.00, 2027-05-12 = 30.00; N03 (3 services 30 A, 0-32 ft) 2027-07-07 = 73.00; engine tax table GST 5 / QST 9.975 with tps_incluse false (prices before tax)",
+  "Esri World_Imagery export (300 m half-width): campground in woods west of a narrow forested river channel (largely hidden under canopy, ~10-15 m) 80-150 m east of the loops through forest; pin among the loops - fine",
+  "Google Maps panel (headless 2026-12-17): 'Camping Soleil' 4.7 (count hidden; stored evidence 588), +1 418-424-3372, 111 Rue des Églises, Kinnear's Mills"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 30,
+    "nightly_high": 73,
+    "currency": "CAD",
+    "note": "2027 engine: water and 15 A electric C$30 in mid-May, C$65 in July; full hookup C$73 in July; plus tax (2026 posted list: C$62 / C$70). A week's booking gets one night free."
+   },
+   "source": "reservationpleinair.ca PrixBase quotes 2027-05-12 / 2027-07-07 + https://campingsoleil.com/tarifs/",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30, "water": true, "sewer": true},
+   "source": "reservationpleinair unit list ('3 service(s): eau, égouts, électricité 30 ampères')",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"max_rig_ft": 45},
+   "source": "reservationpleinair unit list (D02-D20, N09-N13: Dimensions d'équipement 25-45 pi)",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-07", "closes": "09-18"},
+   "source": "reservationpleinair unit list (every unit unavailable 2026-09-19 to 2027-05-07 and from 2027-09-19)",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {"reservable": true, "platform": "operator", "url": "https://www.reservationpleinair.ca/soleil/fr/reservation"},
+   "source": "campingsoleil.com -> reservationpleinair.ca/soleil",
+   "method": "manual"
+  }
+ },
+ "note": "Family campground at Kinnear's Mills (Chaudière-Appalaches) in woods beside a small river, with a pool, splash pad and outdoor stage. Mostly seasonal: about 74 of its roughly 305 sites are sold by the night. --Claude",
+ "summary": "Operator tarifs (2026 62/70 regular; WP mod 2026-03-04), reservationpleinair unit list (74 online: 28 2-svc 15 A / 19 2-svc 30 A / 27 3-svc 30 A; to 45 ft; open May 7-Sep 18 2027) + PrixBase quotes (May C$30, July 65/73), imagery, Google 4.7. Fees 62-70 -> 30-73; hookups confirmed; max_rig 45; season added; booking engine. Not waterfront kept.",
+ "flags": [
+  "PRICE (was flagged near the gate): cheapest real RV night C$30 (2-service 15 A, mid-May 2027) and C$65 in July 2027 (engine PrixBase, before tax; the 2026 list said C$62); full hookup C$73 in July - the 2-service night passes the C$69 gate in every season. Google 4.7 (count hidden; stored 588).",
+  "LONG-STAY (keep, mostly seasonal): 74 units sold online vs the stored ~305 sites (~24%; stored evidence: 2022 map ~75 traveller). Seasonal rates and a mandatory seasonal electric package posted; no lot sales, no age rule, no standing minimum.",
+  "Not waterfront confirmed: the river east of the park is a narrow forested channel (~10-15 m, creek-sized) 80-150 m from the loops through forest. Website, phone confirmed; stored reservation_fee C$4.50 not re-read (left). Pin fine."
+ ]
+}

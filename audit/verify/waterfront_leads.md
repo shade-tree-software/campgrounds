@@ -2216,3 +2216,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12543 Camping Manic 2 (QC, p3-1017, lakefront): check whether Lac du Phoque follows the Manic-2 headpond's level (drawdown -> lakeview).
 - 15035 Camping Plage Bernard (QC, p3-1018, riverview): V10-V14 (and V1-V9) 20-30 m from the L'Assomption (40-60 m wide) over a sandy bank with a summer tree fringe - riverfront if the fringe is open.
 - 15011 Camping Orleans (QC, p3-1018, coastal shore): shore rows 1-26 15-30 m from the rock ledge across a shore track - bayfront if the track is judged no barrier.
+- 12526 Camping Sainte-Veronique (QC, p3-1019, lakeview): riverview possible on row 92-116 (Riviere Jourdain, 40-70 m across lawn); lakefront needs a nightly site at the water.
