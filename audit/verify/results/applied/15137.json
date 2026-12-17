@@ -1,0 +1,74 @@
+{
+ "id": 15137,
+ "checked": "2026-12-17",
+ "sources": [
+  "https://campingduparc.ca/tarification/ ('Tarification 2027'; 'Tarifs 2027. Frais de réservation et taxes en sus.'; per day: 'Sans service 46,00 $', '2 services · 20 ampères 58,00 $', '2 services · 30 ampères 61,00 $', '3 services · 30 ampères 67,00 $', 'accès direct 71,00 $', 'dalle de béton 75,00 $'; '7e nuit gratuite'; 'Le tarif des terrains comprend 2 adultes et 4 enfants de moins de 18 ans'; extra adult 10,44 $, child 5,00 $; 'Ouverture de la saison 2027 : le 14 mai 2027'; 'En basse saison 10% de rabais'; 'Lors des fériés des frais supplémentaire de 4 $/nuit'; 950 chemin Principal, Saint-Mathieu-du-Parc; 819 532-2133, 1-866-625-2133; 'Classé 5 étoiles · Camping Québec')",
+  "https://campingduparc.ca/terrains/ ('Le secteur Les Prés 53 grands terrains pour les véhicules récréatifs de grand gabarit ... les tentes n'y sont pas autorisées'; 'Le secteur du Lac ... Côté VR Boisé : 38 terrains avec 3 services · 30 ampères et 2 terrains 3 services 20 ampères / Côté rustique : 65 terrains avec 2 services · 20 ou 30 ampères, et 6 sans service'; embedded interactive-plan JSON (ReservPro plan 27026): 125 campsites bookable online - 10 unserviced (68, 116A, 116B, SS1-SS4 at 23-26 ft), 19 2-service 20 A, 38 2-service 30 A, 46 3-service, 7 pull-through, 5 concrete-slab; max_length up to 43 ft; 'Bord du lac' on 2-service 20 A sites 48, 54, 59-65)",
+  "https://campingduparc.ca/modalites-terrains/ ('Minimum de 2 nuits en tout temps, de 3 nuits lors des congés fériés et de 5 nuits en semaine pendant les vacances de la construction'; 'Réservation d'une nuit possible 48h à l'avance seulement par téléphone'; 'Vers la mi-avril les restrictions sont levées pour les terrains restants'; 'Dépôt de réservation : 55% du séjour'; 'Des frais de réservation de 3,75 $ s'ajoutent à chaque réservation')",
+  "https://campingduparc.ca/services/ ('Bloc sanitaire rénové (douches $)'; 'Buanderie rénovée ($)'; 'Station de vidange et eau potable sur tout le camping'; 'Dépanneur, glace et vente de propane'; 'Le Wi-Fi est gratuit'; 'Kayaks et planches : excursions sur la rivière Shawinigan, et non sur le lac de baignade')",
+  "https://campingduparc.ca/saisonniers/ (seasonal waiting list; 'Les inscriptions saisonnières ne sont pas ouvertes présentement')",
+  "https://www.reservationpleinair.ca/parc/fr/choix-unite/CP/liste (headless 2026-12-17: every api/parc call answered HTTP 502 - the old engine is retired; the operator's own site now books through /reservation/)",
+  "Google Maps panel (headless, 2026-12-17): 'Camping du Parc' 4.5, 950 Chem. Principal, +1 819-532-2133 (count hidden; 497 at the October add)",
+  "Esri World_Imagery 300 m half-width at 46.6005,-72.8470 (0.6 m/px): the 'lac' is a swimming pond of about 95 x 50 m (~0.35 ha) with a sand beach among the Lac-sector sites; Les Prés pull-in rows open to the north; the Rivière Shawinigan is south of Route 351, away from the sites; stored pin among the Lac-sector sites, Google's at the entrance 190 m SW"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 46,
+    "nightly_high": 75,
+    "currency": "CAD",
+    "tax": {"included": false},
+    "reservation_fee": 3.75,
+    "extra_person": {"included": 2, "included_children": 4, "child_max_age": 17, "amount": 10.44, "child": 5, "per": "night"},
+    "surcharges": {"holiday": 4},
+    "checked": "2027",
+    "note": "2027 per night, plus tax, for 2 adults and up to 4 children: unserviced C$46, 2-service C$58 (20 A) or C$61 (30 A), 3-service C$67, pull-through C$71, concrete slab C$75. Seventh night free; 10% off in low season."
+   },
+   "source": "https://campingduparc.ca/tarification/ (Tarification 2027) + /modalites-terrains/",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 30, "water": true, "sewer": true},
+   "source": "https://campingduparc.ca/tarification/ + /terrains/",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 164, "max_rig_ft": 43, "pull_through": true},
+   "source": "https://campingduparc.ca/terrains/ (53 + 40 + 71 campsites; plan JSON max_length 43; 'accès direct')",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true, "dump": true, "potable_water": true, "camp_store": true, "wifi": true},
+   "source": "https://campingduparc.ca/services/",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-14"},
+   "source": "https://campingduparc.ca/tarification/ ('Ouverture de la saison 2027 : le 14 mai 2027'); closing date not posted for 2027",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://campingduparc.ca/reservation/",
+    "min_stay": [
+     {"nights": 2, "applies": "always", "waived_if": {"booking_within_days": 2}},
+     {"nights": 3, "applies": "holiday"}
+    ],
+    "note": "Two nights minimum at all times (3 on holiday weekends, 5 weeknights during the construction holiday until mid-April releases); a single night only by phone 48 hours ahead. Kept with the minimum marked, per AWH 2026-10-10. A 55% deposit is taken at booking."
+   },
+   "source": "https://campingduparc.ca/modalites-terrains/",
+   "method": "manual"
+  }
+ },
+ "note": "Five-star campground on Route 351 at Saint-Mathieu-du-Parc, near La Mauricie National Park: a wooded Lac sector around a swimming pond with a beach, and an open Les Prés sector of large RV sites; pool, splash pad, summer program, and kayak and paddleboard outings on the Rivière Shawinigan. Showers and laundry are coin-operated. --Claude",
+ "summary": "Operator tarification/terrains (with interactive-plan JSON)/modalités/services/saisonniers, Google and imagery read; old reservationpleinair engine now 502. Fees 46-58 -> 46-75 (2027, +tax) with reservation fee, party, holiday surcharge; hookups 30 A full; count 170 -> 164 (+max 43 ft, pull-through); facilities; season opens 05-14 (2027), close not posted; booking URL -> campingduparc.ca/reservation/, minimum kept. Not waterfront confirmed. ~76% nightly.",
+ "flags": [
+  "PRICE: passes - cheapest 23-ft motorhome night C$46 unserviced (sites 68, 116A, 116B, SS1-SS4 list 23-26 ft; only 41 bars trailers), 2-service from C$58, + C$3.75 booking fee + tax (2027). Google 4.5 (count hidden).",
+  "LONG-STAY: 125 campsites on the operator's online plan of 164 -> ~76% nightly; seasonals on a closed waiting list. Minimum 2 nights (1 night by phone 48 h ahead), 3 on holidays, 5 weeknights in the construction holiday - a time-of-year minimum; AWH 2026-10-10 kept it with the minimum marked, so not re-raised.",
+  "WATERFRONT: not waterfront confirmed. The 'lac' behind 'Bord du lac' sites 48, 54, 59-65 is the operator's 'lac de baignade', a ~0.35 ha swimming pond with a beach - not a lake (the half-hectare precedent). The Rivière Shawinigan is across Route 351.",
+  "WEBSITE: the second stored line https://www.reservationpleinair.ca/parc/fr/reservation is dead (HTTP 502 on every API call) - replace with https://campingduparc.ca/reservation/. https://www.campingduparc.ca/ redirects to https://campingduparc.ca/ (operator). Phone 819-532-2133 confirmed; toll-free 1-866-625-2133. Pin among the sites - fine.",
+  "SEASON: 2027 opening May 14 posted; no closing date published - this result sets opens only, so the stored closes 10-12 (2026) stays in place."
+ ]
+}

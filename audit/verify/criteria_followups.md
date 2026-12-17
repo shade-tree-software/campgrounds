@@ -3544,3 +3544,7 @@ me drop and report); each needs the research named before a verdict.
 - 15127 Camping au Soleil St-Paulin (QC, p3-1020): nightly share unmeasurable now (2027 not on sale); October ~28%. Pin moved off a field.
 - 15016 Camping Vauvert sur le Lac-Saint-Jean (QC, p3-1020): ownership lead - the operator's only e-mail is a Tourisme Dolbeau-Mistassini address and a 2024 ministry list (snippet) names 'Ville de Dolbeau-Mistassini et S.I.A.L' as registration holder - local possible.
 - 12476 Wapizagonke (QC, p3-1020): no electric sites (stored note's electric/water and C$42 top fee were wrong); park admission C$10/adult/day.
+- 15052 Camping de la Diable (QC, p3-1021): kept as a borderline price - the operator's 2026 rate page says 2-service 'A partir de 66 $', but the engine's cheapest motorhome-fitting night is C$73 (2026) / C$76 (2027); unserviced from C$51 is tent-only; Montreal 106 km. Over the gate by C$4-7 if the C$66 can't be booked - a call or the spring engine would settle it.
+- 15129 Camping la Descente des Femmes (QC, p3-1021): operator site still says 'la saison 2024 est terminee'; kept on Google (open, ~180 reviews) and Bonjour Quebec's 2026 maximum. Re-check in spring.
+- 15163 Camping des Chutes Hunter (QC, p3-1021): new owners since 2024; ~16% nightly.
+- 15137 Camping du Parc (QC, p3-1021): 'Bord du lac' sites face a ~0.35 ha swimming pond; 5-weeknight minimum in the construction holiday (AWH kept 2026-10-10).

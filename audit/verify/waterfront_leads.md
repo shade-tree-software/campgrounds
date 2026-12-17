@@ -2218,3 +2218,6 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 15011 Camping Orleans (QC, p3-1018, coastal shore): shore rows 1-26 15-30 m from the rock ledge across a shore track - bayfront if the track is judged no barrier.
 - 12526 Camping Sainte-Veronique (QC, p3-1019, lakeview): riverview possible on row 92-116 (Riviere Jourdain, 40-70 m across lawn); lakefront needs a nightly site at the water.
 - 12476 Wapizagonke (QC, p3-1020, not waterfront): the map draws loop E (8-18) and C (20-26) along the shore, under canopy ~30-60 m from the water - lakeview if site photos (reservation.pc.gc.ca only) show the lake.
+- 15052 Camping de la Diable (QC, p3-1021, riverview): sites 16A-20A (~46.1294,-74.6040) - riverfront lead.
+- 15158 Camping de la Mine de Cuivre (QC, p3-1021, lakeview): only nightly 10A fits at the water's edge of the ~4-5 ha Etang.
+- 15019 Camping des Chutes Fraser (QC, p3-1021, not waterfront): creekside lead on sites 12, 13, D01, D02 (Riviere Comporte ~10-15 m under canopy).

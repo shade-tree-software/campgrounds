@@ -1,0 +1,69 @@
+{
+ "id": 15052,
+ "checked": "2026-12-17",
+ "sources": [
+  "https://www.campingdiable.ca/ (home: '360 terrains', '40 prêts-à-camper', '51 $ la nuit, taxes en sus'; 'posés en bordure de la rivière du Diable, à dix minutes du village piétonnier de Mont-Tremblant'; 'Que vous veniez pour trois nuits ou pour toute la saison'; 'La rivière fait le tour du camping'; 'Les terrains en bordure d'eau partent vite'; 'Pour une réservation d'une seule nuit, communiquez avec nous par téléphone.'; footer 'Saison 2026-05-15 au 2026-09-13'; winter units are ready-to-camp only, to March 20 2027)",
+  "https://campingdiable.ca/tarifs ('Tarifs 2026'; 'Voyageurs 3 services À partir de 74 $ par nuit'; 'Voyageurs 2 services À partir de 66 $'; 'Sans service À partir de 51 $'; 'Île Gilligan (camping sauvage) À partir de 80 $'; 'Taxes en sus'; 'Saisonniers 2026 3 075 $ pour la saison' with a 'Bord de l'eau' supplement of C$675; dogs C$5 a day; visitors C$10 adult a day; showers C$1; free Wi-Fi; check-in 14 h, out 13 h)",
+  "https://campingdiable.ca/uploads/documents/2025-plan.pdf (operator plan dated 2026-04-21, legend: Voyageurs 0 serv. green, 2 serv. lilac, 3 serv. 30 A yellow, 3 serv. 50 A orange, 3 serv. motorisés seul. hatched, Saisonniers red, Annuels blue, prêt-à-camper brown; river row 13A-23A and P11-P17 yellow traveller sites, 24/P18/P19 ready-to-camp, 25-29 annual; PL1-PL5 / I1-I6 green along the south channel; legend icons: dépanneur, laveuses/sécheuses, douches/toilettes, vidange pour réservoirs, piscine; 'Le numéro de terrain est attribué à la réservation' on the plan page)",
+  "https://www.reservationpleinair.ca/diable/fr/choix-unite/CP/liste (headless, default UA, 2026-12-17; captured api/diable/unite/unites: 220 units online - 154 '3 services' (19 at 50 A, 134 at 30 A, 1 at 20 A), 42 '2 services', 19 'Sans services', 5 'Ile Giligan'; every 'Sans services' and Gilligan unit is 'Équipement(s): tente' at 0-14 ft, so no unserviced site takes a motorhome; 2-service sites a 23-ft motorhome may book: P8 and P10 (0-24 ft, 'motorisé'), T01 (0-24 ft) and one other; 3-service equipment up to 24-45 ft; river-row units 015A (motorisé only, 0-32), 016A/018A/020A (0-28), P11-P17 (0-26..30) are online; welcome message 'Pour des séjours de 1 nuit, contactez-nous pour vérifier nos disponibilités par téléphone: 819-425-5501'; online fee montantFraisFixe 5.50; base plan 2 adults + 4 children, taxes not included)",
+  "https://www.reservationpleinair.ca/api/diable/Unite/<id>/PrixBase (the engine's own per-site base price, plain GET, 2026-12-17): P8 (2-service, motorhome to 24 ft) C$73.00 on 2026-05-20 and 2026-09-02, C$76.00 on 2027-05-19 and 2027-07-07; P10 C$76.00 2027-07-07; H01 (2-service tent site) C$73.00 2026-05-20; P13 (3-service 30 A) C$82.00 2026-05-20; 006 (3-service 50 A) C$87.00 2027-07-07; H50A (unserviced tent) C$59.00 2026-09-02",
+  "Google Maps panel (headless, 2026-12-17): 'Camping De La Diable' 4.0, +1 819-425-5501, 140 Rue Régimbald, Mont-Tremblant (count hidden; 1,014 at the October add), site button campingdiable.ca",
+  "Esri World_Imagery export (EPSG:3857) 350 m half-width at 46.1280,-74.6051 (crops upscaled): the Rivière du Diable loops round the campground, ~35-55 m wide; the north river row sits ~20-35 m from the water behind a continuous tree band, the east row behind a 35-50 m wooded strip, the south (PL/I) tent sites under canopy by the channel round the island; pin on the central office area, inside the loops",
+  "python3 audit/price_research/gateways.py 46.1280,-74.6051 -> none within 40 km (Montreal 106 km)"
+ ],
+ "groups": {
+  "fees": {
+   "values": {
+    "nightly_low": 76,
+    "nightly_high": 87,
+    "currency": "CAD",
+    "tax": {"included": false},
+    "reservation_fee": 5.5,
+    "surcharges": {"pet": 5},
+    "checked": "2027",
+    "note": "Booking engine 2027 base prices for 2 adults and up to 4 children, plus tax: 2-service sites C$76, 3-service 30 A C$82 (2026), 50 A C$87. The 2026 engine figures were C$73 for 2-service and C$82 for 3-service 30 A; the operator's 2026 rate page lists lower 'from' prices (C$66 2-service, C$74 3-service). Unserviced sites (from C$51) are tent-only."
+   },
+   "source": "https://www.reservationpleinair.ca/api/diable/Unite/<id>/PrixBase (engine base prices, read 2026-12-17) + https://campingdiable.ca/tarifs",
+   "method": "manual"
+  },
+  "hookups": {
+   "values": {"electric": 50, "water": true, "sewer": true},
+   "source": "reservationpleinair.ca/diable unit list (19 '3 services' units 'eau, égouts, électricité 50 amp') + 2025 plan legend",
+   "method": "manual"
+  },
+  "sites": {
+   "values": {"count": 360, "max_rig_ft": 45},
+   "source": "https://www.campingdiable.ca/ ('360 terrains') + reservationpleinair.ca/diable unit list (3-service equipment to 45 ft)",
+   "method": "manual"
+  },
+  "facilities": {
+   "values": {"showers": true, "flush_toilets": true, "laundry": true, "dump": true, "camp_store": true, "wifi": true},
+   "source": "operator plan legend (douches/toilettes, laveuses/sécheuses, vidange pour réservoirs, dépanneur) + https://campingdiable.ca/tarifs FAQ ('le service Wi-Fi est offert gratuitement')",
+   "method": "manual"
+  },
+  "season": {
+   "values": {"year_round": false, "opens": "05-15", "closes": "09-13"},
+   "source": "https://www.campingdiable.ca/ footer ('Saison 2026-05-15 au 2026-09-13'); 2027 dates not posted",
+   "method": "manual"
+  },
+  "booking": {
+   "values": {
+    "reservable": true,
+    "platform": "operator",
+    "url": "https://reservationpleinair.ca/diable/fr/reservation",
+    "note": "Online bookings on reservationpleinair.ca; a one-night stay is booked by phone, subject to availability. The site number is assigned by the campground."
+   },
+   "source": "https://reservationpleinair.ca/diable/fr/reservation (welcome message 'Pour des séjours de 1 nuit, contactez-nous pour vérifier nos disponibilités par téléphone') + https://campingdiable.ca/plan-du-camping",
+   "method": "manual"
+  }
+ },
+ "note": "Large family campground on a loop of the Rivière du Diable, ten minutes from Mont-Tremblant village, with a beach, heated pool, tube runs down the river and canoe and paddle-board rentals. A riverside row of traveller sites (13A-23A) runs along the north bank behind a band of trees. Part of the park is rented by the season or the year. --Claude",
+ "summary": "Operator home/tarifs/plan, reservationpleinair unit list and engine base prices, Google, imagery and gateways read. Fees (none stored) -> engine 76-87 (2027, +tax; 2026 from 73); hookups 50 A full, 360 sites, max 45 ft, facilities, season May 15-Sep 13 (2026), booking reservationpleinair (1 night by phone). Riverview kept (river 35-55 m wide, nightly river row behind trees; riverfront lead). PRICE DROP CANDIDATE: cheapest motorhome night C$73 (2026) / C$76 (2027) on the engine.",
+ "flags": [
+  "DROP CANDIDATE (price, borderline): the cheapest night a 23-ft motorhome can book is a 2-service site (only P8, P10, T01 and one other take a motorhome, 0-24 ft) at the engine's base price C$73.00 (2026-05-20 and 2026-09-02) / C$76.00 (2027-05-19 and 2027-07-07) before tax, 2 adults + up to 4 children; 3-service 30 A is C$82, 50 A C$87. Every unserviced site (from C$51) is tent-only (0-14 ft). No gateway within 40 km (Montreal 106 km). CONFLICT: the operator's 2026 rate page says 2-service 'À partir de 66 $' and 3-service 'À partir de 74 $' (taxes en sus), which would pass at C$66; I could not find any engine date at C$66 (the engine returned C$73 in May and September 2026). Google 4.0 (count hidden; 1,014 at the October add). C$4-7 over the gate with a weak Google score - reviewer call.",
+  "LONG-STAY: passes. 220 units online of 360 sites (~61%) - 154 three-service, 42 two-service, 19 unserviced tent, 5 island tent; the 2025 plan legend agrees (large yellow traveller blocks against red seasonal and blue annual blocks). No lot sales; one-night stays only by phone ('Pour des séjours de 1 nuit, contactez-nous pour vérifier nos disponibilités par téléphone') - the Camping du Parc precedent (2-night online minimum, single nights by phone) was kept.",
+  "WATERFRONT: riverview kept. The Rivière du Diable is ~35-55 m wide here (river, not creekside). Nightly river rows: 13A-23A on the north bank (yellow traveller 3-service, 15A/17A/19A motorhome-only; 22A/23A/21B; ~20-35 m from the water) and P11-P17 on the east bank (~35-50 m), both behind a continuous tree band on Esri imagery; PL1-PL5 and I1-I6 by the south channel are tent-only under canopy. The operator says 'Les terrains en bordure d'eau partent vite' and sells a 'Bord de l'eau' supplement only to seasonals. RIVERFRONT LEAD: north row 16A-20A (centre ~46.1294,-74.6040) if site photos show an open path to the water; imagery alone can't confirm it under the canopy.",
+  "NOTE: the old note's 'RV Life $$ (C$51 avg)' repeats the rating group and is dropped. Phone 819-425-5501 confirmed (site + Google). Website http://www.campingdiable.ca/ now 301s to https://www.campingdiable.ca/ (same operator) - update to https. Pin 46.1280,-74.6051 sits on the office inside the loops - fine.",
+  "STATUS: the season ended 2026-09-13; winter 2026-27 rents ready-to-camp units only (to March 20 2027), no RV sites."
+ ]
+}
