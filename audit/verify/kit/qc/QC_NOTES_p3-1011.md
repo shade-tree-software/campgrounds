@@ -1,0 +1,14 @@
+# QC_NOTES p3-1011 (2026-12-17)
+- Helpers in w/: h2t.py, satu.py (Esri export URL EPSG:3857, no UA), cross.py, px.py, dist.py, gm2.py (gm.py minus UA; run WITHOUT -I so PYTHONPATH works), lblcol.py (vector PDF label->colour tally), wr.py.
+- Google (gm2, counts hidden): Mer 4.0, Rivière 1.0 (!), Appalaches 4.3, Sillons 4.4, Lausanne 3.3 (!), Lac Mineur 4.0, Quai 4.2, Vieux Moulin 4.5, Ranch du Fjord 4.0 (ph 418-237-4230), Brownsburg 4.5, Malartic 4.3.
+## 12564 de la Mer (done): rates/services/maps pages plain curl; carte_EN_2024.pdf vector -> lblcol ~214 seasonal/~100 nightly; Anemone D393F3C7; BQ 02ah. riverfront -> coastal shore rec (shore road between).
+## 12590 de la Rivière (done): .ca 301 -> .org (GoDaddy); price list 2027 56.53+tx; plan JPG no legend; BQ 02kc 74 sites; Google 1.0. riverfront -> riverview rec; share unmeasured.
+## 12632 Appalaches (done): /tarifs/ (Tarifs 2025, mod 2026-01-20), /terrains/ counts, plan 2022 (no seasonal class), Reservit 58/474782 (JS), BQ 02kb max 62.
+## 12554 Sillons (done): Wix /camping 2027 rates + plan PDF _files/ugd/6888be_950718ec... (2026-04); front row ~90-110 m from water over dune+beach -> coastal shore rec; grass/gravel, not sand.
+## 12579 Lausanne (done): home page rates/counts (327/370 voyageurs, 60 on water), 2026 calendar PNG, 2023 map JPG; Google 3.3 -> drop candidate (count hidden); lakefront kept.
+## 12605 Lac Mineur (done): /en/prices/ 2026, policy, plan 2020 (no seasonal class), Anemone D2E3997F (unread), BQ 029p 166 units; avenue block dense seasonal-looking; share unmeasured.
+## 12556 Quai (done): /en/ one-page site (2027 season, tax-incl prices), plan 2026 (SAISONNIERS red ~40), reservationcamping ae0f103c... (83-91 free 2027, 46.11-56.55 pre-tax). riverview -> coastal shore rec.
+## 12600 Vieux Moulin (done): Wix accueil + TARIFS 2026 image (base pre-tax), activity booklet PDF (committee by site #), BQ 027b (no plan d eau), leaf-off imagery ~all pads occupied -> long-stay concern; lakefront -> lakeview rec.
+## 12620 Ranch du Fjord (done): /en/camping/ (2025 rates +tx, 2-night min), Plan-2022 (41-65 Vue Panoramique south of rte 138 above Fleuve St-Laurent), BQ 02ik (65 units, 2027 06-16/09-02 tbc), Esri (arena/paddocks NE beyond trees). On St Lawrence 3 km S of Saguenay mouth -> coastal rules; not waterfront -> coastal shore rec. Phone 4405 -> 4230.
+## 12524 Brownsburg-Chatham (done): town page Cloudflare (curl+headless 403) -> Wayback 20260314 (2026 rates pre-tax 57-72, voyageurs 66%, Bord de l eau day-rate classes), plan 2025 PDF, Kampwise closed until 2027-01-13, BQ 027u. not waterfront -> riverview min, riverfront lead.
+## 12531 Malartic (done): town page /camping-regional-de-malartic (stored /camping-regional is empty nav), plan 2025, reservationcamping d80655... 2027 (49 free 44.65-57.65), BQ 02a5 2027 05-22/09-13. 32% voyageurs, not waterfront.

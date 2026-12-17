@@ -2203,3 +2203,5 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 12633 Camping Baie de Perce (QC, p3-1009, not waterfront): loops 250-450 m above Baie de Perce with the village between; coastal shore only with a confirmed view from RV sites.
 - 12578 Camping Sainte-Agathe-des-Monts (QC, p3-1010, not waterfront): Riviere du Nord ~10-20 m wide; nightly 52 and 53 (plus unlegended 56) on the bank under trees - creekside with one more clear nightly site.
 - 12560 Camping Nature Parc (QC, p3-1010): dropped (no presence); estuary 170-200 m north across Route 132 and houses - moot.
+- 12524 Brownsburg-Chatham municipal (QC, p3-1011, riverview): town sells 'Bord de l'eau (riviere)' day rates (C$68-72); shore rows D1-D27, G1-G13, K3-K17, N16-N24, O odd 015-031, Q1-Q8 on the Ottawa River - riverfront once the Kampwise engine (opens 2027-01-13) shows which shore rows are nightly.
+- 12605 Camping du Lac Mineur (QC, p3-1011, not waterfront): weak lead - an ~2 ha lower basin with sites 1-11 and 19-25 on it; nightly status unread (Anemone engine).

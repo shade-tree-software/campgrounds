@@ -3500,3 +3500,7 @@ me drop and report); each needs the research named before a verdict.
 - 12565 Camping aux Pignons Verts (QC, p3-1010): 'Accedez aux sentiers a partir du camping' - ATV trail access, not an off-road park; borderline keep with a caveat (AWH 2026-12-07). 15 A and unserviced sites take rigs up to 21 ft only; season dates only for 2025.
 - 12623 Camping Union - Annie (QC, p3-1010): Google 3.7 on its own listing, count hidden - ask logged (asks.md). The 4.1 is the sister lodge Domaine Annie-Sur-Mer across Route 132.
 - 12575 Camping Trans-Canadien (QC, p3-1010): dropped; a phone booking of one night is not ruled out (rate table prices a 'Journee') - a call (514-990-6647) showing one-night stays on most sites would reopen it only if the nightly share also passes.
+- 12632 Camping des Appalaches (QC, p3-1011): long-stay share unmeasured (C$1,800 seasonal rate posted; Reservit engine is a JS app). Toll-free 1-866-828-7775.
+- 12605 Camping du Lac Mineur (QC, p3-1011): long-stay share unmeasured (dense block of seasonal-looking sites; Anemone engine counts unread); max_rig_ft 32 cleared (note prose only).
+- 12579 Domaine Lausanne (QC, p3-1011): the operator's 'Reservez tot' button points at a dead reservationcamping.ca id; the live engine is reservationpleinair (id lausanne). Google ask logged.
+- 12620 Ranch du Fjord (QC, p3-1011): stored sewer false was wrong (12 three-service sites); 2026/2027 rates not posted (2025 page used); 2-night standing minimum (one night by email request).
