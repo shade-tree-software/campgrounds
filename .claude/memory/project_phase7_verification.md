@@ -1,12 +1,15 @@
 ---
 name: project-phase7-verification
-description: state-by-state; ON COMPLETE 2026-12-15; QC PAUSED 2026-12-16 after p3-1009 (AWH); resume via kit/qc/RESUME_QC.md
+description: state-by-state; QC COMPLETE 2026-12-17, phase 7 PAUSED (AWH); next AL - build kit/al per the QUEBEC COMPLETE section of kit/qc/RESUME_QC.md
 metadata:
   node_type: memory
   type: project
   originSessionId: 4dfcd82f-59f6-4dfa-978f-ba76c2044814
   modified: 2026-11-10T01:40:14.130Z
 ---
+
+**QUEBEC COMPLETE 2026-12-17, PHASE 7 PAUSED (AWH: stop when Quebec is finished, push + deploy).** Queue p3-1002..1024 + leads done; 12 drops, 27 adds 15957-15983; next id 15984. Everything (open asks, borderline keeps, held lead 14, unvetted leads 15-17, how to build kit/al from kit/or) is in the 'QUEBEC COMPLETE' section of audit/verify/kit/qc/RESUME_QC.md. Next state AL, then NB, MS, NS, PE, LA, NL, MB, ID, NV, WA, BC. Don't start AL until AWH resumes. Lesson: a Sepaq fit drop from cached pages goes to AWH first ([[feedback_default_borderline_rulings]]).
+
 
 **CA COMPLETE 2026-11-29:** queue p3-614..696 + leads 1-41 (adds 15773-15796), pushed + deployed. Next id 15797. Asks for AWH in audit/verify/asks.md. **UT STARTED 2026-11-29**: kit/ut/ (built from kit/ca/), RESUME at audit/verify/kit/ut/RESUME_UT.md, first batch p3-697, 340 queued; ONE agent at a time. **UT QUEUE DONE 2026-11-30 (p3-697..727); LEADS 1-7 DONE 2026-11-30 (adds 15798-15804; also CA lead 2 Big River 15797 and AB side lead Lake Louise Soft-Sided SKIPPED: its booking system caps motorhomes at 21 ft). STOPPED by AWH after lead 7, pushed + deployed. Next id 15817. UT COMPLETE 2026-11-30 (leads 1-23 done, adds 15798-15816; not pushed yet). **AZ STARTED 2026-11-30**: kit/az/ (built from kit/ut/), RESUME at audit/verify/kit/az/RESUME_AZ.md, first batch p3-728, 319 queued; ONE agent at a time. **AZ QUEUE DONE 2026-12-01** (p3-728..756; 14840 Happy Trails retried as u-13; then AZ leads 1-10 in audit/verify/leads/az_leads.txt). Swift Trail ruling applied: past mile 22 of AZ 366 = high-clearance wording = drop (Riggs Flat, Soldier Creek, Cunningham). How to run a lead: kit/ut/RESUME_UT.md "HOW TO RUN A LEAD" (kit/ut/lead_build.sh + lead_apply.sh + lead_template.txt, SCRATCH=<session scratchpad>).**
 
