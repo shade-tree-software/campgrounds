@@ -1,12 +1,14 @@
 ---
 name: project-phase7-verification
-description: state-by-state; QC COMPLETE 2026-12-17, phase 7 PAUSED (AWH); next AL - build kit/al per the QUEBEC COMPLETE section of kit/qc/RESUME_QC.md
+description: state-by-state; AL QUEUE COMPLETE 2026-12-18, PAUSED (AWH) mid-leads; resume at AL lead 6 per kit/al/RESUME_AL.md
 metadata:
   node_type: memory
   type: project
   originSessionId: 4dfcd82f-59f6-4dfa-978f-ba76c2044814
   modified: 2026-11-10T01:40:14.130Z
 ---
+
+**ALABAMA PAUSED 2026-12-18 (AWH: "pause after the current phase is done") - queue COMPLETE, leads part-done.** Queue p3-1025..1038 + the 4922 Kymulga retry (p3-1039) applied; 15 drops; leads 1 (ADD 15984 The Oaks, Andalusia), 2 (skip, = closed Point A Park), 3/4 (pre-skipped), 5 (skip Lakeside Landing, RV Life 3.5/78) done. LEFT: leads 6 (Cheaha Lower Improved SPLIT from 200), 7 (Whispering Pines Gulf Shores), 8 (Omussee Creek RV Columbia), 9 (Hope Hull RV Montgomery), 10 (Sweet Home Alabama RV Dothan) in audit/verify/leads/al_leads.txt; build each with kit/al/lead_build.sh NUM SLUG, apply with lead_apply.sh. Next id 15985. Asks open: 4962 Coastal Paradise call, 4922 Kymulga call. NOT pushed since aa74fa5c (~18 local commits); push needs the deploy key ([[reference_github_deploy_key_push]]). After AL: NB, MS, NS, PE, LA, NL, MB, ID, NV, WA, BC.
 
 **QUEBEC COMPLETE 2026-12-17, PHASE 7 PAUSED (AWH: stop when Quebec is finished, push + deploy).** Queue p3-1002..1024 + leads done; 12 drops, 27 adds 15957-15983; next id 15984. Everything (open asks, borderline keeps, held lead 14, unvetted leads 15-17, how to build kit/al from kit/or) is in the 'QUEBEC COMPLETE' section of audit/verify/kit/qc/RESUME_QC.md. Next state AL, then NB, MS, NS, PE, LA, NL, MB, ID, NV, WA, BC. Don't start AL until AWH resumes. Lesson: a Sepaq fit drop from cached pages goes to AWH first ([[feedback_default_borderline_rulings]]).
 
