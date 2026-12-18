@@ -1,0 +1,49 @@
+{
+  "id": 4924,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://parks.baldwincountyal.gov/liveoak (plain curl 2026-12-18): 'Live Oak Landing consists of 175 acres ... with highway access and a half-mile of waterfront ... on the eastern side of the Tensaw River'; 'Owned by Baldwin County ... has expanded to include 28 RV sites, easily accessible boat ramps, fishing piers, and an event pavilion'; 8700 Live Oak Road, Stockton; hours 7 days 5:00 AM - 9:00 PM",
+    "https://parks.baldwincountyal.gov/liveoak/CheckAvailability (plain curl 2026-12-18): 'All reservations must be made online through this website. We are not able to take reservations by phone ... please email us'; 'Nightly(1Day): $40.00 | Weekly(7 days): $225.00 | Monthly(28 Days): $850.00'; 'Full hookups (standard 110/30/50 Amp power sockets / water / sewer). A 60ft concrete parking pad. Concrete patio with plenty of room for pull-outs ... modern air-conditioned bathhouse ... laundry facilities. Free use of boat ramp.'; 'Check-In : 3pm Check-Out : 11am Max Days : 84 Days For Each Site. Standard Capacity: 4 Adults + 2 Children.'",
+    "https://parks.baldwincountyal.gov/liveoak/Policys/Live%20Oak%20Landing%20Rates-Refunds%20and%20Cancelation%20Policy.pdf (Baldwin County Commission Policy #2.23, adopted July 19, 2022; PDF dated 2024-05-10): 'Daily Rate $40 / Weekly Rate $225 / Extended Stay Rate $850' ('Duration of extended stay is 28 days. Extended stays are limited to a maximum of 84 days per site.'); 'Lodging tax and credit card service fees are added'; RV cancellations refunded only as credit vouchers",
+    "https://parks.baldwincountyal.gov/liveoak/Policys/Live%20Oak%20Rules%20and%20%20Regulation.pdf: 'Reservations can be made one year to the date in advance'; 'Sites can only be booked for a max of 90 nights per site' (the booking page says 84); 'Only 2 vehicles allowed per site'; minimum age 19",
+    "Esri World_Imagery export 2026-12-18: the 28-site RV loop is an open grassy oval ~300-350 m east of the Tensaw River (river ~200 m wide) behind forest; the day-use area, pond, ramp and piers lie between; stored pin 30.95782,-87.86984 is at the bathhouse beside the loop entrance"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 40, "nightly_high": 40, "currency": "USD", "checked": "2026",
+                 "note": "Weekly $225; 28 days $850. Lodging tax and a card fee are added."},
+      "source": "https://parks.baldwincountyal.gov/liveoak/CheckAvailability + Baldwin County Commission Policy #2.23 (adopted 2022-07-19), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://parks.baldwincountyal.gov/liveoak/CheckAvailability", "window_opens_days": 365, "max_stay_nights": 84,
+                 "note": "Online only; no reservations by phone. Cancellations are refunded as a credit voucher, not money. 4 adults and 2 children, 2 vehicles a site."},
+      "source": "https://parks.baldwincountyal.gov/liveoak/CheckAvailability ('Max Days : 84 Days For Each Site'; online only) + Rules and Regulations PDF ('one year to the date in advance') + Policy #2.23, read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://parks.baldwincountyal.gov/liveoak/CheckAvailability ('Full hookups (standard 110/30/50 Amp power sockets / water / sewer)'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 28, "max_rig_ft": 60},
+      "source": "https://parks.baldwincountyal.gov/liveoak ('28 RV sites') + CheckAvailability ('A 60ft concrete parking pad'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true},
+      "source": "https://parks.baldwincountyal.gov/liveoak/CheckAvailability ('modern air-conditioned bathhouse', 'laundry facilities'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Baldwin County park in the Mobile-Tensaw Delta on the east bank of the Tensaw River, county-owned since 2012. The RV loop is set back in the woods from the river; boat ramps, fishing piers, a catch-and-release pond and 4 miles of trails. --Claude",
+  "summary": "County site + Policy #2.23 + rules PDF + imagery: $40 confirmed (weekly/28-day in fees note), booking detail (operator, online only, 12 months, max 84 nights), 50 A FHU, 28 sites 60-ft pads, showers/laundry; not waterfront confirmed (loop ~300-350 m from the ~200 m-wide Tensaw behind forest); pin ok; no phone published (email only).",
+  "flags": [
+    "WATERFRONT 'not waterfront' CONFIRMED: the RV loop is an open grassy oval ~300-350 m east of the Tensaw River behind forest (river ~200 m wide - a river, not a creek); the half-mile of waterfront is the day-use side.",
+    "PHONE: none published - the county says 'We are not able to take reservations by phone' and gives only an email/inquiry form. Stored '' stays.",
+    "STAY LIMIT conflict (minor): booking page 'Max Days : 84 Days For Each Site' and Policy #2.23 'limited to a maximum of 84 days per site' vs the Rules PDF 'max of 90 nights per site' - wrote 84 (two sources incl. the adopted policy).",
+    "LONG-STAY: weekly and 28-day rates offered with an 84-day cap; nightly is the posted primary product and the county booking engine sells nights - passes.",
+    "PIN: stored point is at the bathhouse beside the RV loop entrance - fine."
+  ]
+}

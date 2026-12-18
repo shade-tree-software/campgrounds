@@ -1,0 +1,56 @@
+{
+  "id": 705,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232569 (plain curl 2026-12-18): 'Foscue Creek Campground is nestled on the forested lake shore of Demopolis Lake'; 'The campground lies south of the confluence of the Black Warrior and Tombigbee Rivers'; 'The 54 campsites ... located near or close to the water'; 'For facility specific information, please call (334) 402-1608.'; facility phone 334-289-5535; directions 'Jackson Street is not conducive for camper/motorhome travel ... DO NOT FOLLOW GPS DIRECTIONS TO FOSCUE CREEK' (use US 80 - Maria Ave - Lock and Dam Road); notice 'Park gates are locked at 10:00 p.m. and do not reopen until 6:00 a.m. No exceptions'; rules maxStay 14 / rolling 30 days, minHolidayWeekendStay 3, minWeekendStay 2 'soft' 2026-03-01..08-31; amenities Showers, Playground",
+    "https://www.recreation.gov/api/camps/campgrounds/232569/rates (plain curl 2026-12-18): Peak 2026-01-01..2028-01-01: STANDARD ELECTRIC $32; 'u26' template $30",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232569 (plain curl 2026-12-18): 54 STANDARD ELECTRIC sites (48 reservable; 01-05 and 16 not), all 50 A + water; sewer at 49 (not 11-15, the 'Non-Sewer' sites at $30, the rest $32); max vehicle 40-90 ft at reservable sites (non-reservable up to 153); 49, 50, 51, 52 tagged 'Proximity to Water: Riverfront'; 4 group shelters",
+    "https://cdn.recreation.gov/public/2024/03/01/15/57/232569_edf427bd-62af-47f3-9134-cbbb4053cc28.pdf (Park Regulations): gates locked 10 p.m. - 6 a.m.; check-in 4 p.m.; 'using dump station unless campsite has sewage hook-up'",
+    "audit/recgov_calendar.json (232569, fetched 2026-09-20/10-20): every night June 2026 - May 2027 loaded and selling",
+    "Esri World_Imagery export 2026-12-18 with the rec.gov site points: loops wrap the Foscue Creek embayment of Demopolis Lake (a weedy cove ~100-150 m wide); 49-52 at the north tip ~10-20 m from the main Tombigbee channel over open lawn; many cove sites (10-12, 22-24, 37-43) at the cove edge over open mown ground; stored pin 32.5123,-87.87024 is on the entrance road ~70 m from site 15"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 30, "nightly_high": 32, "currency": "USD", "checked": "2027", "note": "Full-hookup sites $32 a night; the five water-and-electric sites (11-15) $30, the same all year."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232569/rates + campsite catalog fee templates (11-15 'Non-Sewer' $30, the rest $32), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14,
+                 "min_stay": [{"nights": 3, "applies": "holiday"}],
+                 "note": "No more than 14 nights in any 30 days. In 2026 a 2-night weekend minimum applied from March through August (marked soft, so it may be relaxed for a same-day booking). Gates are locked from 10 p.m. to 6 a.m., no exceptions."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232569 (rules maxStay 14 / rolling 30, minHolidayWeekendStay 3, minWeekendStay 2 soft 2026-03-01..08-31; gate notice), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232569 (50 A and water at all 54 sites, sewer at 49), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 54, "max_rig_ft": 90},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232569 ('The 54 campsites') + campsite catalog (reservable sites 40-90 ft), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232569 (amenities Showers) + Park Regulations PDF ('using dump station'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "audit/recgov_calendar.json (232569: every night June 2026 - May 2027 selling) + rates 'Peak' all year + description ('any time of year'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "COE campground on the Black Warrior-Tombigbee Waterway.  Multiple waterfront RV sites.  --AWH\nLoops wrap the Foscue Creek cove of Demopolis Lake just below the Black Warrior-Tombigbee confluence; the sites at the north tip face the main channel. Come in by US 80, Maria Avenue and Lock and Dam Road: the Corps warns that GPS routing via Jackson Street is not suitable for motorhomes or trailers. --Claude",
+  "summary": "rec.gov record/rates/catalog/regulations + calendar + imagery: fees 32 -> 30-32 (water/electric 11-15 $30), booking detail (14 in 30, holiday 3, 2026 soft weekend min, gates 10 pm-6 am), 50 A FHU confirmed, 54 sites max 90, showers/dump added, year-round confirmed; --AWH riverfront consistent with rec.gov Riverfront tags 49-52 (open lawn ~10-20 m from the Tombigbee) and many cove-edge sites; pin ok; phone '' -> 334-402-1608.",
+  "flags": [
+    "WATERFRONT riverfront is --AWH (not changed): consistent with what I read - rec.gov tags 49, 50, 51, 52 'Riverfront' and on imagery they sit ~10-20 m from the main Tombigbee channel over open lawn at the north tip; many other sites (10-12, 22-24, 37-43) are on open ground at the edge of the Foscue Creek cove (a lake embayment ~100-150 m wide), which by itself would read lakefront. No disagreement to report.",
+    "PHONE: '' -> 334-402-1608 (rec.gov description: 'For facility specific information, please call (334) 402-1608'); the rec.gov facility phone field is 334-289-5535 (likely the gatehouse). Demopolis Site Office 334-289-3540.",
+    "ACCESS (note line, not a drop): the Corps says 'Jackson Street is not conducive for camper/motorhome travel ... DO NOT FOLLOW GPS DIRECTIONS' and gives the US 80 / Maria Avenue / Lock and Dam Road route - a route caveat, not a rig restriction on the campground.",
+    "PIN: stored 32.5123,-87.87024 is on the park entrance road ~70 m from site 15 at the southwest end of the camping area - within the camping area, no move needed (loop centroid ~32.5140,-87.8680, ~280 m away, if a central pin is preferred).",
+    "SITES: 01-05 and 16 are listed but not reservable online (probably host/held). Non-reservable catalog lengths up to 153 ft look like typos; max_rig_ft written from the reservable sites (90).",
+    "INCLUSION evidence '~51 Standard Electric sites' -> catalog has 54 (48 reservable)."
+  ]
+}

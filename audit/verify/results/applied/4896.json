@@ -1,0 +1,59 @@
+{
+  "id": 4896,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232423 (plain curl 2026-12-18): 'Two camping loops contain 52 campsites, with electrical, water, and sewer hookups. There are four bathhouses, with warm showers ... Corinth also offers eight rustic tent camping sites'; 'spacious standard sites with full hookups that can accommodate RVs of any size'; notice 'Two vehicles for campers only are included in the site fee. There is a $10 fee for additional vehicles and visitors ... After-hours access is available by calling ahead, (205) 300-1513'; amenities incl. Dump Station, Showers, Flush Toilets, Drinking Water, Sewer Hookups; rules maxStay 14 nights / rolling 30 days, maxConsecutiveStay 14, minWeekendStay 2, minHolidayWeekendStay 3, reservationWindow 11 Months; facility phone 205-300-1513; facility point 34.105,-87.32",
+    "https://www.recreation.gov/api/camps/campgrounds/232423/rates (plain curl 2026-12-18): Peak 2026-03-13..10-31, 2027-03-12..10-30, 2028-03-13..10-31: StandardElectric $46, TentSites $22",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232423 (plain curl 2026-12-18): 61 units - 51 STANDARD ELECTRIC (Yellow Hammer 1-29, Firefly 30-52; 1 and 30 not reservable; 50 A where typed; water + sewer at every RV site; RV length posted only at 33-36 (50 ft) and 19/52 (53 ft); driveways 46-244 ft) + 8 TENT ONLY 53-60 + group shelter; no Proximity to Water tags",
+    "audit/recgov_calendar.json (232423, fetched 2026-09-20/10-20): 2026 nights sold through October 31; nothing loaded November-February; 2027 first night March 13",
+    "https://www.fs.usda.gov/r08/alabama/recreation/corinth-recreation-area (plain curl 2026-12-18, last updated December 2, 2026): banner 'Site Temporarily Closed / Closed from Oct. 31 - March 13'; 'Visit Recreation.gov to make a reservation. Camping at this location is by reservation only. For additional information please call 205-300-1513.'; 'Seasons of Use March 8th. - October 31st.'; 'Single Site: $30 per night / Double Site: $52 per night'; 'Potable water is not available at this site.'; Latitude 34.1029269 Longitude -87.3212324; Bankhead Ranger District 205-489-5111",
+    "https://www.fs.usda.gov/media/263412 (2026 Recreation Fee and Opening Schedule, plain curl 2026-12-18): 'Corinth Recreation Campground Single/Tent = $18.00 - $36.00 per night Mar. 13 - Oct. 31'",
+    "https://thedyrt.com/camping/alabama/alabama-corinth-recreation-area (plain curl 2026-12-18): camper reviews (Yellow Hammer #9 'easy pull through'; 'Swimming area ... is down a steep hill'); no review names a lake view or lakeside RV site",
+    "Esri World_Imagery exports 2026-12-18 (winter, Smith Lake drawn down; bare apron below the treeline) with the rec.gov site points plotted + USGS EPQS 1 m lidar: Yellow Hammer loop under continuous canopy ~120-150 m from the treeline; Firefly loop under canopy, nearest site 40 (rec.gov point 34.09444,-87.31972, 165.6 m) ~35 m from the treeline (158.4 m) and ~50 m from the 510-ft (155.4 m) contour on the apron (153.9 m 25 m past the treeline); 39/41 ~80-110 m from the west shore"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 46, "nightly_high": 46, "currency": "USD", "checked": "2027", "note": "Every RV site $46 a night in the 2026-2028 seasons; tent sites $22. Two vehicles included; $10 for each additional vehicle or visitor, collected at the campground."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232423/rates (StandardElectric $46, TentSites $22, 2026/2027/2028 Peak seasons) + facility notice ('$10 fee for additional vehicles and visitors'), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "never", "window_opens_days": 330, "max_stay_nights": 14,
+                 "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+                 "note": "Reservation only. Books up to 11 months ahead; no more than 14 nights in any 30 days. The entrance is gated: arriving after hours means calling ahead."},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/corinth-recreation-area ('Camping at this location is by reservation only') + https://www.recreation.gov/api/camps/campgrounds/232423 (rules reservationWindow 11 Months, maxStay 14 / rolling 30 days, minWeekendStay 2, minHolidayWeekendStay 3; notice 'After-hours access is available by calling ahead'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232423 (50 A, water and sewer at the RV sites) + FS page ('52 campsites, with electrical, water, and sewer hookups'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 60, "max_rig_ft": 53},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232423 ('52 campsites' + 'eight rustic tent camping sites') + campsite catalog (RV 53 ft at sites 19 and 52, 50 ft at 33-36; 'can accommodate RVs of any size'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232423 ('four bathhouses, with warm showers'; 'Flush toilets'; 'dumpsters by the dump station'; amenities Dump Station, Showers, Flush Toilets), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "03-13", "closes": "10-31", "note": "The 2027 season opens March 13 (rate season from March 12); the boat ramp stays open all year with a day pass."},
+      "source": "https://www.fs.usda.gov/media/263412 (2026 schedule 'Mar. 13 - Oct. 31') + FS banner 'Closed from Oct. 31 - March 13' + audit/recgov_calendar.json (2026 nights through Oct 31, 2027 from Mar 13), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Bankhead National Forest campground on the upper end of Lewis Smith Lake: two wooded loops, Yellow Hammer and Firefly, on a forested point, with a swim beach down a steep hill, a campers' boat ramp and a shoreline trail. --Claude",
+  "summary": "rec.gov record/rates/catalog + FS page + 2026 fee schedule + imagery/lidar: fees $46 confirmed (2026-2028; FS page $30/$52 and fee schedule $18-36 stale), booking detail added (reservation only, 11 months, wknd 2/hol 3, 14 in 30), 50 A FHU confirmed, 60 sites (52 RV + 8 tent) max 53, showers/flush/dump, season 03-13..10-31; LAKEFRONT -> DOWNGRADE (both loops under canopy, nearest pad ~50 m from the 510-ft line through forest); pin ~390 m off in forest -> move; phone '' -> 205-300-1513.",
+  "flags": [
+    "WATERFRONT lakefront -> DOWNGRADE RECOMMENDED (no --AWH). Smith Lake full pool 510 ft (155.4 m) - the brief's figure; I could not read the published source (apcshorelines.com answers Incapsula 403 to plain curl and to the headless browser; no Wayback capture), so the edge was located on lidar: treeline 158.4 m, winter apron 153.9 m. On Esri imagery with the rec.gov points, Yellow Hammer (1-29) sits under continuous canopy ~120-150 m from the treeline; in Firefly the nearest pad, site 40 (34.09444,-87.31972, 165.6 m), is ~35 m from the treeline and ~50 m from the 510-ft line down a wooded slope, and 39/41 are ~80-110 m from the west shore. No pad is within ~50 m over open ground, rec.gov tags no site as lakefront, and no camper review names a lake-view RV site (one tent camper: 'great view of the lake'). The stored evidence ('sandy shoreline aprons, sites near water') describes the drawn-down winter apron. Recommend 'not waterfront' (unsure -> down); 'lakeview' only if a filtered winter view from Firefly 39-41 is judged enough.",
+    "PIN MOVE: stored 34.10500,-87.32000 is the rec.gov facility point in forest beside the entrance road ~390 m north of the camping loops. Target 34.1015,-87.3198 (Yellow Hammer loop, between sites 02 and 09), NED 178.5 m (stored elevation 203.0). The FS point 34.10293,-87.32123 is also in forest west of the loop.",
+    "PHONE: '' -> 205-300-1513 (campground office: rec.gov facility phone and the FS page 'For additional information please call 205-300-1513'). Bankhead Ranger District is 205-489-5111.",
+    "FEES CONFLICT: rec.gov sells every RV site at $46 (2026-2028) while the FS page still says 'Single Site: $30 per night / Double Site: $52' and the 2026 fee schedule '$18.00 - $36.00' - rec.gov written per the federal rule.",
+    "SEASON: FS 'Seasons of Use March 8th. - October 31st.' vs the fee schedule and rec.gov (March 13 / March 12-13). Written 03-13..10-31.",
+    "FACILITIES CONFLICT: the FS page says 'Potable water is not available at this site.' while rec.gov and the FS text itself list drinking water and water hookups at every site; potable_water left unset.",
+    "INCLUSION evidence '52 full-hookup RV sites + 8 tent sites' matches the agency text and catalog."
+  ]
+}

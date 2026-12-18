@@ -1,0 +1,52 @@
+{
+  "id": 202,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/gulf-state-park/rv-and-primitive-campground (plain curl 2026-12-18): 'Perched along the peaceful shore of Middle Lake, our Gulf State Park Campground offers a beautiful getaway just 1.5 miles from the white-sandy beach. This area of our park offers 496 improved full-hookup campsites with paved pads and eight (8) primitive tent-only sites.'; 'All full hookup camping pads are at least ~45' (most back-ins) to ~65' (most pull-throughs) long'; '11 modern, air-conditioned bathhouses ... along with laundry facilities. Bathhouses 2, 5, and 10 are currently closed for repairs.'; camp store, swimming pool with splash pad; 'Gulf State Park is home to many types of wildlife, including alligators'",
+    "https://www.alapark.com/sites/default/files/2025-10/Rules%20%26%20Regulations%2010.2025.pdf (plain curl 2026-12-18): 'There is a 3-night minimum on all bookings during special event and holiday periods, and a 2-night minimum on weekends.'; 'Sites can only be booked for a maximum of 14 nights per site.'; 'Monthly reservations can be made for November through March ... on November 15th at 8:00 AM'; 'Only 2 vehicles allowed per site'",
+    "https://www.alapark.com/sites/default/files/2026-07/Gulf%20State%20Park%20PDF%20Map%202026.pdf (campground map, plain curl 2026-12-18): loops along the north shore of Middle Lake with a row of red 'PREMIUM SITES' on the lakeshore, a loop along the Boat Canal at the west end, and a separate 'CAMPGROUND NORTH' (sites 600-7xx, own entrance from AL 182, office and clubhouse - the RV Resort, already its own entry)",
+    "https://reserve.alapark.com/gulf/campsites - 403 to plain curl AND to the headless browser (2026-12-18); Wayback capture http://web.archive.org/web/20250421214929/https://reserve.alapark.com/gulf/campsites gives only the shell ('Park Office: 251-948-7275'; 'Campground Office Phone Number: (251) 948-7275 Ext. 2'; 22050 Campground Road) - no per-site types, amps or prices",
+    "audit/state_park_fees/al_fees_2026-10-12.json + al_calendar_summary_2026-10-12.json (reserve.alapark.com Calendar View, read 2026-10-12): two weeks from 2026-10-13 $59-120 (most common $75/84/79); two weeks from 2027-06-15 $59-108 (most common $64/68/72)",
+    "Esri World_Imagery export 2026-12-18: stored pin 30.2600,-87.6486 is on a paved parking lot at the west end of the campground, ~100 m from the nearest loops (Boat Canal loop to the south, lakeside loops to the east)"
+  ],
+  "groups": {
+    "booking": {
+      "values": {"min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}],
+                 "url": "https://reserve.alapark.com/gulf/campsites",
+                 "note": "3-night minimum also during special events. Monthly stays are sold for November through March only, booked from November 15. Two vehicles a site."},
+      "source": "https://www.alapark.com/sites/default/files/2025-10/Rules%20%26%20Regulations%2010.2025.pdf ('3-night minimum on all bookings during special event and holiday periods, and a 2-night minimum on weekends'; monthly November-March; 2 vehicles), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"water": true, "sewer": true},
+      "source": "https://www.alapark.com/parks/gulf-state-park/rv-and-primitive-campground ('496 improved full-hookup campsites'; amperage not stated and reserve.alapark.com unreadable), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 504},
+      "source": "https://www.alapark.com/parks/gulf-state-park/rv-and-primitive-campground ('496 improved full-hookup campsites ... and eight (8) primitive tent-only sites'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true, "camp_store": true},
+      "source": "https://www.alapark.com/parks/gulf-state-park/rv-and-primitive-campground ('11 modern, air-conditioned bathhouses ... laundry facilities'; 'Campstore'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "Rules & Regulations 10.2025 PDF ('Monthly reservations can be made for November through March') + audit/state_park_fees/al_calendar_summary_2026-10-12.json (October 2026 and June 2027 nights selling), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Recommended in _Where_Should_We_Camp_Next?_ by Stephanie Puglisi\nCampground loops are arranged around Middle Lake with some sites directly on the lakeshore and a short walk to the gulf.  --AWH\nThe lakeshore sites are the park's premium sites; the Gulf beach is about 1.5 miles away by the park's paved trails. Alligators live in the lakes. --Claude",
+  "summary": "alapark page + rules PDF + 2026 map + 2026-10-12 calendar cache (reserve.alapark.com 403 to curl and headless; Wayback shell only): fees $59-120 (cache) left as stored; booking min wknd 2 / holiday+event 3, monthly Nov-Mar, booking url added; water+sewer (full hookups) added, amps unread; 504 sites; showers/flush/laundry/store; year-round; --AWH lakefront consistent with the map's lakeshore premium row; pin on a lot ~100 m from loops (ok); phone confirmed.",
+  "flags": [
+    "WATERFRONT lakefront is --AWH (not changed): consistent - alapark says the campground is 'Perched along the peaceful shore of Middle Lake' (freshwater) and the 2026 park map shows a long row of red 'PREMIUM SITES' directly on the lakeshore; not coastal (the Gulf is 1.5 miles away across AL 182).",
+    "HOOKUPS: amperage unread - reserve.alapark.com answers 403 to plain curl and to the headless browser, and the Wayback capture (2025-04-21) holds only the page shell. Electric left unset; a reviewer with a browser can read the per-site amps from the campsite pop-ups.",
+    "FEES: no new read (the live calendar refused); the stored $59-120 from the 2026-10-12 calendar cache stands. Winter nights were not in the cache - the cheapest season is unknown (state park, no price gate).",
+    "STATUS (partial): 'Bathhouses 2, 5, and 10 are currently closed for repairs' (alapark, December 2026) - a partial closure, not a status change; put in the note only if wanted.",
+    "AWH NOTE: 'a short walk to the gulf' - alapark gives 1.5 miles to the beach; left verbatim (firsthand), my line gives the distance.",
+    "PIN: stored 30.2600,-87.6486 sits on a paved lot at the west end of the campground ~100 m from the nearest sites - acceptable; a central point would be ~30.2615,-87.6440 (lakeside loops) if wanted.",
+    "SPLIT: the map's 'CAMPGROUND NORTH' (sites 600-7xx, own entrance, office and clubhouse) is the RV Resort, already a separate entry per the brief - no new split."
+  ]
+}

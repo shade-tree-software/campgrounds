@@ -1,0 +1,55 @@
+{
+  "id": 4886,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232590 (plain curl 2026-12-18): 'Forkland Campground is located in a beautiful wooded area on the northern shore of Demopolis Lake'; 'with 42 campsites along the lakeshore. All sites come equipped with water hookups ... showers'; 'Forkland Park is situated on a high point of land in a pine and hardwood mixed forest'; 'For facility specific information, please call (334) 402-1604.'; facility phone 334-289-5530; rules maxStay 14 nights / rolling 30 days, minHolidayWeekendStay 3, minWeekendStay 2 'soft' dated 2026-03-01..2026-08-31; facility point 32.6263889,-87.8830556",
+    "https://www.recreation.gov/api/camps/campgrounds/232590/rates (plain curl 2026-12-18): Peak all year 2025-2028: STANDARD ELECTRIC $26; STANDARD ELECTRIC 'u20' template $20",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232590 (plain curl 2026-12-18): 35 reservable STANDARD ELECTRIC sites (05-33, 36, 38-42; RV/Trailer/Tent) - 05-32 50 A, $26 template, 36-92 ft; 33, 36, 38-42 30 A, $20 template ('price_range' 20), 26-38 ft; water hookup at all, no sewer; + group shelter; no Proximity to Water tags",
+    "https://cdn.recreation.gov/public/2024/03/01/16/11/232590_79cb5071-b5e7-4982-adfb-4ee537b5bb28.pdf (Park Regulations, rec.gov notice): 'Park gates are LOCKED at 10 p.m. and OPENED at 6 a.m.'; check-in 4 p.m., check-out 3 p.m.; 'Deposit sewage/gray water using dump station'; '8 persons is the maximum number per registered campsite. 3 vehicles allowed per campsite.'; 14 days in 30; 'The area in and around the park/campground is designated as a no-swimming area.'",
+    "audit/recgov_calendar.json (232590, fetched 2026-09-20/10-20): every night June 2026 - March 2027 loaded and selling",
+    "Esri World_Imagery exports 2026-12-18 with the rec.gov site points + USGS EPQS 1 m lidar: the loop runs along a wooded ridge on a peninsula; south-row pads 15-21 are 17-25 m from the water's edge through a tree fringe; lake surface 22.75 m (lidar, = ~74.6 ft vs the ~73-ft navigation pool); site 16 pad 30.6 m, 26.8 m at 13 m, 23.2 m at 20 m, water at ~21 m (a ~7.5 m wooded bank, ~50% in its last 7 m); site 21 30.8 m, 27.1 m 17 m west; the open water south of the peninsula is ~200-250 m wide"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 20, "nightly_high": 26, "currency": "USD", "checked": "2027", "note": "50-amp sites $26 a night, 30-amp sites (33, 36, 38-42) $20, the same all year 2025-2028."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232590/rates + campsite catalog fee templates (05-32 $26; 33, 36, 38-42 $20), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14,
+                 "min_stay": [{"nights": 3, "applies": "holiday"}],
+                 "note": "No more than 14 nights in any 30 days. In 2026 a 2-night weekend minimum applied from March through August (marked soft, so it may be relaxed for a same-day booking). Gates are locked from 10 p.m. to 6 a.m.; 8 people and 3 vehicles a site at most."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232590 (rules maxStay 14 / rolling 30, minHolidayWeekendStay 3, minWeekendStay 2 soft 2026-03-01..08-31) + Park Regulations PDF (rec.gov notice), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232590 (50 A at 28 sites, 30 A at 7; water hookup at every site, no sewer), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 42, "max_rig_ft": 92},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232590 ('42 campsites') + campsite catalog (35 sites online, 26-92 ft; every site takes a 23-ft rig), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232590 (amenities Showers) + Park Regulations PDF ('using dump station'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "audit/recgov_calendar.json (232590: every night June 2026 - March 2027 selling, fetched 2026-09-20/10-20) + rate seasons 'Peak' January 1 - December 31 2025-2028, read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "USACE campground on a wooded ridge along a peninsula on the north shore of Demopolis Lake, its south-row sites above a steep, wooded bank over the open lake. A hiking trail overlooks McConnico Creek and the Black Warrior River. No swimming in or around the park. --Claude",
+  "summary": "rec.gov record/rates/catalog/regulations + calendar + imagery/lidar: fees 26 -> 20-26 (30-A sites $20), booking detail (14 in 30, holiday 3, 2026 soft weekend min, gates), 50 A + water confirmed, 42 sites max 92, showers/dump, year-round; LAKEVIEW CONFIRMED (south-row pads 15-21 ~20 m from the water but ~7.5 m up a steep wooded bank); pin ~460 m east of the loop -> move; phone '' -> 334-402-1604 (or facility phone 334-289-5530).",
+  "flags": [
+    "WATERFRONT lakeview CONFIRMED (no --AWH). Demopolis Lake: the ~73-ft navigation pool could not be read from the USACE page (sam.usace.army.mil 403; the 2016 Wayback BWT page gives no pool), so the water line was taken from lidar (hydro-flattened surface 22.75 m = ~74.6 ft). The south-row pads (15, 16, 17, 18, 19, 20, 21) are 17-25 m from the water through a tree fringe, but on a ~7.5 m bank: site 16 pad 30.6 m, 26.8 m 13 m out, 23.2 m at 20 m, water at ~21 m - steepest (~50%) just above the water; site 21 the same on the west tip. A camper cannot easily walk down to launch a kayak, and the park is a designated no-swimming area, so the bank is a view, not on-water. The stored evidence ('loops set back ~100m') is wrong on distance; replacement evidence: 'rec.gov site points + Esri + EPQS 2026-12-18: south-row pads 15-21 17-25 m from the water through a tree fringe, ~7.5 m above it on a steep wooded bank (site 16: 30.6 m pad, water 22.75 m at ~21 m) - view, not on-water'. Lakefront lead only if a path down the bank to the water is found.",
+    "PIN MOVE: stored 32.62639,-87.88306 is the rec.gov facility point ~460 m east of the camping loop. Target 32.6262,-87.8880 (mid-loop, between sites 12 and 32), NED 30.4 m (stored elevation 43.0).",
+    "PHONE: '' -> 334-402-1604 (rec.gov description: 'For facility specific information, please call (334) 402-1604'); the rec.gov facility phone field is 334-289-5530 (likely the gatehouse) - either is the campground's own. Demopolis Site Office 334-289-3540.",
+    "SITES: rec.gov sells 35 of the 42 sites; 01-04, 34, 35 and 37 are not in the online catalog (probably host or held sites).",
+    "INCLUSION evidence '42 standard electric sites w/ water hookups' matches the description (35 online)."
+  ]
+}
