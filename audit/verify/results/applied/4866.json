@@ -1,0 +1,47 @@
+{
+  "id": 4866,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/cathedral-caverns-state-park (plain curl 2026-12-18): '637 Cave Road Woodville, AL 35776'; 'Phone Numbers (256) 888-0230'; 'The park offers a variety of campsites and tiny cabins. The bathhouse is located near the campsites. Backcountry campsites are available'; no closure alert",
+    "https://www.alapark.com/parks/cathedral-caverns-state-park/camping (plain curl 2026-12-18): 'Full Service Campsites (50/30 amp power, water, and sewer)'; 'All sites average 15 feet by 55 feet deep'; 'Tents are not allowed on full hookup sites'; 'Basic Campsites (30 amp power and water)'; 'Unit maximum size of 40 Feet for this area (select sites only)'; 'A dump station is available at no additional charge.'; 'Primitive Campsites (no power or water) 10 primitive campsites with two (2) primitive group sites'; 'Please call the park to make reservations for primitive camping ... (256) 888-0230'; 'Two-night minimum on weekends. Three-night minimum on major holidays.'; 'Camping rates are for 1-6 persons and one camping unit per site'; 'A bathhouse facility is available'",
+    "https://reserve.alapark.com/cathedral-caverns/campsites: not re-tried (reserve.alapark.com answered 403 to plain curl for Buck's Pocket the same day). Fallback: audit/price_research/al_scrape/cathedral-caverns_now.txt + cathedral-caverns_2027-06-13.txt (Calendar View read 2026-10-10): '38 Campsites'; Campsite 01, 03-09, 11, 14-25 at $37 weeknights and $40-44 weekends (Oct 2026) / $37-40 (June 2027); Campsite 27-29, 31-35 at $28 / $30-33; Primitive 1-7 at $19-20",
+    "OpenStreetMap API 0.6 (plain curl 2026-12-18): tourism=caravan_site 'Cathedral Caverns State Park Campground Improved Sites' centred 34.57131,-86.22468 (along Cave Road with a building, by the bathhouse); tourism=camp_site 'Cathedral Caverns State Park Campground Primitive Sites' centred 34.57128,-86.22831 (a loop south of Cave Road)",
+    "Esri World_Imagery and USGS ImageryOnly exports 2026-12-18 (600 m and 360 m frames): the stored pin 34.57203,-86.22842 is on Cave Road at the entrance to the western loop (OSM 'primitive'), where USGS imagery shows a freshly graded gravel loop; the OSM 'improved' area ~350 m east is under leaf-off canopy with a building and a few light objects, pads not distinct; no lake or stream at either"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 28, "nightly_high": 44, "currency": "USD", "checked": "2027", "note": "Basic 30-amp water/electric sites $28 weeknights, $30-33 weekends; full-hookup sites $37 weeknights, $40-44 weekends; primitive sites $19-20 (booked by phone). Rates cover 1-6 people."},
+      "source": "audit/price_research/al_scrape/cathedral-caverns_now.txt + cathedral-caverns_2027-06-13.txt (reserve.alapark.com Calendar View read 2026-10-10) + https://www.alapark.com/parks/cathedral-caverns-state-park/camping ('Camping rates are for 1-6 persons'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.alapark.com/parks/cathedral-caverns-state-park/camping ('Full Service Campsites (50/30 amp power, water, and sewer)'; 'Basic Campsites (30 amp power and water)'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 38},
+      "source": "audit/price_research/al_scrape/cathedral-caverns_now.txt (reserve.alapark.com '38 Campsites', read 2026-10-10; 29 RV campsites + primitive listed) + https://www.alapark.com/parks/cathedral-caverns-state-park/camping ('10 primitive campsites with two (2) primitive group sites'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"dump": true},
+      "source": "https://www.alapark.com/parks/cathedral-caverns-state-park/camping ('A dump station is available at no additional charge.'), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}]},
+      "source": "https://www.alapark.com/parks/cathedral-caverns-state-park/camping ('Two-night minimum on weekends. Three-night minimum on major holidays.'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Campground at the cave park near Woodville: full-hookup sites average 15 x 55 ft with room for slide-outs, and some basic water/electric sites take units only to 40 ft. Tiny cabins and backcountry sites nearby; registered campers get a discount on cave tours. Check-in 2-7 p.m. --Claude",
+  "summary": "alapark park + camping pages (live) + Oct 2026 reserve.alapark captures: fees 28-44 confirmed (Oct 2026 / June 2027), 50/30A FHU + 30A W/E basic, 38 reservable sites (29 RV + primitive; stored 41 from prose), dump, weekend 2 / holiday 3 minimums - manual; phone '' -> 256-888-0230; not waterfront confirmed; pin left (which loop is the RV area is unresolved - flag).",
+  "flags": [
+    "PHONE: '' -> 256-888-0230 (park; also the primitive-site reservation line).",
+    "SITES: stored 41 (note prose '36 improved + 5 primitive') -> 38, the engine's 'Campsites' total in October 2026 (29 RV sites numbered 01-35 with 02, 10, 12, 13, 26, 30 absent online - likely host/staff - plus primitive); the park page says 10 primitive + 2 primitive group sites (primitive booked by phone). Split of full-hookup vs basic: 21 at the full-service price, 8 at the basic price.",
+    "PIN (unresolved, no move proposed): stored 34.57203,-86.22842 is on Cave Road at the entrance of the western loop, which OSM labels the primitive area and which USGS imagery shows as a freshly graded gravel loop (possibly new pads or the tiny cabins). OSM's 'Improved Sites' area lies ~350 m east along Cave Road by the bathhouse building, centred 34.57131,-86.22468, under leaf-off canopy with pads not distinct. A reviewer with newer imagery or the park map should confirm before moving.",
+    "MAX LENGTH: 'Unit maximum size of 40 Feet for this area (select sites only)' applies to some basic sites; full-hookup pads average 15 x 55 ft. A 23-ft rig fits; max_rig_ft not written (not a campground-wide limit).",
+    "UNREAD: reserve.alapark.com live (403 to plain curl today); prices from the 2026-10-10 captures. No campground season statement - none written."
+  ]
+}

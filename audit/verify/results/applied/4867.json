@@ -1,0 +1,48 @@
+{
+  "id": 4867,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/chewacla-state-park (plain curl 2026-12-18): 'Phone Numbers (334) 887-5621'; '696 scenic acres ... a 26-acre lake, swimming area ... a modern campground'; 'There is no boat ramp on the lake, but visitors are allowed to bring their own small non-motorized watercraft'; 'the park also offers 36 full hookup camping sites and 10 primitive sites. Shower facilities are available in all camping areas.'; no closure alert",
+    "https://www.alapark.com/parks/chewacla-state-park/rv-camping (plain curl 2026-12-18): 'Our park offers 31 modern campsites that accommodate motorhomes, travel trailers, and fifth wheels up to 60 feet long. The sites are arranged in two separate camp loops, each hosting a temperature-controlled bathhouse with showers'; 'The campsites themselves are gravel pads with water, sewage, and electricity. Electrical hookups at all 36 sites are 110V, 30A, and 50A.'; 'a variety of pull-through sites ... as well as back-in sites'; 'Two-night minimum on weekends.'; 'A three-night minimum applies on special holiday weekends, including Memorial Day and the Fourth of July.'; 'Reservations for \"Home\" football games are non-refundable'; 'Dump Station'; 'A small store selling souvenirs, drinks, and snacks'",
+    "https://www.alapark.com/parks/chewacla-state-park/auburn-football-camping (plain curl 2026-12-18): 'please get in touch with the Park Office at 334-887-5621 for all Auburn Football weekend reservations'; 'Reservations made for college football weekends require a two-night minimum stay (Friday and Saturday nights).'; 'No discounts are available during college football weekends.'",
+    "https://www.alapark.com/parks/chewacla-state-park/camping: 404 (2026-12-18)",
+    "reserve.alapark.com not re-tried (403 to plain curl the same day). Fallback: audit/price_research/al_scrape/chewacla_now.txt + chewacla_2027-06-13.txt (Calendar View read 2026-10-10): '39 Campsites' = Campsite 06-36 (no 33) 30 sites + Primitive 01-10 (no 04) 9 sites; RV sites $44-59 in October 2026 (football season), $44-47 in June 2027; primitive $23-25",
+    "OpenStreetMap API 0.6 + Esri World_Imagery / USGS ImageryOnly (2026-12-18, 900 m and 400 m frames): drinking water and toilets nodes at 32.5529,-85.4777 near the stored pin 32.5534,-85.4790 on the campground roads north of Chewacla Lake; the lake's north shore is ~150 m or more south of the camp loops through woods; an OSM camp_site polygon reaching the lake's north-west corner covers unbroken canopy with no pads"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 44, "nightly_high": 59, "currency": "USD", "checked": "2027", "note": "Full-hookup sites $44-49 on ordinary nights; up to $59 on fall (football) weekends. Primitive sites $23-25."},
+      "source": "audit/price_research/al_scrape/chewacla_now.txt + chewacla_2027-06-13.txt (reserve.alapark.com Calendar View read 2026-10-10), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.alapark.com/parks/chewacla-state-park/rv-camping ('gravel pads with water, sewage, and electricity. Electrical hookups at all 36 sites are 110V, 30A, and 50A'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 39, "max_rig_ft": 60, "pull_through": true},
+      "source": "https://www.alapark.com/parks/chewacla-state-park/rv-camping ('motorhomes, travel trailers, and fifth wheels up to 60 feet long'; 'a variety of pull-through sites') + audit/price_research/al_scrape/chewacla_now.txt ('39 Campsites': 30 RV + 9 primitive reservable, read 2026-10-10), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "dump": true, "camp_store": true},
+      "source": "https://www.alapark.com/parks/chewacla-state-park/rv-camping ('temperature-controlled bathhouse with showers ... and toilets'; 'Dump Station'; 'A small store selling souvenirs, drinks, and snacks'), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}]},
+      "source": "https://www.alapark.com/parks/chewacla-state-park/rv-camping ('Two-night minimum on weekends.'; 'A three-night minimum applies on special holiday weekends, including Memorial Day and the Fourth of July.'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Wooded full-hookup sites in two loops near 26-acre Chewacla Lake, a few miles off I-85 by Auburn; mixed pull-through and back-in gravel pads. Auburn home-football weekends are booked through the park office, need two nights, and are non-refundable. Hand-launched canoes and kayaks only on the lake; mountain-bike trails. --Claude",
+  "summary": "alapark park + RV + football pages (live; camping page 404) + Oct 2026 reserve.alapark captures: fees 44-59 confirmed, FHU 50A, 39 reservable (30 RV + 9 primitive), max 60 ft, pull-throughs, showers/flush/dump/store, weekend 2 / holiday 3 minimums - manual; phone '' -> 334-887-5621; not waterfront confirmed; pin ok.",
+  "flags": [
+    "PHONE: '' -> 334-887-5621 (park office; also the line for Auburn football weekend bookings).",
+    "SITES: stored 45 (note prose '36 improved + 9 primitive') -> 39, the engine's reservable total (Campsite 06-36 without 33, Primitive 01-10 without 04). The agency contradicts itself: park page '36 full hookup camping sites and 10 primitive sites', RV page '31 modern campsites' and 'all 36 sites'. Sites 01-05 never appear online (possibly host/staff or the 'Auburn football' pool).",
+    "WEBSITE: the brief's camping page /parks/chewacla-state-park/camping is 404; the live RV page is https://www.alapark.com/parks/chewacla-state-park/rv-camping (stored website is the park page, which still works - no change needed).",
+    "WATERFRONT: not waterfront kept. Camp loops (toilets/water at 32.5529,-85.4777, stored pin 32.5534,-85.4790) sit ~150 m+ north of Chewacla Lake through woods; no site reads as on the shore.",
+    "UNREAD: reserve.alapark.com live (403); rates from the 2026-10-10 captures. No season statement (no season written)."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": 4882,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/233946 (plain curl 2026-12-18): 'BURCHFIELD BRANCH PARK'; facility phone 205-497-9828; 'Burchfield Branch Park has 36 sites with electric and water hookups ... RV campers have the convenience of hot showers, a dump station'; 'Holt Lake was created by the damming of the Black Warrior River. The campground is situated along the forested shores'; notices 'Park Attendants will NOT be making reservations at the gatehouse. All reservations will be made via the recreation.gov app, recreation.gov website, or by calling 877-444-6777.', 'Limit of two vehicles per site.', 'No ATV or UTV use is allowed.', 'There is limited to no cell service at all inside the park.'; amenities Beach Access, Boat Ramp, Dump Station, Showers, Swimming; facility point 33.440037,-87.372142",
+    "https://www.recreation.gov/api/camps/campgrounds/233946/rates (plain curl 2026-12-18): Peak 2026-01-01..12-31, 2027 and 2028: STANDARD ELECTRIC $28, a $30 tier, TENT ONLY ELECTRIC $20",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A233946&size=200 (plain curl 2026-12-18): 37 units - 35 STANDARD ELECTRIC (01-31, 33-36; RV/Motorhome, Tent, Trailer), T-32 tent-only, GS-1 day shelter; 31 standard sites reservable at $28, 4 NOT reservable at $30 (01, 21, 22, 23 - the only ones with Sewer Hookup Y); 50 A at all standard sites; lengths 35-95 ft",
+    "https://www.recreation.gov/api/camps/campgrounds/233946/campsites (plain curl 2026-12-18): site points; sites 01-08 along the lakeshore at 33.4369-33.4389,-87.3737/-87.3750; 09-36 in a wooded hollow to the east at 33.4384-33.4399,-87.3659/-87.3720; centroid 33.43897,-87.36989",
+    "audit/recgov_calendar.json (233946, fetched 2026-09-20/10-20): nights selling in every month June 2026-June 2027",
+    "Esri World_Imagery exports 2026-12-18 (660 m and 440 m frames with the rec.gov points): sites 03-08 sit on the open shore strip of Holt Lake's cove under scattered trees, 10-30 m from the water; 09-36 are 200 m+ from the lake in forest along a hollow road; swim beach and day-use lot north of site 01",
+    "USGS EPQS 3DEP 1 m 2026-12-18: lake water 33.4385,-87.3747 -> 56.82 m (186.4 ft, Holt pool ~187 ft); site 03 -> 58.14 m; site 07 -> 58.24 m"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 28, "nightly_high": 28, "currency": "USD", "checked": "2027", "note": "Every reservable site $28 a night all year in 2026-2028; the tent-only site $20."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/233946/rates (Peak 2026/2027/2028 STANDARD ELECTRIC $28, TENT ONLY ELECTRIC $20) + campsite search price_range (all 31 reservable standard sites $28), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "never", "note": "No reservations at the gatehouse: book on recreation.gov (app or website) or by phone, same day included."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/233946 (notice 'Park Attendants will NOT be making reservations at the gatehouse. All reservations will be made via the recreation.gov app, recreation.gov website, or by calling 877-444-6777.'; 31 of 35 standard sites reservable), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": null},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A233946 (Electricity Hookup 50 at the standard sites; Water Hookup Y; Sewer Hookup Y only at the four non-reservable $30 sites 01/21/22/23) + record ('36 sites with electric and water hookups'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 36},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/233946 ('36 sites with electric and water hookups'; catalog 01-31, 33-36 + T-32), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/233946 ('hot showers, a dump station'; amenities Showers, Dump Station), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "audit/recgov_calendar.json (233946 selling every month June 2026-June 2027) + https://www.recreation.gov/api/camps/campgrounds/233946/rates (one Peak season 01-01..12-31 each year), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "USACE campground on a cove of Holt Lake (Black Warrior River) with a swim beach and boat ramp. Sites 03-08 line the shore; the rest sit in a wooded hollow up the park road. Little or no cell service. --Claude",
+  "summary": "rec.gov record/rates/catalog/points + calendar + imagery/lidar: $28 confirmed (2026-28), rec.gov reservable only (no gatehouse booking -> fcfs never), 36 sites 50A+water, sewer cleared (only at 4 non-reservable sites), showers/dump, year-round - manual; LAKEFRONT confirmed (sites 03-08 10-30 m, water 56.8 m = Holt pool); phone 205-759-1591 -> 205-497-9828; pin ok (240 m from centroid, between the two groups).",
+  "flags": [
+    "WATERFRONT: lakefront confirmed. Reservable nightly sites on the Holt Lake shore: 03 (33.438463,-87.373908) ~10-15 m, 04 (33.43815,-87.374018), 05 (33.437919,-87.374249), 06 (33.43774,-87.374337) ~25-30 m, 07 (33.437086,-87.374973) and 08 (33.436838,-87.375024) on a small point ~15-25 m, over an open shore strip with scattered trees; site 02 (33.438745,-87.373747) ~30 m. Lidar: water 56.82 m (186.4 ft, Holt Lake pool ~187 ft), site 03 58.14 m, site 07 58.24 m - gentle bank. Sites 09-36 are 200 m+ from the lake in forest. Replacement evidence: 'rec.gov points + Esri + EPQS lidar 2026-12-18: reservable sites 03-08 within 10-30 m of Holt Lake's cove over an open shore strip (water 56.82 m = 187-ft pool; sites 03/07 58.1-58.2 m); 09-36 in a wooded hollow 200 m+ back'.",
+    "HOOKUPS: sewer true -> cleared (null). The only sites with a Sewer Hookup are 01, 21, 22 and 23, all NOT reservable and priced $30 apart from the rest - staff/host pads by pattern (AWH lone-electric-host rule); the record says only 'electric and water hookups'.",
+    "PHONE: 205-759-1591 -> 205-497-9828 (rec.gov facility phone; 205-759-1591 is the Holt Lake site office number also used for Deerlick Creek).",
+    "BOOKING: rec.gov notice says attendants make no reservations at the gatehouse - all through recreation.gov/app/877-444-6777; written fcfs 'never'. rec.gov facility rules are null (no min/max stay given).",
+    "PIN: stored 33.44004,-87.37214 (= rec.gov facility point) is on the park road between the shore sites (01-08) and the hollow (09-36), ~240 m from the site centroid 33.43897,-87.36989 - no move."
+  ]
+}
