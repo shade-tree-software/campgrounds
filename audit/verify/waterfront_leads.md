@@ -2223,3 +2223,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 15019 Camping des Chutes Fraser (QC, p3-1021, not waterfront): creekside lead on sites 12, 13, D01, D02 (Riviere Comporte ~10-15 m under canopy).
 - 12520 Baie Penicouane (QC, p3-1024): the Nibiischii engine sells sites 29 and 30 as 'Site au bord de l'eau, peu ombrage' for motorhomes up to 45 ft - lakefront lead (stored not waterfront; imagery was cloud-covered in p3-1014).
 - 12523 Lac Arthur (QC, restored 2026-12-17): kept on site 22 alone (AWH, live booking page) - is site 22 at the water? Lakeview until shown; Sepaq's map would place it.
+- 12539 Camp d'Accueil (QC, 2026-12-17): pin moved 7.6 km to the real campground (Grand lac Ha! Ha!); the p3-1014 imagery, waterfront and nightly-share reads were of the Petit Lac Ha! Ha! campground - redo the imagery and the shore-site check at 48.0514,-70.8473.
