@@ -8,7 +8,7 @@ Kit (built 2026-12-18 from kit/or/): al_head.txt (state brief: Alabama State Par
 
 Per batch: `SCRATCH=$S audit/verify/kit/al/build_batch.sh p3-NNN`, ONE general-purpose agent: "Read and follow $S/p3-NNN_agent.txt exactly." + kit/al/extra_rules.txt + one or two batch sentences. Apply: drops -> criteria_drops.py `# Alabama phase 7` block + --apply + mv results to applied/; `python3 -I audit/verify/apply.py --apply <kept>`; post script via kit/post_head.py (pin/ph/web/wf/save); append waterfront_leads.md / criteria_followups.md / leads/al_leads.txt; then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/al/commit_batch.sh p3-NNN "<resume line>" "<commit subject>"`.
 
-Next id 15984.
+Next id 15985.
 
 ## Batches
 - p3-1025 (2026-12-18): 11 verified, 3 drops: 14448 Camellia (9.6% nightly on its own engine, 55+ long-term), 4951 Autumn Lake (steel-mill workforce park at the $50 gate), 14455 Andalusia (no website, only a 2018 price). Amity lakefront confirmed vs the 635-ft summer pool (sites 66-70); Coleman Lake lakeview -> not waterfront and booking -> first-come (not on rec.gov); Brush Creek lakeview kept (Pickwick embayment); Azalea Acres adults-only line, $49.92 passes; Coastal Paradise posts no rate (call ask); 4 pins, 5 phones; leads 1-4 near Andalusia.
@@ -26,3 +26,4 @@ Next id 15984.
 - p3-1037 (2026-12-18): 11 verified, 1 drop: 4993 Unhitched Foley RV Park ($56 cheapest on its engine, campers $54-58, no GS/gateway, Google 4.3). 13386 Twin Forks lakefront -> lakeview (30-60 m behind a tree belt), 13385 St. Stephens not waterfront -> lakeview (operator: Cedar Ridge site 1 'panoramic view of the Quarry Lake'). Turnipseed kept with a call-the-district caveat (no RV wording). Tranquility + Twin Forks sewer false; Tranquility season Apr-Nov 15. Pins 4985/4987; Turnipseed phone. Next id 15984.
 - p3-1038 (2026-12-18): 4 verified (last of the AL queue), 1 drop: 4994 Wills Creek RV Park ($55 on its Campspot engine, no GS/gateway, Google 4.3). Unhitched Cullman 14440 $45 passes; Wheeler Reservation first-come except opening weekend, lakeview kept, pin off AL-101, county phone. Remaining: 4922 Kymulga retry (unread in p3-1028) + the AL leads. Next id 15984.
 - p3-1039 (2026-12-18): retry of 4922 Kymulga Grist Mill Park: kept with a call-to-confirm note on camper reports ($40 Mar 2024, full hookup, 12 pads; city page Cloudflare-walled, old domain spam). Ask added (possible call). AL queue COMPLETE; leads remain (1, 2, 5, 6 Cheaha Lower split, 7, 8). Next id 15984.
+- lead 1 (2026-12-18): ADD 15984 The Oaks Family RV Park & Campground, Andalusia ($33 on its Newbook engine, 54 RV sites full hookup, pond ringed by cabins = not waterfront; pin from the 2026 site map). Lead 9 Hope Hull RV Park logged. Next id 15985.
