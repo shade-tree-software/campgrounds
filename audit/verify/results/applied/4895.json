@@ -1,0 +1,57 @@
+{
+  "id": 4895,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.fs.usda.gov/r08/alabama/recreation/coleman-lake-recreation-area (plain curl 2026-12-18, last updated December 16, 2026): 'Site Temporarily Closed / Closed Dec. 8 - March 15.'; 'There are 39 campsites with water and electrical hookups, bathhouses, 29 picnicking units, a 21-acre lake and access to the Pinhoti Trail. ... Most sites will accommodate recreational vehicles up to 35 feet in length. A picnic shelter ... first come, first serve ... or it can be reserved for $15.'; 'Seasons of Use March 15th - December 8th'; 'Single Site: $16 per night'; Shoal Creek Ranger District 256-463-2272; Latitude 33.78490987 Longitude -85.55892072; flush toilets, potable water; no reservation link for campsites",
+    "https://www.fs.usda.gov/media/263412 ('National Forests in Alabama 2026 Recreation Fee and Opening Schedule', plain curl 2026-12-18): 'Coleman Lake Campground $16.00 per night (hook - up sites) $8 without Mar. 15 - Dec. 8'",
+    "https://www.fs.usda.gov/r08/alabama/alerts/occupancy-and-use-forest-order-coleman-lake-pine-glen-warden-horse-camp-shoal (plain curl 2026-12-18): Order 2012-05-02, 'Camping for a period longer than 14 days is prohibited'; two vehicles per camp unit",
+    "https://www.recreation.gov/api/search?q=Coleman%20Lake%20Recreation%20Area&lat=33.7849&lng=-85.5589&radius=30 (plain curl 2026-12-18): only 'Coleman Lake Day Use Area' (activity pass AP2367) and Warden Station Trailhead - no campground listing",
+    "https://thedyrt.com/camping/alabama/alabama-coleman-lake-recreation-area (plain curl 2026-12-18), camper reviews: Apr 13 2026 (site B-34) 'Lake access is limited from the campground, there are only 1 or 2 \"lake view\" sites ... The \"overflow\" campsites ... do not have shower house or power/water hook ups'; Oct 9 2024 'Great camping option for first come'; May 14 2024 'It is first come first serve'; Apr 11 2024 'Make sure you use Highway 78 to enter. Google Maps wil[l route you over rough roads]'; Oct 2 2022 'My site, #7 had a path that led right down to the lake'",
+    "Nominatim (OSM) 2026-12-18: 'Coleman Lake Recreation Area Campground' tourism=camp_site polygon bbox 33.7831-33.7883 N, -85.5626 to -85.5569 W; the lake (natural=water) bbox 33.7798-33.7842 N",
+    "Esri World_Imagery exports 2026-12-18: the campground loops are under continuous pine/hardwood canopy north of the lake's two northern arms; no pad is visible, so imagery cannot confirm a lake view; stored pin 33.7889,-85.5562 is in forest ~500 m NE of the FS point, on the campground polygon's NE edge"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 8, "nightly_high": 16, "currency": "USD", "checked": "2026", "note": "$16 for a hookup site; $8 in the overflow area, which has no hookups and no bathhouse."},
+      "source": "https://www.fs.usda.gov/media/263412 (2026 Recreation Fee and Opening Schedule: 'Coleman Lake Campground $16.00 per night (hook - up sites) $8 without'), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": false, "platform": "none", "fcfs": "always", "max_stay_nights": 14},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/coleman-lake-recreation-area (no campsite reservation; only the shelter is reservable) + recreation.gov search (day-use pass only) + Forest Order 2012-05-02 ('Camping for a period longer than 14 days is prohibited'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"water": true},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/coleman-lake-recreation-area ('39 campsites with water and electrical hookups'; amperage not given), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 39, "max_rig_ft": 35},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/coleman-lake-recreation-area ('39 campsites'; 'Most sites will accommodate recreational vehicles up to 35 feet in length'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "potable_water": true},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/coleman-lake-recreation-area ('bathhouses'; 'Flush toilet(s)'; 'Potable water is available'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "03-15", "closes": "12-08"},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/coleman-lake-recreation-area ('Seasons of Use March 15th - December 8th') + 2026 fee schedule ('Mar. 15 - Dec. 8'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Talladega National Forest campground in the hills above 21-acre Coleman Lake, with a swim beach, a trolling-motor boat ramp, a trail around the lake and the Pinhoti Trail. Sites have water and electric. Approach on US 78: GPS may route over rough forest roads. --Claude",
+  "summary": "FS page (updated 2026-12-16) + 2026 fee schedule + forest order + rec.gov search: NOT reservable (rec.gov lists only the day-use pass; campers report first-come) -> booking reservable true -> false, platform none, fcfs always, max 14. Fees 16 -> 8-16 (overflow $8). 39 sites, 35 ft, water+electric (amps unposted), bathhouses, season 03-15..12-08 (currently in its seasonal closure, not a temporary one). Phone '' -> 256-463-2272. Lakeview -> downgrade candidate (only '1 or 2 lake view sites', canopy). Pin move ~510 m to the FS point.",
+  "flags": [
+    "BOOKING CORRECTION: stored booking.reservable true and the note's 'Reservable online' (derived from note prose) are wrong - recreation.gov lists only 'Coleman Lake Day Use Area' (activity pass), the FS page offers no campsite reservation (only the $15 shelter), and campers in 2022-2024 report 'first come first serve'. Written as reservable false / fcfs always.",
+    "WATERFRONT lakeview -> DOWNGRADE CANDIDATE (no --AWH): the campground sits in forest north of the lake; a 2026 camper (site B-34) reports 'Lake access is limited from the campground, there are only 1 or 2 \"lake view\" sites', and a 2022 camper had a path from site 7 'down to the lake'. Under continuous canopy the imagery cannot confirm any pad within ~50 m or a view. Recommend 'not waterfront' (unsure -> down); keep 'lakeview' only if 1-2 view sites are judged enough.",
+    "PIN MOVE: stored 33.7889,-85.5562 is in forest ~510 m NE of the FS-published point. Target 33.78491,-85.55892 (FS 'Latitude 33.78490987 Longitude -85.55892072', inside the OSM campground polygon), NED 354.5 m (stored elevation 382.0; NED at the stored pin 367.6).",
+    "PHONE: '' -> 256-463-2272 (Shoal Creek Ranger District, on the FS page and the forest order).",
+    "STATUS: the FS banner 'Site Temporarily Closed - Closed Dec. 8 - March 15' is the yearly seasonal closure (the season is March 15 - December 8), not a temporary closure - status not set.",
+    "HOOKUPS: FS says water and electrical hookups but posts no amperage (aggregators say 20/30 A); electric left unset. A dump station is listed only on The Dyrt - not set.",
+    "ACCESS: campers warn GPS routes over rough mountain roads and to enter from US 78 - a note line, no 4WD/high-clearance wording from the agency.",
+    "POLICY ROW federal:usfs: no contradiction found beyond the FCFS reality (this is a non-reservable USFS site)."
+  ]
+}
