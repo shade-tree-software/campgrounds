@@ -2222,3 +2222,4 @@ booking-engine tag alone decides nothing. Work these with the full waterfront pr
 - 15158 Camping de la Mine de Cuivre (QC, p3-1021, lakeview): only nightly 10A fits at the water's edge of the ~4-5 ha Etang.
 - 15019 Camping des Chutes Fraser (QC, p3-1021, not waterfront): creekside lead on sites 12, 13, D01, D02 (Riviere Comporte ~10-15 m under canopy).
 - 12520 Baie Penicouane (QC, p3-1024): the Nibiischii engine sells sites 29 and 30 as 'Site au bord de l'eau, peu ombrage' for motorhomes up to 45 ft - lakefront lead (stored not waterfront; imagery was cloud-covered in p3-1014).
+- 12523 Lac Arthur (QC, restored 2026-12-17): kept on site 22 alone (AWH, live booking page) - is site 22 at the water? Lakeview until shown; Sepaq's map would place it.
