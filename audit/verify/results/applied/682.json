@@ -1,0 +1,42 @@
+{
+  "id": 682,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/wind-creek-state-park/camping (plain curl 2026-12-18): 'Wind Creek State Park is home to one of the largest state-operated campgrounds in the United States, with 586 campsites. All campsites have water and electrical hookups. We have 157 waterfront sites and 268 sites with sewer hookups. Bathhouses are located throughout the campground, with two laundry facilities in the park.'; 'Premium Section The park's 39 renovated sites have 16-foot-wide and 60-foot-long concrete pads. Site amenities include water, sewer, 50- or 30-amp electrical service, waterfront access, and TV service.'; 'Rates are for 1-4 people. There will be a $2.20 charge for each additional person per night. Maximum of 8 people per site.'; 'Other Charges 14% Lodging Tax/Night 4.25% Resort Fee/Night $5.25 One-Time Reservation Fee'; 'Check-in time for all campground reservations is 2:00 p.m.'",
+    "https://www.alapark.com/parks/wind-creek-state-park (plain curl 2026-12-18): 'Office: 256-329-0845'; 'Choose from waterfront sites, sewer-equipped sites, or base camps, all with 30-amp service. We even have a dedicated equestrian camping area!'; 'our premium campsites provide water, sewer, 50/30/20-amp electrical service, TV access, and beautiful waterfront views'; no closure alert on the page",
+    "https://reserve.alapark.com/wind-creek/campsites: not re-read (the engine 403s plain curl and the headless browser in p3-1026/1027/1028); fallback audit/state_park_fees/al_fees_2026-10-12.json + al_calendar_summary_2026-10-12.json (reserve.alapark.com/wind-creek Calendar View, read 2026-10-12): two weeks from 2026-10-13 $28-96 (most common $35, $28, $40); two weeks from 2027-06-15 $28-88 (most common $28, $40, $35)",
+    "Esri World_Imagery exports 2026-12-18 (summer, Lake Martin at full pool) around the pin and north to the park entrance: one campground of loops on several fingers of land around the coves north of the pin (the renovated premium section's open concrete pads on the point just north), the pin on the southernmost peninsula with pads along both shores; marina and day-use to the west; all loops on one connected park road"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 28, "nightly_high": 96, "currency": "USD", "checked": "2026", "extra_person": {"included": 4, "amount": 2.2, "per": "night", "max_people": 8}, "note": "$28-96 a night for an RV campsite; the price changes by site and night, higher on weekends and busy dates. A 4.25% resort fee is added to each night. No out-of-state rate. Every bookable night on the park's reservation calendar for two weeks from 2026-10-13 and from 2027-06-15, read 2026-10-12."},
+      "source": "audit/state_park_fees/al_fees_2026-10-12.json + al_calendar_summary_2026-10-12.json (reserve.alapark.com/wind-creek Calendar View, read 2026-10-12; the engine 403s now) + https://www.alapark.com/parks/wind-creek-state-park/camping ('Rates are for 1-4 people. There will be a $2.20 charge for each additional person per night. Maximum of 8 people per site.'; '4.25% Resort Fee/Night'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.alapark.com/parks/wind-creek-state-park/camping ('All campsites have water and electrical hookups ... 268 sites with sewer hookups'; premium sites 'water, sewer, 50- or 30-amp electrical service'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 586},
+      "source": "https://www.alapark.com/parks/wind-creek-state-park/camping ('with 586 campsites'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true},
+      "source": "https://www.alapark.com/parks/wind-creek-state-park/camping ('Bathhouses are located throughout the campground, with two laundry facilities in the park'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "summary": "alapark camping + park pages, 2026-10-12 engine cache, imagery: fees $28-96 confirmed (cache) + extra person $2.20 over 4 (max 8) + 4.25% resort fee in the note; water/electric all sites, sewer at 268, 50A at the premium section; 586 sites confirmed (now manual); showers + laundry; --AWH lakefront consistent (157 waterfront sites; peninsula pads at the shore); one campground, no split; pin on the southern peninsula loop (ok); phone confirmed.",
+  "flags": [
+    "WATERFRONT --AWH lakefront: consistent (not changed). The park's camping page says 'We have 157 waterfront sites' and the premium section has 'waterfront access'; summer Esri imagery shows pads along both shores of the peninsula at the pin (~32.8507,-85.9262) and around the premium point just north, at the full-pool edge over open ground. Lake Martin's published full pool (Alabama Power, 491 ft) not re-read; imagery is summer, lake full.",
+    "SPLIT: none. The campground's loops spread ~1.2 km over several fingers around the coves north of the pin but sit on one connected park road with one campground; the 'dedicated equestrian camping area' is a separate horse area (not part of this entry, not a lead: horse-only).",
+    "HORSE: the park's equestrian camping area is a separate dedicated area, not mixed into the general loops - no criteria problem.",
+    "PIN: stored 32.8507,-85.9262 is on the southernmost peninsula loop of the campground - ok.",
+    "UNREAD: reserve.alapark.com/wind-creek/campsites (per-site types, max lengths, current prices) - 403 to plain curl; the headless browser was refused by the same engine in p3-1026, so not retried. Max rig length not written (the 60-ft premium pads are not a park-wide figure).",
+    "PHONE: 256-329-0845 confirmed (park page 'Office').",
+    "WEBSITE: both stored links current (park page + engine root)."
+  ]
+}

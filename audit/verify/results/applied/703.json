@@ -1,0 +1,54 @@
+{
+  "id": 703,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232741 (plain curl 2026-12-18): 'WHITE OAK (CREEK) CAMPGROUND'; 'situated on the shores of Walter F. George Lake'; 'The campground offers 129 sites with electric and water hookups. Amenities include flush toilets, showers, drinking water, and three dump stations.'; 'This location is staffed. Please call (334) 687-3101 to speak with local staff.'; notices: 14 days in any 30, 12 people / 4 vehicles per site, checkout 3:00 PM, 'Gate is closed from 10 p.m. to 7 a.m. daily', 'Off-road vehicles not permitted'; facility_rules maxStay 14 rolling 30 days, minWeekendStay 0 and minHolidayWeekendStay 0 (soft); facility point 31.7761222,-85.1541556",
+    "https://www.recreation.gov/api/camps/campgrounds/232741/rates (plain curl 2026-12-18): Peak 2026-01-01..12-31 and 2027-01-01..12-31 (also 2028): STANDARD ELECTRIC $26; STANDARD ELECTRIC-86451 (double) $52",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232741&size=300 (plain curl 2026-12-18): 127 STANDARD ELECTRIC sites, all reservable, every one 50 A with water, no sewer attribute; equipment RV/Trailer/Tent, max vehicle 32-40 ft; 7 pull-through; site 110/111 the one double at $52; no Proximity to Water attributes; loops MPOI, OAKW, CVIE, RCHA",
+    "https://www.recreation.gov/api/camps/campgrounds/232741/campsites (plain curl 2026-12-18): 129 site points; MPOI centroid 31.7756,-85.1513, OAKW 31.7760,-85.1485, CVIE 31.7739,-85.1443, RCHA 31.7745,-85.1410; all-site centroid 31.7749,-85.1461",
+    "audit/recgov_calendar.json (232741, fetched 2026-09-20/10-20): nights selling in every month from late June 2026 through early April 2027",
+    "Esri World_Imagery exports 2026-12-18 (summer imagery, lake at full pool) with the rec.gov points plotted: shoreline rows MPOI 001-013, the 040-050 stretch, CVIE 072-083 and 088-093, RCHA 107-118 sit ~10-30 m from the water over open sand/grass edges"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 26, "nightly_high": 26, "currency": "USD", "checked": "2027", "note": "Every single site $26 a night, all year, in 2026 and 2027; the one double site (110/111) is $52."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232741/rates (Peak 2026 and 2027: STANDARD ELECTRIC $26, double $52) + catalog price_range, read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "never", "max_stay_nights": 14, "note": "Every site is reservable. No more than 14 nights in any 30 at the lake's campgrounds. The gate is closed from 10 p.m. to 7 a.m."},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232741 (127 of 127 reservable) + https://www.recreation.gov/api/camps/campgrounds/232741 (maxStay 14 rolling 30; 'Gate is closed from 10 p.m. to 7 a.m. daily'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232741 (every site Electric Hookup 50 + Water Hookup Yes) + record ('129 sites with electric and water hookups'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 129, "max_rig_ft": 40, "pull_through": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232741 ('offers 129 sites') + catalog (127 listed; max vehicle 32-40 ft; 7 pull-through), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "potable_water": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232741 ('flush toilets, showers, drinking water, and three dump stations'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "audit/recgov_calendar.json (232741: nights selling every month late June 2026 - early April 2027) + rec.gov rates (one Peak season 01-01..12-31 each year), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "summary": "rec.gov record/rates/catalog/points + calendar + imagery: fees $26 confirmed (2026-27; double $52 in note), all 127 sites reservable, 14 in 30, 50A + water confirmed, 129 sites max 40 with pull-throughs, showers/flush/water/dump, year-round; --AWH lakefront consistent (dozens of shoreline sites ~10-30 m from the water); pin at the west end ~160 m from site 001 (centroid optional); phone (none) -> 334-687-3101.",
+  "flags": [
+    "WATERFRONT --AWH lakefront: consistent (not changed). rec.gov points on summer Esri imagery (full pool): MPOI 001-013 along the south shore (e.g. 009 ~31.7754,-85.1518), CVIE 072-083 and 088-093 (e.g. 090 ~31.7731,-85.1437) and RCHA 107-118 (e.g. 116 ~31.7748,-85.1404) sit ~10-30 m from Walter F. George Lake over open sand/grass edges; all are reservable nightly 50 A sites a 23-ft rig fits (max vehicle 32-40 ft). Walter F. George's published summer pool (190 ft) not re-read (sam.usace.army.mil 403s plain curl); the imagery shows the lake at full summer level.",
+    "PHONE: none stored -> 334-687-3101 (rec.gov 'Please call (334) 687-3101 to speak with local staff'; this is the Walter F. George lake office line, no separate gate-house number is published).",
+    "PIN (optional): stored 31.7769,-85.1541 sits at the west entrance, ~160 m from site 001 at the MPOI loop's west end; the campground runs ~1.3 km east along the shore over four loops (MPOI, OAKW, CVIE, RCHA). The all-site centroid 31.7749,-85.1461 (~760 m east) is a better map point for the whole campground; within the 250 m rule as stored. NED elevation not read.",
+    "SPLIT: none. The four loops share one entrance road along the shore.",
+    "SEWER: no sewer attribute on any catalog site; left unknown (not written false).",
+    "SITES: rec.gov's description says 129 sites; the catalog lists 127 (one is the double 110/111).",
+    "WEBSITE: rec.gov 232741 is White Oak (Creek) Campground (current)."
+  ]
+}

@@ -50533,13 +50533,24 @@
     },
     "provenance": {
       "sites": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://www.alapark.com/parks/wind-creek-state-park/camping ('with 586 campsites'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://reserve.alapark.com/wind-creek/campsites (Calendar View, every campsite's price for the two weeks from 2026-10-13 and from 2027-06-15 with an Alabama zip, read 2026-10-12; Cheaha re-read with a Pennsylvania zip showed the same prices)",
-        "checked": "2026-10-12"
+        "source": "audit/state_park_fees/al_fees_2026-10-12.json + al_calendar_summary_2026-10-12.json (reserve.alapark.com/wind-creek Calendar View, read 2026-10-12; the engine 403s now) + https://www.alapark.com/parks/wind-creek-state-park/camping ('Rates are for 1-4 people. There will be a $2.20 charge for each additional person per night. Maximum of 8 people per site.'; '4.25% Resort Fee/Night'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "hookups": {
+        "source": "https://www.alapark.com/parks/wind-creek-state-park/camping ('All campsites have water and electrical hookups ... 268 sites with sewer hookups'; premium sites 'water, sewer, 50- or 30-amp electrical service'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "facilities": {
+        "source": "https://www.alapark.com/parks/wind-creek-state-park/camping ('Bathhouses are located throughout the campground, with two laundry facilities in the park'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "fees": {
@@ -50547,7 +50558,22 @@
       "nightly_high": 96,
       "currency": "USD",
       "checked": "2026",
-      "note": "$28-96 a night for an RV campsite. The price changes by site and night, higher on weekends and busy dates. No out-of-state rate. Every bookable night on the park's reservation calendar for two weeks from 2026-10-13 and from 2027-06-15, read 2026-10-12."
+      "note": "$28-96 a night for an RV campsite; the price changes by site and night, higher on weekends and busy dates. A 4.25% resort fee is added to each night. No out-of-state rate. Every bookable night on the park's reservation calendar for two weeks from 2026-10-13 and from 2027-06-15, read 2026-10-12.",
+      "extra_person": {
+        "included": 4,
+        "amount": 2.2,
+        "per": "night",
+        "max_people": 8
+      }
+    },
+    "hookups": {
+      "electric": 50,
+      "water": true,
+      "sewer": true
+    },
+    "facilities": {
+      "showers": true,
+      "laundry": true
     }
   },
   {
@@ -52300,21 +52326,66 @@
     },
     "provenance": {
       "hookups": {
-        "source": "recreation.gov campsite catalog (RIDB)",
-        "checked": "2026-09-18",
-        "method": "derived"
+        "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232741 (every site Electric Hookup 50 + Water Hookup Yes) + record ('129 sites with electric and water hookups'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://www.recreation.gov/api/camps/campgrounds/232741/rates (recreation.gov rate table, current seasons, standard/RV sites)",
-        "checked": "2026-10-09"
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232741/rates (Peak 2026 and 2027: STANDARD ELECTRIC $26, double $52) + catalog price_range, read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "booking": {
+        "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232741 (127 of 127 reservable) + https://www.recreation.gov/api/camps/campgrounds/232741 (maxStay 14 rolling 30; 'Gate is closed from 10 p.m. to 7 a.m. daily'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "sites": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232741 ('offers 129 sites') + catalog (127 listed; max vehicle 32-40 ft; 7 pull-through), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "facilities": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232741 ('flush toilets, showers, drinking water, and three dump stations'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "season": {
+        "source": "audit/recgov_calendar.json (232741: nights selling every month late June 2026 - early April 2027) + rec.gov rates (one Peak season 01-01..12-31 each year), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "fees": {
       "nightly_low": 26,
       "nightly_high": 26,
-      "currency": "USD"
+      "currency": "USD",
+      "checked": "2027",
+      "note": "Every single site $26 a night, all year, in 2026 and 2027; the one double site (110/111) is $52."
     },
-    "policy_ref": "federal:usace"
+    "policy_ref": "federal:usace",
+    "booking": {
+      "reservable": true,
+      "platform": "recreation.gov",
+      "fcfs": "never",
+      "max_stay_nights": 14,
+      "note": "Every site is reservable. No more than 14 nights in any 30 at the lake's campgrounds. The gate is closed from 10 p.m. to 7 a.m."
+    },
+    "sites": {
+      "count": 129,
+      "max_rig_ft": 40,
+      "pull_through": true
+    },
+    "facilities": {
+      "showers": true,
+      "flush_toilets": true,
+      "potable_water": true,
+      "dump": true
+    },
+    "season": {
+      "year_round": true
+    },
+    "phone": "334-687-3101"
   },
   {
     "id": 704,
@@ -333647,29 +333718,49 @@
     "waterfront": "not waterfront",
     "ownership": "federal",
     "website": "https://www.recreation.gov/camping/campgrounds/10380234",
-    "note": "USACE campground on Aliceville Lake (Tennessee-Tombigbee Waterway). Reservable online. --Claude",
-    "phone": "",
+    "note": "USACE campground on Gainesville Lake (Tennessee-Tombigbee Waterway) near Aliceville. The prime sites (26, 29-35, 37-40, 50) run along the shore road behind a belt of shoreline trees. --Claude",
+    "phone": "205-373-8806",
     "rating": {
       "stars": 4,
       "source": "rvlife"
     },
     "booking": {
-      "reservable": true
+      "reservable": true,
+      "platform": "recreation.gov",
+      "fcfs": "some_sites",
+      "max_stay_nights": 14,
+      "note": "Site 58 is first-come; the other 51 listed sites are reservable. 14 nights in any 30; on a non-prime site one 14-day extension may be granted, prime sites are 14 nights only. The online calendar shows every site closed in January 2027."
     },
     "provenance": {
       "booking": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10380234 (51 reservable, Site 58 not) + https://www.recreation.gov/api/camps/campgrounds/10380234 (maxStay 14 rolling 30; extension notice) + availability 2027-01, read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "hookups": {
-        "source": "recreation.gov campsite catalog (RIDB)",
-        "checked": "2026-09-18",
-        "method": "derived"
+        "source": "https://www.recreation.gov/api/camps/campgrounds/10380234 ('electrical and water connections') + catalog (Electricity Hookup 30/50 at sites 1-10; Water Hookup at all 52; no sewer attribute), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://www.recreation.gov/api/camps/campgrounds/10380234/rates (recreation.gov rate table, current seasons, standard/RV sites)",
-        "checked": "2026-10-09"
+        "source": "https://www.recreation.gov/api/camps/campgrounds/10380234/rates (Peak 2026/2027 Non-Prime $32, Prime $34; Off Peak 2027-01-01..02-28 $22) + availability month 2027-01 (all Closed), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "sites": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/10380234 ('The 60 \"Class A\" campsites') + catalog (driveway lengths 37-60 ft; 52 listed), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "facilities": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/10380234 (amenities: Showers, Flush Toilets, Dump Station), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "discounts": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/10380234 (notice 'The America The Beautiful Senior and Access cards are accepted at this campground for discount camping'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "hookups": {
@@ -333680,9 +333771,23 @@
     "fees": {
       "nightly_low": 32,
       "nightly_high": 34,
-      "currency": "USD"
+      "currency": "USD",
+      "checked": "2027",
+      "note": "Non-prime sites $32, prime sites $34 a night, March to December in 2026 and 2027. rec.gov also lists a $22 off-peak rate for January-February 2027, when the online calendar shows every site closed."
     },
-    "policy_ref": "federal:usace"
+    "policy_ref": "federal:usace",
+    "sites": {
+      "count": 60,
+      "max_rig_ft": 60
+    },
+    "facilities": {
+      "showers": true,
+      "flush_toilets": true,
+      "dump": true
+    },
+    "discounts": {
+      "interagency_senior_access": true
+    }
   },
   {
     "id": 4885,
@@ -336143,82 +336248,156 @@
     "id": 4930,
     "kind": "campground",
     "name": "Ditto Landing",
-    "location": "34.5758,-86.5581",
+    "location": "34.5751,-86.5538",
     "state": "AL",
-    "elevation_meters": 175.0,
+    "elevation_meters": 173.0,
     "waterfront": "pond",
     "ownership": "local",
     "website": "https://www.dittolanding.org/",
-    "note": "Public marina/campground on the Tennessee River at the south edge of Huntsville (Huntsville-Madison County Marina & Port Authority); RV sites with hookups, marina, boat ramps. Reservable. --Claude",
+    "note": "Public marina park on the Tennessee River at the south edge of Huntsville, run by the Huntsville-Madison County Marina & Port Authority. The RV loop circles a small pond east of the marina; the river is about 400 m away past the harbor. --Claude",
     "phone": "256-882-1057",
     "rating": {
       "stars": 4,
       "source": "rvlife"
     },
     "booking": {
-      "reservable": true
+      "reservable": true,
+      "platform": "campspot",
+      "url": "https://www.campspot.com/book/dittolanding",
+      "max_stay_nights": 14,
+      "note": "RVs over 25 years old must be approved by management before booking; skoolies only with advance approval. Tents not allowed November 1 - March 1."
     },
     "provenance": {
       "booking": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://www.dittolanding.org/rates.php ('** 2 week maximum RV booking **', age/skoolie rules, 'No tents - Nov 1 - March 1', Book Now -> campspot.com/book/dittolanding), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://www.dittolanding.org/rates.php (campground rates, read 2026-10-10)",
-        "checked": "2026-10-10"
+        "source": "https://www.dittolanding.org/rates.php (Campground/RV rates), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "hookups": {
+        "source": "https://www.dittolanding.org/faq ('electric service (30amp and 50amp), water service ... sewage hookup on over half of our sites') + rates page, read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "sites": {
+        "source": "https://www.dittolanding.org/faq ('We currently have 70'), read 2026-12-18; Campspot lists 61 RV + 2 tent sites",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "facilities": {
+        "source": "https://www.dittolanding.org/rates.php ('includes electric, water and bathhouse') + faq ('limited wi-fi', 'a dumping station on-site'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "fees": {
       "nightly_low": 23,
       "nightly_high": 27,
       "currency": "USD",
-      "note": "30-amp shaded (no sewer) $23, 50-amp shaded $27, full-hookup unshaded $27 per night; rates include a $1/night improvement fee."
+      "note": "30-amp shaded site (no sewer) $23, 50-amp shaded (no sewer) $27, unshaded full-hookup $27 a night; weekly $147-177. Rates include a $1 a night campground improvement fee.",
+      "checked": "2026"
+    },
+    "hookups": {
+      "electric": 50,
+      "water": true,
+      "sewer": true
+    },
+    "sites": {
+      "count": 70
+    },
+    "facilities": {
+      "showers": true,
+      "dump": true,
+      "wifi": true
     }
   },
   {
     "id": 4931,
     "kind": "campground",
     "name": "Goose Pond Colony",
-    "location": "34.5953,-86.0802",
+    "location": "34.5929,-86.0699",
     "state": "AL",
-    "elevation_meters": 180.0,
+    "elevation_meters": 187.0,
     "waterfront": "lakefront",
     "ownership": "local",
-    "website": "https://goosepond.org/",
-    "note": "City of Scottsboro resort (Parks & Recreation Board) on Lake Guntersville (314 acres given by TVA in 1969); 150-site campground, marina, golf. Reservable. --Claude",
-    "phone": "",
+    "website": "https://goosepond.org/campground",
+    "note": "City of Scottsboro resort (Parks & Recreation Board) on Lake Guntersville, on land given by TVA in 1969, with a marina and golf course. Mostly long-term: about 44 of its 147 RV lots (the blue waterfront, green water-view and yellow pull-through lots) are sold by the night, plus 7 primitive tent sites; the rest are 30-day lots. The waterfront lots sit along the shore by the campground docks. --Claude",
+    "phone": "256-912-0075",
     "rating": {
       "stars": 4,
       "source": "rvlife"
     },
     "sites": {
-      "count": 150
+      "count": 147,
+      "pull_through": true
     },
     "booking": {
-      "reservable": true
+      "reservable": true,
+      "platform": "phone",
+      "min_stay": [
+        {
+          "nights": 3,
+          "applies": "holiday"
+        }
+      ],
+      "max_stay_nights": 14,
+      "note": "Reserve by phone. The 14-day limit is TVA's rule for the short-term (blue, green, yellow) lots; those lots rent monthly only November-February, and the white lots are 30-day lots. Arrivals after the office closes pick a site without an orange tag and pay the next morning."
     },
     "provenance": {
       "sites": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://goosepond.org/campground ('Our 147 campsites'; 'Pull Through' rate class; map 'Pull-thru Lots'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "booking": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://goosepond.org/campground ('How do I reserve? Contact our office directly at (256) 912-0075'; holiday '3 night stay minimum'; 'Maximum stay on TVA public lands is 14 days monthly'; 'Can be rented monthly during November-February only'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://goosepond.org/campground (rates, read 2026-10-10)",
-        "checked": "2026-10-10"
+        "source": "https://goosepond.org/campground (Rates; 'Taxes and Fees 12% Tax, Daily Lodging Fee $1, Sewer Daily Charge $1'; 'Senior Discount Guests 65 and older receive $3 off daily rates only'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "hookups": {
+        "source": "https://goosepond.org/campground ('30/50 Amp Full Hook Sites'; 'All 147 campsites include full sewer hookup'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "facilities": {
+        "source": "https://goosepond.org/campground ('Three Bathhouses ... hot water'; 'WiFi is available throughout the campground'; map 'General Store'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "season": {
+        "source": "https://goosepond.org/campground (campground office hours 'March-October' and 'November-February'; nightly and November-February monthly rates), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "fees": {
-      "nightly_low": 41.2,
+      "nightly_low": 44.56,
       "nightly_high": 54.64,
       "currency": "USD",
-      "note": "RV sites $41.20-49.04 per night plus 12% tax (holidays up to $54.64), plus $1 lodging and $1 sewer daily charges; seniors 65+ $3 off; primitive $20.04-29."
+      "note": "Water-view and pull-through sites $44.56, waterfront sites $49.04 a night plus 12% tax; holidays $50.16-54.64. A $1 daily lodging fee and a $1 daily sewer charge are added. Guests 65 and older get $3 off daily rates. Weekly $234-301.20.",
+      "checked": "2026"
+    },
+    "hookups": {
+      "electric": 50,
+      "water": true,
+      "sewer": true
+    },
+    "facilities": {
+      "showers": true,
+      "wifi": true,
+      "camp_store": true
+    },
+    "season": {
+      "year_round": true
     }
   },
   {
@@ -336429,10 +336608,10 @@
     "location": "32.8581,-86.4540",
     "state": "AL",
     "elevation_meters": 109.0,
-    "waterfront": "lakeview",
+    "waterfront": "not waterfront",
     "ownership": "local",
     "website": "https://chiltoncounty.org/higgins-ferry-park/",
-    "note": "Chilton County Parks & Recreation park on Lake Mitchell (Coosa River); 28 full-hookup RV sites plus 5 primitive, bathhouse, swimming area, boat launch. Reservable. --Claude",
+    "note": "Chilton County park on Lake Mitchell (Coosa River) with a boat launch, fishing docks, a swimming area and a playground. No alcohol in the park. Hilly, wooded loops; some pads are steep. --Claude",
     "phone": "205-312-1146",
     "rating": {
       "stars": 4,
@@ -336440,56 +336619,75 @@
     },
     "hookups": {
       "water": true,
-      "sewer": true
+      "sewer": true,
+      "electric": 50,
+      "note": "50-amp only at sites 1-10, which take trailers and fifth wheels only; motorhomes use sites 11-28 (30 amp)."
     },
     "sites": {
-      "count": 33
+      "count": 33,
+      "max_rig_ft": 50,
+      "note": "Sites 11-28, the only ones open to motorhomes, hold up to 35 ft; 40-50 ft only at trailer-only sites 1-5."
     },
     "facilities": {
-      "showers": true
+      "showers": true,
+      "flush_toilets": true
     },
     "booking": {
-      "reservable": true
+      "reservable": true,
+      "platform": "roverpass",
+      "url": "https://www.roverpass.com/c/higgins-ferry-park-clanton-al/",
+      "max_stay_nights": 90
     },
     "provenance": {
       "hookups": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "Campground map HigginsFerry-01-1.jpg ('Sites 1-10 5th wheel or bumper pull camper only Full hookup (30 & 50 amp)'; 'Sites 11-28 are full hookup (30 amp only)'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "sites": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "Campground map HigginsFerry-01-1.jpg (28 RV sites + primitive 1-5; 'Site 5 will hold up to a 50ft camper'; 'Sites 11-24 will hold up to 35ft camper/RV'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "facilities": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://www.roverpass.com/c/higgins-ferry-park-clanton-al/ ('full bathhouse with showers') + campground map (BATHHOUSE), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "booking": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://chiltoncounty.org/higgins-ferry-park/ ('CLICK HERE to reserve a spot today' -> RoverPass) + fees page ('Long term stays are limited to 90 days per site'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "discounts": {
-        "source": "Good Sam campground directory",
-        "checked": "2026-09-20",
-        "method": "derived"
+        "source": "https://chiltoncounty.org/higgins-ferry-fees-and-rates/, read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://chiltoncounty.org/higgins-ferry-fees-and-rates/ (rates, read 2026-10-10)",
-        "checked": "2026-10-10"
+        "source": "https://chiltoncounty.org/higgins-ferry-fees-and-rates/, read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "season": {
+        "source": "https://chiltoncounty.org/higgins-ferry-park/ ('Open 7 days a week, 24 hours a day.'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "discounts": {
-      "military": true
+      "military": true,
+      "note": "25% off nightly rates for active military, veterans, first responders and seniors 65+ (not on weekly or monthly rates)."
     },
     "fees": {
       "nightly_low": 35,
       "nightly_high": 35,
       "currency": "USD",
-      "note": "Full hookup RV site $35/day, $170/week; primitive $15/day."
+      "note": "Full-hookup RV sites $35 a night, $170 a week, plus 9% lodging tax; primitive sites $15. 25% off nightly rates for active military, veterans, first responders and seniors 65+.",
+      "checked": "2026"
+    },
+    "season": {
+      "year_round": true
     }
   },
   {
@@ -336715,44 +336913,52 @@
     "id": 4941,
     "kind": "campground",
     "name": "Honeycomb Campground",
-    "location": "34.45105,-86.33521",
+    "location": "34.4468,-86.3375",
     "state": "AL",
-    "elevation_meters": 215.0,
+    "elevation_meters": 201.0,
     "waterfront": "lakefront",
     "ownership": "private",
-    "website": "https://www.campspot.com/park/honeycomb-campground-grant-al",
-    "note": "Campground and day-use area on Lake Guntersville near Grant, with a swim beach and boat rentals; most sites have water and electric. --Claude",
-    "phone": "256-582-9884",
+    "website": "https://gocampalabama.com/honeycomb-campground/\nhttps://www.campspot.com/park/honeycomb-campground-grant-al",
+    "note": "Campground and day-use area on TVA land on Lake Guntersville near Grant, with a swim beach, a marina with boat rentals and rental cabins. No alcohol (federal property). --Claude",
+    "phone": "256-582-9882",
     "rating": {
       "stars": 4,
       "source": "rvlife"
     },
     "hookups": {
-      "water": true
+      "water": true,
+      "electric": 50,
+      "sewer": false,
+      "note": "No sewer: a dump station, and a pump-out service with fewer days in fall and winter."
     },
     "sites": {
-      "count": 130
+      "count": 130,
+      "max_rig_ft": 50,
+      "pull_through": false
     },
     "facilities": {
       "showers": true,
       "camp_store": true,
-      "dump": true
+      "dump": true,
+      "flush_toilets": true,
+      "laundry": true,
+      "wifi": true
     },
     "provenance": {
       "hookups": {
-        "source": "note prose (cleaned out of the note 2026-10-13)",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://gocampalabama.com/honeycomb-campground/ ('50/30/20 amp electric & water hookups'; 'There is a dump station on site and a pumping service is available'; 'Honeycomb offers a Honey Wagon pump-out service. The service days are limited during the Fall/Winter season.'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "sites": {
-        "source": "note prose (cleaned out of the note 2026-10-13)",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "gocampalabama.com ('130 campsites') + Campspot (rvLengthMax up to 50; 'All sites are back-in only.'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "facilities": {
-        "source": "note prose (cleaned out of the note 2026-10-13)",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "gocampalabama.com ('general store and laundry room'; 'renovated bath houses'; 'dump station on site') + Campspot features ('Internet Access', 'Showers'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "discounts": {
         "source": "Good Sam campground directory",
@@ -336760,12 +336966,19 @@
         "method": "derived"
       },
       "fees": {
-        "source": "https://www.campspot.com/park/honeycomb-campground-grant-al (each RV site type's price breakdown for one night from 2026-10-20, 2026-10-24, 2026-11-10, 2026-11-14, 2 adults; a 2-night quote for the campground fee; campspot_recheck_2026-10-13.jsonl), read 2026-10-13",
-        "checked": "2026-10-13"
+        "source": "Campspot engine and marketplace searches for 2027-01-12, 2027-04-13, 2027-06-08 and 2027-06-12 (totals less the $10 fee), read 2026-12-18; gocampalabama.com ('A one-time reservation fee of $10 is charged for each booking')",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "booking": {
-        "source": "https://www.campspot.com/park/honeycomb-campground-grant-al (one-night search for 2026-10-20, read 2026-10-12)",
-        "checked": "2026-10-12"
+        "source": "Campspot engine ('There is a 2 night minimum over the requested period of time', 2027-01-12 and 2027-04-13) + gocampalabama.com ('3-night minimum stay is required on Holiday Weekends'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "season": {
+        "source": "Campspot (resortClosedDates []; RV sites quoted for 2027-01-12) + gocampalabama.com (pump-out 'limited during the Fall/Winter season'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "discounts": {
@@ -336778,17 +336991,25 @@
         {
           "nights": 2,
           "applies": "always"
+        },
+        {
+          "nights": 3,
+          "applies": "holiday"
         }
       ],
-      "note": "Campspot asks 2 nights on every site type even for an October weeknight (2026-10-20)."
+      "note": "Campspot asks 2 nights on weekday searches in January and April 2027.",
+      "url": "https://www.campspot.com/book/honeycombcampground"
     },
     "fees": {
       "nightly_low": 32,
-      "nightly_high": 42.3,
+      "nightly_high": 43,
       "currency": "USD",
       "reservation_fee": 10,
-      "checked": "2026",
-      "note": "The Campspot marketplace, one night for 2 adults from a Tuesday and from a Saturday, site rate before tax - October 2026 (20th and 24th): Non-waterfront $32 ($38.70 on the Saturday); Waterfront $34.40 ($42.30 on the Saturday). November 2026 (10th and 14th): Non-waterfront $32 ($34.40 on the Saturday); Waterfront $34.40 ($37.60 on the Saturday). Plus the park's $10 campground fee, once per stay. Read 2026-10-13."
+      "checked": "2027",
+      "note": "Campspot, 2 adults, site rate before tax: non-waterfront $32 (June 2027 weekdays) to $40 (January and April 2027 weekdays); waterfront $34.40 to $43. Plus a $10 reservation fee per booking."
+    },
+    "season": {
+      "year_round": true
     }
   },
   {
@@ -336848,63 +337069,6 @@
     }
   },
   {
-    "id": 4943,
-    "kind": "campground",
-    "name": "Gulf Breeze RV Resort",
-    "location": "30.3096,-87.6884",
-    "state": "AL",
-    "elevation_meters": 9.0,
-    "waterfront": "not waterfront",
-    "ownership": "private",
-    "website": "https://thegulfbreezervresort.com/",
-    "note": "Large RV-only resort about 5 miles from the Gulf Shores beaches; 254 full-hookup sites (rigs to 80 ft), pull-throughs, indoor and outdoor pools, an internal fishing lake, and rental cabins. Short- and long-term. --Claude",
-    "phone": "251-968-8884",
-    "rating": {
-      "stars": 4,
-      "source": "rvlife"
-    },
-    "hookups": {
-      "water": true,
-      "sewer": true
-    },
-    "sites": {
-      "count": 254,
-      "max_rig_ft": 80,
-      "pull_through": true
-    },
-    "provenance": {
-      "hookups": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
-      },
-      "sites": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
-      },
-      "discounts": {
-        "source": "Good Sam campground directory",
-        "checked": "2026-09-20",
-        "method": "derived"
-      },
-      "fees": {
-        "source": "https://thegulfbreezervresort.com/ (Newbook: 'RV Sites From $53.00 / night'), read 2026-10-14",
-        "checked": "2026-10-14"
-      }
-    },
-    "discounts": {
-      "good_sam": true,
-      "military": true
-    },
-    "fees": {
-      "nightly_low": 53,
-      "currency": "USD",
-      "checked": "2026",
-      "note": "RV sites from $53 a night; $47.70 with the 10% Good Sam discount. Read 2026-10-14."
-    }
-  },
-  {
     "id": 4944,
     "kind": "campground",
     "name": "Sun Runners RV Park",
@@ -336960,7 +337124,7 @@
     "waterfront": "not waterfront",
     "ownership": "private",
     "website": "https://www.winnerscirclervresort.com/",
-    "note": "RV resort near Bellingrath Gardens at Theodore on a 20-acre site; 100 full-hookup sites (30/50-amp), pull-throughs, a lazy-river pool, dog park, fishing pond, fitness center, and tiny-home cabins. --Claude",
+    "note": "RV resort near Bellingrath Gardens at Theodore on a 20-acre site, with a lazy-river pool, dog park, catch-and-release fishing pond, fitness center and a tiny-home cabin. Many sites hold long-term residents (a June 2026 review calls it 'more of a resident rv park'); weekly and monthly rates by phone. Some pads are dirt and can hold water after heavy rain. --Claude",
     "phone": "251-653-1034",
     "rating": {
       "stars": 4.5,
@@ -336977,14 +337141,14 @@
     },
     "provenance": {
       "hookups": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://winnerscirclervresort.com/ ('Full Hookups 30/50 Amp'; FAQ 'pull-through and back-in sites with full hookups, offering both 30 and 50-amp service'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "sites": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://winnerscirclervresort.com/ ('20-acre RV campground with 100 spaces'; 'Pull Through Campsites'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "discounts": {
         "source": "Good Sam campground directory",
@@ -336994,6 +337158,21 @@
       "fees": {
         "source": "https://bookingsus.newbook.cloud/winnerscirclervresort/index.php ('Newbook: RV Sites From $39.86 / night', read 2026-10-11)",
         "checked": "2026-10-11"
+      },
+      "facilities": {
+        "source": "https://winnerscirclervresort.com/ ('Shower House Laundry Room ... Basic WiFi'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "season": {
+        "source": "https://winnerscirclervresort.com/ (FAQ 'Winner's Circle RV Resort remains open throughout the year'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "booking": {
+        "source": "https://winnerscirclervresort.com/ ('online booking system or by reaching out to our reservations team'; 'Call for weekly/monthly discounts!'; Reserve button -> bookingsus.newbook.cloud/winnerscirclervresort), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "discounts": {
@@ -337004,6 +337183,20 @@
       "nightly_low": 39.86,
       "currency": "USD",
       "note": "RV sites from $39.86/night (Newbook booking engine)."
+    },
+    "facilities": {
+      "showers": true,
+      "laundry": true,
+      "wifi": true
+    },
+    "season": {
+      "year_round": true
+    },
+    "booking": {
+      "reservable": true,
+      "platform": "operator",
+      "url": "https://bookingsus.newbook.cloud/winnerscirclervresort/index.php",
+      "note": "Online booking on the park's Newbook engine or by phone; weekly and monthly discounts by phone."
     }
   },
   {
@@ -960042,40 +960235,64 @@
     "waterfront": "not waterfront",
     "website": "https://talladegacreekside.my.canva.site/",
     "phone": "256-362-9053",
-    "note": "Small campground beside Choccolocco Creek outside Talladega with RV sites, cabins and kayak/tube rentals and shuttles on the creek. Full RV sites (30/50 amp); race-weekend reservations carry their own cancellation terms. --Claude",
+    "note": "Small family-run campground on Cheaha Creek outside Talladega: about a dozen grass RV sites in an open field beside the creek, plus cabins, with kayak and tube rentals and shuttles for floats that end at the campground. Busy on float days in summer and on Talladega Superspeedway race weeks. --Claude",
     "rating": {
       "stars": 4.5,
       "price_tier": 2,
       "source": "rvlife"
     },
     "hookups": {
-      "electric": 50
+      "electric": 50,
+      "water": true,
+      "sewer": true
     },
     "provenance": {
       "hookups": {
-        "source": "note prose (cleaned out of the note 2026-11-07)",
-        "checked": "2026-10-09",
-        "method": "derived"
+        "source": "https://talladegacreekside.my.canva.site/rv-and-camping-rates-website-page ('FULL RV (30/50 AMP)'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://talladegacreekside.my.canva.site/rv-and-camping-rates-website-page (audit/price_research/note_priced_2026-10-15/pages.jsonl), read 2026-10-15",
-        "checked": "2026-10-15"
+        "source": "https://talladegacreekside.my.canva.site/rv-and-camping-rates-website-page ('FULL RV (30/50 AMP) Per Night: $40.00 + tax Race Rate: $80.00 per night + tax'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "discounts": {
-        "source": "Good Sam campground directory",
-        "checked": "2026-10-20",
-        "method": "derived"
+        "source": "https://talladegacreekside.my.canva.site/rv-and-camping-rates-website-page ('Passport America, Coast to Coast, Good Sam's Club and RPI/Enjoy America discounts on nightly rates only. Discount club rates are not valid on holiday weekends, or during the weeks of Talladega Superspeedway Races.'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "facilities": {
+        "source": "https://talladegacreekside.my.canva.site/about-us ('a bathhouse with showers and restrooms'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "booking": {
+        "source": "https://talladegacreekside.my.canva.site/contact-us-website-page ('MOBILE NUMBER: 1(256)362-9053 TEXT WORKS BEST! ... Tuesday-Wednesday CLOSED') + rates page ('1 night's deposit required to confirm reservations'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "fees": {
       "nightly_low": 40,
-      "nightly_high": 40,
+      "nightly_high": 80,
       "currency": "USD",
       "checked": "2026",
-      "note": "Talladega Creekside: $40 a night plus tax; race weeks $80. Read 2026-10-15."
+      "note": "Full-hookup RV site $40 a night plus tax; $80 a night during Talladega Superspeedway race weeks."
     },
     "discounts": {
-      "good_sam": false
+      "good_sam": false,
+      "passport_america": true,
+      "note": "Passport America, Coast to Coast, Good Sam and RPI/Enjoy America discounts on nightly rates only, not on holiday weekends or during race weeks."
+    },
+    "facilities": {
+      "showers": true,
+      "flush_toilets": true
+    },
+    "booking": {
+      "reservable": true,
+      "platform": "phone",
+      "note": "Reserve by phone or text (texting works best); one night's deposit confirms a reservation. The office is closed Tuesday and Wednesday. Race-week reservations carry their own deposit and cancellation terms."
     }
   },
   {
@@ -960484,7 +960701,7 @@
     "waterfront": "not waterfront",
     "website": "https://www.campspot.com/book/hilltop-rv-park",
     "phone": "251-229-5880",
-    "note": "RV park at Robertsdale with a clubhouse and special events.  Children are allowed for single-night stays, not by the week or month. --Claude",
+    "note": "RV park off I-10 at Robertsdale with a clubhouse; many sites are long-term, with nightly pull-throughs. Children are allowed for single-night stays, not by the week or month. --Claude",
     "rating": {
       "stars": 4.0,
       "price_tier": 2,
@@ -960497,7 +960714,9 @@
     },
     "booking": {
       "reservable": true,
-      "platform": "campspot"
+      "platform": "campspot",
+      "url": "https://www.campspot.com/book/hilltop-rv-park",
+      "note": "Stays of a month or longer need a signed agreement. A cancellation forfeits one night."
     },
     "provenance": {
       "facilities": {
@@ -960505,21 +960724,24 @@
         "checked": "2026-10-13"
       },
       "booking": {
-        "source": "note prose (cleaned out of the note 2026-10-13)",
-        "checked": "2026-10-09",
-        "method": "derived"
+        "source": "Campspot park record terms and refund policy, read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "hookups": {
-        "source": "https://www.campspot.com/book/hilltop-rv-park (Campspot park record and RV site types' amenities: 30-Amp, 50-Amp, Sewer Hook-Up, Water Hook-Up), read 2026-10-13",
-        "checked": "2026-10-13"
+        "source": "Campspot search 2026-12-29 (site amenities '30-Amp | 50-Amp ... Sewer Hook-Up | Water Hook-Up'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "sites": {
-        "source": "https://www.campspot.com/book/hilltop-rv-park (site type 'Standard Pull-Through RV Site', 9 sites; campspot_tier_2026-10-13.jsonl), read 2026-10-13",
-        "checked": "2026-10-13"
+        "source": "Campspot park map (84 campsite shapes) + search 2026-12-29 ('Fits vehicles up to 80 feet long'; 'Standard Pull-Through RV Site'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://www.campspot.com/book/hilltop-rv-park (Campspot's pricing for each RV site type, one night from 2026-10-17, 2026-10-20, 2 adults; two nights from each Tuesday for the park's fees; campspot_tier_2026-10-13.jsonl), read 2026-10-13",
-        "checked": "2026-10-13"
+        "source": "Campspot search 2026-12-29 ('$41.00 Avg per night' both RV types), read 2026-12-18; October 2026 read 2026-10-13",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "discounts": {
         "source": "Good Sam campground directory",
@@ -960533,7 +960755,9 @@
       "sewer": true
     },
     "sites": {
-      "pull_through": true
+      "pull_through": true,
+      "count": 84,
+      "max_rig_ft": 80
     },
     "fees": {
       "nightly_low": 39,
@@ -960541,7 +960765,7 @@
       "currency": "USD",
       "reservation_fee": 2,
       "checked": "2026",
-      "note": "Read on Campspot: one night for 2 adults, site rate before tax, every RV site type a 23-ft rig fits (Standard Back-In RV Site and Standard Pull-Through RV Site). October 2026: $39, Tuesday and Saturday alike. June 2027 isn't open for booking yet. Plus the park's $2 'Booking Fee', once per stay. Read 2026-10-13."
+      "note": "Read on Campspot: one night for 2 adults, every RV site type a 23-ft rig fits (Standard Back-In and Standard Pull-Through). $39 a night in October 2026, before tax, plus the park's $2 booking fee once per stay; a December 2026 night listed at the same $41 total. Campers reported paying $40-45 in 2026."
     },
     "discounts": {
       "good_sam": false,

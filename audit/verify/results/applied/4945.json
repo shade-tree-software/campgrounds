@@ -1,0 +1,50 @@
+{
+  "id": 4945,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://winnerscirclervresort.com/ (plain curl 2026-12-18): 'our 20-acre RV campground with 100 spaces and a tiny home cabin rental! We've done a big renovation to provide full hookups'; 'Call for weekly/monthly discounts!'; AMENITIES 'Full Hookups 30/50 Amp Pull Through Campsites Shower House Laundry Room Fitness Center Tiny Home Cabin Rental Basic WiFi Propane Resort Style Pool Dog Park Community Kitchen & Rec Room Catch-and-Release Fishing Pond'; FAQ 'pull-through and back-in sites with full hookups, offering both 30 and 50-amp service', 'You can secure your spot in advance through our convenient online booking system', 'Our resort is equipped to accommodate RVs of all sizes', 'Yes, Winner's Circle RV Resort remains open throughout the year'; phone 251-653-1034; 'BOOK A RESERVATION' -> bookingsus.newbook.cloud/winnerscirclervresort",
+    "https://bookingsus.newbook.cloud/winnerscirclervresort/index.php (headless browser, default UA, 2026-12-18): searches for one night, 2 adults, equipment 'Motor Home' 23 ft (and a 35-ft test) arriving 2026-12-29, 2027-01-12 and 2027-04-13 each answered 'There are no Sites available at the requested Size. Please contact our friendly staff on 251-653-1034 to check for additional availability and make a Booking.'; no rate shown; 'Someone recently Booked: Back In FHU (PF) about 1 day ago'",
+    "audit/price_research/residue_6.json (Newbook, read 2026-10-11): 'Newbook: RV Sites From $39.86 / night'",
+    "RV Life Algolia park index (objectID 78, plain GET 2026-12-18): 4.5 stars, price_level 2, not closed; https://campgrounds.rvlife.com/api/reviews/park/78: 107 reviews; latest five - Nov 2026 $50 (military discount), Oct 2026, Jun 2026 $54 pull-through 81 ('This is more of a resident rv park, but the local residents are super nice. We stayed overnight'), Jun 2026 $65 pull-through 11 ('Dirt pads.' 'Our site #11 flooded'), Jun 2026 $50 (military)",
+    "Google Maps panel (headless, default UA, 2026-12-18): 'Winner's Circle RV Resort', 7970 Bellingrath Rd, phone +1 251-653-1034, site winnerscirclervresort.com, point 30.52557,-88.17059 (the office on Bellingrath Rd); rating and review count hidden in the limited view; allcampsandparks has no page (404)",
+    "audit/price_research/gateways.py 30.5248,-88.1742: 'none within 40 km; nearest: New Orleans 193 km'",
+    "Esri World_Imagery export 2026-12-18: RV rows on the west half of the property (around 30.5250,-88.1735) with the pond and pool south of them; ~60-80 RVs parked; office at the Bellingrath Rd entrance ~350 m east"
+  ],
+  "groups": {
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://winnerscirclervresort.com/ ('Full Hookups 30/50 Amp'; FAQ 'pull-through and back-in sites with full hookups, offering both 30 and 50-amp service'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 100, "pull_through": true},
+      "source": "https://winnerscirclervresort.com/ ('20-acre RV campground with 100 spaces'; 'Pull Through Campsites'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true, "wifi": true},
+      "source": "https://winnerscirclervresort.com/ ('Shower House Laundry Room ... Basic WiFi'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://winnerscirclervresort.com/ (FAQ 'Winner's Circle RV Resort remains open throughout the year'), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://bookingsus.newbook.cloud/winnerscirclervresort/index.php", "note": "Online booking on the park's Newbook engine or by phone; weekly and monthly discounts by phone."},
+      "source": "https://winnerscirclervresort.com/ ('online booking system or by reaching out to our reservations team'; 'Call for weekly/monthly discounts!'; Reserve button -> bookingsus.newbook.cloud/winnerscirclervresort), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "RV resort near Bellingrath Gardens at Theodore on a 20-acre site, with a lazy-river pool, dog park, catch-and-release fishing pond, fitness center and a tiny-home cabin. Many sites hold long-term residents (a June 2026 review calls it 'more of a resident rv park'); weekly and monthly rates by phone. Some pads are dirt and can hold water after heavy rain. --Claude",
+  "summary": "Operator site + Newbook (headless) + RV Life + Google panel + imagery: FHU 30/50 now manual, 100 sites + pull-throughs manual, showers/laundry/wifi, year-round, Newbook booking; fees left at the 2026-10-11 engine read ($39.86 'From', not re-readable: the engine offered no site to a 23-ft motorhome on three sample dates); camper reports 2026 $50-65 -> BORDERLINE price + long-stay keep-with-caveat for the reviewer; not waterfront confirmed (fishing pond only); pin ok; phone confirmed.",
+  "flags": [
+    "PRICE GATE (private, BORDERLINE): the operator's Newbook engine showed 'RV Sites From $39.86 / night' on 2026-10-11 (audit/price_research/residue_6.json); on 2026-12-18 it offered no site at all to a 23-ft motorhome (nor a 35-ft test) for one night arriving 2026-12-29, 2027-01-12 or 2027-04-13 ('There are no Sites available at the requested Size. Please contact our friendly staff'), so no current operator rate could be read. RV Life camper reports in 2026: $54 (June, pull-through 81), $65 (June, site 11), $50 with the military discount (June, November). No gateway within 40 km (New Orleans 193 km); not a Good Sam Park (directory false); military discount true (directory + reviews). Passes only on the October 'From $39.86' operator figure; camper-paid summer rates are over $50. RV Life 4.5 from 107 reviews ($$); Google rating/count hidden in the headless view and allcampsandparks has no page - unread.",
+    "LONG-STAY (BORDERLINE, keep with caveat per AWH 2026-12-07): 'Call for weekly/monthly discounts!' on the home page; a June 2026 RV Life review: 'This is more of a resident rv park, but the local residents are super nice. We stayed overnight'. The engine's empty answers on three dates (Dec, Jan, Apr) may mean the nightly sites are full or few - nightly share unmeasured (no site map with nightly/monthly split). Test 2 passes (online engine + FAQ 'Can I make a reservation in advance? Certainly!'); tests 1, 3, 5 pass (no seasonal-only, no lots sold, no membership). Proposed note carries the resident caveat.",
+    "WATERFRONT: 'not waterfront' confirmed - the only water is the park's own catch-and-release fishing pond (~0.3 ha on imagery, a pond under 5 acres, no pond-view value).",
+    "PIN: stored 30.5248,-88.1742 is on the west RV rows, ~100 m from the site area's centre (~30.5250,-88.1735) - ok. Google's point 30.52557,-88.17059 is the office at the Bellingrath Rd entrance ~350 m east.",
+    "FEES: stored $39.86 left as is (2026-10-11 engine read); nothing current to confirm or replace it with from the operator.",
+    "PHONE/WEBSITE: 251-653-1034 and winnerscirclervresort.com confirmed (Google lists the same); the stored www. host redirects to the bare domain."
+  ]
+}

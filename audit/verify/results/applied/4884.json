@@ -1,0 +1,56 @@
+{
+  "id": 4884,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/10380234 (plain curl 2026-12-18): 'Cochrane Campground on Gainesville Lake of the Tennessee Tombigbee Waterway'; 'The 60 \"Class A\" campsites provide concrete pads, picnic tables, grills, lantern posts, fire rings, electrical and water connections, and plenty of shade.'; facility phone 205-373-8806; amenities incl. Flush Toilets, Pit Toilets, Showers, Dump Station, Boat Ramp; notice 'A limit of 8 people per site. The America The Beautiful Senior and Access cards are accepted ...' and the Tenn-Tom extension policy (14 days, one 14-day extension on a non-prime site, prime sites 14 days only); facility_rules maxStay 14 rolling 30 days (2026-03-01..2028-09-30); facility point 33.08342,-88.26505",
+    "https://www.recreation.gov/api/camps/campgrounds/10380234/rates (plain curl 2026-12-18): Peak 2026-03-01..12-31 and 2027-03-01..12-31 Non-Prime $32, Prime Site $34; Off Peak 2027-01-01..02-28 'Overnight Camping' $22",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10380234&size=300 (plain curl 2026-12-18): 52 STANDARD ELECTRIC sites, 51 reservable (Site 58 not); water at every site; electricity tagged 30/50 at sites 1-10 and 30 at 34 and 41, untagged elsewhere; no sewer attribute; driveway lengths 37-60 ft; no permitted-equipment list; prime ($34) sites 26, 29-35, 37-40, 50; site photos (cdn.recreation.gov, 2026)",
+    "https://www.recreation.gov/api/camps/campgrounds/10380234/campsites (plain curl 2026-12-18): 60 site points, centroid 33.08274,-88.26656",
+    "https://www.recreation.gov/api/camps/availability/campground/10380234/month (plain curl 2026-12-18): December 2026 nights Available/Reserved on most sites; January 2027 every site 'Closed' every night",
+    "audit/recgov_calendar.json (10380234, fetched 2026-09-20/10-20): nights selling June-October 2026; November 2026-May 2027 not loaded then",
+    "Esri World_Imagery exports 2026-12-18 (summer) with the rec.gov points plotted + rec.gov photos of sites 30, 31, 33: the prime row 26/29-33/50 sits along the shore road ~15-35 m from Gainesville Lake (~250 m+ wide here) behind a continuous belt of shoreline trees; 35-40 ~35-45 m back in the same trees; the photos show pads ending on shaded grass with a tree line beyond and no open water in view"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 32, "nightly_high": 34, "currency": "USD", "checked": "2027", "note": "Non-prime sites $32, prime sites $34 a night, March to December in 2026 and 2027. rec.gov also lists a $22 off-peak rate for January-February 2027, when the online calendar shows every site closed."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/10380234/rates (Peak 2026/2027 Non-Prime $32, Prime $34; Off Peak 2027-01-01..02-28 $22) + availability month 2027-01 (all Closed), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14, "note": "Site 58 is first-come; the other 51 listed sites are reservable. 14 nights in any 30; on a non-prime site one 14-day extension may be granted, prime sites are 14 nights only. The online calendar shows every site closed in January 2027."},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A10380234 (51 reservable, Site 58 not) + https://www.recreation.gov/api/camps/campgrounds/10380234 (maxStay 14 rolling 30; extension notice) + availability 2027-01, read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": false},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/10380234 ('electrical and water connections') + catalog (Electricity Hookup 30/50 at sites 1-10; Water Hookup at all 52; no sewer attribute), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 60, "max_rig_ft": 60},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/10380234 ('The 60 \"Class A\" campsites') + catalog (driveway lengths 37-60 ft; 52 listed), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/10380234 (amenities: Showers, Flush Toilets, Dump Station), read 2026-12-18",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {"interagency_senior_access": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/10380234 (notice 'The America The Beautiful Senior and Access cards are accepted at this campground for discount camping'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "USACE campground on Gainesville Lake (Tennessee-Tombigbee Waterway) near Aliceville. The prime sites (26, 29-35, 37-40, 50) run along the shore road behind a belt of shoreline trees. --Claude",
+  "summary": "rec.gov record/rates/catalog/points/availability + imagery + site photos: fees $32-34 confirmed (2026-27; Jan-Feb $22 off-peak rate while the calendar shows closed, in note), booking some_sites (58 FCFS), 14 in 30 with extension policy, hookups 50A + water confirmed (sewer false per 'electrical and water connections'), 60 sites max 60, showers/flush/dump, senior/access discount; season not written (Jan 2027 closed online, no statement); not waterfront kept with a LAKEVIEW lead (prime row 15-35 m behind shoreline trees); pin ok; phone '' -> 205-373-8806; note lake name corrected (Gainesville, not Aliceville).",
+  "flags": [
+    "WATERFRONT LEAD (not changed; stored 'not waterfront'): the $34 prime row - 26 (33.08295,-88.26491), 29 (33.08244,-88.26473), 30 (33.08222,-88.26462), 31 (33.08203,-88.26457), 32 (33.08184,-88.26445), 33 (33.0817,-88.26438), 50 (33.0814,-88.26429) - sits ~15-35 m from Gainesville Lake on summer Esri imagery, but a continuous belt of shoreline trees stands between the pads and the water, and the rec.gov photos of 30, 31 and 33 show shaded grass and a tree line with no open water in view. Not lakefront (no open ground to the water); a lakeview would need photos showing the water through the trees - none seen. Gainesville Lake pool (published ~109 ft) not read (sam.usace.army.mil 403s plain curl); the summer imagery shows the lake full.",
+    "NOTE: the stored note puts the campground on Aliceville Lake; rec.gov says 'Cochrane Campground on Gainesville Lake of the Tennessee Tombigbee Waterway'. Proposed note corrected.",
+    "SEASON: not written. rec.gov sells Peak March-December; January 2027 shows every site 'Closed' online while the rate table lists a $22 'Overnight Camping' off-peak rate for January-February - whether walk-up winter camping is offered is not stated (USACE Mobile District page 403s plain curl).",
+    "PHONE: '' -> 205-373-8806 (rec.gov facility phone).",
+    "PIN: stored 33.08342,-88.26505 (= rec.gov facility point, by the entrance/day-use) is ~150 m from the 60-site centroid 33.08274,-88.26656 - ok.",
+    "FIT: the catalog lists no permitted equipment types on any site; driveways 37-60 ft and the description's 'Class A campsites' with concrete pads - a 23-ft rig fits.",
+    "WEBSITE: rec.gov 10380234 is Cochrane Campground (current)."
+  ]
+}
