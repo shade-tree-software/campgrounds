@@ -1,0 +1,57 @@
+{
+  "id": 4894,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.fs.usda.gov/r08/alabama/recreation/clear-creek-recreation-area (plain curl 2026-12-18): banner 'Site Temporarily Closed - Closed from Oct. 31 - March 13. Clear Creek Day Use is open all year.'; 'Camping at this location is by reservation only. For additional information please call 205-300-1463.'; 'The campground itself has four paved loops with paved parking spurs, and offers 102 RV campsites, including 32 double sites; 11 of these are pull-through sites. Each campsite has water and electrical hookups ... All campsites have 50-amp and 30-amp electrical service. There is a trailer dump station ... Each of the four loops has a bathhouse with flush toilets and showers.'; 'Single campsites accommodate up to six people and two vehicles; double sites up to twelve people and four vehicles'; 'Single Site: $30 per night / Double Site: $52 per night / Group Site: $75 per night'; district phone 205-489-5111",
+    "https://www.recreation.gov/api/camps/campgrounds/231990 (plain curl 2026-12-18): facility phone 205-300-1463; notice 'Check-out is no later than 12:00pm ... Check-in is no earlier than 2:00pm ... Swim Area closes after Labor Day. After-hours access for registered campers is available by calling ahead to (205) 300-1463'; amenities incl. Dump Station, Flush Toilets, Showers, Drinking Water (peak season); facility point 34.0213889,-87.2691667; no rules",
+    "https://www.recreation.gov/api/camps/campgrounds/231990/rates (plain curl 2026-12-18): Peak 2026-03-13..10-31 and 2027-03-12..10-30: STANDARD ELECTRIC $38, double-site template $60, GROUP TENT ONLY $85",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A231990&size=200 (plain curl 2026-12-18): 100 STANDARD ELECTRIC sites in loops Fox, Hoot Owl, Fawn, Bear (97 reservable; 40D, 50 and host-type 90 not), Electric Hookup 50 and water at every site, sewer only at 90; 33 'D' doubles; driveways 32-115 ft; plus 2 group tent-only camps and 3 picnic pavilions. Fox/Hoot Owl points are rounded to whole arc-seconds",
+    "audit/recgov_calendar.json (231990): 2026 nights selling to October 31, nothing November-February, 2027 from March 13",
+    "Esri World_Imagery + USGS 3DEP hillshade + EPQS 1 m lidar, 2026-12-18: Fox and Hoot Owl loops fill a wooded peninsula, the perimeter road's pads facing the shore; north-side pad (34.02365,-87.27063) 157.9 m, 156.3 m 22 m out, 154.2 m 35 m out (the 510-ft / 155.45 m full-pool line ~28 m from the pad over a ~9% slope), all under continuous forest to the sand margin; Fawn's east-side doubles (79D, 78D) ~40 m from the cove behind trees; Bear loop inland"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 38, "nightly_high": 38, "currency": "USD", "checked": "2027", "note": "Single sites $38 a night in 2026 and 2027; double sites (the 'D' numbers) $60; group tent camps $85."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/231990/rates (2026 and 2027: STANDARD ELECTRIC $38, double template $60, group tent $85), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "never",
+                 "note": "Reservation only. Single sites take six people and two vehicles, doubles twelve and four. Check-in 2 p.m., check-out noon; the entrance gate is electronic, so call ahead for after-hours arrival."},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/clear-creek-recreation-area ('Camping at this location is by reservation only'; occupancy) + rec.gov notice (check-in/out, after-hours access), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": false},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/clear-creek-recreation-area ('All campsites have 50-amp and 30-amp electrical service', water hookups) + rec.gov catalog (sewer only at host-type site 90), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 100, "pull_through": true},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A231990 (100 electric family sites in four loops) + FS page ('11 of these are pull-through sites'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "potable_water": true, "dump": true},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/clear-creek-recreation-area ('trailer dump station', 'bathhouse with flush toilets and showers', 'Potable water is available at this site'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "03-13", "closes": "10-31", "note": "The campground closes from October 31 to mid-March (2027 sells March 12 to October 30); the day-use area and boat ramp stay open all year."},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/clear-creek-recreation-area ('Closed from Oct. 31 - March 13') + rec.gov rate seasons (2026-03-13..10-31, 2027-03-12..10-30), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Bankhead National Forest's largest recreation area, on a set of wooded peninsulas on Lewis Smith Lake, with a swim beach, boat ramp and a paved bike trail to the day-use area. Smith Lake is drawn down several feet in winter. --Claude",
+  "summary": "FS page + rec.gov record/rates/catalog + calendar + imagery/3DEP/lidar: fees $38 confirmed (2026-27; doubles $60; FS page's $30/$52 stale); reservation only (fcfs never); 50A + water confirmed, sewer false; 100 sites (FS 102), pull-throughs; showers/flush/water/dump; season 03-13..10-31; LAKEFRONT -> LAKEVIEW RECOMMENDED (perimeter pads ~28 m above the full-pool line under continuous forest; sites not placeable from rec.gov's rounded points); pin on Fawn loop ok; phone '' -> 205-300-1463.",
+  "flags": [
+    "WATERFRONT lakefront -> lakeview RECOMMENDED (no --AWH; unsure after every source -> down). Lewis Smith Lake full pool 510 ft (155.45 m; Alabama Power figure, not re-read - apcshorelines.com walled per p3-1026). On the 3DEP hillshade the Fox and Hoot Owl perimeter road has its pads facing the shore; lidar transect from a north-side pad (34.02365,-87.27063): 157.9 m, 156.3 m 22 m out, 154.2 m 35 m out - the full-pool line ~28 m away over a gentle ~9% slope, BUT under continuous forest right to the shore (Esri), so not 'open ground'. rec.gov's Fox/Hoot Owl points are rounded to whole arc-seconds, so no site number can be tied to a pad; their northernmost row (18, 16D, 14D, 12D, 11D, 08, 05, 56D, 55, 50) is presumably the north-shore sites. Fawn's east doubles 79D/78D ~40 m behind trees. Lakefront lead: if a site map or photos show the north-row pads open to the water, 18/16D/14D/12D/11D/08/05 and 56D/55/50 would earn it. (Corinth, same lake, was taken down on the same canopy reasoning in p3-1026.) Replacement evidence: '3DEP hillshade + EPQS 2026-12-18: perimeter pads ~28 m above the 510-ft full-pool line over a ~9% wooded slope, continuous canopy to the shore; rec.gov Fox/Hoot Owl points too coarse to name sites - view'.",
+    "FEES: FS page posts $30 single / $52 double / $75 group; rec.gov charges $38 / $60 / $85 for 2026-2027 - rec.gov written.",
+    "SITES: FS says 102 RV sites incl. 32 doubles; the rec.gov catalog has 100 electric sites (34, 73, 91, 93, 95 absent) incl. 33 doubles - catalog count written.",
+    "STATUS: FS banner 'Site Temporarily Closed - Closed from Oct. 31 - March 13' is the seasonal closure (2027 season loaded on rec.gov) - season, not a status.",
+    "PHONE: '' -> 205-300-1463 (campground; FS page and rec.gov). Bankhead district office 205-489-5111.",
+    "WEBSITE: rec.gov 231990 current and is Clear Creek; the FS page https://www.fs.usda.gov/r08/alabama/recreation/clear-creek-recreation-area could be added.",
+    "PIN 34.02139,-87.26917 sits on the Fawn loop - ok. Four loops share one entrance station (Bear ~500 m SE of the peninsula loops) - one campground, no split.",
+    "INCLUSION evidence '102 RV sites with water/electric on four paved loops' matches the FS page."
+  ]
+}

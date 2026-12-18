@@ -1,0 +1,53 @@
+{
+  "id": 4883,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232548 (plain curl 2026-12-18): 'Chilatchee Creek Campground is located on its namesake at scenic Dannelly Reservoir'; 'This waterfront campground contains 33 family sites with electric hookups. Amenities include flush toilets, showers, drinking water, laundry facilities and a dump station. A fishing dock, boat ramp, fish cleaning stations and a playground'; notices '$2 fee for each extra vehicle', 'Check-in time is 4 p.m. and check-out time is 3 p.m.'; facility phone 334-573-2562; facility point 32.1413889,-87.2741667; no rules",
+    "https://www.recreation.gov/api/camps/campgrounds/232548/rates (plain curl 2026-12-18): Peak 2026-01-01..12-31 and 2027-01-01..12-31: STANDARD ELECTRIC $26 (both electric templates), u14 template $14 (tent sites 48-53)",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232548&size=200 (plain curl 2026-12-18): 52 sites - 46 STANDARD ELECTRIC (01-07, 09-47; 45 reservable, 38 not), all 50 A with water hookup, no sewer, max vehicle 31-85 ft; 6 STANDARD NONELECTRIC tent-only 48-53 (not reservable, Tent 20-40 ft); no Proximity to Water tags",
+    "audit/recgov_calendar.json (232548, fetched 2026-09-20/10-20): every night June 2026 - early April 2027 loaded and selling",
+    "Esri World_Imagery exports + USGS EPQS 1 m lidar, 2026-12-18, rec.gov points plotted: campground on a wooded peninsula; the east row (sites 12-21) runs along the shore of the open reservoir 15-35 m from the water behind a continuous fringe of trees, with small docks near 12 and 15; lidar water surface 24.43 m (80.2 ft); site 19 29.66 m with water at ~15-17 m (a ~5 m wooded bank); the stored pin is at the entrance/day-use area near tent site 53, ~370 m SW of the RV loops"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 26, "nightly_high": 26, "currency": "USD", "checked": "2027", "extra_vehicle": {"amount": 2}, "note": "Every electric site $26 a night in 2026 and 2027; the first-come tent sites are $14."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232548/rates (2026 and 2027 STANDARD ELECTRIC $26, tent template $14) + notice '$2 fee for each extra vehicle', read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites",
+                 "note": "Site 38 and the six tent sites (48-53) are first-come only. Check-in 4 p.m., check-out 3 p.m."},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232548 (38 and 48-53 not reservable) + campground notices, read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": false},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232548 (every electric site 50 A + water hookup, no sewer), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 52, "max_rig_ft": 85},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232548 (46 electric RV sites 31-85 ft + 6 tent-only), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "potable_water": true, "laundry": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232548 ('flush toilets, showers, drinking water, laundry facilities and a dump station'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232548/rates (Peak January 1 - December 31, 2026 and 2027) + audit/recgov_calendar.json (232548: every night June 2026 - April 2027 selling), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "USACE campground on a wooded peninsula where Chilatchee Creek meets Dannelly Reservoir on the Alabama River; the east-row sites look over the open water through a fringe of trees, with a fishing dock and boat ramp. --Claude",
+  "summary": "rec.gov record/rates/catalog + calendar + imagery/lidar: fees $26 confirmed (2026-27; tents $14) + $2 extra vehicle; booking some_sites (38 + tents FCFS); 50A + water confirmed, sewer false; 52 sites max 85; showers/flush/water/laundry/dump; year-round; LAKEVIEW CONFIRMED (east row 12-21 15-35 m behind a tree fringe, ~5 m bank); pin ~370 m at the entrance -> 32.1440,-87.2717; phone '' -> 334-573-2562.",
+  "flags": [
+    "WATERFRONT lakeview CONFIRMED (no --AWH). Dannelly pool figure (normal ~80 ft) not read (sam.usace.army.mil 403); lidar hydro-flattened water 24.43 m (80.2 ft). The east row - sites 12, 13, 14, 15, 17, 18, 19, 20, 21 - sits 15-35 m from the open reservoir but behind a continuous fringe of trees on a ~5 m bank (site 19 pad 29.66 m, water at ~15-17 m). That is a view, not on-water. Lakefront lead only for sites 12 and 15, which have small docks beside them - a path to the water may exist, but under canopy it can't be shown. Replacement evidence: 'rec.gov points + Esri + EPQS 2026-12-18: east row 12-21 15-35 m from the open reservoir behind a continuous tree fringe on a ~5 m bank (site 19 29.66 m, water 24.43 m) - view'.",
+    "PIN MOVE: stored 32.14139,-87.27417 is the rec.gov facility point at the entrance/day-use area beside tent site 53, ~370 m SW of the RV loops. Target 32.1440,-87.2717 (centre of the electric loops, between 46 and 40), NED 30.0 m (stored elevation 38.0).",
+    "PHONE: '' -> 334-573-2562 (rec.gov facility phone).",
+    "SITES: rec.gov description '33 family sites' is out of date - the catalog lists 46 electric sites + 6 tent-only.",
+    "WEBSITE: rec.gov 232548 current and is Chilatchee Creek."
+  ]
+}

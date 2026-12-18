@@ -1,0 +1,52 @@
+{
+  "id": 200,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/cheaha-state-park/campgrounds (plain curl 2026-12-18): 'The park has 77 improved campsites including 4 ADA campsites in the Upper and Lower Improved Campgrounds. All campsites have 20, 30, and 50 amp electrical hook-ups with water and sewer hook-ups, picnic table, grill or fire-ring, and access to a bathhouse.'; Upper Primitive (26 tent sites, Tower Road) and CCC Primitive (28 tent sites) and the Primitive Group camp: 'No RVs, campers, or camping vans are allowed'; 'This fee is based on a 4-person reservation. There will be a $3.00 charge for each additional guest. 8 guest limit per site'; 'A two-night minimum reservation is required on all weekends.'; 'There is a 2-vehicle maximum per site. Over 2 vehicles, there will be a $5.00 charge per vehicle, per night'; 'Please contact the Mountain Store at (256) 488-5111 for reservation questions'; lower-campground map: 'Across the street from the Lower Improved Campground is a coin-operated laundry'",
+    "https://www.alapark.com/sites/default/files/2019-11/Upper%20Campground%20Map2.jpg and /2019-09/Lower%20Campground%20Map3_0.gif (Upper: sites 2-43 + 6B, 27B; Lower: sites 44-74; both 'Tent Site/ Small RV', 'Medium RV', 'Large RV' symbols; phones (256) 488-5115 and (256) 488-5111)",
+    "https://www.alapark.com/parks/cheaha-state-park (plain curl 2026-12-18): 'General Info: 256-488-5111', 'Campground: 256-488-5115'; 'The scenic \"road less traveled\" is Cheaha Road (County Road 42) from Munford, AL ... since it is not a refined road, the park does not recommend it for large recreational vehicles.'; 'Check in for our four campgrounds is also inside the Mountain Store'; 'The Lodge at Cheaha is NOW OPEN'",
+    "https://reserve.alapark.com/cheaha/campsites (plain curl 2026-12-18: 403; p3-1026 found it 403 to the headless browser too) - fallback audit/state_park_fees/al_fees_2026-10-12.json + al_calendar_summary_2026-10-12.json (read 2026-10-12): two weeks from 2026-10-13 $39-60 (most common 43/40/41), two weeks from 2027-06-15 $37-48 (most common 37/45/39)",
+    "Esri World_Imagery exports + Google Maps (headless, default user agent, 2026-12-18): Upper Improved loop with RVs at ~33.4875,-85.8125 (NED 679.8 m); Lower Improved loop beside Cheaha Lake at the foot of the mountain off Cheaha Road ~33.4725,-85.8240 (NED 398.3 m, Google POI 'Cheaha State Park lower Improved Campground' 33.4721,-85.8256); the stored pin 33.4786,-85.8094 sits on a construction/parking area near the park centre, ~1.0 km from the Upper loop"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 37, "nightly_high": 60, "currency": "USD", "checked": "2026",
+                 "extra_person": {"included": 4, "amount": 3, "max_people": 8},
+                 "extra_vehicle": {"included": 2, "amount": 5, "per": "night"}},
+      "source": "audit/state_park_fees/al_fees_2026-10-12.json + al_calendar_summary_2026-10-12.json (reserve.alapark.com/cheaha Calendar View, read 2026-10-12; the engine 403s now) + https://www.alapark.com/parks/cheaha-state-park/campgrounds ('based on a 4-person reservation ... $3.00 charge for each additional guest. 8 guest limit per site'; 'Over 2 vehicles ... $5.00 charge per vehicle, per night'), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"min_stay": [{"nights": 2, "applies": "weekend"}]},
+      "source": "https://www.alapark.com/parks/cheaha-state-park/campgrounds ('A two-night minimum reservation is required on all weekends.'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.alapark.com/parks/cheaha-state-park/campgrounds ('All campsites have 20, 30, and 50 amp electrical hook-ups with water and sewer hook-ups'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 77},
+      "source": "https://www.alapark.com/parks/cheaha-state-park/campgrounds ('77 improved campsites including 4 ADA campsites in the Upper and Lower Improved Campgrounds'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true},
+      "source": "https://www.alapark.com/parks/cheaha-state-park/campgrounds (bathhouses with showers in the improved campgrounds; lower map 'a coin-operated laundry'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Recommended in _Where_Should_We_Camp_Next?_ by Stephanie Puglisi\nTwo improved campgrounds about 2 km apart: the Upper near the summit, Alabama's highest point, and the Lower beside little Cheaha Lake at the foot of the mountain. The park does not recommend Cheaha Road (County Road 42) from Munford for large RVs; AL-281 is the main way up. Campers set up with the emailed gate code, then check in at the Mountain Store. --Claude",
+  "summary": "alapark.com campgrounds/park pages + maps + cached engine prices (reserve.alapark.com 403) + imagery: fees $37-60 confirmed from the 2026-10-12 cache, extra person ($3 over 4, max 8) and extra vehicle ($5 over 2) added; weekend 2-night min added; 50A FHU confirmed; 77 sites; showers/laundry; not waterfront kept; SPLIT candidate Upper (44 sites) vs Lower (31 sites) ~2 km apart; pin ~1 km off -> Upper loop 33.4875,-85.8125; phone 256-488-5115 confirmed.",
+  "flags": [
+    "SPLIT CANDIDATE (flag, not split): Upper Improved Campground ~33.4875,-85.8125 (NED 679.8 m; sites 2-43 + 6B + 27B = 44 on the park map; on the summit road system) and Lower Improved Campground ~33.4725,-85.8240 (NED 398.3 m; sites 44-74 = 31; beside Cheaha Lake off Cheaha Road at the foot of the mountain) - centroids ~2.0 km apart and ~280 m different in height, each on its own road; both book on reserve.alapark.com/cheaha/campsites (one engine, campground selected per site). The page counts 77 improved sites including 4 ADA across both.",
+    "PIN MOVE: stored 33.4786,-85.8094 sits on a construction/parking area near the park centre (new lodge/Mountain Store area), not on a campground; ~1.0 km from the Upper loop. Target 33.4875,-85.8125 (Upper Improved loop centre), NED 679.8 m (stored elevation 652.0). If split, the Lower entry would take 33.4725,-85.8240 (NED 398.3 m).",
+    "ACCESS: 'Cheaha Road (County Road 42) from Munford ... the park does not recommend it for large recreational vehicles' - an alternative route only (AL-281 is the main road), so a caveat in the note, not a drop. No rig limit is posted on the alapark pages; the maps class sites Small/Medium/Large RV. max_rig_ft unread (reserve.alapark.com 403).",
+    "FEES: nightly_low/high rest on the 2026-10-12 engine cache (Oct 2026 $39-60, Jun 2027 $37-48); the live engine 403s plain curl (and the headless browser per p3-1026), so no fresher read.",
+    "TENT-ONLY areas (Upper Primitive 26, CCC 28, Group 5) say 'No RVs, campers, or camping vans' - not counted.",
+    "WATERFRONT not waterfront kept. Lead (weak): the Lower campground's east end (~sites 56-62) is ~50 m from Cheaha Lake with the park road between - a view at best, lake size unmeasured.",
+    "PHONE 256-488-5115 confirmed (park page 'Campground'); general/Mountain Store 256-488-5111. WEBSITES confirmed (alapark campgrounds page live; reserve.alapark.com/cheaha/campsites is the engine).",
+    "INCLUSION evidence '77 improved RV sites with 20/30/50-amp + water/sewer' matches the page."
+  ]
+}

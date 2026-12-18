@@ -1,0 +1,55 @@
+{
+  "id": 4885,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232571 (plain curl 2026-12-18): 'Deerlick Creek has 46 campsites with water and electric hookups, six of which are designated tent only ... showers, a multi-use court and swimming beach'; 'Deerlick Creek Campground is located on Holt Lake ... in a beautiful forest along the shoreline'; amenities Dump Station, Showers, Boat Ramp, Beach Access; notices 'Park Attendants will NOT be making reservations at the gatehouse. All reservations will be made via the recreation.gov app, recreation.gov website, or by calling 877-444-6777.', 'Gates are open from 7 a.m. to 10 p.m.', 'Limit of two vehicles per site.', 'No ATV or UTV use is allowed.'; phone 205-759-1591; facility point 33.2594444,-87.4302778",
+    "https://www.recreation.gov/api/camps/campgrounds/232571/rates (plain curl 2026-12-18): Peak 2026-03-01..11-29, 2027-03-01..11-29, 2028-03-01..11-29: STANDARD ELECTRIC $30, TENT ONLY ELECTRIC $20, group shelter $25 (day use)",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232571&size=200 (plain curl 2026-12-18): 40 STANDARD ELECTRIC sites 01-40 (36 reservable; 04, 06, 07 not reservable and carry sewer, 10 not reservable) on loops TPIN, LRID, RBLU, Electric Hookup 50 + water; 6 TENT ONLY ELECTRIC 41-46; RV max lengths 24-80 ft",
+    "audit/recgov_calendar.json (232571, checked 2026-10-20): selling every night March 1 - November 29; December-February not loaded",
+    "Esri World_Imagery + USGS 3DEP hillshade + EPQS 1 m lidar, 2026-12-18: the RV loops fill a wooded peninsula ~550-800 m SW of the stored pin (which is in forest by the entrance road); continuous canopy to the shore all round; site 38's point 66.5 m vs the lake 53.3 m ~12 m away (a steep ~13 m bank), loop road behind it 74.9 m; north-row site 17 at 86.6 m with the lake 54.7 m ~40 m north (a ~32 m bluff)",
+    "sam.usace.army.mil Black Warrior-Tombigbee page not read (403 to plain curl this session)"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 30, "nightly_high": 30, "currency": "USD", "checked": "2027", "note": "Electric RV sites $30 a night 2026-2028; tent-only electric sites $20."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232571/rates (Peak 2026, 2027, 2028: STANDARD ELECTRIC $30, TENT ONLY ELECTRIC $20), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov",
+                 "note": "Book on recreation.gov or at 877-444-6777; the gatehouse does not take reservations. Gates open 7 a.m. to 10 p.m. Two vehicles a site; no ATVs or UTVs."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232571 (notices), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": false},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232571 (Electric Hookup 50 + water at every site; sewer only at non-reservable 04, 06, 07), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 46, "max_rig_ft": 80},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232571 ('46 campsites with water and electric hookups, six of which are designated tent only') + catalog (RV max length up to 80 ft, site 20), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232571 (amenities Showers, Dump Station), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "03-01", "closes": "11-29"},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232571/rates (season 03-01..11-29 each year 2026-2028) + audit/recgov_calendar.json (selling March 1 - November 29), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "USACE campground on a wooded peninsula on Holt Lake (Black Warrior River) north-east of Tuscaloosa, with a swim beach, boat ramp, hiking trails and a paved bike trail. --Claude",
+  "summary": "rec.gov record/rates/catalog + calendar + imagery/3DEP/lidar: fees $28 -> $30 (2026-28; tent $20); rec.gov booking (no gatehouse reservations); 50A + water confirmed, sewer false; 46 sites incl. 6 tent-only, max 80; showers/dump; season 03-01..11-29 added; LAKEFRONT -> LAKEVIEW RECOMMENDED (shore sites on 13-32 m wooded bluffs, canopy to the water); PIN MOVE ~700 m -> 33.2575,-87.4375 (NED 86.5, stored 103); phone '' -> 205-759-1591.",
+  "flags": [
+    "WATERFRONT lakefront -> lakeview RECOMMENDED (no --AWH). Holt Lake is a lock-and-dam pool (no big drawdown); lidar water surface ~53.3-54.7 m. South shore: site 38's point (33.25625,-87.438589) 66.5 m with the water ~12 m south at 53.3 m - a steep ~13 m bank - and its loop road 74.9 m; site 39 (33.25619,-87.43810) 67.8 m. North row 13-18: site 17 (33.258036,-87.439265) 86.6 m, water ~40 m north at 54.7 m - a ~32 m bluff. Esri shows continuous canopy from the loops to the waterline on every side. Sites 35-39 (south) and 13-18 (north) look down on the lake through trees; none sits on open ground at the water. Replacement evidence: '3DEP hillshade + EPQS 2026-12-18: south-row sites 35-39 on a ~13 m wooded bank, north row 13-18 on a ~32 m bluff, canopy to the water on Esri - view'.",
+    "PIN MOVE: stored 33.25944,-87.43028 is in forest by the entrance road ~700 m NE of the loops. Target 33.2575,-87.4375 (centre of the TPIN/LRID/RBLU loops), NED 86.5 m (stored elevation 103.0).",
+    "FEES: stored $28 -> $30 (rec.gov Peak 2026-2028 STANDARD ELECTRIC $30).",
+    "SITES: 46 per the facility description, of which 6 (41-46) tent-only; 4 RV sites not reservable (04, 06, 07 with sewer - likely hosts/staff; 10).",
+    "PHONE: '' -> 205-759-1591 (rec.gov facility phone); description also gives (205) 388-1111 for facility information.",
+    "WEBSITE rec.gov 232571 current and is Deerlick Creek. Inclusion evidence '46 W/E sites (6 tent-only)' matches."
+  ]
+}

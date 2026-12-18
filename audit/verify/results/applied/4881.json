@@ -1,0 +1,54 @@
+{
+  "id": 4881,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232529 (plain curl 2026-12-18): 'Bluff Creek Campground is situated on the shores of Walter F. George Lake'; 'The campground offers 77 sites with electric and water hookups. Amenities include flush toilets, showers, drinking water, a dump station and fish cleaning station. A group picnic shelter is available on a first come, first served basis.'; contact 'Between 03/14/2025 and 09/14/2025 this location is staffed. Please call (334) 855-2746 ... From 09/14/2025 to 03/15/2026 this location is unstaffed. Please call (229) 768-2516'; facility phone 334-855-2746; notices: 14 days in any 30 on the project, 12 people (13 and up) and 4 vehicles a site, checkout 3 pm ET, gates closed 10 pm-7 am ET, off-road vehicles and livestock not permitted; facility point 32.1797222,-85.0133333; no rules (no minimum stay)",
+    "https://www.recreation.gov/api/camps/campgrounds/232529/rates (plain curl 2026-12-18): Peak season 2026-03-18..09-12 and 2027-03-18..09-12 (also 2028): STANDARD ELECTRIC $26, double-site template $48",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232529&size=200 (plain curl 2026-12-18): 87 reservable sites 01-88 (52/53 one double site): 84 STANDARD ELECTRIC + 3 RV ELECTRIC, every one 50 A with water hookup, no sewer, RV/Trailer/Tent max 34-40 ft; no Proximity to Water tags",
+    "audit/recgov_calendar.json (232529, fetched 2026-09-20/10-20): 2026 nights selling through September 12, nothing loaded October-March, 2027 selling from March 18",
+    "Esri World_Imagery exports + USGS 3DEP hillshade + EPQS 1 m lidar, 2026-12-18, with the rec.gov site points plotted: campground on a peninsula with water on both sides; lidar lake surface 57.61 m (189.0 ft); site 62 61.5 m, 59.2 m 19 m east, water at ~30 m over an open grass slope; site 64 ~23 m from the bank on the same open point; site 37 at the south tip ~8-12 m from the water but on a ~4.7 m steep bank (62.5 m to a 57.8 m beach); site 40 ~25 m from the south shore through scattered trees",
+    "Wayback availability for https://www.sam.usace.army.mil/Missions/Civil-Works/Recreation/Walter-F-George-Lake/ (no capture; the live USACE site 403s plain curl per AL_NOTES p3-1025) - published pool figure unread"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 26, "nightly_high": 26, "currency": "USD", "checked": "2027", "note": "Every site $26 a night in 2026 and 2027; the double site 52/53 is $48."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232529/rates (Peak 2026-03-18..09-12 and 2027-03-18..09-12: STANDARD ELECTRIC $26, double-site template $48), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14,
+                 "note": "No more than 14 days in any 30 on the lake's Corps campgrounds. Gates are closed from 10 p.m. to 7 a.m. Eastern; 12 people (age 13 and up) and 4 vehicles a site at most. The group picnic shelter is first-come."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232529 (notices: length of stay, occupancy, gates; no minimum-stay rules), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": false},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232529 (every site Electricity Hookup 50, Water Hookup Y, no sewer), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 87, "max_rig_ft": 40},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232529 (87 reservable sites 01-88 with 52/53 a double; max vehicle 34-40 ft, every site takes a 23-ft rig), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "potable_water": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232529 ('flush toilets, showers, drinking water, a dump station and fish cleaning station'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "03-18", "closes": "09-12", "note": "2026 and 2027 run March 18 to September 12; nothing is sold October to mid-March."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232529/rates (season 03-18..09-12 in 2026, 2027, 2028) + audit/recgov_calendar.json (232529: 2026 nights end September 12, 2027 nights from March 18), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "USACE campground on a peninsula on the Alabama shore of Walter F. George Lake (Lake Eufaula), water on both sides; the sites on the open grassy point at the east side and at the south tip are closest to the lake. --Claude",
+  "summary": "rec.gov record/rates/catalog + calendar + imagery/lidar: fees $26 confirmed (2026-27; double $48), booking detail (14 in 30, gates, occupancy), 50 A + water confirmed, sewer false, 87 sites max 40 added, showers/flush/water/dump added, season Mar 18-Sep 12 added; LAKEFRONT CONFIRMED (sites 62, 64 ~25-30 m over open grass to the water, 37 at the tip, 40); pin on the loop at site 37 (ok); phone '' -> 334-855-2746.",
+  "flags": [
+    "WATERFRONT lakefront CONFIRMED (no --AWH). Walter F. George summer pool (~190 ft) could not be read (sam.usace.army.mil 403, no Wayback capture); the water line was taken from the lidar hydro-flattened surface 57.61 m (189.0 ft). On Esri imagery and the 3DEP hillshade with the rec.gov points plotted: site 62 (32.18224,-85.00972) pad 61.5 m, 59.2 m 19 m east, water at ~30 m over an open mown slope (~12%); site 64 (32.18271,-85.00935) ~23 m from the bank on the same open point; site 40 (32.18054,-85.01219) ~25 m from the south shore through scattered trees; site 37 at the south tip ~8-12 m from the water but on a ~4.7 m steep bank. All are reservable nightly 50 A sites a 23-ft rig fits. Replacement evidence: 'rec.gov points + Esri + 3DEP/EPQS 2026-12-18: sites 62 and 64 ~25-30 m over open grass to the water (lake 57.61 m; 62 pad 61.5 m), 40 ~25 m, 37 at the tip ~10 m on a steep bank'.",
+    "PIN: stored 32.17972,-85.01333 = the rec.gov facility point, on the loop at site 37 at the south tip; the site centroid is ~32.1825,-85.0123 (~310 m north). On the loop, so no move needed; optional move to the centroid.",
+    "PHONE: '' -> 334-855-2746 (rec.gov facility phone, staffed mid-March to mid-September); off-season general information (229) 768-2516 (Walter F. George Lake office).",
+    "SITES: rec.gov description says 77 sites but the catalog sells 87 (01-88, 52/53 a double) - count written from the catalog.",
+    "WEBSITE: rec.gov 232529 current and is Bluff Creek."
+  ]
+}

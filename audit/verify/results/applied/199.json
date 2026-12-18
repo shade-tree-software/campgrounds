@@ -1,0 +1,51 @@
+{
+  "id": 199,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/desoto-state-park/improved-campsites (plain curl 2026-12-18): 'DeSoto State Park's improved campground features a total of 94 full-hookup sites, with two centrally located comfort stations that offer restrooms, showers, and coin-operated laundry facilities. Each site can accommodate any size of large camping units.'; '50/30 Amp Service, Cable TV, & Wi-fi hotspots at each comfort station (wifi does not reach to every campsite)'; 'All sites with sewer, water, & electric.'; 'All sites average 16 feet by 60 feet deep'; 'Back-In Sites, Pull-Thru Sites, & 'Buddy' Sites available.'; 'RATES VARY DEPENDING ON SEASON AND HOLIDAYS. CALL 256-845-5075'; '4.25% Resort Fee applied to each night.'; 'Two-night minimum on weekends. Three-night minimum on major holidays.'; 'Fees based on 8 persons with a maximum of 8 persons per site.'; 'GPS directions are NOT reliable (especially when pulling a large rig) ... *Larger vehicles need to avoid Tutweiler Gap (off of Hwy 117), Wades Gap (Co. Rd. 604), Beasons Gap (off of Co. Rd. 89). Trailers or Rvs also need to avoid County Road 613(road to DeSoto Falls) *If coming from I-59, we advise campers/larger vehicles to use Exits 218 or 222 and utilize AL Hwy 35.'; 'check in at DeSoto's Country Store & Information Center'; 'For camping check-in after hours, stop by DeSoto State Park's Lodge or call 256.845.0051'",
+    "https://www.alapark.com/parks/desoto-state-park (plain curl 2026-12-18): 'Office: 256-845-5380', 'Campground: 256-845-5075'; 'an Improved Campground with 94 full-hookup tent and RV sites'",
+    "https://www.alapark.com/parks/desoto-state-park/campgrounds -> 404 (the stored alapark link is the park page, which is live)",
+    "https://reserve.alapark.com/desoto/campsites (not re-fetched: 403 to plain curl at Cheaha this session and to the headless browser in p3-1026) - fallback audit/state_park_fees/al_fees_2026-10-12.json + al_calendar_summary_2026-10-12.json (read 2026-10-12): two weeks from 2026-10-13 $60-80 (most common $80), two weeks from 2027-06-15 $38-47 (most common $42)",
+    "Esri World_Imagery exports 2026-12-18: the improved campground's loops with two comfort stations lie ~600 m NE of the stored pin, centroid ~34.5013,-85.6228 (NED 479.6 m); the Little River is ~600 m east of the loops and the park's small lake ~250 m north, both beyond forest - the stored pin is in unbroken forest"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 38, "nightly_high": 80, "currency": "USD", "checked": "2026",
+                 "note": "$38-80 a night for an RV campsite; the price changes by site and night, highest on October weekends and holidays. A 4.25% resort fee is added to each night. No out-of-state rate. Every bookable night on the park's reservation calendar for two weeks from 2026-10-13 and from 2027-06-15, read 2026-10-12."},
+      "source": "audit/state_park_fees/al_fees_2026-10-12.json + al_calendar_summary_2026-10-12.json (reserve.alapark.com/desoto Calendar View, read 2026-10-12) + https://www.alapark.com/parks/desoto-state-park/improved-campsites ('4.25% Resort Fee applied to each night'), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}]},
+      "source": "https://www.alapark.com/parks/desoto-state-park/improved-campsites ('Two-night minimum on weekends. Three-night minimum on major holidays.'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.alapark.com/parks/desoto-state-park/improved-campsites ('50/30 Amp Service', 'All sites with sewer, water, & electric'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 94, "max_rig_ft": 60, "pull_through": true},
+      "source": "https://www.alapark.com/parks/desoto-state-park/improved-campsites ('a total of 94 full-hookup sites'; 'All sites average 16 feet by 60 feet deep'; 'Pull-Thru Sites'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": true},
+      "source": "https://www.alapark.com/parks/desoto-state-park/improved-campsites ('comfort stations that offer restrooms, showers, and coin-operated laundry'; 'Wi-fi hotspots at each comfort station'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Recommended in _Where_Should_We_Camp_Next?_ by Stephanie Puglisi\nThe improved campground sits in forest on Lookout Mountain's plateau; the Little River runs through the park, but well away from the campground. GPS routing is unreliable for big rigs: the park says larger vehicles must avoid Tutweiler, Wades and Beasons Gaps and RVs County Road 613 to DeSoto Falls, and recommends I-59 exits 218 or 222 and AL-35. Wi-fi reaches the comfort stations, not every site. --Claude",
+  "summary": "alapark improved-campsites + park page + cached engine prices + imagery: fees $38-80 confirmed (2026-10-12 cache) with the 4.25% nightly resort fee noted; weekend 2 / holiday 3 minimums added; 50A FHU confirmed; 94 sites ~60 ft deep, pull-throughs; showers/flush/laundry/wifi; not waterfront confirmed; route caveat (avoid the gaps and CR 613) in the note; pin ~620 m in forest -> 34.5013,-85.6228; phone 256-845-0051 (lodge after-hours) -> 256-845-5075 (campground).",
+  "flags": [
+    "PIN MOVE: stored 34.4971,-85.6273 is in unbroken forest ~620 m SW of the improved campground. Target 34.5013,-85.6228 (centre of the loops between the two comfort stations), NED 479.6 m (stored elevation 491.0).",
+    "PHONE: 256-845-0051 -> 256-845-5075. 0051 is the lodge's after-hours check-in line; the park page lists 'Campground: 256-845-5075' (office 256-845-5380; Country Store 1-800-760-4089).",
+    "ACCESS (caveat, not a drop): 'Larger vehicles need to avoid Tutweiler Gap (off of Hwy 117), Wades Gap (Co. Rd. 604), Beasons Gap (off of Co. Rd. 89). Trailers or Rvs also need to avoid County Road 613 (road to DeSoto Falls)'; the park names I-59 exits 218/222 and AL-35 as the camper route - alternative roads only, so the route goes in the note.",
+    "FEES: prices rest on the 2026-10-12 engine cache (Oct 2026 $60-80, Jun 2027 $38-47); the engine 403s now. The 4.25% per-night resort fee is a mandatory surcharge on top (state park - no price gate).",
+    "SPLIT: one improved campground (94 sites, two comfort stations); primitive, backpacking and wall-tent sites are tent camping - no split.",
+    "WATERFRONT not waterfront CONFIRMED: Little River ~600 m east and the small park lake ~250 m north of the loops, both through forest.",
+    "WEBSITE: https://www.alapark.com/parks/desoto-state-park live; the campground page is https://www.alapark.com/parks/desoto-state-park/improved-campsites (could replace the park root); reserve.alapark.com/desoto/campsites is the engine.",
+    "INCLUSION evidence '94 full-hookup tent and RV sites' matches."
+  ]
+}
