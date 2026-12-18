@@ -1,0 +1,55 @@
+{
+  "id": 4889,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232582 (plain curl 2026-12-18): 'This campground offers 66 family sites with electric hookups. Amenities include flush toilets, showers, drinking water, laundry facilities and a dump station.'; 'Millers Ferry Campground, also known as East Bank, is located on scenic Dannelly Reservoir'; facility phone 334-682-4191; rules maxStay 14 nights rolling 30 days, no minimum-stay rule; notice 'Check-in time is 4 p.m. and check-out time is 3 p.m.'; amenities Dump Station, Multi-Use Court, Showers; address 111 East Bank Park, Camden; facility point 32.1158333,-87.3897222",
+    "https://www.recreation.gov/api/camps/campgrounds/232582/rates (plain curl 2026-12-18): Peak 2026-01-01..12-31 and 2027-01-01..12-31 STANDARD ELECTRIC $26",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232582&size=200 (plain curl 2026-12-18): 66 STANDARD ELECTRIC overnight sites 01-66, all reservable, all 50 A with water, no sewer attribute; listed lengths 25-100 ft (one at 25, the rest 30+)",
+    "https://www.recreation.gov/api/camps/campgrounds/232582/campsites (plain curl 2026-12-18): site points 01-66, centroid 32.11932,-87.38873",
+    "audit/recgov_calendar.json (232582, fetched 2026-09-20/10-20): nights selling in every month June 2026-March 2027",
+    "Esri World_Imagery export + EPQS 1 m lidar, 2026-12-18, with the rec.gov points: the campground fills a wooded peninsula into Dannelly Reservoir; sites 11-14 on the north tip, 18-25 and 29-35 on the west shore and 01-10 on the east cove sit at the water's edge; lidar water 24.43 m (80.2 ft = Dannelly pool), site 32 27.63 m about 25-30 m from it",
+    "rec.gov site photos (cdn.recreation.gov, 2022): site 12 - concrete pad ending at a table with the lake 10-15 m beyond through open trees; site 32 - pad ending at the table with the open reservoir just past it under scattered trees; site 03 - pad facing the east cove across mown grass; site 22 - wooded, water not in view"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 26, "nightly_high": 26, "currency": "USD", "checked": "2027", "note": "Every site $26 a night, all year, in 2026 and 2027."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232582/rates (Peak 2026-01-01..12-31 and 2027: STANDARD ELECTRIC $26), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14, "note": "No more than 14 nights in any 30."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232582 (all 66 sites reservable; facility rule maxStay 14 nights rolling 30 days), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232582 (every site Electricity Hookup 50, Water Hookup Y) + record ('66 family sites with electric hookups'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 66},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232582 ('66 family sites'; catalog 01-66), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "potable_water": true, "laundry": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232582 ('flush toilets, showers, drinking water, laundry facilities and a dump station'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "audit/recgov_calendar.json (232582 selling every month June 2026-March 2027) + https://www.recreation.gov/api/camps/campgrounds/232582/rates (one season 01-01..12-31 each year), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "USACE campground (also called East Bank) on a wooded peninsula into Dannelly Reservoir on the Alabama River, near the Lee Long Bridge. Sites around the peninsula's edge (11-14 on the tip, 29-34 on the west shore) sit at the water. --Claude",
+  "summary": "rec.gov record/rates/catalog/points + calendar + imagery/lidar/photos: fees $26 confirmed (2026-27), reservable rec.gov, 14 in 30, 66 sites (was 42 in the inclusion evidence) all 50 A + water, showers/flush/potable/laundry/dump, year-round; WATERFRONT LEAD lakeview -> LAKEFRONT (sites 11-14, 29-34 at the reservoir, photos 12/32); PIN MOVE ~380 m to 32.1193,-87.3887 (NED 25.7 m vs stored 34.0); phone '' -> 334-682-4191.",
+  "flags": [
+    "WATERFRONT LEAD: lakeview -> LAKEFRONT recommended. Stored evidence ('loop ~80-100m from cove with tree belt') does not match the rec.gov site points: the campground covers a peninsula and its edge sites sit at the water. Named nightly reservable sites within ~10-30 m of Dannelly Reservoir: 11 (32.121142,-87.386973), 12 (32.121125,-87.387146), 13 (32.121106,-87.387288), 14 (32.120963,-87.387471) on the north tip; 29 (32.118688,-87.391201), 30 (32.118652,-87.391406), 31 (32.118472,-87.391595), 32 (32.118247,-87.391823), 33 (32.118076,-87.391991), 34 (32.117837,-87.392048) on the west shore. Photos: site 12's pad ends at its table with the lake 10-15 m beyond under open trees; site 32's pad ends at the table with the open reservoir just past it. Lidar: water 24.43 m (80.2 ft, the Dannelly pool), site 32 at 27.63 m ~25-30 m from it over open ground under scattered trees. The east-side sites 01-10 face a cove 100+ m wide (site 03 photo shows the cove across mown grass) - likely also lakefront, not individually confirmed. Replacement evidence: 'rec.gov points + Esri + EPQS lidar + rec.gov photos 2026-12-18: sites 11-14 and 29-34 within 10-30 m of Dannelly Reservoir (water 24.43 m = 80 ft pool; site 32 27.63 m); photos 12/32 show the pad ending at the water under open trees'.",
+    "PIN MOVE (>250 m): stored 32.11583,-87.38972 (= rec.gov facility point; elev 34.0 m) is ~380 m south of the sites, by the day-use/beach area; site centroid 32.11932,-87.38873; suggested 32.1193,-87.3887 (NED/EPQS at 32.1192,-87.3890: 25.7 m). The stored 34.0 m elevation is also high for a campground whose sites read 25-28 m.",
+    "PHONE: '' -> 334-682-4191 (rec.gov facility phone).",
+    "SITES: inclusion_evidence says '42 family sites'; rec.gov now says 66 (catalog 01-66, all STANDARD ELECTRIC, all reservable). One site lists 25 ft (still over 23); the rest 30-100 ft.",
+    "BOOKING: no minimum-stay rule in the rec.gov facility rules; reservationCutOff 0. Policy row federal:usace not contradicted.",
+    "WEBSITE: rec.gov 232582 is Millers Ferry Campground (current)."
+  ]
+}

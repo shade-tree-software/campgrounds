@@ -1,0 +1,53 @@
+{
+  "id": 704,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232595 (plain curl 2026-12-18): 'Hardridge Creek Campground is situated on the shores of Walter F. George Lake'; 'This recently upgraded campground offers 74 sites, 55 of which have electric and water hookups. Buddy sites that can accommodate up to 16 people each are also available. Amenities include flush toilets, showers, drinking water, and a dump station.'; contact 'Between 03/14/2020 and 09/14/2020 this location is staffed. Please call (334) 585-5945 to speak with local staff. From 09/14/2020 to 03/15/2020 this location is unstaffed. Please call (229) 768-2516 for general information.'; facility phone blank; notices: 14 days in any 30 on the project, 12 people (13 and up) and 4 vehicles a site, checkout 3 pm Central, quiet hours 10 pm-7 am, 'Gate is closed from 10 p.m. to 7 a.m. daily'; facility point 31.6405556,-85.1022222",
+    "https://www.recreation.gov/api/camps/campgrounds/232595/rates (plain curl 2026-12-18): Peak 2026-03-18..09-12, 2027-03-18..09-12 (and 2028): STANDARD ELECTRIC $26, one template variant $28, double-site template $52",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232595&size=200 (plain curl 2026-12-18): 70 reservable STANDARD ELECTRIC sites (RV/Trailer/Tent), all 50 A with water; sewer at the 14 SLOO-loop sites 58-59 and 64-77; max vehicle 20 (site 07), 32 (19), 34-40 elsewhere; pull-throughs 19 and 64; doubles 29/30, 56/57, 67/68; no Proximity to Water tags",
+    "https://www.recreation.gov/api/camps/campgrounds/232595/campsites (plain curl 2026-12-18): 74 site points (loops BAYS 01-22, HPAS 23-36, PCOV 37-47, VIEW 48-57, SLOO 58-77)",
+    "audit/recgov_calendar.json (232595, fetched 2026-09-20/10-20): 2026 nights end September 12, nothing loaded October-February, 2027 selling from March 18",
+    "Esri World_Imagery export 2026-12-18 with the rec.gov points plotted: PCOV sites 40-45 on a narrow wooded point with the lake on both sides (~15-30 m from the water); BAYS 01-12 along the west shore 25-45 m back under trees; swim beach and day-use lot between the VIEW/SLOO loops and the main lake"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 26, "nightly_high": 28, "currency": "USD", "checked": "2027", "note": "Most sites $26; one rate class is $28, and the buddy (double) sites 29/30, 56/57 and 67/68 are $52."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232595/rates (Peak 2026-03-18..09-12 and 2027-03-18..09-12: STANDARD ELECTRIC $26, variant $28, double $52), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14, "note": "No more than 14 days in any 30 on the lake's Corps campgrounds. The gate is closed from 10 p.m. to 7 a.m.; 12 people (age 13 and up) and 4 vehicles a site at most."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232595 (notices: length of stay, occupancy, gate; maxStay 14 nights rolling 30 days; no minimum-stay rule), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232595 (every site Electricity Hookup 50 + Water Hookup Y; Sewer Hookup Y at SLOO 58-59, 64-77), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 74, "max_rig_ft": 40, "pull_through": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232595 ('offers 74 sites') + catalog (max vehicle 20-40 ft; pull-through sites 19 and 64), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "potable_water": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232595 ('flush toilets, showers, drinking water, and a dump station'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": false, "opens": "03-18", "closes": "09-12", "note": "2026 and 2027 run March 18 to September 12; nothing is sold mid-September to mid-March."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232595/rates (season 03-18..09-12 in 2026, 2027, 2028) + audit/recgov_calendar.json (232595: 2026 nights end September 12, 2027 nights from March 18), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "COE campground on Walter F. George Lake.  Multiple waterfront RV sites.  --AWH\nThe loop on the southern point (sites 38-45) has the lake on both sides. --Claude",
+  "summary": "rec.gov record/rates/catalog/points + calendar + imagery: fees 26 -> 26-28 (2026-27; doubles $52), booking detail (14 in 30, gate, occupancy), 50A + water + sewer (14 sites) confirmed, 74 sites max 40 pull-throughs, showers/flush/water/dump, season Mar 18-Sep 12; --AWH lakefront consistent (point sites 40-45 ~15-30 m); pin ok; phone '' -> 334-585-5945.",
+  "flags": [
+    "WATERFRONT --AWH lakefront: consistent (not changed). rec.gov points on Esri: the southern-point loop's sites 40-45 (e.g. 41 at 31.640965,-85.098875; 43 at 31.64084,-85.098554) ~15-30 m from Walter F. George Lake with water on both sides; west-shore sites 01-12 25-45 m back under trees. Pool figure not read (sam.usace.army.mil 403s plain curl).",
+    "PHONE: '' -> 334-585-5945 (rec.gov description: staffed mid-March to mid-September, 'Please call (334) 585-5945 to speak with local staff'; off-season general information (229) 768-2516, the Walter F. George Lake office). The rec.gov facility phone field is blank and the contact text is dated 2020 - suggest with that caveat.",
+    "SITES: description says 74 sites with 55 electric/water; the catalog sells 70 sites, every one 50 A with water (60-63 are missing from the catalog). Site 07 is posted 20 ft max (19 at 32); every other site 34-40 ft.",
+    "PIN: stored 31.6435,-85.1002 sits in the woods between the loops (site spread 31.6408-31.6451, -85.1014/-85.0975) - ok.",
+    "WEBSITE: rec.gov 232595 is Hardridge Creek (current)."
+  ]
+}

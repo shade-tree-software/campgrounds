@@ -1,0 +1,54 @@
+{
+  "id": 198,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232593 (plain curl 2026-12-18): 'This year-round campground offers 142 sites with electric hookups. Sites 1-75 are newly renovated sites and have concrete pads and sewer. Amenities include flush toilets, showers, drinking water and dump stations.'; 'The campground is situated on Catoma Creek'; 'Gunter Hill Campground offers a peaceful scene of trees and nature on the backwaters of the Alabama River.'; notices '$5 fee for non-camping visitors', 'Entrance booth phone number is 334-269-1053'; facility phone 334-269-1053; maxStay 14 nights in a rolling 30 days; no minimum-stay rule; amenities Boat Ramp, Dump Station, Flush Toilets, Showers, Playground",
+    "https://www.recreation.gov/api/camps/campgrounds/232593/rates (plain curl 2026-12-18): Peak all year 2026 and 2027 (and 2028): ANTI-STANDARD ELECTRIC $26, CATOMA-STANDARD ELECTRIC $32",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232593&size=200 (plain curl 2026-12-18): 140 reservable STANDARD ELECTRIC sites (RV/Trailer/Tent), every one 50 A with water; sewer at 75 (CATOMA 001-075); max vehicle 44-99 ft plus two outliers (110, 138); 14 pull-through, 121 back-in; 27 sites tagged Proximity to Water 'Riverfront' (CATOMA 004-013, 025-041)",
+    "https://www.recreation.gov/api/camps/campgrounds/232593/campsites (plain curl 2026-12-18): 142 site points, CATOMA 001-075 centroid 32.3674,-86.4569, ANTI 076-142 centroid 32.3650,-86.4532",
+    "audit/recgov_calendar.json (232593, fetched 2026-09-20/10-20): nights selling in every month from June 2026 through March 2027",
+    "Esri World_Imagery exports (leaf-off) + USGS 3DEP Hillshade Gray + EPQS 1 m lidar, 2026-12-18, with the rec.gov points plotted: lake surface 38.20 m (125.3 ft, the 125-ft Woodruff Lake pool); the Catoma Creek arm is 150-250 m wide in front of the CATOMA loop; site 025 point 38.26 m at the shore, site 026 41.84 m ~23 m from the water, site 013 44.99 m ~22 m from a short steep bank, site 012 ~25 m, site 027 ~43 m",
+    "rec.gov site photos (cdn.recreation.gov 34003 = 025, 34299 = 026, 34876 = 013): concrete pads ending at open-floored woods with the water seen straight ahead through the trunks; 013's pad points at the water ~20 m on through bare trees and leaf litter"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 26, "nightly_high": 32, "currency": "USD", "checked": "2027", "note": "Anti loop (sites 76-142) $26; renovated Catoma loop (sites 1-75, concrete pads and sewer) $32. Same rate all year in 2026 and 2027. Non-camping visitors pay $5."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232593/rates (Peak 2026-01-01..12-31 and 2027: ANTI $26, CATOMA $32) + notice '$5 fee for non-camping visitors', read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "max_stay_nights": 14, "note": "No more than 14 nights in any 30."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232593 (every site reservable; maxStay 14 nights, rolling 30 days; no minimum-stay rule), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232593 (every site Electricity Hookup 50 + Water Hookup Y; Sewer Hookup Y at 75 sites, 001-075) + description 'Sites 1-75 ... have concrete pads and sewer', read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 142, "max_rig_ft": 99, "pull_through": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232593 ('142 sites with electric hookups'; site list 001-142) + catalog (max vehicle 44-99 ft, two outliers 110/138 left out as typos; 14 pull-through), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "potable_water": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232593 ('flush toilets, showers, drinking water and dump stations'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232593 ('This year-round campground') + audit/recgov_calendar.json (232593 selling every month June 2026-March 2027), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Recommended in _Where_Should_We_Camp_Next?_ by Stephanie Puglisi\nUSACE campground on the Catoma Creek arm of Woodruff Lake (Alabama River backwaters). The renovated Catoma loop's outer sites (4-13 and 25-41) back onto the water through open woods. --Claude",
+  "summary": "rec.gov record/rates/catalog/points + calendar + imagery/lidar/photos: fees $26-32 confirmed (Anti $26, Catoma $32, 2026-27), reservable rec.gov 14-in-30 written, 50A + water + sewer (1-75) confirmed, 142 sites max 99 pull-throughs, showers/flush/water/dump, year-round; LAKEFRONT CONFIRMED (Catoma 025/026 at the shore, 012/013 ~22-25 m over open-floored woods); pin on the Catoma loop (ok); phone 334-269-1053 confirmed (entrance booth).",
+  "flags": [
+    "WATERFRONT lakefront CONFIRMED (no --AWH). Water = the Catoma Creek arm of R.E. 'Bob' Woodruff Lake, 150-250 m wide in front of the loop (lake, not a creek, by width). Pool: lidar hydro-flattened surface 38.20 m = 125.3 ft, matching Woodruff Lake's 125-ft normal pool (USACE page sam.usace.army.mil 403s plain curl, not re-read). Sites (rec.gov points; all reservable 50 A nightly sites a 23-ft rig fits): 025 (32.367112,-86.455251) point at the shore, 38.26 m; 026 (32.367404,-86.455409) 41.84 m, ~23 m from the water on a low point; 013 (32.366606,-86.455017) ~22 m, 44.99 m, to a short steep bank; 012 (32.366258,-86.454978) ~25 m; 027 ~43 m. Woods between the pads and the water are open-floored (rec.gov photos of 025/026/013 show the water straight ahead past the pad end). rec.gov tags 27 sites Riverfront (004-013, 025-041). Replacement evidence: 'rec.gov points + Esri (leaf-off) + 3DEP/EPQS + rec.gov photos 2026-12-18: Catoma loop sites 025/026 at the water on a low point (lake 38.20 m = 125-ft pool; 025 38.26 m, 026 41.84 m ~23 m), 012/013 ~22-25 m through open-floored woods to a short bank; arm 150-250 m wide'.",
+    "PIN: stored 32.3671,-86.4568 is inside the Catoma loop (centroid 32.3674,-86.4569) - ok.",
+    "SITES: rec.gov description and the per-site list give 142 sites (001-142); the search catalog lists 140 (125 and 126 missing). Catalog lengths 110 and 138 ft look like typos; max_rig_ft written as 99.",
+    "PHONE 334-269-1053 confirmed (rec.gov facility phone and 'Entrance booth phone number').",
+    "WEBSITE: rec.gov 232593 is Gunter Hill (current). The second line (sam.usace.army.mil Alabama River Lakes camping page) 403s plain curl - kept (a bot wall, not dead)."
+  ]
+}

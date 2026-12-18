@@ -1,0 +1,49 @@
+{
+  "id": 680,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/lake-guntersville-state-park (plain curl 2026-12-18): '1155 Lodge Dr. Guntersville ... Phone Numbers Lodging/Sales: 256-571-5440 Campground: 256-571-5455 Park Office: 256-571-5444 ... Town Creek: 256-582-8358'",
+    "https://www.alapark.com/parks/lake-guntersville-state-park/camping (plain curl 2026-12-18): 'Our campground features 282 improved campsites, a primitive camping area, seven full bathhouses (two equipped with laundry facilities)'; 'RV CAMPING 50/30 amp sites and 30 amp sites are available with sewer and water. ... The maximum length of stay is 14 days.'; 'Minimum stay requirements are two (2) nights minimum on weekends and three (3) nights minimum for major holiday weekends.'; 'Campers arriving after 9:00 P.M. will be directed to the overflow parking (with electric and water)'; 'Please check the reservation website or call (256) 571-5455 to confirm site compatibility before booking.'",
+    "https://www.alapark.com/sites/default/files/2022-02/LGSP%20Campground%20interactive%20map.pdf (plain curl 2026-12-18; map dated 2021): loops A-H on the Guntersville Lake shore off State Campground Rd, legend 30 A water & sewer / 30 A water / 50 A water & sewer / monthly sites / camp hosts; campground store and registration at the entrance; inset: 'Town Creek Campground' (primitive camping, equestrian camping) at the Town Creek Fishing Center on Hwy 227",
+    "https://www.alapark.com/parks/lake-guntersville-state-park/town-creek (plain curl 2026-12-18): 'Primitive and dry camping is available on a first-come, first-served basis. Campers must register at Town Creek Fishing Center during business hours. 11868 Hwy 227'",
+    "https://reserve.alapark.com/lake-guntersville/campsites: 403 (2026-12-18, per the batch note); fallback audit/state_park_fees/al_fees_2026-10-12.json + al_calendar_summary_2026-10-12.json (Calendar View read 2026-10-12: two weeks from 2026-10-13 $28-59, most common $28; two weeks from 2027-06-15 $28-54, most common $35)",
+    "Esri World_Imagery export 2026-12-18 around the pin: the campground's loops fill the lakeshore flat between the lake and Aubrey Carr Scenic Dr; a campground road follows the shore in front of the lakeside rows; pin at the registration/store by the entrance"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 28, "nightly_high": 59, "currency": "USD", "checked": "2026", "note": "$28-59 a night for an RV campsite; the price changes by site and night, higher on weekends and busy dates. No out-of-state rate. Every bookable night on the park's reservation calendar for two weeks from 2026-10-13 and from 2027-06-15, read 2026-10-12."},
+      "source": "audit/state_park_fees/al_fees_2026-10-12.json + al_calendar_summary_2026-10-12.json (reserve.alapark.com/lake-guntersville Calendar View, read 2026-10-12: Oct 2026 $28-59, Jun 2027 $28-54); the engine 403s now (2026-12-18)",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"max_stay_nights": 14, "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}]},
+      "source": "https://www.alapark.com/parks/lake-guntersville-state-park/camping ('The maximum length of stay is 14 days.'; 'two (2) nights minimum on weekends and three (3) nights minimum for major holiday weekends'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.alapark.com/parks/lake-guntersville-state-park/camping ('50/30 amp sites and 30 amp sites are available with sewer and water') + campground map PDF legend (50 amp water & sewer), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 282},
+      "source": "https://www.alapark.com/parks/lake-guntersville-state-park/camping ('282 improved campsites'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "laundry": true},
+      "source": "https://www.alapark.com/parks/lake-guntersville-state-park/camping ('seven full bathhouses (two equipped with laundry facilities)'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "summary": "alapark camping page + map PDF + 2026-10-12 engine cache + imagery: fees $28-59 confirmed (cache), 14-night max and weekend 2 / holiday 3 minimums, 50/30 A with water & sewer, 282 sites, showers/laundry; --AWH riverview consistent (shore road in front of the lakeside rows); Town Creek primitive/dry camping area is a separate FCFS area several km away (lead); pin at registration (ok); phone '' -> 256-571-5455.",
+  "flags": [
+    "WATERFRONT --AWH riverview: consistent (not changed). Imagery: the lakeside rows sit inland of a campground road that follows the shore, which blocks on-water under the loop-road rule; the open shore beyond is day use, docks and beach. Per-site tags unread (engine 403).",
+    "PHONE: '' -> 256-571-5455 (camping page and park page 'Campground: 256-571-5455'; Town Creek 256-582-8358).",
+    "SPLIT / LEAD: Town Creek (Town Creek Fishing Center, 11868 Hwy 227, several km from the main campground per the map inset) offers 'Primitive and dry camping ... on a first-come, first-served basis', registered at the store; the map inset labels it 'Town Creek Campground' with primitive and equestrian camping. Not an RV campground on the page's wording (primitive/dry, no hookups, generators banned in the tent rules) - report only; no coordinates read.",
+    "SITE COUNT: 282 'improved campsites' include the water-and-electric tent sites the page describes; the map legend also marks 'monthly' sites (a minority). Nightly bookable share not countable (engine 403).",
+    "PIN: stored 34.4007,-86.2038 is at the campground registration/store by the entrance - on the campground, ok.",
+    "WEBSITE: stored reserve.alapark.com/lake-guntersville/campsites (403 to plain curl); suggest the camping page https://www.alapark.com/parks/lake-guntersville-state-park/camping (live, carries the campground facts).",
+    "UNREAD: reserve.alapark.com site list (amps per site, lengths, current prices) - 403; no Wayback (archive.org offline 2026-12-18)."
+  ]
+}

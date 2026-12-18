@@ -1,0 +1,54 @@
+{
+  "id": 4887,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232568 (plain curl 2026-12-18): 'This year-round campground offers 60 sites with electric hookups. Amenities include flush toilets, showers, drinking water, a dump station and laundry facilities.'; 'The campground is situated between Isaac Creek and Claiborne Lake'; notices 'Campground direct phone number is 251-282-4254', 'Alcohol is prohibited', 'Check-in time is 4 p.m. and check-out time is 3 p.m.'; facility phone 251-282-4254; maxStay 14 nights in a rolling 30 days; no minimum-stay rule; facility point 31.6222222,-87.5502778",
+    "https://www.recreation.gov/api/camps/campgrounds/232568/rates (plain curl 2026-12-18): Peak 2026-01-01..12-31 and 2027-01-01..12-31 (also 2028): STANDARD ELECTRIC $26 (both rate classes)",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232568&size=200 (plain curl 2026-12-18): 60 STANDARD ELECTRIC sites (RV/Trailer/Tent), 57 reservable and 3 not (01, 02, 60); every one 50 A with water, no sewer attribute; max vehicle 30-85 ft; 4 pull-through; no Proximity to Water tags",
+    "https://www.recreation.gov/api/camps/campgrounds/232568/campsites (plain curl 2026-12-18): 60 site points; lakeside row 31-40 (loop 'ISAAC CREEK') along the Claiborne Lake shore at -87.5502/-87.5503; centroid of all sites 31.62443,-87.54871",
+    "audit/recgov_calendar.json (232568, fetched 2026-09-20/10-20): nights selling in every month from June 2026 through March 2027",
+    "Esri World_Imagery exports + USGS 3DEP Hillshade Gray + EPQS 1 m lidar, 2026-12-18, with the rec.gov points plotted: lake surface 10.04 m (32.9 ft) west of the row; site 35 pad 15.60 m, levee shoulder 35 m west 14.74 m, an open mown grass slope down to the water; sites 33, 37, 38, 39, 40 ~34-40 m from the water over open grass, 36 ~44 m behind a few trees; Isaac Creek (22-33 m wide) along the east side of the loop past sites 08-19",
+    "rec.gov site photos (cdn.recreation.gov 41059 = 33, 41943 = 35, 41206 = 38, 41137 = 39): 33's pad ends at an open lawn with the lake straight ahead; 38 and 39 sit under scattered trees on an open lawn with the lake in view beyond"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 26, "nightly_high": 26, "currency": "USD", "checked": "2027", "note": "Every site $26 a night, all year, in 2026 and 2027."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232568/rates (Peak 2026-01-01..12-31 and 2027: STANDARD ELECTRIC $26), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "fcfs": "some_sites", "max_stay_nights": 14, "note": "Sites 01, 02 and 60 are first-come; the other 57 are reservable. No more than 14 nights in any 30. Alcohol is prohibited."},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232568 (57 reservable, 01/02/60 not reservable) + https://www.recreation.gov/api/camps/campgrounds/232568 (maxStay 14 nights rolling 30 days; notices), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232568 (every site Electricity Hookup 50 + Water Hookup Y), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 60, "max_rig_ft": 85, "pull_through": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232568 ('offers 60 sites') + catalog (max vehicle 30-85 ft, 4 pull-through), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "potable_water": true, "dump": true, "laundry": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232568 ('flush toilets, showers, drinking water, a dump station and laundry facilities'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232568 ('This year-round campground') + audit/recgov_calendar.json (232568 selling every month June 2026-March 2027), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "USACE campground between Claiborne Lake (Alabama River) and Isaac Creek. Sites 31-40 line the lakeshore above an open grassy slope down to the water; Isaac Creek runs along the east side of the main loop. --Claude",
+  "summary": "rec.gov record/rates/catalog/points + calendar + imagery/lidar/photos: fees $26 confirmed (2026-27), booking (57 reservable, 01/02/60 first-come, 14 in 30), 50A + water confirmed, 60 sites max 85 pull-throughs, showers/flush/water/dump/laundry, year-round; not waterfront -> LAKEFRONT recommended (lakeside row 33/37-40 ~34-40 m over open grass); pin 290 m at the south entrance -> centroid 31.6244,-87.5487; phone '' -> 251-282-4254.",
+  "flags": [
+    "WATERFRONT LEAD (upgrade): not waterfront -> lakefront recommended (no --AWH). The stored evidence ('camping loops in woods ~150m behind treeline+levee ... day-use levee on water') was read at the pin at the south entrance and misses the lakeside row. rec.gov points on Esri + 3DEP: sites 33 (31.625209,-87.550345), 37 (31.624408,-87.550305), 38 (31.624228,-87.550286), 39 (31.624008,-87.550247) and 40 (31.623726,-87.550236) sit 34-40 m from Claiborne Lake over an open mown grass slope (site 35 pad 15.60 m, shoulder 14.74 m, lake 10.04 m lidar = 32.9 ft; ~5.6 m over ~35 m, a gentle open slope, no cliff); 34-36 ~40-44 m with a few trees. All are reservable nightly 50 A sites, 60-70 ft. rec.gov photos of 33 and 39 show the pad opening onto lawn with the lake straight ahead. Claiborne's published pool not read (sam.usace.army.mil 403s plain curl); measured to the lidar water edge, which sits at or below normal pool, so the high-water edge is no farther. Replacement evidence: 'rec.gov points + Esri + 3DEP/EPQS + rec.gov photos 2026-12-18: lakeside row 33, 37-40 ~34-40 m from Claiborne Lake over an open grass slope (lake 10.04 m lidar; site 35 15.60 m), photos 33/39 show lawn to the water'.",
+    "PIN MOVE: stored 31.62222,-87.55028 (= the rec.gov facility point) is at the south entrance/day-use end beside site 41, ~290 m from the campground's centre. Target 31.6244,-87.5487 (centroid of the 60 rec.gov site points), NED 14.2 m (stored elevation 3.0).",
+    "PHONE: '' -> 251-282-4254 (rec.gov facility phone and notice 'Campground direct phone number is 251-282-4254').",
+    "SEWER: the catalog carries no sewer attribute at any site; left unknown (not written false).",
+    "WEBSITE: rec.gov 232568 is Isaac Creek (current)."
+  ]
+}

@@ -14673,7 +14673,7 @@
     "kind": "campground",
     "location": "32.3671,-86.4568",
     "name": "Gunter Hill Campground",
-    "note": "Recommended in _Where_Should_We_Camp_Next?_ by Stephanie Puglisi\nUSACE campground on the Alabama River/Woodruff Lake with waterfront sites on the reservoir. --Claude",
+    "note": "Recommended in _Where_Should_We_Camp_Next?_ by Stephanie Puglisi\nUSACE campground on the Catoma Creek arm of Woodruff Lake (Alabama River backwaters). The renovated Catoma loop's outer sites (4-13 and 25-41) back onto the water through open woods. --Claude",
     "elevation_meters": 51.0,
     "state": "AL",
     "ownership": "federal",
@@ -14691,21 +14691,64 @@
     },
     "provenance": {
       "hookups": {
-        "source": "recreation.gov campsite catalog (RIDB)",
-        "checked": "2026-09-18",
-        "method": "derived"
+        "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232593 (every site Electricity Hookup 50 + Water Hookup Y; Sewer Hookup Y at 75 sites, 001-075) + description 'Sites 1-75 ... have concrete pads and sewer', read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://www.recreation.gov/api/camps/campgrounds/232593/rates (recreation.gov rate table, current seasons, standard/RV sites)",
-        "checked": "2026-10-09"
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232593/rates (Peak 2026-01-01..12-31 and 2027: ANTI $26, CATOMA $32) + notice '$5 fee for non-camping visitors', read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "booking": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232593 (every site reservable; maxStay 14 nights, rolling 30 days; no minimum-stay rule), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "sites": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232593 ('142 sites with electric hookups'; site list 001-142) + catalog (max vehicle 44-99 ft, two outliers 110/138 left out as typos; 14 pull-through), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "facilities": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232593 ('flush toilets, showers, drinking water and dump stations'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "season": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232593 ('This year-round campground') + audit/recgov_calendar.json (232593 selling every month June 2026-March 2027), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "fees": {
       "nightly_low": 26,
       "nightly_high": 32,
-      "currency": "USD"
+      "currency": "USD",
+      "checked": "2027",
+      "note": "Anti loop (sites 76-142) $26; renovated Catoma loop (sites 1-75, concrete pads and sewer) $32. Same rate all year in 2026 and 2027. Non-camping visitors pay $5."
     },
-    "policy_ref": "federal:usace"
+    "policy_ref": "federal:usace",
+    "booking": {
+      "reservable": true,
+      "platform": "recreation.gov",
+      "max_stay_nights": 14,
+      "note": "No more than 14 nights in any 30."
+    },
+    "sites": {
+      "count": 142,
+      "max_rig_ft": 99,
+      "pull_through": true
+    },
+    "facilities": {
+      "showers": true,
+      "flush_toilets": true,
+      "potable_water": true,
+      "dump": true
+    },
+    "season": {
+      "year_round": true
+    }
   },
   {
     "id": 199,
@@ -14873,13 +14916,13 @@
   },
   {
     "id": 201,
-    "phone": "256-534-3757",
+    "phone": "256-534-6589",
     "website": "https://www.alapark.com/parks/monte-sano-state-park/camping\nhttps://reserve.alapark.com/monte-sano/campsites",
     "kind": "campground",
-    "location": "34.7455,-86.5121",
+    "location": "34.7474,-86.514",
     "name": "Monte Sano State Park Campground",
-    "note": "Recommended in _Where_Should_We_Camp_Next?_ by Stephanie Puglisi\nCampground is on a mountain plateau without waterfront access. --Claude",
-    "elevation_meters": 494.0,
+    "note": "Recommended in _Where_Should_We_Camp_Next?_ by Stephanie Puglisi\nThe campground sits in forest on Monte Sano's plateau with no water nearby; some sites look out from the bluff. The park tells rigs not to follow GPS or take Bankhead Parkway, and to come up Governors Drive, Monte Sano Blvd and Nolen Ave instead. --Claude",
+    "elevation_meters": 511.0,
     "state": "AL",
     "ownership": "state",
     "waterfront": "not waterfront",
@@ -14899,8 +14942,29 @@
         "method": "derived"
       },
       "fees": {
-        "source": "https://reserve.alapark.com/monte-sano/campsites (Calendar View, every campsite's price for the two weeks from 2026-10-13 and from 2027-06-15 with an Alabama zip, read 2026-10-12; Cheaha re-read with a Pennsylvania zip showed the same prices)",
-        "checked": "2026-10-12"
+        "source": "audit/state_park_fees/al_fees_2026-10-12.json + al_calendar_summary_2026-10-12.json (reserve.alapark.com/monte-sano Calendar View, read 2026-10-12: Oct 2026 $44-63, Jun 2027 $42-51) + https://www.alapark.com/parks/monte-sano-state-park/camping ('4% resort fee apply daily'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "booking": {
+        "source": "https://www.alapark.com/parks/monte-sano-state-park/camping ('14-day maximum stay length March 1st - November 1st'; 'two-night minimum ... on weekends (Friday & Saturday)'; 'three-night minimum ... on all major holidays'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "hookups": {
+        "source": "https://www.alapark.com/parks/monte-sano-state-park/camping ('Full-Hook-Up sites (Water, Electric, & Sewer)'; '30/50 amp electric service'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "sites": {
+        "source": "https://www.alapark.com/parks/monte-sano-state-park/camping ('69 sites with water and electricity, and 21 full-hookup sites'; 23 primitive tent sites not counted) + campground map 2023 ('Pull Thru (Large RVs only)'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "facilities": {
+        "source": "https://www.alapark.com/parks/monte-sano-state-park/camping ('two bathhouses, each with a coin-operated laundry facility, and two dump stations') + campground map (showers), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "fees": {
@@ -14908,7 +14972,35 @@
       "nightly_high": 63,
       "currency": "USD",
       "checked": "2026",
-      "note": "$42-63 a night for an RV campsite. The price changes by site and night, higher on weekends and busy dates. No out-of-state rate. Every bookable night on the park's reservation calendar for two weeks from 2026-10-13 and from 2027-06-15, read 2026-10-12."
+      "note": "$42-63 a night for an RV campsite; the price changes by site and night, higher on weekends and busy dates. A 4% resort fee is added to each night. No out-of-state rate. Every bookable night on the park's reservation calendar for two weeks from 2026-10-13 and from 2027-06-15, read 2026-10-12."
+    },
+    "booking": {
+      "max_stay_nights": 14,
+      "min_stay": [
+        {
+          "nights": 2,
+          "applies": "weekend"
+        },
+        {
+          "nights": 3,
+          "applies": "holiday"
+        }
+      ],
+      "note": "The 14-night limit applies from March 1 to November 1."
+    },
+    "hookups": {
+      "electric": 50,
+      "water": true,
+      "sewer": true
+    },
+    "sites": {
+      "count": 90,
+      "pull_through": true
+    },
+    "facilities": {
+      "showers": true,
+      "laundry": true,
+      "dump": true
     }
   },
   {
@@ -50241,7 +50333,7 @@
     "state": "AL",
     "ownership": "state",
     "waterfront": "riverview",
-    "website": "https://reserve.alapark.com/lake-guntersville/campsites",
+    "website": "https://www.alapark.com/parks/lake-guntersville-state-park/camping\nhttps://reserve.alapark.com/lake-guntersville/campsites",
     "note": "Numerous RV sites set back behind a driveway with unobstructed views of the Guntersville Lake section of the Tennessee River.  --AWH",
     "rating": {
       "stars": 4.5,
@@ -50254,14 +50346,61 @@
       "nightly_high": 59,
       "currency": "USD",
       "checked": "2026",
-      "note": "$28-59 a night for an RV campsite. The price changes by site and night, higher on weekends and busy dates. No out-of-state rate. Every bookable night on the park's reservation calendar for two weeks from 2026-10-13 and from 2027-06-15, read 2026-10-12."
+      "note": "$28-59 a night for an RV campsite; the price changes by site and night, higher on weekends and busy dates. No out-of-state rate. Every bookable night on the park's reservation calendar for two weeks from 2026-10-13 and from 2027-06-15, read 2026-10-12."
     },
     "provenance": {
       "fees": {
-        "source": "https://reserve.alapark.com/lake-guntersville/campsites (Calendar View, every campsite's price for the two weeks from 2026-10-13 and from 2027-06-15 with an Alabama zip, read 2026-10-12; Cheaha re-read with a Pennsylvania zip showed the same prices)",
-        "checked": "2026-10-12"
+        "source": "audit/state_park_fees/al_fees_2026-10-12.json + al_calendar_summary_2026-10-12.json (reserve.alapark.com/lake-guntersville Calendar View, read 2026-10-12: Oct 2026 $28-59, Jun 2027 $28-54); the engine 403s now (2026-12-18)",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "booking": {
+        "source": "https://www.alapark.com/parks/lake-guntersville-state-park/camping ('The maximum length of stay is 14 days.'; 'two (2) nights minimum on weekends and three (3) nights minimum for major holiday weekends'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "hookups": {
+        "source": "https://www.alapark.com/parks/lake-guntersville-state-park/camping ('50/30 amp sites and 30 amp sites are available with sewer and water') + campground map PDF legend (50 amp water & sewer), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "sites": {
+        "source": "https://www.alapark.com/parks/lake-guntersville-state-park/camping ('282 improved campsites'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "facilities": {
+        "source": "https://www.alapark.com/parks/lake-guntersville-state-park/camping ('seven full bathhouses (two equipped with laundry facilities)'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
-    }
+    },
+    "booking": {
+      "max_stay_nights": 14,
+      "min_stay": [
+        {
+          "nights": 2,
+          "applies": "weekend"
+        },
+        {
+          "nights": 3,
+          "applies": "holiday"
+        }
+      ]
+    },
+    "hookups": {
+      "electric": 50,
+      "water": true,
+      "sewer": true
+    },
+    "sites": {
+      "count": 282
+    },
+    "facilities": {
+      "showers": true,
+      "laundry": true
+    },
+    "phone": "256-571-5455"
   },
   {
     "id": 681,
@@ -52187,7 +52326,7 @@
     "ownership": "federal",
     "waterfront": "lakefront",
     "website": "https://www.recreation.gov/camping/campgrounds/232595",
-    "note": "COE campground on Walter F. George Lake.  Multiple waterfront RV sites.  --AWH",
+    "note": "COE campground on Walter F. George Lake.  Multiple waterfront RV sites.  --AWH\nThe loop on the southern point (sites 38-45) has the lake on both sides. --Claude",
     "rating": {
       "stars": 4.5,
       "price_tier": 1,
@@ -52201,21 +52340,68 @@
     },
     "provenance": {
       "hookups": {
-        "source": "recreation.gov campsite catalog (RIDB)",
-        "checked": "2026-09-18",
-        "method": "derived"
+        "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232595 (every site Electricity Hookup 50 + Water Hookup Y; Sewer Hookup Y at SLOO 58-59, 64-77), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://www.recreation.gov/api/camps/campgrounds/232595/rates (recreation.gov rate table, current seasons, standard/RV sites)",
-        "checked": "2026-10-09"
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232595/rates (Peak 2026-03-18..09-12 and 2027-03-18..09-12: STANDARD ELECTRIC $26, variant $28, double $52), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "booking": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232595 (notices: length of stay, occupancy, gate; maxStay 14 nights rolling 30 days; no minimum-stay rule), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "sites": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232595 ('offers 74 sites') + catalog (max vehicle 20-40 ft; pull-through sites 19 and 64), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "facilities": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232595 ('flush toilets, showers, drinking water, and a dump station'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "season": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232595/rates (season 03-18..09-12 in 2026, 2027, 2028) + audit/recgov_calendar.json (232595: 2026 nights end September 12, 2027 nights from March 18), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "fees": {
       "nightly_low": 26,
-      "nightly_high": 26,
-      "currency": "USD"
+      "nightly_high": 28,
+      "currency": "USD",
+      "checked": "2027",
+      "note": "Most sites $26; one rate class is $28, and the buddy (double) sites 29/30, 56/57 and 67/68 are $52."
     },
-    "policy_ref": "federal:usace"
+    "policy_ref": "federal:usace",
+    "booking": {
+      "reservable": true,
+      "platform": "recreation.gov",
+      "max_stay_nights": 14,
+      "note": "No more than 14 days in any 30 on the lake's Corps campgrounds. The gate is closed from 10 p.m. to 7 a.m.; 12 people (age 13 and up) and 4 vehicles a site at most."
+    },
+    "sites": {
+      "count": 74,
+      "max_rig_ft": 40,
+      "pull_through": true
+    },
+    "facilities": {
+      "showers": true,
+      "flush_toilets": true,
+      "potable_water": true,
+      "dump": true
+    },
+    "season": {
+      "year_round": false,
+      "opens": "03-18",
+      "closes": "09-12",
+      "note": "2026 and 2027 run March 18 to September 12; nothing is sold mid-September to mid-March."
+    },
+    "phone": "334-585-5945"
   },
   {
     "id": 705,
@@ -52394,7 +52580,7 @@
     "state": "AL",
     "ownership": "state",
     "waterfront": "lakefront",
-    "website": "https://reserve.alapark.com/joe-wheeler",
+    "website": "https://www.alapark.com/parks/joe-wheeler-state-park\nhttps://reserve.alapark.com/joe-wheeler",
     "note": "The recently renovated campground offers large lakefront RV sites with wonderful lake views.  --AWH",
     "rating": {
       "stars": 4.5,
@@ -52407,14 +52593,33 @@
       "nightly_high": 65,
       "currency": "USD",
       "checked": "2026",
-      "note": "$36-65 a night for an RV campsite. The price changes by site and night, higher on weekends and busy dates. No out-of-state rate. Every bookable night on the park's reservation calendar for two weeks from 2026-10-13 and from 2027-06-15, read 2026-10-12."
+      "note": "$36-65 a night for an RV campsite; the price changes by site and night, highest on autumn weekends. No out-of-state rate. Every bookable night on the park's reservation calendar for two weeks from 2026-10-13 and from 2027-06-15, read 2026-10-12."
     },
     "provenance": {
       "fees": {
-        "source": "https://reserve.alapark.com/joe-wheeler/campsites (Calendar View, every campsite's price for the two weeks from 2026-10-13 and from 2027-06-15 with an Alabama zip, read 2026-10-12; Cheaha re-read with a Pennsylvania zip showed the same prices)",
-        "checked": "2026-10-12"
+        "source": "audit/state_park_fees/al_fees_2026-10-12.json + al_calendar_summary_2026-10-12.json (reserve.alapark.com/joe-wheeler Calendar View, read 2026-10-12: Oct 2026 $36-65, Jun 2027 $36-52); the engine 403s now (2026-12-18)",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "hookups": {
+        "source": "https://www.alapark.com/parks/joe-wheeler-state-park ('116 campsites, 110 of which have full hookups with water, electricity, and sewer'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "sites": {
+        "source": "https://www.alapark.com/parks/joe-wheeler-state-park ('campground has 116 campsites'; 'Most sites can accommodate any size camping unit'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
-    }
+    },
+    "hookups": {
+      "water": true,
+      "sewer": true
+    },
+    "sites": {
+      "count": 116
+    },
+    "phone": "256-247-1184"
   },
   {
     "id": 708,
@@ -333647,35 +333852,55 @@
     "id": 4887,
     "kind": "campground",
     "name": "Isaac Creek Campground",
-    "location": "31.62222,-87.55028",
+    "location": "31.6244,-87.5487",
     "state": "AL",
-    "elevation_meters": 3.0,
-    "waterfront": "not waterfront",
+    "elevation_meters": 22.0,
+    "waterfront": "lakefront",
     "ownership": "federal",
     "website": "https://www.recreation.gov/camping/campgrounds/232568",
-    "note": "USACE campground on Claiborne Lake (Alabama River). Reservable online. --Claude",
-    "phone": "",
+    "note": "USACE campground between Claiborne Lake (Alabama River) and Isaac Creek. Sites 31-40 line the lakeshore above an open grassy slope down to the water; Isaac Creek runs along the east side of the main loop. --Claude",
+    "phone": "251-282-4254",
     "rating": {
       "stars": 4.5,
       "source": "rvlife"
     },
     "booking": {
-      "reservable": true
+      "reservable": true,
+      "platform": "recreation.gov",
+      "fcfs": "some_sites",
+      "max_stay_nights": 14,
+      "note": "Sites 01, 02 and 60 are first-come; the other 57 are reservable. No more than 14 nights in any 30. Alcohol is prohibited."
     },
     "provenance": {
       "booking": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232568 (57 reservable, 01/02/60 not reservable) + https://www.recreation.gov/api/camps/campgrounds/232568 (maxStay 14 nights rolling 30 days; notices), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "hookups": {
-        "source": "recreation.gov campsite catalog (RIDB)",
-        "checked": "2026-09-18",
-        "method": "derived"
+        "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232568 (every site Electricity Hookup 50 + Water Hookup Y), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://www.recreation.gov/api/camps/campgrounds/232568/rates (recreation.gov rate table, current seasons, standard/RV sites)",
-        "checked": "2026-10-09"
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232568/rates (Peak 2026-01-01..12-31 and 2027: STANDARD ELECTRIC $26), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "sites": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232568 ('offers 60 sites') + catalog (max vehicle 30-85 ft, 4 pull-through), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "facilities": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232568 ('flush toilets, showers, drinking water, a dump station and laundry facilities'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "season": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232568 ('This year-round campground') + audit/recgov_calendar.json (232568 selling every month June 2026-March 2027), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "hookups": {
@@ -333685,9 +333910,26 @@
     "fees": {
       "nightly_low": 26,
       "nightly_high": 26,
-      "currency": "USD"
+      "currency": "USD",
+      "checked": "2027",
+      "note": "Every site $26 a night, all year, in 2026 and 2027."
     },
-    "policy_ref": "federal:usace"
+    "policy_ref": "federal:usace",
+    "sites": {
+      "count": 60,
+      "max_rig_ft": 85,
+      "pull_through": true
+    },
+    "facilities": {
+      "showers": true,
+      "flush_toilets": true,
+      "potable_water": true,
+      "dump": true,
+      "laundry": true
+    },
+    "season": {
+      "year_round": true
+    }
   },
   {
     "id": 4888,
@@ -333699,29 +333941,58 @@
     "waterfront": "lakefront",
     "ownership": "federal",
     "website": "https://www.recreation.gov/camping/campgrounds/234478",
-    "note": "USACE campground on Demopolis Lake (Black Warrior River). Reservable online. --Claude",
-    "phone": "",
+    "note": "USACE campground on a low wooded peninsula between the Black Warrior River and Clear Creek on the Black Warrior-Tombigbee Waterway. The sites around the peninsula's edge (16-24, 36-39) open onto lawn running down to the water. --Claude",
+    "phone": "205-372-1217",
     "rating": {
       "stars": 4.5,
       "source": "rvlife"
     },
     "booking": {
-      "reservable": true
+      "reservable": true,
+      "platform": "recreation.gov",
+      "max_stay_nights": 14,
+      "min_stay": [
+        {
+          "nights": 2,
+          "applies": "weekend"
+        },
+        {
+          "nights": 3,
+          "applies": "holiday"
+        }
+      ],
+      "note": "The two-night weekend minimum runs March through August; recreation.gov marks it soft, so it may be relaxed for a same-day booking. No more than 14 nights in any 30."
     },
     "provenance": {
       "booking": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://www.recreation.gov/api/camps/campgrounds/234478 (facility rules: minWeekendStay 2 soft 2027-03-01..08-31, minHolidayWeekendStay 3, maxStay 14 nights rolling 30 days), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "hookups": {
-        "source": "recreation.gov campsite catalog (RIDB)",
-        "checked": "2026-09-18",
-        "method": "derived"
+        "source": "https://www.recreation.gov/api/camps/campgrounds/234478 ('52 campsites with 50-amp electrical and water hookups') + catalog (every site Electricity Hookup 50, Water Hookup Y), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://www.recreation.gov/api/camps/campgrounds/234478/rates (recreation.gov rate table, current seasons, standard/RV sites)",
-        "checked": "2026-10-09"
+        "source": "https://www.recreation.gov/api/camps/campgrounds/234478/rates (Peak 2026-01-01..12-31 and 2027: STANDARD ELECTRIC $28), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "sites": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/234478 ('Jennings Ferry has 52 campsites'; site points 001-052) + catalog (7 pull-through), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "facilities": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/234478 ('A shower and restroom building'; amenities Dump Station, Showers), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "season": {
+        "source": "audit/recgov_calendar.json (234478 selling every month June 2026-March 2027) + https://www.recreation.gov/api/camps/campgrounds/234478/rates (one Peak season 01-01..12-31 each year), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "hookups": {
@@ -333731,43 +334002,75 @@
     "fees": {
       "nightly_low": 28,
       "nightly_high": 28,
-      "currency": "USD"
+      "currency": "USD",
+      "checked": "2027",
+      "note": "Every site $28 a night, all year, in 2026 and 2027."
     },
-    "policy_ref": "federal:usace"
+    "policy_ref": "federal:usace",
+    "sites": {
+      "count": 52,
+      "pull_through": true
+    },
+    "facilities": {
+      "showers": true,
+      "dump": true
+    },
+    "season": {
+      "year_round": true
+    }
   },
   {
     "id": 4889,
     "kind": "campground",
     "name": "Miller's Ferry Campground",
-    "location": "32.11583,-87.38972",
+    "location": "32.1193,-87.3887",
     "state": "AL",
-    "elevation_meters": 34.0,
-    "waterfront": "lakeview",
+    "elevation_meters": 35.0,
+    "waterfront": "lakefront",
     "ownership": "federal",
     "website": "https://www.recreation.gov/camping/campgrounds/232582",
-    "note": "USACE campground (East Bank) on Dannelly Reservoir / Millers Ferry (Alabama River). Reservable online. --Claude",
-    "phone": "",
+    "note": "USACE campground (also called East Bank) on a wooded peninsula into Dannelly Reservoir on the Alabama River, near the Lee Long Bridge. Sites around the peninsula's edge (11-14 on the tip, 29-34 on the west shore) sit at the water. --Claude",
+    "phone": "334-682-4191",
     "rating": {
       "stars": 4.5,
       "source": "rvlife"
     },
     "booking": {
-      "reservable": true
+      "reservable": true,
+      "platform": "recreation.gov",
+      "max_stay_nights": 14,
+      "note": "No more than 14 nights in any 30."
     },
     "provenance": {
       "booking": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232582 (all 66 sites reservable; facility rule maxStay 14 nights rolling 30 days), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "hookups": {
-        "source": "recreation.gov campsite catalog (RIDB)",
-        "checked": "2026-09-18",
-        "method": "derived"
+        "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232582 (every site Electricity Hookup 50, Water Hookup Y) + record ('66 family sites with electric hookups'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://www.recreation.gov/api/camps/campgrounds/232582/rates (recreation.gov rate table, current seasons, standard/RV sites)",
-        "checked": "2026-10-09"
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232582/rates (Peak 2026-01-01..12-31 and 2027: STANDARD ELECTRIC $26), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "sites": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232582 ('66 family sites'; catalog 01-66), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "facilities": {
+        "source": "https://www.recreation.gov/api/camps/campgrounds/232582 ('flush toilets, showers, drinking water, laundry facilities and a dump station'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "season": {
+        "source": "audit/recgov_calendar.json (232582 selling every month June 2026-March 2027) + https://www.recreation.gov/api/camps/campgrounds/232582/rates (one season 01-01..12-31 each year), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "hookups": {
@@ -333777,9 +334080,24 @@
     "fees": {
       "nightly_low": 26,
       "nightly_high": 26,
-      "currency": "USD"
+      "currency": "USD",
+      "checked": "2027",
+      "note": "Every site $26 a night, all year, in 2026 and 2027."
     },
-    "policy_ref": "federal:usace"
+    "policy_ref": "federal:usace",
+    "sites": {
+      "count": 66
+    },
+    "facilities": {
+      "showers": true,
+      "flush_toilets": true,
+      "potable_water": true,
+      "laundry": true,
+      "dump": true
+    },
+    "season": {
+      "year_round": true
+    }
   },
   {
     "id": 4890,
@@ -336504,8 +336822,8 @@
     "waterfront": "not waterfront",
     "ownership": "private",
     "website": "https://www.hiddenoaksabbeville.com/",
-    "note": "Quiet rural RV park and cabins near Lake Eufaula at Abbeville; 49 full-hookup sites (30/50-amp, city water, sewer), big pull-throughs, climate-controlled bathhouse and laundry, pool. --Claude",
-    "phone": "229-891-1301",
+    "note": "Rural RV park and cabins near Lake Eufaula at Abbeville, a short drive from Baker's Landing on the lake; no water at the RV loops. Some sites share hookups. --Claude",
+    "phone": "229-921-0311",
     "rating": {
       "stars": 4.5,
       "source": "rvlife"
@@ -336517,38 +336835,54 @@
     },
     "sites": {
       "count": 49,
-      "pull_through": true
+      "pull_through": true,
+      "max_rig_ft": 80
     },
     "facilities": {
       "showers": true,
-      "laundry": true
+      "laundry": true,
+      "wifi": true,
+      "dump": true
     },
     "provenance": {
       "hookups": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://www.campspot.com/book/hidden-oaks-al (both RV types: 30-Amp, 50-Amp, Sewer Hook-Up, Water Hook-Up) + About page ('full hook-ups', '50 AMP Sites'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "sites": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://www.campspot.com/book/hidden-oaks-al ('Fits vehicles up to 80 feet long'; '30/50 AMP FHU Pull Through Site'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "facilities": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://www.campspot.com/book/hidden-oaks-al (park features Dump Station, Internet Access, Laundry) + About page ('laundry, bathhouses, and wireless internet'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "fees": {
-        "source": "https://www.campspot.com/park/hidden-oaks-al (live rates read 2026-10-10)",
-        "checked": "2026-10-10"
+        "source": "https://www.campspot.com/book/hidden-oaks-al (2026-12-22, 2 adults: both RV types $26.00 avg per night), read 2026-12-18 in the headless browser",
+        "checked": "2026-12-18",
+        "method": "manual"
+      },
+      "booking": {
+        "source": "https://www.hiddenoaksabbeville.com/blank (About) + https://www.campspot.com/book/hidden-oaks-al, read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "fees": {
       "nightly_low": 26,
       "nightly_high": 26,
       "currency": "USD",
-      "note": "Campspot live rate for Wed 2026-10-21: 30/50-amp full-hookup back-in or pull-through $26/night."
+      "note": "Every 30/50-amp full-hookup site, back-in or pull-through, $26 a night for two adults (Campspot quote for Tuesday 2026-12-22).",
+      "checked": "2026"
+    },
+    "booking": {
+      "reservable": true,
+      "platform": "campspot",
+      "url": "https://www.campspot.com/book/hidden-oaks-al",
+      "note": "Specific sites may be requested but are not guaranteed. Any balance is charged to the card on file 48 hours before arrival. At most 8 people a site, at least one adult."
     }
   },
   {
@@ -337647,35 +337981,36 @@
     "id": 4978,
     "kind": "campground",
     "name": "Magnolia Springs RV Hideaway",
-    "location": "30.3792,-87.7700",
-    "elevation_meters": 16.0,
+    "location": "30.3815,-87.7695",
+    "elevation_meters": 14.0,
     "state": "AL",
     "ownership": "private",
     "waterfront": "not waterfront",
     "website": "https://magnoliaspringsgolf.com",
     "phone": "251-965-6777",
-    "note": "Year-round transient RV park (~130 sites) on Magnolia Springs Hwy near Foley, beside a golf course; full hookups (30/50A), large big-rig lots, nightly. Not a residential/sales community. --Claude",
+    "note": "Transient RV park west of Foley, most pads and roads concrete. The golf course beside it is permanently closed. RVs more than ten years old need management approval. --Claude",
     "hookups": {
       "electric": 50,
       "water": true,
       "sewer": true
     },
     "sites": {
-      "count": 130
+      "count": 130,
+      "pull_through": true
     },
     "season": {
       "year_round": true
     },
     "provenance": {
       "hookups": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://campgrounds.rvlife.com/api/reviews/park/28 (Dec 2025 'Full hookups 30 and 50 amp'; Oct 2026 'Concrete level fhu back in site'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "reported"
       },
       "sites": {
-        "source": "note prose",
-        "checked": "2026-09-15",
-        "method": "derived"
+        "source": "https://magnoliaspringsgolf.com/ ('A 130 site campground'; 'Many new sites complete, including Pull-thrus'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       },
       "season": {
         "source": "note prose",
@@ -337686,6 +338021,16 @@
         "source": "Good Sam campground directory",
         "checked": "2026-09-20",
         "method": "derived"
+      },
+      "fees": {
+        "source": "https://campgrounds.rvlife.com/api/reviews/park/28 (camper reports Nov 2025-Oct 2026: $18/$20 Passport America, $42 Good Sam), read 2026-12-18; https://magnoliaspringsgolf.com/rates.htm ('Please call for Rates and Reservations')",
+        "checked": "2026-12-18",
+        "method": "reported"
+      },
+      "booking": {
+        "source": "https://magnoliaspringsgolf.com/ ('Please call for reservations ... (251) 965-6777'), read 2026-12-18",
+        "checked": "2026-12-18",
+        "method": "manual"
       }
     },
     "discounts": {
@@ -337696,6 +338041,17 @@
       "stars": 4.5,
       "price_tier": 2,
       "checked": "2026-10"
+    },
+    "fees": {
+      "nightly_low": 36,
+      "nightly_high": 47,
+      "currency": "USD",
+      "checked": "2026",
+      "note": "About $36-47 a night for a full-hookup RV site, worked back from camper reports of the discounted price paid: Passport America half price $18 (Nov-Dec 2025) and $20 (Sep-Oct 2026), Good Sam 10% off $42 (Mar 2026). The park posts no rates; they are given by phone."
+    },
+    "booking": {
+      "reservable": true,
+      "platform": "phone"
     }
   },
   {
