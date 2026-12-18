@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="{{ static_v('vendor/leaflet/leaflet.css') }}" />
 <script src="{{ static_v('vendor/leaflet/leaflet.js') }}"></script>
 <script src="{{ static_v('plan-legs.js') }}"></script>
+<script src="{{ static_v('plan-route-edit.js') }}"></script>
 {% endblock %}
 
 {% block style %}
@@ -110,9 +111,6 @@
   .replace-list .nm { font-weight: 600; color: var(--navy); }
   .replace-list .meta { color: var(--gray); font-size: .78rem; flex: 1; }
   .replace-list .closed { color: var(--red); }
-  .via-icon { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid #002868;
-    box-shadow: 0 1px 3px rgba(0,0,0,.4); box-sizing: border-box; cursor: grab; }
-  .leaflet-interactive.plan-leg-edit { cursor: copy; }
   /* A waypoint outside edit mode: small and faint, so the route's shaping points can be seen without editing. */
   .via-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 2px solid #002868;
     opacity: .8; box-sizing: border-box; }
@@ -658,102 +656,26 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
   });
 
   // Edit mode: per-leg lines you click to add a waypoint, and waypoint dots
-  // you drag to move or click to remove.
+  // you drag to move or click to remove (static/plan-route-edit.js, shared
+  // with the campground map's plan overlay).
   let editing = false;
   let viaDots = null;                       // the view-mode waypoint dots; edit mode draws its own
   let pickMode = false;                     // a stop's location is being picked on the map
-  const legLayers = [];
-  const viaIcon = L.divIcon({ className: '', html: '<div class="via-icon"></div>', iconSize: [12, 12], iconAnchor: [6, 6] });
-  const nearestIdx = (line, [lat, lng]) => {
-    let best = Infinity, bi = 0;
-    line.forEach(([a, b], i) => { const d = (a - lat) ** 2 + ((b - lng) * Math.cos(lat * Math.PI / 180)) ** 2; if (d < best) { best = d; bi = i; } });
-    return bi;
-  };
-  // `quick`: one geocoder call, not the POI fallbacks (which pause a second
-  // each and can take 10 s or more on a highway). A waypoint's label is the
-  // road and town anyway.
-  async function placeName([lat, lng], quick) {
-    try {
-      const j = await (await fetch(`/api/reverse-geocode?lat=${lat}&lng=${lng}${quick ? '&quick=1' : ''}`)).json();
-      const bits = [j.name, j.locale].filter(Boolean);
-      return [...new Set(bits)].join(', ') || 'Waypoint';
-    } catch (e) { return 'Waypoint'; }
-  }
-  // `naming`: a waypoint's name still on its way; the route doesn't need it,
-  // so the two run side by side and only the save waits for both.
-  async function changeLeg(leg, vias, naming) {
-    hint.textContent = 'Rerouting…';
-    let r = null;
-    const routing = routeLeg(leg, vias).then(x => { r = x; },
-      () => { hint.textContent = 'Router unavailable; waypoint saved, distance will update later.'; });
-    await Promise.all([routing, naming]);
-    try { await saveLeg(leg, vias, r); } catch (e) { window.toast(e.message, 'error'); hint.textContent = ''; drawLeg(leg, null); return; }
-    LEG_VIAS[leg] = vias;
-    drawLeg(leg, r);
-    if (r) hint.textContent = 'Click a line to add a waypoint; drag a waypoint to move it, or click it and choose Remove.';
-  }
-  function drawLeg(leg, r) {
-    if (legLayers[leg]) legLayers[leg].remove();
-    const g = L.layerGroup().addTo(map);
-    legLayers[leg] = g;
-    const ends = legEnds(leg);
-    const line = r ? r.line : [ends[0], ...LEG_VIAS[leg].map(v => v.pt), ends[1]];
-    const pl = L.polyline(line, { pane: 'routePane', color: '#002868', weight: 5, opacity: .75, className: 'plan-leg-edit',
-                                  dashArray: r ? null : '6 6' }).addTo(g);
-    pl.bindTooltip(leg === n ? 'Drive home' : `Day ${DAYS[leg]}`, { sticky: true });
-    pl.on('click', async (e) => {
-      if (pickMode) return;                 // the click places a stop being added
-      const pt = [+e.latlng.lat.toFixed(5), +e.latlng.lng.toFixed(5)];
-      const at = nearestIdx(line, pt);
-      const vias = LEG_VIAS[leg].slice();
-      let k = vias.findIndex(v => nearestIdx(line, v.pt) > at);
-      if (k < 0) k = vias.length;
-      // Show it at once; the name and the route follow.
-      const via = { name: 'Waypoint', pt };
-      vias.splice(k, 0, via);
-      L.marker(pt, { icon: viaIcon, interactive: false }).addTo(g);
-      hint.textContent = 'Adding a waypoint…';
-      changeLeg(leg, vias, placeName(pt, true).then(nm => { via.name = nm; }));
-    });
-    LEG_VIAS[leg].forEach((v, k) => {
-      if (v.stop) return;                   // a planned stop is a star, edited from its day card
-      const m = L.marker(v.pt, { icon: viaIcon, draggable: true, zIndexOffset: 900 }).addTo(g);
-      m.bindTooltip(v.name);
-      m.on('dragend', async () => {
-        const ll = m.getLatLng(), pt = [+ll.lat.toFixed(5), +ll.lng.toFixed(5)];
-        const vias = LEG_VIAS[leg].slice();
-        const via = { name: 'Waypoint', pt };
-        vias[k] = via;
-        hint.textContent = 'Moving the waypoint…';
-        changeLeg(leg, vias, placeName(pt, true).then(nm => { via.name = nm; }));
-      });
-      m.on('click', () => {
-        const box = document.createElement('div');
-        box.innerHTML = `<strong></strong><br><button type="button">Remove waypoint</button>`;
-        box.querySelector('strong').textContent = v.name;
-        box.querySelector('button').addEventListener('click', () => {
-          map.closePopup();
-          changeLeg(leg, LEG_VIAS[leg].filter((_, x) => x !== k));
-        });
-        L.popup().setLatLng(v.pt).setContent(box).openOn(map);
-      });
-    });
-  }
-  editBtn.addEventListener('click', async () => {
+  const nearestIdx = window.planRouteEditor.nearestIdx;
+  const placeName = window.planRouteEditor.placeName;
+  const routeEditor = window.planRouteEditor(map, {
+    count: n + 1, ends: legEnds, vias: LEG_VIAS,
+    label: leg => leg === n ? 'Drive home' : `Day ${DAYS[leg]}`,
+    save: saveLeg, status: t => { hint.textContent = t; }, busy: () => pickMode,
+  });
+  editBtn.addEventListener('click', () => {
     if (editing) { location.reload(); return; }
     editing = true;
     if (viaDots) { viaDots.remove(); viaDots = null; }
     editBtn.textContent = 'Done editing';
     editBtn.classList.add('on');
     if (fullLine) { fullLine.remove(); fullLine = null; }
-    hint.textContent = 'Loading each day’s route…';
-    for (let leg = 0; leg <= n; leg++) {
-      if (!legEnds(leg)) continue;
-      let r = null;
-      try { r = await routeLeg(leg, LEG_VIAS[leg]); } catch (e) { /* dashed */ }
-      drawLeg(leg, r);
-    }
-    hint.textContent = 'Click a line to add a waypoint; drag a waypoint to move it, or click it and choose Remove.';
+    routeEditor.start();
   });
   (() => {
     let saved = null;

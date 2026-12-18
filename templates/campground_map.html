@@ -7,6 +7,7 @@
 <script src="{{ static_v('vendor/leaflet/leaflet.js') }}"></script>
 <script src="{{ static_v('campground-schema.js') }}"></script>
 {% if plan_overlay %}<script src="{{ static_v('plan-legs.js') }}"></script>{% endif %}
+{% if plan_overlay and plan_overlay.edit %}<script src="{{ static_v('plan-route-edit.js') }}"></script>{% endif %}
 <script>L.Icon.Default.imagePath = "/static/vendor/leaflet/images/";</script>
 {% if is_admin %}<link rel="stylesheet" href="{{ static_v('map-picker.css') }}" />{% endif %}
 {% endblock %}
@@ -4295,6 +4296,11 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
     padding: .1rem .5rem; font-size: .8rem; cursor: pointer; }
   .cg-plan-box .near button.on { background: var(--navy, #002868); color: #fff; border-color: var(--navy, #002868); }
   .cg-plan-box .msg { color: #666; font-size: .78rem; margin-top: .2rem; min-height: 1em; }
+  .cg-plan-box .edit-row { margin-top: .3rem; display: flex; gap: .3rem; }
+  .cg-plan-box .edit-row button { border: 1px solid #c7cdd8; background: #fff; border-radius: 6px;
+    padding: .15rem .55rem; font-size: .8rem; cursor: pointer; }
+  .cg-plan-box .edit-row button.on { background: var(--navy, #002868); color: #fff; border-color: var(--navy, #002868); }
+  .cg-plan-box .edit-row button[hidden] { display: none; }
   .plan-date-label { background: rgba(255,255,255,.92); border: 1px solid #c7cdd8; border-radius: 6px;
     box-shadow: 0 1px 3px rgba(0,0,0,.25); color: #002868; font: 600 11px/1.2 system-ui, sans-serif;
     padding: 1px 5px; white-space: nowrap; }
@@ -4499,7 +4505,9 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
       // "Close plan" is the same map without the plan (AWH 2026-12-13); a plan
       // link's guest has only the plan, so gets neither link.
       + (PLAN_SHARE ? '' : `<a href="/plans/${encodeURIComponent(PLAN.slug)}">Plan page</a>`
-          + ` · <a href="/campgrounds/map" class="cg-plan-close" title="Take this plan off the map">Close plan</a>`)
+          + ` · <a href="/campgrounds/map" class="cg-plan-close" title="Take this plan off the map">Close plan</a>`
+          + (PLAN.edit ? `<div class="edit-row"><button type="button" class="cg-plan-edit">Edit route</button>`
+                         + ` <button type="button" class="cg-plan-undo" hidden>Undo</button></div>` : ''))
       // A plan link's guest gets every campground when the checkbox is on, no
       // near-route chips (AWH 2026-12-14).
       + (PLAN_SHARE ? '' : `<div class="near">Near route: <button data-mi="0" class="on">All</button>`
@@ -4562,6 +4570,7 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
     map.off('overlayadd overlayremove', syncNear);
     window.cgPlanNear = null;
     window.cgPlanPopupExtra = null;
+    if (editor) editor.stop();
     applyVisibility();
     try {
       const u = new URL(location.href);
@@ -4570,6 +4579,75 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
       history.replaceState(null, '', u.pathname + u.search);
     } catch (err) { /* old browser: the address keeps ?plan= */ }
   });
+
+  // Edit route (AWH 2026-12-18): the plan page's waypoint editing, here over
+  // the campgrounds (static/plan-route-edit.js). Each change is stored as it is
+  // made; Done editing reloads at the same view so the plan redraws from the
+  // saved file. Never on a plan link: the server sends `edit` to contributors only.
+  let editor = null, routeLine = null;
+  const editBtn = boxEl.querySelector('.cg-plan-edit');
+  const undoBtn = boxEl.querySelector('.cg-plan-undo');
+  if (PLAN.edit && editBtn && window.planRouteEditor) {
+    let version = PLAN.edit.version;
+    const nLegs = PLAN.edit.vias.length;               // the nights' legs, then the drive home
+    const stopAt = new Map(PLAN.stops.map(s => [s.idx, s]));
+    const toPt = v => {
+      const [lat, lng] = String((v && v.location) || '').split(',').map(parseFloat);
+      return Number.isFinite(lat) && Number.isFinite(lng) ? [lat, lng] : null;
+    };
+    const vias = PLAN.edit.vias.map(raw => (Array.isArray(raw) ? raw : [])
+      .map(v => Object.assign({}, v, { name: v.name || 'Waypoint', pt: toPt(v) })).filter(v => v.pt));
+    const ends = leg => {
+      const last = nLegs - 1;
+      const from = leg === 0 ? PLAN.anchor : (stopAt.get(leg - 1) || {}).location;
+      const to = leg === last ? PLAN.anchor : (stopAt.get(leg) || {}).location;
+      return from && to ? [from, to] : null;
+    };
+    const placeBody = v => Object.assign({ name: v.name, location: `${v.pt[0].toFixed(5)},${v.pt[1].toFixed(5)}` },
+      v.stop ? { stop: true, minutes: v.minutes || null, note: v.note || '', url: v.url || '' } : {});
+    const slug = encodeURIComponent(PLAN.slug);
+    const send = async (method, url, body) => {
+      const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' },
+                                   body: JSON.stringify(Object.assign({}, body, { version })) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+      version = j.version;
+      undoBtn.hidden = !j.can_undo;
+      return j;
+    };
+    map.createPane('planEditPane');
+    map.getPane('planEditPane').style.zIndex = 450;   // over the dots' canvas, so the line takes the click
+    map.getPane('planEditPane').style.pointerEvents = 'none';
+    editor = window.planRouteEditor(map, {
+      count: nLegs, ends, vias, parent: layer,
+      pane: 'planEditPane', renderer: L.svg({ pane: 'planEditPane' }),
+      label: leg => leg === nLegs - 1 ? 'Drive home' : `Day ${(stopAt.get(leg) || {}).day}`,
+      save: (leg, v, r) => send('PUT', `/api/plans/${slug}/legs/${leg}`,
+        Object.assign({ via: v.map(placeBody) }, r ? { miles: r.miles, drive_hours: r.hours, route: r.route } : {})),
+      status: s => { msg.textContent = s; },
+      busy: () => typeof routeActive !== 'undefined' && routeActive,
+    });
+    const reloadHere = (extra) => {
+      try {
+        const c = map.getCenter();
+        sessionStorage.setItem(RESUME_KEY, JSON.stringify(Object.assign({ c: [c.lat, c.lng], z: map.getZoom(), t: Date.now() }, extra)));
+      } catch (e) { /* storage off: the reload fits the plan instead */ }
+      location.reload();
+    };
+    const startEdit = () => {
+      editBtn.textContent = 'Done editing';
+      editBtn.classList.add('on');
+      if (routeLine) { routeLine.remove(); routeLine = null; }
+      boxEl.classList.remove('collapsed');
+      editor.start();
+    };
+    editBtn.addEventListener('click', () => { if (editor.active()) reloadHere({}); else startEdit(); });
+    undoBtn.addEventListener('click', async () => {
+      try { await send('POST', `/api/plans/${slug}/undo`, {}); reloadHere({ edit: true, note: 'Undone.', kind: 'info' }); }
+      catch (e) { window.toast(e.message, 'error'); }
+    });
+    if (resume && resume.edit) startEdit();
+  }
 
   // Distance from every campground to the line, once, through a coarse grid of
   // the line's segments (~0.25 deg cells), so 14k dots against a full-detail
@@ -4622,12 +4700,16 @@ document.addEventListener('DOMContentLoaded', collapseLegendIfCrowded);
 
   const dashed = { pane: 'planPane', color: '#002868', weight: 2.5, opacity: .7, dashArray: '6 6' };
   if (pts.length < 2) { msg.textContent = PLAN.stops.length ? 'Only one stop: nothing to route.' : 'Nothing to route yet.'; return; }
-  const straight = window.planLegLayers(map, pts, majors, pieceStats, dashed, legOpts).addTo(layer);
+  const straight = window.planLegLayers(map, pts, majors, pieceStats, dashed, legOpts);
+  if (!(editor && editor.active())) routeLine = straight.addTo(layer);
   const draw = (line) => {
     if (closed) return;
     straight.remove();
-    window.planLegLayers(map, line, majors, pieceStats,
-                         { pane: 'planPane', color: '#002868', weight: 4, opacity: .75 }, legOpts).addTo(layer);
+    // While editing, each day has its own editable line instead.
+    const full = window.planLegLayers(map, line, majors, pieceStats,
+                                      { pane: 'planPane', color: '#002868', weight: 4, opacity: .75 }, legOpts);
+    if (editor && editor.active()) { measure(line); chips.forEach(b => b.disabled = false); return; }
+    routeLine = full.addTo(layer);
     measure(line);
     chips.forEach(b => b.disabled = false);
     msg.textContent = '';

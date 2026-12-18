@@ -5252,7 +5252,7 @@ def campgrounds_map():
     if plan_share:
         plan_overlay = _plan_map_overlay(plan_share)       # its one plan, always
     elif request.args.get('plan') and not cg_only and _is_contributor():
-        plan_overlay = _plan_map_overlay(request.args['plan'])
+        plan_overlay = _plan_map_overlay(request.args['plan'], editable=True)
 
     # `mode`, `is_admin`, the role and the plan all change the rendered output,
     # so all vary the tag (the plan by its file's mtime too; a plan link even
@@ -5305,7 +5305,7 @@ def campgrounds_map():
     return resp
 
 
-def _plan_map_overlay(slug):
+def _plan_map_overlay(slug, editable=False):
     """What the campground map needs to draw one trip plan, or None.
 
     Each stop is placed at the live entry's pin when it still exists, else the
@@ -5313,6 +5313,10 @@ def _plan_map_overlay(slug):
     asked of the router through the same points (anchor, vias, stops), so the
     two pages share one sessionStorage copy of the line. Home never goes to the
     router: without a `route_anchor` the home legs are left undrawn here.
+
+    `editable` (a contributor, never a plan link) adds `edit`: every leg's
+    waypoints as stored, names and planned-stop details included, so the map
+    can edit the route and send each leg back whole, plus the plan's version.
     """
     plan = trip_plans.load_plan(TRIP_PLANS_DIR, slug)
     if plan is None:
@@ -5358,7 +5362,10 @@ def _plan_map_overlay(slug):
             "anchor": anchor[0] if anchor else None,
             "planned": planned, "outings": outings,
             # Each day's figures, by leg (the drive into night i; the last, home).
-            "legs": trip_plans.leg_summaries(plan, checked)}
+            "legs": trip_plans.leg_summaries(plan, checked),
+            "edit": {"vias": [s.get("via") or [] for s in plan.get("stops") or []]
+                             + [(plan.get("end") or {}).get("via") or []],
+                     "version": _plan_version(slug)} if editable else None}
 
 
 # Marker and popup fields a "Campgrounds only" viewer never receives: the

@@ -329,6 +329,20 @@ class TestAccess(unittest.TestCase):
                 self.assertEqual(r.status_code, 200)
                 self.assertNotIn(b"const PLAN =", r.data)
 
+    def test_map_overlay_carries_the_route_editing_data(self):
+        # AWH 2026-12-18: the campground map edits a plan's waypoints too, so a
+        # contributor's overlay carries every leg's stored waypoints (one list per
+        # night, then the drive home) and the plan's version for the 409 check.
+        import re
+        html = _client("uploader").get("/campgrounds/map?plan=test-plan").get_data(as_text=True)
+        plan = json.loads(re.search(r"const PLAN = (\{.*?\});\n", html).group(1))
+        stored = TP.load_plan(A.TRIP_PLANS_DIR, "test-plan")
+        self.assertEqual(len(plan["edit"]["vias"]), len(stored["stops"]) + 1)
+        self.assertEqual(plan["edit"]["vias"][:-1], [s.get("via") or [] for s in stored["stops"]])
+        self.assertEqual(plan["edit"]["version"], A._plan_version("test-plan"))
+        self.assertIn('src="/static/plan-route-edit.js', html)
+        self.assertNotIn('src="/static/plan-route-edit.js', _client("uploader").get("/campgrounds/map").get_data(as_text=True))
+
     def test_map_rings_the_same_stops_as_the_plan_page(self):
         # AWH 2026-12-14: the plan page rings a warn-only stop in gold and the
         # map didn't, because the overlay carried only `problem`.
@@ -1111,6 +1125,8 @@ class TestPlanShareLink(unittest.TestCase):
         self.assertIn("10.5", html)                                         # home
         self.assertIn("<h1><a href=\"/campgrounds/map\">Fall Loop</a></h1>", html)
         self.assertNotIn("Gate code 4471", html)                            # the user's own notes stay private
+        self.assertNotIn('src="/static/plan-route-edit.js', html)                     # a guest can't edit the route
+        self.assertIn('"edit": null', html)
         import re
         markup = re.sub(r"<script.*?</script>", "", html, flags=re.S)
         self.assertNotIn('href="/plans', markup)                            # no way to the plan pages
