@@ -1,0 +1,72 @@
+{
+  "id": 4993,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://unhitchedfoley.com -> https://www.unhitchedrv.com/foley/ (plain curl 2026-12-18; (c) 2026): 'Unhitched Foley 251-970-3773 15810 State Highway 59, Foley AL 36535'; 'level sites, full hookups'; amenities 'Cabin Rentals, Fitness, Lakehouse Lounge, Waterpark with Lazy River Pool, 3 Water Slides, Kid's Splashpad, and Pool, Mini Storage, Bathhouse, Laundry, Fiber Optic High-Speed WiFi, Fishing'; site types Preferred Pull Thru / Pull Thru / Back In + tiny-home cabins; booking on Newbook (unhitchedrv.com/foley/book-online/)",
+    "https://www.unhitchedrv.com/foley/accommodation/back-in/ (plain curl 2026-12-18): 'All back-in sites are paved and provide city water, 30/50AMP electric, and a sewer connection. RV sites range in size and are big- and- small rig friendly.'; /preferred-pull-thru/: 'located primarily on the south side of our resort ... rows A, C, D, E, and I'; /pull-thru/: 'on the north side of our resort near the Activities Center building with laundry and restroom facilities'",
+    "https://www.unhitchedrv.com/foley/about-us/ (plain curl 2026-12-18): 'Formerly known as Johnny's Lakeside RV Resort'; 'a catch-and-release pond, pool with a lazy river ... laundry, bathhouse, an onsite store'; 'RV Sites: 1 pm' / 'RV Sites: 11 am'; 'Summer day passes are $10 per person' (visitors); 'You can reach the office at 251-551-3663 or foley@unhitchedrv.com.'",
+    "Newbook engine on https://www.unhitchedrv.com/foley/book-online/ (headless browser, default user agent, 2 adults, equipment 23 ft Motorhome entered in the form, 2026-12-18): 2027-01-12 one night - 'RV Site ... From $56.00 For 1 night'; types 'Preferred Pull Thru $61.00 For 1 night', 'Pull Thru $56.00 For 1 night', 'Back In $56.00 For 1 night'. 2027-08-24, 2027-10-12, 2027-11-09, 2027-12-07: 'There are no Sites available at the requested Size' (later 2027 not bookable yet)",
+    "RV Life Algolia (plain GET 2026-12-18): objectID 8265 'Unhitched Foley RV Park', 8.84 from 89 ratings, price_level 2, cg_site_count 184, former name 'Unhitched RV's Foley RV Resort'; https://campgrounds.rvlife.com/api/reviews/park/8265 page 1: Dec 2026 $54 ('Other'), Oct 2026 $56 ('none'), Oct 2026 $34 ('Monthly'), Oct 2026 $55 ('AAA'), Sep 2026 $58 ('none', Airstream rally)",
+    "https://www.google.com/maps/search/Unhitched+RV+Foley+15810+State+Highway+59+Foley+AL (headless default UA 2026-12-18, limited view): 'Unhitched Foley RV Park' 4.3, RV park, point 30.4557247,-87.6873523; review count hidden; 'Contact this property for rates'. allcampsandparks unhitched-foley-rv-park-foley-al: 404",
+    "audit/price_research/gateways.py 30.4556,-87.6848 (run 2026-12-18): 'none within 40 km; nearest: New Orleans 236 km'",
+    "Esri World_Imagery export 2026-12-18 (640 m frame): the park lies west of a hay field between AL-59 and the north road - gravel/paved RV rows north of the office/waterpark, loops ringing a ~0.3 ha pond (~70 x 50 m) at the south end inside the park road; the stored pin 30.4556,-87.6848 is in the empty hay field ~140 m east of the park fence; park centre ~30.4565,-87.6863"
+  ],
+  "groups": {
+    "fees": {
+      "values": {
+        "nightly_low": 56,
+        "nightly_high": 61,
+        "currency": "USD",
+        "checked": "2027",
+        "note": "Newbook, January 2027: back-in and pull-thru $56 a night, preferred pull-thru $61 (2 adults, before tax). Camper reports Sept-Dec 2026: $54-58 a night; monthly stays cheaper."
+      },
+      "source": "Newbook engine at https://www.unhitchedrv.com/foley/book-online/ (2027-01-12, 23-ft Motorhome, 2 adults: 'Back In $56.00 For 1 night', 'Pull Thru $56.00', 'Preferred Pull Thru $61.00'), read in the headless browser 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "platform": "operator",
+        "url": "https://www.unhitchedrv.com/foley/book-online/",
+        "note": "Online on Newbook or by phone. Check-in 1 pm, check-out 11 am."
+      },
+      "source": "https://www.unhitchedrv.com/foley/book-online/ (Newbook engine) + /about-us/ (check-in/out), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 50,
+        "water": true,
+        "sewer": true
+      },
+      "source": "https://www.unhitchedrv.com/foley/accommodation/back-in/ ('city water, 30/50AMP electric, and a sewer connection'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {
+        "pull_through": true
+      },
+      "source": "https://www.unhitchedrv.com/foley/accommodation/pull-thru/ and /preferred-pull-thru/ (pull-thru site types), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "showers": true,
+        "laundry": true,
+        "wifi": true,
+        "camp_store": true
+      },
+      "source": "https://www.unhitchedrv.com/foley/about-us/ ('laundry, bathhouse, an onsite store') + home page ('Fiber Optic High-Speed WiFi'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "summary": "operator site + Newbook (headless, 23-ft motorhome) + RV Life + Google limited view + gateways + imagery: $56-61 (Jan 2027 engine; camper reports $54-58 Sept-Dec 2026) - OVER THE US$50 GATE, no Good Sam, no gateway -> PRICE DROP CANDIDATE; Newbook booking, 50A FHU, pull-throughs, bathhouse/laundry/wifi/store; Google 4.3 (count hidden), RV Life 8.84/89; pond value unsupported (no named pond sites) -> down lead; pin in a hay field ~140 m E of the park -> move.",
+  "flags": [
+    "DROP CANDIDATE (PRICE GATE): the cheapest real RV night on the operator's own Newbook engine is $56 (Back In or Pull Thru, 2027-01-12, 2 adults, 23-ft Motorhome; Preferred Pull Thru $61), and every dated camper report on RV Life Sept-Dec 2026 paid $54-58 a night (the only lower figure, $34, is a monthly-rate stay). Over US$50 with no exception: Good Sam false (directory), no operator member discount (military true comes from the Good Sam directory and is not a membership discount), gateways.py 'none within 40 km' (Gulf Shores/Orange Beach are not gateways). Later 2027 dates (Aug-Dec) were not yet bookable, so a cheaper shoulder season could not be tested - the stored 'from $50 per night' (an earlier operator listing; no current page says it) is the only sub-$56 figure. Google 4.3 (count hidden), RV Life 8.84 from 89 - good reviews, but this is not a borderline dollar or two.",
+    "WATERFRONT LEAD (pond -> not waterfront): the 'catch-and-release pond' is ~0.3 ha (~70 x 50 m) inside the park's south loop, ringed by the park road; a few rigs sit near its east/south edge on imagery, but no operator page ties any site number to the pond (site pages name rows A, C, D, E, I and amenities only). Stored note 'Some sites front the pond' is unsupported by operator pages. Pond needs named pads - default down.",
+    "PIN MOVE: stored 30.4556,-87.6848 is in the hay field east of the park fence (~140 m outside, ~200 m from the centre). Target 30.4565,-87.6863 (park centre between the north RV rows and the south pond loops); Google point 30.45572,-87.68735 is the SW entrance on AL-59. USGS EPQS NED at the target: 30.79 m (stored elevation_meters 30).",
+    "PHONE: stored 251-970-3773 is the site header/booking number; the FAQ names the office as 251-551-3663 - both operator numbers, keep the stored one. WEBSITE: unhitchedfoley.com redirects to https://www.unhitchedrv.com/foley/ - give the final URL.",
+    "LONG-STAY: monthly stays are sold (RV Life Oct 2026 'Monthly' $34/night); ~184 sites (RV Life count); nightly share unmeasured. No age rule."
+  ],
+  "note": "Transient RV resort on AL-59 north of Foley, formerly Johnny's Lakeside RV Resort; paved full-hookup sites with pull-throughs, a catch-and-release fishing pond, waterpark with lazy river, and monthly stays alongside nightly ones. --Claude"
+}

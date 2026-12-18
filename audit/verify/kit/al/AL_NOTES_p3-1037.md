@@ -1,0 +1,17 @@
+# AL_NOTES p3-1037 (2026-12-18)
+- Batch: 4985 Rosemont, 13384 Smith Lake Park, 4986 Snow Point, 13385 St. Stephens, 4987 Sunset Grove, 4879 Tannehill, 14450 Todd Farms, 4992 Tranquility, 4903 Turnipseed, 13386 Twin Forks, 4993 Unhitched Foley.
+- Helpers (no UA): pwt.py (headless default UA page text), esri.py (Esri/3DEP/USGS export URL, imageSR=3857 so square frames stay square), draw.py (crosshair, 50 m bar, labelled points), tools/h2t.py.
+- FlyBook (go.theflybook.com) engine: SPA + Turnstile to curl; headless default UA renders the rate panel text.
+## 4985 Rosemont DONE: FlyBook $45 day (electric incl), $235 wk, $430 mo + metered; 37 sites on 2025 map (1-15 phase 1, 16-37 phase 2); 50 ft sites; Google 4.7/38 acp; pin on Bethel Rd ~300 m -> 31.3022,-85.3440 (NED 90.8).
+## 13384 Smith Lake DONE: price sheet $42+10% ($46.20), $5 res fee/site, $5/pp event admission, 28-day max, holiday 3n; Firefly kiosk SmithLakePark; 224 RV sites (219 FHU + 5 W/E) all back-in; year-round; nwf confirmed (camper loops inland, lake east of pool); pin ok.
+## 4986 Snow Point DONE: site JS (headless) $35/175/525 incl W/power/septic; 'welcome long term renters', owners on site; Google 'Snow Point RV LLC' 5.0 count hidden, acp 404; RVL 265805 10/1 Oct 2024 $25 wk; count cleared; booking unstated; imagery predates park.
+- RV Life Algolia key: audit/private_gap_list.py RV_KEY; GET /1/indexes/park?query=..&x-algolia-api-key=..&x-algolia-application-id=H0LPZK92QJ; fields cg_name/cg_avg_rating/cg_rating_count/cg_site_count/price_level/avg_rate.
+## 13385 St. Stephens DONE: $30/35 (+wk/mo), Park With Us online + phone, 38 FHU 30/50 (Lakeview 18, Cedar Ridge 15, Jockey Club 5 horse loop separate), CR 1-2 PT, showers/laundry; nwf -> LAKEVIEW lead (operator: CR site 1 panoramic quarry-lake view, 2 limited, 11/13/14/15 partial); pin ok.
+## 4987 Sunset Grove DONE: Campspot park 5336 (pwcap.py passive capture works) $34/$39 Jan+Jun 2027 (page $31/36), 44 nightly open Jun 8, 4 Jan 12; yearly packages + LT-only type; map 119 sites; Google 4.2 hidden, RVL 8.66/129; pin S of CR-28 -> 30.4587,-87.7805 (26.5).
+## 4879 Tannehill DONE: $30/35/20 +$4, FCFS, Dec-Feb weekly, maps (Zoho WorkDrive, dblclick screenshot) CG1 101-143, CG2 200-222 (218 50A box), CG3 301-411; creekside lead canopy; gate admission $6 unclear for campers; pin ok.
+## 14450 Todd Farms DONE: $45 incl 9% tax, 27 PT FHU 50A, phone (press 1), Google 4.4/49 acp, pin ok, imagery rows full.
+## 4992 Tranquility DONE: $45 (4 ppl, +$10), phone/text booking (no engine), W/E 20/30/50 sewer false, dump/bath, 04-01..11-15, wknd 2/hol 3; Google 4.8 hidden, RVL 8.17/6; pin ok.
+## 4903 Turnipseed DONE: $5, FCFS (rec.gov 0), 03-01..12-01, vault/no water, phone ''->256-362-2909 Talladega District; no RV wording -> call line; FS pt 33.44328,-85.83920 (Wayback 2025) under canopy, pin on road unresolved.
+## 13386 Twin Forks DONE: FB meta 92 sites power+water, no sewer, dump; Google 4.3 (269-3554); edan.io site Cloudflare; no rate/booking; lakefront -> lakeview rec (pads 30-60 m through tree belt); pin ok.
+## 4993 Unhitched Foley DONE: Newbook Jan 12 2027 $56 BI/PT, $61 PPT (23ft MH); RV Life 8.84/89 paid $54-58 Sep-Dec 2026 -> PRICE DROP CANDIDATE; Google 4.3; pond lead down; pin move -> 30.4565,-87.6863 NED 30.79.
+## DRY RUN: apply.py all 11 -> 11 results ready, 11 note rewrites, no !! (fixed 13384 max_stay -> max_stay_nights + min_stay list).
