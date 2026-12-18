@@ -6,7 +6,7 @@ Kit (built 2026-12-16 from kit/on/): qc_head.txt (province brief: Sépaq, Parks 
 
 Per batch: `SCRATCH=$S audit/verify/kit/qc/build_batch.sh p3-NNN`, ONE general-purpose agent: "Read and follow $S/p3-NNN_agent.txt exactly." + launch_extra.txt + one or two batch sentences. Apply: drops -> criteria_drops.py `# Quebec phase 7` block + --apply + mv results to applied/; `python3 -I audit/verify/apply.py --apply <kept>`; post script via kit/post_head.py (pin/ph/web/wf/save); append waterfront_leads.md / criteria_followups.md / leads/qc_leads.txt; then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/qc/commit_batch.sh p3-NNN "<resume line>" "<commit subject>"`.
 
-Next id 15967.
+Next id 15968.
 
 UNREAD, retry at the end of Quebec (queue.py skips ids already in a batch file): 12597 Camping au Plateau 5 Etoiles (Cloudflare to curl+headless, no Wayback; p3-1003).
 
@@ -43,3 +43,4 @@ Done p3-1002..1009 (87 entries: 85 verified, 2 dropped (12586, 12585); 12597 unr
 - QC leads 4 + 12 (2026-12-17): ADD 15960 Aiguebelle Espace VR Barlow (9 water+electric pads, any RV, lakeview on Lac Lois), 15961 Gaspesie Camping Mont-Jacques-Cartier (30 semi-serviced, RV to 40 ft, 27 km gravel; season posted Apr 24-Nov 26 but desk Jul 1-Sep 30), 15962 Gaspesie Espace VR La Vallee (8 pull-throughs, RV to 40 ft, beside 12513). Prices 2025 'from' only. Next id 15963.
 - QC leads 5 + 7 (2026-12-17): ADD Camping municipal Patterson (Port-Cartier, 17 unserviced, town, coastal inland, fit unclear - call 418-766-7137) and Camping Belle-Riviere (Sepaq Laurentides, 40 semi-serviced, RVs to 40 ft on archived pages, lakefront on sites 3/9/11). New leads 13 Pointe-aux-Anglais, 14 Laurentides Espaces Nomades. Next id 15965.
 - QC leads 8 + 11 (2026-12-17): ADD Camping Domaine Sentinelle (119 nightly full-hookup sites of ~609, C$67.95 low season, 2-night minimum, separate from 15043 Aventure Sentinelle whose phone is now 450-889-4638) and Camping St-Prime (Lac Saint-Jean, C$28.10-65.61, not waterfront). Next id 15967.
+- QC leads 9 + 10 (2026-12-17): one campground - ADD Camping du Petit Lac Ha! Ha! (km 67 Route 381, 65 sites, 30 A full hookups, lakeview, co-op managed, price on BQ C$50 max); lead 10 duplicate. 12539 Camp d'Accueil was pinned on it: moved to the Grand lac Ha! Ha! point (48.05141,-70.84729), imagery re-read owed. Next id 15968.
