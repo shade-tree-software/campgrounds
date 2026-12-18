@@ -113,6 +113,9 @@
   .via-icon { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid #002868;
     box-shadow: 0 1px 3px rgba(0,0,0,.4); box-sizing: border-box; cursor: grab; }
   .leaflet-interactive.plan-leg-edit { cursor: copy; }
+  /* A waypoint outside edit mode: small and faint, so the route's shaping points can be seen without editing. */
+  .via-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 2px solid #002868;
+    opacity: .8; box-sizing: border-box; }
   .plan-date-label { background: rgba(255,255,255,.92); border: 1px solid #c7cdd8; border-radius: 6px;
     box-shadow: 0 1px 3px rgba(0,0,0,.25); color: #002868; font: 600 11px/1.2 system-ui, sans-serif;
     padding: 1px 5px; white-space: nowrap; }
@@ -657,6 +660,7 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
   // Edit mode: per-leg lines you click to add a waypoint, and waypoint dots
   // you drag to move or click to remove.
   let editing = false;
+  let viaDots = null;                       // the view-mode waypoint dots; edit mode draws its own
   let pickMode = false;                     // a stop's location is being picked on the map
   const legLayers = [];
   const viaIcon = L.divIcon({ className: '', html: '<div class="via-icon"></div>', iconSize: [12, 12], iconAnchor: [6, 6] });
@@ -738,6 +742,7 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
   editBtn.addEventListener('click', async () => {
     if (editing) { location.reload(); return; }
     editing = true;
+    if (viaDots) { viaDots.remove(); viaDots = null; }
     editBtn.textContent = 'Done editing';
     editBtn.classList.add('on');
     if (fullLine) { fullLine.remove(); fullLine = null; }
@@ -791,6 +796,18 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     return places.map((p, k) => [j.waypoints[k + 1].waypoint_index, p]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   }
 
+  // Waypoints shape a day's route, so they show outside edit mode too (AWH
+  // 2026-12-18: a stray one bent a route and nothing on the page showed it).
+  if (!editing) {
+    const dotIcon = L.divIcon({ className: '', html: '<div class="via-dot"></div>', iconSize: [8, 8], iconAnchor: [4, 4] });
+    viaDots = L.layerGroup().addTo(map);
+    LEG_VIAS.forEach((vias, leg) => vias.forEach(v => {
+      if (v.stop) return;                   // a planned stop is a star, below
+      L.marker(v.pt, { icon: dotIcon, zIndexOffset: 500, keyboard: false }).addTo(viaDots)
+        .bindTooltip(`${leg === n ? 'Drive home' : 'Day ' + DAYS[leg]} waypoint: ${esc(v.name)}`)
+        .on('click', () => flashCard(legCard(leg)));
+    }));
+  }
   LEG_VIAS.forEach((vias, leg) => vias.forEach(v => {
     if (!v.stop) return;
     L.marker(v.pt, { icon: starIcon, zIndexOffset: 700 }).addTo(map)
