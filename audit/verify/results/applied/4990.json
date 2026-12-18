@@ -1,0 +1,47 @@
+{
+  "id": 4990,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://redstonervpark.com (stored website): plain curl 2026-12-18 fails TLS verification (curl exit 60), the same cert error the stored note reports. Not read further: the operator's current site is rocketcityrvpark.com at the same address.",
+    "https://rocketcityrvpark.com/rates/ (plain curl 2026-12-18): 'Rates - Rocket City RV Park | Laceys Spring, AL'; '256-200-5133'; '3829 HWY 231 Lacey's Spring, AL 35754'; 'Rocket City RV Park offers 40+ sites'; 'All Sites Include: 50 Amp electricity hook up without a utility max / Water / Sewer / Manager on site'; 'Weekly $175 / a week'; 'Monthly $600 / a month'; 'Daily $25 / per day'; Book Now -> https://www.campspot.com/book/rocketcityrvpark.",
+    "https://rocketcityrvpark.com/about/ (plain curl 2026-12-18): 'The best and closest lodging to Redstone Arsenal, Huntsville Hospital ... atop beautiful Sand Mountain'; 'a quiet and lush location ... with short and long-term parking. We aim to meet the needs of working people or for families on adventures.'",
+    "https://www.campspot.com/book/rocketcityrvpark: read in the headless browser (default UA, under the lock) 2026-12-18, passive capture of /api/gator-core/v2/availability/parks/5821 for 2 adults, one night: 2027-01-12 '30/50 Amp Full Hookup RV Site' 18 sites and '50 Amp Full Hookup RV Site' 18 sites, all 36 available, $28.00 avg per night; 2027-06-08 19 + 20 = 39 sites (numbered 01-45), all available, $28.00. Per-site max length 40 ft (33 sites), 30 ft (5), 21 ft (site 11 only); RV types include Motorhome; filter counts '5 Pull-Through', '31 Back-In'. The $28 total is the $25 posted rate plus Campspot fees.",
+    "RV Life (Algolia objectID 13426 + reviews API, GET 2026-12-18): 'Sweet Dreams Redstone RV Park' (former name 'Mountain Breeze RV Park'), 3829 US-231 (MM 299), Laceys Spring; 8.5 from 8 ratings, $$, 23 sites. Reviews: Nov 2021 'Most campers are contract workers in the area and long-term, but [the owner] keeps about 10 spots for \"temporary campers\"'; Feb 2022 'camped here for 2 months for a work assignment'; Mar 2023 'small, quiet and clean park with spacious sites & full hookups (50 & 30 amp)'; Apr 2023 paid $25.",
+    "Esri World_Imagery export 2026-12-18 (500 m frame): the RV park's gravel loops with rigs are on the SOUTH-WEST side of divided US-231, centred ~34.4823,-86.5798, with a farm pond beside the east loop. The stored pin 34.4840,-86.5795 is on the north-east side of the highway by a commercial lot, ~190 m away across the four-lane. USGS EPQS 2026-12-18 at 34.4823,-86.5798: 377.69 m (stored 379)."
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 25, "nightly_high": 25, "currency": "USD", "checked": "2026", "note": "$25 a night, $175 a week, $600 a month. Campspot adds its booking fees ($28 a night online)."},
+      "source": "https://rocketcityrvpark.com/rates/ (read 2026-12-18) + Campspot availability capture 2026-12-18 ($28.00 a night total, Jan and Jun 2027)",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://rocketcityrvpark.com/rates/ ('All Sites Include: 50 Amp electricity hook up ... Water / Sewer'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 39, "max_rig_ft": 40, "pull_through": true},
+      "source": "Campspot availability capture 2026-12-18 (39 RV sites sold online, numbered 01-45; per-site max 40 ft; 5 pull-through) + https://rocketcityrvpark.com/rates/ ('40+ sites'); the stored 23 came from note prose",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "campspot", "url": "https://www.campspot.com/book/rocketcityrvpark"},
+      "source": "https://rocketcityrvpark.com/rates/ (Book Now link) + Campspot capture 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Rocket City RV Park, a gravel-loop RV park beside US-231 on top of Sand Mountain at Laceys Spring, south of Huntsville and Redstone Arsenal (formerly Mountain Breeze / Sweet Dreams Redstone). A public park, not the Arsenal's on-post FamCamp. Many guests are long-term contract workers, but nightly sites are sold online. --Claude",
+  "summary": "Operator now Rocket City RV Park (same 3829 Hwy 231 address; stored redstonervpark.com TLS error): $25/day, $175/wk, $600/mo; 50A FHU; Campspot (headless) 39 sites all open Jan 12 + Jun 8 2027 at $28 incl fees, max 40 ft; not the Arsenal FamCamp; workforce-leaning but cheap -> borderline keep caveat; RVL 8.5/8; Google unread; pin on wrong side of US-231 ~190 m -> 34.4823,-86.5798 (NED 377.7); name/website/phone changes.",
+  "flags": [
+    "NOT the Redstone Arsenal FamCamp: this is a public private park at 3829 Hwy 231, Laceys Spring, sold to anyone on Campspot. Not a drop on that ground.",
+    "NAME 'Redstone RV Park' -> 'Rocket City RV Park' (the operator's site title and Campspot listing 'Rocket City RV Park - Laceys Spring, AL'). RV Life still lists it as 'Sweet Dreams Redstone RV Park', former name 'Mountain Breeze RV Park'.",
+    "WEBSITE https://redstonervpark.com -> https://rocketcityrvpark.com/ (the stored domain fails TLS; the operator's live site is rocketcityrvpark.com).",
+    "PHONE 256-498-2571 -> 256-200-5133 (rocketcityrvpark.com header and contact). The old number was not found on any current operator page.",
+    "PRICE GATE passes easily: $25 a day posted ($28 on Campspot with its fees).",
+    "LONG-STAY / WORKFORCE (borderline keep with caveat, AWH 2026-12-07): the about page aims 'to meet the needs of working people' with 'short and long-term parking'. RV Life Nov 2021 says 'Most campers are contract workers in the area and long-term' with about 10 spots kept for temporary campers. But a nightly rate is posted (test 2 passes), and Campspot sells 39 sites by the night, all of them open for one night on Tue 2027-01-12 and Tue 2027-06-08 (test 4 passes on what is offered). No age, membership or lot-sale wording. Not the Valley View case: it is far under the gate. The proposed note says many guests are long-term contract workers.",
+    "PIN MOVE (~190 m, but across a divided highway): the stored 34.4840,-86.5795 is on the north-east side of US-231 by a commercial lot; the RV loops are on the south-west side -> 34.4823,-86.5798 (USGS NED 377.69 m).",
+    "GOOGLE rating/count unread: allcampsandparks has no page for either name (404), and headless Google was not run. RV Life gives 8.5 from 8 reviews. Presence passes on the working website with a phone.",
+    "FIT: Campspot caps site 11 at 21 ft; the other 38 sites allow 30-40 ft, so a 23-ft rig fits."
+  ]
+}

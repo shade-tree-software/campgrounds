@@ -1,0 +1,54 @@
+{
+  "id": 4900,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.fs.usda.gov/r08/alabama/recreation/payne-lake-recreation-area (plain curl 2026-12-18; 'Last updated March 18, 2026'): 'Site Open'; 'Payne Lake Recreation Area has one swimming beach and two bathhouses ... Each bathhouse has restrooms and showers. Camping is permitted at 26 developed sites along the shoreline of the 110-acre Payne Lake. Each site has a picnic table, cooking or fire circle, and tent or trailer pad.'; 'Payne Lake Recreation Area is open year-round ... A trailer dump station is located in the campground.'; 'Seasons of Use All year'; 'Check in: 2:00 p.m.; Check-out: 12:00 p.m.'; 'Overnight Use: Single Site: $18 per night Water & Electric hook-up Fee: $12 per night Water hook-up Fee: $5 per night'; 'NEW! Scan & Go Activity Pass'; 'Oakmulgee Ranger District ... Phone: 205-926-9765/205-809-2401 or 334-301-6496'; 'Flush toilet(s)'; 'Potable water is available at this site.'; Latitude 32.88126515 Longitude -87.445875. Forest alerts list Tuskegee storm damage, Bold Destiny Horse Trail and Tuskegee road maintenance only.",
+    "https://www.fs.usda.gov/media/263412 (National Forests in Alabama '2026 Recreation Fee and Opening Schedule', read 2026-12-18): 'Payne Lake Campground $18.00 water and electric sites, $12 water only, $5 primitive Open All Year'; 'Payne Lake Day Use $3.00 per vehicle'.",
+    "recreation.gov search API (GET 2026-12-18, 25-mile radius around the FS point): only 'Payne Lake Recreation Area - Day Use' (activity pass) and South Sandy Shooting Range - no campground facility. Rule (README, AWH 2026-10-22): no rec.gov listing = first-come only.",
+    "RV Life (Algolia + reviews API, GET 2026-12-18): 'Talladega National Forest Payne Lake West Side' (objectID 258764) 10 from 1 review, November 2024: 'Took a chance on fcfs, as theres no reservations here ... Electric & water at the site, and a dump station on the way out, for $9 per night'. Separate listings 'Payne Lake East Side' (32.88331,-87.44005) and 'Payne Lake Spillway'.",
+    "OpenStreetMap API 0.6 map bbox (2026-12-18): 'Lake Payne Westside Campground' camp_site node 32.88565,-87.44489 (capacity 18, reservation=no); 'Payne Lake Eastside' camp_site node 32.88431,-87.44015 (capacity 30, vault toilets, well, operator USFS); Payne Lake water ele 79; beach 32.8853,-87.44463; dam 32.87942,-87.44412.",
+    "Esri World_Imagery exports 2026-12-18 (1.1 km and 440 m frames): the west-side developed area is the swim beach, its parking loop and a shore road running north along the lake under pine/hardwood canopy; no individual pads or rigs can be picked out. The Eastside area is a set of dirt loops in forest ~150-250 m east of the east shore. The stored pin 32.8811,-87.4468 is by the dam's west end / FS point (picnic shelter), ~520 m south of the Westside camp node. USGS EPQS 2026-12-18 at 32.88565,-87.44489: 83.77 m."
+  ],
+  "groups": {
+    "booking": {
+      "values": {"reservable": false, "fcfs": "always", "note": "First-come only; no recreation.gov campground listing. Check-in 2 pm, check-out noon."},
+      "source": "recreation.gov search API 2026-12-18 (day-use activity pass only, no campground) + README rule (no rec.gov listing = first-come); FS page ('Check in: 2:00 p.m.; Check-out: 12:00 p.m.'); RV Life review Nov 2024 ('theres no reservations here'); the stored reservable true came from note prose",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 12, "nightly_high": 18, "currency": "USD", "checked": "2026", "note": "2026 schedule: water and electric sites $18, water-only $12, primitive $5. Day use $3 per vehicle."},
+      "source": "https://www.fs.usda.gov/media/263412 (2026 Recreation Fee and Opening Schedule: 'Payne Lake Campground $18.00 water and electric sites, $12 water only, $5 primitive'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/payne-lake-recreation-area ('Seasons of Use All year') + 2026 fee schedule ('Open All Year'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 26},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/payne-lake-recreation-area ('Camping is permitted at 26 developed sites'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"water": true},
+      "source": "https://www.fs.usda.gov/media/263412 ('water and electric sites, $12 water only') + FS page, read 2026-12-18 (amperage not stated)",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "potable_water": true, "dump": true},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/payne-lake-recreation-area ('two bathhouses ... restrooms and showers'; 'Flush toilet(s)'; 'Potable water is available'; 'A trailer dump station is located in the campground'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Talladega National Forest (Oakmulgee District) campground on 110-acre Payne Lake, with a swim beach and two bathhouses; water/electric, water-only and primitive sites. --Claude",
+  "summary": "FS page (Mar 2026) + 2026 fee schedule + rec.gov search: no rec.gov campground -> reservable true -> false, fcfs always; fees 18 -> 12-18 (W/E 18, water 12, primitive 5); year-round; 26 sites; showers/flush/water/dump; lakeview kept (sites unlocated under canopy, FS 'along the shoreline' unconfirmed); pin by the dam ~520 m from the Westside camp node; phone '' -> 205-926-9765; Eastside area noted.",
+  "flags": [
+    "BOOKING reservable true -> false, fcfs 'always': recreation.gov lists only 'Payne Lake Recreation Area - Day Use' (activity pass). The FS page's 'Scan & Go Activity Pass' is that day-use pass, and a Nov 2024 camper wrote 'theres no reservations here'. The old note's 'Reservable online' is dropped.",
+    "WATERFRONT lakeview kept, unresolved. The FS page says the '26 developed sites [are] along the shoreline' of the 110-acre lake, but the sites cannot be located: no site map, no rec.gov points, OSM has only two area nodes, and imagery is canopy over the shore road. The stored evidence ('loops set back in trees west of lakeside road') was read at the dam-side pin. Not enough to confirm or move the value; it is a lead (FS shoreline wording vs no located pads).",
+    "PIN (optional, ~520 m): the stored 32.8811,-87.4468 is by the dam's west end and picnic shelter, the FS page's own point. OSM's 'Lake Payne Westside Campground' node is at 32.88565,-87.44489 (USGS NED 83.77 m; stored elevation 105), beside the swim beach and its loop. The pads themselves could not be seen, so I am not certain of the move.",
+    "SECOND AREA, not a split: OSM and RV Life list a 'Payne Lake Eastside' camping area (OSM 32.88431,-87.44015, capacity 30, vault toilets, well) ~450 m east across the lake. The FS page and fee schedule name one 'Payne Lake Campground' of 26 sites, so it is left inside this entry (under 1 km, not separately named by the agency). The $5 primitive sites may be there.",
+    "PHONE '' -> 205-926-9765 (Oakmulgee Ranger District, FS page; also 205-809-2401).",
+    "HOOKUPS: amperage for the water/electric sites is not stated anywhere official, so only water true was written."
+  ]
+}

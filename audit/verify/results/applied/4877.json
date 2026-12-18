@@ -1,0 +1,45 @@
+{
+  "id": 4877,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/rickwood-caverns-state-park (plain curl 2026-12-18): 'Phone Numbers Office: 205-647-9692 Campground: (205) 647-9692 After hours: (334) 318-1558 After hours: (205) 983-0670'; 'The park features an Olympic-size swimming pool, fed by water from the cave.' No alert shown.",
+    "https://www.alapark.com/parks/rickwood-caverns-state-park/camping (plain curl 2026-12-18): 'Accommodations for camping include 13 water and electric campsites, which are landscaped and can accommodate trailers and motor homes up to 40ft. The sites have 50 or 30 amp. There are also 5 primitive sites for tents only. The campgrounds are patrolled 24 hours, and comfort facilities include restrooms and dump station.'; 'Overnight guests can enjoy free swimming during pool hours (10:00AM-5:45PM).'; 'Monthly Rates (available December thru February)'; 'Two night minimum on weekend reservations. Three night minimum on major holidays.'; 'Discounted cave admission is available to guests camping at least one night. Discounted rate is $14 for adults'; 'call Rickwood Caverns State Park office at 205-647-9692'.",
+    "reserve.alapark.com/rickwood-caverns/campsites: not re-read live (403 to plain curl and headless in earlier AL batches). Repo captures audit/price_research/al_scrape/rickwood-caverns_now.txt and rickwood-caverns_2027-06-13.txt (Calendar View, read 2026-10-10): '17 Campsites' - 'Campsite 1'-'Campsite 13' less 11 (12 sold online) at $35 every night in both windows; 'Primitive 14'-'Primitive 18' $19-21.",
+    "OpenStreetMap API 0.6 (2026-12-18): 'Rickwood Caverns Campground' camp_site way centred 33.87544,-86.8637 (capacity:caravans 13, capacity:tents 18, sanitary_dump_station yes, toilets yes).",
+    "Esri World_Imagery export 2026-12-18 (600 m frame): the campground is under continuous forest north-west of the pool complex; the stored pin 33.8763,-86.86459 is ~125 m from the OSM campground centroid, in the same wooded area (ok). No natural water body; the cave-fed pool is the only water."
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 18, "max_rig_ft": 40},
+      "source": "https://www.alapark.com/parks/rickwood-caverns-state-park/camping ('13 water and electric campsites ... can accommodate trailers and motor homes up to 40ft'; '5 primitive sites for tents only'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": false},
+      "source": "https://www.alapark.com/parks/rickwood-caverns-state-park/camping ('13 water and electric campsites ... The sites have 50 or 30 amp'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "dump": true},
+      "source": "https://www.alapark.com/parks/rickwood-caverns-state-park/camping ('comfort facilities include restrooms and dump station'), read 2026-12-18",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 35, "nightly_high": 35, "currency": "USD", "checked": "2026", "note": "$35 a night for a water/electric site on every night sampled (October 2026 and June 2027); primitive tent sites $19-21. Monthly rates December-February. Campers get free pool use and discounted cave tours ($14 adults)."},
+      "source": "audit/price_research/al_scrape/rickwood-caverns_now.txt + rickwood-caverns_2027-06-13.txt (reserve.alapark.com Calendar View, read 2026-10-10) + camping page (monthly rates Dec-Feb; cave package $14), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "url": "https://reserve.alapark.com/rickwood-caverns", "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}]},
+      "source": "https://www.alapark.com/parks/rickwood-caverns-state-park/camping ('Two night minimum on weekend reservations. Three night minimum on major holidays.'; 'Book Your Reservations Here'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Small wooded campground at a show-cave park; the campground is patrolled around the clock, and campers swim free in the cave-fed pool during pool hours. --Claude",
+  "summary": "alapark park + camping pages + al_scrape captures: 13 W/E 30/50A to 40 ft + 5 primitive (count 18 confirmed), $35 confirmed, restrooms + dump, wknd 2 / holiday 3, monthly Dec-Feb; not waterfront confirmed; pin ~125 m from OSM campground (ok); phone '' -> (205) 647-9692.",
+  "flags": [
+    "PHONE '' -> (205) 647-9692 (alapark park page 'Campground: (205) 647-9692', the same number as the office).",
+    "COUNT: 13 water/electric sites per the camping page, but the engine sold 12 online (Campsite 11 absent in both captures, perhaps a host site). The 18 total is kept.",
+    "SEASON not set: the page gives monthly rates 'December thru February', which implies winter operation, and the park says 'Visit us year-round', but neither is a statement about the campground's season."
+  ]
+}

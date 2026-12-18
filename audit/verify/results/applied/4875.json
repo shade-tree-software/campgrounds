@@ -1,0 +1,89 @@
+{
+  "id": 4875,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/oak-mountain-state-park (plain curl 2026-12-18): 'Phone Numbers Park Directory: 205-620-2520'; 'HOURS 7a.m. until Sunset'; reservations link https://reserve.alapark.com/oak-mountain. No alert shown.",
+    "https://www.alapark.com/parks/oak-mountain-state-park/camping (plain curl 2026-12-18): 'Nestled in a large cul-de-sac that borders Beaver Lake and surrounded by rolling hills topped with the long-lived and majestic Longleaf Pines ... The Campground is open for camping year-round.'; '30/50 Amp Service'; 'RV sites with Water, Electricity, & Sewer, along with RV sites with only Water & Electricity'; 'Primitive Tent Sites with water in the area'; '2 bath houses, and an additional restroom'; '2 coin-operated laundry facilities, one on the A side and one on the B side'; 'Types of sites: Mostly back-in, but there are 9 pull-through sites available'; 'Dump Station available for traveling campers not staying for $3 per dumping, plus gate entry fee.'; 'To make a Reservation, call 205-620-2520 Option 1, or use the online portal'; 'Weekends require a 2-night minimum reservation.'; 'Major holidays require a 3-night minimum reservation.'; 'Check-in for campground reservations is 2 p.m.'; 'Our Country Store keeps in stock those items you forgot, as well as a line of camper supplies ... Firewood'; 'The North gate closes daily at sunset, and guests will need to utilize the South gate to enter and exit the Park.'",
+    "https://www.alapark.com/sites/default/files/2026-06/Oak%20Mountain%20State%20Park%202026%20Campground%20Map%20%28ADA%20CHECK%29.pdf (2026 campground map, read 2026-12-18): 'The campground is open for camping year-round.'; 'RV sites are available with water, electric and sewer hook-ups.'; 'Occupancy is limited to 14 days.'; 'Maximum occupancy per site: eight people, two motor vehicles.'; 'Wi-Fi Password'; legend 'Full Hookup 30/50 Amp' / 'Water & Electric 30/50 Amp' / 'Tent Site' / 'Glamping'; RV sites numbered A1-A27 (Loop A) and 1-39 (Loop B), tent sites A28-A74 and B40-B59 with glamping B47-B56; Beaver Lake drawn at the top-left of Loop A beside tent sites A42-A45; 'Equestrian Campground (12 Pull Through 50 Amp Full Hook-up sites)' drawn as a separate area off John Findlay Drive.",
+    "reserve.alapark.com/oak-mountain/campsites: not re-read live (403 to plain curl and headless in earlier AL batches). Repo captures audit/price_research/al_scrape/oak-mountain_now.txt (Calendar View, two weeks from 2026-10-11, read 2026-10-10: 130 campsites - 'RV A##' 21 + 'RV A## W/E' 4 + 'RV B##' 26 + 'RV B## (ADA)' 8, tent 60, equestrian 10; RV nights $42-80) and oak-mountain_2027-06-13.txt (136 campsites - RV A 22 + A W/E 4 + RV B 28 + B ADA 8 = 62 RV, tent A 47 + tent B 14 = 61, equestrian 11; RV nights $42-59; W/E sites $49-52).",
+    "Esri World_Imagery export 2026-12-18 (1.2 km frame on the stored pin): the pin 33.3638,-86.7093 sits between Loop B's RV cluster and Loop A's road inside the campground; Beaver Lake lies north-east, ~100-200 m from the nearest RV loop through continuous forest."
+  ],
+  "groups": {
+    "sites": {
+      "values": {
+        "count": 123,
+        "pull_through": true
+      },
+      "source": "audit/price_research/al_scrape/oak-mountain_2027-06-13.txt (reserve.alapark.com Calendar View, read 2026-10-10: 62 RV + 61 tent campsites, the separate equestrian campground's 11 excluded); camping page 'there are 9 pull-through sites available', read 2026-12-18; the stored 144 came from note prose (the 2026 map numbers RV sites A1-A27 and 1-39, so a few RV sites are not sold online)",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {
+        "electric": 50,
+        "water": true,
+        "sewer": true
+      },
+      "source": "https://www.alapark.com/parks/oak-mountain-state-park/camping ('30/50 Amp Service'; 'RV sites with Water, Electricity, & Sewer, along with RV sites with only Water & Electricity'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {
+        "showers": true,
+        "flush_toilets": true,
+        "laundry": true,
+        "dump": true,
+        "wifi": true,
+        "camp_store": true,
+        "potable_water": true
+      },
+      "source": "https://www.alapark.com/parks/oak-mountain-state-park/camping ('2 bath houses'; '2 coin-operated laundry facilities'; 'Dump Station'; 'Country Store ... camper supplies'; tent sites 'with water in the area') + 2026 campground map (Showers, Wi-Fi password), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {
+        "year_round": true
+      },
+      "source": "https://www.alapark.com/parks/oak-mountain-state-park/camping ('The Campground is open for camping year-round.'), read 2026-12-18",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {
+        "nightly_low": 42,
+        "nightly_high": 80,
+        "currency": "USD",
+        "checked": "2026",
+        "note": "$42-80 a night for an RV campsite by site and night, higher on weekends and busy nights (June 2027 nights $42-59); water/electric-only sites from $49. Primitive tent sites $20-23."
+      },
+      "source": "audit/price_research/al_scrape/oak-mountain_now.txt + oak-mountain_2027-06-13.txt (reserve.alapark.com Calendar View, read 2026-10-10: RV $42-80 Oct 2026, $42-59 Jun 2027, tent $20-23)",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {
+        "reservable": true,
+        "url": "https://reserve.alapark.com/oak-mountain",
+        "max_stay_nights": 14,
+        "min_stay": [
+          {
+            "nights": 2,
+            "applies": "weekend"
+          },
+          {
+            "nights": 3,
+            "applies": "holiday"
+          }
+        ],
+        "note": "Online or by calling the campground (205-620-2520, option 1). Check-in 2 pm; the north gate closes at sunset, so late arrivals use the south gate."
+      },
+      "source": "https://www.alapark.com/parks/oak-mountain-state-park/camping ('Weekends require a 2-night minimum reservation.'; 'Major holidays require a 3-night minimum reservation.'; 'call 205-620-2520 Option 1, or use the online portal'; 'Check-in for campground reservations is 2 p.m.'; north gate wording) + 2026 campground map ('Occupancy is limited to 14 days.'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Campground in a wooded valley cul-de-sac under longleaf pines beside Beaver Lake, with the RV sites on Loops A and B and tent and glamping sites around them; the sites are back from the lake in the trees. The equestrian campground is a separate area. --Claude",
+  "summary": "alapark park + camping pages + 2026 campground map + al_scrape captures: 62 RV (FHU + W/E, 30/50A) + 61 tent reservable (count 144 -> 123), 9 pull-through, fees 42-80 confirmed (Jun 2027 42-59), year-round, wknd 2 / holiday 3, 14-day limit, showers/laundry/dump/wifi/store; not waterfront confirmed (Beaver Lake 100-200 m through forest); pin inside the campground (ok); phone '' -> 205-620-2520.",
+  "flags": [
+    "PHONE '' -> 205-620-2520 (alapark park page 'Park Directory: 205-620-2520'; camping page 'call 205-620-2520 Option 1' for the campground). The 2026 campground map gives reservations as 205-620-2527 (the camping page names 2527 for backcountry sites only).",
+    "WATERFRONT not waterfront confirmed: the camping page says the campground 'borders Beaver Lake', but the 2026 map puts the lake beside tent sites A42-A45, and imagery shows every RV loop 100-200 m from the shore through continuous forest. No RV site is on or in view of the water.",
+    "SPLIT: none proposed. The 'Equestrian Campground (12 Pull Through 50 Amp Full Hook-up sites)' is a separate horse camp (engine 'Equestrian Site' rows, 10-11 sold online). Under the horse-camp rule it is not part of this entry and was left out of the count and fees.",
+    "COUNT: the engine sells 62 RV sites, but the 2026 map numbers RV sites A1-A27 and 1-39 (66). The 4 not sold online are presumably host or office sites; this is unverified."
+  ]
+}

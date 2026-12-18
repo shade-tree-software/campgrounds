@@ -1,0 +1,48 @@
+{
+  "id": 4878,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/roland-cooper-state-park (plain curl 2026-12-18): 'Dannelly Reservoir, also known as Millers Ferry'; 'There are also 41 improved RV campsites with picnic tables, grills, water, sewer, 50-amp, and 30-amp electrical hook-ups. Tent camping is available on 14 primitive sites. Tent Camping is allowed on RV Sites. All campers have easy access to nearby bathrooms and showers.'; 'Boat launch use is free with an overnight reservation in the park.'; 'Every vehicle must display a pass at all times while in the park. Campground and cabin guests receive a pass at check-in (2 max per site or cabin).'; 'Guests visiting camping guests must also get a $5 vehicle day-use pass.'; '$5 parking fee per vehicle (day-use and camping guests)'; 'Phone Numbers Reservations: 334-682-4838'; 'Park open daily 7 am - sunset'. No alert shown.",
+    "https://www.alapark.com/parks/roland-cooper-state-park/improved-camping-sites (plain curl 2026-12-18): 'Campsites have picnic tables, fire pits, water, 50 amp electric, 30 amp electric, and sewer hook ups. Dumping stations and trash containers are easily accessible, and bathrooms and showers are nearby. There are 41 improved campsites.'; 'A limited number of monthly sites are available, with a maximum 6-month stay.'; 'Maximum of one RV camper per site. Maximum occupancy per site is limited to eight persons and two motor vehicles.'; campground photo rccampground.jpg (rigs on grass among tall pines; no water in frame).",
+    "reserve.alapark.com/roland-cooper/campsites: not re-read live (403 to plain curl and headless in earlier AL batches). Repo captures audit/price_research/al_scrape/roland-cooper_now.txt (Calendar View, two weeks from 2026-10-11, read 2026-10-10: '46 Campsites' - 32 'Campsite NN' rows $34-41, 14 'Primitive PNN' $19-22) and roland-cooper_2027-06-13.txt ('51 Campsites' - 37 campsites $34-38, 14 primitive $19-22).",
+    "RV Life (objectID 8, reviews API, GET 2026-12-18): 8.42 from 21; Jan 2026 ($34) 'Sites are a little tight but not as bad as some ... Rough roads getting into the park'; Jan 2025 'Good views...lots of water sports'; Dec 2024 'Laundry and showers on site'; May 2024 'some of the other pads had root humps'.",
+    "OpenStreetMap API 0.6 (2026-12-18): slipways at 32.05173,-87.24994 and 32.04897,-87.24793; 'Pavilion' 32.05296,-87.25137; picnic area 32.05072,-87.2474. No camp_site features.",
+    "Esri World_Imagery export 2026-12-18 (800 m frame): the campground loops spread through pine forest north of the boat-launch lot (~32.0525-32.0545, -87.2515 to -87.2470). The west-most loop runs along the north side of the cove, ~15-35 m from the water behind a continuous tree fringe; the other loops are 100 m+ from any water. The stored pin 32.0515,-87.2490 is on the boat-launch gravel lot (OSM slipway), ~180 m south of the loops' centre ~32.0531,-87.2490."
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 55},
+      "source": "https://www.alapark.com/parks/roland-cooper-state-park ('41 improved RV campsites'; 'Tent camping is available on 14 primitive sites'), read 2026-12-18; the stored 60 came from note prose",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.alapark.com/parks/roland-cooper-state-park/improved-camping-sites ('water, 50 amp electric, 30 amp electric, and sewer hook ups'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "dump": true},
+      "source": "https://www.alapark.com/parks/roland-cooper-state-park/improved-camping-sites ('Dumping stations ... bathrooms and showers are nearby'), read 2026-12-18",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 34, "nightly_high": 41, "currency": "USD", "checked": "2026", "note": "$34-41 a night for an improved RV site by site and night (June 2027 nights $34-38); primitive tent sites $19-22. Campers get vehicle passes (2 a site) at check-in; visitors pay $5 a vehicle. Boat launch free for overnight guests. A limited number of monthly sites (6-month maximum) by phone."},
+      "source": "audit/price_research/al_scrape/roland-cooper_now.txt + roland-cooper_2027-06-13.txt (reserve.alapark.com Calendar View, read 2026-10-10) + park and improved-camping pages (passes, $5 visitor pass, free launch, monthly sites), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "url": "https://reserve.alapark.com/roland-cooper"},
+      "source": "https://www.alapark.com/parks/roland-cooper-state-park/improved-camping-sites ('Book Your Reservations Here') + park page ('Reservations: 334-682-4838'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Campground in tall pines on a cove of Dannelly Reservoir (Millers Ferry, Alabama River), managed in partnership with Wilcox County; the west loop runs along the cove behind a fringe of trees. Some pads are tight or have root humps, and the county roads in are rough. --Claude",
+  "summary": "alapark park + improved-camping pages + al_scrape captures + imagery: 41 FHU 30/50A + 14 primitive (count 60 -> 55), fees 34-41 confirmed (Jun 2027 34-38), showers/dump, monthly sites limited (6-mo max); lakeview kept (west loop ~15-35 m behind tree fringe, others 100 m+), not confirmed better; pin on boat-launch lot ~180 m (optional); phone '' -> 334-682-4838.",
+  "flags": [
+    "PHONE '' -> 334-682-4838 (alapark park page 'Reservations: 334-682-4838').",
+    "WATERFRONT lakeview kept (low confidence): the RV loops are in pine forest. Only the west-most loop runs along the north side of the cove, ~15-35 m from the water behind a continuous tree fringe, so it is not on the water. The official campground photo shows no water. A Jan 2025 RV Life review says 'Good views'. The engine's site map was unreadable (reserve.alapark.com 403), so no site numbers could be tied to the west loop. If the west loop proves to be the pavilion/day-use loop (OSM 'Pavilion' 32.05296,-87.25137 sits there), the value should go down to not waterfront. Dannelly pool is ~80 ft (24.4 m; Miller's Ferry note p3-1028); the pads sit well above it on a gentle slope, so height is not the issue — the trees are.",
+    "PIN (optional, ~180 m): the stored 32.0515,-87.2490 is on the boat-launch gravel lot (OSM slipway 32.05173,-87.24994). The camping loops centre is ~32.0531,-87.2490 (not NED-checked, under 250 m).",
+    "COUNT: the engine sold 32-37 'Campsite' rows in the two captures, against the park's stated 41 improved sites. Some are presumably monthly or host sites ('A limited number of monthly sites are available, with a maximum 6-month stay').",
+    "VEHICLE FEE: the park page says '$5 parking fee per vehicle (day-use and camping guests)', but also 'Campground and cabin guests receive a pass at check-in (2 max per site)'. Read as no extra charge for two camper vehicles, so no entrance fee was written; call to confirm."
+  ]
+}
