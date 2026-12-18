@@ -71,7 +71,7 @@
   {% if trips %}
   {% macro plan_card(row, trip, grouped) %}{% set p = row.plan %}{% set s = row.summary %}
     <li class="plan-row"><a class="plan-main" href="{{ url_for('campgrounds_map', plan=row.slug) }}" title="Show on the campground map">
-      {% if grouped %}<div class="plan-variant-name">{{ row.label }}</div>{% if p.title and p.title != trip.title %}<div class="plan-title">{{ p.title }}</div>{% endif %}{% else %}<div class="plan-title">{{ p.title or row.slug }}</div>{% endif %}
+      {% if grouped %}<div class="plan-variant-name">{{ row.label }}{% if row.car %} · 🚗 in the car{% endif %}</div>{% if p.title and p.title != trip.title %}<div class="plan-title">{{ p.title }}</div>{% endif %}{% else %}<div class="plan-title">{{ p.title or row.slug }}</div>{% endif %}
       <div class="plan-meta">
         {% if p.depart %}{{ p.depart }}{% if p['return'] %} to {{ p['return'] }}{% endif %} · {% endif %}{{ s.nights }} night{{ '' if s.nights == 1 else 's' }} · about {{ '{:,}'.format(s.miles) }} mi{% if p.status %} · {{ p.status }}{% endif %}
       </div>

@@ -860,6 +860,25 @@ def group_plans(plans):
     return list(groups.items())
 
 
+def car_choice(members):
+    """The slug of the one variation the car app follows, from a trip's
+    (slug, plan) pairs in group_plans order: the one marked `car: true`, else
+    the trip's first plan. Variations of one trip share roads and dates, so the
+    app given them all could name either one's campground tonight (AWH 2026-12-18)."""
+    if not members:
+        return None
+    for slug, plan in members:
+        if plan.get("car") is True:
+            return slug
+    return members[0][0]
+
+
+def car_plans(plans):
+    """list_plans' pairs cut to one variation per trip (car_choice), same order."""
+    keep = {car_choice(members) for _, members in group_plans(plans)}
+    return [(s, p) for s, p in plans if s in keep]
+
+
 def new_variation(plan, slug, name, siblings=(), today=None):
     """A copy of `plan` (whose slug is `slug`) as a new variation of its trip.
 
@@ -874,6 +893,7 @@ def new_variation(plan, slug, name, siblings=(), today=None):
     if name.casefold() in taken:
         raise PlanEditError(f"This trip already has a variation called {name!r}")
     copy = json.loads(json.dumps(plan))
+    copy.pop("car", None)                 # the car keeps following the one it was
     copy["trip"] = trip_key(slug, plan)
     copy["variant"] = name
     copy["created"] = copy["updated"] = today.isoformat()

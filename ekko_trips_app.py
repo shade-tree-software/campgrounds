@@ -5842,7 +5842,8 @@ def plans_list():
         for slug, plan in members:
             checked = trip_plans.check_plan(plan, by_id, policies)
             rows.append({"slug": slug, "plan": plan, "summary": checked["summary"],
-                         "label": trip_plans.variant_label(slug, plan)})
+                         "label": trip_plans.variant_label(slug, plan),
+                         "car": slug == trip_plans.car_choice(members)})
         trips.append({"key": key, "title": members[0][1].get("title") or key, "plans": rows})
     return render_template('trip_plans.html', title='Plans', active_nav='plans',
                            is_admin=current_user.is_admin, trips=trips)
@@ -5868,10 +5869,13 @@ def plan_detail(slug):
     # plan, not home.json, because plans reach PA by plan-pa.sh and home.json
     # can't be written there.
     anchor = trip_plans._via_points([plan.get("route_anchor")]) if home else []
+    members = _plan_siblings(slug, plan, include_self=True)
+    car_slug = trip_plans.car_choice(members)
     variations = [{"slug": s, "label": trip_plans.variant_label(s, p), "current": s == slug,
+                   "car": s == car_slug,
                    "summary": checked["summary"] if s == slug else
                    trip_plans.check_plan(p, _locations_by_id(), _load_policies())["summary"]}
-                  for s, p in _plan_siblings(slug, plan, include_self=True)]
+                  for s, p in members]
     return render_template('trip_plan.html', title=trip_plans.display_title(plan, slug),
                            active_nav='plans', is_admin=current_user.is_admin,
                            plan=plan, slug=slug, stops=checked["stops"],
@@ -6126,6 +6130,24 @@ def api_plan_create():
     slug = trip_plans.new_slug(plan["title"], plan["depart"], taken)
     _write_new_plan(slug, plan)
     return jsonify({"ok": True, "slug": slug, "version": _plan_version(slug)}), 201
+
+
+@app.route('/api/plans/<slug>/car', methods=['PUT'])
+def api_plan_car(slug):
+    """Make this variation the one the car app follows for its trip (AWH
+    2026-12-18): it gets `car: true` and any sibling carrying it loses it.
+    Each changed file is its own Undo step."""
+    plan, err = _plan_for_edit(slug)
+    if err:
+        return err
+    for s, p in _plan_siblings(slug, plan):
+        if "car" in p:
+            p.pop("car")
+            _save_plan(s, p)
+    if plan.get("car") is not True:
+        plan["car"] = True
+        _save_plan(slug, plan)
+    return _plan_saved(slug)
 
 
 @app.route('/api/plans/<slug>/variations', methods=['POST'])
@@ -6761,7 +6783,9 @@ def _car_stops(planned):
 def _car_plans():
     """Each plan's driving legs as points the app can route between."""
     out = []
-    for slug, plan in trip_plans.list_plans(TRIP_PLANS_DIR):
+    # One variation per trip: the app follows whichever leg the car is on, and
+    # two variations on the same road would leave tonight's campground a toss-up.
+    for slug, plan in trip_plans.car_plans(trip_plans.list_plans(TRIP_PLANS_DIR)):
         checked = trip_plans.check_plan(plan, _locations_by_id(), _load_policies())
         anchor = trip_plans._via_points([plan.get("route_anchor")])
         prev = anchor[0] if anchor else None

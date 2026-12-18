@@ -144,6 +144,7 @@
   .plan-variant.current { border-color: var(--navy); box-shadow: inset 0 -3px 0 var(--navy); }
   .plan-variant .v-name { font-weight: 700; color: var(--navy); font-size: .88rem; overflow-wrap: anywhere; }
   .plan-variant .v-meta { font-size: .76rem; color: var(--gray); }
+  .plan-variant .v-car { font-size: .7rem; font-weight: 600; color: #1d6b34; background: #e4f3e8; border-radius: 999px; padding: 0 .4rem; white-space: nowrap; }
   .plan-variant .v-meta .bad { color: var(--red); font-weight: 600; }
   .plan-variant .v-meta .chk { color: #7a5a00; font-weight: 600; }
   .plan-page h2 .v-label { font-size: .95rem; font-weight: 600; color: var(--gray); }
@@ -217,7 +218,7 @@
   <nav class="plan-variants" aria-label="Variations of this trip">
     {% for v in variations %}{% set vs = v.summary %}
     <a class="plan-variant{{ ' current' if v.current }}" href="{{ url_for('plan_detail', slug=v.slug) }}"{% if v.current %} aria-current="page"{% endif %}>
-      <span class="v-name">{{ v.label }}</span>
+      <span class="v-name">{{ v.label }}{% if v.car %} <span class="v-car" title="The car app follows this variation">🚗 In the car</span>{% endif %}</span>
       <span class="v-meta">{{ vs.nights }} night{{ '' if vs.nights == 1 else 's' }} · {{ '{:,}'.format(vs.miles) }} mi{% if vs.problem %} · <span class="bad">{{ vs.problem }} problem{{ '' if vs.problem == 1 else 's' }}</span>{% elif vs.warn %} · <span class="chk">{{ vs.warn }} to check</span>{% endif %}</span>
     </a>
     {% endfor %}
@@ -247,6 +248,7 @@
     <button type="button" id="edit-route">Edit route</button>
     <button type="button" id="undo-btn"{% if not can_undo %} hidden{% endif %}>Undo last change</button>
     <button type="button" id="meta-btn">Name &amp; dates…</button>
+    {% set me = (variations | selectattr('current') | first) %}{% if variations | length > 1 and not me.car %}<button type="button" id="car-btn" title="The car app follows one variation of a trip. Make it this one.">Use this one in the car</button>{% endif %}
     <button type="button" id="variant-btn" title="Copy this plan as another way to make the same trip. Each variation is edited on its own; the plan list shows them together.">New variation…</button>
     {% if is_admin %}<button type="button" id="share-plan" title="A password-free link to the campground map with this plan on it, home and family markers included. Give it only to people you trust; revoke it on the Users page.">Share link…</button>{% endif %}
     <button type="button" id="delete-plan" class="danger">Delete plan</button>
@@ -1066,6 +1068,12 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     const what = {{ (variations | length > 1) | tojson }} ? `the ${ {{ variant_label | tojson }} } variation` : 'this plan';
     if (!confirm(`Delete ${what}? It is set aside, not erased, but it will disappear from the plans list.`)) return;
     try { const j = await api('DELETE', planUrl, {}); location.href = j.next || '/plans'; }
+    catch (e) { window.toast(e.message, 'error'); }
+  });
+  // The variation the car app follows (AWH 2026-12-18): one per trip.
+  const carBtn = document.getElementById('car-btn');
+  if (carBtn) carBtn.addEventListener('click', async () => {
+    try { await api('PUT', `${planUrl}/car`, {}); location.reload(); }
     catch (e) { window.toast(e.message, 'error'); }
   });
   // A variation (AWH 2026-12-18): a copy of this plan as another way to make the

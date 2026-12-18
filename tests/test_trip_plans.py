@@ -980,6 +980,34 @@ class TestVariations(unittest.TestCase):
         self.assertEqual([(k, [s for s, _ in m]) for k, m in groups],
                          [("other", ["other"]), ("2027-moab", ["2027-moab", "2027-moab-via-arches"])])
 
+    def test_car_choice(self):
+        a, b, other = ({"created": "1"}, {"trip": "t", "variant": "B", "created": "2"}, {})
+        groups = [("t", a), ("t-b", b), ("o", other)]
+        self.assertEqual(TP.car_choice(TP.group_plans(groups)[0][1]), "t")       # the first plan by default
+        self.assertEqual([s for s, _ in TP.car_plans(groups)], ["t", "o"])
+        b["car"] = True
+        self.assertEqual([s for s, _ in TP.car_plans(groups)], ["t-b", "o"])
+        self.assertNotIn("car", TP.new_variation(b, "t-b", "C", groups))         # a copy never takes it
+
+    def test_car_api(self):
+        c = _client("uploader")
+        slug = c.post("/api/plans", json={"title": "Car pick", "depart": "2027-06-01"}).get_json()["slug"]
+        self.addCleanup(lambda: [os.remove(os.path.join(A.TRIP_PLANS_DIR, n))
+                                 for n in os.listdir(A.TRIP_PLANS_DIR) if n.startswith(slug)])
+        v = c.post(f"/api/plans/{slug}/variations", json={"name": "Long"}).get_json()["slug"]
+        mine = lambda: sorted(p["slug"] for p in A._car_plans() if p["slug"].startswith(slug))
+        self.assertEqual(mine(), [slug])
+        self.assertIn(b'id="car-btn"', c.get(f"/plans/{v}").data)
+        self.assertNotIn(b'id="car-btn"', c.get(f"/plans/{slug}").data)
+        self.assertEqual(_client("viewer").put(f"/api/plans/{v}/car", json={}).status_code, 403)
+        self.assertEqual(c.put(f"/api/plans/{v}/car", json={}).status_code, 200)
+        self.assertEqual(mine(), [v])
+        self.assertIn("in the car", c.get("/plans").data.decode())
+        self.assertEqual(c.put(f"/api/plans/{slug}/car", json={}).status_code, 200)
+        self.assertEqual(mine(), [slug])
+        with open(os.path.join(A.TRIP_PLANS_DIR, v + ".json")) as f:
+            self.assertNotIn("car", json.load(f))                                 # only one carries it
+
     def test_variant_label_rename(self):
         p = {"stops": [], "variant": "A"}
         TP.set_plan_meta(p, variant="B", sibling_labels=["Original"])
