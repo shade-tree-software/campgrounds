@@ -1,0 +1,48 @@
+{
+  "id": 4871,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/lake-lurleen-state-park (plain curl 2026-12-18): 'Lake Lurleen State Park 13226 Lake Lurleen Road Coker, AL 35452 Phone Numbers (205) 339-1558'; 'Facilities include a modern campground, activity building, picnic areas, play areas, pavilions, a beach and bathhouse, fishing piers, RV storage, boat rentals, and boat-launch areas'; 'the 250-acre Lake Lurleen'; reservations link https://reserve.alapark.com/lake-lurleen. No alert shown.",
+    "https://www.alapark.com/parks/lake-lurleen-state-park/camping-0 (plain curl 2026-12-18): 'Our park features 67 newly renovated full-hookup campsites offering 20/30/50-amp electrical service, water and sewer connections, upgraded Wi-Fi, and smooth paved pads for easy setup. In addition, seven (7) improved tent campsites ... Waterfront sites elevate any stay with private deck patios and stairs that lead directly to the water. Guests also enjoy access to brand-new bathhouses and convenient on-site laundry facilities'; 'A resort fee applies per night.'; 'Reservations for holidays (Memorial Day, July 4th, and Labor Day) require a three-night minimum stay. No discounts are available during holidays'; 'Reservations made for college football weekends require a two-night minimum stay (Friday and Saturday nights).'; 'College football weekends are non-refundable'; 'bicycles are welcome inside the campground for registered campers only. Outside cyclists and other day-use guests are not allowed beyond the campground gates.'; 'Check-in is from 2:00 p.m. to 7:00 p.m.'",
+    "reserve.alapark.com/lake-lurleen/campsites: not re-read live (403 to plain curl and headless in earlier AL batches). Repo captures audit/price_research/al_scrape/lake-lurleen_now.txt (Calendar View, two weeks from 2026-10-11, read 2026-10-10): 'Campsite NN' rows $40-64 on ordinary nights, $175 a night on the college-football weekend nights (Oct 23-24), 'Tent Site' rows $23; lake-lurleen_2027-06-13.txt: campsites $40-55, tent $23.",
+    "Esri World_Imagery exports 2026-12-18 (800 m and 600 m frames): the campground loop is on the north shore of the cove east of the swimming beach, RVs under scattered pines with a row of pads along the shoreline ~10-20 m from the water over an open bank (consistent with the decks/stairs wording). The stored pin 33.29644,-87.67696 is on the day-use / boat-launch parking lot south of the cove (pier, launch, RV-storage row) - ~420 m from the camping loop's centre ~33.2999,-87.6752.",
+    "USGS EPQS 2026-12-18 at 33.2999,-87.6752: 78.03 m (stored elevation 75)."
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 74},
+      "source": "https://www.alapark.com/parks/lake-lurleen-state-park/camping-0 ('67 newly renovated full-hookup campsites' + 'seven (7) improved tent campsites'), read 2026-12-18; the stored 91 came from note prose",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.alapark.com/parks/lake-lurleen-state-park/camping-0 ('full-hookup campsites offering 20/30/50-amp electrical service, water and sewer connections'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true, "wifi": true},
+      "source": "https://www.alapark.com/parks/lake-lurleen-state-park/camping-0 ('upgraded Wi-Fi'; 'brand-new bathhouses and convenient on-site laundry facilities'), read 2026-12-18",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 40, "nightly_high": 64, "currency": "USD", "checked": "2026", "note": "$40-64 a night for an RV campsite by site and night, higher on weekends; college-football weekend nights were $175 a night (October 2026). A resort fee is added per night. Improved tent sites $23."},
+      "source": "audit/price_research/al_scrape/lake-lurleen_now.txt + lake-lurleen_2027-06-13.txt (reserve.alapark.com Calendar View, read 2026-10-10: $40-64 Oct 2026 excluding the $175 football nights, $40-55 Jun 2027); camping page ('A resort fee applies per night'), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "url": "https://reserve.alapark.com/lake-lurleen", "min_stay": [{"nights": 3, "applies": "holiday"}], "note": "College-football weekends need two nights (Friday and Saturday) and are non-refundable; no discounts on holidays or football weekends. Check-in 2-7 pm."},
+      "source": "https://www.alapark.com/parks/lake-lurleen-state-park/camping-0 ('Reservations for holidays (Memorial Day, July 4th, and Labor Day) require a three-night minimum stay'; 'college football weekends require a two-night minimum stay (Friday and Saturday nights)'; 'Check-in is from 2:00 p.m. to 7:00 p.m.') + park page reservations link, read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Renovated campground on the north shore of a cove of Lake Lurleen, east of the swimming beach; the waterfront sites have private decks with stairs down to the water. Outside cyclists and day-use visitors are kept out of the campground. --Claude",
+  "summary": "alapark park + camping pages + al_scrape captures + imagery: 67 FHU 20/30/50A paved sites + 7 tent (count 91 -> 74), fees 40-64 confirmed (football nights $175, resort fee), showers/laundry/wifi, holiday 3-night min + football 2-night; LAKEFRONT confirmed (shore row, 'stairs that lead directly to the water'); pin on the boat-launch lot ~420 m -> 33.2999,-87.6752 (NED 78.0); phone '' -> (205) 339-1558.",
+  "flags": [
+    "PIN MOVE ~420 m: stored 33.29644,-87.67696 sits on the day-use / boat-launch parking lot south of the cove; the camping loop is on the north shore -> 33.2999,-87.6752 (USGS NED 78.03 m; stored elevation 75).",
+    "WATERFRONT lakefront confirmed: alapark camping page 'Waterfront sites elevate any stay with private deck patios and stairs that lead directly to the water'; Esri shows a row of pads along the cove's north shore ~10-20 m from the water over an open bank. Site numbers of the waterfront row not published (engine capture carries no waterfront tag). Lake Lurleen is a small (250-acre) park lake, not a drawdown reservoir.",
+    "PHONE '' -> (205) 339-1558 (alapark park page).",
+    "SITES count 91 -> 74 (67 full-hookup + 7 improved tent, alapark camping page 'newly renovated'); the October engine capture showed '50 Campsites' bookable that fortnight.",
+    "FEES: the $175 college-football weekend nights are left out of nightly_high (put in the fees note); per-night resort fee not quantified on the page (Wind Creek/DeSoto use 4.25%). Live engine not re-read - fees rest on the 2026-10-10 captures.",
+    "WEBSITE current. Discounts.military (Good Sam directory) left alone; the state row carries the 15% veterans/military discount."
+  ]
+}

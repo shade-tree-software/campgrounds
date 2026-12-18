@@ -1,0 +1,49 @@
+{
+  "id": 4872,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/lakepoint-state-park (plain curl 2026-12-18): 'Phone Numbers Campground: 334-687-6710'; 'located on the banks of the 45,000-acre Lake Eufaula'; 'Lakepoint campground features 192 improved campsites. Deer Court has pull through sites including water, electricity and sewage. Barbour and Clark Loop sites include water and electricity.' No alert shown.",
+    "https://www.alapark.com/parks/lakepoint-state-park/camping-1 (plain curl 2026-12-18): 'Lakepoint Resort State Park campground provides 192 improved campsites ... Camping services include: bathhouses located in each camping area, a sanitary station available for your convenience; camper storage'; 'The Campground Registration and Check in is now located at the Marina Store'; 'For Camping Reservations and any questions please call 334-687-6710'; 'All sites now feature 50 amp electric service'; 'Check-in Time: 12:00pm Check-out Time: 12:00pm'; '2-night minimum on weekends'; '3-night minimum on holidays'; 'Please note: Beach access is no longer available anywhere at Lakepoint State Park due to the large presence of alligators in the area.'; 'Book Your Reservations Here' -> https://reserve.alapark.com/lakepoint",
+    "https://www.alapark.com/parks/lakepoint-state-park/orv-course (plain curl 2026-12-18): 'Guests are invited to bring their own ORVs (must be a side-by-side with a roll cage) to Lakepoint State Park. Our 6-mile ORV course features two paths'; 'Wednesday - Sunday, 8 am - 5 pm'; 'Camping Package 1 - $80 for 2 people. 2 nights of camping and unlimited riding ... Choose a campsite in Deer Creek or Clark Loop (Water). These sites offer waterfront views with full hookups. Deer Creek sites offer 50-amp and sewer hookups, while Clark Loop (Water) offers 30-amp and water-only hookups.'; 'All ORVs must stay on the designated ORV course'.",
+    "https://www.alapark.com/sites/default/files/2019-10/campgrund%20map%2010719.jpg (campground map, (c) 2013, from the park-map page): north points right; Barbour Loop and Clark Loop '30 AMP Water & Elec.' along the lake shore, Deer Court '50 AMP Full Hook-Ups' pull-through rows beside the creek, Alabama Loop = RV storage, beach (now closed), dump station, laundry at the activity building.",
+    "reserve.alapark.com/lakepoint/campsites: not re-read live (403 to plain curl and headless in earlier AL batches). Repo captures audit/price_research/al_scrape/lakepoint_now.txt ('142 Campsites': BL 54, CL 53, DC 35; two weeks from 2026-10-11, read 2026-10-10): BL $26-29, CL $26-40, DC $32-43; lakepoint_2027-06-13.txt (143 sites): CL $26-34, DC $32-34, BL $26-28.",
+    "Esri World_Imagery exports 2026-12-18 (1.2 km, 600 m, 350 m frames): Deer Court's parallel pull-through rows sit at the stored pin under pines, with the creek arm ~60-120 m east behind trees; Barbour/Clark loops are in continuous pine canopy along the west shore, ~50-100 m from the marshy Cowikee Creek arm of the lake; the old beach cove is to the south. No pad visible at the water's edge."
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 192, "pull_through": true},
+      "source": "https://www.alapark.com/parks/lakepoint-state-park/camping-1 ('192 improved campsites. Deer Court has pull through sites'), read 2026-12-18 (the October engine capture listed 142 bookable)",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true, "note": "Sewer at Deer Court's pull-through sites only; Barbour and Clark loops are water and electric."},
+      "source": "https://www.alapark.com/parks/lakepoint-state-park/camping-1 ('All sites now feature 50 amp electric service'; 'Deer Court has pull through sites including water, electricity and sewage. Barbour and Clark Loop sites include water and electricity'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "dump": true},
+      "source": "https://www.alapark.com/parks/lakepoint-state-park/camping-1 ('bathhouses located in each camping area, a sanitary station'), read 2026-12-18",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 26, "nightly_high": 43, "currency": "USD", "checked": "2026", "note": "$26-43 a night by site and night: Barbour and Clark loops (water and electric) from $26, Deer Court full hookups $32-43. Weekend nights cost more."},
+      "source": "audit/price_research/al_scrape/lakepoint_now.txt + lakepoint_2027-06-13.txt (reserve.alapark.com Calendar View, read 2026-10-10: BL $26-29, CL $26-40, DC $32-43 Oct 2026; $26-34 Jun 2027)",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "url": "https://reserve.alapark.com/lakepoint", "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}], "note": "Check-in and registration at the Marina Store; check-in and check-out noon."},
+      "source": "https://www.alapark.com/parks/lakepoint-state-park/camping-1 ('2-night minimum on weekends'; '3-night minimum on holidays'; 'Campground Registration and Check in is now located at the Marina Store'; 'Check-in Time: 12:00pm'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Large campground in pine woods on Lake Eufaula. Deer Court's pull-through rows sit by a creek arm; Barbour and Clark loops run along the lake shore, and the Clark water loop looks out over the lake through the trees. The park also runs a 6-mile side-by-side ORV course (Wednesday-Sunday), so expect some ORV traffic. Beach access is closed park-wide because of alligators. --Claude",
+  "summary": "alapark park + camping + ORV pages, 2013 campground map, al_scrape captures, imagery: 192 sites (142 bookable in the Oct capture), 50A all sites, sewer at Deer Court, PT, bathhouses + dump, fees 26-43 confirmed, weekend 2 / holiday 3 minimums, booking url; LAKEVIEW confirmed (canopy; operator 'waterfront views' at Clark Loop (Water) and Deer Creek); ORV course in park (keep, caveat); pin ok (Deer Court); phone '' -> 334-687-6710.",
+  "flags": [
+    "WATERFRONT lakeview confirmed: the operator's ORV-package page calls Deer Creek and 'Clark Loop (Water)' sites 'waterfront views'; imagery shows both under continuous pine canopy ~50-120 m from the Cowikee Creek arm / creek arm, no pad at the water's edge, and the campground map draws a trail and woods between the loops and the shore. Lake Eufaula summer pool 190 ft (USACE Walter F. George) - not measured further since no on-water claim. No upgrade case.",
+    "OHV (keep with caveat, AWH ruling 6 / 'a general campground with an OHV side stays'): the park runs a 6-mile side-by-side ORV course (Wed-Sun 8-5) and sells camping+riding packages; riding is confined to 'the designated ORV course' and the campground is a general state-park campground. Reviewer may decide; noise line put in the note.",
+    "PHONE '' -> 334-687-6710 (alapark park page 'Campground: 334-687-6710'; camping page 'For Camping Reservations and any questions please call 334-687-6710').",
+    "HOOKUPS conflict (minor): the camping page says 'All sites now feature 50 amp electric service'; the older ORV page still says Clark Loop is '30-amp and water-only' and the 2013 map 30 AMP for Barbour/Clark - took the camping page.",
+    "SITES: page 192 vs engine 142-143 bookable (BL 54-55, CL 52-53, DC 35-36) in the October captures - kept 192, the agency's figure.",
+    "PIN ok: stored 31.9945,-85.1295 sits at the north end of Deer Court; Barbour/Clark loops are ~300-500 m west in the same campground. WEBSITE current. Live engine not re-read - fees rest on the 2026-10-10 captures."
+  ]
+}

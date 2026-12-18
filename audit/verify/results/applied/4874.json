@@ -1,0 +1,47 @@
+{
+  "id": 4874,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/meaher-state-park (plain curl 2026-12-18): 'Phone Numbers (251) 626-5529 Office'; 'This 1,327-acre park is uniquely situated in the wetlands of north Mobile Bay'; 'our park campground offers 108 RV campsites with 50-amp electrical connections, as well as water and sewer hookups. There are also 10 improved tent sites with water and 20-amp electrical connections. We also have eight bay-side cabins ... overlooking Ducker Bay. The campground features two modern bathhouses and a laundry facility.' No alert shown.",
+    "https://www.alapark.com/parks/meaher-state-park/rv-camping (plain curl 2026-12-18): 'Meaher State Park is located on an island in the Mobile-Tensaw Delta ... one of our 108 RV campsites. Each site has a paved surface, a 50-amp electrical connection, water and sewer hookups, a grill, and a picnic table ... we allow tent and hammock camping at specific RV sites. The campground also features two modern bathhouses and a laundry facility.'; 'Two-night minimum for weekends.'; 'Three-night minimum for holidays.'; 'Book Your Reservations Here' -> reserve.alapark.com/meaher.",
+    "reserve.alapark.com/meaher/campsites: not re-read live (403 to plain curl and headless in earlier AL batches). Repo captures audit/price_research/al_scrape/meaher_now.txt ('96 Campsites', two weeks from 2026-10-11, read 2026-10-10): 'Campsite N' rows $42-68, 'Tent Site PN' $28-31; meaher_2027-06-13.txt ('105 Campsites'): campsites $42-47, tent $28-31.",
+    "Esri World_Imagery exports 2026-12-18 (800 m and 360 m frames): the campground lies between US-90/98 (the Causeway) and Ducker Bay; a shore row of paved pads sits on the bay side of its campground road with open mown grass ~10-20 m to the bay's rush fringe (at least five occupied pads along ~150 m of shore), a shaded middle row behind it, and the newer open loop set back ~100-200 m to the north-east. The stored pin 30.6672,-87.9352 is IN Ducker Bay, ~110 m offshore; the campground's centre is ~30.6673,-87.9331.",
+    "USGS EPQS 2026-12-18 at 30.6673,-87.9331: 2.43 m (stored elevation 0.0)."
+  ],
+  "groups": {
+    "sites": {
+      "values": {"count": 118},
+      "source": "https://www.alapark.com/parks/meaher-state-park ('108 RV campsites' + '10 improved tent sites'), read 2026-12-18; the stored 71 came from note prose",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.alapark.com/parks/meaher-state-park/rv-camping ('Each site has a paved surface, a 50-amp electrical connection, water and sewer hookups'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true},
+      "source": "https://www.alapark.com/parks/meaher-state-park/rv-camping ('two modern bathhouses and a laundry facility'), read 2026-12-18",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 42, "nightly_high": 68, "currency": "USD", "checked": "2026", "note": "$42-68 a night for an RV campsite by site and night, higher on weekends and busy dates; improved tent sites $28-31."},
+      "source": "audit/price_research/al_scrape/meaher_now.txt + meaher_2027-06-13.txt (reserve.alapark.com Calendar View, read 2026-10-10: campsites $42-68 Oct 2026, $42-47 Jun 2027)",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "url": "https://reserve.alapark.com/meaher", "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}]},
+      "source": "https://www.alapark.com/parks/meaher-state-park/rv-camping ('Two-night minimum for weekends.' 'Three-night minimum for holidays.'; 'Book Your Reservations Here'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Campground on the Causeway (US-90/98) in the Mobile-Tensaw Delta, on the shore of Ducker Bay at the head of Mobile Bay. Sites 7-35 (odd numbers), 52 and 54 back onto Ducker Bay over open grass; the newer open loop sits back from the water. Tent and hammock camping is allowed at specific RV sites. --Claude",
+  "summary": "alapark park + RV camping pages + al_scrape captures + imagery: 108 paved 50A FHU RV sites + 10 tent (count 71 -> 118), bathhouses + laundry, fees 42-68 confirmed, weekend 2 / holiday 3 minimums, booking url; BAYFRONT confirmed (shore row ~10-20 m over mown grass to Ducker Bay); PIN in the bay ~110 m offshore -> 30.6673,-87.9331 (NED 2.4); phone '' -> (251) 626-5529.",
+  "flags": [
+    "PIN MOVE ~200 m: stored 30.6672,-87.9352 is in Ducker Bay ~110 m off the shore; the campground's centre is 30.6673,-87.9331 (USGS NED 2.43 m; stored elevation 0.0).",
+    "WATERFRONT bayfront confirmed: Esri shows the shore row's paved pads on the bay side of the campground road with open mown grass ~10-20 m to Ducker Bay's rush fringe (five-plus pads along ~150 m of shore); no road, day use or tree screen between. Ducker Bay is a delta bay at the head of Mobile Bay (brief: Mobile Bay = bayfront/bayview). The note's site list (7-35 odd, 52, 54) was not re-verified against a site map - the October engine capture carries no waterfront tag.",
+    "PHONE '' -> (251) 626-5529 (alapark park page 'Office').",
+    "SITES 71 -> 118 (108 RV + 10 improved tent, alapark park page); the engine capture listed 96 (Oct 2026) / 105 (Jun 2027) bookable. Hookups/facilities now confirmed from the agency page.",
+    "Live engine not re-read - fees rest on the 2026-10-10 captures. WEBSITE current. Status: open; the 2020 Sally damage era is past (engine selling, no alert)."
+  ]
+}
