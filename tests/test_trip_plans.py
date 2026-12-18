@@ -22,6 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 import trip_plans  # noqa: E402
+TP = trip_plans
 import ekko_trips_app as A  # noqa: E402
 from werkzeug.security import generate_password_hash  # noqa: E402
 
@@ -939,6 +940,87 @@ class TestPlansMadeOnThePageApi(unittest.TestCase):
         self.assertEqual(c.get(f"/plans/{slug}").status_code, 404)
         kept = os.listdir(os.path.join(A.TRIP_PLANS_DIR, ".deleted"))
         self.assertTrue(any(n.startswith(slug + ".") for n in kept))
+
+
+class TestVariations(unittest.TestCase):
+    """A trip planned more than one way (AWH 2026-12-18): each variation is a
+    plan file of its own, tied to the others by the shared `trip` key."""
+
+    def test_key_label_and_title(self):
+        self.assertEqual(TP.trip_key("2027-moab", {}), "2027-moab")
+        self.assertEqual(TP.trip_key("2027-moab-north", {"trip": "2027-moab"}), "2027-moab")
+        self.assertEqual(TP.trip_key("x", {"trip": "../evil"}), "x")          # a bad key is ignored
+        self.assertEqual(TP.variant_label("2027-moab", {}), "Original")
+        self.assertEqual(TP.variant_label("2027-moab-n", {"trip": "2027-moab", "variant": "North"}), "North")
+        self.assertEqual(TP.display_title({"title": "Moab", "variant": "North"}), "Moab — North")
+        self.assertEqual(TP.display_title({"title": "Moab"}), "Moab")
+
+    def test_new_variation_copies_everything_and_groups(self):
+        base = _plan(_stop(1, "2027-10-01", 5))
+        base["stops"][0]["reserved"] = True
+        copy = TP.new_variation(base, "2027-moab", "Via Arches", [("2027-moab", base)],
+                                today=date(2026, 12, 18))
+        self.assertEqual((copy["trip"], copy["variant"], copy["created"]), ("2027-moab", "Via Arches", "2026-12-18"))
+        self.assertTrue(copy["stops"][0]["reserved"])
+        copy["stops"][0]["name"] = "changed"
+        self.assertNotEqual(base["stops"][0].get("name"), "changed")        # a deep copy
+        self.assertNotIn("trip", base)                                        # the original is untouched
+        with self.assertRaises(TP.PlanEditError):
+            TP.new_variation(base, "2027-moab", "  ", [])
+        with self.assertRaises(TP.PlanEditError):
+            TP.new_variation(base, "2027-moab", "original", [("2027-moab", base)])
+        # A variation of a variation joins the same trip.
+        again = TP.new_variation(copy, "2027-moab-via-arches", "Short", [])
+        self.assertEqual(again["trip"], "2027-moab")
+        self.assertEqual(TP.variation_slug("2027-moab", "Via Arches!", {"2027-moab-via-arches"}),
+                         "2027-moab-via-arches-2")
+        groups = TP.group_plans([("other", {"depart": "2027-11-01"}),
+                                 ("2027-moab-via-arches", dict(copy, created="2026-12-18")),
+                                 ("2027-moab", base)])
+        self.assertEqual([(k, [s for s, _ in m]) for k, m in groups],
+                         [("other", ["other"]), ("2027-moab", ["2027-moab", "2027-moab-via-arches"])])
+
+    def test_variant_label_rename(self):
+        p = {"stops": [], "variant": "A"}
+        TP.set_plan_meta(p, variant="B", sibling_labels=["Original"])
+        self.assertEqual(p["variant"], "B")
+        with self.assertRaises(TP.PlanEditError):
+            TP.set_plan_meta(p, variant="original", sibling_labels=["Original"])
+
+    def test_api_end_to_end(self):
+        c = _client("uploader")
+        slug = c.post("/api/plans", json={"title": "Moab loop", "depart": "2027-04-10"}).get_json()["slug"]
+        self.addCleanup(lambda: [os.remove(os.path.join(A.TRIP_PLANS_DIR, n))
+                                 for n in os.listdir(A.TRIP_PLANS_DIR) if n.startswith(slug)])
+        self.assertEqual(_client("viewer").post(f"/api/plans/{slug}/variations", json={"name": "X"}).status_code, 403)
+        self.assertEqual(c.post(f"/api/plans/{slug}/variations", json={"name": ""}).status_code, 400)
+        r = c.post(f"/api/plans/{slug}/variations", json={"name": "Via Arches"})
+        self.assertEqual(r.status_code, 201, r.data)
+        v = r.get_json()["slug"]
+        self.assertEqual(v, f"{slug}-via-arches")
+        self.assertEqual(c.post(f"/api/plans/{v}/variations", json={"name": "via arches"}).status_code, 400)
+        stored = json.load(open(os.path.join(A.TRIP_PLANS_DIR, v + ".json")))
+        self.assertEqual((stored["trip"], stored["variant"]), (slug, "Via Arches"))
+        # Each variation's page lists the trip's variations; the list groups them.
+        page = c.get(f"/plans/{v}").data.decode()
+        self.assertIn('class="plan-variants"', page)
+        self.assertIn(f'href="/plans/{slug}"', page)
+        self.assertIn("Original", page)
+        listing = c.get("/plans").data.decode()
+        self.assertIn("2 variations", listing)
+        self.assertEqual(listing.count("Moab loop"), 1)
+        # Edits stay with the variation they were made on.
+        self.assertEqual(c.put(f"/api/plans/{v}", json={"depart": "2027-05-01"}).status_code, 200)
+        self.assertEqual(json.load(open(os.path.join(A.TRIP_PLANS_DIR, slug + ".json")))["depart"], "2027-04-10")
+        # Renaming the label: never to one the trip already has.
+        self.assertEqual(c.put(f"/api/plans/{v}", json={"variant": "Original"}).status_code, 400)
+        self.assertEqual(c.put(f"/api/plans/{v}", json={"variant": "Arches + Canyonlands"}).status_code, 200)
+        self.assertIn("Moab loop — Arches + Canyonlands", A._plan_map_overlay(v)["title"])
+        # Deleting one variation sends the page to another of the trip's.
+        r = c.delete(f"/api/plans/{slug}", json={})
+        self.assertEqual(r.get_json()["next"], f"/plans/{v}")
+        self.assertEqual(c.delete(f"/api/plans/{v}", json={}).get_json()["next"], "/plans")
+        self.assertNotIn("Moab loop", c.get("/plans").data.decode())
 
 
 class TestPlanShareLink(unittest.TestCase):

@@ -813,6 +813,82 @@ def new_plan(title, depart, like=None, today=None):
     return plan
 
 
+# ── Variations ──────────────────────────────────────────────────────────────
+#
+# A trip may be planned more than one way (two routes out, a long and a short
+# version). Each variation is a plan file of its own, so every edit, Undo,
+# share link and plan-pa.sh transfer works on it unchanged; what ties them
+# together is `trip`, a key shared by every variation of one trip. The first
+# plan of a trip carries none: its key is its own slug, so plans written before
+# variations existed need no rewrite. `variant` is the variation's short label.
+
+MAX_VARIANT = 60
+
+
+def trip_key(slug, plan):
+    """The key shared by every variation of the trip `plan` belongs to."""
+    key = plan.get("trip") if isinstance(plan, dict) else None
+    return key if isinstance(key, str) and SLUG_RE.match(key) else slug
+
+
+def variant_label(slug, plan):
+    """The variation's label: its own, else 'Original' for the trip's first plan."""
+    label = str(plan.get("variant") or "").strip()
+    if label:
+        return label
+    return "Original" if trip_key(slug, plan) == slug else slug
+
+
+def display_title(plan, slug=None):
+    """The title as shown away from the plan page: 'Trip — Variation' for a labelled one."""
+    title = plan.get("title") or slug or "Plan"
+    label = str(plan.get("variant") or "").strip()
+    return f"{title} — {label}" if label else title
+
+
+def group_plans(plans):
+    """[(trip key, [(slug, plan), ...]), ...] from list_plans' pairs.
+
+    Within a trip the first plan (slug == key) leads and the rest follow in the
+    order they were made; trips keep list_plans' order (newest departure first),
+    placed by their earliest-listed member."""
+    groups = {}
+    for slug, plan in plans:
+        groups.setdefault(trip_key(slug, plan), []).append((slug, plan))
+    for key, members in groups.items():
+        members.sort(key=lambda sp: (sp[0] != key, str(sp[1].get("created") or ""), sp[0]))
+    return list(groups.items())
+
+
+def new_variation(plan, slug, name, siblings=(), today=None):
+    """A copy of `plan` (whose slug is `slug`) as a new variation of its trip.
+
+    Everything is copied: nights, drives, outings, reserved marks and the user's
+    own notes (a booked night is booked whichever way the trip goes). `siblings`
+    are the trip's existing (slug, plan) pairs, so the label can't repeat one."""
+    today = today or date.today()
+    name = str(name or "").strip()[:MAX_VARIANT]
+    if not name:
+        raise PlanEditError("Give the variation a name")
+    taken = {variant_label(s, p).casefold() for s, p in siblings}
+    if name.casefold() in taken:
+        raise PlanEditError(f"This trip already has a variation called {name!r}")
+    copy = json.loads(json.dumps(plan))
+    copy["trip"] = trip_key(slug, plan)
+    copy["variant"] = name
+    copy["created"] = copy["updated"] = today.isoformat()
+    return copy
+
+
+def variation_slug(key, name, taken):
+    """'<trip key>-<name>', made unique against `taken` with -2, -3 ..."""
+    base = f"{key}-{_slugify(name)}"[:81].rstrip("-")
+    slug, k = base, 2
+    while slug in taken:
+        slug, k = f"{base}-{k}", k + 1
+    return slug
+
+
 def _nights(stop):
     try:
         return max(int(stop.get("nights") or 1), 1)
@@ -849,9 +925,18 @@ def _redate(plan):
     plan["return"] = run.isoformat()
 
 
-def set_plan_meta(plan, title=None, depart=None, today=None):
-    """Rename the plan and/or move its start date (everything moves with it)."""
+def set_plan_meta(plan, title=None, depart=None, today=None, variant=None, sibling_labels=()):
+    """Rename the plan, its variation label and/or move its start date
+    (everything moves with it). `sibling_labels` are the other variations'
+    labels, which the new one may not repeat."""
     today = today or date.today()
+    if variant is not None:
+        variant = str(variant).strip()[:MAX_VARIANT]
+        if not variant:
+            raise PlanEditError("Give the variation a name")
+        if variant.casefold() in {str(x).casefold() for x in sibling_labels}:
+            raise PlanEditError(f"This trip already has a variation called {variant!r}")
+        plan["variant"] = variant
     if title is not None:
         title = str(title).strip()[:MAX_TITLE]
         if not title:

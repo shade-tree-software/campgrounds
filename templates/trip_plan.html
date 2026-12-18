@@ -134,6 +134,19 @@
   .meta-panel input { font-size: .9rem; padding: .3rem .5rem; border: 1px solid #c7cdd8; border-radius: 6px; }
   .meta-panel input[type=text] { width: min(28rem, 80vw); }
   .plan-tools button.danger { color: var(--red); }
+
+  /* Variations of one trip (AWH 2026-12-18): each is its own plan, one tab each. */
+  .plan-variants { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+  .plan-variant { display: flex; flex-direction: column; gap: .1rem; text-decoration: none; color: inherit;
+    background: var(--white); border: 1px solid var(--gray-light); border-radius: 8px; padding: .35rem .7rem;
+    min-width: 8rem; max-width: 100%; }
+  .plan-variant:hover { border-color: var(--navy); }
+  .plan-variant.current { border-color: var(--navy); box-shadow: inset 0 -3px 0 var(--navy); }
+  .plan-variant .v-name { font-weight: 700; color: var(--navy); font-size: .88rem; overflow-wrap: anywhere; }
+  .plan-variant .v-meta { font-size: .76rem; color: var(--gray); }
+  .plan-variant .v-meta .bad { color: var(--red); font-weight: 600; }
+  .plan-variant .v-meta .chk { color: #7a5a00; font-weight: 600; }
+  .plan-page h2 .v-label { font-size: .95rem; font-weight: 600; color: var(--gray); }
   .empty-hint { color: var(--gray); font-size: .88rem; margin: .2rem 0 0; }
 
   /* Planned stops and outings (AWH 2026-12-08) */
@@ -189,7 +202,7 @@
 {% macro stop_list(items, attrs) %}{% if items %}<ul class="plan-stops">{% for p in items %}<li><span class="ps-name">{{ p.name }}</span>{% if p.minutes %} <span class="ps-meta">· {{ hm(p.minutes) }} there</span>{% endif %}{% if p.url %} · <a href="{{ p.url }}" target="_blank" rel="noopener">Link</a>{% endif %} <button type="button" class="ps-edit" {{ attrs | safe }} data-k="{{ loop.index0 }}">Edit</button>{% if p.note %}<div class="ps-note">{{ p.note }}</div>{% endif %}</li>{% endfor %}</ul>{% endif %}{% endmacro %}
 <div class="plan-page">
   <a class="plan-back" href="{{ url_for('plans_list') }}">‹ All plans</a>
-  <h2>{{ plan.title or slug }}</h2>
+  <h2>{{ plan.title or slug }}{% if variations | length > 1 %} <span class="v-label">· {{ variant_label }}</span>{% endif %}</h2>
   <div class="plan-sub">
     {% if plan.depart %}{{ plan.depart }}{% if plan['return'] %} to {{ plan['return'] }}{% endif %} · {% endif %}{{ summary.nights }} night{{ '' if summary.nights == 1 else 's' }} · about {{ '{:,}'.format(summary.miles) }} mi{% if plan.status %} · {{ plan.status }}{% endif %}
   </div>
@@ -200,6 +213,16 @@
     {% if not (summary.problem or summary.warn or summary.unknown) %}<span class="flag-chip ok">No issues found</span>{% endif %}
     {% if summary.bookable %}<span class="flag-chip {{ 'ok' if summary.reserved == summary.bookable else 'unknown' }}">{{ summary.reserved }} of {{ summary.bookable }} reserved</span>{% endif %}
   </div>
+  {% if variations | length > 1 %}
+  <nav class="plan-variants" aria-label="Variations of this trip">
+    {% for v in variations %}{% set vs = v.summary %}
+    <a class="plan-variant{{ ' current' if v.current }}" href="{{ url_for('plan_detail', slug=v.slug) }}"{% if v.current %} aria-current="page"{% endif %}>
+      <span class="v-name">{{ v.label }}</span>
+      <span class="v-meta">{{ vs.nights }} night{{ '' if vs.nights == 1 else 's' }} · {{ '{:,}'.format(vs.miles) }} mi{% if vs.problem %} · <span class="bad">{{ vs.problem }} problem{{ '' if vs.problem == 1 else 's' }}</span>{% elif vs.warn %} · <span class="chk">{{ vs.warn }} to check</span>{% endif %}</span>
+    </a>
+    {% endfor %}
+  </nav>
+  {% endif %}
 
   {% set c = limits %}
   <div class="plan-brief">
@@ -224,6 +247,7 @@
     <button type="button" id="edit-route">Edit route</button>
     <button type="button" id="undo-btn"{% if not can_undo %} hidden{% endif %}>Undo last change</button>
     <button type="button" id="meta-btn">Name &amp; dates…</button>
+    <button type="button" id="variant-btn" title="Copy this plan as another way to make the same trip. Each variation is edited on its own; the plan list shows them together.">New variation…</button>
     {% if is_admin %}<button type="button" id="share-plan" title="A password-free link to the campground map with this plan on it, home and family markers included. Give it only to people you trust; revoke it on the Users page.">Share link…</button>{% endif %}
     <button type="button" id="delete-plan" class="danger">Delete plan</button>
     <span class="hint" id="edit-hint"></span>
@@ -231,6 +255,7 @@
   {% if plan_links %}<p class="empty-hint">Shared by {{ plan_links | length }} link{{ '' if plan_links | length == 1 else 's' }}: {{ plan_links | map(attribute='label') | map('default', '(no label)') | join(', ') }}. Manage them on the <a href="/admin/users">Users page</a>.</p>{% endif %}
   <div class="meta-panel" id="meta-panel" hidden>
     <label>Name<input type="text" id="meta-title" maxlength="120" value="{{ plan.title or '' }}"></label>
+    {% if variations | length > 1 or plan.variant %}<label>Variation<input type="text" id="meta-variant" maxlength="60" value="{{ variant_label }}"></label>{% endif %}
     <label>Leaving home<input type="date" id="meta-depart" value="{{ plan.depart or '' }}"></label>
     <div class="row"><button type="button" id="meta-save">Save</button> <button type="button" id="meta-cancel">Cancel</button></div>
   </div>
@@ -1012,6 +1037,8 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     const title = document.getElementById('meta-title').value.trim();
     const depart = document.getElementById('meta-depart').value;
     const body = { title };
+    const variantEl = document.getElementById('meta-variant');
+    if (variantEl && variantEl.value.trim() !== {{ variant_label | tojson }}) body.variant = variantEl.value.trim();
     if (depart && depart !== {{ (plan.depart or '') | tojson }}) {
       if ({{ (summary.reserved or 0) | tojson }} && !confirm('Moving the start date moves every night. Reserved nights will be flagged until their bookings are changed. Go ahead?')) return;
       body.depart = depart;
@@ -1036,8 +1063,18 @@ const LEVELS = {{ stops | map(attribute='findings') | list | tojson }}.map(fs =>
     } catch (e) { window.toast(e.message, 'error'); }
   });
   document.getElementById('delete-plan').addEventListener('click', async () => {
-    if (!confirm('Delete this plan? It is set aside, not erased, but it will disappear from the plans list.')) return;
-    try { await api('DELETE', planUrl, {}); location.href = '/plans'; }
+    const what = {{ (variations | length > 1) | tojson }} ? `the ${ {{ variant_label | tojson }} } variation` : 'this plan';
+    if (!confirm(`Delete ${what}? It is set aside, not erased, but it will disappear from the plans list.`)) return;
+    try { const j = await api('DELETE', planUrl, {}); location.href = j.next || '/plans'; }
+    catch (e) { window.toast(e.message, 'error'); }
+  });
+  // A variation (AWH 2026-12-18): a copy of this plan as another way to make the
+  // same trip, opened straight away for editing.
+  document.getElementById('variant-btn').addEventListener('click', async () => {
+    const name = prompt('Name the new variation (for example "Via Moab" or "Short version").\n\n'
+      + 'It starts as a copy of this plan, reserved nights and notes included, and is edited on its own.');
+    if (name === null || !name.trim()) return;
+    try { const j = await api('POST', `${planUrl}/variations`, { name: name.trim() }); location.href = `/plans/${encodeURIComponent(j.slug)}`; }
     catch (e) { window.toast(e.message, 'error'); }
   });
   document.querySelectorAll('.nights-sel').forEach(sel => {

@@ -5353,7 +5353,7 @@ def _plan_map_overlay(slug):
         mtime = os.path.getmtime(os.path.join(TRIP_PLANS_DIR, slug + ".json"))
     except OSError:
         mtime = 0
-    return {"slug": slug, "title": plan.get("title") or slug, "mtime": mtime,
+    return {"slug": slug, "title": trip_plans.display_title(plan, slug), "mtime": mtime,
             "stops": stops, "end_via": checked["end_via_points"],
             "anchor": anchor[0] if anchor else None,
             "planned": planned, "outings": outings,
@@ -5836,12 +5836,16 @@ def plans_list():
         return denied
     by_id = _locations_by_id()
     policies = _load_policies()
-    rows = []
-    for slug, plan in trip_plans.list_plans(TRIP_PLANS_DIR):
-        checked = trip_plans.check_plan(plan, by_id, policies)
-        rows.append({"slug": slug, "plan": plan, "summary": checked["summary"]})
+    trips = []
+    for key, members in trip_plans.group_plans(trip_plans.list_plans(TRIP_PLANS_DIR)):
+        rows = []
+        for slug, plan in members:
+            checked = trip_plans.check_plan(plan, by_id, policies)
+            rows.append({"slug": slug, "plan": plan, "summary": checked["summary"],
+                         "label": trip_plans.variant_label(slug, plan)})
+        trips.append({"key": key, "title": members[0][1].get("title") or key, "plans": rows})
     return render_template('trip_plans.html', title='Plans', active_nav='plans',
-                           is_admin=current_user.is_admin, plans=rows)
+                           is_admin=current_user.is_admin, trips=trips)
 
 
 @app.route('/plans/<slug>')
@@ -5864,7 +5868,11 @@ def plan_detail(slug):
     # plan, not home.json, because plans reach PA by plan-pa.sh and home.json
     # can't be written there.
     anchor = trip_plans._via_points([plan.get("route_anchor")]) if home else []
-    return render_template('trip_plan.html', title=plan.get("title") or 'Plan',
+    variations = [{"slug": s, "label": trip_plans.variant_label(s, p), "current": s == slug,
+                   "summary": checked["summary"] if s == slug else
+                   trip_plans.check_plan(p, _locations_by_id(), _load_policies())["summary"]}
+                  for s, p in _plan_siblings(slug, plan, include_self=True)]
+    return render_template('trip_plan.html', title=trip_plans.display_title(plan, slug),
                            active_nav='plans', is_admin=current_user.is_admin,
                            plan=plan, slug=slug, stops=checked["stops"],
                            end_findings=checked["end_findings"],
@@ -5881,6 +5889,8 @@ def plan_detail(slug):
                            version=_plan_version(slug),
                            can_undo=bool(_plan_history(slug)),
                            leg_stats=trip_plans.leg_summaries(plan, checked),
+                           variations=variations,
+                           variant_label=trip_plans.variant_label(slug, plan),
                            plan_links=[{"token": t, "label": r.get("label") or ""}
                                        for t, r in _load_json(SHARE_TOKENS_FILE).items()
                                        if r.get("plan") == slug] if current_user.is_admin else [])
@@ -5963,6 +5973,30 @@ def _plan_for_edit(slug):
 def _plan_saved(slug):
     return jsonify({"ok": True, "version": _plan_version(slug),
                     "can_undo": bool(_plan_history(slug))})
+
+
+def _plan_siblings(slug, plan, include_self=False):
+    """The other variations of `plan`'s trip as (slug, plan), lead first."""
+    key = trip_plans.trip_key(slug, plan)
+    for k, members in trip_plans.group_plans(trip_plans.list_plans(TRIP_PLANS_DIR)):
+        if k == key:
+            return [(s, p) for s, p in members if include_self or s != slug]
+    return [(slug, plan)] if include_self else []
+
+
+def _write_new_plan(slug, plan):
+    path = _plan_file(slug)
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(plan, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    os.replace(path + ".tmp", path)
+
+
+def _taken_plan_slugs():
+    try:
+        return {os.path.splitext(n)[0] for n in os.listdir(TRIP_PLANS_DIR)}
+    except OSError:
+        return set()
 
 
 @app.route('/api/plans/<slug>/stops/<int:idx>/campground', methods=['POST'])
@@ -6088,28 +6122,44 @@ def api_plan_create():
     except trip_plans.PlanEditError as e:
         return jsonify({"error": str(e)}), 400
     os.makedirs(TRIP_PLANS_DIR, exist_ok=True)
-    taken = {slug for slug, _ in existing} | {
-        os.path.splitext(n)[0] for n in os.listdir(TRIP_PLANS_DIR)}
+    taken = {slug for slug, _ in existing} | _taken_plan_slugs()
     slug = trip_plans.new_slug(plan["title"], plan["depart"], taken)
-    path = _plan_file(slug)
-    with open(path + ".tmp", "w", encoding="utf-8") as f:
-        json.dump(plan, f, indent=2, ensure_ascii=False)
-        f.write("\n")
-    os.replace(path + ".tmp", path)
+    _write_new_plan(slug, plan)
     return jsonify({"ok": True, "slug": slug, "version": _plan_version(slug)}), 201
 
 
-@app.route('/api/plans/<slug>', methods=['PUT'])
-def api_plan_meta(slug):
-    """Rename a plan and/or move its start date: `{title?, depart?, version?}`."""
+@app.route('/api/plans/<slug>/variations', methods=['POST'])
+def api_plan_new_variation(slug):
+    """Copy a plan as another variation of its trip: `{name, version?}`.
+    Returns the new plan's slug; the copy is then edited like any plan."""
     plan, err = _plan_for_edit(slug)
     if err:
         return err
     data = request.get_json(silent=True) or {}
-    if "title" not in data and "depart" not in data:
-        return jsonify({"error": "Nothing to change"}), 400
+    siblings = _plan_siblings(slug, plan, include_self=True)
     try:
-        trip_plans.set_plan_meta(plan, data.get("title"), data.get("depart"))
+        copy = trip_plans.new_variation(plan, slug, data.get("name"), siblings)
+    except trip_plans.PlanEditError as e:
+        return jsonify({"error": str(e)}), 400
+    new = trip_plans.variation_slug(copy["trip"], copy["variant"], _taken_plan_slugs())
+    _write_new_plan(new, copy)
+    return jsonify({"ok": True, "slug": new, "version": _plan_version(new)}), 201
+
+
+@app.route('/api/plans/<slug>', methods=['PUT'])
+def api_plan_meta(slug):
+    """Rename a plan, its variation label and/or move its start date:
+    `{title?, depart?, variant?, version?}`."""
+    plan, err = _plan_for_edit(slug)
+    if err:
+        return err
+    data = request.get_json(silent=True) or {}
+    if not {"title", "depart", "variant"} & set(data):
+        return jsonify({"error": "Nothing to change"}), 400
+    labels = [trip_plans.variant_label(s, p) for s, p in _plan_siblings(slug, plan)]
+    try:
+        trip_plans.set_plan_meta(plan, data.get("title"), data.get("depart"),
+                                 variant=data.get("variant"), sibling_labels=labels)
     except trip_plans.PlanEditError as e:
         return jsonify({"error": str(e)}), 400
     _save_plan(slug, plan)
@@ -6125,8 +6175,10 @@ def api_plan_delete(slug):
     trash = os.path.join(TRIP_PLANS_DIR, ".deleted")
     os.makedirs(trash, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    siblings = _plan_siblings(slug, plan)
     os.replace(_plan_file(slug), os.path.join(trash, f"{slug}.{stamp}.json"))
-    return jsonify({"ok": True})
+    # A deleted variation leaves the page on one of its trip's others.
+    return jsonify({"ok": True, "next": f"/plans/{siblings[0][0]}" if siblings else "/plans"})
 
 
 @app.route('/api/plans/<slug>/stops', methods=['POST'])
@@ -6417,7 +6469,7 @@ def users_manage():
     if denied:
         return denied
     return render_template('users_manage.html', active_nav='users',
-                           plans=[{"slug": s, "title": p.get("title") or s}
+                           plans=[{"slug": s, "title": trip_plans.display_title(p, s)}
                                   for s, p in trip_plans.list_plans(TRIP_PLANS_DIR)])
 
 
@@ -6591,8 +6643,8 @@ def api_share_link_list():
             "trips_only": i.get("trips_only", False),
             "campgrounds_only": i.get("campgrounds_only", False),
             "plan": i.get("plan"),
-            "plan_title": ((trip_plans.load_plan(TRIP_PLANS_DIR, i["plan"]) or {}).get("title")
-                           if i.get("plan") else None)}
+            "plan_title": (trip_plans.display_title(trip_plans.load_plan(TRIP_PLANS_DIR, i["plan"]) or {})
+                           if i.get("plan") and trip_plans.load_plan(TRIP_PLANS_DIR, i["plan"]) else None)}
            for t, i in links.items()]
     out.sort(key=lambda x: x["created"], reverse=True)
     return jsonify(out)
@@ -6744,7 +6796,7 @@ def _car_plans():
                          "via": checked["end_via_points"], "to": anchor[0],
                          "name": "Home", "campground_id": None, "nights": None,
                          "stops": _car_stops(checked["end_planned"])})
-        out.append({"slug": slug, "title": plan.get("title") or slug,
+        out.append({"slug": slug, "title": trip_plans.display_title(plan, slug),
                     "depart": plan.get("depart"), "return": plan.get("return"),
                     "legs": legs})
     return out

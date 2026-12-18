@@ -30,6 +30,12 @@
   .flag-chip.unknown { background: #eceef2; color: var(--gray); }
   .flag-chip.ok { background: #e4f3e8; color: #1d6b34; }
   .plans-empty { color: var(--gray); font-style: italic; }
+  /* A trip with variations (AWH 2026-12-18): one heading, a card per variation. */
+  .plan-trip { display: flex; flex-direction: column; gap: .4rem; }
+  .plan-trip-title { font-weight: 700; color: var(--navy); font-size: 1.05rem; margin: .2rem 0 0; }
+  .plan-trip .plan-list { padding-left: .9rem; border-left: 2px solid var(--gray-light); gap: .5rem; }
+  .plan-row .plan-variant-name { padding-right: 6.5rem; }
+  .plan-variant-name { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--gray); }
   .new-plan-btn { border: 1px solid var(--navy); background: var(--navy); color: #fff; border-radius: 999px;
     padding: .3rem .9rem; font-size: .88rem; cursor: pointer; margin-bottom: 1rem; }
   .new-plan { background: var(--white); border: 1px solid var(--gray-light); border-radius: 8px; box-shadow: var(--shadow);
@@ -62,11 +68,10 @@
     </fieldset>
     <div class="row"><button type="submit" class="go">Create</button><button type="button" id="new-plan-cancel">Cancel</button></div>
   </form>
-  {% if plans %}
-  <ul class="plan-list">
-    {% for row in plans %}{% set p = row.plan %}{% set s = row.summary %}
+  {% if trips %}
+  {% macro plan_card(row, trip, grouped) %}{% set p = row.plan %}{% set s = row.summary %}
     <li class="plan-row"><a class="plan-main" href="{{ url_for('campgrounds_map', plan=row.slug) }}" title="Show on the campground map">
-      <div class="plan-title">{{ p.title or row.slug }}</div>
+      {% if grouped %}<div class="plan-variant-name">{{ row.label }}</div>{% if p.title and p.title != trip.title %}<div class="plan-title">{{ p.title }}</div>{% endif %}{% else %}<div class="plan-title">{{ p.title or row.slug }}</div>{% endif %}
       <div class="plan-meta">
         {% if p.depart %}{{ p.depart }}{% if p['return'] %} to {{ p['return'] }}{% endif %} · {% endif %}{{ s.nights }} night{{ '' if s.nights == 1 else 's' }} · about {{ '{:,}'.format(s.miles) }} mi{% if p.status %} · {{ p.status }}{% endif %}
       </div>
@@ -78,6 +83,13 @@
         {% if s.bookable %}<span class="flag-chip {{ 'ok' if s.reserved == s.bookable else 'unknown' }}">{{ s.reserved }} of {{ s.bookable }} reserved</span>{% endif %}
       </div>
     </a><a class="plan-details" href="{{ url_for('plan_detail', slug=row.slug) }}">Plan page</a></li>
+  {% endmacro %}
+  <ul class="plan-list">
+    {% for trip in trips %}
+    {% if trip.plans | length > 1 %}
+    <li class="plan-trip"><div class="plan-trip-title">{{ trip.title }} <span class="plan-meta">· {{ trip.plans | length }} variations</span></div>
+      <ul class="plan-list">{% for row in trip.plans %}{{ plan_card(row, trip, true) }}{% endfor %}</ul></li>
+    {% else %}{{ plan_card(trip.plans[0], trip, false) }}{% endif %}
     {% endfor %}
   </ul>
   {% else %}
