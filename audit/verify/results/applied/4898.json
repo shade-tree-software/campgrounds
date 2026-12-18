@@ -1,0 +1,49 @@
+{
+  "id": 4898,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.fs.usda.gov/r08/alabama/recreation/open-pond-recreation-area (plain curl 2026-12-18, last updated October 22, 2026): 'The campground at Open Pond includes primitive sites as well as those with water and electric hook-ups'; 'Seasons of Use All year'; 'Check in: 2:00 p.m.; Check-out: 12:00 p.m.'; 'Overnight Use: Single Site: $16 per night'; 'Conecuh Ranger District ... Phone: 334-222-2555'; 'Latitude: 31.0915244 Longitude: -86.5454038'; 'Restrooms Flush toilet(s)'; 'Potable water is available at this site.'; active alert 'Occupancy and Use Forest Order - Open Pond Recreation Area'",
+    "https://www.fs.usda.gov/r08/alabama/alerts/occupancy-and-use-forest-order-open-pond-recreation-area (plain curl 2026-12-18): 'Camping within the Open Pond Recreation Area for a period of longer than 14 days between March 1 and September 30.' prohibited; 'Possessing, parking, or leaving more than two vehicles ... per camp unit is prohibited.'; Order Number 2012-03-04, alert start June 29, 2017, end N/A",
+    "https://www.fs.usda.gov/media/263412 'National Forests in Alabama 2026 Recreation Fee and Opening Schedule' (PDF, plain curl 2026-12-18): 'Open Pond Campground $16.00 (hook-up sites) $8.00 (without) per night Open All Year'; 'Open Pond Day Use $3.00 per vehicle'",
+    "recreation.gov search API (plain curl 2026-12-18): no Open Pond facility - 'Open Pond Recreation Area Alabama' 0 results; the National Forests in Alabama recarea (parent 1699) lists only Clear Creek, Corinth, Houston, Houston Shelter and day-use/shooting-range passes; a 40-mile geo search around the FS point returned nothing",
+    "Esri World_Imagery (blurred low-resolution patch east of the pond) and USGS USGSImageryOnly exports 2026-12-18: the stored pin 31.0937,-86.5442 is on the entrance road junction north-east of the campground; the camping loops lie ~270 m SSW under continuous pine canopy on the pond's east shore, around the FS point, with pads visible in gaps ~10-40 m from the pond's open sandy edge",
+    "USGS EPQS 1 m (2026-12-18): 72.2 m at 31.0915,-86.5454 (FS point, in the loops)"
+  ],
+  "groups": {
+    "booking": {
+      "values": {"reservable": false, "platform": "none", "fcfs": "always", "max_stay_nights": 14, "note": "No recreation.gov listing: first come, first served. The 14-day limit applies March 1 - September 30 (forest order 2012-03-04)."},
+      "source": "recreation.gov search (no Open Pond facility; README rule: a federal campground with no recreation.gov listing is first-come only) + https://www.fs.usda.gov/r08/alabama/alerts/occupancy-and-use-forest-order-open-pond-recreation-area ('longer than 14 days between March 1 and September 30'), read 2026-12-18",
+      "method": "manual"
+    },
+    "fees": {
+      "values": {"nightly_low": 8, "nightly_high": 16, "currency": "USD", "checked": "2026", "note": "$16 a night at a water/electric hook-up site, $8 without hook-ups (2026 schedule); the area page gives only the $16 single-site rate. Day use $3 a vehicle."},
+      "source": "https://www.fs.usda.gov/media/263412 (2026 Recreation Fee and Opening Schedule: 'Open Pond Campground $16.00 (hook-up sites) $8.00 (without) per night') + the area page ('Single Site: $16 per night'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"water": true},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/open-pond-recreation-area ('primitive sites as well as those with water and electric hook-ups'; amperage not stated), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "potable_water": true},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/open-pond-recreation-area ('Flush toilet(s)'; 'Potable water is available at this site.'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://www.fs.usda.gov/r08/alabama/recreation/open-pond-recreation-area ('Seasons of Use All year') + 2026 fee schedule ('Open Pond Campground ... Open All Year'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Conecuh National Forest's main campground, on the east shore of Open Pond under pines, with primitive sites and water/electric sites. Day-use area with a 1930s CCC group shelter; non-motorized boating and fishing on the pond. --Claude",
+  "summary": "FS area page + forest order + 2026 FS fee schedule + rec.gov search + imagery/EPQS: booking reservable -> first-come (no rec.gov listing), 14-day limit Mar-Sep; fees 16 -> 8-16 (2026 schedule); water/electric sites (amps not stated), flush toilets, potable water, year-round; lakeview kept (canopy); PIN MOVE ~270 m to the FS point 31.0915,-86.5454 (NED 72.2); phone '' -> 334-222-2555; note's 'Reservable online' removed.",
+  "flags": [
+    "BOOKING: no recreation.gov facility for Open Pond (name search 0; the National Forests in Alabama recarea lists only Clear Creek, Corinth and Houston campgrounds), so reservable false / fcfs always / platform none per the README rule. The note's 'Reservable online' was wrong and is removed.",
+    "PIN MOVE: stored 31.0937,-86.5442 is the entrance-road junction NE of the campground. Target the FS page's own point 31.0915,-86.5454 (inside the loops on the pond's east shore), NED 72.2 m (stored elevation 88 m). ~270 m.",
+    "WATERFRONT lakeview: kept (not changed). The loops sit on Open Pond's east shore under continuous pine canopy; pads seen in gaps ~10-40 m from the open sandy edge, but no site map, number or photo ties a pad to the shore, so no upgrade - canopy lets imagery only veto. Open Pond is a natural pond of tens of hectares (a lake by size).",
+    "FEES: the 2026 schedule gives $8 for a site without hook-ups; whether those primitive sites take a 23-ft rig is not stated - if they are tent-only the base is $16.",
+    "DUMP: stored dump true (note prose, derived) - not on the FS page; left untouched.",
+    "PHONE: '' -> '334-222-2555' (Conecuh Ranger District, on the area page and the order)."
+  ]
+}

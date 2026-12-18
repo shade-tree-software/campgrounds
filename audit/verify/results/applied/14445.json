@@ -1,0 +1,49 @@
+{
+  "id": 14445,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://shadyacresmobile.com/ (plain curl 2026-12-18, copyright 2025): 'Welcome To Shady Acres Campground and Resort'; 'Book Online'; 'Located 1/2 mile off Interstate 10 Exit Number 22 in Mobile, Alabama ... Located off the Dauphin Island Parkway, along the Dog River'; 'Shady Acres Campground features large pull-thru sites and back-in sites to accommodate all sizes of trailers and motor homes. The 82 shady and open sites can be found in this open forest campground, filled with oak and pine trees. Large rigs are welcome, and 20, 30, and 50 AMP electricity, water and sewer are available on every site.'; '2500 Old Military Road Mobile, Alabama 36605 251-478-0013'; 'Office Hours ... 12:00 pm - 04:00 pm Check-In: 12:00 pm Check-Out: 11:30 am Closed Major Holidays'",
+    "https://shadyacresmobile.com/rates (plain curl 2026-12-18): 'There is a 3% charge for debit and credit cards. Taxes not included in pricing.'; 'Nightly 50 Weekly 250 Monthly 575'; 'Discounted Rates Good Sam, Military & First Responder Nightly 45'; 'There is no discounts on monthly rates.'",
+    "https://bookingsus.newbook.cloud/shadyacresmobile/index.php?place_booking (plain curl + headless 2026-12-18): Newbook public booking page for the general public, 'Military, Good Sam & First Responders, use applicable discount codes at Check Out (proof required via image upload).'; the availability grid stayed on 'Loading' in the headless browser, so per-site availability and the nightly share were not read",
+    "https://www.allcampsandparks.com/park/shady-acres-campground-mobile-al (plain curl 2026-12-18): 'Shady Acres Campground has a 4.1/5 rating based on 340 Google reviews'; +1 251-478-0013",
+    "RV Life park 249506 reviews API (172 reviews, plain curl 2026-12-18): 2026-10-09 $55 'The campground has full hookups and PT sites. The only views are of the campground, the multiple long-term RVs and quite a few streetlights.'; 2026-08-26 $65 'Just a one-night stop'; 2025-09-29 $50 'Sites were not kept up, restrooms were unusable.'; 2025-07-13 $50; 2025-04-30 $58 'OK for one night'",
+    "Esri World_Imagery export 2026-12-18: the pin 30.6283,-88.0955 is in the middle of the RV park's gravel rows (~70-80 rigs) in a residential neighbourhood; the Dog River is ~120-150 m north behind trees and houses"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 50, "nightly_high": 50, "currency": "USD", "checked": "2026", "note": "$45 with Good Sam, military or first-responder proof; weekly $250, monthly $575. Plus tax and a 3% card fee."},
+      "source": "https://shadyacresmobile.com/rates ('Nightly 50 Weekly 250 Monthly 575'; 'Good Sam, Military & First Responder Nightly 45'; '3% charge for debit and credit cards. Taxes not included'), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "operator", "url": "https://bookingsus.newbook.cloud/shadyacresmobile/index.php?place_booking"},
+      "source": "https://shadyacresmobile.com/ ('Book Online' -> Newbook place_booking page), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://shadyacresmobile.com/ ('20, 30, and 50 AMP electricity, water and sewer are available on every site'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 82, "pull_through": true},
+      "source": "https://shadyacresmobile.com/ ('large pull-thru sites and back-in sites'; 'The 82 shady and open sites'), read 2026-12-18",
+      "method": "manual"
+    },
+    "discounts": {
+      "values": {"military": true, "note": "$45 a night (from $50) for Good Sam members, military and first responders, with proof; not on monthly rates."},
+      "source": "https://shadyacresmobile.com/rates ('Discounted Rates Good Sam, Military & First Responder Nightly 45'; 'There is no discounts on monthly rates.'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Wooded RV park on Old Military Rd in south Mobile, half a mile off I-10 exit 22, close to downtown and the Dauphin Island Parkway. Office open noon to 4 PM. Recent camper reports mention many long-term rigs and uneven upkeep. --Claude",
+  "summary": "Operator home + rates + Newbook page + acp + RV Life reviews + imagery: fees $50 confirmed (GS/military/first-responder $45; weekly/monthly posted); booking platform operator (Newbook) url added; 20/30/50A FHU every site, 82 sites, pull-throughs; Google 4.1/340 passes; price AT the $50 line (borderline keep); long-stay share unmeasured (Newbook grid did not load); not a FamCamp - private park open to the public; not waterfront confirmed; pin OK; phone confirmed.",
+  "flags": [
+    "PRICE (borderline): posted base $50 nightly, tax and 3% card fee excluded - exactly at the US$50 line, not over it; no gateway within 40 km (gateways.py: New Orleans 204 km). Discounted $45 for Good Sam/military/first responders. Camper reports $50-65 (with tax). Keep per the borderline-price ruling (AWH 2026-12-07); reviewer may read 'under $50' strictly.",
+    "LONG-STAY (unmeasured): weekly and monthly rates posted; RV Life 2026-10-09: 'the multiple long-term RVs'. Several 2025-2026 reviewers stayed one night, so nightly trade is real. The Newbook availability grid never loaded headless, so the nightly share was not counted. Caveat put in the note.",
+    "FAMCAMP CHECK: not a military FamCamp - a private park on Old Military Rd (the road name), with a public Newbook booking page and public rates; military is a discount only.",
+    "GOOGLE: 4.1 from 340 (allcampsandparks) - passes. RV Life reviews 2025 complain of poor upkeep ('Sites were not kept up, restrooms were unusable') - note caveat only.",
+    "WATERFRONT: not waterfront confirmed - the Dog River is ~120-150 m north behind trees and houses ('along the Dog River' is location wording).",
+    "PIN OK; PHONE 251-478-0013 confirmed; WEBSITE https://shadyacresmobile.com/ kept."
+  ]
+}
