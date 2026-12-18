@@ -1,0 +1,47 @@
+{
+  "id": 4870,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/gulf-state-park/rv-resort (plain curl 2026-12-18): 'Welcome to our newly developed RV Resort, featuring 104 full-hookup campsites with paved patios, pedestal grills, fire pits, and picnic tables. Each spacious site includes a large concrete pad, up to 50-amp power, water, and sewer hookups ... Enjoy our state-of-the-art laundry facility and two modern bathhouses with private shower suites.'; 'RV Resort office hours are from 7:00 am to 5:30 pm daily. If you arrive after hours, you will receive an email confirmation with your gate code. Check-in is 2:00 PM, and check-out is 11:00 AM . Please enter from Canal Road at the new roundabout.'; 'Clubhouse ...', 'Pickleball courts', 'Saltwater swimming pool with splash pad', 'Access to the Backcountry Trail'; 'Campground and RV Resort guests may enter both sites and access the facilities'; 'Book Your Reservation Here' -> https://reserve.alapark.com/gulf; links the 'Campground Rules & Regulations' PDF. No alert shown.",
+    "https://www.alapark.com/parks/gulf-state-park (plain curl 2026-12-18): 'Camping: 251-948-7275 ext. 1'; 'our new RV Resort offers 104 spacious full-hookup campsites'; 'Nightly and weekly reservations can be made online. Monthly reservations are available for the months of November through March.'",
+    "https://www.alapark.com/sites/default/files/2025-10/Rules%20%26%20Regulations%2010.2025.pdf ('Gulf State Park Campground Rules and Regulations 10/23/2025', linked from the RV Resort page, read 2026-12-18): 'There is a 3-night minimum on all bookings during special event and holiday periods, and a 2-night minimum on weekends.'; 'Sites can only be booked for a maximum of 14 nights per site.'; 'Monthly reservations can be made for November through March'; 'Only 2 vehicles allowed per site'; '2nd tent ... only if it is for children under the age of 18 years ... $5.00 per night'",
+    "reserve.alapark.com/gulf/campsites: not re-read live (403 to plain curl and headless in earlier AL batches). Repo captures audit/price_research/al_scrape/gulf_now.txt and gulf_2027-06-13.txt (Calendar View read 2026-10-10): 101 'Resort Campsite NN' rows, $68-96 for the two weeks from 2026-10-11 (mostly $68-76, weekends to $85-96) and $68-85 from 2027-06-13",
+    "Esri World_Imagery export 2026-12-18 (800 m frame at the stored pin; imagery predates completion, the pads are still under construction on the former golf course): the resort sits south of Canal Road (AL-180) with forest between it and the Intracoastal Waterway ~300 m north; two former golf/stormwater ponds sit inside the site; the Gulf beach is ~2.5 km south beyond Lake Shelby. The stored pin 30.2765,-87.6533 is beside the clubhouse in the middle of the resort - fine."
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 68, "nightly_high": 96, "currency": "USD", "checked": "2026", "note": "$68-96 a night by site and date, higher on weekends and busy dates. $5 a night for a second tent for children."},
+      "source": "audit/price_research/al_scrape/gulf_now.txt + gulf_2027-06-13.txt (reserve.alapark.com Calendar View, 'Resort Campsite' rows, read 2026-10-10: $68-96 Oct 2026, $68-85 Jun 2027); rules PDF 10/23/2025 ('$5.00 per night plus tax for the 2nd tent')",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "url": "https://reserve.alapark.com/gulf/campsites", "max_stay_nights": 14, "min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}], "note": "3-night minimum also during special events. Monthly stays are sold for November through March only. Two vehicles a site. After-hours arrivals get a gate code by email; enter from Canal Road at the roundabout."},
+      "source": "https://www.alapark.com/parks/gulf-state-park/rv-resort ('Book Your Reservation Here' -> reserve.alapark.com/gulf; gate code; Canal Road entrance) + rules PDF 10/23/2025 ('3-night minimum on all bookings during special event and holiday periods, and a 2-night minimum on weekends'; 'maximum of 14 nights per site'; 'Monthly reservations can be made for November through March'; 'Only 2 vehicles allowed per site'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.alapark.com/parks/gulf-state-park/rv-resort ('up to 50-amp power, water, and sewer hookups'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 104},
+      "source": "https://www.alapark.com/parks/gulf-state-park/rv-resort ('104 full-hookup campsites'), read 2026-12-18 (the October engine capture listed 101 'Resort Campsite' rows)",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true},
+      "source": "https://www.alapark.com/parks/gulf-state-park/rv-resort ('state-of-the-art laundry facility and two modern bathhouses with private shower suites'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Gulf State Park's newly built RV Resort on the former golf course, entered from Canal Road (AL-180), separate from the park's main campground on Lake Shelby. Concrete pads with paved patios, a clubhouse, saltwater pool and pickleball, and direct access to the Backcountry Trail. Guests may use the main campground's facilities too. --Claude",
+  "summary": "alapark RV Resort + park pages + campground rules PDF + al_scrape captures + imagery: 104 FHU 50A sites, fees 68-96 confirmed (cache), showers/laundry, booking url + 14-night max + weekend 2 / holiday 3 minimums + monthly Nov-Mar; not waterfront confirmed (ICW ~300 m across Canal Rd through forest; internal stormwater ponds); pin ok; phone '' -> 251-948-7275 (camping ext. 1).",
+  "flags": [
+    "PHONE '' -> 251-948-7275 (alapark Gulf State Park page: 'Camping: 251-948-7275 ext. 1'; same as entry 202).",
+    "SITES 103 -> 104 (alapark RV Resort page; the October 2026 engine capture listed 101 resort rows).",
+    "WATERFRONT not waterfront confirmed: the Intracoastal Waterway is ~300 m north across Canal Road (AL-180) behind forest; the Gulf beach ~2.5 km south (not coastal inland); two small former golf-course stormwater ponds inside the resort - imagery predates completion, so whether any pads front them could not be checked (pond lead only if the finished site map shows it).",
+    "Live engine (reserve.alapark.com) not re-read - fees rest on the 2026-10-10 captures.",
+    "Kept distinct from 202 Gulf State Park Campground (verified p3-1026, ~1.9 km south on Lake Shelby). PIN ok (by the clubhouse). WEBSITE current."
+  ]
+}
