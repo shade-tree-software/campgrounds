@@ -6,7 +6,7 @@ Kit (built 2026-12-16 from kit/on/): qc_head.txt (province brief: Sépaq, Parks 
 
 Per batch: `SCRATCH=$S audit/verify/kit/qc/build_batch.sh p3-NNN`, ONE general-purpose agent: "Read and follow $S/p3-NNN_agent.txt exactly." + launch_extra.txt + one or two batch sentences. Apply: drops -> criteria_drops.py `# Quebec phase 7` block + --apply + mv results to applied/; `python3 -I audit/verify/apply.py --apply <kept>`; post script via kit/post_head.py (pin/ph/web/wf/save); append waterfront_leads.md / criteria_followups.md / leads/qc_leads.txt; then `SCRATCH=$S CLAUDE_SESSION_URL=... audit/verify/kit/qc/commit_batch.sh p3-NNN "<resume line>" "<commit subject>"`.
 
-Next id 15957.
+Next id 15960.
 
 UNREAD, retry at the end of Quebec (queue.py skips ids already in a batch file): 12597 Camping au Plateau 5 Etoiles (Cloudflare to curl+headless, no Wayback; p3-1003).
 
@@ -39,3 +39,4 @@ Done p3-1002..1009 (87 entries: 85 verified, 2 dropped (12586, 12585); 12597 unr
 - p3-1022 (2026-12-17): 11 verified, no drops (all five Sepaq campgrounds have motorhome-class sites). Lac-Escalier not waterfront -> lakeview (Sepaq view sites 4-7); Floribell lakefront -> lakeview (shore rows seasonal); Lac Libby lakeview -> not waterfront; Domaine des Erables pond confirmed; Parc Estrie (Parkbridge) ~28% nightly, no lot sales; Cascapedia kept with a 10%-grade caveat; Mill Dam Park kept as a town RV stop; 4 phones, 3 websites; lead 12 Espace VR Barlow.
 - p3-1023 (2026-12-17): 11 verified, 1 drop: 12523 Lac Arthur (Sepaq tent-only on 17 of 30 site pages). Lac des Sucreries kept on one fitting site; Savary and Lac Walker lakefront -> lakeview; Lac Rimouski lakefront -> not waterfront; Lac-Rapide and Etang-a-la-Truite lakeview confirmed; 5 pins (two were in the water), 1 phone, 3 deep links; seasons from the 2026 site pages.
 - p3-1024 (2026-12-17): 2 verified + the 12597 retry, no drops. Lac Albanel lakefront -> not waterfront (spruce band); Lac Normand kept pending an ask (no Sepaq motorhome class on 23 of 63 pages, trailers only); Plateau 5 Etoiles read from Bonjour Quebec + Google (site still walled), kept with a nightly-share caveat; 1 pin, 1 phone, 2 websites. QUEBEC QUEUE DONE - leads next.
+- QC leads 2-3 (2026-12-17): splits ADD 15959 Plaisance Espace VR du Fer-a-Cheval (13 semi-serviced pads, any RV, C$28.40-34.75; parent 12479 sites 125, fees now Presqu'ile's C$36.75-44.95), 15957 Bic Camping Rioux (41 sites, 19 take RVs to 25 ft) and 15958 Bic Camping Tombolo (52 sites, any RV, 30 A), both coastal inland; parent 12506 renamed '- Camping Riviere-du-Sud-Ouest', sites 124. Next id 15960.
