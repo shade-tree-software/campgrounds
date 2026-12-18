@@ -3553,3 +3553,6 @@ me drop and report); each needs the research named before a verdict.
 - 12498 Mont-Tremblant Grand-Pin (QC, p3-1022): passes thinly - of 12 sites read only 1, 2, 15 (and 50, 2018) take an RV under 25 ft; 47 site pages unread.
 - 15142 Domaine de l'Ange-Gardien (QC, p3-1022): online booking off ('pas disponible pour le moment') - booking set to phone; nightly share unmeasured now (October: 27 free on a July night).
 - 15359 Domaine du Lac Libby (QC, p3-1022): 2-night minimum still in the engine (AWH restoration stands); trailers for sale on the premises (sales tie, not lot sales).
+- 12484 Rouge-Matawin Lac des Sucreries (QC, p3-1023): kept on ONE fitting site (AWH 2026-11-30) - of 22 of 34 pages read only electric site 8 lists 'Recreation vehicle under 8 meters (25 feet)'; semi-serviced sites take vans and trailers to 40 ft but no RV. Note asks to call. Dogs only on tent sites 35-39.
+- 12516, 12515, 12522 (QC, p3-1023): stored showers true not re-confirmed (maps show no shower icon). 12522 Lac Walker: no electric at all, site water non-potable, 46 sites (was 81).
+- 12517 Lac Rimouski (QC, p3-1023): 45 km gravel; Sepaq 'call reception about the path' (581-805-8006) - in the note.
