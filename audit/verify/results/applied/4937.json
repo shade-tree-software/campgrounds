@@ -1,0 +1,56 @@
+{
+  "id": 4937,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://moundville.museums.ua.edu/about/campground/ (plain curl answers AWS WAF 'x-amzn-waf-action: challenge' (HTTP 202, empty body); read in headless Chromium, default UA, under the lock, 2026-12-18): '34 campsites, including 5 sites with electric, water, and sewer hookups, 24 sites with electric and water hookup, 5 primitive sites with no utility hook up'; 'Campers must arrive at the Admissions Building before 3:45 pm to register for the Campground. We do not take late check-ins or reservations at this time.'; 'The Campground will be closed on the following dates for 2026: April 5th, 2026; September 21st - October 7th, 2026; November 25th - 26th, 2026; December 18th - January 3rd, 2027'; 'Starting on December 1, 2026, the bathhouse will be closed for the winter. It will reopen on March 1, 2027. Only RVs with bathrooms/showers will be permitted to stay during this time. No tent camping will be allowed.'; 'All camping fees are in addition to regular park admission for one day. Guests of campers must pay regular park admission.'; 'Sites with utility hookups - $25 per night; Primitive camping sites - $15 per night'; 'One camping unit and/or up to two tents are allowed per site. A maximum of 14 days of camping per 30 day period is allowed.'; 'Electrical adapters are available at the Admissions Building with a $50.00 refundable deposit.'; 'Check out is 2:00 p.m. daily'; 'The Park closes at 6:00pm and gates are locked nightly.'",
+    "https://moundville.museums.ua.edu/about/hours-location-admission/ (headless, 2026-12-18): Admission 'Adults - $8, Seniors - $7, Students - $6, Military - $6, Under 5 - Free'; 'Until further notice, the north half of the park is closed to the public ... Mound State Parkway is temporarily two-way in order to reach the river, the campground, and the museum.'",
+    "https://moundville.museums.ua.edu/about/contact/ (headless, 2026-12-18): 'Admissions Office, Conference Center Rentals, Campground (205) 371-2234'; 'The phones at Moundville Archaeological Park [are] down at this time. If you need to contact us, please email education-moundstatepark@ua.edu'",
+    "https://api.openstreetmap.org/api/0.6/map?bbox=-87.645,32.998,-87.621,33.018 (plain curl 2026-12-18): 'Moundville Archaeological Park Campground' area (capacity=34, phone +1 205-371-2234) and 30 camp_pitch nodes ref 1-31 on Campground Road; pitch centroid 33.00250,-87.63684",
+    "Esri World_Imagery exports 2026-12-18 at 33.0026,-87.6281 (pin), 33.0090,-87.6372 (river boat ramp/day use) and 33.0025,-87.6368 (campground, pitches plotted): the campground is a wooded loop on the park's west side; the Black Warrior River ~700 m north; a ~10 ha pond ~100 m west of sites 25-28 through unbroken forest",
+    "USGS EPQS 2026-12-18: 33.0025,-87.6368 = 48.46 m"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 25, "nightly_high": 25, "currency": "USD", "checked": "2026", "prereq_pass": {"name": "park admission (one day)", "price": 8, "valid": "stay", "per": "person"}, "note": "Hookup sites $25 a night; the 5 primitive sites (no hookups) $15. One day's park admission per person on top (adults $8, seniors $7, students and military $6, under 5 free); campers' guests pay admission too. Electrical adapters are lent against a $50 refundable deposit."},
+      "source": "https://moundville.museums.ua.edu/about/campground/ ('Sites with utility hookups - $25 per night'; 'All camping fees are in addition to regular park admission for one day') + /about/hours-location-admission/ (Adults $8 ...), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": false, "platform": "none", "fcfs": "always", "max_stay_nights": 14, "note": "No reservations: register and pay at the Admissions Building before 3:45 pm; no late check-ins. At most 14 nights in any 30. The park gates are locked from 6 pm."},
+      "source": "https://moundville.museums.ua.edu/about/campground/ ('We do not take late check-ins or reservations at this time'; 'A maximum of 14 days of camping per 30 day period'; 'gates are locked nightly'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"water": true, "sewer": true},
+      "source": "https://moundville.museums.ua.edu/about/campground/ ('5 sites with electric, water, and sewer hookups'; '24 sites with electric and water hookup'; amperage not stated), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 34},
+      "source": "https://moundville.museums.ua.edu/about/campground/ ('34 campsites'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true},
+      "source": "https://moundville.museums.ua.edu/about/campground/ ('a recently renovated bathhouse'; in winter 'Only RVs with bathrooms/showers will be permitted to stay'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true, "note": "Closed on set dates (2026: April 5, September 21 - October 7, November 25-26, December 18 - January 3). From December 1 to March 1 the bathhouse is closed and only RVs with their own bathroom may stay; no tents."},
+      "source": "https://moundville.museums.ua.edu/about/campground/ (closed dates for 2026; bathhouse closed December 1 2026 - March 1 2027, RVs with bathrooms/showers only), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "University of Alabama Museums' archaeological park beside the Mississippian mound complex and museum at Moundville. The campground is a wooded loop on the park's west side, well back from the Black Warrior River. --Claude",
+  "summary": "UA Museums campground + admission + contact pages (headless past an AWS WAF challenge) + OSM pitches + imagery: $25 hookup sites confirmed (+ one day's admission, $8 an adult, as a per-person prereq pass; primitive $15); booking reservable true (derived) -> false, first-come always, register before 3:45 pm, 14 in 30; 34 sites (5 FHU, 24 W/E, 5 primitive); water + sewer (amps not stated); showers; year-round with set closure dates and a winter RV-only rule; not waterfront confirmed; pin ~810 m at the Admissions Building -> campground 33.0025,-87.6368 (NED 48.5); phone '' -> 205-371-2234.",
+  "flags": [
+    "PIN MOVE: stored 33.0026,-87.6281 is the Admissions Building / entrance lot on Mound State Parkway, ~810 m east of the campground. Target 33.0025,-87.6368 (centroid of the 30 OSM-mapped pitches on Campground Road, the loop seen on Esri imagery), NED 48.5 m (stored elevation 48.0).",
+    "PHONE: '' -> 205-371-2234 (contact page: 'Admissions Office, Conference Center Rentals, Campground (205) 371-2234'). The contact page says the park's phones are down at present and gives email education-moundstatepark@ua.edu.",
+    "BOOKING: stored reservable true (derived from note prose, 'Reservable') is contradicted by the operator: 'We do not take late check-ins or reservations at this time.' Written first-come always; the inclusion evidence already said FCFS.",
+    "WATERFRONT not waterfront CONFIRMED: the campground loop (OSM pitches 1-31, Esri) sits under forest on the park's west side; the Black Warrior River is ~700 m north and a ~10 ha pond lies ~100 m west of sites 25-28 through unbroken forest (no sightline). Replacement evidence: 'Esri + OSM pitch nodes 2026-12-18: wooded loop at 33.0025,-87.6368; Black Warrior River ~700 m N; pond ~100 m W behind unbroken forest -> not waterfront'.",
+    "HOOKUPS: amperage is not stated on the operator page (electric left unknown). The page offers electrical adapters against a $50 deposit.",
+    "STATUS: open. The north half of the park is closed 'until further notice' for erosion repairs; the campground, museum and river access stay open (hours page). Not a campground closure.",
+    "WEBSITE (optional): https://moundville.museums.ua.edu/ -> https://moundville.museums.ua.edu/about/campground/ (the campground's own page). Both answer plain curl with an AWS WAF challenge; a browser reads them.",
+    "OWNERSHIP: state with policy_ref none kept (University of Alabama museum park, own booking)."
+  ]
+}

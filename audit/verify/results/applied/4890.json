@@ -1,0 +1,56 @@
+{
+  "id": 4890,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.recreation.gov/api/camps/campgrounds/232669 (plain curl 2026-12-18): 'This facility offers 176 campsites that provide picnic tables, campfire rings with grills, electric and water hookups and plenty of shade. Some sites also provide sewer hookups for RV campers. There are accessible sites and restrooms.'; 'located just west of Pickensville, Alabama, on Aliceville Lake on the Tennessee-Tombigbee Waterway'; notices 'This is a year-round facility', 'Gates are open from 8 a.m. to 10 p.m.; there is an emergency exit for campers', 'All reservations must be made by using Recreation.gov', 'A limit of 8 people per site', Tenn-Tom extension policy; amenities Accessible Flush Toilets, Boat Ramp, Dump Station, Fish Cleaning Stations; facility phone 205-373-6328; maxStay 14 nights rolling 30 days; reservationWindow 6 Months; reservationCutOff 0; facility point 33.2263889,-88.2766667",
+    "https://www.recreation.gov/api/camps/campgrounds/232669/rates (plain curl 2026-12-18): Non-Peak 2026-01-01..02-28 and Peak 2026-03-01..12-31, the same in 2027 and 2028: STANDARD ELECTRIC $32, a second fee template $34, a third $36",
+    "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232669&size=300 (plain curl 2026-12-18): 173 STANDARD ELECTRIC sites, all reservable, RV/Trailer/Tent, every one 50 A + water, 26 with sewer; max vehicle 35-140 ft (8 pull-throughs at 120-140); price_range $32 on 123 sites, $34 on 45 (the sewer sites and the 'Riverfront' row), $36 on 117, 119, 120, 121, 123 (riverfront + sewer); 31 sites tagged 'Proximity to Water: Riverfront' (105-114, 117, 119-124, 126, 127, 129, 131, 133, 135, 136, 138, 140, 141, 143, 144, 146, 147)",
+    "https://www.recreation.gov/api/camps/campgrounds/232669/campsites (plain curl 2026-12-18): 176 site points, centroid 33.23861,-88.30022",
+    "rec.gov site photos (cdn.recreation.gov 21487 = 108, 21566 = 135, 21562 = 120, 13973 = 141; winter, leaves off): 108's pad ends at a mown lawn with the channel ~15-20 m beyond the picnic table; 135 and 141 sit under open-floored trees with the water ~30-50 m through the trunks; 120 sees the water through a stand of trunks ~40-60 m off",
+    "Esri World_Imagery exports 2026-12-18 with the rec.gov points plotted (campground, north tip, east row): sites 105-110 lie 20-32 m from the riprap waterline of the navigation channel over a mostly open grass strip; the tip sites 129-147 sit under continuous canopy 20-40 m from the water; the channel at the east row is ~95-130 m wide between the campground bank and a wooded island, widening at the tip",
+    "USGS EPQS 2026-12-18: channel at 33.2378,-88.2970 = 41.36 m (135.7 ft); pad area by 108/109 33.2377,-88.2978 = 42.82 m; centroid 33.23861,-88.30022 = 42.99 m",
+    "audit/recgov_calendar.json (232669, fetched 2026-09-20/10-20): nights selling every month June 2026 - March 2027"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 32, "nightly_high": 36, "currency": "USD", "checked": "2027", "note": "Standard 50-amp water/electric sites $32 a night all year (2026-2028); sites with sewer and the waterfront row $34; waterfront sites with sewer (117, 119-121, 123) $36."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232669/rates (STANDARD ELECTRIC $32 / $34 / $36, 2026-2028) + catalog price_range per site, read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"reservable": true, "platform": "recreation.gov", "window_opens_days": 180, "max_stay_nights": 14, "note": "Reservations through Recreation.gov only, not at the gate house. Gates open 8 am to 10 pm, with an emergency exit for campers. At most 8 people a site."},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232669 (reservationWindow 6 Months; maxStay 14 nights rolling 30 days; notices), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 50, "water": true, "sewer": true},
+      "source": "https://www.recreation.gov/api/search/campsites?fq=asset_id%3A232669 (every site Electric Hookup 50 + Water Hookup; 26 with Sewer Hookup), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 176, "pull_through": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232669 ('offers 176 campsites') + catalog (8 pull-through), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"flush_toilets": true, "dump": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232669 (amenities 'Accessible Flush Toilets', 'Dump Station'), read 2026-12-18",
+      "method": "manual"
+    },
+    "season": {
+      "values": {"year_round": true},
+      "source": "https://www.recreation.gov/api/camps/campgrounds/232669 (notice 'This is a year-round facility') + audit/recgov_calendar.json (selling every month June 2026 - March 2027), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "USACE campground on a wooded peninsula on the Tennessee-Tombigbee Waterway (Aliceville Lake) west of Pickensville; barges pass on the channel. Sites 105-110 face the channel over an open grass strip; the sites around the peninsula's tip sit under trees with the water in view. --Claude",
+  "summary": "rec.gov record/rates/catalog/points + photos + imagery/EPQS: fees $32 -> $32-36 (sewer and waterfront templates), booking rec.gov 6-month window, 14 in 30; 50A + water + sewer (26 sites) confirmed; 176 sites, pull-throughs; flush toilets + dump; year-round; lakeview -> RIVERFRONT recommended (105-110, 20-32 m over open grass to a ~95-130 m channel); pin ~2.6 km (rec.gov facility point) -> site centroid 33.2386,-88.3002 (NED 43.0); phone '' -> 205-373-6328.",
+  "flags": [
+    "WATERFRONT LEAD (upgrade): lakeview -> riverfront recommended (no --AWH). rec.gov points on Esri: sites 105 (33.237102,-88.297354), 106, 107, 108 (33.237695,-88.297795), 109 and 110 (33.238015,-88.297981) sit 20-32 m from the riprap waterline over a mostly open mown strip; rec.gov photo of 108 shows lawn from the pad to the water ~15-20 m off. All are reservable nightly 50 A sites a 23-ft rig fits (50-70 ft), $34. Water at the row is the Tenn-Tom navigation channel, ~95-130 m wide between the campground bank and a wooded island (a river-width channel, and rec.gov tags the row 'Riverfront'); lakefront is the alternative if the published Aliceville Lake name is preferred. Height: pads ~42.8 m vs water 41.36 m (135.7 ft, EPQS lidar, about Aliceville's normal pool) - ~1.5 m over a gentle bank. The other 25 'Riverfront' tags (111-147 around the tip) sit under continuous canopy 20-40 m back - views. Replacement evidence: 'rec.gov points + Esri + EPQS + photo 108, 2026-12-18: 105-110 20-32 m from the Tenn-Tom channel (~95-130 m wide) over open grass; water 41.36 m, pads ~42.8 m; tip sites 129-147 under canopy'.",
+    "PIN MOVE: stored 33.22639,-88.27667 is the rec.gov facility point, ~2.6 km south-east of the campground (across the waterway). Target 33.2386,-88.3002 (centroid of the 176 rec.gov site points), NED 43.0 m (stored elevation 44.0).",
+    "PHONE: '' -> 205-373-6328 (rec.gov facility phone).",
+    "FEES: stored $32 is the standard site; rec.gov also prices 45 sites (sewer and the waterfront row) at $34 and five waterfront sewer sites at $36 - high written 36.",
+    "SITES: max vehicle 35-140 ft in the catalog; the 120-140 ft values are all pull-throughs and look real, but max_rig_ft is left unwritten (README: 140 treated as a placeholder). Showers are not named on rec.gov (left unknown).",
+    "WEBSITE: rec.gov 232669 is Pickensville CG (current)."
+  ]
+}
