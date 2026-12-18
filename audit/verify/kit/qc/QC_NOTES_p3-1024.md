@@ -1,0 +1,7 @@
+# QC_NOTES p3-1024 (2026-12-17, last Quebec queue batch: 12521, 12496 + retry 12597)
+- Helpers in w/: h2t.py (html->text, regex+ctx, gzip), satu.py (Esri export URL EPSG:3857, no UA), sqp.py (Sépaq site page parser, gzip/zstd-aware), netcap.py (headless JSON capture, default UA), pgt.py (headless page text), gm2.py (Google panel), gmtabs.py (Google panel tabs).
+- NEW: Wayback id_ captures can come back ZSTD-compressed (magic 28 b5 2f fd) - `zstd -d` before parsing (nibiischii 2026-10-24 capture).
+- Nibiischii (Lacs-Albanel-Mistassini-Waconichi): live pages Cloudflare, but /images/... PDFs fetch plainly (2024 guide Nibiischii_CampingLacAlbanel_2024_FR_V4.pdf: counts, map, rules). Booking engine reservationpleinair.ca/nibiischii: headless netcap on /fr/choix-unite/CP/liste gives api/nibiischii/unite/unites (equipment list per unit incl. 'motorisé', dims, description_web 'Site au bord de l'eau'); PrixBase GET answers plain curl.
+- Sépaq Lac-Normand: no site page (23 read) lists 'Recreation vehicle' -> fit drop candidate. Map PDF live via /resources/docs/rf/stm/stm_carte_camping_normand.pdf. Reserve phone 819 646-5680 (Wayback info 2025-04-20; 2026 info.dot capture 404).
+- 12597 Plateau: still Cloudflare (curl + headless 20 s); no Wayback at all; BQ listing 02i8 readable (max C$64, 222, Apr 15-Oct 15 2027); Campendium maps.campendium.com page readable plainly (rate + review text). campingquebec 403, terrebonnemascouche 403, sortirauquebec 520.
+- apply.py dry run: 3 results ready, 3 note rewrites, no '!!'. No permission refusals. No browser left running.

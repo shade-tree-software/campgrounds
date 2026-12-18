@@ -3556,3 +3556,5 @@ me drop and report); each needs the research named before a verdict.
 - 12484 Rouge-Matawin Lac des Sucreries (QC, p3-1023): kept on ONE fitting site (AWH 2026-11-30) - of 22 of 34 pages read only electric site 8 lists 'Recreation vehicle under 8 meters (25 feet)'; semi-serviced sites take vans and trailers to 40 ft but no RV. Note asks to call. Dogs only on tent sites 35-39.
 - 12516, 12515, 12522 (QC, p3-1023): stored showers true not re-confirmed (maps show no shower icon). 12522 Lac Walker: no electric at all, site water non-potable, 46 sites (was 81).
 - 12517 Lac Rimouski (QC, p3-1023): 45 km gravel; Sepaq 'call reception about the path' (581-805-8006) - in the note.
+- 12597 Camping au Plateau 5 Etoiles (QC, p3-1024 retry of p3-1003): operator site still Cloudflare-walled, no Wayback; kept on Bonjour Quebec 2027 (max C$64, 222 sites, 30/50 A) + Google 4.4 with matching phone; Montreal gateway 23 km; nightly share unmeasured (call ask logged).
+- 12521 Lac Albanel (QC, p3-1024): run by Corporation Nibiischii (Cree, Mistissini) for the reserve; taps not drinkable; 107 km gravel on Route 167.
