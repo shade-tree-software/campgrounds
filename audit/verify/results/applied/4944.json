@@ -1,0 +1,25 @@
+{
+  "id": 4944,
+  "checked": "2026-12-18",
+  "sources": [
+    "Web search 2026-12-18 ('Sun Runners RV Park Gulf Shores AL rates'; '\"Sun Runners RV Park\" Gulf Shores nightly monthly 2025'): no operator website, rate page or booking engine found - only directories (Campendium, RoverPass, Passport America, Good Sam, The Dyrt, AllStays)",
+    "Google Maps panel (headless, default UA, 2026-12-18): 'Sun Runners RV Park', 19480 Co Rd 8, Gulf Shores, AL 36542, phone +1 251-955-5257, NO website link, place point 30.32407,-87.69214 (rating line hidden in the limited view)",
+    "https://www.allcampsandparks.com/park/sun-runners-rv-park-gulf-shores-al (plain curl 2026-12-18): 'Sun Runners RV Park has a 4/5 rating based on 75 Google reviews'; '+1 251-955-5257' (matches the stored phone)",
+    "RV Life park 8230 (Algolia + reviews API, plain curl 2026-12-18; 10 reviews, 4 stars, price_level 2): 2023-04 $50 site 15 'Very friendly, shaded, cash only | ... most sites shaded, small park, mostly long-term, Passport America'; 2023-04 $50 'Older campground with resident campers | We were traveling through and needed a site for a couple of nights'; 2017-09 $32; 2016-03 $30 'Not a lot of sites'; 2025-11 $68 site 'West 19' 'New, on concrete everywhere, extremely clean' - this one describes the new concrete Whispering Pines RV Resort West next door (RV Life park 262761 at 30.32516,-87.68911), not this park",
+    "https://www.goodsam.com/campgrounds-rv-parks/alabama/gulf-shores/sun-runners-rv-park-201203065: Cloudflare challenge in the headless browser ('Just a moment...'); Wayback/CDX 'Internet Archive services are temporarily offline' 2026-12-18 - UNREAD. Repo cache trip_data/goodsam_parks.json: 'Sun-Runners RV Park' gs false, military false, phone 2519555257",
+    "Esri World_Imagery exports 2026-12-18 (500 m and 240 m frames): Sun Runners is the older wooded lot WEST of the north-south lane off Co Rd 8 (~30.3240,-87.6922): a scatter of concrete slabs under live oaks/pines with roughly 10-15 rigs visible; the stored pin 30.3244,-87.6906 sits inside the big new gridded Whispering Pines RV Resort (pool, ~150 concrete pads) EAST of the lane; no water nearby (a small pond in woods ~250 m SE of Whispering Pines); the Gulf is ~8 km south",
+    "audit/price_research/gateways.py 30.3240,-87.6921 (2026-12-18): 'none within 40 km; nearest: New Orleans 233 km'",
+    "USGS EPQS 3DEP 2026-12-18: 30.3240,-87.6921 -> 8.41 m"
+  ],
+  "summary": "No operator website, no posted rate and no booking engine; Google open with phone and 4/5 over 75 reviews (presence passes); the only dated rate is $50 (April 2023, cash, Passport America) and 2023 reviewers call it 'mostly long-term' with 'resident campers' -> DROP CANDIDATE (long-stay in character, test 2 fails, mostly seasonal and iffy). Stored pin sits in the neighbouring Whispering Pines RV Resort (move ~150 m to 30.3240,-87.6922, NED 8.4 m). Not waterfront confirmed. No groups written.",
+  "flags": [
+    "DROP CANDIDATE (long-stay + presence/price): no website (Google lists none), no posted nightly rate anywhere, no booking engine; RV Life 2023-04: 'small park, mostly long-term ... cash only' and 'Older campground with resident campers'. A park long-stay in character needs a posted nightly rate or a booking site (test 2) - it has neither; the latest dated nightly price is $50 from April 2023 (stale against the 2024+ rule). The reviewer rule 'mostly seasonal AND iffy (stale or no rate, few reviews, no site counts)' fits. Imagery shows only ~10-15 rigs among the trees. If AWH keeps it: call-first note, e.g. 'Small, older wooded park where most sites are long-term; no website - call the park to confirm a nightly site and rate. --Claude'.",
+    "PRICE: unpriced since 2023 ($50 April 2023, two RV Life reports; $30-32 in 2016-2017). No gateway within 40 km (New Orleans 233 km). Good Sam directory: not a Good Sam Park. RV Life price tier $$ (avg_rate 34).",
+    "MISATTRIBUTED REVIEW: the RV Life 2025-11 '$68, site West 19, New, on concrete everywhere' review on this park's page describes Whispering Pines RV Resort West next door (new concrete grid, 30.3252,-87.6891) - do not use it to price Sun Runners.",
+    "GOOGLE: 4/5 from 75 reviews (allcampsandparks; phone matches) - at the 4.0 line, not under it; the headless panel hid the decimal.",
+    "PIN MOVE (~150 m, onto the wrong park): stored 30.3244,-87.6906 is inside Whispering Pines RV Resort; Sun Runners' lot is west of the lane at 30.3240,-87.6922 (Google place 30.32407,-87.69214; USGS 3DEP 8.4 m; stored elevation 13).",
+    "WATERFRONT: not waterfront confirmed - inland lot ~8 km from the Gulf, no water at the sites.",
+    "PHONE 251-955-5257 confirmed (Google + allcampsandparks). WEBSITE: none exists to add.",
+    "LEAD (not vetted): Whispering Pines RV Resort (East & West), Co Rd 8, Gulf Shores (RV Life 262761, 5 stars, price_level 3 / avg $51; Expedia lists its lots as 'Premium RV Pad #41- LOT ONLY', i.e. owner lots rented out) - checked campgrounds.json by name: not present; likely fails the price gate and the owner-lot test."
+  ]
+}

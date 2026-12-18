@@ -1,0 +1,49 @@
+{
+  "id": 4863,
+  "checked": "2026-12-18",
+  "sources": [
+    "https://www.alapark.com/parks/blue-springs-state-park (plain curl 2026-12-18): 'Phone Numbers (334) 397-4875'; 'Forty-seven modern campsites, seven of which have sewer hook-up, are each outfitted with a picnic table and grill, and campfires are allowed. Visitors can tent camp in the modern and primitive areas. A bathhouse and play areas are conveniently located in the campground.'; 'For reservations or information about Blue Springs State Park, call (334) 397-4875'; 'fishing in the pond'; no alert or closure shown",
+    "https://www.alapark.com/parks/blue-springs-state-park/camping (plain curl 2026-12-18): 'For monthly rates, please call (334) 397-4875. Camping registration office hours are from 9:00 a.m. to 4:00 p.m.'; '47 modern campsites'; 'Water hookup on each site'; '30-amp electrical'; 'Campsites have sewer hookups'; 'Back-in and pull-thru sites available'; 'Clean comfort station with shower'; 'Eight (8) people are allowed at a site, with an additional $2.00 fee per person, per day after four (4) people.'; 'There is a $5.00 additional charge for adding a tent for children.'; 'Reservations must be for a minimum of two (2) nights on weekends. Holidays require a three (3) night minimum.'; 'Laundry facility on-site'",
+    "https://reserve.alapark.com/blue-springs/campsites: 403 to plain curl 2026-12-18 (headless also refused in earlier AL batches) - UNREAD live. Fallback: repo captures audit/price_research/al_scrape/blue-springs_now.txt and blue-springs_2027-06-13.txt (Calendar View read 2026-10-10): '67 Campsites' = 36 'Campsite NN' at $26 weekdays / $28 Fri-Sat, 6 'Campsite NN W, E, & S' (29, 30, 32, 39, 40, 41) at $30 / $33-34, and 25 'Primitive' at $18 / $20, for two weeks from 2026-10-11 and from 2027-06-13",
+    "OpenStreetMap API 0.6 map bbox (plain curl 2026-12-18): tourism=camp_site way centred 31.65739,-85.50747, 'Bath House' 31.65801,-85.50931, sanitary_dump_station 31.65816,-85.50941; the swimming pools, day-use pavilions and fishing pond are ~450-500 m north",
+    "Esri World_Imagery exports 2026-12-18 (700 m frame at the stored pin; 400 m frame at 31.6575,-85.5080): the stored pin 31.6618,-85.5080 is on the day-use lawn west of the fishing pond; the campground loops are in pine-hardwood forest ~460 m south around 31.6577,-85.5084 (bathhouse loop to the west, a second loop east), no water at the sites; the West Fork Choctawhatchee is ~700 m south through forest",
+    "USGS EPQS 3DEP 2026-12-18: 31.6577,-85.5084 -> 96.45 m"
+  ],
+  "groups": {
+    "fees": {
+      "values": {"nightly_low": 26, "nightly_high": 34, "currency": "USD", "checked": "2026", "note": "Water/electric sites $26 weeknights and $28 Friday-Saturday; the seven sewer sites $30 and $33-34; primitive tent sites $18-20. Monthly rates by phone. $5 to add a children's tent.", "extra_person": {"included": 4, "amount": 2, "per": "night", "max_people": 8}},
+      "source": "audit/price_research/al_scrape/blue-springs_now.txt + blue-springs_2027-06-13.txt (reserve.alapark.com Calendar View, read 2026-10-10: modern $26/$28, W/E/S $30/$33-34, primitive $18/$20); https://www.alapark.com/parks/blue-springs-state-park/camping ('additional $2.00 fee per person, per day after four (4) people'; 'Eight (8) people are allowed'; '$5.00 additional charge for adding a tent for children'), read 2026-12-18",
+      "method": "manual"
+    },
+    "hookups": {
+      "values": {"electric": 30, "water": true, "sewer": true},
+      "source": "https://www.alapark.com/parks/blue-springs-state-park/camping ('Water hookup on each site', '30-amp electrical', 'Campsites have sewer hookups') and the park page ('seven of which have sewer hook-up'), read 2026-12-18",
+      "method": "manual"
+    },
+    "sites": {
+      "values": {"count": 67, "pull_through": true},
+      "source": "reserve.alapark.com Calendar View capture ('67 Campsites': 42 modern + 25 primitive; audit/price_research/al_scrape/blue-springs_now.txt, read 2026-10-10); https://www.alapark.com/parks/blue-springs-state-park/camping ('Back-in and pull-thru sites available'), read 2026-12-18",
+      "method": "manual"
+    },
+    "facilities": {
+      "values": {"showers": true, "flush_toilets": true, "laundry": true},
+      "source": "https://www.alapark.com/parks/blue-springs-state-park/camping ('Clean comfort station with shower'; 'Laundry facility on-site'), read 2026-12-18",
+      "method": "manual"
+    },
+    "booking": {
+      "values": {"min_stay": [{"nights": 2, "applies": "weekend"}, {"nights": 3, "applies": "holiday"}]},
+      "source": "https://www.alapark.com/parks/blue-springs-state-park/camping ('Reservations must be for a minimum of two (2) nights on weekends. Holidays require a three (3) night minimum.'), read 2026-12-18",
+      "method": "manual"
+    }
+  },
+  "note": "Wooded campground near Clio about 500 m south of the park's spring-fed swimming pools and fishing pond; seven of the modern sites have sewer, and a primitive tent area sits alongside. Registration office 9 a.m. to 4 p.m. --Claude",
+  "summary": "alapark park + camping pages (live) + Oct 2026 reserve.alapark captures (engine 403 today) + OSM + imagery: fees 26-34 confirmed (+extra person $2 over 4, max 8), 30A W/E with sewer at 7, 67 reservable sites (42 modern + 25 primitive; park says 47 modern), pull-throughs, showers/laundry, weekend 2 / holiday 3 minimums - manual; PIN MOVE ~460 m (day-use lawn -> campground loops 31.6577,-85.5084, NED 96.5); phone '' -> 334-397-4875; not waterfront confirmed.",
+  "flags": [
+    "PIN MOVE (~460 m): stored 31.6618,-85.5080 is the day-use lawn beside the fishing pond; the campground (OSM camp_site 31.65739,-85.50747, bath house 31.65801,-85.50931) is in the forest to the south - target 31.6577,-85.5084, USGS 3DEP 96.5 m (stored elevation 100).",
+    "PHONE: '' -> 334-397-4875 (the park's only listed number, also its reservation/information line).",
+    "SITE COUNT: the park pages say 47 modern sites (7 with sewer) plus a primitive area; the reservation site listed '67 Campsites' = 42 modern (6 marked W, E, & S) + 25 primitive in October 2026. Written 67 (the reservable total); stored 55 came from note prose. Five modern sites may be first-come or out of service - not stated.",
+    "MAX LENGTH: unread - reserve.alapark.com (per-site max length) refuses plain curl; nothing on the alapark pages.",
+    "WATERFRONT: not waterfront confirmed - the loops are ~450 m from the 0.6-ha fishing pond and the spring pools (day use) and ~700 m from the West Fork Choctawhatchee, through forest.",
+    "SEASON: no campground season statement ('Open 7 days a week, 365 days a year' is park hours); calendar captures show nights sold in October 2026 and June 2027. No season written."
+  ]
+}
